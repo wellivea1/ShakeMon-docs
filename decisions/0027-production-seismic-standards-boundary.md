@@ -336,6 +336,58 @@ Evidence:
 `../evidence/reports/2026-08-14-causal-waveform-health.md` and
 `../evidence/reports/2026-08-14-causal-waveform-health.json`.
 
+## Validation result - bounded causal passband filter - 2026-08-14
+
+Exact public commit `e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98`
+implements a separate derived passband representation over only the typed
+physical samples authorized by the normalization boundary. It applies a
+second-order Butterworth high-pass section followed by a second-order
+Butterworth low-pass section using direct-form II transposed state. Cutoffs and
+warmup are caller supplied as an all-or-none configuration; no region or
+instrument passband default is implied.
+
+State crosses only component records classified as supported continuity. Gap,
+overlap, duplicate-source conflict, metadata epoch/snapshot, sample-rate,
+transport-session, unavailable physical input, unsupported Nyquist geometry,
+assembler restart, and explicit analyzer reset boundaries discard state
+visibly and restart warmup from zero state. Tracked streams and samples per
+record are bounded. A window error restores every affected stream and counter,
+and capacity never silently evicts an existing stream.
+
+The exact sensitivity basis, metadata epoch and response hashes, derived
+coefficients, initialization, phase semantics, validity interval, input/output
+value hashes, health recommendations, and reset reasons are retained. Original
+digital and typed physical samples remain unchanged. The filter has zero
+lookahead but frequency-dependent phase and no claimed constant group delay.
+Every summary explicitly states `response_removed: false`.
+
+A pinned project-authored 64-sample three-tone/impulse/step fixture compares
+coefficients, one-shot and streaming output/state, and eight frequency
+responses with offline SciPy 1.18.0 and NumPy 2.5.2. Maximum absolute errors
+are `2.220446049250313e-16` for coefficients,
+`9.325873406851315e-15` for output, `9.769962616701378e-15` for state,
+`1.1927264731426135e-13` for response magnitude, and
+`3.1530333899354446e-14` radians for phase, all within the registered
+tolerances. The generator, exact requirements, and observation fixture are
+committed and hash-identified. SciPy and NumPy are not linked, vendored, or
+available as runtime fallbacks.
+
+Eight focused filter cases, seven CLI cases, and the complete 370-test local
+gate pass on class-5 registered synthetic/fault-injection and class-6 component
+evidence. This validates ADR-0027's typed input, exact provenance, causal-state,
+bounded-resource, explicit-unavailability, and independent-comparison
+contracts without changing the decision. It does not validate passband
+suitability, full StationXML response processing, response correction,
+resampling, orientation transformation, component coherence, representative
+natural records, latency/resource performance, scientific accuracy, or
+operational station health. No production dependency, FFI, provider-terms,
+redistribution, patent/FTO, privacy, credential, signing, or network boundary
+changed.
+
+Evidence:
+`../evidence/reports/2026-08-14-causal-passband-filter.md` and
+`../evidence/reports/2026-08-14-causal-passband-filter.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`

@@ -1,0 +1,197 @@
+{
+  "schema": "eew.causal-passband-filter-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98",
+  "public_commit_pushed": true,
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "filter_identity": "eew-core/causal-butterworth-passband/1",
+    "independent_reference_identity": "scipy.signal.butter+sosfilt+sosfreqz/1.18.0",
+    "channel_summary_schema": "eew.causal-passband-channel.summary/1",
+    "window_summary_schema": "eew.causal-passband-component-window.summary/1",
+    "statistics_schema": "eew.causal-passband.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/3",
+    "high_pass_order": 2,
+    "low_pass_order": 2,
+    "total_order": 4,
+    "section_order": [
+      "high_pass",
+      "low_pass"
+    ],
+    "direct_form": "direct_form_ii_transposed",
+    "initialization": "zero_state_after_visible_reset",
+    "lookahead_samples": 0,
+    "constant_group_delay_samples": null,
+    "phase_semantics": "frequency_dependent_causal_iir",
+    "cutoff_defaults": null,
+    "warmup_default": null,
+    "default_maximum_tracked_streams": 3072,
+    "default_maximum_samples_per_record": 262144,
+    "hard_maximum_samples_per_record": 16777216,
+    "input_basis": "typed_scalar_sensitivity_physical_samples",
+    "response_removed": false,
+    "original_samples_changed": false,
+    "serialized_sample_values": false
+  },
+  "reference_fixture": {
+    "schema": "eew.scipy-causal-passband-reference/1",
+    "generator": "generate_reference.py/1",
+    "input_definition": "three_tones+impulse+step/1",
+    "numpy_version": "2.5.2",
+    "scipy_version": "1.18.0",
+    "sample_rate_hz": 100.0,
+    "high_pass_hz": 0.5,
+    "low_pass_hz": 20.0,
+    "sample_count": 64,
+    "streaming_split_index": 37,
+    "frequency_count": 8,
+    "fixture_sha256": "07dd33faeff9c091aba70b9cdb6b040bd071e565d6e9a9fcc01ec5382dfd5af4",
+    "generator_sha256": "73497aa04d6b68eb9721447961c4ea8c4b7ce8187b815bed8d497e92021632ee",
+    "requirements_sha256": "cf4d1dc9a101f290fca565d8a6fb4f3ca3f1ada0912c93a81bf37f3fcdf20973"
+  },
+  "differential_results": [
+    {
+      "metric": "coefficient_maximum_absolute_error",
+      "threshold": 5e-15,
+      "estimate": 2.220446049250313e-16,
+      "verdict": "pass"
+    },
+    {
+      "metric": "filtered_output_maximum_absolute_error",
+      "threshold": 2e-14,
+      "estimate": 9.325873406851315e-15,
+      "verdict": "pass"
+    },
+    {
+      "metric": "streaming_state_maximum_absolute_error",
+      "threshold": 2e-14,
+      "estimate": 9.769962616701378e-15,
+      "verdict": "pass"
+    },
+    {
+      "metric": "frequency_response_magnitude_maximum_absolute_error",
+      "threshold": 5e-13,
+      "estimate": 1.1927264731426135e-13,
+      "verdict": "pass"
+    },
+    {
+      "metric": "frequency_response_phase_radians_maximum_absolute_error",
+      "threshold": 5e-13,
+      "estimate": 3.1530333899354446e-14,
+      "verdict": "pass"
+    }
+  ],
+  "verdicts": [
+    {
+      "gate": "causal_passband_filter_engineering_boundary",
+      "class": "E",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "explicit causal Butterworth sections, state, reset, warmup, provenance, overload, value-free summary, and pinned SciPy differential cases only"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "a causal passband over typed sensitivity-scaled samples exists; response correction, resampling, orientation transformation, coherence, and representative records remain absent"
+    },
+    {
+      "gate": "SC-WN-02",
+      "verdict": "partial",
+      "prior_verdict": "not_implemented",
+      "claim_limit": "the causal representation is explicit and separate from original samples; finalized processing does not exist"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "value-free availability, validity, reset, hash, sample, capacity, and tracked-stream observations exist; no durable metrics backend, SLO, dashboard, or paging"
+    },
+    {
+      "gate": "scientific_R_S_gates",
+      "verdict": "not_run",
+      "claim_limit": "no natural-data accuracy, calibration, latency, throughput, or resource evaluation was registered"
+    },
+    {
+      "gate": "public_candidate_C_gates",
+      "verdict": "not_run",
+      "claim_limit": "no frozen warning candidate, prospective exposure, or independent review exists"
+    }
+  ],
+  "tests": {
+    "focused_causal_filter": {
+      "passed": 8,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 7,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 370,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_xtask_ci": "pass"
+  },
+  "registered_slices": [
+    "invalid_configuration",
+    "nyquist_unavailable",
+    "scipy_coefficients",
+    "scipy_filtered_output",
+    "scipy_streaming_state",
+    "scipy_frequency_magnitude_and_phase",
+    "zero_lookahead_impulse",
+    "exact_record_split_equivalence",
+    "contiguous_state_and_warmup",
+    "gap_state_reset",
+    "physical_input_unavailable_without_count_fallback",
+    "explicit_analyzer_reset",
+    "three_component_value_free_summary",
+    "tracked_stream_capacity_atomicity",
+    "non_finite_output_atomicity",
+    "cli_all_or_none_configuration",
+    "cli_product_path"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "window_summary_mismatch",
+    "tracked_stream_capacity_exceeded",
+    "sample_capacity_exceeded",
+    "non_finite_input",
+    "non_finite_high_pass_output",
+    "non_finite_low_pass_output",
+    "sample_arithmetic_overflow",
+    "time_arithmetic_overflow",
+    "counter_overflow",
+    "invalid_frequency_response_query",
+    "non_finite_frequency_response"
+  ],
+  "claims_not_made": [
+    "regional_or_instrument_passband_suitability",
+    "full_instrument_response_removal",
+    "response_deconvolution",
+    "physical_accuracy",
+    "stable_resampling",
+    "orientation_transformation",
+    "component_coherence",
+    "calibrated_station_weighting",
+    "representative_natural_record_equivalence",
+    "cross_platform_bit_identity",
+    "processing_latency",
+    "throughput",
+    "resource_improvement",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "production_dependency_added": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
