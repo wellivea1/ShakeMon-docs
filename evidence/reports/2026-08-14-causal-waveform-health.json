@@ -1,0 +1,143 @@
+{
+  "schema": "eew.causal-waveform-health-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "2d260ab96b220991319dee2633cee871e62e61a1",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "analyzer": "eew-core/causal-waveform-health/1",
+    "channel_summary_schema": "eew.channel-waveform-health.summary/1",
+    "window_summary_schema": "eew.health-assessed-component-window.summary/1",
+    "statistics_schema": "eew.waveform-health.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/2",
+    "default_maximum_tracked_streams": 3072,
+    "default_clipping_minimum_duration_nanos": 20000000,
+    "default_stuck_minimum_duration_nanos": 2000000000,
+    "default_spike_trailing_window_duration_nanos": 400000000,
+    "default_spike_maximum_duration_nanos": 50000000,
+    "default_spike_mad_multiplier": 10.0,
+    "maximum_spike_window_samples": 4095,
+    "default_noise_baseline_minimum_records": 4,
+    "default_noise_baseline_maximum_records": 32,
+    "default_noise_warmup_clean_exposure_nanos": 5000000000,
+    "default_noise_elevated_ratio": 8.0,
+    "default_noise_quiet_ratio": 0.125,
+    "default_noise_adaptation_limit_ratio": 2.0,
+    "noise_feature": "per_record_digital_sample_standard_deviation_about_mean",
+    "response_removed": false,
+    "samples_changed": false
+  },
+  "verdicts": [
+    {
+      "gate": "causal_digital_waveform_health_engineering_boundary",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "exact registered flags, encoding rails, runs, causal spike state, bounded prior-record noise state, resets, overload, and value-free summaries only"
+    },
+    {
+      "gate": "SC-AD-12",
+      "verdict": "partial",
+      "claim_limit": "causal per-record quality observations and counters exist; no long-run provider or station aggregation, durable export, SLO, or alerting"
+    },
+    {
+      "gate": "SC-WN-03",
+      "verdict": "partial",
+      "claim_limit": "registered digital diagnostics exist; configured physical instrument rails, miniSEED 3 legacy flags, feed-staleness timers, component coherence, and natural-data validation remain absent"
+    },
+    {
+      "gate": "SC-WN-04",
+      "verdict": "partial",
+      "claim_limit": "structured detection and amplitude recommendations exist; no calibrated numeric weights or downstream scientific consumer exists"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "value-free health/reset/quality counters exist; no durable metrics backend, dashboards, SLO, or paging"
+    },
+    {
+      "gate": "SC-RS-02",
+      "verdict": "partial",
+      "claim_limit": "a bounded causal per-stream digital-noise baseline exposes elevated and quiet shifts; no model-divergence path, calibrated long-run baseline, or operational shift alert exists"
+    },
+    {
+      "gate": "MG-9",
+      "verdict": "not_run",
+      "claim_limit": "the provisional gate is unfrozen and unregistered, and no magnitude component exists; supporting synthetic health cases cannot qualify it"
+    }
+  ],
+  "tests": {
+    "focused_waveform_health": {
+      "passed": 11,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 6,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 361,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95
+  },
+  "registered_slices": [
+    "invalid_configuration",
+    "sample_rate_derived_spike_window_capacity",
+    "miniseed2_data_quality_flags",
+    "miniseed3_legacy_flags_unavailable",
+    "int16_exact_rail_contact",
+    "repeated_integer_rail_clipping",
+    "float_rail_unavailable",
+    "exact_stuck_run",
+    "stuck_run_across_contiguous_records",
+    "gap_discards_stuck_history",
+    "causal_record_boundary_spike_confirmation",
+    "bounded_adaptive_noise_warmup_nominal_elevated_quiet",
+    "tracked_stream_overload_atomicity_and_reset",
+    "spike_history_capacity_atomicity",
+    "explicit_analyzer_reset_visibility",
+    "deterministic_value_free_three_component_summary"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "component_count_mismatch",
+    "component_summary_mismatch",
+    "tracked_stream_capacity_exceeded",
+    "spike_window_capacity_exceeded",
+    "sample_encoding_mismatch",
+    "time_arithmetic_overflow",
+    "sample_arithmetic_overflow",
+    "counter_overflow"
+  ],
+  "claims_not_made": [
+    "physical_instrument_saturation_detection_for_undocumented_rails",
+    "complete_datalogger_flag_support",
+    "mustang_metric_equivalence",
+    "response_corrected_noise",
+    "regional_or_instrument_calibration",
+    "component_coherence",
+    "causal_filtering",
+    "response_removal",
+    "resampling",
+    "orientation_transformation",
+    "calibrated_station_weights",
+    "natural_event_performance",
+    "latency",
+    "throughput",
+    "resource_improvement",
+    "daemon_streaming_integration",
+    "MG-9_verdict",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}

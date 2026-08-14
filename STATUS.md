@@ -6,15 +6,20 @@ Terminal status: **Checkpoint — continuation required**
 
 ## Current iteration and bounded milestone
 
-- Iteration: 2 — waveform normalization and station health; bounded component
-  assembly/continuity is complete and causal signal-health work is active.
-- Completed bounded milestone: exact provider/snapshot-bound component groups,
+- Iteration: 3 — causal calibration, components, and station health; bounded
+  causal digital waveform health is complete and calibration work is active.
+- Completed bounded milestone: exact miniSEED 2 datalogger quality flags,
+  encoding-rail and exact-value-run diagnostics, causal boundary-safe spike
+  state, bounded prior-record digital-noise state, visible continuity resets,
+  categorical detection/amplitude recommendations, and version-2
+  `eewctl waveform assemble` output at exact public-code commit
+  `2d260ab96b220991319dee2633cee871e62e61a1`, pushed to `origin/main`.
+- Previous bounded milestone: exact provider/snapshot-bound component groups,
   configurable finite deadlines, per-channel continuity, StationXML geometry
   validation, duplicate/late and overload/recovery dispositions, structured
   eligibility, and the product-reachable `eewctl waveform assemble` command at
-  exact public-code commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`,
-  pushed to `origin/main`.
-- Previous bounded milestone: exact verified-capture-to-StationXML epoch join,
+  exact public-code commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`.
+- Earlier bounded milestone: exact verified-capture-to-StationXML epoch join,
   typed digital versus supported physical waveform states, value-free
   provenance summaries, and `eewctl waveform normalize` at exact public-code
   commit `c13ac35a298db305156ef63579d607c003417255`.
@@ -28,9 +33,9 @@ Terminal status: **Checkpoint — continuation required**
 - Earlier bounded milestone: configured SeedLink-to-immutable-capture seam at
   exact public-code commit
   `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`.
-- Active bounded milestone: implement clipping, saturation, stuck, spike, and
-  causal noise-health observations with bounded warmup, recovery, and
-  explicit unknown/degraded states.
+- Active bounded milestone: implement a stable versioned causal calibration
+  seam with passband-limited filtering/response correction and explicit
+  warmup, reset, provenance, overload, and unsupported-response behavior.
 - Repository: private
   `https://github.com/wellivea1/seismic-code`; local public-code `main`
   tracks `origin/main`.
@@ -50,8 +55,8 @@ Observed result:
 
 - 97 total rows; 96 required and one superseded;
 - 21 implemented;
-- 16 partial;
-- 59 not implemented;
+- 17 partial;
+- 58 not implemented;
 - zero externally blocked;
 - zero invalid or stale contract entries;
 - `software_complete = false`;
@@ -116,6 +121,14 @@ Implemented product groundwork now includes:
 - `eewctl waveform assemble` over a bounded independently verified capture
   directory using an explicit capture-arrival-derived virtual clock and
   value-free observations, windows, and statistics;
+- bounded causal per-channel miniSEED 2 datalogger flags, integer
+  encoding-rail contact/repetition, exact-value stuck runs, trailing
+  prior-sample spike state, and prior-record digital standard-deviation noise
+  state with sample-rate-aware thresholds and explicit unavailability;
+- visible causal-history reset on gaps, overlaps, metadata/rate/session/
+  encoding changes or analyzer restart; bounded state, atomic window rollback,
+  value-free per-channel/station health, and separate categorical detection
+  and amplitude recommendations;
 - deterministic audit-only HTTP/SeedLink/FDSN parsers and transports.
 
 The earlier orphaned-ingestion finding is closed: `eew-ingest` is now
@@ -127,7 +140,8 @@ record, chunk, payload, and manifest hashes.
 The repository still has no production metadata retrieval/refresh/storage or
 live streaming normalization/assembly integration, archive-derived historical
 replay adapter, orientation transformation, causal response removal/filtering/
-resampling, clipping/saturation/stuck/spike/noise-health processing,
+resampling, component coherence, configured physical instrument rails,
+calibrated numeric station weights, provider/station common-mode aggregation,
 scientific decision ledger, detector, picker, associator, locator, magnitude
 estimator, ground-motion product, alert policy, signed distribution protocol,
 desktop client, installer, or warning capability.
@@ -155,21 +169,31 @@ one in-process offline seam. It does not prove persistent restart idempotence,
 live daemon/provider continuity, orientation transformation, complete signal
 health, latency/resource performance, or scientific behavior.
 
+The causal waveform-health result is class-5/6 synthetic/component evidence.
+It proves the registered causal-state, exact-digital-diagnostic,
+unavailability, bounded-overload, reset/recovery, atomic-rollback, and
+value-free-summary invariants. It does not prove an undocumented physical
+instrument rail, complete datalogger flag behavior, external metric
+equivalence, natural-data performance, response-corrected noise, component
+coherence, calibrated scientific weighting, latency/resource performance, or
+operational station health.
+
 ## Current gate verdicts
 
 | Gate | Class | Verdict | Evidence or reason |
 |---|---|---|---|
 | Completion-contract parser | E | pass | Exact schema and 97-row contract validate with zero invalid/stale entries. |
-| Completion contract | E | fail | The authoritative command reports 16 partial and 59 unimplemented required rows; its exit 1 is expected. |
+| Completion contract | E | fail | The authoritative command reports 17 partial and 58 unimplemented required rows; its exit 1 is expected. |
 | Configured SeedLink waveform input | E | pass | Exact commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`; shared CLI/daemon runtime, deterministic negotiation/reconnect/sequence/failure tests, and one bounded live v3 proof. |
 | Exact live capture with receipt/session provenance | E | pass | One 520-byte frame was finalized and read back before miniSEED trust, then independently re-verified byte-for-byte and hash-for-hash. |
 | Raw-retention configuration | E | pass for current seam | Enabled live acquisition rejects absent explicit permission or printable basis; disabled and dry-run configurations do not connect. Campaign retention/capacity gates remain incomplete. |
 | Bounded backpressure and storage acknowledgement | E | pass | Deterministic queue-saturation and read-back-failure tests are fail-closed and accepted work drains. |
-| Complete local repository gate | E | pass | Exact public commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` passed `cargo xtask ci`: 350/350 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
-| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current component-assembly commit has not been observed. |
+| Complete local repository gate | E | pass | Exact public commit `2d260ab96b220991319dee2633cee871e62e61a1` passed `cargo xtask ci`: 361/361 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
+| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current waveform-health commit has not been observed. |
 | Bounded StationXML snapshot and epoch admission | E | pass for current seam | Exact complete-record epoch joining passes class-5/6 synthetic/product-path evidence. Complete XSD conformance, live retrieval/refresh, immutable version selection, and daemon integration remain insufficient. |
 | Typed waveform normalization and unknown-unit exclusion | E | pass for registered boundary | Exact commit `c13ac35a298db305156ef63579d607c003417255`; 9/9 focused normalization and 4/4 CLI cases pass. Original samples are preserved; unsupported states cannot become physical; scalar sensitivity is not response removal. |
 | Bounded component assembly and continuity | E | pass for registered boundary | Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`; 10/10 focused component, 13/13 capture, 6/6 CLI, and 350/350 full cases pass. Original normalized records are retained; deadline, identity, geometry, continuity, duplicate/late, overload, reset, and eligibility outcomes are explicit. |
+| Bounded causal digital waveform health | E | pass for registered boundary | Exact commit `2d260ab96b220991319dee2633cee871e62e61a1`; 11/11 focused health, 6/6 CLI, and 361/361 full cases pass. Original records are unchanged; flags, rails, clipping, stuck, spike, noise, reset, overload, rollback, recommendations, and unavailable states are explicit. No natural-data, external-metric, response-corrected, calibrated-weight, or operational-health claim. |
 | Official-libmseed differential boundary | E | pass with retained negative reference result | Exact public commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`; 12 admitted format/encoding cases agree exactly on compared semantics, three cases are mutually rejected, six are explicitly project-stricter, one exact reference process crashes while project preflight rejects safely, and zero outcome is unexplained. Evidence is class 5/6 only. |
 | Deterministic captured replay | E | pass | Exact commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8`; original-time, accelerated, and step modes repeat to exact canonical bytes and are reachable through `eewctl`. |
 | Registered replay faults | E | pass | All nine version-1 operations, explicit drops, immutable-input isolation, strict conflicts/ranges/targets, and repeated hashes pass class-5/6 tests. |
@@ -260,8 +284,15 @@ Current technical risks:
   transformation policy;
 - duplicate idempotence uses bounded pending/recent record-ID history; an
   explicit reset or process restart clears that history;
-- clipping, saturation, stuck, spike, causal noise-health, feed-staleness, and
-  downstream health weighting do not yet exist;
+- encoding-rail and datalogger-flag observations do not establish undocumented
+  physical sensor/ADC rails or complete device flag behavior; miniSEED 3 legacy
+  flags remain unavailable;
+- the trailing spike and prior-record digital-noise thresholds are provisional,
+  synthetic-only, not response corrected, and not independently compared or
+  calibrated by region, instrument, station class, event, or continuous noise;
+- component coherence, feed-staleness timers, calibrated numeric downstream
+  weights, station/provider aggregation, and common-mode dependency models do
+  not yet exist;
 - pre-1.0 seismic decoders remain a structurally-valid-but-wrong interpretation
   risk outside the 22 registered differential cases; complete StationXML XSD
   conformance evidence remains absent;
@@ -270,13 +301,13 @@ Current technical risks:
   in-process fallback; other platform/build behavior is unobserved;
 - archive-derived historical replay lacks a versioned adapter and explicit
   modeled-arrival/evidence provenance;
-- canonical corpus/snapshot identity and new v2 quality comparisons pass on
-  the pinned Windows target but have not been observed in hosted Linux or
-  macOS CI for the current component-assembly commit;
+- canonical corpus/snapshot identity and causal health checks pass on the
+  pinned Windows target but have not been observed in hosted Linux or macOS CI
+  for the current waveform-health commit;
 - replay byte-range replacement is a transport fault surrogate, not decoded
   sample clipping or saturation detection;
 - no confirmed same-region secondary provider exists;
-- release provenance and hosted evidence for the current component-assembly
+- release provenance and hosted evidence for the current waveform-health
   commit remain incomplete.
 
 ## Standing-lane health
@@ -286,24 +317,28 @@ Current technical risks:
   behavior pass. Replay regenerates ledgers from the same immutable bytes.
   Long-run capture/capacity/retention monitoring is not run.
 - CI/replay/evidence: exact code commit
-  `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` passes every local gate with
-  350 tests, the 22-case offline differential verifier, and 23,417
+  `2d260ab96b220991319dee2633cee871e62e61a1` passes every local gate with
+  361 tests, the 22-case offline differential verifier, and 23,417
   deterministic fuzz-smoke cases. Deterministic captured replay, the decoder
   differential corpus, typed normalization, and bounded component assembly/
-  continuity are complete.
+  continuity and causal digital waveform health are complete.
 - Security/licensing: no committed credentials observed; GPL declarations and
   both dependency-policy graphs pass. External Apache-2.0 libmseed remains
   unvendored and unlinked. Plaintext transport, the retained reference crash,
   and release review remain explicit risks.
 - Documentation/schema: ADR-0027, ADR-0028, matrix, normalization, component-
-  assembly, and differential human/machine reports, and this status agree on
-  the decoder, replay, exact-join, typed-unit, bounded continuity, response-
-  removal, and class-5/6 claim limits.
+  assembly, causal-health, and differential human/machine reports, and this
+  status agree on the decoder, replay, exact-join, typed-unit, bounded
+  continuity/health, response-removal, and class-5/6 claim limits.
 
 ## Current evidence paths
 
 - Completion contract:
   `internal/implementation/software-completion-matrix.md`
+- Bounded causal waveform-health report:
+  `internal/evidence/reports/2026-08-14-causal-waveform-health.md`
+- Machine-readable causal waveform-health evidence:
+  `internal/evidence/reports/2026-08-14-causal-waveform-health.json`
 - Bounded component assembly and continuity report:
   `internal/evidence/reports/2026-08-14-component-assembly-continuity.md`
 - Machine-readable component assembly and continuity evidence:
@@ -343,27 +378,29 @@ Current technical risks:
 
 ## Next bounded action
 
-Implement deterministic causal channel-health observations over unchanged
-normalized records:
+Implement the next bounded Iteration 3 / Phase E causal calibration seam over
+unchanged normalized/component records:
 
-1. define a versioned, bounded configuration and state machine with explicit
-   warmup, healthy, degraded, ineligible, unknown, reset, and recovery
-   semantics; no future sample or cross-channel association may leak into a
-   causal result;
-2. detect digital clipping/saturation only where an admitted encoding or
-   configured instrument rail supplies a defensible bound, otherwise report
-   the test as unavailable rather than assuming one;
-3. detect stuck runs and isolated spikes with sample-rate-aware registered
-   thresholds, exact record-boundary state, metadata/rate/session transition
-   handling, and synthetic counterexamples;
-4. maintain a bounded causal noise baseline with explicit warmup/insufficient-
-   evidence states and emit value-free health summaries that refine component
-   eligibility without discarding original samples; and
-5. test clean, clipped, saturated, stuck, spike, noisy, quiet, transition, gap,
-   overload, reset, recovery, deterministic replay, and no-silent-assumption
-   slices before recording the gate.
+1. define a versioned passband/filter/response-processing configuration with
+   explicit units, coefficient and metadata-response provenance, stable causal
+   state, warmup, reset, and unsupported-response behavior;
+2. implement the smallest defensible passband-limited response correction and
+   stable causal filter path needed by later features, without an unstable
+   full-response deconvolution or silent scalar-sensitivity substitution;
+3. preserve original samples and emit a distinct derived representation with
+   exact latency/group-delay, validity interval, filter-state, and degradation
+   provenance;
+4. register impulse, sinusoid, step, near-band-edge, gap/reset, epoch-change,
+   overflow, invalid-response, deterministic-repeat, and overload cases; and
+5. compare transfer functions and representative legally usable records with
+   at least one independent scientific implementation before recording a
+   scientific comparison verdict.
 
-After this health boundary passes, begin the transparent causal detector and
-picker milestone.
+After that bounded filter/response slice, continue Phase E with stable
+resampling and orientation transformation, component coherence, station and
+provider aggregation, common-mode dependencies, and specialized OBS/DAS
+metadata only for selected supported streams. Do not begin detector or picker
+work until the applicable Phase E normalization/station-health boundary is
+complete.
 No desktop or other UI work begins before scientific analysis through
 intensity products exists.

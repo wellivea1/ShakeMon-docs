@@ -299,6 +299,43 @@ Evidence:
 `../evidence/reports/2026-08-14-component-assembly-continuity.md` and
 `../evidence/reports/2026-08-14-component-assembly-continuity.json`.
 
+## Validation result - bounded causal waveform health - 2026-08-14
+
+Exact public commit `2d260ab96b220991319dee2633cee871e62e61a1`
+implements bounded causal digital-health observations over the unchanged
+records emitted by the component assembler. miniSEED 2 datalogger quality bits
+are exposed exactly; miniSEED 3 legacy flags remain explicitly unavailable.
+Integer encodings expose exact representable-rail contact and repeated
+same-rail runs, while floating encodings receive no invented finite rail.
+
+Exact-value stuck runs and a trailing prior-sample median/MAD spike state cross
+only records classified as continuous. Boundary spike candidates remain
+pending until a later recovery sample confirms them. A bounded prior-record
+baseline compares per-record digital sample standard deviation after explicit
+clean-exposure warmup and emits nominal, elevated, quiet, warmup, or unavailable
+states. Gap, overlap, duplicate-source conflict, metadata epoch/snapshot,
+sample-rate, transport-session, encoding, assembler restart, and explicit
+analyzer reset boundaries visibly discard causal history.
+
+The analyzer bounds tracked streams, spike history, and noise history. Window
+errors restore every affected stream state and counter. Per-channel and station
+summaries retain categorical detection/amplitude recommendations and structured
+reasons without including sample values or changing the underlying records.
+
+Eleven focused health cases, six CLI cases, and the complete 361-test local
+gate pass on class-5 registered synthetic/fault-injection and class-6 component
+evidence. This validates ADR-0027's explicit quality, provenance, causal-state,
+and fail-closed resource contract without changing the decision. It does not
+validate physical instrument rails, external metric equivalence, natural-data
+behavior, component coherence, response correction, calibrated weights,
+latency/resource performance, or operational station health. No production
+dependency, FFI, provider-terms, redistribution, patent/FTO, privacy,
+credential, signing, or network boundary changed.
+
+Evidence:
+`../evidence/reports/2026-08-14-causal-waveform-health.md` and
+`../evidence/reports/2026-08-14-causal-waveform-health.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`
