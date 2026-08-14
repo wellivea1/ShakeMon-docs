@@ -8,9 +8,20 @@ Terminal status: **Checkpoint — continuation required**
 
 - Iteration: 3 — causal calibration, components, and station health; bounded
   causal digital waveform health, passband filtering, response-stage
-  retention, and the narrow causal response correction are complete; stable
-  causal resampling is active.
-- Completed bounded milestone: a separately typed, sensitivity-anchored,
+  retention, narrow causal response correction, and stable causal integer
+  resampling are complete; metadata-derived orientation transformation is
+  active.
+- Completed bounded milestone: separately typed stable causal identity and
+  exact-integer downsampling over supported corrected physical values,
+  including exact integer-Hz/whole-nanosecond rate admission, Unix-epoch UTC
+  grid anchoring, a bounded unity-DC Hamming FIR, zero lookahead, explicit
+  16-target-sample group delay, full-history validity, visible reset/
+  unavailability, atomic bounds and rollback, exact response/rate/grid/value
+  lineage, version-5 `eewctl waveform assemble` output, and pinned SciPy
+  1.18.0 / NumPy 2.5.2 FIR/output/frequency-response evidence at exact public-
+  code commit `02058bac2c52173b7f1946801bd906fe0613b33c`, pushed to
+  `origin/main`.
+- Previous bounded milestone: a separately typed, sensitivity-anchored,
   passband-limited causal correction for one exact analog two-origin-zero/two-
   stable-pole response subset, including explicit unsupported response
   families, zero lookahead, visible warmup/reset/unavailability, atomic
@@ -19,6 +30,12 @@ Terminal status: **Checkpoint — continuation required**
   NumPy 2.5.2 coefficient/output/state/frequency-response evidence at exact
   public-code commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c`, pushed
   to `origin/main`.
+- Standing-lane CI repair: exact public commit
+  `e0a78560f09b0312f6e9d7c69e13973a2af5e7f7` removes ordinary-test
+  dependence on private `internal/` files without weakening live registration
+  checks, makes the libmseed oracle source hash checkout-line-ending
+  independent, and passes the complete 382-case gate in a public-only Windows
+  checkout.
 - Previous bounded milestone: bounded project-owned StationXML response
   retention with exact snapshot/parser/decoded-response/stage/full-model
   lineage, numeric stage order, normalized sensitivity/units, gains,
@@ -59,11 +76,11 @@ Terminal status: **Checkpoint — continuation required**
   exact public-code commit
   `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`.
 - Active bounded milestone: define and implement the smallest separately typed
-  stable causal resampling boundary over supported derived samples, with exact
-  input/output rates and clocks, rational-ratio/phase provenance, anti-alias
-  behavior, lookahead/delay/warmup, continuity resets, bounded state, atomic
-  failure, and independent synthetic comparison. Orientation transformation
-  follows after this bounded resampling seam.
+  metadata-derived transformation from complete supported resampled component
+  vectors into canonical Z/N/E values, with exact orientation/epoch/unit/grid/
+  response/value lineage, conditioning and uncertainty, intersected validity,
+  visible unavailable/reset behavior, bounded state, atomic failure, and
+  analytical synthetic comparison. Component coherence follows this seam.
 - Repository: private
   `https://github.com/wellivea1/seismic-code`; local public-code `main`
   tracks `origin/main`.
@@ -176,6 +193,13 @@ Implemented product groundwork now includes:
   resets/unavailability, atomic bounded state, exact lineage, unchanged prior
   representations, and value-free summaries that claim response removal only
   for supported corrected products;
+- an optional separately typed stable causal resampling product over only
+  supported corrected values: bit-exact identity or exact integer downsampling
+  on whole-nanosecond input/target rates, Unix-epoch UTC grid anchoring, a
+  bounded odd-length unity-DC Hamming FIR, zero lookahead, explicit linear-
+  phase group delay, full-history validity, visible upstream/grid/reset/
+  unavailable state, atomic rollback, exact response/rate/grid/value lineage,
+  unchanged prior representations, and value-free summaries;
 - deterministic audit-only HTTP/SeedLink/FDSN parsers and transports.
 
 The earlier orphaned-ingestion finding is closed: `eew-ingest` is now
@@ -187,8 +211,8 @@ record, chunk, payload, and manifest hashes.
 The repository still has no production metadata retrieval/refresh/storage or
 live streaming normalization/assembly integration, archive-derived historical
 replay adapter, broader digital/FIR/decimated or multi-shaped-stage response
-correction, stable resampling, orientation transformation, component coherence,
-configured physical instrument rails,
+correction, orientation transformation, component coherence, configured
+physical instrument rails,
 calibrated numeric station weights, provider/station common-mode aggregation,
 scientific decision ledger, detector, picker, associator, locator, magnitude
 estimator, ground-motion product, alert policy, signed distribution protocol,
@@ -254,6 +278,18 @@ passband suitability, representative natural-record behavior, physical
 accuracy, cross-platform numeric equivalence, latency/resource performance,
 or any downstream scientific result.
 
+The stable causal-resampling result is class-5/6 synthetic/component evidence.
+It proves the registered identity/exact-integer rate contract, FIR coefficient/
+output/frequency-response tolerances, zero lookahead, explicit group delay,
+exact UTC grid/count/span, full-history validity, reset/unavailability, no-
+fallback, bounded overload, atomic rollback, exact lineage, repeatability, and
+value-free product invariants for one 100-to-50 Hz synthetic configuration and
+local CLI path. It does not prove arbitrary rational resampling, upsampling,
+clock-drift correction, delay compensation, regional passband suitability,
+representative natural-record behavior, physical accuracy, cross-platform
+numeric equivalence, latency/resource performance, or any downstream
+scientific result.
+
 ## Current gate verdicts
 
 | Gate | Class | Verdict | Evidence or reason |
@@ -264,26 +300,27 @@ or any downstream scientific result.
 | Exact live capture with receipt/session provenance | E | pass | One 520-byte frame was finalized and read back before miniSEED trust, then independently re-verified byte-for-byte and hash-for-hash. |
 | Raw-retention configuration | E | pass for current seam | Enabled live acquisition rejects absent explicit permission or printable basis; disabled and dry-run configurations do not connect. Campaign retention/capacity gates remain incomplete. |
 | Bounded backpressure and storage acknowledgement | E | pass | Deterministic queue-saturation and read-back-failure tests are fail-closed and accepted work drains. |
-| Complete local repository gate | E | pass | Exact public commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c` passed `cargo xtask ci`: 381/381 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline miniSEED differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. The pinned response-correction fixture also regenerated byte-identically. |
-| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current correction commit has not been observed. |
+| Complete local repository gate | E | pass | Exact public commit `02058bac2c52173b7f1946801bd906fe0613b33c` passed `cargo xtask ci`: 393/393 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline miniSEED differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. The pinned causal-resampling fixture also regenerated byte-identically. |
+| Hosted supported-OS/coverage/sanitizer CI | E | current evidence externally blocked | Earlier run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Run `31819534681` for exact current commit `02058bac2c52173b7f1946801bd906fe0613b33c` created all 12 jobs with zero steps; GitHub annotated that recent account payments failed or the spending limit must be increased. This is an account-state block, not a code verdict. |
 | Bounded StationXML snapshot, epoch, and response-stage admission | E | pass for current seam | Exact commit `ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b`; 21/21 focused StationXML, 9/9 normalization, and 7/7 CLI cases pass. Exact snapshot/parser/decoded-response/stage/full-model lineage, numeric order, sensitivity/units, gains, poles/zeros, coefficients, FIR, decimation, and unsupported states are retained. Complete XSD conformance, raw response XML subtree segmentation, live retrieval/refresh, immutable version selection, broad response correction, and daemon integration remain insufficient. |
 | Typed waveform normalization and unknown-unit exclusion | E | pass for registered boundary | Exact commit `c13ac35a298db305156ef63579d607c003417255`; 9/9 focused normalization and 4/4 CLI cases pass. Original samples are preserved; unsupported states cannot become physical; scalar sensitivity is not response removal. |
 | Bounded component assembly and continuity | E | pass for registered boundary | Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`; 10/10 focused component, 13/13 capture, 6/6 CLI, and 350/350 full cases pass. Original normalized records are retained; deadline, identity, geometry, continuity, duplicate/late, overload, reset, and eligibility outcomes are explicit. |
 | Bounded causal digital waveform health | E | pass for registered boundary | Exact commit `2d260ab96b220991319dee2633cee871e62e61a1`; 11/11 focused health, 6/6 CLI, and 361/361 full cases pass. Original records are unchanged; flags, rails, clipping, stuck, spike, noise, reset, overload, rollback, recommendations, and unavailable states are explicit. No natural-data, external-metric, response-corrected, calibrated-weight, or operational-health claim. |
 | Bounded causal passband filter | E | pass for registered boundary | Exact commit `e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98`; 8/8 focused filter, 7/7 CLI, and 370/370 full cases pass. Pinned SciPy coefficient/output/state/magnitude/phase comparisons are within registered tolerance; zero lookahead, warmup, resets, unsupported states, capacity, rollback, and value-free provenance are explicit. No response-removal, passband-suitability, natural-data, latency/resource, or scientific-accuracy claim. |
 | Bounded causal response correction | E | pass for registered boundary | Exact commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c`; 8/8 focused correction, 7/7 CLI, and 381/381 full cases pass. Pinned SciPy coefficient/output/state/magnitude/phase comparisons are within registered tolerance; exact supported/unsupported response families, zero lookahead, warmup, resets, no fallback, capacity, rollback, and value-free lineage are explicit. Natural-record equivalence is insufficient evidence. No generic evalresp, passband-suitability, physical-accuracy, latency/resource, or downstream scientific claim. |
+| Stable causal integer resampling | E | pass for registered boundary | Exact commit `02058bac2c52173b7f1946801bd906fe0613b33c`; 10/10 focused resampling, 8/8 CLI, and 393/393 full cases pass. Pinned SciPy FIR/output/frequency comparisons are within registered tolerance; identity/integer-rate admission, exact UTC grid/count/span, zero lookahead, explicit group delay, full-history validity, reset reasons, no fallback, capacity, rollback, repeatability, and value-free lineage are explicit. Natural-record equivalence is insufficient evidence. No arbitrary-ratio, upsampling, clock-correction, passband-suitability, physical-accuracy, latency/resource, or downstream scientific claim. |
 | Official-libmseed differential boundary | E | pass with retained negative reference result | Exact public commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`; 12 admitted format/encoding cases agree exactly on compared semantics, three cases are mutually rejected, six are explicitly project-stricter, one exact reference process crashes while project preflight rejects safely, and zero outcome is unexplained. Evidence is class 5/6 only. |
 | Deterministic captured replay | E | pass | Exact commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8`; original-time, accelerated, and step modes repeat to exact canonical bytes and are reachable through `eewctl`. |
 | Registered replay faults | E | pass | All nine version-1 operations, explicit drops, immutable-input isolation, strict conflicts/ranges/targets, and repeated hashes pass class-5/6 tests. |
 | Capture-regenerating ledger verification | E | pass | Synthetic faulted and retained private capture ledgers regenerate byte-for-byte from independently verified captures; no raw payload is serialized or displayed. |
 | DP-1 complete stream identity | E | pass for exact component seam | Capture, SeedLink, decoded waveform, canonical StationXML source, exact component epochs, group snapshot/provider/endpoint, rate, response, unit, and retrieval identities are retained and cross-checked. Live metadata version/refresh and daemon continuity remain insufficient. |
-| DP-2 units and calibration | E | pass for registered typed boundary | Only supported `COUNTS` to acceleration, velocity, or displacement sensitivity chains emit scalar physical values; unknown states remain explicit. One separately typed analog response subset may emit a passband-limited corrected series and claim response removal only for that product. No general response-support or physical-accuracy claim. |
+| DP-2 units and calibration | E | pass for registered typed boundary | Only supported `COUNTS` to acceleration, velocity, or displacement sensitivity chains emit scalar physical values; unknown states remain explicit. One separately typed analog response subset may emit a passband-limited corrected series and claim response removal only for that product; supported corrected values may then be exactly integer-downsampled without changing unit or response basis. No general response-support or physical-accuracy claim. |
 | DP-3 reorder buffer | E | pass for registered component seam | Component wait is configurable, defaults to 250 ms, is rejected above 5 s, and reorders deterministically within the retained deadline. This is a configured bound, not a measured latency distribution. |
 | DP-4 gap handling | E | pass for registered component seam | Missing components expire explicitly and cannot stall unrelated groups; per-channel gaps/overlaps are exact when the next record arrives. Live provider-wide feed-staleness detection remains insufficient. |
 | DP-5 duplicate handling | E | pass for registered in-process horizon | Pending and recent capture record IDs are idempotent and counted; late finalized intervals do not reopen. Reset/restart clears bounded recent history, so persistent idempotence remains insufficient. |
 | DP-14 canonical replay | E | pass for input boundary | Canonical input-ledger version 1 binds ordered capture hashes, original and virtual clocks, configuration, actions, and fault provenance; full scientific decisions remain SC-CR-05 work. |
 | Provider latency/continuity target | R/S | insufficient evidence | One 3.5133813-second data-age observation cannot establish a distribution, continuity, or provider performance. |
-| Scientific R/S gates | R/S | not run | Signal-normalization engineering exists, but no detector, source, ground-motion, or warning scientific target has run; the correction differential result does not upgrade a scientific gate. |
+| Scientific R/S gates | R/S | not run | Signal-normalization engineering exists, but no detector, source, ground-motion, or warning scientific target has run; the synthetic correction and resampling differential results do not upgrade a scientific gate. |
 | Public-candidate C gates | C | not run | No frozen warning candidate, prospective exposure, or independent review exists. |
 
 ## Exact seam evidence
@@ -320,9 +357,13 @@ in this status or the Git repositories.
 
 ## Blockers and changed risks
 
-No external input blocks the next synthetic stable-resampling engineering
-milestone. Later
-external boundaries remain:
+No external input blocks the next synthetic orientation-transformation
+engineering milestone. Hosted CI evidence for the current lineage is
+externally blocked because GitHub refuses every job before step 1 under the
+account billing/spending-limit state. That does not block local implementation,
+but current supported-OS/coverage/sanitizer evidence cannot be claimed until
+the account state is repaired and the exact commit reruns. Later external
+boundaries remain:
 
 - provider/network-specific rights and attribution review before sharing any
   reusable waveform corpus beyond the private development boundary;
@@ -362,10 +403,15 @@ Current technical risks:
 - the 0.5-20 Hz SciPy differential configuration is a synthetic test vector,
   not a regional/instrument passband selection; CLI cutoffs and warmup have no
   defaults and no representative natural record has been compared;
-- the two maintained offline Python reference generators pin NumPy/SciPy and
+- the causal resampler supports only identity and exact integer downsampling
+  on whole-nanosecond rate grids; its 80-percent target-Nyquist cutoff and
+  16-target-sample group delay are explicit engineering choices, not regional,
+  instrument, clock-correction, interpolation, or delay-compensation policy;
+- the three maintained offline Python reference generators pin NumPy/SciPy and
   regenerate exact bytes, but no automated Python lint/type-check gate exists;
 - the `1e-9` relative sample-rate tolerance is an engineering representation
-  bound, not a calibrated clock-drift or resampling policy;
+  bound used before the resampling boundary; the resampler requires exact
+  integer rates and does not treat that tolerance as clock-drift policy;
 - the reference assembly CLI processes one bounded verified capture directory
   against one supplied snapshot; its final flush is offline completion, not a
   live deadline, and `eewd` retains no assembler state;
@@ -392,14 +438,14 @@ Current technical risks:
 - archive-derived historical replay lacks a versioned adapter and explicit
   modeled-arrival/evidence provenance;
 - canonical corpus/snapshot identity, causal health, passband, retained
-  response-stage, and narrow correction checks pass on the pinned Windows
-  target but have not been observed in hosted Linux or macOS CI for the current
-  correction commit;
+  response-stage, narrow correction, and causal-resampling checks pass on the
+  pinned Windows target but have not been observed in hosted Linux or macOS CI
+  for the current commit because every hosted job was refused before step 1;
 - replay byte-range replacement is a transport fault surrogate, not decoded
   sample clipping or saturation detection;
 - no confirmed same-region secondary provider exists;
-- release provenance and hosted evidence for the current correction
-  commit remain incomplete.
+- release provenance remains incomplete; hosted evidence for the current
+  commit is account-state blocked.
 
 ## Standing-lane health
 
@@ -408,27 +454,35 @@ Current technical risks:
   behavior pass. Replay regenerates ledgers from the same immutable bytes.
   Long-run capture/capacity/retention monitoring is not run.
 - CI/replay/evidence: exact code commit
-  `5faf60669584d40b37f36527d18ce6fd6ebf9f5c` passes every local gate with
-  381 tests, the 22-case offline miniSEED differential verifier, byte-identical
-  response-correction fixture regeneration, and 23,417
+  `02058bac2c52173b7f1946801bd906fe0613b33c` passes every local gate with
+  393 tests, the 22-case offline miniSEED differential verifier, byte-identical
+  causal-resampling fixture regeneration, and 23,417
   deterministic fuzz-smoke cases. Deterministic captured replay, the decoder
   differential corpus, typed normalization, and bounded component assembly/
   continuity, causal digital waveform health, and the bounded causal passband
-  response-stage retention, and narrow correction boundaries are complete.
+  response-stage retention, narrow correction, and stable causal-resampling
+  boundaries are complete. Public-only checkout independence also passes
+  locally. Hosted run `31819534681` has 12 zero-step jobs and the explicit
+  GitHub billing/spending-limit annotation.
 - Security/licensing: no committed credentials observed; GPL declarations and
   both dependency-policy graphs pass. External Apache-2.0 libmseed remains
   unvendored and unlinked. Plaintext transport, the retained reference crash,
   and release review remain explicit risks.
 - Documentation/schema: ADR-0027, ADR-0028, matrix, normalization, component-
-  assembly, causal-health, causal-passband, response-stage, correction, and
-  differential human/machine reports, and this status agree on the decoder,
-  replay, exact-join, typed-unit, bounded continuity/health/filter/response
-  retention/correction, response-removal, and class-5/6 claim limits.
+  assembly, causal-health, causal-passband, response-stage, correction,
+  resampling, and differential human/machine reports, and this status agree on
+  the decoder, replay, exact-join, typed-unit, bounded continuity/health/filter/
+  response retention/correction/resampling, response-removal, grid/delay, and
+  class-5/6 claim limits.
 
 ## Current evidence paths
 
 - Completion contract:
   `internal/implementation/software-completion-matrix.md`
+- Stable causal-resampling report:
+  `internal/evidence/reports/2026-08-14-causal-resampling.md`
+- Machine-readable causal-resampling evidence:
+  `internal/evidence/reports/2026-08-14-causal-resampling.json`
 - Bounded causal response-correction report:
   `internal/evidence/reports/2026-08-14-causal-response-correction.md`
 - Machine-readable causal response-correction evidence:
@@ -484,33 +538,35 @@ Current technical risks:
 
 ## Next bounded action
 
-Implement the next bounded Iteration 3 / Phase E stable causal resampling seam
-over unchanged original and separately typed derived waveform representations:
+Implement the next bounded Iteration 3 / Phase E metadata-derived orientation
+transformation over complete supported causal-resampled component windows:
 
-1. define a versioned resampling availability and output contract with exact
-   input/output rate, rational ratio, timestamp/grid anchor, phase, unit,
-   metadata epoch, response basis, and value lineage;
-2. register the smallest stable causal anti-alias/interpolation design, its
-   supported ratios, initialization, lookahead, delay/group-delay semantics,
-   warmup/validity, and independent reference before implementation; create an
-   ADR if the evidence contradicts the planned order or interface;
-3. keep original counts, scalar-sensitivity, passband-only, corrected, and
-   resampled values distinct; never treat the existing `1e-9` rate-comparison
-   tolerance as a clock-drift or resampling policy;
-4. make gap, overlap, rate/epoch/session change, clock-grid mismatch, unsupported
-   ratio, alias-risk, non-finite arithmetic, overload, rollback, reset, and
-   recovery behavior explicit and bounded; and
-5. register split-stream equivalence, impulse, constant, ramp, passband and
-   near-Nyquist sinusoids, alias rejection, exact timestamp count/span,
-   repeatability, product reachability, and an independent synthetic
-   differential comparison.
+1. define a separately typed canonical Z/N/E availability and output contract
+   retaining every input component, exact StationXML azimuth/dip and epoch,
+   unit, response/correction/resampling basis, UTC grid, group delay, validity,
+   and input/output value lineage;
+2. derive the three direction-cosine rows from admitted StationXML metadata and
+   register an explicit bounded 3-by-3 solve/inverse convention, determinant
+   and conditioning limits, geometry uncertainty, handedness, output-axis
+   sign, and numerical tolerance before implementation; write an ADR only if
+   evidence forces a durable architecture or public-behavior choice;
+3. accept only complete three-component inputs with identical station/location,
+   unit, target rate, output grid, sample count/span, response-removal state,
+   and compatible validity; do not infer orientation from channel labels and
+   never fall back to unrotated values while claiming canonical axes;
+4. make missing/duplicate axes, singular or ill-conditioned geometry,
+   inconsistent coordinates/epochs/bases/grids, non-finite arithmetic,
+   capacity/overload, rollback, reset, and recovery explicit and bounded; and
+5. register analytical identity, horizontal rotation, oblique triad,
+   permutation/sign, impulse/vector norm, near-singular rejection, validity
+   intersection, exact timestamp preservation, repeatability, product
+   reachability, and value-free serialization cases.
 
-After the bounded resampling slice, implement metadata-derived orientation
-transformation and then component coherence, station/provider aggregation,
-common-mode dependencies, and specialized OBS/DAS metadata only for selected
-supported streams. Legally usable representative natural records remain
-required before changing a scientific gate. Do not begin detector or picker
-work until the applicable Phase E normalization/station-health boundary is
-complete.
+After orientation transformation, implement component coherence,
+station/provider aggregation, common-mode dependencies, and specialized
+OBS/DAS metadata only for selected supported streams. Legally usable
+representative natural records remain required before changing a scientific
+gate. Do not begin detector or picker work until the applicable Phase E
+normalization/station-health boundary is complete.
 No desktop or other UI work begins before scientific analysis through
 intensity products exists.
