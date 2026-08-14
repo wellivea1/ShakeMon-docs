@@ -26,8 +26,13 @@ EPOS-France as the initial development path from bounded current metadata and
 waveform diagnostics while retaining Southern California `CI` through
 EarthScope as an authenticated conformance provider.
 ADR-0027 now also supplies bounded exact StationXML 1.2 snapshot admission and
-a non-overlapping channel-epoch catalog around the reviewed Rust decoder; live
-retrieval, refresh, joining, and production activation remain absent.
+a non-overlapping channel-epoch catalog around the reviewed Rust decoder.
+Exact code commit
+`d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` closes the configured
+SeedLink-to-immutable-capture seam through both product binaries with
+negotiation, bounded reconnect/resume, explicit sequence state, capture
+read-back before miniSEED admission, and live data-age reporting. Metadata
+retrieval, refresh, and waveform-epoch joining remain absent.
 Version 4 validates the exact previously rejected GEOFON body into 69 `BH?`
 rows, but GeoNet again returned HTTP 400 and the two-candidate comparison
 remains insufficient.
@@ -69,14 +74,16 @@ are not permission to begin them before Iteration 0 exits.
 
 ## Acquisition and data streams
 
-No production stream class is currently supported. The audit-only SeedLink INFO
-probe is not an acquisition adapter.
+One experimental configured SeedLink waveform-input class now reaches exact
+immutable capture and post-capture miniSEED admission. It is a single-station
+development profile, not a scientifically admitted or operationally qualified
+stream class. The older audit-only SeedLink INFO probe remains separate.
 
 | ID | Required stream or capability | State | Current evidence or remaining work |
 |---|---|---|---|
-| SC-AD-01 | SeedLink and miniSEED waveform input | partial | ADR-0027 and `eew-ingest` implement bounded byte-exact SeedLink 3/4 frame reads, station-level sequence diagnostics, strict miniSEED 2/3 waveform admission, v3 CRC/JSON, v2 blockette/time-correction checks, exact raw provenance, decoder panic containment/cross-checks, and declared-format enforcement. Network negotiation, reconnect/resume, live exact capture, provider configuration, differential libmseed evidence, and operational integration remain unimplemented. |
+| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | ADR-0027 and exact code commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` provide configured SeedLink 3/4 plaintext/TLS negotiation, bounded frame reads, in-process reconnect/resume, explicit gap/overlap/reset diagnostics, exact immutable capture and read-back before strict miniSEED 2/3 admission, provider/endpoint/session/source/sequence provenance, data age, and shared `eewctl`/`eewd` activation. Component and fault tests plus one private EPOS-France v3 frame prove the current input criterion. Differential libmseed evidence, metadata joining, process-restart resume, multi-station v3 attribution, and operational qualification remain separate work and claim limits. |
 | SC-AD-02 | StationXML metadata | partial | ADR-0027 and `eew-ingest` now preflight bounded exact StationXML 1.2 bytes, reject unsafe XML/time/geometry/response structures, panic-contain and cross-check `stationxml-rs` 0.2.4, retain snapshot/retrieval/parser provenance, classify calibration support, and index non-overlapping start-inclusive/end-exclusive channel epochs. Provider retrieval/refresh, immutable snapshot storage, waveform-to-epoch joining, XSD conformance evidence, and live operational integration remain unimplemented. |
-| SC-AD-03 | Terrestrial seismic channels | not_implemented | ADR-0026 selects configured open permanent-network `FR/HH?` channels for initial admission, but no production stream support exists yet. |
+| SC-AD-03 | Terrestrial seismic channels | not_implemented | ADR-0026 selects open permanent-network `FR/HH?` channels, and one configured `FR_ABJF:00HH?.D` development frame now reaches raw capture and strict miniSEED admission. Metadata-epoch joining, typed physical samples, component grouping, support policy, and scientific admission do not exist, so no terrestrial scientific stream is supported yet. |
 | SC-AD-04 | Strong-motion channels | not_implemented | Current `FR/HN?` and `RA/HN?` metadata plus bounded live `CI/HN?` establish development candidates. The generic StationXML boundary can explicitly classify units/response support, but no selected strong-motion stream is configured, joined, normalized, or scientifically admitted. |
 | SC-AD-05 | Borehole channels where available | not_implemented | Region-dependent. |
 | SC-AD-06 | Ocean-bottom observations where available | not_implemented | Region-dependent specialized metadata and common-mode model required. |
@@ -85,7 +92,7 @@ probe is not an acquisition adapter.
 | SC-AD-09 | External picks and amplitudes | not_implemented | Language-neutral observation schema and provenance policy required. |
 | SC-AD-10 | Official/agency event products | not_implemented | Must remain distinct from experimental identity and products. |
 | SC-AD-11 | Source-based/direct observed-motion products | not_implemented | Iterations 8-10. |
-| SC-AD-12 | Health, latency, timing, and quality observations | partial | Local groundwork health plus explicit sequence dispositions, miniSEED timing flags/quality, applied v2 correction, and expected-next-sample time exist at the parser boundary. Station/provider continuity, data-age state, clock relation, and live metrics remain unimplemented. |
+| SC-AD-12 | Health, latency, timing, and quality observations | partial | Structured acquisition events now expose connection attempts, transport failures, reconnects, captured/skipped-overlap counts, sequence gap/overlap/reset dispositions, receipt UTC/monotonic clocks, post-capture data age, miniSEED timing quality/flags, v2 correction, and expected-next-sample time. The one live proof observed 3.5133813 s data age with timing quality 100, but no long-run station/provider continuity, clock-relation model, export, aggregation, or alerting exists. |
 | SC-AD-13 | Deterministic historical and captured replay input | not_implemented | Iteration 1 ledger/replay. |
 | SC-AD-14 | Per-stream support level, admission, metrics, provenance, legal status, fixtures, failures, assumptions | not_implemented | Must be delivered with each selected stream; no placeholder support claim. |
 
@@ -93,7 +100,7 @@ probe is not an acquisition adapter.
 
 | ID | Criterion | State | Current evidence or remaining work |
 |---|---|---|---|
-| SC-CR-01 | Capture exact live records with receipt/session provenance | partial | Exact opaque records and provenance can be stored synthetically; ADR-0026 supplies an open development path, but no production live adapter has captured an exact received frame. |
+| SC-CR-01 | Capture exact live records with receipt/session provenance | implemented | Exact code commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` captured one 520-byte EPOS-France SeedLink v3 frame through the production `eewctl` path before miniSEED trust, retained UTC and monotonic receipt time plus provider/endpoint/physical-peer/session/source/sequence identity, finalized immutable envelope/chunk/manifest hashes, read the record back before acknowledgement, and independently re-verified the same bytes and hashes with `eewctl provider verify`. Synthetic failure tests cover malformed framing, reconnect duplicate suppression, reset-to-zero, backpressure, read-back failure, and retention denial. Evidence is component-only and does not qualify continuity or operations. |
 | SC-CR-02 | Immutable integrity-checked finalized capture | implemented | Atomic no-clobber finalization, hashes, manifests, read-back, corruption and incomplete-write tests. |
 | SC-CR-03 | Original-time, accelerated, and step replay | not_implemented | Iteration 1. |
 | SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | partial | Storage, corruption, duplicate, channel, and shutdown faults exist; replay fault engine does not. |
@@ -101,7 +108,7 @@ probe is not an acquisition adapter.
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Requires numerical/scientific outputs. |
 | SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | No alert or ledger. |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Requires lineage and evidence stores. |
-| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | `eew.raw-capture-feasibility-plan/1` defines eleven hard go/no-go gates and bounded registration/result requirements. Every live gate is currently `no_go`; no provider contact or Iteration 0.5 authorization occurred. |
+| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | `eew.raw-capture-feasibility-plan/1` defines eleven hard go/no-go gates. An explicitly enabled, operator-asserted permitted private-retention profile now passes configuration entry, bounded one-frame stop, exact capture/read-back, provenance, queue backpressure, and basic clock/security behavior. The plaintext EPOS-France proof is not a campaign: retention-volume, capacity/disk alarms, long-run clock/continuity, excluded-exposure accounting, incident response, and scheduled stop gates remain unexecuted or insufficient. |
 
 ## Waveform normalization and station health
 
@@ -171,8 +178,8 @@ would violate the canonical build order.
 
 | ID | Criterion | State | Current evidence or remaining work |
 |---|---|---|---|
-| SC-RS-01 | Critical health, latency, data-age, queue, failure, and version metrics | partial | Structured local health exists; provider/station/model/client metrics do not. |
-| SC-RS-02 | Model divergence and stream-quality shift observability | not_implemented | No models or live streams. |
+| SC-RS-01 | Critical health, latency, data-age, queue, failure, and version metrics | partial | Structured local and acquisition health now includes provider/endpoint/session identity, connection/reconnect/failure counters, sequence dispositions, bounded-queue rejection, receipt clocks, and per-record post-capture data age. Durable metric export, aggregation, station/model/client dashboards, SLOs, and paging do not exist. |
+| SC-RS-02 | Model divergence and stream-quality shift observability | not_implemented | No scientific models, quality baseline, shift detector, or divergence consumer exists; a one-frame live input observation is not a baseline. |
 | SC-RS-03 | Server/gateway/client/disk/GPU/network failure tests | partial | Disk/storage and local channel failures plus deterministic DNS/connect/deadline, generated-CA TLS, plaintext, certificate, HTTP framing, HTTP policy, cookie-name, strict temporary-output, registration-window, evidence-tamper, unregistered-output, and dirty-worktree faults exist for audit-only tooling. Consumed live versions 2-4 demonstrate append-only fail-closed HTTP/parser evidence and zero retries. Versions 3 and 4 prove candidate isolation after GeoNet HTTP 400; version 4 continues through all four GEOFON requests, validates 138 rows, handles two 204 responses, durably reads back the result, and retains no raw body. ADR-0018's France documentation fixture proves exact body routing and value-free cookie evidence; its one registered official-page request then passed with one connection, zero retry, no provider endpoint access, strict read-back, and exact cleanup. ADR-0019 adds first-address-only/peer-match, DNS/connect/read/total-timeout, malformed/incomplete/oversized greeting, strict failure-record, storage, corruption, and no-retry coverage. Its one identity execution consumed one DNS/address/connection/write, returned two bounded SeedLink 3.1 lines, sent no INFO/data command, retried nothing, and retained no raw bytes or addresses. ADR-0020 adds empty/truncated/overbound, bad-signature/filler/marker, missing-final, and trailing-after-final failure coverage for strict offline legacy INFO frames. ADR-0021 adds every inner identity/time/blockette/count/text/padding fault plus error-channel, sequence/timestamp disagreement, and short-continuation coverage. ADR-0023 adds injected DNS/connect/peer/partial-read/partial-write/phase-timeout/closure/allocation/reservation/finalization/schema/hash/retention/expiry/dirty-worktree faults, exact final-frame stop, and no-retry/no-retention validation for the composed transport. Its sole registered live attempt matched the greeting, wrote INFO once, received exactly 512 valid continued frames without a final marker, stopped with typed `missing_final_frame`, retried nothing, retained no provider content or parser summary, and cleaned its temporary output. ADR-0024's offline exact-source review classifies that as an insufficient registered ceiling for the producer's unpaginated full listing, rejects retry and arbitrary cap escalation, and authorizes no endpoint. Production provider, gateway, GPU, and client components do not exist. |
 | SC-RS-04 | No committed secrets | implemented | Examples contain no credentials; local env/capture paths are ignored. |
 | SC-RS-05 | Signed configuration/model artifacts | not_implemented | Requires schema, keys, and ownership decision. |
@@ -357,9 +364,16 @@ sources; an authenticated EarthScope SeedLink 4 `CI/HN?` selection also
 succeeded and remains the cross-provider conformance path. No raw waveform byte
 was retained, the samples are non-simultaneous component diagnostics, no
 same-region secondary is confirmed, and no general latency, continuity,
-provider, capture, scientific, or operational qualification follows. Phase C
-now has class-6 bounded SeedLink/miniSEED and StationXML admission boundaries,
-but configured live transport, exact capture integration, metadata retrieval/
-refresh and waveform-epoch joining, and the complete production acquisition
-path remain unimplemented.
+provider, capture, scientific, or operational qualification follows from those
+earlier diagnostics. Phase C now has class-6 bounded SeedLink/miniSEED and
+StationXML admission boundaries plus a configured production
+acquisition-to-capture path at exact commit
+`d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`. One private, explicitly
+enabled EPOS-France v3 proof captured and independently re-verified one exact
+520-byte frame with full receipt/session/source/sequence provenance before
+miniSEED admission. This is a component-only seam proof: metadata retrieval/
+refresh and waveform-epoch joining, multi-station profiles, restart-persistent
+resume, long-run continuity, public corpus rights, and operational
+qualification remain absent. Iteration 1 deterministic captured replay is the
+next dependency-ordered milestone.
 No scientific stage may be inferred from this matrix.

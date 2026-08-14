@@ -6,216 +6,225 @@ Terminal status: **Checkpoint — continuation required**
 
 ## Current iteration and bounded milestone
 
-- Iteration: 0 — charter, legal/data reality, region/provider decision, and
-  architecture foundations.
-- Milestone: Phase C bounded SeedLink 3/4, strict miniSEED 2/3, and bounded
-  StationXML 1.2 channel-epoch admission are complete; configured production
-  transport and exact-capture integration are the next bounded slice.
-- Initial orientation point: clean `main` at
-  `6a229fbab8d82bbe951b4d3a33ca46757d3c5f5a`, with no remote or tags.
-- Repository: private `https://github.com/wellivea1/seismic-code`; local `main`
-  tracks `origin/main` and the complete pre-existing history is pushed.
-- Product tracking: milestone `v0.1 Experimental Software Complete` with six
-  dependency-ordered issues; it does not represent operational qualification.
+- Iteration: 1 — deterministic captured replay and canonical evidence order.
+- Completed bounded milestone: configured SeedLink-to-immutable-capture seam at
+  exact public-code commit
+  `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`, pushed to
+  `origin/main`.
+- Active bounded milestone: read released immutable capture formats without
+  rewriting them; define deterministic ordering; implement original-time,
+  accelerated, and step replay; then add registered replay fault injection.
+- Repository: private
+  `https://github.com/wellivea1/seismic-code`; local public-code `main`
+  tracks `origin/main`.
 - Toolchain: pinned Rust 1.97.0 on `x86_64-pc-windows-msvc`.
+- Release stage: R0 experimental/offline research. No warning or automated
+  protective-action capability exists.
 - Owner/operator: GitHub owner `wellivea1`; no public alert operator or
   life-safety authority exists.
 
 ## Authoritative software-completion state
 
-Run `cargo xtask completion-status --json`. The command reads
-`internal/implementation/software-completion-matrix.md`, validates its schema,
-row count, identifiers, unique rows, exact states, and qualification flag, then
-exits nonzero until every required software row is implemented.
+`cargo xtask completion-status --json` was run after the matrix update. It
+validated the schema, 97 exact rows, identifiers, states, and qualification
+flag. It exited 1 by design because software remains incomplete.
 
-Observed current result:
+Observed result:
 
 - 97 total rows; 96 required and one superseded;
-- 16 implemented;
-- 15 partial;
+- 18 implemented;
+- 13 partial;
 - 65 not implemented;
-- zero software rows classified externally blocked;
+- zero externally blocked;
 - zero invalid or stale contract entries;
 - `software_complete = false`;
 - `operationally_qualified = false`.
 
 Operational qualification remains a separate prospective, independent-review,
 legal, governance, and operational program. It cannot be inferred from
-software completion or synthetic evidence.
+software completion, component evidence, or a bounded live seam proof.
 
 ## Implemented capability and claim boundary
 
-Implemented product groundwork:
+Implemented product groundwork now includes:
 
 - a Rust modular-monolith workspace with unsafe code forbidden;
-- typed provider, endpoint, session, stream-source, sequence, UTC, monotonic,
-  evidence-class, and content-hash domain values;
+- typed provider, logical endpoint, physical peer, session, stream source,
+  sequence, UTC, monotonic, evidence-class, and content-hash values;
 - version-1 immutable opaque transport envelopes and manifests with bounded
-  sizes, no-clobber finalization, hashes, read-back, and failure tests;
+  sizes, no-clobber finalization, hashes, read-back, and preserved readers;
 - a bounded asynchronous capture pipeline with explicit backpressure,
-  shutdown draining, and structured local health;
-- `eewctl` configuration, diagnostics, deterministic fixture capture, and
-  verification;
-- a provider-disabled `eewd` background process with dry-run behavior;
+  shutdown draining, and fail-closed storage acknowledgement;
+- a shared configured SeedLink production runtime used by both `eewctl` and
+  `eewd`;
+- disabled-provider and daemon dry-run no-connect behavior;
+- SeedLink 3/4 plaintext/TLS negotiation, bounded reads, in-process
+  reconnect/resume, finite reconnect schedules, and explicit gap, overlap,
+  reset, and v3-wrap sequence state;
+- exact frame capture and read-back before strict miniSEED 2/3 admission;
+- per-record post-capture data age and structured acquisition events;
+- `eewctl provider capture --frames N` and independent
+  `eewctl provider verify` without raw-byte display;
+- bounded exact StationXML 1.2 preflight and channel-epoch admission;
 - deterministic audit-only HTTP/SeedLink/FDSN parsers and transports.
-- a pure-Rust `eew-ingest` boundary with byte-exact bounded SeedLink 3/4
-  frames, explicit station sequence diagnostics, and strict provenance-bearing
-  miniSEED 2/3 waveform admission;
-- bounded exact StationXML 1.2 preflight and panic-contained decoding with
-  retrieval/parser provenance, response support classification, canonical FDSN
-  channel identities, and non-overlapping start-inclusive/end-exclusive epochs.
 
-Audit tooling and the parser/admission boundaries are supporting components,
-not a production acquisition path. The repository still has no configured/live
-waveform or metadata adapter, metadata refresh/storage/waveform join, canonical
-replay/decision ledger, waveform normalization, detector, picker, associator, locator,
-magnitude estimator, ground-motion product, alert policy, signed distribution
-protocol, desktop client, installer, or warning capability.
+The earlier orphaned-ingestion finding is closed: `eew-ingest` is now
+reachable through both product binaries via `eew-core::acquisition`. One
+private EPOS-France v3 frame crossed the production CLI path, was finalized and
+read back before decode trust, and was independently re-verified with the same
+record, chunk, payload, and manifest hashes.
 
-**`eew-ingest` is not reachable from any product binary.** The independent
-review of 2026-08-14 established that the crate holding every seismic capability
-has exactly one workspace consumer — `xtask`, for a fuzz target. `apps/eewd`
-depends on `eew-capture` and `eew-core`; `apps/eewctl` depends on `eew-core`.
-Neither references `eew-ingest`, and `apps/eewd/src/main.rs:91` still starts the
-synthetic `GroundworkPipeline`. Phase C has therefore produced a horizontal
-slice: an ingestion library and a capture pipeline that both exist and have
-never been connected. This is a wiring gap rather than a defect in either half,
-but it blocks `SC-CR-01` and every phase after C.
+The repository still has no production metadata retrieval/refresh/storage or
+waveform-to-epoch join, typed physical waveform normalization,
+three-component/health processing, canonical replay or decision ledger,
+detector, picker, associator, locator, magnitude estimator, ground-motion
+product, alert policy, signed distribution protocol, desktop client,
+installer, or warning capability.
 
-Release stage remains R0 experimental/offline research. Automated protective
-action is disabled by absence and by policy. Official native alerts remain the
-primary alert source.
+The one live observation is component-only evidence. It is not a provider
+latency/continuity benchmark, prospective operation, scientific result, public
+corpus authorization, or operational qualification. Official native alerts
+remain primary.
 
 ## Current gate verdicts
 
 | Gate | Class | Verdict | Evidence or reason |
 |---|---|---|---|
-| Completion-contract parser | E | pass | Five focused Rust tests cover incomplete, complete-but-unqualified, external-only, stale-state, and deleted-row cases. |
-| Completion contract | E | fail | Authoritative command reports 15 partial and 65 unimplemented required rows. |
-| Complete local repository gate | E | pass | Last full `cargo xtask ci` at the committed tree: 278/278 nextest cases, one compile-fail doctest, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic corpus files, spelling, Actions lint, and TOML formatting. The working tree now runs 300/300 nextest cases including the untracked transport work; the full aggregate has not been re-executed against it. |
-| Hosted supported-OS/coverage/sanitizer CI | E | pass | Exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b` passed run `31762918019`: Linux, Windows, and macOS tests; coverage; dependency policy; repository and Rust lint; and all five sanitizer jobs. |
-| GPL project-license consistency | E | pass | Root `LICENSE` is 35,149 bytes with SHA-256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`; all seven workspace packages declare `GPL-3.0-only`. |
-| Bounded SeedLink framing and miniSEED admission | E | pass | Class-6 synthetic evidence: 23 focused tests, 512 arbitrary-byte cases, warning-denied Clippy, exact v3/v4 framing, declared-format enforcement, strict v2/v3 admission, panic containment, and complete repository gate. No live adapter or provider claim. |
-| Bounded StationXML snapshot and epoch admission | E | pass | Class-6 synthetic evidence: 18 focused StationXML tests, 512 arbitrary-byte cases, six-seed/1,498-case fuzz smoke, strict root/time/resource/geometry/response checks, panic containment/count cross-checks, and non-overlapping epoch lookup. No full-XSD, live-retrieval, or provider claim. |
-| DP-1 complete stream identity | E | insufficient evidence | Synthetic identity/capture types exist; no production packet and metadata-epoch path exists. |
-| DP-5 duplicate handling | E | insufficient evidence | Capture duplicate behavior is tested; no packet/sample normalization path exists. |
-| DP-14 canonical replay | E | insufficient evidence | Fixtures are deterministic; no canonical decision ledger or replay engine exists. |
-| Phase B development-region selection | E | pass | Bounded current metadata and short waveform observations support metropolitan France with direct EPOS-France as the initial experimental development path; evidence class 6, with no general latency or qualification claim. |
-| Provider latency/continuity target | R/S | insufficient evidence | Two short non-simultaneous record-summary samples cannot establish general latency, continuity, or provider performance. |
+| Completion-contract parser | E | pass | Exact schema and 97-row contract validate with zero invalid/stale entries. |
+| Completion contract | E | fail | The authoritative command reports 13 partial and 65 unimplemented required rows; its exit 1 is expected. |
+| Configured SeedLink waveform input | E | pass | Exact commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`; shared CLI/daemon runtime, deterministic negotiation/reconnect/sequence/failure tests, and one bounded live v3 proof. |
+| Exact live capture with receipt/session provenance | E | pass | One 520-byte frame was finalized and read back before miniSEED trust, then independently re-verified byte-for-byte and hash-for-hash. |
+| Raw-retention configuration | E | pass for current seam | Enabled live acquisition rejects absent explicit permission or printable basis; disabled and dry-run configurations do not connect. Campaign retention/capacity gates remain incomplete. |
+| Bounded backpressure and storage acknowledgement | E | pass | Deterministic queue-saturation and read-back-failure tests are fail-closed and accepted work drains. |
+| Complete local repository gate | E | pass | Final exact tree passed `cargo xtask ci`: 309/309 nextest cases, zero skipped, one compile-fail doctest, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
+| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the new seam is pending. |
+| Bounded StationXML snapshot and epoch admission | E | pass | Class-6 synthetic boundary evidence; complete XSD, live retrieval, and waveform join remain insufficient. |
+| DP-1 complete stream identity | E | insufficient evidence | Transport and waveform identity are complete for the current capture; no metadata-epoch join or physical sample identity exists. |
+| DP-5 duplicate handling | E | insufficient evidence for samples | Reconnect overlap frames are explicitly reported and skipped; packet/sample normalization and duplicate policy do not exist. |
+| DP-14 canonical replay | E | insufficient evidence | Released capture readers and deterministic fixtures exist; replay engine and canonical ledger do not. |
+| Provider latency/continuity target | R/S | insufficient evidence | One 3.5133813-second data-age observation cannot establish a distribution, continuity, or provider performance. |
 | Scientific R/S gates | R/S | not run | No scientific processing exists. |
 | Public-candidate C gates | C | not run | No frozen warning candidate, prospective exposure, or independent review exists. |
 
-Evidence class for the Phase A tests and the current parser/admission milestones
-is class 6 (component tests and analytical reasoning). It makes no latency,
-accuracy, reliability, compatibility, continuity, or provider claim.
+## Exact seam evidence
+
+The bounded live proof used:
+
+- provider `epos-france`;
+- logical endpoint
+  `seedlink3+plaintext://rtserve.resif.fr:18000`;
+- physical peer `129.88.201.40:18000`;
+- subscription `SEEDLINK:FR_ABJF:00HH?.D`;
+- session `seedlink-18936-1786689878547653000-1`;
+- sequence `4344776`;
+- receipt UTC `1786689881913381300` ns;
+- receipt monotonic `3365822700` ns;
+- exact payload length 520 bytes;
+- record ID
+  `ca5320fc659951615460899a0a186dfe7ce40d641ff427490938678e104605d3`;
+- chunk ID
+  `a8228f836112d4eadadf37c718b59388518240bedd174654ccd3d8bfafdaac61`;
+- payload SHA-256
+  `c93219ba0befb907697f255b4662d579349eb30761d277cafe2029ac21e73a1b`;
+- manifest SHA-256
+  `4de7d04545460be5466bb0ccd1fe9b63f68e288245d740151c6616f48fa8c98c`;
+- admitted stream `FDSN:FR_ABJF_00_H_H_Z`;
+- data age 3,513,381,300 ns and timing quality 100;
+- one connection, zero transport failures, reconnects, overlaps, gaps, or
+  resets; stop reason `frame_limit`.
+
+The private capture remains outside both repositories at
+`C:\Users\Guardian\AppData\Local\Temp\eew-seam-proof-20260814-001`.
+The temporary live configuration was deleted. No provider raw byte is recorded
+in this status or the Git repositories.
 
 ## Blockers and changed risks
 
-No external input blocks the next software milestone. The following inputs
-remain external boundaries for later activation or qualification:
+No external input blocks deterministic replay. Later external boundaries
+remain:
 
 - provider/network-specific rights and attribution review before sharing any
   reusable waveform corpus beyond the private development boundary;
 - authorship/employer clearance, complete notices/SBOM, security review, and
-  qualified legal approval for any public source export;
-- operator entity, funding, support, liability allocation, signing keys, and
-  deployment accounts for public or signed service activation;
-- representative hardware/facilities for measured resource, audio, sleep/wake,
-  GPU, and protective-action qualification;
+  qualified legal approval for public source export;
+- an operator entity, funding, support, liability allocation, signing keys,
+  and deployment accounts for public or signed activation;
+- representative hardware/facilities for measured resource, audio,
+  sleep/wake, GPU, and protective-action qualification;
 - elapsed prospective exposure, independent review, and safety/governance
   approval for operational qualification.
 
-The earlier one-use audit registrations and results remain immutable historical
-evidence. The current operator request supplies standing authorization for
-controlled, legally accessible public-provider metadata probes within documented
-rate, retention, credential, and safety bounds; it does not grant waveform
-redistribution rights or authorize public warning operation.
+Current technical risks:
 
-Metropolitan France with direct EPOS-France SeedLink is now the selected first
-development path. Southern California `CI` through authenticated EarthScope
-SeedLink remains the serious alternative and conformance provider, not a France
-failover. No same-region secondary has been confirmed. EPOS-France's documented
-open-data policy supplies a development capture basis with attribution, but the
-primary SeedLink transport is plaintext and reusable public corpora remain a
-separate rights/provenance decision.
-
-Primary current risks are the unintegrated `eew-ingest` crate described above,
-the accumulated effort imbalance (29,088 lines of `provider_audit` against
-12,077 lines of production crates and 23,161 lines of internal prose), silent
-misinterpretation risk from pre-1.0 format dependencies
-(`seedlink-rs-protocol` 0.4.0, `miniseed-rs` 0.2.1, `stationxml-rs` 0.2.4)
-whose containment cannot detect a structurally valid but wrong decode,
-missing production transport/capture and scientific
-paths, plaintext primary transport, no confirmed same-region failover,
-unmeasured long-run continuity/clock/workload behavior, absent metadata
-retrieval/refresh/storage and waveform-epoch joining, no complete StationXML XSD
-conformance result, no official-libmseed differential corpus result, recent Rust
-decoder maturity, and incomplete release provenance. GPL selection itself is
-settled by ADR-0010 and is not an open design question.
+- the selected SeedLink 3 transport is plaintext and has no server
+  authentication;
+- resume state survives reconnects only within one process and is not durable
+  across daemon restart;
+- the current profile is single-station so SeedLink v3 source attribution is
+  unambiguous before decode;
+- repeated/reordered overlap frames are explicitly reported and skipped rather
+  than finalized twice;
+- a malformed frame rejected at the framing boundary is not an accepted raw
+  record;
+- one live frame supplies no long-run continuity, capacity, clock, outage, or
+  excluded-exposure evidence;
+- metadata retrieval/refresh/storage and waveform-epoch joining are absent;
+- pre-1.0 seismic decoders remain a structurally-valid-but-wrong interpretation
+  risk; complete StationXML XSD and libmseed differential evidence are absent;
+- no confirmed same-region secondary provider exists;
+- release provenance and hosted evidence for the new seam remain incomplete.
 
 ## Standing-lane health
 
-- Capture/integrity: synthetic immutable capture and byte-exact bounded frame
-  parsing pass component tests; a selected open development data path now
-  exists, but no production live adapter or exact received-frame persistence
-  integration exists yet.
-- CI/replay/evidence: the complete local gate passes with 278 tests and 23,417
-  deterministic fuzz-smoke cases over 95 synthetic corpus files; hosted run
-  `31762918019` remains the latest supported-OS/coverage/dependency/lint/five-
-  sanitizer evidence for the earlier Phase A commit. Hosted evidence for the
-  new ingestion crate and canonical replay remain pending/unimplemented.
+- Capture/integrity: exact configured live capture, finalized read-back,
+  independent verification, bounded backpressure, and disabled fail-closed
+  behavior pass. Long-run capture/capacity/retention monitoring is not run.
+- CI/replay/evidence: exact code commit
+  `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` passes every local gate with
+  309 tests and 23,417 deterministic fuzz-smoke cases. Canonical captured
+  replay is the active milestone.
 - Security/licensing: no committed credentials observed; GPL declarations and
-  both dependency-policy graphs pass with reviewed Apache-2.0
-  `stationxml-rs` 0.2.4; release review remains open.
-- Documentation/schema: current plan, matrix, README, and status now agree that
-  bounded milestones continue and that the product is far from complete.
+  both dependency-policy graphs pass. Plaintext transport and release review
+  remain explicit risks.
+- Documentation/schema: matrix, human report, machine report, and this status
+  agree on the two completed rows and the component-only claim boundary.
 
 ## Current evidence paths
 
 - Completion contract:
   `internal/implementation/software-completion-matrix.md`
-- Phase A orientation report:
-  `internal/evidence/reports/2026-08-13-repository-reorientation.md`
-- Machine-readable orientation evidence:
-  `internal/evidence/reports/2026-08-13-repository-reorientation.json`
-- Latest France FDSN implementation evidence:
-  `internal/evidence/reports/2026-08-13-france-fdsn-station-metadata-implementation.md`
-- GPL evidence:
-  `internal/evidence/reports/2026-08-13-gplv3-adoption.md`
-- Phase B selection report:
-  `internal/evidence/reports/2026-08-13-current-region-provider-selection.md`
-- Phase B machine record:
-  `internal/evidence/reports/2026-08-13-current-region-provider-selection.json`
+- SeedLink capture-seam report:
+  `internal/evidence/reports/2026-08-14-seedlink-capture-seam.md`
+- Machine-readable capture-seam evidence:
+  `internal/evidence/reports/2026-08-14-seedlink-capture-seam.json`
 - Initial-region decision:
   `internal/decisions/0026-initial-region-and-provider.md`
 - Production seismic standards decision:
   `internal/decisions/0027-production-seismic-standards-boundary.md`
-- SeedLink/miniSEED admission report:
-  `internal/evidence/reports/2026-08-13-seedlink-miniseed-admission.md`
-- Machine-readable SeedLink/miniSEED evidence:
-  `internal/evidence/reports/2026-08-13-seedlink-miniseed-admission.json`
-- StationXML admission report:
-  `internal/evidence/reports/2026-08-14-stationxml-admission.md`
-- Machine-readable StationXML evidence:
-  `internal/evidence/reports/2026-08-14-stationxml-admission.json`
 - Independent implementation review:
   `internal/evidence/reports/2026-08-14-independent-implementation-review.md`
-- Machine-readable review record:
-  `internal/evidence/reports/2026-08-14-independent-implementation-review.json`
+- SeedLink/miniSEED admission report:
+  `internal/evidence/reports/2026-08-13-seedlink-miniseed-admission.md`
+- StationXML admission report:
+  `internal/evidence/reports/2026-08-14-stationxml-admission.md`
+- Phase B selection report:
+  `internal/evidence/reports/2026-08-13-current-region-provider-selection.md`
+- GPL evidence:
+  `internal/evidence/reports/2026-08-13-gplv3-adoption.md`
 
 ## Next bounded action
 
-Commit the untracked `crates/eew-ingest/src/transport/` work so the seam is
-built on a gated tree, then **close the ingest-to-capture seam**: make
-`eew-ingest` reachable from `eewctl` and `eewd`, and persist received SeedLink
-frames through the existing immutable capture path with provider, session, and
-sequence provenance threaded end to end.
+Implement deterministic captured replay in dependency order:
 
-Both halves already exist. This milestone is wiring, provenance threading, and
-failure behavior — not new subsystem design. It is the smallest change that
-converts Phase C from a horizontal slice into a vertical one and unblocks
-`SC-CR-01`.
+1. enumerate and verify released immutable capture manifests/envelopes;
+2. define a stable total order with explicit tie-breakers and provenance;
+3. deliver original-time, accelerated, and operator-stepped pacing without
+   wall-clock ambiguity;
+4. add bounded registered delay, reorder, duplicate, loss, corruption, clock,
+   clipping, outage, and concurrency fault plans with deterministic seeds;
+5. emit machine-readable replay evidence and a human report, update SC-AD-13,
+   SC-CR-03, and SC-CR-04 honestly, then continue to the next unblocked matrix
+   item.
 
-Only after that seam holds: metadata retrieval/refresh and waveform-epoch
-joining, without claiming full XSD conformance. Keep live raw retention disabled
-until explicit permitted retention configuration.
+Do not begin scientific processing until the replay/evidence milestone is
+gated and committed.

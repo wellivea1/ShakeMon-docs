@@ -1,0 +1,224 @@
+{
+  "schema_version": "eew.seedlink-capture-seam-evidence/1",
+  "observed_at_utc": "2026-08-14T06:44:41.913381300Z",
+  "local_report_date": "2026-08-14",
+  "evidence_class": 6,
+  "evidence_label": "component tests and analytical reasoning augmented by one bounded live engineering observation; not prospective, provider-performance, scientific, or operational evidence",
+  "code_commit": "d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8",
+  "decisions": [
+    "internal/decisions/0026-initial-region-and-provider.md",
+    "internal/decisions/0027-production-seismic-standards-boundary.md"
+  ],
+  "environment": {
+    "operating_system": "Windows",
+    "target": "x86_64-pc-windows-msvc",
+    "rust": "1.97.0",
+    "cpu": "not recorded",
+    "ram": "not recorded",
+    "storage": "not recorded",
+    "performance_gate_evaluated": false
+  },
+  "configuration": {
+    "temporary_configuration_deleted": true,
+    "stable_configuration_hash_recorded": false,
+    "provider_enabled": true,
+    "live_raw_retention_permitted": true,
+    "retention_basis_present": true,
+    "retention_basis_interpretation": "operator-asserted private development retention under ADR-0026; no redistribution claim",
+    "provider_id": "epos-france",
+    "host": "rtserve.resif.fr",
+    "port": 18000,
+    "protocol": "seedlink3",
+    "security": "plaintext",
+    "network": "FR",
+    "station": "ABJF",
+    "selector": "00HH?.D",
+    "configured_source_identity": "SEEDLINK:FR_ABJF:00HH?.D",
+    "frame_limit": 1,
+    "queue_capacity": 1,
+    "reconnect_attempt_limit": 1,
+    "capture_max_payload_bytes": 2097152
+  },
+  "retention": {
+    "credentials_used": false,
+    "raw_provider_bytes_committed_to_code_repository": false,
+    "raw_provider_bytes_committed_to_internal_repository": false,
+    "raw_payload_displayed_by_verifier": false,
+    "private_capture_path": "C:\\Users\\Guardian\\AppData\\Local\\Temp\\eew-seam-proof-20260814-001",
+    "redistribution_authorized_or_claimed": false
+  },
+  "live_proof": {
+    "provider_id": "epos-france",
+    "logical_endpoint_id": "seedlink3+plaintext://rtserve.resif.fr:18000",
+    "physical_peer": "129.88.201.40:18000",
+    "server_protocol": "SeedLink 3.1",
+    "server_organization": "Epos-France Ring Server | https://seismology.epos-france.fr | sismo-help@resif.fr",
+    "session_id": "seedlink-18936-1786689878547653000-1",
+    "station_sequence": 4344776,
+    "receipt_utc_nanoseconds": 1786689881913381300,
+    "receipt_monotonic_nanoseconds": 3365822700,
+    "payload_bytes": 520,
+    "record_id": "ca5320fc659951615460899a0a186dfe7ce40d641ff427490938678e104605d3",
+    "chunk_id": "a8228f836112d4eadadf37c718b59388518240bedd174654ccd3d8bfafdaac61",
+    "payload_sha256": "c93219ba0befb907697f255b4662d579349eb30761d277cafe2029ac21e73a1b",
+    "manifest_sha256": "4de7d04545460be5466bb0ccd1fe9b63f68e288245d740151c6616f48fa8c98c",
+    "admitted_stream_identity": "FDSN:FR_ABJF_00_H_H_Z",
+    "data_age_nanoseconds": 3513381300,
+    "timing_quality": 100,
+    "connections": 1,
+    "transport_failures": 0,
+    "reconnects": 0,
+    "overlaps": 0,
+    "gaps": 0,
+    "resets": 0,
+    "termination": "frame_limit",
+    "capture_read_back_before_admission": true,
+    "independent_verification": {
+      "command": "cargo run -p eewctl -- --config target/live-proof.toml --json provider verify",
+      "verdict": "pass",
+      "exact_payload_bytes_verified": true,
+      "same_record_id": true,
+      "same_chunk_id": true,
+      "same_payload_sha256": true,
+      "same_manifest_sha256": true
+    }
+  },
+  "precommit_gates": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo nextest run --workspace --all-features",
+      "verdict": "pass",
+      "passed": 309,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "complete_repository_gate": {
+    "command": "cargo xtask ci",
+    "verdict": "pass",
+    "nextest_passed": 309,
+    "nextest_failed": 0,
+    "nextest_skipped": 0,
+    "compile_fail_doctests_passed": 1,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "fuzz_corpus_files": 95,
+    "formatting": "pass",
+    "warning_denied_check_lint_docs": "pass",
+    "root_and_fuzz_dependency_policy": "pass",
+    "spelling": "pass",
+    "actionlint": "pass",
+    "toml_formatting": "pass",
+    "known_non_failing_warnings": [
+      "cargo-deny duplicate dependency warnings",
+      "cargo-deny unmatched exception warnings"
+    ]
+  },
+  "failure_evidence": [
+    "clean provider disconnect",
+    "finite reconnect exhaustion",
+    "malformed SeedLink header returns typed failure",
+    "repeated sequence on reconnect is explicitly skipped",
+    "next sequence after reconnect is captured once",
+    "sequence reset to zero is captured with explicit reset disposition",
+    "SeedLink v3 maximum-to-zero wrap is explicit",
+    "bounded queue saturation returns explicit backpressure",
+    "accepted queue work drains on shutdown",
+    "finalized capture read-back failure prevents acknowledgement",
+    "disabled provider and dry-run perform no connection",
+    "enabled live provider without retention permission and basis is rejected"
+  ],
+  "gate_verdicts": [
+    {
+      "gate": "SC-AD-01",
+      "class": "E",
+      "verdict": "pass",
+      "completion_state": "implemented"
+    },
+    {
+      "gate": "SC-CR-01",
+      "class": "E",
+      "verdict": "pass",
+      "completion_state": "implemented"
+    },
+    {
+      "gate": "SC-AD-12",
+      "class": "E/R/S",
+      "verdict": "insufficient_evidence",
+      "completion_state": "partial",
+      "reason": "live data age and structured events exist, but long-run continuity, clock relation, export, and aggregation do not"
+    },
+    {
+      "gate": "SC-CR-09",
+      "class": "E",
+      "verdict": "insufficient_evidence",
+      "completion_state": "partial",
+      "reason": "bounded seam gates pass, but retention-volume, capacity/disk, long-run clock/continuity, excluded-exposure, incident, and scheduled-stop evidence is absent"
+    },
+    {
+      "gate": "provider_latency_and_continuity",
+      "class": "R/S",
+      "verdict": "insufficient_evidence",
+      "reason": "one frame is not a distribution or continuity campaign"
+    },
+    {
+      "gate": "public_candidate_qualification",
+      "class": "C",
+      "verdict": "not_run"
+    }
+  ],
+  "completion_status": {
+    "terminal_status": "Checkpoint — continuation required",
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 18,
+    "partial": 13,
+    "not_implemented": 65,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "operationally_qualified": false,
+    "changed_rows": [
+      {
+        "id": "SC-AD-01",
+        "before": "partial",
+        "after": "implemented"
+      },
+      {
+        "id": "SC-CR-01",
+        "before": "partial",
+        "after": "implemented"
+      }
+    ]
+  },
+  "claim_limits": {
+    "prospective_candidate": false,
+    "provider_service_guarantee": false,
+    "latency_distribution": false,
+    "continuity_or_availability": false,
+    "capacity_or_resource_budget": false,
+    "public_waveform_redistribution": false,
+    "metadata_epoch_join": false,
+    "waveform_normalization": false,
+    "scientific_processing": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "limitations": [
+    "resume state is in memory and is not durable across daemon restart",
+    "repeated or reordered overlapping frames are reported and skipped instead of stored twice",
+    "the current configuration supports one station subscription for unambiguous SeedLink v3 predecode attribution",
+    "plaintext SeedLink 3 provides neither transport confidentiality nor server authentication",
+    "a malformed frame that fails the transport framing boundary is not finalized as an accepted capture record",
+    "no stable hash was recorded for the deleted temporary live configuration",
+    "one live frame cannot establish provider latency, continuity, capacity, or reliability"
+  ],
+  "next_bounded_action": "Implement deterministic captured replay over immutable manifests and envelopes with deterministic order, original-time, accelerated, and step pacing, plus registered delay, reorder, duplicate, loss, corruption, clock, clipping, outage, and concurrency fault injection before scientific processing."
+}
