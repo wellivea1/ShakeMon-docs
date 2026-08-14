@@ -1,0 +1,169 @@
+{
+  "schema_version": "eew.deterministic-capture-replay-evidence/1",
+  "report_date": "2026-08-14",
+  "code_commit": "b18db73d0391b492fa0ef9048537a0a721ee7ec8",
+  "decision": "internal/decisions/0028-canonical-capture-replay-and-ledger-v1.md",
+  "evidence": {
+    "primary_classes": [
+      5,
+      6
+    ],
+    "primary_label": "registered synthetic fault tests, component tests, and analytical review",
+    "retained_live_input_class": "component_only",
+    "evidence_upgraded_by_replay": false
+  },
+  "completion_changes": [
+    {
+      "id": "SC-AD-13",
+      "from": "not_implemented",
+      "to": "partial",
+      "remaining": "archive-derived historical miniSEED adapter with explicit modeled-arrival provenance"
+    },
+    {
+      "id": "SC-CR-03",
+      "from": "not_implemented",
+      "to": "implemented"
+    },
+    {
+      "id": "SC-CR-04",
+      "from": "partial",
+      "to": "implemented"
+    }
+  ],
+  "contracts": {
+    "ledger_schema": "eew.canonical-input-ledger/1",
+    "ordering": "eew.replay.order/utc-identity-v1",
+    "pacing": "eew.replay.pacing/1",
+    "fault_plan": "eew.replay.fault-plan/1",
+    "input_adapter": "eew.capture.manifest-envelope/1",
+    "modes": [
+      "original_time",
+      "accelerated",
+      "step"
+    ],
+    "faults": [
+      "delay",
+      "reorder",
+      "duplicate",
+      "loss",
+      "corrupt_byte",
+      "clock_offset",
+      "stream_outage",
+      "clip_bytes",
+      "concurrent_synthetic"
+    ]
+  },
+  "compiled_limits": {
+    "maximum_input_records": 100000,
+    "maximum_capture_span_nanoseconds": 604800000000000,
+    "maximum_speedup": 1000000,
+    "maximum_fault_plan_bytes": 1048576,
+    "maximum_faults": 10000,
+    "maximum_added_duplicate_copies_per_operation": 16,
+    "maximum_decisions": 200000,
+    "maximum_canonical_ledger_bytes": 134217728
+  },
+  "focused_replay_tests": {
+    "command": "cargo test -p eew-core --all-features --test replay",
+    "verdict": "pass",
+    "passed": 13,
+    "failed": 0,
+    "coverage": [
+      "all pacing modes repeat with exact canonical bytes",
+      "canonical order ignores filesystem and write order",
+      "integer acceleration has no floating-point drift",
+      "explicit step and incomplete/reverse-clock failures",
+      "count and capture-span bounds",
+      "all registered faults together",
+      "strict fault target, effect, conflict, and range failures",
+      "fault-free and faulted capture-regenerating verification",
+      "immutable capture equality after in-memory faults",
+      "raw payload bytes absent from ledger",
+      "atomic no-clobber ledger persistence"
+    ]
+  },
+  "precommit_gates": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo nextest run --workspace --all-features",
+      "verdict": "pass",
+      "passed": 322,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "complete_repository_gate": {
+    "command": "cargo xtask ci",
+    "verdict": "pass",
+    "nextest_passed": 322,
+    "nextest_failed": 0,
+    "nextest_skipped": 0,
+    "compile_fail_doctests_passed": 1,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "fuzz_corpus_files": 95,
+    "formatting": "pass",
+    "warning_denied_check_lint_docs": "pass",
+    "root_and_fuzz_dependency_policy": "pass",
+    "spelling": "pass",
+    "actionlint": "pass",
+    "toml_formatting": "pass",
+    "hosted_ci_observed_for_commit": false,
+    "known_non_failing_warnings": [
+      "cargo-deny duplicate dependency warnings",
+      "cargo-deny unmatched exception warning"
+    ]
+  },
+  "synthetic_cli_proof": {
+    "input_record_id": "a70cad52ec544bb1f1b3a3a9eec264f9b852bd965c37046c6e313dfcaa84227f",
+    "input_records": 1,
+    "decisions": 2,
+    "delivered": 2,
+    "dropped": 0,
+    "fault_plan_sha256": "2fa3b9d01339c46ffe18f7c6ff145f0b5d53f96b80050303ae794d76c2ec8cd6",
+    "ledger_sha256": "45d6ab798e265710ea9f11eab04a590ad653f3650e2b24e7458406e5144e30ad",
+    "repeated_ledger_bytes_equal": true,
+    "capture_regenerating_verifier_equal": true,
+    "temporary_artifacts_deleted": true
+  },
+  "retained_private_capture_proof": {
+    "input_records": 1,
+    "decisions": 1,
+    "delivered": 1,
+    "dropped": 0,
+    "replay_evidence_class": "component_only",
+    "replay_id": "800e58594e4dcc53f7f96c9aa90f934f2cbe359b44694aa9045656f0fc90dcbf",
+    "capture_set_sha256": "33f159c9c7259acdb66a773d82d168bc7582cd0a6727c489ffe22d7c7cc39634",
+    "configuration_sha256": "5eab34643b2d6d5d0da410cf7ffc4a95889beb31eca03b097acf42c642237ca5",
+    "ledger_sha256": "8c79ff7d5ea36341ce891270511fefda15c36c5fb0e752a24389f021f4de1023",
+    "canonical_ledger_size_bytes": 3105,
+    "repeated_ledger_bytes_equal": true,
+    "capture_regenerating_verifier_equal": true,
+    "temporary_ledgers_deleted": true,
+    "raw_capture_retained_outside_repositories": true,
+    "raw_payload_bytes_in_report": false
+  },
+  "invariants": {
+    "released_capture_verified_before_replay": "pass",
+    "all_modes_deterministic": "pass",
+    "registered_faults_bounded_and_explicit": "pass",
+    "faulted_payloads_memory_only": "pass",
+    "raw_capture_immutable": "pass",
+    "ledger_contains_raw_payload_bytes": false,
+    "capture_regeneration_requires_exact_ledger_bytes": "pass",
+    "warning_capability": false,
+    "operationally_qualified": false
+  },
+  "remaining": {
+    "historical_archive_adapter": "not implemented",
+    "scientific_decision_ledger": "not implemented",
+    "scientific_outputs": "not implemented",
+    "next_dependency": "official-libmseed differential corpus before decoded samples enter normalization"
+  }
+}

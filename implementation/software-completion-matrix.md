@@ -93,7 +93,7 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 | SC-AD-10 | Official/agency event products | not_implemented | Must remain distinct from experimental identity and products. |
 | SC-AD-11 | Source-based/direct observed-motion products | not_implemented | Iterations 8-10. |
 | SC-AD-12 | Health, latency, timing, and quality observations | partial | Structured acquisition events now expose connection attempts, transport failures, reconnects, captured/skipped-overlap counts, sequence gap/overlap/reset dispositions, receipt UTC/monotonic clocks, post-capture data age, miniSEED timing quality/flags, v2 correction, and expected-next-sample time. The one live proof observed 3.5133813 s data age with timing quality 100, but no long-run station/provider continuity, clock-relation model, export, aggregation, or alerting exists. |
-| SC-AD-13 | Deterministic historical and captured replay input | not_implemented | Iteration 1 ledger/replay. |
+| SC-AD-13 | Deterministic historical and captured replay input | partial | Exact public commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8` verifies and deterministically replays released immutable captures through original-time, integer-accelerated, and explicit-step modes, retains original UTC/monotonic receipt clocks separately from virtual time, and regenerates canonical input-ledger bytes from supplied captures. The archive-derived historical miniSEED adapter with explicit modeled-arrival provenance remains unimplemented. |
 | SC-AD-14 | Per-stream support level, admission, metrics, provenance, legal status, fixtures, failures, assumptions | not_implemented | Must be delivered with each selected stream; no placeholder support claim. |
 
 ## Capture and deterministic replay
@@ -102,11 +102,11 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 |---|---|---|---|
 | SC-CR-01 | Capture exact live records with receipt/session provenance | implemented | Exact code commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` captured one 520-byte EPOS-France SeedLink v3 frame through the production `eewctl` path before miniSEED trust, retained UTC and monotonic receipt time plus provider/endpoint/physical-peer/session/source/sequence identity, finalized immutable envelope/chunk/manifest hashes, read the record back before acknowledgement, and independently re-verified the same bytes and hashes with `eewctl provider verify`. Synthetic failure tests cover malformed framing, reconnect duplicate suppression, reset-to-zero, backpressure, read-back failure, and retention denial. Evidence is component-only and does not qualify continuity or operations. |
 | SC-CR-02 | Immutable integrity-checked finalized capture | implemented | Atomic no-clobber finalization, hashes, manifests, read-back, corruption and incomplete-write tests. |
-| SC-CR-03 | Original-time, accelerated, and step replay | not_implemented | Iteration 1. |
-| SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | partial | Storage, corruption, duplicate, channel, and shutdown faults exist; replay fault engine does not. |
-| SC-CR-05 | Deterministic canonical decisions on pinned platform | not_implemented | No decision ledger or scientific decision exists. |
+| SC-CR-03 | Original-time, accelerated, and step replay | implemented | Exact public commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8` exposes all three modes through `eewctl replay run`; controlled virtual-clock tests prove exact repeated ledger bytes for each mode, reverse time and incomplete execution fail closed, and capture-regenerating verification requires exact canonical output. |
+| SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | implemented | Versioned bounded fault-plan schema `eew.replay.fault-plan/1` implements registered delay, reorder, duplicate, explicit loss, byte corruption, separate UTC/monotonic clock offsets, byte-range replacement, stream outage, and concurrent synthetic identity faults. Exact deterministic tests cover all operations together, drop/delivery semantics, immutable-capture preservation, conflict/range/target failures, fault hashes, and repeated canonical bytes. Byte-range replacement is a transport-fault surrogate, not calibrated sample saturation detection. |
+| SC-CR-05 | Deterministic canonical decisions on pinned platform | not_implemented | Canonical input-delivery decisions now exist, but no canonical scientific decision, model/coefficient lineage, degradation decision, or scientific baseline exists. |
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Requires numerical/scientific outputs. |
-| SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | No alert or ledger. |
+| SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | Raw evidence and an input ledger exist, but no alert or scientific decision ledger exists. |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Requires lineage and evidence stores. |
 | SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | `eew.raw-capture-feasibility-plan/1` defines eleven hard go/no-go gates. An explicitly enabled, operator-asserted permitted private-retention profile now passes configuration entry, bounded one-frame stop, exact capture/read-back, provenance, queue backpressure, and basic clock/security behavior. The plaintext EPOS-France proof is not a campaign: retention-volume, capacity/disk alarms, long-run clock/continuity, excluded-exposure accounting, incident response, and scheduled stop gates remain unexecuted or insufficient. |
 
@@ -374,6 +374,10 @@ enabled EPOS-France v3 proof captured and independently re-verified one exact
 miniSEED admission. This is a component-only seam proof: metadata retrieval/
 refresh and waveform-epoch joining, multi-station profiles, restart-persistent
 resume, long-run continuity, public corpus rights, and operational
-qualification remain absent. Iteration 1 deterministic captured replay is the
-next dependency-ordered milestone.
+qualification remain absent. Exact commit
+`b18db73d0391b492fa0ef9048537a0a721ee7ec8` now adds product-reachable
+deterministic captured replay, canonical input-ledger version 1, registered
+fault injection, and capture-regenerating verification. The archive-derived
+historical adapter remains absent. The official-libmseed differential corpus is
+the next dependency before decoded samples enter normalization.
 No scientific stage may be inferred from this matrix.

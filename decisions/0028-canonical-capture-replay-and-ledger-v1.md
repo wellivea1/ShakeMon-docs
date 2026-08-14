@@ -2,6 +2,9 @@
 
 - Status: accepted
 - Date: 2026-08-14
+- Amended: 2026-08-14 to bind the released fault-plan and
+  capture-regenerating verifier at public commit
+  `b18db73d0391b492fa0ef9048537a0a721ee7ec8`
 - Decision owners: initial maintainers
 - Related iteration/gates/risks: Iteration 1; SC-AD-13, SC-CR-03,
   SC-CR-04, SC-CR-05; DP-3, DP-4, DP-5, DP-14; R6, R8, R12, R15
@@ -39,7 +42,7 @@ decision entries will extend or reference.
   must produce byte-identical canonical ledger JSON on the pinned platform.
 - Licensing/data/patent/FTO: ledger records hashes and provenance, not provider
   payload bytes; redistribution rights remain separate.
-- Security/privacy: all counts, spans, scaling arithmetic, and future fault plans
+- Security/privacy: all counts, spans, scaling arithmetic, and fault plans
   are bounded; raw payloads are neither logged nor serialized into the ledger.
 - Operational cost and staffing: keep replay in the Rust modular monolith and
   reuse the released capture reader.
@@ -117,7 +120,8 @@ Pacing contract `eew.replay.pacing/1` supports:
 - `accelerated`: scheduled offset is the original offset divided by a
   validated nonzero integer speedup factor, using integer floor division;
 - `step`: no wall-time schedule advances implicitly; exactly one pending
-  record is released per explicit step permit.
+  decision is applied per explicit permit. Deliver decisions return a payload;
+  registered drop decisions do not.
 
 Original receipt UTC and monotonic values remain unchanged in every ledger
 entry. Scheduled/virtual time is separate and never overwrites capture
@@ -141,9 +145,27 @@ the Rust writer. It contains:
 
 The ledger never embeds raw payload bytes. A separate result wrapper reports
 the SHA-256 of the exact canonical ledger bytes; the hash is not self-embedded.
-The first implementation emits only verified delivery entries. Registered
-fault-plan version 1 will add explicit synthetic actions without changing the
-meaning of existing fields.
+Fault-plan schema `eew.replay.fault-plan/1` adds explicit synthetic actions
+without changing the meaning of fault-free fields. It is capped at 1 MiB,
+10,000 unique operations, 16 added copies per duplicate operation, and 200,000
+total decisions. Version 1 registers delay, reorder, duplicate, loss,
+payload-byte corruption, separate UTC and monotonic clock offsets, stream
+outage, byte-range replacement, and concurrent synthetic identity operations.
+Every applied operation retains its registration ID, kind, and canonical
+parameter hash.
+
+Faulted payloads exist only in memory. Concurrent synthetic input always clones
+the immutable verified template payload and original receipt clocks, never an
+earlier transformed output. A duplicate/drop combination is rejected as
+ambiguous. Byte-range replacement is a transport-level fault surrogate and is
+not scientific waveform clipping or saturation detection.
+
+Standalone readers validate canonical JSON, bounds, versions, identities,
+hashes, clock domains, fault targets/effects, and provenance. Strong
+verification additionally reopens the supplied immutable capture directory,
+replans every decision without wall-time sleeping, and requires the regenerated
+canonical ledger bytes to match exactly. Ledger-only verification cannot prove
+the referenced provider bytes without those captures.
 
 This is an input-decision ledger, not an earthquake-event or alert ledger.
 Later scientific schemas must reference its decision IDs and raw capture hashes
@@ -196,7 +218,9 @@ outputs and the applicable registered corpus.
 - Success criterion: every input is independently verified; ordering and pacing
   tests pass; original, accelerated, and step modes produce the registered entry
   sequence; repeated runs emit byte-identical ledger JSON and SHA-256; corrupt,
-  duplicate, over-limit, reverse-clock, and interrupted input fail explicitly.
+  duplicate, over-limit, reverse-clock, interrupted input, invalid fault targets,
+  ambiguous duplicate/drop plans, and fault range errors fail explicitly;
+  capture-regenerating verification reproduces the exact ledger bytes.
 - Failure/rollback trigger: any nondeterministic canonical byte, silent input
   omission, clock-domain conflation, unbounded allocation, raw-byte ledger leak,
   or old-reader incompatibility disables the replay command.
@@ -215,5 +239,9 @@ outputs and the applicable registered corpus.
 - ADR-0027 production seismic standards boundary
 - Exact capture-seam code commit
   `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`
+- Exact replay code commit
+  `b18db73d0391b492fa0ef9048537a0a721ee7ec8`
 - Private capture-seam evidence:
   `internal/evidence/reports/2026-08-14-seedlink-capture-seam.{md,json}`
+- Private replay evidence:
+  `internal/evidence/reports/2026-08-14-deterministic-capture-replay.{md,json}`
