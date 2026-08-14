@@ -32,7 +32,13 @@ Exact code commit
 SeedLink-to-immutable-capture seam through both product binaries with
 negotiation, bounded reconnect/resume, explicit sequence state, capture
 read-back before miniSEED admission, and live data-age reporting. Metadata
-retrieval, refresh, and waveform-epoch joining remain absent.
+retrieval and refresh remain absent. Exact commit
+`c13ac35a298db305156ef63579d607c003417255` adds a product-reachable,
+verified-capture-to-StationXML typed normalization seam with exact record-
+interval epoch resolution, unchanged digital samples, supported SI scalar-
+sensitivity conversion, and explicit non-physical states. Live metadata
+version selection, refresh, streaming integration, component assembly, and
+station health remain absent.
 Version 4 validates the exact previously rejected GEOFON body into 69 `BH?`
 rows, but GeoNet again returned HTTP 400 and the two-candidate comparison
 remains insufficient.
@@ -65,7 +71,7 @@ are not permission to begin them before Iteration 0 exits.
 | SC-RA-05 | All internal queues bounded | implemented | Tokio channel capacity is validated, queue slots times maximum payload cannot exceed 256 MiB, and full queues reject explicitly. Every future queue must repeat this evidence. |
 | SC-RA-06 | Explicit backpressure, overflow, shutdown, and failure behavior | implemented | Tests cover full/closed channels and draining accepted work; future priority forwarding and persistence tee remain unimplemented. |
 | SC-RA-07 | Clock domains cannot be conflated | partial | UTC and monotonic types are distinct with compile-fail evidence; event, observation-wait, compute, and delivery boundary types do not exist yet. |
-| SC-RA-08 | Typed source identity, units, calibration, orientation, provenance, provider | partial | Provider/session/capture identity and strict miniSEED identities/provenance exist. Bounded StationXML admission now retains channel geometry/orientation, sample rate, exact response/snapshot hashes, normalized units, calibration-support level, channel epoch, provider/endpoint/session/retrieval provenance, and canonical FDSN source identity. Waveform records are not yet joined to metadata epochs or typed physical sample units. |
+| SC-RA-08 | Typed source identity, units, calibration, orientation, provenance, provider | partial | Exact commit `c13ac35a298db305156ef63579d607c003417255` cross-checks capture, SeedLink, decoded miniSEED, canonical FDSN source, exact complete-record epoch, rate, StationXML snapshot, response, unit, calibration, and retrieval provenance. It preserves digital samples unchanged and emits a typed scalar-sensitivity physical series only for supported acceleration, velocity, or displacement chains; all other admitted states remain explicitly non-physical. Component grouping/orientation validation, live metadata version selection/refresh, causal response processing, and station health remain unimplemented. |
 | SC-RA-09 | Unsafe code confined to reviewed boundary | implemented | Workspace forbids unsafe code; no FFI crate exists. |
 | SC-RA-10 | No global mutable state or undocumented singleton | implemented | Ownership and explicit handles are used in current code. |
 | SC-RA-11 | Separate event lifecycle and alert-action state machines | not_implemented | Iteration 10 after event/product foundations. |
@@ -81,9 +87,9 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 
 | ID | Required stream or capability | State | Current evidence or remaining work |
 |---|---|---|---|
-| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | ADR-0027 and exact code commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` provide configured SeedLink 3/4 plaintext/TLS negotiation, bounded frame reads, in-process reconnect/resume, explicit gap/overlap/reset diagnostics, exact immutable capture and read-back before strict miniSEED 2/3 admission, provider/endpoint/session/source/sequence provenance, data age, and shared `eewctl`/`eewd` activation. Exact commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` adds the required 22-case official-libmseed 3.5.4 differential gate: all 12 admitted format/encoding cases agree on compared identity/time/rate/quality/sample semantics, three cases are mutually rejected, six are explicitly project-stricter, and one exact reference build crash is retained while project preflight rejects safely. One private EPOS-France v3 frame remains component-only input evidence. Metadata joining, process-restart resume, multi-station v3 attribution, and operational qualification remain separate work and claim limits. |
-| SC-AD-02 | StationXML metadata | partial | ADR-0027 and `eew-ingest` now preflight bounded exact StationXML 1.2 bytes, reject unsafe XML/time/geometry/response structures, panic-contain and cross-check `stationxml-rs` 0.2.4, retain snapshot/retrieval/parser provenance, classify calibration support, and index non-overlapping start-inclusive/end-exclusive channel epochs. Provider retrieval/refresh, immutable snapshot storage, waveform-to-epoch joining, XSD conformance evidence, and live operational integration remain unimplemented. |
-| SC-AD-03 | Terrestrial seismic channels | not_implemented | ADR-0026 selects open permanent-network `FR/HH?` channels, and one configured `FR_ABJF:00HH?.D` development frame now reaches raw capture and strict miniSEED admission. Metadata-epoch joining, typed physical samples, component grouping, support policy, and scientific admission do not exist, so no terrestrial scientific stream is supported yet. |
+| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | ADR-0027 and exact code commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8` provide configured SeedLink 3/4 plaintext/TLS negotiation, bounded frame reads, in-process reconnect/resume, explicit gap/overlap/reset diagnostics, exact immutable capture and read-back before strict miniSEED 2/3 admission, provider/endpoint/session/source/sequence provenance, data age, and shared `eewctl`/`eewd` activation. Exact commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` adds the required 22-case official-libmseed 3.5.4 differential gate. Exact commit `c13ac35a298db305156ef63579d607c003417255` then rechecks transport sequence and station identity before exact waveform/metadata joining. One private EPOS-France v3 frame remains component-only input evidence. Live metadata integration, process-restart resume, multi-station v3 attribution, and operational qualification remain separate work and claim limits. |
+| SC-AD-02 | StationXML metadata | partial | ADR-0027 and `eew-ingest` preflight bounded exact StationXML 1.2 bytes, reject unsafe XML/time/geometry/response structures, panic-contain and cross-check `stationxml-rs` 0.2.4, retain snapshot/retrieval/parser provenance, classify calibration support, and index non-overlapping start-inclusive/end-exclusive channel epochs. Exact commit `c13ac35a298db305156ef63579d607c003417255` resolves one admitted waveform's complete interval against exactly one canonical-source epoch with no nearest-epoch or cross-snapshot fallback. Provider retrieval/refresh, immutable snapshot storage, current-version selection, XSD conformance evidence, and live `eewd` integration remain unimplemented. |
+| SC-AD-03 | Terrestrial seismic channels | not_implemented | ADR-0026 selects open permanent-network `FR/HH?` channels, and one configured `FR_ABJF:00HH?.D` development frame reaches raw capture and strict miniSEED admission. The generic synthetic normalization seam can join one channel to exact metadata and type supported SI samples, but no live France metadata snapshot, three-component grouping, stream support policy, or scientific admission exists, so no terrestrial scientific stream is supported yet. |
 | SC-AD-04 | Strong-motion channels | not_implemented | Current `FR/HN?` and `RA/HN?` metadata plus bounded live `CI/HN?` establish development candidates. The generic StationXML boundary can explicitly classify units/response support, but no selected strong-motion stream is configured, joined, normalized, or scientifically admitted. |
 | SC-AD-05 | Borehole channels where available | not_implemented | Region-dependent. |
 | SC-AD-06 | Ocean-bottom observations where available | not_implemented | Region-dependent specialized metadata and common-mode model required. |
@@ -114,11 +120,11 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 
 | ID | Criterion group | State | Current evidence or remaining work |
 |---|---|---|---|
-| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | not_implemented | The decoder differential prerequisite passes at `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`; exact waveform-to-epoch joining and a typed counts/units/calibration boundary are the next dependency before grouping or response work. |
+| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Exact commit `c13ac35a298db305156ef63579d607c003417255` joins a verified admitted record to exactly one complete StationXML epoch, retains orientation/response/snapshot provenance, preserves counts, and types supported scalar-sensitivity SI values without claiming response removal. Three-component assembly, orientation validation/transformation, causal passband response processing, continuity, and health eligibility remain unimplemented. |
 | SC-WN-02 | Separate causal and finalized processing | not_implemented | Iteration 2 onward. |
 | SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | not_implemented | Iteration 2. |
 | SC-WN-04 | Station health affects downstream weighting | not_implemented | Requires normalized observations and scientific consumers. |
-| SC-WN-05 | Unknown units/calibration cannot become physical measurements | not_implemented | Decoder semantics are differentially gated, but no typed physical-unit/calibration admission policy or normalized observation exists. |
+| SC-WN-05 | Unknown units/calibration cannot become physical measurements | implemented | Exact commit `c13ac35a298db305156ef63579d607c003417255` emits physical values only for admitted finite positive scalar sensitivities mapping `COUNTS` to typed `M/S**2`, `M/S`, or `M`; unknown/missing/unsupported units, response, sensitivity, or non-finite conversion preserve original digital samples in a structured non-physical state. Registered class-5/6 tests and the product CLI prove no silent unit fallback. |
 | SC-WN-06 | Specialized OBS/DAS metadata and dependency models | not_implemented | Region-dependent later tracks. |
 | SC-WN-07 | Common-mode cable/clock/provider/power/landing/interrogator dependencies | not_implemented | Dependency identity model required. |
 
@@ -382,6 +388,8 @@ historical adapter remains absent. The official-libmseed differential corpus is
 complete at exact commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` with
 12 equivalent acceptances, three mutual rejections, six explicit
 project-stricter outcomes, and one retained reference-process crash. Exact
-waveform-to-StationXML epoch joining and typed unit/calibration admission are
-the next dependencies before physical normalization.
+commit `c13ac35a298db305156ef63579d607c003417255` now supplies the first exact
+waveform-to-StationXML epoch join and typed scalar-sensitivity unit/calibration
+boundary. Component assembly, orientation and continuity validation, causal
+response processing, and station-health eligibility are the next dependencies.
 No scientific stage may be inferred from this matrix.

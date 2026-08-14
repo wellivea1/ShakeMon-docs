@@ -227,6 +227,41 @@ Evidence:
 `../evidence/reports/2026-08-14-libmseed-differential-corpus.md` and
 `../evidence/reports/2026-08-14-libmseed-differential-corpus.json`.
 
+## Validation result - typed waveform normalization boundary - 2026-08-14
+
+Exact public commit `c13ac35a298db305156ef63579d607c003417255`
+implements the first product-reachable join from independently verified
+immutable SeedLink capture through strict miniSEED admission to exactly one
+StationXML channel epoch covering the record's complete start-inclusive,
+expected-next-sample-exclusive interval. There is no nearest-epoch,
+same-station, alternate-snapshot, or partial-interval fallback.
+
+Before metadata resolution, the boundary cross-checks capture/frame sequence,
+configured SeedLink source, configured subscription station, and SeedLink 4
+wire station against decoded waveform identity. It then requires canonical
+source equality and sample-rate agreement within the registered relative
+engineering tolerance. The admitted record and original digital samples are
+retained unchanged.
+
+A typed scalar-sensitivity representation is emitted only for finite,
+positive sensitivities mapping `COUNTS` to `M/S**2`, `M/S`, or `M`.
+Unsupported or missing units, response, calibration, and non-finite converted
+outputs preserve the digital samples in an explicit non-physical state. The
+basis retains the complete response hash and calibration support, but
+`response_removed` is explicitly false: this boundary is not causal
+passband-limited response removal or a physical-accuracy qualification.
+
+Nine focused core cases, four CLI cases, and the complete 337-test local gate
+pass on class-5 registered synthetic/fault-injection and class-6 component
+evidence. The result validates ADR-0027's exact identity, epoch, unit,
+calibration, and provenance contract without changing the decision. It adds
+no FFI, dependency, provider-terms, licensing, patent/FTO, privacy, or
+security boundary.
+
+Evidence:
+`../evidence/reports/2026-08-14-typed-waveform-normalization.md` and
+`../evidence/reports/2026-08-14-typed-waveform-normalization.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`

@@ -1,0 +1,116 @@
+{
+  "schema": "eew.typed-waveform-normalization-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "c13ac35a298db305156ef63579d607c003417255",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "miniseed_parser": "miniseed-rs/0.2.1+eew-preflight/1",
+    "stationxml_parser": "stationxml-rs/0.2.4+eew-preflight/1",
+    "normalizer": "eew-core/instrument-sensitivity-normalization/1",
+    "summary_schema": "eew.waveform-normalization.summary/1",
+    "cli_schema": "eewctl.waveform.normalize/1",
+    "sample_rate_maximum_relative_error": 1e-9,
+    "response_removed": false
+  },
+  "verdicts": [
+    {
+      "gate": "DP-1",
+      "verdict": "pass_for_registered_single_record_boundary",
+      "claim_limit": "live metadata refresh/version selection and multi-channel continuity remain insufficient"
+    },
+    {
+      "gate": "DP-2",
+      "verdict": "pass",
+      "claim_limit": "typed scalar sensitivity boundary only; not response removal"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "component grouping, orientation transform, causal response processing, and health remain absent"
+    },
+    {
+      "gate": "SC-WN-05",
+      "verdict": "pass",
+      "claim_limit": "registered acceleration, velocity, displacement and unsupported-state cases"
+    }
+  ],
+  "tests": {
+    "focused_normalization": {
+      "passed": 9,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 4,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 337,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95
+  },
+  "registered_slices": [
+    "epoch_start_exact",
+    "epoch_end_exclusive_exact",
+    "epoch_crossing",
+    "missing_epoch",
+    "ambiguous_epoch",
+    "sample_rate_within_tolerance",
+    "sample_rate_mismatch",
+    "transport_sequence_mismatch",
+    "subscription_station_mismatch",
+    "v4_wire_station_mismatch",
+    "acceleration",
+    "velocity",
+    "displacement",
+    "unknown_input_unit",
+    "non_counts_output",
+    "unsupported_pressure_dimension",
+    "missing_response",
+    "invalid_sensitivity",
+    "non_finite_converted_output",
+    "deterministic_summary",
+    "value_free_cli_output"
+  ],
+  "hard_failures": [
+    "invalid_transport_source",
+    "transport_sequence_mismatch",
+    "transport_subscription_mismatch",
+    "transport_station_mismatch",
+    "missing_epoch",
+    "epoch_boundary_crossing",
+    "ambiguous_epoch",
+    "sample_rate_mismatch"
+  ],
+  "non_physical_states": [
+    "unsupported_calibration",
+    "unsupported_input_unit",
+    "output_unit_is_not_counts",
+    "missing_sensitivity",
+    "invalid_sensitivity",
+    "missing_sensitivity_frequency",
+    "non_finite_converted_sample"
+  ],
+  "claims_not_made": [
+    "response_removal",
+    "physical_accuracy",
+    "latency",
+    "throughput",
+    "resource_improvement",
+    "live_metadata_refresh",
+    "station_health",
+    "scientific_performance",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
