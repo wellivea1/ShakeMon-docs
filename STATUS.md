@@ -6,15 +6,19 @@ Terminal status: **Checkpoint — continuation required**
 
 ## Current iteration and bounded milestone
 
-- Iteration: 2 — waveform normalization and station health; typed single-
-  channel normalization is complete and component assembly/health is active.
-- Completed bounded milestone: exact verified-capture-to-StationXML epoch join,
-  typed digital versus supported physical waveform states, invariant-rich
-  value-free provenance summaries, and the product-reachable
-  `eewctl waveform normalize` command at exact public-code commit
-  `c13ac35a298db305156ef63579d607c003417255`, pushed to
-  `origin/main`.
-- Previous bounded milestone: the versioned 22-case project-authored miniSEED
+- Iteration: 2 — waveform normalization and station health; bounded component
+  assembly/continuity is complete and causal signal-health work is active.
+- Completed bounded milestone: exact provider/snapshot-bound component groups,
+  configurable finite deadlines, per-channel continuity, StationXML geometry
+  validation, duplicate/late and overload/recovery dispositions, structured
+  eligibility, and the product-reachable `eewctl waveform assemble` command at
+  exact public-code commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`,
+  pushed to `origin/main`.
+- Previous bounded milestone: exact verified-capture-to-StationXML epoch join,
+  typed digital versus supported physical waveform states, value-free
+  provenance summaries, and `eewctl waveform normalize` at exact public-code
+  commit `c13ac35a298db305156ef63579d607c003417255`.
+- Earlier bounded milestone: the versioned 22-case project-authored miniSEED
   2/3 corpus against official EarthScope libmseed 3.5.4 at exact public-code
   commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`.
 - Earlier bounded milestone: deterministic immutable-capture replay, canonical
@@ -24,9 +28,9 @@ Terminal status: **Checkpoint — continuation required**
 - Earlier bounded milestone: configured SeedLink-to-immutable-capture seam at
   exact public-code commit
   `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`.
-- Active bounded milestone: assemble exact three-component instrument groups,
-  enforce bounded per-channel continuity, validate component roles and
-  orientation, and emit explicit station-health eligibility reasons.
+- Active bounded milestone: implement clipping, saturation, stuck, spike, and
+  causal noise-health observations with bounded warmup, recovery, and
+  explicit unknown/degraded states.
 - Repository: private
   `https://github.com/wellivea1/seismic-code`; local public-code `main`
   tracks `origin/main`.
@@ -46,8 +50,8 @@ Observed result:
 
 - 97 total rows; 96 required and one superseded;
 - 21 implemented;
-- 14 partial;
-- 61 not implemented;
+- 16 partial;
+- 59 not implemented;
 - zero externally blocked;
 - zero invalid or stale contract entries;
 - `software_complete = false`;
@@ -100,6 +104,18 @@ Implemented product groundwork now includes:
   explicitly false;
 - `eewctl waveform normalize` over an independently verified immutable capture,
   with value-free deterministic summaries and fail-closed record selection;
+- bounded component assembly keyed by exact waveform/metadata provider,
+  endpoint, station, location, channel family, and StationXML snapshot, while
+  retaining every normalized record and exact component epoch unchanged;
+- configurable finite component deadlines, bounded pending/group/stream/recent-
+  ID state, no-silent-loss overload/reset behavior, and counted duplicate/late
+  dispositions;
+- deterministic per-channel sample, metadata, rate, and session continuity;
+  StationXML Z/N/E and rotated 1/2 geometry validation; and structured
+  eligible/degraded/ineligible reasons;
+- `eewctl waveform assemble` over a bounded independently verified capture
+  directory using an explicit capture-arrival-derived virtual clock and
+  value-free observations, windows, and statistics;
 - deterministic audit-only HTTP/SeedLink/FDSN parsers and transports.
 
 The earlier orphaned-ingestion finding is closed: `eew-ingest` is now
@@ -109,9 +125,9 @@ read back before decode trust, and was independently re-verified with the same
 record, chunk, payload, and manifest hashes.
 
 The repository still has no production metadata retrieval/refresh/storage or
-live streaming normalization integration, archive-derived historical replay
-adapter, three-component assembly, orientation transformation, causal
-response removal, continuity/station-health processing,
+live streaming normalization/assembly integration, archive-derived historical
+replay adapter, orientation transformation, causal response removal/filtering/
+resampling, clipping/saturation/stuck/spike/noise-health processing,
 scientific decision ledger, detector, picker, associator, locator, magnitude
 estimator, ground-motion product, alert policy, signed distribution protocol,
 desktop client, installer, or warning capability.
@@ -132,27 +148,37 @@ invariants for the registered single-record seam. It does not prove response
 removal, physical accuracy, live metadata freshness, multi-channel continuity,
 station health, latency, resource performance, or scientific behavior.
 
+The component-assembly result is class-5/6 synthetic/component evidence. It
+proves the registered bounded-wait, exact-grouping, continuity, geometry,
+duplicate/late, explicit-overload, and value-free eligibility invariants for
+one in-process offline seam. It does not prove persistent restart idempotence,
+live daemon/provider continuity, orientation transformation, complete signal
+health, latency/resource performance, or scientific behavior.
+
 ## Current gate verdicts
 
 | Gate | Class | Verdict | Evidence or reason |
 |---|---|---|---|
 | Completion-contract parser | E | pass | Exact schema and 97-row contract validate with zero invalid/stale entries. |
-| Completion contract | E | fail | The authoritative command reports 14 partial and 61 unimplemented required rows; its exit 1 is expected. |
+| Completion contract | E | fail | The authoritative command reports 16 partial and 59 unimplemented required rows; its exit 1 is expected. |
 | Configured SeedLink waveform input | E | pass | Exact commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`; shared CLI/daemon runtime, deterministic negotiation/reconnect/sequence/failure tests, and one bounded live v3 proof. |
 | Exact live capture with receipt/session provenance | E | pass | One 520-byte frame was finalized and read back before miniSEED trust, then independently re-verified byte-for-byte and hash-for-hash. |
 | Raw-retention configuration | E | pass for current seam | Enabled live acquisition rejects absent explicit permission or printable basis; disabled and dry-run configurations do not connect. Campaign retention/capacity gates remain incomplete. |
 | Bounded backpressure and storage acknowledgement | E | pass | Deterministic queue-saturation and read-back-failure tests are fail-closed and accepted work drains. |
-| Complete local repository gate | E | pass | Exact public commit `c13ac35a298db305156ef63579d607c003417255` passed `cargo xtask ci`: 337/337 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
-| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current normalization commit has not been observed. |
+| Complete local repository gate | E | pass | Exact public commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` passed `cargo xtask ci`: 350/350 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
+| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current component-assembly commit has not been observed. |
 | Bounded StationXML snapshot and epoch admission | E | pass for current seam | Exact complete-record epoch joining passes class-5/6 synthetic/product-path evidence. Complete XSD conformance, live retrieval/refresh, immutable version selection, and daemon integration remain insufficient. |
 | Typed waveform normalization and unknown-unit exclusion | E | pass for registered boundary | Exact commit `c13ac35a298db305156ef63579d607c003417255`; 9/9 focused normalization and 4/4 CLI cases pass. Original samples are preserved; unsupported states cannot become physical; scalar sensitivity is not response removal. |
+| Bounded component assembly and continuity | E | pass for registered boundary | Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`; 10/10 focused component, 13/13 capture, 6/6 CLI, and 350/350 full cases pass. Original normalized records are retained; deadline, identity, geometry, continuity, duplicate/late, overload, reset, and eligibility outcomes are explicit. |
 | Official-libmseed differential boundary | E | pass with retained negative reference result | Exact public commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`; 12 admitted format/encoding cases agree exactly on compared semantics, three cases are mutually rejected, six are explicitly project-stricter, one exact reference process crashes while project preflight rejects safely, and zero outcome is unexplained. Evidence is class 5/6 only. |
 | Deterministic captured replay | E | pass | Exact commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8`; original-time, accelerated, and step modes repeat to exact canonical bytes and are reachable through `eewctl`. |
 | Registered replay faults | E | pass | All nine version-1 operations, explicit drops, immutable-input isolation, strict conflicts/ranges/targets, and repeated hashes pass class-5/6 tests. |
 | Capture-regenerating ledger verification | E | pass | Synthetic faulted and retained private capture ledgers regenerate byte-for-byte from independently verified captures; no raw payload is serialized or displayed. |
-| DP-1 complete stream identity | E | pass for exact normalization seam | Capture, SeedLink, decoded waveform, canonical StationXML source, exact epoch interval, rate, response, unit, and retrieval identities are cross-checked. Live metadata version/refresh and multi-channel continuity remain insufficient. |
+| DP-1 complete stream identity | E | pass for exact component seam | Capture, SeedLink, decoded waveform, canonical StationXML source, exact component epochs, group snapshot/provider/endpoint, rate, response, unit, and retrieval identities are retained and cross-checked. Live metadata version/refresh and daemon continuity remain insufficient. |
 | DP-2 units and calibration | E | pass for registered typed boundary | Only supported `COUNTS` to acceleration, velocity, or displacement sensitivity chains emit physical values; unknown or unsupported states remain explicit. No response-removal or accuracy claim. |
-| DP-5 duplicate handling | E | insufficient evidence for samples | Reconnect overlap frames are explicitly reported and skipped; normalized multi-record continuity, duplicate, and late-record policy do not exist. |
+| DP-3 reorder buffer | E | pass for registered component seam | Component wait is configurable, defaults to 250 ms, is rejected above 5 s, and reorders deterministically within the retained deadline. This is a configured bound, not a measured latency distribution. |
+| DP-4 gap handling | E | pass for registered component seam | Missing components expire explicitly and cannot stall unrelated groups; per-channel gaps/overlaps are exact when the next record arrives. Live provider-wide feed-staleness detection remains insufficient. |
+| DP-5 duplicate handling | E | pass for registered in-process horizon | Pending and recent capture record IDs are idempotent and counted; late finalized intervals do not reopen. Reset/restart clears bounded recent history, so persistent idempotence remains insufficient. |
 | DP-14 canonical replay | E | pass for input boundary | Canonical input-ledger version 1 binds ordered capture hashes, original and virtual clocks, configuration, actions, and fault provenance; full scientific decisions remain SC-CR-05 work. |
 | Provider latency/continuity target | R/S | insufficient evidence | One 3.5133813-second data-age observation cannot establish a distribution, continuity, or provider performance. |
 | Scientific R/S gates | R/S | not run | No scientific processing exists. |
@@ -192,8 +218,8 @@ in this status or the Git repositories.
 
 ## Blockers and changed risks
 
-No external input blocks the synthetic component-assembly, continuity, and
-station-health milestone. Later external boundaries remain:
+No external input blocks the synthetic causal signal-health milestone. Later
+external boundaries remain:
 
 - provider/network-specific rights and attribution review before sharing any
   reusable waveform corpus beyond the private development boundary;
@@ -221,14 +247,21 @@ Current technical risks:
 - one live frame supplies no long-run continuity, capacity, clock, outage, or
   excluded-exposure evidence;
 - metadata retrieval/refresh/storage, current-snapshot selection, and live
-  streaming normalization integration are absent;
+  streaming normalization/assembly integration are absent;
 - the current scalar instrument-sensitivity conversion is explicitly not
   causal passband response removal or a physical-accuracy qualification;
 - the `1e-9` relative sample-rate tolerance is an engineering representation
   bound, not a calibrated clock-drift or resampling policy;
-- the reference CLI processes one selected record against one supplied
-  snapshot; component grouping, continuity, orientation validation, and
-  station-health eligibility do not yet exist;
+- the reference assembly CLI processes one bounded verified capture directory
+  against one supplied snapshot; its final flush is offline completion, not a
+  live deadline, and `eewd` retains no assembler state;
+- component coordinates currently require exact equality and the 5-degree
+  geometry tolerance is an engineering bound, not a calibrated orientation
+  transformation policy;
+- duplicate idempotence uses bounded pending/recent record-ID history; an
+  explicit reset or process restart clears that history;
+- clipping, saturation, stuck, spike, causal noise-health, feed-staleness, and
+  downstream health weighting do not yet exist;
 - pre-1.0 seismic decoders remain a structurally-valid-but-wrong interpretation
   risk outside the 22 registered differential cases; complete StationXML XSD
   conformance evidence remains absent;
@@ -239,12 +272,12 @@ Current technical risks:
   modeled-arrival/evidence provenance;
 - canonical corpus/snapshot identity and new v2 quality comparisons pass on
   the pinned Windows target but have not been observed in hosted Linux or
-  macOS CI for the current normalization commit;
+  macOS CI for the current component-assembly commit;
 - replay byte-range replacement is a transport fault surrogate, not decoded
   sample clipping or saturation detection;
 - no confirmed same-region secondary provider exists;
-- release provenance and hosted evidence for the current normalization commit
-  remain incomplete.
+- release provenance and hosted evidence for the current component-assembly
+  commit remain incomplete.
 
 ## Standing-lane health
 
@@ -253,22 +286,28 @@ Current technical risks:
   behavior pass. Replay regenerates ledgers from the same immutable bytes.
   Long-run capture/capacity/retention monitoring is not run.
 - CI/replay/evidence: exact code commit
-  `c13ac35a298db305156ef63579d607c003417255` passes every local gate with
-  337 tests, the 22-case offline differential verifier, and 23,417
+  `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` passes every local gate with
+  350 tests, the 22-case offline differential verifier, and 23,417
   deterministic fuzz-smoke cases. Deterministic captured replay, the decoder
-  differential corpus, and the first typed normalization seam are complete.
+  differential corpus, typed normalization, and bounded component assembly/
+  continuity are complete.
 - Security/licensing: no committed credentials observed; GPL declarations and
   both dependency-policy graphs pass. External Apache-2.0 libmseed remains
   unvendored and unlinked. Plaintext transport, the retained reference crash,
   and release review remain explicit risks.
-- Documentation/schema: ADR-0027, ADR-0028, matrix, normalization and
-  differential human/machine reports, and this status agree on the decoder,
-  replay, exact-join, typed-unit, response-removal, and class-5/6 claim limits.
+- Documentation/schema: ADR-0027, ADR-0028, matrix, normalization, component-
+  assembly, and differential human/machine reports, and this status agree on
+  the decoder, replay, exact-join, typed-unit, bounded continuity, response-
+  removal, and class-5/6 claim limits.
 
 ## Current evidence paths
 
 - Completion contract:
   `internal/implementation/software-completion-matrix.md`
+- Bounded component assembly and continuity report:
+  `internal/evidence/reports/2026-08-14-component-assembly-continuity.md`
+- Machine-readable component assembly and continuity evidence:
+  `internal/evidence/reports/2026-08-14-component-assembly-continuity.json`
 - Typed waveform normalization report:
   `internal/evidence/reports/2026-08-14-typed-waveform-normalization.md`
 - Machine-readable typed normalization evidence:
@@ -304,25 +343,27 @@ Current technical risks:
 
 ## Next bounded action
 
-Implement bounded component assembly, continuity, and first station-health
-eligibility:
+Implement deterministic causal channel-health observations over unchanged
+normalized records:
 
-1. derive an exact instrument-group key from canonical network, station,
-   location, channel family, StationXML snapshot, and epoch identities;
-2. maintain bounded per-channel causal continuity state with explicit gap,
-   overlap, late, duplicate, rate-change, epoch-transition, overflow, and
-   recovery dispositions; no missing channel may stall the pipeline;
-3. validate component roles and StationXML azimuth/dip geometry, retaining
-   individual normalized records while reporting incomplete, duplicate-role,
-   or misoriented groups explicitly;
-4. emit deterministic structured component/station eligibility and quality
-   reasons suitable for later downstream weighting, without beginning
-   detection or claiming physical response accuracy; and
-5. test missing components, metadata-epoch changes, incompatible rates/units,
-   misorientation, gaps, reorder, duplicates, bounded overload/recovery, and
-   repeated canonical output.
+1. define a versioned, bounded configuration and state machine with explicit
+   warmup, healthy, degraded, ineligible, unknown, reset, and recovery
+   semantics; no future sample or cross-channel association may leak into a
+   causal result;
+2. detect digital clipping/saturation only where an admitted encoding or
+   configured instrument rail supplies a defensible bound, otherwise report
+   the test as unavailable rather than assuming one;
+3. detect stuck runs and isolated spikes with sample-rate-aware registered
+   thresholds, exact record-boundary state, metadata/rate/session transition
+   handling, and synthetic counterexamples;
+4. maintain a bounded causal noise baseline with explicit warmup/insufficient-
+   evidence states and emit value-free health summaries that refine component
+   eligibility without discarding original samples; and
+5. test clean, clipped, saturated, stuck, spike, noisy, quiet, transition, gap,
+   overload, reset, recovery, deterministic replay, and no-silent-assumption
+   slices before recording the gate.
 
-After this assembly/continuity boundary passes, implement clipping, saturation,
-stuck/spike, and causal noise-health observations before beginning detection.
+After this health boundary passes, begin the transparent causal detector and
+picker milestone.
 No desktop or other UI work begins before scientific analysis through
 intensity products exists.

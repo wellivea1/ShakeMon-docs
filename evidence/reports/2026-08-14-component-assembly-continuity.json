@@ -1,0 +1,159 @@
+{
+  "schema": "eew.component-assembly-continuity-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "ad8423fa10e1279b6404bbc6048dbb3b5cf077d9",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "normalizer": "eew-core/instrument-sensitivity-normalization/1",
+    "assembler": "eew-core/component-assembler/1",
+    "window_summary_schema": "eew.component-window.summary/1",
+    "statistics_schema": "eew.component-assembly.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/1",
+    "cli_processing_clock": "eewctl/capture-arrival-utc-offset/1",
+    "default_reorder_window_nanos": 250000000,
+    "maximum_reorder_window_nanos": 5000000000,
+    "maximum_records_per_window": 6,
+    "default_maximum_pending_records": 4096,
+    "default_maximum_tracked_groups": 1024,
+    "default_maximum_tracked_streams": 3072,
+    "default_maximum_recent_record_ids": 8192,
+    "orientation_tolerance_degrees": 5.0,
+    "sample_rate_maximum_relative_error": 1e-9,
+    "response_removed": false
+  },
+  "verdicts": [
+    {
+      "gate": "DP-1",
+      "verdict": "pass_for_registered_component_boundary",
+      "claim_limit": "live metadata refresh/version selection and daemon continuity remain insufficient"
+    },
+    {
+      "gate": "DP-3",
+      "verdict": "pass_for_registered_configurable_bound",
+      "claim_limit": "configured 250 ms default and 5 s ceiling; no measured latency distribution"
+    },
+    {
+      "gate": "DP-4",
+      "verdict": "pass_for_registered_component_window_boundary",
+      "claim_limit": "missing components emit explicitly without blocking other groups; no live provider outage timer"
+    },
+    {
+      "gate": "DP-5",
+      "verdict": "pass_for_registered_in_process_horizon",
+      "claim_limit": "pending and recent record IDs only; reset and restart do not preserve history"
+    },
+    {
+      "gate": "SC-AD-12",
+      "verdict": "partial",
+      "claim_limit": "component continuity and transition observations exist; no durable export, aggregation, or alerting"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "grouping and geometry validation exist; no orientation transform or causal response processing"
+    },
+    {
+      "gate": "SC-WN-03",
+      "verdict": "partial",
+      "claim_limit": "gaps, overlaps, timing, rate, session, and metadata transitions exist; no clipping, saturation, stuck, spike, or noise detection"
+    },
+    {
+      "gate": "SC-WN-04",
+      "verdict": "partial",
+      "claim_limit": "structured eligible, degraded, and ineligible reasons exist; no scientific consumer applies weights"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "bounded value-free statistics exist; no durable metrics system or SLO"
+    }
+  ],
+  "tests": {
+    "focused_component_assembly": {
+      "passed": 10,
+      "failed": 0
+    },
+    "eew_capture": {
+      "passed": 13,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 6,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 350,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95
+  },
+  "registered_slices": [
+    "complete_zne_deadline",
+    "rotated_12_geometry",
+    "missing_component_nonblocking",
+    "duplicate_record_id",
+    "late_finalized_interval",
+    "bounded_reorder",
+    "contiguous_samples",
+    "gap",
+    "overlap",
+    "metadata_epoch_transition",
+    "metadata_snapshot_transition",
+    "sample_rate_transition",
+    "transport_session_transition",
+    "position_disagreement",
+    "sample_rate_disagreement",
+    "sample_count_disagreement",
+    "physical_unit_disagreement",
+    "physical_unavailable",
+    "misoriented_axes",
+    "nonorthogonal_axes",
+    "bounded_overload",
+    "clock_regression",
+    "no_loss_reset_recovery",
+    "deterministic_value_free_summary"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "processing_clock_regression",
+    "deadline_overflow",
+    "unsupported_channel_code",
+    "pending_capacity_exceeded",
+    "window_capacity_exceeded",
+    "tracked_group_capacity_exceeded",
+    "tracked_stream_capacity_exceeded",
+    "time_arithmetic_overflow",
+    "counter_overflow",
+    "pending_state_invariant",
+    "reset_with_pending_records"
+  ],
+  "claims_not_made": [
+    "response_removal",
+    "orientation_transformation",
+    "resampling",
+    "clipping_detection",
+    "saturation_detection",
+    "stuck_detection",
+    "spike_detection",
+    "noise_health",
+    "physical_accuracy",
+    "latency",
+    "throughput",
+    "resource_improvement",
+    "live_metadata_refresh",
+    "persistent_restart_idempotence",
+    "scientific_performance",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}

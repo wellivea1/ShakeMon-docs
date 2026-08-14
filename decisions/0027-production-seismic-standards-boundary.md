@@ -262,6 +262,43 @@ Evidence:
 `../evidence/reports/2026-08-14-typed-waveform-normalization.md` and
 `../evidence/reports/2026-08-14-typed-waveform-normalization.json`.
 
+## Validation result - bounded component assembly and continuity - 2026-08-14
+
+Exact public commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`
+implements a bounded causal assembly layer over unchanged normalized records.
+Its exact group identity retains waveform provider/endpoint, network, station,
+location, channel family, StationXML snapshot hash, and metadata
+provider/endpoint. Every component continues to retain its own exact metadata
+epoch, response, unit, timing, transport, capture, and parser provenance.
+
+The assembler uses a caller-supplied monotonic processing clock, defaults to a
+250 ms component-reorder wait, rejects waits above 5 s, and bounds pending
+records, windows, tracked groups, tracked streams, recent record IDs, and
+records per interval. Missing components expire without blocking unrelated
+groups. Duplicate and late records, per-channel gaps/overlaps, metadata
+epoch/snapshot changes, sample-rate changes, and transport-session changes are
+explicit. Capacity exhaustion, backwards clocks, arithmetic overflow, and
+reset with pending work fail without silent eviction.
+
+StationXML azimuth/dip supplies vertical, horizontal, oblique, channel-code,
+and orthogonality checks for conventional Z/N/E and rotated 1/2 axes.
+Eligibility is emitted as eligible, degraded, or ineligible with structured,
+value-free reasons. This is an interface for the next station-health stage; it
+does not transform components, remove response, filter, resample, classify
+clipping/noise, or apply scientific weights.
+
+Ten focused component cases, thirteen capture cases, six CLI cases, and the
+complete 350-test local gate pass on class-5 registered synthetic/fault-
+injection and class-6 component evidence. The result validates ADR-0027's
+identity, bounded wait, explicit continuity, and fail-closed resource contract
+without changing the decision. It adds no production dependency, FFI,
+provider-terms, data-redistribution, patent/FTO, privacy, credential, or
+network boundary.
+
+Evidence:
+`../evidence/reports/2026-08-14-component-assembly-continuity.md` and
+`../evidence/reports/2026-08-14-component-assembly-continuity.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`
