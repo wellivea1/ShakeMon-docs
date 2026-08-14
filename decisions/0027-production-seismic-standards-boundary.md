@@ -196,6 +196,37 @@ reproduction bytes where provider terms permit.
   snapshot, and observation schema. New dependency/source versions create a new
   decoder provenance version and rerun the gates.
 
+## Validation result - 2026-08-14
+
+Public commits `80300c2a97c04fa66ba75854ef2b071da93e2297` and
+`d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` implement and tighten the
+required official-libmseed differential corpus. The exact external
+`v3.5.4` checkout at
+`d6e6ad306de5b7bdde072e5a5e3d58ddcc11abd8` passed 89/89 upstream tests,
+and the project-authored oracle compiled with MSVC warnings treated as errors.
+Neither libmseed source nor binary enters the repository or product link graph.
+
+The 22-case synthetic corpus contains 12 miniSEED 2/3 format-by-encoding cases
+that both implementations accept with exact agreement on the compared
+identity, time, rate, quality, flags, sample, and next-sample semantics. Three
+malformed cases are mutually rejected, six are explicitly rejected more
+strictly by the project, and zero outcome is unexplained. One retained negative
+result is material: the exact Windows reference process terminated with access
+violation `0xc0000005` when a 512-byte v2 input declared a 1024-byte record
+length. Project preflight rejected the same bytes as truncated before decoder
+entry.
+
+This result confirms the selected boundary rather than changing it. Official C
+tools remain isolated development references; malformed project input remains
+bounded and preflighted before the Rust decoder; and a future production FFI
+migration still requires its own ADR, ABI/allocator review, cross-platform
+failure containment, and renewed corpus. The reference crash is specific to
+the recorded build and is not generalized to every platform.
+
+Evidence:
+`../evidence/reports/2026-08-14-libmseed-differential-corpus.md` and
+`../evidence/reports/2026-08-14-libmseed-differential-corpus.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`

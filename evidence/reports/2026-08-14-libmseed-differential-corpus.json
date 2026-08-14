@@ -1,0 +1,124 @@
+{
+  "schema_version": "eew.libmseed-differential-evidence/1",
+  "date": "2026-08-14",
+  "gate_class": "E",
+  "verdict": "pass_with_retained_negative_reference_result",
+  "evidence_classes": [
+    "registered_synthetic_fault_injection",
+    "component"
+  ],
+  "public_code_commit": "d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe",
+  "corpus": {
+    "schema": "eew-miniseed-differential-corpus-v1",
+    "id": "project-synthetic-miniseed-v1",
+    "cases": 22,
+    "provider_derived_bytes": false,
+    "manifest_sha256": "8f395a525bf7d0fe62110c23e271500c913faaf9e2820d4c2c9b155e53578b5c",
+    "observation_snapshot_sha256": "c1a155ba72b356695d9bcd254eceb62d9745f4253132d12b631d3e831bce25ee",
+    "oracle_source_sha256": "15241d40492d1475c89b2fe2c1c86056fa12596abf31b427bf0aa2bbdcc50263"
+  },
+  "reference": {
+    "name": "EarthScope libmseed",
+    "version": "3.5.4",
+    "tag": "v3.5.4",
+    "commit": "d6e6ad306de5b7bdde072e5a5e3d58ddcc11abd8",
+    "license": "Apache-2.0",
+    "role": "external_non_production_differential_oracle",
+    "upstream_tests_passed": 89,
+    "upstream_tests_failed": 0,
+    "linked_into_product": false
+  },
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "architecture": "x64",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "llvm": "22.1.6",
+    "msvc": "19.44.35228 x64"
+  },
+  "outcomes": {
+    "equivalent_accept": 12,
+    "both_reject": 3,
+    "project_stricter": 6,
+    "reference_crash_project_reject": 1,
+    "unexplained": 0
+  },
+  "equivalent_slices": {
+    "miniseed_2": [
+      "int16_big",
+      "int32_little_with_time_corrections",
+      "float32_big",
+      "float64_little",
+      "steim1_big",
+      "steim2_little"
+    ],
+    "miniseed_3": [
+      "int16",
+      "int32_negative_period",
+      "float32",
+      "float64",
+      "steim1",
+      "steim2"
+    ]
+  },
+  "project_stricter_cases": [
+    "v2-cyclic-blockette",
+    "v2-leap-second",
+    "v3-trailing-byte",
+    "v3-non-object-extra-headers",
+    "v3-lowercase-network",
+    "v3-non-finite-sample"
+  ],
+  "both_reject_cases": [
+    "v2-unsupported-encoding",
+    "v2-impossible-sample-capacity",
+    "v3-corrupt-crc"
+  ],
+  "reference_crash": {
+    "case": "v2-declared-length-too-large",
+    "termination": "exit code: 0xc0000005",
+    "project_disposition": "truncated_rejected_before_decoder"
+  },
+  "compared_fields": [
+    "record_length",
+    "source_identifier",
+    "format_version",
+    "start_time_unix_nanos",
+    "wire_sample_rate_bits",
+    "effective_sample_rate_bits",
+    "encoding",
+    "sample_count",
+    "sample_type",
+    "sample_values_or_ieee_bits",
+    "next_sample_time",
+    "v3_flags",
+    "v3_publication_version",
+    "v3_extra_headers",
+    "v2_mapped_flags",
+    "v2_mapped_publication_version",
+    "v2_timing_quality_percent",
+    "v2_fixed_and_microsecond_time_correction"
+  ],
+  "gates": {
+    "oracle_compiler_warnings_as_errors": "pass",
+    "offline_snapshot_verify": "pass",
+    "fresh_official_verify": "pass",
+    "cargo_xtask_ci": "pass",
+    "nextest_passed": 324,
+    "nextest_failed": 0,
+    "nextest_skipped": 0,
+    "doctest_compile_fail_passed": 1,
+    "deterministic_fuzz_smoke_executions": 23417,
+    "deterministic_fuzz_smoke_files": 95,
+    "hosted_ci_observed": false
+  },
+  "claim_limits": [
+    "not comprehensive miniSEED conformance",
+    "not provider waveform evidence",
+    "not latency or throughput evidence",
+    "not StationXML join or physical-unit evidence",
+    "not scientific validation",
+    "not operational qualification",
+    "reference crash is specific to the recorded OS/compiler/build"
+  ],
+  "next_bounded_action": "Join admitted waveforms to exactly one StationXML epoch and produce typed counts-only or explicitly unsupported physical-normalization states with complete provenance."
+}

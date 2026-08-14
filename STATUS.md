@@ -6,18 +6,24 @@ Terminal status: **Checkpoint — continuation required**
 
 ## Current iteration and bounded milestone
 
-- Iteration: 2 — waveform normalization and station health, beginning with
-  the required decoder differential corpus.
-- Completed bounded milestone: deterministic immutable-capture replay,
+- Iteration: 2 — waveform normalization and station health, with the required
+  decoder differential boundary complete.
+- Completed bounded milestone: the versioned 22-case project-authored
+  miniSEED 2/3 corpus against official EarthScope libmseed 3.5.4, including
+  exact v2 quality/time mapping and a retained reference-process crash, at
+  exact public-code commit
+  `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`, pushed to
+  `origin/main`.
+- Previous bounded milestone: deterministic immutable-capture replay,
   canonical input-ledger version 1, registered replay faults, and
   capture-regenerating verification at exact public-code commit
-  `b18db73d0391b492fa0ef9048537a0a721ee7ec8`, pushed to
-  `origin/main`.
-- Previous bounded milestone: configured SeedLink-to-immutable-capture seam at
+  `b18db73d0391b492fa0ef9048537a0a721ee7ec8`.
+- Earlier bounded milestone: configured SeedLink-to-immutable-capture seam at
   exact public-code commit
   `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`.
-- Active bounded milestone: build the differential miniSEED corpus against
-  official libmseed before decoded samples enter normalization.
+- Active bounded milestone: join an admitted waveform to exactly one
+  StationXML epoch and introduce typed counts-only versus supported or
+  explicitly unsupported physical-normalization states.
 - Repository: private
   `https://github.com/wellivea1/seismic-code`; local public-code `main`
   tracks `origin/main`.
@@ -66,6 +72,10 @@ Implemented product groundwork now includes:
   reconnect/resume, finite reconnect schedules, and explicit gap, overlap,
   reset, and v3-wrap sequence state;
 - exact frame capture and read-back before strict miniSEED 2/3 admission;
+- a hash-bound 22-case project-authored miniSEED differential corpus, offline
+  stable verifier, and opt-in isolated official-libmseed 3.5.4 oracle covering
+  both formats, all six admitted encodings, timing/quality, and malformed
+  boundaries;
 - per-record post-capture data age and structured acquisition events;
 - `eewctl provider capture --frames N` and independent
   `eewctl provider verify` without raw-byte display;
@@ -98,19 +108,25 @@ latency/continuity benchmark, prospective operation, scientific result, public
 corpus authorization, or operational qualification. Official native alerts
 remain primary.
 
+The differential result is class-5/6 synthetic/component evidence. It proves
+only the registered decoder boundary on one exact official build; it does not
+prove comprehensive miniSEED conformance, provider behavior, StationXML
+joining, physical units, scientific accuracy, latency, or operations.
+
 ## Current gate verdicts
 
 | Gate | Class | Verdict | Evidence or reason |
 |---|---|---|---|
 | Completion-contract parser | E | pass | Exact schema and 97-row contract validate with zero invalid/stale entries. |
-| Completion contract | E | fail | The authoritative command reports 13 partial and 65 unimplemented required rows; its exit 1 is expected. |
+| Completion contract | E | fail | The authoritative command reports 13 partial and 63 unimplemented required rows; its exit 1 is expected. |
 | Configured SeedLink waveform input | E | pass | Exact commit `d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`; shared CLI/daemon runtime, deterministic negotiation/reconnect/sequence/failure tests, and one bounded live v3 proof. |
 | Exact live capture with receipt/session provenance | E | pass | One 520-byte frame was finalized and read back before miniSEED trust, then independently re-verified byte-for-byte and hash-for-hash. |
 | Raw-retention configuration | E | pass for current seam | Enabled live acquisition rejects absent explicit permission or printable basis; disabled and dry-run configurations do not connect. Campaign retention/capacity gates remain incomplete. |
 | Bounded backpressure and storage acknowledgement | E | pass | Deterministic queue-saturation and read-back-failure tests are fail-closed and accepted work drains. |
-| Complete local repository gate | E | pass | Exact replay commit tree passed `cargo xtask ci`: 322/322 nextest cases, zero skipped, one compile-fail doctest, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
-| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the replay commit is pending. |
+| Complete local repository gate | E | pass | Exact public commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` passed `cargo xtask ci`: 324/324 nextest cases, zero skipped, one compile-fail doctest, the required 22-case offline differential verifier, warning-denied build/lint/docs, both dependency graphs, 23,417 deterministic fuzz-smoke cases over 95 synthetic files, spelling, Actions lint, and TOML formatting. |
+| Hosted supported-OS/coverage/sanitizer CI | E | pass on earlier lineage | Run `31762918019` passed Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs at exact Phase A commit `1a0412ac9930370b5d812b1a86755f161435710b`. Hosted evidence for the current differential commit has not been observed. |
 | Bounded StationXML snapshot and epoch admission | E | pass | Class-6 synthetic boundary evidence; complete XSD, live retrieval, and waveform join remain insufficient. |
+| Official-libmseed differential boundary | E | pass with retained negative reference result | Exact public commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe`; 12 admitted format/encoding cases agree exactly on compared semantics, three cases are mutually rejected, six are explicitly project-stricter, one exact reference process crashes while project preflight rejects safely, and zero outcome is unexplained. Evidence is class 5/6 only. |
 | Deterministic captured replay | E | pass | Exact commit `b18db73d0391b492fa0ef9048537a0a721ee7ec8`; original-time, accelerated, and step modes repeat to exact canonical bytes and are reachable through `eewctl`. |
 | Registered replay faults | E | pass | All nine version-1 operations, explicit drops, immutable-input isolation, strict conflicts/ranges/targets, and repeated hashes pass class-5/6 tests. |
 | Capture-regenerating ledger verification | E | pass | Synthetic faulted and retained private capture ledgers regenerate byte-for-byte from independently verified captures; no raw payload is serialized or displayed. |
@@ -155,8 +171,8 @@ in this status or the Git repositories.
 
 ## Blockers and changed risks
 
-No external input blocks the official-libmseed differential corpus or the
-subsequent normalization implementation. Later external boundaries remain:
+No external input blocks the first waveform-to-epoch join and typed
+normalization seam. Later external boundaries remain:
 
 - provider/network-specific rights and attribution review before sharing any
   reusable waveform corpus beyond the private development boundary;
@@ -185,16 +201,21 @@ Current technical risks:
   excluded-exposure evidence;
 - metadata retrieval/refresh/storage and waveform-epoch joining are absent;
 - pre-1.0 seismic decoders remain a structurally-valid-but-wrong interpretation
-  risk; complete StationXML XSD and libmseed differential evidence are absent;
+  risk outside the 22 registered differential cases; complete StationXML XSD
+  conformance evidence remains absent;
+- the exact Windows official-libmseed reference build crashed on one declared-
+  length fault, so it remains an isolated development oracle rather than an
+  in-process fallback; other platform/build behavior is unobserved;
 - archive-derived historical replay lacks a versioned adapter and explicit
   modeled-arrival/evidence provenance;
-- canonical byte identity has been exercised on the pinned Windows target but
-  not yet observed on hosted Linux or macOS for the replay commit;
+- canonical corpus/snapshot identity and new v2 quality comparisons pass on
+  the pinned Windows target but have not been observed in hosted Linux or
+  macOS CI for the current commit;
 - replay byte-range replacement is a transport fault surrogate, not decoded
   sample clipping or saturation detection;
 - no confirmed same-region secondary provider exists;
-- release provenance and hosted evidence for the replay commit remain
-  incomplete.
+- release provenance and hosted evidence for the current differential commit
+  remain incomplete.
 
 ## Standing-lane health
 
@@ -203,20 +224,26 @@ Current technical risks:
   behavior pass. Replay regenerates ledgers from the same immutable bytes.
   Long-run capture/capacity/retention monitoring is not run.
 - CI/replay/evidence: exact code commit
-  `b18db73d0391b492fa0ef9048537a0a721ee7ec8` passes every local gate with
-  322 tests and 23,417 deterministic fuzz-smoke cases. Deterministic captured
-  replay is complete; the decoder differential corpus is active.
+  `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` passes every local gate with
+  324 tests, the 22-case offline differential verifier, and 23,417
+  deterministic fuzz-smoke cases. Deterministic captured replay and the
+  required decoder differential corpus are complete.
 - Security/licensing: no committed credentials observed; GPL declarations and
-  both dependency-policy graphs pass. Plaintext transport and release review
-  remain explicit risks.
-- Documentation/schema: ADR-0028, matrix, human report, machine report, and
-  this status agree on the three changed rows, input-only ledger boundary, and
-  component-only retained live-input classification.
+  both dependency-policy graphs pass. External Apache-2.0 libmseed remains
+  unvendored and unlinked. Plaintext transport, the retained reference crash,
+  and release review remain explicit risks.
+- Documentation/schema: ADR-0027, ADR-0028, matrix, differential human/machine
+  reports, and this status agree on the decoder gate, negative result,
+  input-only ledger boundary, and class-5/6 claim limit.
 
 ## Current evidence paths
 
 - Completion contract:
   `internal/implementation/software-completion-matrix.md`
+- Official-libmseed differential report:
+  `internal/evidence/reports/2026-08-14-libmseed-differential-corpus.md`
+- Machine-readable differential evidence:
+  `internal/evidence/reports/2026-08-14-libmseed-differential-corpus.json`
 - Deterministic capture-replay report:
   `internal/evidence/reports/2026-08-14-deterministic-capture-replay.md`
 - Machine-readable replay evidence:
@@ -244,19 +271,20 @@ Current technical risks:
 
 ## Next bounded action
 
-Build the differential miniSEED corpus required before normalization:
+Implement the first typed normalization seam:
 
-1. establish the exact official-libmseed version, build/link boundary, license,
-   and platform availability without adding it to the production critical path;
-2. define versioned project-owned differential cases for miniSEED 2 and 3,
-   including encodings, time corrections, rates, CRC, identity, and malformed
-   boundaries already admitted or rejected by `eew-ingest`;
-3. compare decoded identity, start/end time, rate, sample count/type/values,
-   timing quality, flags, and failure disposition against official libmseed;
-4. fail closed on any unexplained semantic divergence and preserve a minimal
-   legal synthetic regression corpus; and
-5. gate and commit the corpus/harness, then begin typed physical-unit
-   normalization and station-health state.
+1. join an `AdmittedMiniSeedRecord` to exactly one matching StationXML channel
+   epoch by canonical source and the complete record interval, failing closed
+   on missing, ambiguous, or epoch-crossing metadata;
+2. retain raw-record, metadata-snapshot, epoch, response, parser, units,
+   timing-quality, and sample provenance in the joined observation;
+3. preserve original counts independently of physical conversion;
+4. define typed acceleration, velocity, and displacement units and emit
+   physical values only when the admitted sensitivity/response and unit chain
+   support the conversion; otherwise emit an explicit non-physical reason; and
+5. test epoch boundaries, identity mismatch, unknown/mismatched units, missing
+   calibration, invalid gain, non-finite output, deterministic replay, and the
+   no-silent-unit-assumption invariant before the next component-grouping step.
 
-Do not consume decoded samples in scientific processing until this differential
-boundary passes.
+Do not consume decoded samples in scientific processing until the exact
+metadata join and typed physical-unit admission boundary pass.
