@@ -1,0 +1,626 @@
+{
+  "schema_version": "eew.provenance-curated-records/1",
+  "records": [
+    {
+      "id": "project:license-gpl-3.0-only",
+      "name": "Project GPL-3.0-only license declaration and scope notice",
+      "kind": "code",
+      "version": "GPL-3.0-only; ADR-0010; LICENSE sha256:3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "source": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "retrieved_at": "2026-08-13T06:17:17.9760087Z",
+      "license_expression": "GPL-3.0-only",
+      "license_files": [
+        {
+          "path": "workspace://LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "workspace://NOTICE",
+          "sha256": "81647e30d170cdded780c8f59a43b2383475c2cb0c38c5c0c5b122bf1f4a4c54"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "GPLv3 contains its stated patent terms, but ADR-0010 is not a scientific-method patent/FTO opinion and no copyright-holder identity is inferred from Git configuration.",
+      "model_weight_terms": "Not covered unless a project-authored weight artifact is expressly licensed GPL-3.0-only; no weights are present.",
+      "data_terms": "The project license does not grant rights to provider data, external catalogs, standards text, datasets, coefficients, or separately licensed material.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Comply with GPLv3, retain applicable notices, and provide Corresponding Source and installation information when required by the license.",
+      "citation": "internal/decisions/0010-gpl-3-only-project-license.md",
+      "integration_mode": "copied",
+      "clean_room_record": null,
+      "region_and_instruments": "none; repository licensing boundary",
+      "generated_method": "Maintainer license selection recorded in ADR-0010; exact unmodified official GNU GPLv3 text and project scope notice hashed from the workspace.",
+      "reviewer": "repository maintainer decision; Codex provenance inspection (not legal advice)",
+      "review_date": "2026-08-13",
+      "known_limitations": [
+        "The 48-commit history has one configured author identity, which is not proof of legal ownership or employer clearance.",
+        "A release-grade third-party notice/SBOM bundle and reviewed public-history export remain incomplete.",
+        "Provider, data, model, weight, standard, patent/FTO, and operational rights remain separately reviewable."
+      ],
+      "dependency_roles": [
+        "project-license",
+        "release-boundary"
+      ]
+    },
+    {
+      "id": "tool:rust-toolchain",
+      "name": "Rust compiler, Cargo, Rustfmt, and Clippy toolchain",
+      "kind": "code",
+      "version": "1.97.0; rustc commit 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3; cargo commit c980f4866141969fab6254a680546a277789d6f0",
+      "source": "https://github.com/rust-lang/rust/tree/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT OR Apache-2.0",
+      "license_files": [
+        {
+          "path": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "path": "https://github.com/rust-lang/rust/blob/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/LICENSE-MIT",
+          "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No toolchain-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Comply with the selected license branch and all component-specific third-party notices.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned rust-toolchain.toml plus local rustc/cargo --version --verbose; license files hashed from the matching rust-lang/rust commit through the GitHub API.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The installed toolchain contains LLVM and other components with separate notices that are not enumerated by this top-level record.",
+        "The toolchain is a build dependency and is not currently redistributed by this repository."
+      ],
+      "canonical_repository": "https://github.com/rust-lang/rust",
+      "dependency_roles": [
+        "compiler",
+        "formatter",
+        "linter"
+      ]
+    },
+    {
+      "id": "tool:rust-nightly-fuzz",
+      "name": "Pinned Rust nightly and LLVM sanitizer toolchain for fuzzing",
+      "kind": "code",
+      "version": "nightly-2026-08-11; rustc 1.99.0-nightly; commit 12c36e2539c54397c51d6ea4401defd8768a4f5b; LLVM 23.1.0",
+      "source": "https://github.com/rust-lang/rust/tree/12c36e2539c54397c51d6ea4401defd8768a4f5b",
+      "retrieved_at": "2026-08-12T21:54:06.191Z",
+      "license_expression": "MIT OR Apache-2.0; bundled components carry separate notices",
+      "license_files": [
+        {
+          "path": "rustup://nightly-2026-08-11/share/doc/cargo/LICENSE-APACHE",
+          "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb"
+        },
+        {
+          "path": "rustup://nightly-2026-08-11/share/doc/cargo/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "rustup://nightly-2026-08-11/share/doc/cargo/LICENSE-THIRD-PARTY",
+          "sha256": "cbc759b1f17a2ac38fe3eb9e9563b1a08ba0f900611c49faaf68b46907b6d898"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No toolchain-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Comply with the selected license branch and bundled component notices if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned workflow version plus local rustc --version --verbose and hashes over installed Cargo license files.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The nightly toolchain is restricted to fuzz instrumentation and is not the production compiler.",
+        "The complete bundled LLVM and toolchain notice graph is not expanded into individual records."
+      ],
+      "canonical_repository": "https://github.com/rust-lang/rust",
+      "dependency_roles": [
+        "fuzz-compiler",
+        "sanitizer-toolchain"
+      ]
+    },
+    {
+      "id": "tool:cargo-fuzz",
+      "name": "cargo-fuzz",
+      "kind": "code",
+      "version": "0.13.2; commit 984c861c8dfea28055254c5f1d2659ab2cd63f76",
+      "source": "https://crates.io/crates/cargo-fuzz/0.13.2",
+      "retrieved_at": "2026-08-12T21:54:06.191Z",
+      "license_expression": "MIT OR Apache-2.0",
+      "license_files": [
+        {
+          "path": "cargo-registry://cargo-fuzz@0.13.2/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "cargo-registry://cargo-fuzz@0.13.2/LICENSE-MIT",
+          "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the notice required by the selected license branch if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned workflow/install version, local version output, crate VCS metadata, package checksum, and packaged license hashes.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Installed with cargo install --locked; its tool-only transitive graph is governed by the packaged lockfile and is not expanded in this curated record."
+      ],
+      "canonical_repository": "https://github.com/rust-fuzz/cargo-fuzz",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "package_checksum_sha256": "5acfd01930e49823e58c30dd8012d3338a620377d7c7d4cc140ca4b2169400e2",
+      "dependency_roles": [
+        "fuzz-orchestration-tool"
+      ]
+    },
+    {
+      "id": "fuzz:cargo-crates-io:libfuzzer-sys@0.4.13",
+      "name": "libfuzzer-sys",
+      "kind": "code",
+      "version": "0.4.13; commit 719e4efb9b8857ebaa782ae59376c8cbb78fed0f",
+      "source": "https://crates.io/crates/libfuzzer-sys/0.4.13",
+      "retrieved_at": "2026-08-12T21:54:06.191Z",
+      "license_expression": "(MIT OR Apache-2.0) AND NCSA",
+      "license_files": [
+        {
+          "path": "cargo-registry://libfuzzer-sys@0.4.13/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "cargo-registry://libfuzzer-sys@0.4.13/LICENSE-MIT",
+          "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No dependency-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the applicable MIT/Apache and vendored LLVM libFuzzer NCSA notices if redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Exact fuzz/Cargo.lock version and checksum, crate VCS metadata, declared license expression, and packaged MIT/Apache license hashes.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The crate declares NCSA for vendored libFuzzer sources but does not package a separate root NCSA license file; the upstream source notice bundle requires release review.",
+        "This dependency is linked only into the non-publishable fuzz target and never into production binaries.",
+        "The separate fuzz lockfile's transitive packages are checked by cargo-deny but are not expanded by the current root-lock provenance generator."
+      ],
+      "canonical_repository": "https://github.com/rust-fuzz/libfuzzer",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "package_checksum_sha256": "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2",
+      "dependency_roles": [
+        "fuzz-runtime",
+        "sanitizer-instrumentation"
+      ]
+    },
+    {
+      "id": "tool:cargo-nextest",
+      "name": "cargo-nextest",
+      "kind": "code",
+      "version": "0.9.143; commit 60fa45f638ffc3f35e74afa65737f45fcd32db2a",
+      "source": "https://crates.io/crates/cargo-nextest/0.9.143",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "Apache-2.0 OR MIT",
+      "license_files": [
+        {
+          "path": "cargo-registry://cargo-nextest@0.9.143/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "cargo-registry://cargo-nextest@0.9.143/LICENSE-MIT",
+          "sha256": "79e1e84378f5cbb0fd3f7314e80d0a02cbb8454247cecee3326c512ed7234797"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the notice required by the selected license branch if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned CI version, local version output, crate metadata, and SHA-256 over packaged license files.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Installed with cargo install --locked; the tool's transitive build graph is governed by its packaged lockfile and is not expanded in this project inventory."
+      ],
+      "canonical_repository": "https://github.com/nextest-rs/nextest",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "dependency_roles": [
+        "test-tool"
+      ]
+    },
+    {
+      "id": "tool:cargo-deny",
+      "name": "cargo-deny",
+      "kind": "code",
+      "version": "0.20.2",
+      "source": "https://crates.io/crates/cargo-deny/0.20.2",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT OR Apache-2.0",
+      "license_files": [
+        {
+          "path": "cargo-registry://cargo-deny@0.20.2/LICENSE-APACHE",
+          "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+        },
+        {
+          "path": "cargo-registry://cargo-deny@0.20.2/LICENSE-MIT",
+          "sha256": "090a294a492ab2f41388252312a65cf2f0e423330b721a68c6665ac64766753b"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the notice required by the selected license branch if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned CI version, local version output, crate metadata, and SHA-256 over packaged license files.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "A passing automated scan is evidence, not a legal conclusion.",
+        "Installed with cargo install --locked; the tool's transitive build graph is not expanded in this project inventory."
+      ],
+      "canonical_repository": "https://github.com/EmbarkStudios/cargo-deny",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "dependency_roles": [
+        "dependency-policy-tool"
+      ]
+    },
+    {
+      "id": "tool:cargo-llvm-cov",
+      "name": "cargo-llvm-cov",
+      "kind": "code",
+      "version": "0.8.7",
+      "source": "https://crates.io/crates/cargo-llvm-cov/0.8.7",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "Apache-2.0 OR MIT",
+      "license_files": [
+        {
+          "path": "cargo-registry://cargo-llvm-cov@0.8.7/LICENSE-APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "cargo-registry://cargo-llvm-cov@0.8.7/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the notice required by the selected license branch if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned CI version, local version output, crate metadata, and SHA-256 over packaged license files.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Coverage is an engineering diagnostic and does not establish scientific correctness.",
+        "Installed with cargo install --locked; the tool's transitive build graph is not expanded in this project inventory."
+      ],
+      "canonical_repository": "https://github.com/taiki-e/cargo-llvm-cov",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "dependency_roles": [
+        "coverage-tool"
+      ]
+    },
+    {
+      "id": "tool:typos-cli",
+      "name": "typos-cli",
+      "kind": "code",
+      "version": "1.49.0; source commit 8a48f81b6c64dcfea44b3633223084c4be58ac5f",
+      "source": "https://crates.io/crates/typos-cli/1.49.0",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT OR Apache-2.0",
+      "license_files": [
+        {
+          "path": "https://github.com/crate-ci/typos/blob/8a48f81b6c64dcfea44b3633223084c4be58ac5f/LICENSE-APACHE",
+          "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        },
+        {
+          "path": "https://github.com/crate-ci/typos/blob/8a48f81b6c64dcfea44b3633223084c4be58ac5f/LICENSE-MIT",
+          "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the notice required by the selected license branch if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned CI version, local crate/VCS metadata, and SHA-256 over canonical license files at the recorded source commit.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The cached typos-cli crate package did not contain the root license files despite declaring them in package include metadata; hashes therefore reference the matching upstream source commit.",
+        "Installed with cargo install --locked; the tool's transitive build graph is not expanded in this project inventory."
+      ],
+      "canonical_repository": "https://github.com/crate-ci/typos",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "dependency_roles": [
+        "spelling-tool"
+      ]
+    },
+    {
+      "id": "tool:taplo-cli",
+      "name": "taplo-cli",
+      "kind": "code",
+      "version": "0.10.0; source commit 20a9145169437bb1a5629577094f20c01e83369b",
+      "source": "https://crates.io/crates/taplo-cli/0.10.0",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/tamasfe/taplo/blob/20a9145169437bb1a5629577094f20c01e83369b/LICENSE",
+          "sha256": "b23690ab205e06bf09725ef88e0b321175cbc2dd4d9f8ec7f7cd0577302c244d"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned CI version, local crate/VCS metadata, and SHA-256 over the canonical license file at the recorded source commit.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The cached taplo-cli crate package did not contain the repository-root license file; the hash therefore references the matching upstream source commit.",
+        "Installed with cargo install --locked; the tool's transitive build graph is not expanded in this project inventory."
+      ],
+      "canonical_repository": "https://github.com/tamasfe/taplo",
+      "package_source": "registry+https://github.com/rust-lang/crates.io-index",
+      "dependency_roles": [
+        "toml-format-tool"
+      ]
+    },
+    {
+      "id": "tool:actionlint",
+      "name": "actionlint",
+      "kind": "code",
+      "version": "1.7.12",
+      "source": "https://github.com/rhysd/actionlint/tree/v1.7.12",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/rhysd/actionlint/blob/v1.7.12/LICENSE.txt",
+          "sha256": "03a26b06d224380a02bf100e05fff3b2dfc71b14d4e2fa685ec9963a87563c22"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Pinned Go module tag, local actionlint version output, and SHA-256 over the cached module license file.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The GitHub workflow linter is a repository tool and is not currently redistributed."
+      ],
+      "canonical_repository": "https://github.com/rhysd/actionlint",
+      "package_source": "https://proxy.golang.org/github.com/rhysd/actionlint/@v/v1.7.12.zip",
+      "dependency_roles": [
+        "workflow-lint-tool"
+      ]
+    },
+    {
+      "id": "github-action:actions-checkout",
+      "name": "actions/checkout",
+      "kind": "code",
+      "version": "11bd71901bbe5b1630ceea73d27597364c9af683 (v4.2.2)",
+      "source": "https://github.com/actions/checkout/tree/11bd71901bbe5b1630ceea73d27597364c9af683",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE",
+          "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No action-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "The action receives repository contents and a scoped GitHub token during CI; workflow permissions are contents: read.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Full commit pin from .github/workflows/ci.yml; license content retrieved and hashed through the GitHub API.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Bundled JavaScript dependencies and their generated .licenses material are not expanded into individual records here.",
+        "Execution depends on the GitHub Actions service and mutable hosted-runner images."
+      ],
+      "canonical_repository": "https://github.com/actions/checkout",
+      "dependency_roles": [
+        "ci-action"
+      ]
+    },
+    {
+      "id": "github-action:actions-upload-artifact",
+      "name": "actions/upload-artifact",
+      "kind": "code",
+      "version": "ea165f8d65b6e75b540449e92b4886f43607fa02 (v4.6.2)",
+      "source": "https://github.com/actions/upload-artifact/tree/ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/LICENSE",
+          "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No action-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "The action uploads JUnit and LCOV engineering artifacts to GitHub Actions with fourteen-day retention; no waveform or provider data is in those artifacts.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Full commit pin from .github/workflows/ci.yml; license content retrieved and hashed through the GitHub API.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Bundled JavaScript dependencies and their generated .licenses material are not expanded into individual records here.",
+        "Artifact confidentiality depends on repository and GitHub Actions access settings; no internal or provider data may be uploaded by default CI."
+      ],
+      "canonical_repository": "https://github.com/actions/upload-artifact",
+      "dependency_roles": [
+        "ci-action"
+      ]
+    },
+    {
+      "id": "ci-environment:github-hosted-runner-images",
+      "name": "GitHub-hosted runner images",
+      "kind": "code",
+      "version": "ubuntu-latest, windows-latest, macos-latest (mutable labels)",
+      "source": "https://github.com/actions/runner-images",
+      "retrieved_at": "2026-08-12T20:15:45.414Z",
+      "license_expression": "UNKNOWN",
+      "license_files": [],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No image-wide patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "CI receives repository source and emits build/test diagnostics; pull-request validation requires no repository secrets.",
+      "redistribution_allowed": "unknown",
+      "attribution_required": "Hosted image and bundled tool notices must be reviewed if any image or binary bundle is redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "",
+      "generated_method": "Observed matrix labels in .github/workflows/ci.yml.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The *-latest labels are mutable and no remote run/image release was observed in this workspace.",
+        "Each hosted image contains many separately licensed tools that are outside this source-distribution inventory.",
+        "This unresolved execution-environment provenance prevents a reproducible-build claim."
+      ],
+      "canonical_repository": "https://github.com/actions/runner-images",
+      "dependency_roles": [
+        "ci-execution-environment"
+      ]
+    },
+    {
+      "id": "generated:synthetic-transport-fixture-v1",
+      "name": "Synthetic opaque transport fixture",
+      "kind": "generated",
+      "version": "sha256:4bee63f36e7b579dc86f7f2d411bc07ee5b312323df820c720c848bfe28a10c5",
+      "source": "workspace://tests/fixtures/synthetic-transport.bin",
+      "retrieved_at": "2026-08-12T06:47:40.856Z",
+      "license_expression": "GPL-3.0-only",
+      "license_files": [
+        {
+          "path": "workspace://LICENSE",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No scientific method, waveform codec, or external implementation is embodied in the opaque fixture.",
+      "model_weight_terms": "",
+      "data_terms": "Project-authored 191-byte synthetic payload; not an earthquake waveform, provider capture, or real station record.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Governed by GPL-3.0-only and the root NOTICE; no external provider attribution applies.",
+      "citation": "",
+      "integration_mode": "reimplemented",
+      "clean_room_record": null,
+      "region_and_instruments": "none; synthetic opaque bytes",
+      "generated_method": "Authored for deterministic capture round-trip tests; SHA-256 and byte length recorded by the groundwork evidence report.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "Redistribution must comply with GPL-3.0-only and the reviewed public-export boundary.",
+        "Synthetic evidence says nothing about waveform parsing, scientific performance, provider compatibility, or operational qualification."
+      ],
+      "dependency_roles": [
+        "test-fixture"
+      ]
+    },
+    {
+      "id": "provider:earthscope-seedlink-export-audit-only",
+      "name": "EarthScope SeedLink Export Service audit boundary",
+      "kind": "provider",
+      "version": "SeedLink 4.0; RingServer 4.5.5 observed 2026-08-12",
+      "source": "seedlink://rtserve.earthscope.org:18000",
+      "retrieved_at": "2026-08-12T19:51:20.2770646Z",
+      "license_expression": "UNKNOWN",
+      "license_files": [],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No provider-specific patent/FTO opinion is required for the inventory-only protocol observation; later scientific methods and integrated software remain separately reviewable.",
+      "model_weight_terms": "",
+      "data_terms": "Official service terms and documentation were reviewed for one respectful inventory-only query. No waveform request or raw payload retention occurred. Raw provider payload is not authorized for this repository; retention and redistribution rights for any future selected stream remain unresolved.",
+      "redistribution_allowed": "unknown",
+      "attribution_required": "EarthScope citation guidance applies to future use; exact network/provider attribution must be preserved.",
+      "citation": "https://www.earthscope.org/how-to-cite/",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "IU_ANMO exact station inventory query; no station match; no region or instrument stream selected",
+      "generated_method": "One registered INFO STREAMS query under internal/audits/2026-08-12-earthscope-provider-inventory-registration.json; structured observation only.",
+      "reviewer": "Codex implementation session (non-legal terms review)",
+      "review_date": "2026-08-12",
+      "known_limitations": [
+        "The negative exact-station result does not establish regional inventory, latency, continuity, metadata quality, or scientific usability.",
+        "No live ingestion adapter is authorized or implemented.",
+        "Provider/network retention and redistribution rights require written evidence before raw capture.",
+        "The endpoint used unencrypted transport for public inventory only."
+      ],
+      "canonical_repository": "https://docs.earthscope.org/service/seedlink",
+      "dependency_roles": [
+        "audit-only-provider"
+      ]
+    }
+  ]
+}

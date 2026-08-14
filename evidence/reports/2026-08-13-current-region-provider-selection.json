@@ -1,0 +1,56 @@
+{
+  "schema": "eew.region-provider-selection/1",
+  "report_date_local": "2026-08-13",
+  "observation_date_utc": "2026-08-14",
+  "source_commit": "1a0412ac9930370b5d812b1a86755f161435710b",
+  "evidence_class": 6,
+  "evidence_label": "bounded component-level live observation; not a prospective, captured-replay, latency-benchmark, or qualification result",
+  "retention": {
+    "provider_waveform_bytes_retained": false,
+    "raw_metadata_bodies_retained": false,
+    "normalized_metadata_retained_in_this_record": false,
+    "retained_material": "request and response hashes, aggregate inventory metrics, record summaries, timings, endpoint identities, and typed failures"
+  },
+  "client": {
+    "name": "EarthScope slinktool",
+    "version": "5.0.0",
+    "source_commit": "46e9e2ab360ad4f0cd32c0a5b3470d7166bbe444",
+    "libslink_version": "4.3.0",
+    "libmseed_version": "3.5.4"
+  },
+  "metadata_interval_utc": {
+    "start": "2026-08-13T00:00:00Z",
+    "end": "2026-08-14T00:00:00Z"
+  },
+  "metadata_observations": [
+    {"id":"epos_fr_bh","provider":"EPOS-France","network":"FR","family":"BH?","http_status":200,"request_sha256":"e3e5bff7d9823053782d501d6beb5eba78153ff35520ba1856ade823c4c8338f","body_bytes":16448,"body_sha256":"8496e957aa1f1b46303d2853b7d8a56b8124ef440eb8a9d5d8d08b11a5167f","normalized_rows":99,"normalized_sha256":"92f658d6134b3ab68636dddb91e44a50ae351c6599a3273c12125b0571f7ab3f","unique_stations":26,"complete_three_component_groups":33,"three_component_groups":33,"sample_rates_hz":[20,50],"blank_scale_or_units":0,"elapsed_seconds":0.461218},
+    {"id":"epos_fr_hh","provider":"EPOS-France","network":"FR","family":"HH?","http_status":200,"request_sha256":"5d331c6e9d4e276827f7108caab89214c45227e3744eeeb8630cc11bc0a66dea","body_bytes":96163,"body_sha256":"67e2d0ea7c348b91228da91175bf6bf691e03921a0db6278f9f5211dc5b45144","normalized_rows":573,"normalized_sha256":"02bc061f6a7020395a3e820710842f459b661b14f91750a0291cd9d879a10260","unique_stations":183,"complete_three_component_groups":191,"three_component_groups":191,"sample_rates_hz":[100,200],"blank_scale_or_units":0,"elapsed_seconds":0.875066},
+    {"id":"epos_fr_hn","provider":"EPOS-France","network":"FR","family":"HN?","http_status":200,"request_sha256":"43cb5822b32d108c10389025bf38fac016cc85393b7a5c55e8227c09705eedb6","body_bytes":23577,"body_sha256":"54838caf353c8f5dd2011d334c5431b425d412aa1770f6ee8e674967b4c31a1d","normalized_rows":177,"normalized_sha256":"a9a763d109d97429c2d5a8b32283c354362619df423d9dc208a300736136565f","unique_stations":58,"complete_three_component_groups":59,"three_component_groups":59,"sample_rates_hz":[100,125,200],"blank_scale_or_units":0,"elapsed_seconds":0.614436},
+    {"id":"epos_ra_hn","provider":"EPOS-France","network":"RA","family":"HN?","http_status":200,"request_sha256":"777382fa831e1007300b2c42d89b8762070b428f6bab9811f8d33120ced3f1e1","body_bytes":52631,"body_sha256":"9a30f730d390e5767fbcb6a71ffc4006adf98457af4830b79ef0f81ea62db1f8","normalized_rows":409,"normalized_sha256":"402c4f132a9b47fe47bd237f87e7c7ac856a31129063c34ef3af3798fa6b9a84","unique_stations":122,"complete_three_component_groups":126,"three_component_groups":143,"sample_rates_hz":[100,120,125,200],"blank_scale_or_units":0,"elapsed_seconds":0.770504},
+    {"id":"earthscope_ci_bh","provider":"EarthScope","network":"CI","family":"BH?","http_status":200,"request_sha256":"03b56c874d925626db1aa87063ac02ad26e9ec4bd54a1ffe7a65bc35ba7bffb2","body_bytes":126201,"body_sha256":"962cd99f7ae6be833e60ee0cbbc75365ab373414980f62f1df39c5612d112372","normalized_rows":990,"normalized_sha256":"bbc12ae74c17b64059e112d50c32cb3c59a72e4e1d79a8b1af81585c9b261d76","unique_stations":329,"complete_three_component_groups":330,"three_component_groups":330,"sample_rates_hz":[40],"blank_scale_or_units":0,"elapsed_seconds":0.585513},
+    {"id":"earthscope_ci_hh","provider":"EarthScope","network":"CI","family":"HH?","http_status":200,"request_sha256":"36d56ee9a4b758c6b82ce35646aa201fcb0f1929adea625288304905b67098ee","body_bytes":126963,"body_sha256":"8e0620a709f30ef47c112d4efcb27fe3f7caab812d6ce23a9a892d10175397f2","normalized_rows":990,"normalized_sha256":"c8b17997e3693253524c69204ccd4ff81a4a4cc92afe544c03ee0ad201ad149a","unique_stations":329,"complete_three_component_groups":330,"three_component_groups":330,"sample_rates_hz":[100],"blank_scale_or_units":0,"elapsed_seconds":0.197723},
+    {"id":"earthscope_ci_hn","provider":"EarthScope","network":"CI","family":"HN?","http_status":200,"request_sha256":"4caba79cb48832f31b3806b4244884310f2e3fc9c5fd5d31933d6aae9d59104a","body_bytes":230775,"body_sha256":"c7ea34a08427628ec7247c07dc3b7ae25a44ccf27b6aa5ec23f32d0e701d182e","normalized_rows":1773,"normalized_sha256":"6c73af4d24b2cf9e6ec15f359c490cd0fd3da3ab0f5635da21c97079b8d13f73","unique_stations":439,"complete_three_component_groups":589,"three_component_groups":591,"sample_rates_hz":[100,200],"blank_scale_or_units":0,"elapsed_seconds":0.232173},
+    {"id":"earthscope_ci_bn","provider":"EarthScope","network":"CI","family":"BN?","http_status":200,"request_sha256":"57b9e37bcadc9e50c89c831850e57af8ca90111bca60098fac4960ca9ac85187","body_bytes":3491,"body_sha256":"ca406907b6c5ba94b1b2c15b8f891f9833046e2c30dda13a4dfb48d26fbdee40","normalized_rows":27,"normalized_sha256":"615f9c3f73724e093abc723e3eb8f202f4ba2ad5a8310e7a021987135c883c75","unique_stations":6,"complete_three_component_groups":9,"three_component_groups":9,"sample_rates_hz":[20,40],"blank_scale_or_units":0,"elapsed_seconds":0.154325}
+  ],
+  "waveform_observations": [
+    {"id":"earthscope_ci_pasc_live","endpoint":"rtserve.earthscope.org:18500","transport":"TLS with hostname authentication","seedlink":"4.0","selector":"CI_PASC:00HN?.D","observed_start_utc":"2026-08-14T02:31:18.993Z","observed_end_utc":"2026-08-14T02:32:06.129Z","records":19,"sources":3,"record_bytes":9728,"sample_rate_hz":100,"record_end_age_seconds":{"min":3.3,"median":4.4,"mean":4.537,"max":8.2},"raw_retained":false},
+    {"id":"epos_fr_three_station_live","endpoint":"rtserve.resif.fr:18000","transport":"plaintext TCP","seedlink":"3.1","selector":"FR_ABJF:00HH?.D,FR_AGO:00HH?.D,FR_ARGR:00HH?.D","observed_start_utc":"2026-08-14T02:38:33.640Z","observed_end_utc":"2026-08-14T02:39:03.903Z","records":43,"sources":9,"record_bytes":22016,"sample_rate_hz":100,"record_end_age_seconds":{"min":2.1,"median":2.7,"mean":2.777,"max":3.5},"termination":"explicit 30-second process deadline","raw_retained":false}
+  ],
+  "non_successful_or_excluded_probes": [
+    {"id":"earthscope_ci_buffered_window","reason":"two-minute-old requested window measures requested backlog rather than causal live data age; excluded from selection latency","records":26,"sources":6,"record_end_age_seconds_range":[116,148]},
+    {"id":"epos_ra_ubna_window","reason":"no records before 15-second network timeout and 50-second process deadline"},
+    {"id":"epos_fr_finite_window","reason":"ABJF/AGO/ARGR returned no records before 15-second network timeout and 50-second process deadline; continuous mode then succeeded"},
+    {"id":"earthscope_fr_abjf_relay","reason":"no records in continuous TLS v4 test before 15-second network timeout; same-region secondary not confirmed"},
+    {"id":"local_probe_tooling_correction","reason":"two additional FR BH metadata requests occurred while correcting unsupported PowerShell SHA APIs; temporary outputs were deleted and only the third result was used"}
+  ],
+  "decision": {
+    "initial_region":"metropolitan France",
+    "primary_provider":"EPOS-France direct SeedLink",
+    "primary_endpoint":"rtserve.resif.fr:18000",
+    "development_alternative":"Southern California CI through EarthScope TLS SeedLink with SCEDC metadata/archive",
+    "same_region_secondary":"unconfirmed",
+    "verdict":"selected_with_limitations",
+    "software_activation_authorized":false,
+    "operational_qualification":false
+  }
+}

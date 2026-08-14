@@ -1,0 +1,281 @@
+# Raw-capture feasibility spike plan version 1
+
+- Plan ID: `eew.raw-capture-feasibility-plan/1`
+- Iteration: 0
+- Release stage: R0 - offline planning/research
+- Status: complete as a planning contract; execution is `no_go`
+- Evidence class: component-only planning and synthetic/fault-injection evidence
+- Scope: one future, short, legally permitted Iteration 0.5 transport-capture
+  spike after a separate activation decision
+
+## Purpose and authority boundary
+
+This plan defines the evidence that must exist before any live raw transport
+payload is requested or retained. It does not select a region or provider,
+grant data rights, authorize Iteration 0.5, implement an ingress adapter, or
+permit scientific waveform processing.
+
+The current disposition is **no-go**. No provider-specific raw-retention right,
+selected-region ADR, reference host, clock-quality profile, continuous-capture
+format, retention policy, capacity alarm, owned long-running fuzz operation, or
+activation ADR exists. The synthetic format-1 path and audit-only provider probe
+are useful groundwork but cannot satisfy those missing gates.
+
+An eventual spike remains experimental research. It must not claim earthquake
+detection, warning capability, provider qualification, service availability,
+one-way network latency, or scientific fitness.
+
+## Relationship to existing decisions
+
+- ADR-0001 establishes the Rust modular-monolith, immutable record, clock, and
+  format-reader boundaries.
+- ADR-0002 permits only a bounded, opt-in, no-retention provider-audit
+  instrument. It explicitly does not authorize a capture spike.
+- ADR-0004 keeps live capture outside the current R0 release stage.
+- ADR-0005 proves only synthetic workload arithmetic and states that format 1
+  is unsuitable for continuous capture.
+- ADR-0006 governs any later registered metric or protected outcome; this plan
+  creates no gate result.
+
+An accepted provider-, region-, filesystem-, and host-specific activation ADR
+must supersede the relevant no-live-capture limits before execution. That ADR
+must reference a committed, immutable run registration satisfying this plan.
+
+## Go/no-go rule
+
+The spike is `go` only when every hard gate G01 through G11 is evidenced,
+reviewed, and linked from one committed activation registration before the
+first payload request. `Partial`, `unknown`, `not applicable without a written
+reason`, expired evidence, or an unassigned owner is `no_go`. A later loss of a
+gate stops the run; it does not merely downgrade a dashboard.
+
+| Gate | Required evidence before activation | Current disposition |
+|---|---|---|
+| G01 - provider rights | Provider/network-specific terms or written permission separately cover access, local raw-byte retention, duration, attribution, access controls, deletion, backup, derived statistics, and redistribution. Redistribution defaults to prohibited. The evidence records source URL/document, retrieval date, content hash, reviewer, expiry/recheck date, and any rate or credential conditions. | `no_go`: the existing EarthScope evidence did not exercise or establish raw waveform retention or repository redistribution rights. |
+| G02 - selected region and exact feeds | The Iteration 0 audit compares at least two plausible regions, then an accepted region ADR names the exact provider, endpoint, protocol version, selectors, instrument classes, metadata source, expected recordization, known dependencies, and unsupported scientific tracks. | `no_go`: no region is selected and the global IU query is not a regional comparison. |
+| G03 - inventory and protocol compatibility | A no-retention preflight demonstrates that the registered client and provider advertise the exact intended streams and protocol behavior. Negative or ambiguous inventory evidence is not silently reinterpreted, retried, or widened. | `no_go`: the one frozen exact-stream query returned `no_station_match`. |
+| G04 - untrusted-input security | SEC-001 is closed for the exact transport/framing parser through bounded-allocation tests, malformed and oversized cases, version negotiation tests, a fuzz target with retained regression cases, and security review. Transport authentication or its absence has an accepted threat disposition. | `no_go`: the audit framing/INFO parser and existing format-1 envelope/manifest readers now have local stable and cargo-fuzz evidence, but an observed remote Linux run, longer owned campaigns, a named triage owner, independent security review, and a provider-specific transport decision remain absent. |
+| G05 - clock quality | The reference host exposes monitored UTC synchronization state, estimated offset/uncertainty, source, last successful update, holdover state, and sleep/resume discontinuities. The registration fixes valid/degraded/invalid thresholds. UTC stamps cross-system receipt; injected monotonic time measures local ordering and durations. Invalid clock intervals remain recorded but cannot support data-age or latency claims. | `no_go`: UTC and monotonic types exist, but no qualified host-clock monitor or thresholds exist. |
+| G06 - immutable format and reader compatibility | A successor capture format stores exact original payload bytes plus provider, endpoint, session, source, sequence/resume, authoritative receipt UTC, monotonic arrival, clock quality, reconnect/gap/loss, parser outcome, and integrity metadata. It uses bounded compressed chunks and content-addressed manifests. Format-1 readers remain supported; migration never rewrites old capture. | `no_go`: format 1 proves exact synthetic preservation but uses one record per chunk/manifest and has no compression, clock-quality record, reconnect/gap ledger, or continuous-use capacity design. |
+| G07 - retention, access, and storage safety | The registration fixes maximum duration, records, payload bytes, finalized bytes, temporary bytes, file count, and reconnects; hot/warm/cold disposition; deletion and evidence-tombstone procedure; backup rule; least-privilege identity; authorized readers; encryption requirement; non-repository path; and incident owner. Numeric warning, stop, and reserved-free-space thresholds are validated against the filesystem and worst-case staging allocation. | `no_go`: rights, tiers, budgets, alarms, reference storage, and owner are unselected. |
+| G08 - forwarding, backpressure, and loss accounting | One stamped immutable record is the source for both the bounded priority-forwarding branch and off-path persistence. Every queue has a fixed capacity and monotonic wait budget. Persistence cannot silently stall forwarding; full/closed queues, disk pressure, shutdown timeout, and rejected records create an ordered loss/gap disposition. No record is silently dropped, and any loss invalidates complete-exposure claims. | `no_go`: the synthetic serial capture queue is bounded and tested, but a live tee, loss ledger, and overload policy do not exist. |
+| G09 - platform and recovery evidence | The selected OS, filesystem, mount options, storage device, runtime identity, CPU/RAM, and toolchain are recorded. Tests cover restart/resume, duplicate identity, stale resume state, incomplete/orphan temporary files, no-clobber finalization, permission loss, disk full, abrupt termination, read-back, and recovery. Atomicity and durability claims are limited to measured platform guarantees. | `no_go`: component faults pass, but no reference host/filesystem or live restart/recovery drill is selected. |
+| G10 - bounded run and measured report contract | A strict versioned registration and result schema bind code/build/config hashes, provider-rights evidence, region/feed identity, host/filesystem/clock profile, all limits, commands, start/stop rules, and report paths. The result reports every registered measure and failure without replacing prior evidence. | `no_go`: this plan defines required fields, but no provider-specific registration or result schema instance exists. |
+| G11 - accountable activation | Named data/provenance, security, engineering, and operations reviewers sign an accepted activation ADR. It records rollback, deletion, incident response, provider contact, and who may start/stop the run. Ordinary CI remains network-free and credential-free. | `no_go`: roles are unassigned and no Iteration 0.5 activation decision exists. |
+
+## Required activation registration
+
+The future registration is a strict, versioned machine-readable object. It must
+be committed before contact and must reject unknown fields. At minimum it binds:
+
+- registration ID/version, R0/R1 stage, creation/freeze UTC, owner, reviewers,
+  and activation-ADR commit;
+- exact terms/permission artifact hashes, attribution text, allowed operations,
+  data categories, access restrictions, retention expiry, and redistribution
+  verdict;
+- region ADR, provider/network, endpoint, protocol/version, selector set,
+  metadata epoch source, and preflight evidence hash;
+- source commit, lockfile, build provenance, binary hash, configuration hash,
+  command, Rust/tool versions, and parser/fuzzer evidence;
+- host, OS, filesystem, mount/storage facts, runtime identity, CPU/RAM, and
+  available-space preflight;
+- UTC synchronization source, offset/uncertainty thresholds, monotonic-clock
+  source, sleep/resume handling, and invalid-clock stop/degrade rules;
+- capture-envelope, chunk, manifest, compression, checksum, reader, and loss-
+  ledger versions;
+- maximum run duration, records, original bytes, finalized bytes, temporary
+  bytes, file count, payload length, queue capacities, queue wait budgets,
+  reconnects, and retry policy;
+- capacity warning/stop/reserved-space values, retention tiers, deletion time,
+  backup rule, access list, log redaction, and incident path;
+- exact metrics, report schema, human/machine output paths, and all stop rules.
+
+Missing or zero-valued bounds are invalid unless zero explicitly disables an
+operation such as retries or redistribution. A registration cannot use
+"provider default", "reasonable", "until complete", or another unbounded
+value.
+
+## Minimal authorized implementation, if all gates later pass
+
+The spike may add only what is necessary to observe one audited feed and test
+the capture contract:
+
+```text
+one registered provider endpoint and selector set
+    -> bounded transport/framing parser
+    -> one authoritative RawTransportRecord stamp
+    -> bounded priority forwarding to a non-scientific verifier
+    -> bounded off-path immutable chunk persistence
+    -> manifest, loss/gap ledger, health, and read-back verification
+```
+
+The verifier confirms identity and byte equality; it does not decode samples or
+perform detection. The spike stays within the modular monolith unless a later
+ADR demonstrates that a narrow capture sidecar is required by a measured trust,
+licensing, or failure boundary. No broker, database cluster, generic plugin
+system, scientific worker, or public API is permitted.
+
+## Storage, capacity, and retention contract
+
+Before startup, the implementation validates this ordered relationship using
+checked arithmetic:
+
+```text
+warning_free_bytes > stop_free_bytes
+stop_free_bytes >= max_staging_bytes + reserved_operator_bytes
+available_bytes >= authorized_finalized_bytes + max_staging_bytes
+                 + reserved_operator_bytes
+```
+
+The registration supplies every numeric term and explains filesystem allocation
+overhead. The implementation rechecks space periodically and before opening a
+new chunk. Crossing the warning threshold changes structured health to degraded.
+Crossing the stop threshold prevents a new chunk, records the loss/exposure
+boundary, continues the priority branch only when its registered policy allows,
+and initiates bounded shutdown. It never deletes unexpired data or blocks the
+priority path while attempting emergency cleanup.
+
+Retention actions operate on whole immutable objects. Moving a chunk between
+authorized tiers preserves identity. Expiry removes the object only under the
+registered policy and appends a tombstone containing object ID, manifest hash,
+reason, UTC time, actor, and deletion outcome. Secure-erasure guarantees are not
+claimed unless the selected storage stack proves them. Unregistered cloud sync,
+backup, indexing, telemetry upload, and repository storage are prohibited.
+
+## Clock and measurement contract
+
+The ingress boundary assigns the receipt UTC and monotonic arrival once. Later
+components cannot replace them. The report distinguishes:
+
+- provider record/sample time or record span, when available without scientific
+  waveform decoding;
+- local receipt UTC plus clock state and uncertainty;
+- monotonic framing, enqueue, persistence, sync, and verification durations;
+- data age at receipt, only when both timestamps and clock state are valid;
+- local capture overhead, separately from provider packetization/data age.
+
+The spike must not call data age "network latency" or infer one-way latency as
+half an RTT. Clock-invalid intervals, sleep/resume, offset excursions, and
+monitor loss are explicit slices and exposure gaps.
+
+## Backpressure, shutdown, and loss contract
+
+Every accepted record receives one stable identity and a terminal disposition
+for each registered branch. At minimum the ordered ledger distinguishes:
+
+- forwarded and persisted;
+- forwarded but persistence rejected before acceptance;
+- accepted for persistence but failed or incomplete;
+- rejected before forwarding because framing, identity, version, or bound
+  validation failed;
+- duplicate-identical, duplicate-conflicting, gap, reconnect, resume reset, and
+  shutdown-incomplete.
+
+Queue full never means silent waiting or dropping. The registration fixes a
+monotonic wait/try policy for each branch and states whether priority forwarding
+may continue after capture degradation. Shutdown closes producers, drains
+accepted work within a monotonic deadline, finalizes only verified chunks, and
+records every unresolved item before exit. A run with any unexplained sequence,
+loss, or manifest gap cannot claim complete captured exposure.
+
+## Required tests before live execution
+
+All default tests use synthetic fixtures and local mock servers. Before G04,
+G08, and G09 can pass, evidence must cover:
+
+- arbitrary payload byte-preservation and serialization round trips;
+- malformed lengths, unsupported versions, oversized frames, truncated frames,
+  invalid identity, sequence wrap/bounds, duplicate conflicts, and stale resume
+  state;
+- a time-bounded fuzz target for every untrusted framing/envelope parser, with
+  crashes and hangs retained as deterministic regression inputs;
+- reconnect before/after acceptance, duplicate-safe resume, provider close,
+  channel full/closed, consumer failure, and clean shutdown with work in flight;
+- permission loss, simulated and real quota/disk-full behavior where safe,
+  incomplete temporary files, pre-existing destination, abrupt process exit,
+  orphan discovery, manifest/chunk corruption, and read-back mismatch;
+- warning/stop threshold boundaries and arithmetic overflow;
+- UTC offset, rollback, holdover, monitor loss, sleep/resume, and monotonic
+  boundary injection without wall-clock sleeps;
+- Linux, Windows, and macOS format-reader/build tests, plus recovery evidence on
+  the exact activation filesystem.
+
+Network-dependent checks remain opt-in, rate-limited, separately classified,
+and absent from pull-request CI.
+
+## Run stop and abort rules
+
+Stop without automatic scope expansion when any of these occurs:
+
+- terms, permission, attribution, retention, access, or redistribution status
+  is missing, changes, expires, or is disputed;
+- the endpoint, certificate/authentication state, protocol version, selector,
+  stream identity, payload class, or observed rate falls outside registration;
+- clock monitoring is unavailable or enters the registered stop state;
+- payload, record, byte, duration, file, reconnect, retry, queue, or capacity
+  bound is reached;
+- framing, hash, manifest, loss-ledger, no-clobber, sync, read-back, or recovery
+  invariant fails;
+- credentials or raw bytes enter logs, repository paths, unapproved backup/sync,
+  or an unauthorized account;
+- the provider requests a stop, rate limits the client, or signals maintenance;
+- an operator cannot account for accepted work or safely finalize the run.
+
+A stop is evidence, not permission to retry. Any retry, selector change,
+endpoint change, expanded duration, or higher bound requires a new immutable
+registration and the approvals specified there.
+
+## Required result and provenance
+
+The future machine result must be strict and versioned. It records:
+
+- registration, activation ADR, source commit, build, config, lockfile, binary,
+  terms, region, preflight, schema, and retained-object hashes;
+- actual UTC boundaries, monotonic duration, clock-quality slices, host,
+  filesystem, storage, CPU/RAM, and tool versions;
+- requested/accepted/forwarded/persisted/verified/rejected/duplicate/lost record
+  counts and original/finalized/temporary byte and file counts;
+- record-size, record-span, inter-arrival, data-age, local enqueue/persist/sync/
+  verify duration, queue-depth, and storage-rate distributions with units and
+  sample counts;
+- reconnects, gaps, stop reason, alarms, incomplete objects, recovery actions,
+  exclusions, and every failure;
+- retention location/class, access-log hash, deletion deadline, redistribution
+  verdict, and whether any raw object remains;
+- evidence class and explicit scientific, operational, warning, and provider-
+  qualification flags, all false.
+
+The human report explains limitations and adverse slices and links the machine
+result. Raw provider bytes, credentials, restricted metadata, machine-specific
+secrets, and local capture paths are never committed. If terms prohibit even
+derived statistics or identifiers, retain only the permitted local artifact and
+a non-sensitive existence/hash record. Failure and negative results remain
+append-only.
+
+## Current verdict and next evidence
+
+Planning-contract verdict: `pass` for defining a bounded no-go decision process.
+Capture-feasibility verdict: `no_go` / `insufficient_evidence` for every live
+execution claim. No provider was contacted and no raw payload was requested,
+received, retained, or redistributed while producing this plan.
+
+The next bounded action is to implement and locally test the single-purpose Rust
+executor and strict result validator for the frozen GeoNet `NZ` and GEOFON `CX`
+metadata-only comparison. It must use local fixtures/mocks only and must not
+execute either request, retry the frozen EarthScope registration, request
+waveform payloads, retain provider bytes, authorize Iteration 0.5, or begin
+scientific processing.
+
+## Provenance
+
+- [`../planning/01-direction-and-architecture.md`](../planning/01-direction-and-architecture.md), raw-capture exact-input rule
+- [`../planning/03-iterative-build-plan.md`](../planning/03-iterative-build-plan.md), Iterations 0 and 0.5
+- [`../planning/05-licensing-and-governance.md`](../planning/05-licensing-and-governance.md), R0/R1 release stages
+- [`../planning/06-risks-and-open-questions.md`](../planning/06-risks-and-open-questions.md), R1, R2, R6, R7, R12, R15, and R16
+- [`../policies/THREAT_AND_PRIVACY_MODEL.md`](../policies/THREAT_AND_PRIVACY_MODEL.md), R1 entry controls
+- [`../implementation/capture-format-v1.md`](../implementation/capture-format-v1.md)
+- [`../decisions/0001-groundwork-repository-architecture.md`](../decisions/0001-groundwork-repository-architecture.md)
+- [`../decisions/0002-iteration-0-provider-audit-boundary.md`](../decisions/0002-iteration-0-provider-audit-boundary.md)
+- [`../decisions/0005-r0-workload-and-deployment-envelope.md`](../decisions/0005-r0-workload-and-deployment-envelope.md)
+- [`provider-data-audit-v1.md`](provider-data-audit-v1.md)
+- [`../evidence/reports/2026-08-12-r0-workload-and-deployment.md`](../evidence/reports/2026-08-12-r0-workload-and-deployment.md)

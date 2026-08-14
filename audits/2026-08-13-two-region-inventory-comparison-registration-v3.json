@@ -1,0 +1,425 @@
+{
+  "schema_version": "eew.region-inventory-comparison-registration/3",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-split-inventory-comparison-2026-08-13",
+  "protocol_version": "eew.region-inventory-comparison-protocol/3",
+  "registered_at_utc": "2026-08-13T04:12:18.588Z",
+  "expires_at_utc": "2026-08-20T23:59:59Z",
+  "release_stage": "r0_offline_research",
+  "evidence_class": "component_only",
+  "observation_mode": "live_provider_metadata_split_inventory_only",
+  "execution_state": "authorized_pending_successor_implementation_gates_and_source_recheck",
+  "execution_authorized": true,
+  "maximum_executions": 1,
+  "comparison_claim": "split candidate station metadata inventory only; no region selection, waveform, latency, availability, rights, or provider qualification claim",
+  "supersedes": {
+    "registration_id": "iteration-0-geonet-nz-geofon-cx-inventory-comparison-live-2026-08-13",
+    "path": "internal/audits/2026-08-13-two-region-inventory-comparison-registration-v2.json",
+    "sha256": "b9cf9d084b08c18f818ca57e3f8e029a93fd1e105233b4be7f53f1a97137b450",
+    "mutation_forbidden": true,
+    "result_path": "internal/evidence/reports/2026-08-13-two-region-inventory-comparison-live-v2.json",
+    "result_sha256": "072c9d3fc88c7d341b2eef72ce00540db8c8d65a933ee0b73dc68da1932308bc",
+    "result_executor_verdict": "fail",
+    "result_comparison_verdict": "insufficient_evidence",
+    "adverse_observation": "GeoNet returned HTTP 400; the frozen global stop left GEOFON unattempted; no retry is permitted"
+  },
+  "authorization": {
+    "decision": "internal/decisions/0009-split-inventory-comparison-and-candidate-failure-isolation.md",
+    "maintainer_authorization_recorded": true,
+    "provider_permission_claimed": false,
+    "legal_advice_claimed": false,
+    "redistribution_license_claimed": false,
+    "access_control_bypass_permitted": false,
+    "scope": "one exact serial execution of eight registered public HTTPS station-metadata GET requests after all preconditions pass",
+    "waveform_access_permitted": false,
+    "iteration_0_5_activation_permitted": false
+  },
+  "reference_interval_utc": {
+    "start": "2026-08-12T00:00:00Z",
+    "end": "2026-08-13T00:00:00Z",
+    "semantics": "channel metadata epoch overlaps this interval"
+  },
+  "executor": {
+    "language": "rust",
+    "repository_component": "xtask",
+    "live_command": "cargo xtask provider-audit compare-inventory --registration internal/audits/2026-08-13-two-region-inventory-comparison-registration-v3.json --output internal/evidence/reports/2026-08-13-two-region-inventory-comparison-live-v3.json",
+    "live_output_path": "internal/evidence/reports/2026-08-13-two-region-inventory-comparison-live-v3.json",
+    "fixture_command": "cargo xtask provider-audit compare-inventory-fixture --registration internal/audits/2026-08-13-two-region-inventory-comparison-registration-v3.json --output internal/evidence/reports/2026-08-13-two-region-inventory-comparison-split-fixture-v3.json",
+    "fixture_output_path": "internal/evidence/reports/2026-08-13-two-region-inventory-comparison-split-fixture-v3.json",
+    "fixture_directory": "tests/fixtures/inventory-compare/v3",
+    "required_result_schema_version": "eew.region-inventory-comparison-observation/3",
+    "required_transport_contract": "internal/decisions/0008-inventory-comparison-https-transport.md",
+    "required_failure_contract": "internal/decisions/0009-split-inventory-comparison-and-candidate-failure-isolation.md",
+    "required_clean_committed_worktree": true,
+    "required_full_local_gate": "cargo xtask ci",
+    "implemented_at_registration_time": false,
+    "live_execution_permitted_during_implementation": false,
+    "fixture_execution_permitted_during_implementation": true
+  },
+  "transport_contract": {
+    "implementation": "rustls_direct_synchronous_http1",
+    "rustls_version": "0.23.42",
+    "rustls_crypto_provider": "ring",
+    "platform_verifier_version": "0.7.0",
+    "http_header_parser": "httparse 1.10.1",
+    "trust_roots": "operating_system_platform_policy",
+    "hostname_verification": true,
+    "sni": true,
+    "minimum_tls_version": "1.2",
+    "maximum_tls_version": "1.3",
+    "alpn": "http/1.1 only",
+    "plaintext_fallback": false,
+    "proxy_environment_used": false,
+    "connection_pooling": false,
+    "connection_reuse": false,
+    "automatic_decompression": false,
+    "tls_key_logging": false
+  },
+  "request_order": [
+    "geonet_nz_bh",
+    "geonet_nz_hh",
+    "geonet_nz_bn",
+    "geonet_nz_hn",
+    "geofon_cx_bh",
+    "geofon_cx_hh",
+    "geofon_cx_bn",
+    "geofon_cx_hn"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "candidate_region_label": "Aotearoa New Zealand GeoNet NZ network footprint",
+      "provider": "GeoNet",
+      "network": "NZ",
+      "host": "service-nrt.geonet.org.nz",
+      "terms_disposition": {
+        "station_metadata_access": "official_public_https_service_documented",
+        "data_policy": "free_of_charge_with_acknowledgement_requested",
+        "raw_waveform_retention": "not_evaluated_not_authorized",
+        "raw_waveform_redistribution": "not_evaluated_not_authorized",
+        "seedlink_access": "requires_provider_contact_and_is_excluded",
+        "license_identifier_for_this_registration": "unresolved"
+      },
+      "requests": [
+        {
+          "request_id": "geonet_nz_bh",
+          "method": "GET",
+          "port": 443,
+          "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "b436261d30ddf2cab83f4453ad751d000ce9ee79da4683ad7b534ff7b65aa884",
+          "channel_family": "BH?"
+        },
+        {
+          "request_id": "geonet_nz_hh",
+          "method": "GET",
+          "port": 443,
+          "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=HH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "6f6b4c22a02b51ecfb21e4a25cab3142180be015873799cfcc6b7d10b4cfab31",
+          "channel_family": "HH?"
+        },
+        {
+          "request_id": "geonet_nz_bn",
+          "method": "GET",
+          "port": 443,
+          "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "50dcebf7d31e27ae5a998079b3bb7ec64c353a770b484bb8c44fb734d68dfc92",
+          "channel_family": "BN?"
+        },
+        {
+          "request_id": "geonet_nz_hn",
+          "method": "GET",
+          "port": 443,
+          "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "aaec350d67532efd8000b7b04639e720dd6ad4f9e8b34fe3d7eea3f05cabab21",
+          "channel_family": "HN?"
+        }
+      ]
+    },
+    {
+      "candidate_id": "northern_chile_ipoc_geofon",
+      "candidate_region_label": "Northern Chile GEOFON CX/IPOC network footprint",
+      "provider": "GEOFON Data Centre",
+      "network": "CX",
+      "host": "geofon.gfz.de",
+      "network_doi": "10.14470/PK615318",
+      "terms_disposition": {
+        "station_metadata_access": "official_public_https_service_documented",
+        "broadband_realtime_access": "network_page_states_freely_distributed",
+        "network_rights_field": "unknown",
+        "raw_waveform_retention": "unresolved_not_authorized",
+        "raw_waveform_redistribution": "unresolved_not_authorized",
+        "license_identifier_for_this_registration": "unresolved"
+      },
+      "requests": [
+        {
+          "request_id": "geofon_cx_bh",
+          "method": "GET",
+          "port": 443,
+          "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "6593774707bdc3ca6c3e27c24cbe82b8bcb10867c93a31f769daa2f12cdf55bb",
+          "channel_family": "BH?"
+        },
+        {
+          "request_id": "geofon_cx_hh",
+          "method": "GET",
+          "port": 443,
+          "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=HH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "5fe231afae9db5442108ccafdff4694fbc66166c61b0ccce937beeca8e903d47",
+          "channel_family": "HH?"
+        },
+        {
+          "request_id": "geofon_cx_bn",
+          "method": "GET",
+          "port": 443,
+          "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "f24574f175301bd347ab11268716ce31c7307e98e99b8309e0584c671befec12",
+          "channel_family": "BN?"
+        },
+        {
+          "request_id": "geofon_cx_hn",
+          "method": "GET",
+          "port": 443,
+          "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "20a4c056148128c3bfbdc0280e511f356111e3b84633797832bd5d990267413d",
+          "channel_family": "HN?"
+        }
+      ]
+    }
+  ],
+  "request_common": {
+    "service": "fdsnws-station",
+    "service_specification": "1.1",
+    "level": "channel",
+    "include_restricted": false,
+    "format": "text",
+    "no_data_status": 204
+  },
+  "request_headers": {
+    "user_agent": "eew-iteration0-inventory-compare/0.3",
+    "accept": "text/plain",
+    "accept_encoding": "identity",
+    "connection": "close",
+    "authorization": false,
+    "proxy_authorization": false,
+    "cookies": false,
+    "credentials": false,
+    "referer": false
+  },
+  "limits": {
+    "requests": 8,
+    "requests_per_candidate": 4,
+    "serial_execution": true,
+    "maximum_dns_operations_per_request": 1,
+    "maximum_address_attempts_per_request": 1,
+    "maximum_connections_per_request": 1,
+    "redirects": 0,
+    "retries": 0,
+    "maximum_response_header_bytes": 65536,
+    "maximum_response_header_fields": 64,
+    "maximum_response_bytes_per_request": 2097152,
+    "maximum_response_bytes_per_candidate": 8388608,
+    "maximum_total_response_bytes": 16777216,
+    "maximum_error_diagnostic_input_bytes": 16384,
+    "maximum_error_reason_bytes": 160,
+    "maximum_line_bytes": 16384,
+    "maximum_rows_per_response": 15000,
+    "maximum_rows_per_candidate": 50000,
+    "connect_timeout_seconds": 10,
+    "read_write_stall_timeout_seconds": 15,
+    "candidate_deadline_monotonic_seconds": 45,
+    "total_deadline_monotonic_seconds": 90
+  },
+  "accepted_http_results": [
+    {
+      "status": 200,
+      "media_type": "text/plain",
+      "content_encoding": "identity or absent",
+      "body": "bounded UTF-8 FDSN channel text for the request's single family"
+    },
+    {
+      "status": 204,
+      "body": "empty and recorded as no inventory rows for the request's family"
+    }
+  ],
+  "accepted_http_body_framing": [
+    "single valid content-length",
+    "single terminal chunked transfer-coding",
+    "connection close when neither length nor transfer-encoding is present"
+  ],
+  "failure_policy": {
+    "request_failure": "stop_remaining_requests_for_candidate_without_retry",
+    "candidate_local_failure": "retain_validated_partial_rows_then_attempt_next_candidate_if_global_policy_and_total_deadline_allow",
+    "global_stop_statuses": [
+      401,
+      403,
+      407,
+      429
+    ],
+    "global_stop_signals": [
+      "authentication_challenge",
+      "set_cookie",
+      "redirect_or_location",
+      "protocol_upgrade",
+      "non_identity_content_encoding",
+      "credential_proxy_or_access_control_required",
+      "raw_or_certificate_retention_required",
+      "total_deadline_exceeded"
+    ],
+    "executor_verdict": "pass_only_when_all_eight_requests_validate_and_both_candidates_are_complete",
+    "comparison_verdict_on_any_outcome": "insufficient_evidence"
+  },
+  "error_diagnostic_policy": {
+    "eligible_body": "text/plain and no more than 16384 bytes",
+    "recognized_form": "Error <observed-status>: <safe ASCII reason>",
+    "first_nonempty_line_only": true,
+    "whitespace_collapsed": true,
+    "safe_reason_characters": "ASCII letters, digits, space, period, comma, underscore, hyphen, parentheses, slash, apostrophe",
+    "maximum_reason_bytes": 160,
+    "unrecognized_value": "unrecognized_or_unsafe",
+    "later_lines_persisted": false,
+    "raw_body_persisted": false,
+    "body_hash_persisted": true
+  },
+  "retention": {
+    "raw_http_response_persisted": false,
+    "raw_http_response_sha256_persisted": true,
+    "normalized_error_first_line_persisted_when_safe": true,
+    "normalized_station_channel_metadata_persisted": true,
+    "partial_candidate_rows_persisted": true,
+    "dns_tls_http_phase_evidence_persisted": true,
+    "certificate_bytes_persisted": false,
+    "waveform_requested": false,
+    "waveform_persisted": false,
+    "credentials_persisted": false,
+    "public_redistribution_authorized": false,
+    "output_location": "internal/evidence/reports only"
+  },
+  "response_invariants": {
+    "expected_columns": [
+      "network",
+      "station",
+      "location",
+      "channel",
+      "latitude",
+      "longitude",
+      "elevation",
+      "depth",
+      "azimuth",
+      "dip",
+      "sensor_description",
+      "scale",
+      "scale_frequency",
+      "scale_units",
+      "sample_rate",
+      "start_time",
+      "end_time"
+    ],
+    "exact_identity_preserved": true,
+    "unknown_units_preserved": true,
+    "request_family_only": true,
+    "duplicate_identity_epoch_within_or_across_responses": "fail_candidate",
+    "unrequested_network_or_channel_policy": "fail_candidate",
+    "invalid_numeric_or_timestamp_policy": "fail_candidate",
+    "partial_rows_never_imply_complete_candidate": true,
+    "candidate_failure_comparison_verdict": "insufficient_evidence",
+    "selector_widening": false
+  },
+  "stop_rules": [
+    "registration expired, hash mismatch, authorization absent, worktree dirty, or output exists",
+    "executor, dependency graph, or required local gate differs from the reviewed contract",
+    "official documentation unavailable or materially changed without superseding registration",
+    "stop a candidate after its first DNS, transport, TLS, HTTP, parser, bound, or deadline failure",
+    "continue only to the independent next candidate after a candidate-local failure and never retry the failed request",
+    "stop all requests on authentication, rate limit, redirect, location, cookie, upgrade, non-identity encoding, access-control, retention, or total-deadline signal",
+    "raw response persistence, certificate persistence, credential use, proxying, or waveform access would be required",
+    "response parser, result validation, create-new output, or durable write fails"
+  ],
+  "official_source_review": {
+    "baseline_path": "internal/evidence/reports/2026-08-13-provider-source-recheck-v2.json",
+    "baseline_sha256": "277427db902e5585e67e310b551ed996bcf75e37b6fbdf09569bb1c1e980c9ad",
+    "baseline_retrieved_at_utc": "2026-08-13T03:53:42.2783326Z",
+    "required_path": "internal/evidence/reports/2026-08-13-provider-source-recheck-v3.json",
+    "recheck_required_immediately_before_execution": true,
+    "hash_change_policy": "record and manually review; material endpoint, access, terms, rights, selector, limit, or retention change requires a new registration",
+    "documents": [
+      {
+        "url": "https://www.geonet.org.nz/data/access/FDSN",
+        "http_status": 200,
+        "bytes": 147070,
+        "media_type": "text/html; charset=utf-8",
+        "sha256": "a9c2a24363d86f1a97b06c6e067d81fd239b404162ec90d788daa1610b86b0c6"
+      },
+      {
+        "url": "https://www.geonet.org.nz/policy",
+        "http_status": 200,
+        "bytes": 131664,
+        "media_type": "text/html; charset=utf-8",
+        "sha256": "f1bf8874d55d97013cba87d5623f840630676ad2797ecb80fe7f4250e4743b58"
+      },
+      {
+        "url": "https://www.geonet.org.nz/data/types/seismic_waveforms",
+        "http_status": 200,
+        "bytes": 124161,
+        "media_type": "text/html; charset=utf-8",
+        "sha256": "ed92b53ff7191d9e78ccdd694741fec8355e581892f4baea91b97fe5f2359d1f"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/webservices/fdsnws.php",
+        "http_status": 200,
+        "bytes": 19755,
+        "media_type": "text/html; charset=UTF-8",
+        "sha256": "8107a944b070928fa58ef755491e686bfea6df4daa38fc8a0d4b169dcdbbc08b"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/archive/network.php?ncode=CX",
+        "http_status": 200,
+        "bytes": 56505,
+        "media_type": "text/html; charset=UTF-8",
+        "sha256": "3b07cbe3b4bf75a95d4b1d79df550453aee7d04d96036a7b4edf39228fe2b36b"
+      },
+      {
+        "url": "https://geofon.gfz.de/imprint/",
+        "http_status": 200,
+        "bytes": 9919,
+        "media_type": "text/html; charset=UTF-8",
+        "sha256": "97c2332b191db9a58e306e90fd6e4352d218a082c9519abb95ac057d30709ee4"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/seedlink.php",
+        "http_status": 200,
+        "bytes": 7883,
+        "media_type": "text/html; charset=UTF-8",
+        "sha256": "d3b0c1814d6258e5bcf737f7c773f93643cfc953b626ea888725ad8bbd2ec5de"
+      },
+      {
+        "url": "https://www.fdsn.org/webservices/",
+        "http_status": 200,
+        "bytes": 8860,
+        "media_type": "text/html; charset=utf-8",
+        "sha256": "89114b70bb4eeac35ff65c456b5ba7953cc2ac9d69d21c176a843c467d6ba1df"
+      }
+    ]
+  },
+  "review": {
+    "repository_contract_review": "pass",
+    "adr_0002_compatibility": "pass",
+    "adverse_version_2_result_preserved": true,
+    "maintainer_authorization": "recorded_in_adr_0009",
+    "transport_architecture": "retained_from_adr_0008_per_request",
+    "legal_review": "not_legal_advice_metadata_only_public_service_scope",
+    "executor_security_review": "pending_implementation_and_local_gate_evidence",
+    "execution_verdict": "authorized_only_after_all_preconditions_pass"
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  },
+  "next_bounded_action": "implement and locally test the exact split-request executor and normalized error parser; execute no provider metadata request until every gate and source recheck passes"
+}

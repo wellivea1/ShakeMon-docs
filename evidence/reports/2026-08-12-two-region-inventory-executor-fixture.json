@@ -1,0 +1,347 @@
+{
+  "schema_version": "eew.region-inventory-comparison-observation/1",
+  "protocol_version": "eew.region-inventory-comparison-protocol/1",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-inventory-comparison-2026-08-12",
+  "registration_sha256": "fdbc36c8a1f2c68fb0df3ff9434f934e617ecd43ec4e7587e2dfb64a04e9d103",
+  "implementation_commit": "2ff77002e4e1d49c8200303cec437cd889e8a399",
+  "worktree_clean_before_output": true,
+  "execution_mode": "synthetic_fixture",
+  "evidence_class": "component_only",
+  "network_access": false,
+  "provider_bytes_received": false,
+  "started_at_utc": "2026-08-12T23:30:00Z",
+  "completed_at_utc": "2026-08-12T23:30:00.01Z",
+  "started_monotonic_ns": 0,
+  "completed_monotonic_ns": 10000000,
+  "duration_monotonic_ns": 10000000,
+  "registered_request_order": [
+    "aotearoa_new_zealand_geonet_nrt",
+    "northern_chile_ipoc_geofon"
+  ],
+  "requests_attempted": 2,
+  "total_response_bytes": 1334,
+  "candidates": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "provider": "GeoNet",
+      "network": "NZ",
+      "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+      "canonical_request_sha256": "32453fd51ce17433f4ed16a97d25b2c5c448c96b6a4301d67f888f9854544e21",
+      "started_at_utc": "2026-08-12T23:30:00Z",
+      "completed_at_utc": "2026-08-12T23:30:00.005Z",
+      "started_monotonic_ns": 0,
+      "completed_monotonic_ns": 5000000,
+      "duration_monotonic_ns": 5000000,
+      "outcome": "inventory_rows",
+      "transport": {
+        "evidence_kind": "synthetic_fixture",
+        "requested_host": "service-nrt.geonet.org.nz",
+        "final_url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+        "resolved_ips": [],
+        "tls_protocol": null,
+        "peer_certificate_sha256": null,
+        "connections_opened": 0,
+        "redirects_followed": 0,
+        "retries": 0,
+        "location_header_present": false,
+        "authentication_challenge_present": false,
+        "set_cookie_present": false
+      },
+      "http": {
+        "status": 200,
+        "media_type": "text/plain",
+        "content_encoding": "identity",
+        "declared_content_length": 662,
+        "response_bytes": 662,
+        "response_sha256": "f6d62e7f48b21a1644bded534c6cbd7e750d8e90287c92665be5ecc047ac6557"
+      },
+      "input_artifact": {
+        "path": "tests/fixtures/inventory-compare/geonet-nz.txt",
+        "byte_length": 662,
+        "sha256": "f6d62e7f48b21a1644bded534c6cbd7e750d8e90287c92665be5ecc047ac6557",
+        "synthetic": true
+      },
+      "row_count": 4,
+      "station_count": 2,
+      "family_summaries": [
+        {
+          "family": "BH?",
+          "row_count": 1,
+          "station_count": 1
+        },
+        {
+          "family": "HH?",
+          "row_count": 2,
+          "station_count": 1
+        },
+        {
+          "family": "BN?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HN?",
+          "row_count": 1,
+          "station_count": 1
+        }
+      ],
+      "missing_families": [
+        "BN?"
+      ],
+      "normalized_rows_sha256": "98487dbde9aef5cdddcb2d8e269e9c68ebd7ca07dd3fd1262d821356b8eb4b31",
+      "rows": [
+        {
+          "network": "NZ",
+          "station": "SYN01",
+          "location": "00",
+          "channel": "HHE",
+          "latitude": "-41.000000",
+          "longitude": "174.000000",
+          "elevation": "100.0",
+          "depth": "0.0",
+          "azimuth": "90.0",
+          "dip": "0.0",
+          "sensor_description": "Synthetic broadband sensor",
+          "scale": "1.0",
+          "scale_frequency": "1.0",
+          "scale_units": "counts",
+          "sample_rate": "100.0",
+          "start_time": "2026-01-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "NZ",
+          "station": "SYN01",
+          "location": "00",
+          "channel": "HHZ",
+          "latitude": "-41.000000",
+          "longitude": "174.000000",
+          "elevation": "100.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "-90.0",
+          "sensor_description": "Synthetic broadband sensor",
+          "scale": "1.0",
+          "scale_frequency": "1.0",
+          "scale_units": "counts",
+          "sample_rate": "100.0",
+          "start_time": "2026-01-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "NZ",
+          "station": "SYN02",
+          "location": "",
+          "channel": "BHZ",
+          "latitude": "-42.000000",
+          "longitude": "175.000000",
+          "elevation": "25.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "-90.0",
+          "sensor_description": "Synthetic broadband sensor",
+          "scale": "2.0",
+          "scale_frequency": "1.0",
+          "scale_units": "unknown-unit",
+          "sample_rate": "50.0",
+          "start_time": "2025-06-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "NZ",
+          "station": "SYN02",
+          "location": "",
+          "channel": "HNZ",
+          "latitude": "-42.000000",
+          "longitude": "175.000000",
+          "elevation": "25.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "-90.0",
+          "sensor_description": "Synthetic accelerometer",
+          "scale": "4.0",
+          "scale_frequency": "1.0",
+          "scale_units": "m/s**2",
+          "sample_rate": "200.0",
+          "start_time": "2025-06-01T00:00:00Z",
+          "end_time": ""
+        }
+      ],
+      "failure": null
+    },
+    {
+      "candidate_id": "northern_chile_ipoc_geofon",
+      "provider": "GEOFON Data Centre",
+      "network": "CX",
+      "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+      "canonical_request_sha256": "d573ddcbbc0ea5be92c0680f83b350ab17330879246bfc96f1573e3313a75101",
+      "started_at_utc": "2026-08-12T23:30:00.005Z",
+      "completed_at_utc": "2026-08-12T23:30:00.01Z",
+      "started_monotonic_ns": 5000000,
+      "completed_monotonic_ns": 10000000,
+      "duration_monotonic_ns": 5000000,
+      "outcome": "inventory_rows",
+      "transport": {
+        "evidence_kind": "synthetic_fixture",
+        "requested_host": "geofon.gfz.de",
+        "final_url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+        "resolved_ips": [],
+        "tls_protocol": null,
+        "peer_certificate_sha256": null,
+        "connections_opened": 0,
+        "redirects_followed": 0,
+        "retries": 0,
+        "location_header_present": false,
+        "authentication_challenge_present": false,
+        "set_cookie_present": false
+      },
+      "http": {
+        "status": 200,
+        "media_type": "text/plain",
+        "content_encoding": "identity",
+        "declared_content_length": 672,
+        "response_bytes": 672,
+        "response_sha256": "1de5cca6882f3094d80373fc12ebdbecdef0e9fa0ff48e92ff1d499e6213cce3"
+      },
+      "input_artifact": {
+        "path": "tests/fixtures/inventory-compare/geofon-cx.txt",
+        "byte_length": 672,
+        "sha256": "1de5cca6882f3094d80373fc12ebdbecdef0e9fa0ff48e92ff1d499e6213cce3",
+        "synthetic": true
+      },
+      "row_count": 4,
+      "station_count": 2,
+      "family_summaries": [
+        {
+          "family": "BH?",
+          "row_count": 2,
+          "station_count": 1
+        },
+        {
+          "family": "HH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "BN?",
+          "row_count": 1,
+          "station_count": 1
+        },
+        {
+          "family": "HN?",
+          "row_count": 1,
+          "station_count": 1
+        }
+      ],
+      "missing_families": [
+        "HH?"
+      ],
+      "normalized_rows_sha256": "f13387f56dbdf047602e98f838b88415fec4b1cf43c2e0bb08448e8dbe1e90c5",
+      "rows": [
+        {
+          "network": "CX",
+          "station": "SYN03",
+          "location": "",
+          "channel": "BHN",
+          "latitude": "-21.000000",
+          "longitude": "-69.000000",
+          "elevation": "1200.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "0.0",
+          "sensor_description": "Synthetic broadband sensor",
+          "scale": "1.0",
+          "scale_frequency": "1.0",
+          "scale_units": "counts",
+          "sample_rate": "100.0",
+          "start_time": "2024-01-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "CX",
+          "station": "SYN03",
+          "location": "",
+          "channel": "BHZ",
+          "latitude": "-21.000000",
+          "longitude": "-69.000000",
+          "elevation": "1200.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "-90.0",
+          "sensor_description": "Synthetic broadband sensor",
+          "scale": "1.0",
+          "scale_frequency": "1.0",
+          "scale_units": "counts",
+          "sample_rate": "100.0",
+          "start_time": "2024-01-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "CX",
+          "station": "SYN04",
+          "location": "10",
+          "channel": "BNZ",
+          "latitude": "-22.000000",
+          "longitude": "-70.000000",
+          "elevation": "500.0",
+          "depth": "0.0",
+          "azimuth": "0.0",
+          "dip": "-90.0",
+          "sensor_description": "Synthetic strong-motion sensor",
+          "scale": "3.0",
+          "scale_frequency": "1.0",
+          "scale_units": "unreviewed-unit",
+          "sample_rate": "200.0",
+          "start_time": "2025-01-01T00:00:00Z",
+          "end_time": ""
+        },
+        {
+          "network": "CX",
+          "station": "SYN04",
+          "location": "10",
+          "channel": "HNE",
+          "latitude": "-22.000000",
+          "longitude": "-70.000000",
+          "elevation": "500.0",
+          "depth": "0.0",
+          "azimuth": "90.0",
+          "dip": "0.0",
+          "sensor_description": "Synthetic accelerometer",
+          "scale": "3.0",
+          "scale_frequency": "1.0",
+          "scale_units": "m/s**2",
+          "sample_rate": "200.0",
+          "start_time": "2025-01-01T00:00:00Z",
+          "end_time": ""
+        }
+      ],
+      "failure": null
+    }
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "executor_verdict": "pass",
+  "comparison_verdict": "insufficient_evidence",
+  "retention": {
+    "raw_http_response_persisted": false,
+    "raw_http_response_sha256_persisted": true,
+    "normalized_station_channel_metadata_persisted": true,
+    "waveform_requested": false,
+    "waveform_persisted": false,
+    "credentials_persisted": false,
+    "public_redistribution_authorized": false
+  },
+  "qualification": {
+    "synthetic_fixture_only": true,
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

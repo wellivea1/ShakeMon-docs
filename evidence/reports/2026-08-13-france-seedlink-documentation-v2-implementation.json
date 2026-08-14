@@ -1,0 +1,96 @@
+{
+  "schema_version": "eew.france-seedlink-documentation-v2-implementation/1",
+  "decision_commit": "c013e4089aca36b28997c8e682993c76aca6692e",
+  "initial_implementation_commit": "81628484b5cf6e7c1b9ab8267e178ee7a9838a9c",
+  "implementation_commit": "f4aaf857e2234b8b6c624aaff6f4f085f99986b5",
+  "recorded_at_utc": "2026-08-13T10:30:52.3190493Z",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "network_access": false,
+  "provider_access": false,
+  "documentation_access": false,
+  "waveform_access": false,
+  "dependencies_introduced": false,
+  "live_execution_eligible": false,
+  "implementation_files": [
+    {
+      "path": "xtask/src/provider_audit/documentation.rs",
+      "bytes": 73139,
+      "sha256": "5df4d6bffcc027e457a166a817550fbaa2d8514911649bf827b6feb735df4469"
+    },
+    {
+      "path": "xtask/src/provider_audit/http1.rs",
+      "bytes": 27749,
+      "sha256": "516fa8f18276acb4dd54f225e958bcac348c7de3a9872460a4b05f29a24ec49e"
+    },
+    {
+      "path": "xtask/src/provider_audit/https.rs",
+      "bytes": 61817,
+      "sha256": "8c239804a27e2db3566936b065fce636c807cb23620a8bf3dee703299c92d535"
+    }
+  ],
+  "fixture": {
+    "path": "tests/fixtures/provider-audit/france-seedlink-doc-v2.html",
+    "bytes": 285,
+    "sha256": "98b57905c052408cc1e7d15c386c830dbaac2dbf0c0e3ec45b5e6c0638762c84"
+  },
+  "fixture_execution": {
+    "command": "cargo xtask provider-audit france-doc-clarification-v2-fixture --temporary-output target/france-doc-v2-fixture-evidence",
+    "outcome": "pass",
+    "body_bytes": 285,
+    "body_sha256": "98b57905c052408cc1e7d15c386c830dbaac2dbf0c0e3ec45b5e6c0638762c84",
+    "transport_json_bytes": 3241,
+    "transport_json_sha256": "05c99694d21e5119143f9a4d07bd45bfd63f74deace09f4574c8d7ea9a9c5298",
+    "cookie_names": [
+      "language",
+      "session-token"
+    ],
+    "cookie_values_or_attributes_retained": false,
+    "temporary_directory_removed": true
+  },
+  "quality_gates": [
+    {
+      "command": "cargo test -p xtask provider_audit::documentation::tests",
+      "outcome": "pass",
+      "details": "12 documentation executor, framing, failure, phase-order, registration-window, worktree, create-new, incomplete-attempt, and strict-read-back tests passed."
+    },
+    {
+      "command": "cargo test -p xtask provider_audit::https::tests",
+      "outcome": "pass",
+      "details": "Six direct-TLS transport tests passed, including exact local TLS, certificate and plaintext rejection, deadline, resolver, and first-address-only behavior."
+    },
+    {
+      "command": "cargo xtask ci",
+      "outcome": "pass",
+      "details": "Exact clean implementation commit passed formatting, all-target checks, warning-denied Clippy, 154 nextest tests, doctests, warning-denied Rustdoc, both dependency-policy graphs, five-target deterministic fuzz smoke, spelling, explicit workflow lint, and TOML formatting."
+    }
+  ],
+  "superseded_failures": [
+    {
+      "command": "cargo xtask ci",
+      "outcome": "failed",
+      "details": "The first post-boundary-move gate found the fuzz target still included the HTTP parser by its historical inventory-nested path. The path was corrected to the shared provider-audit location before the passing full gate and implementation commit."
+    },
+    {
+      "command": "cargo test -p xtask provider_audit::documentation::tests",
+      "outcome": "failed",
+      "details": "The first phase-bound hardening run exposed an obsolete synthetic phase timestamp outside the newly enforced attempt span. The fixture timestamp was corrected before the 12-test pass, aggregate pass, and hardened implementation commit."
+    }
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "raw_retention_rights_established": false,
+    "provider_contact_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

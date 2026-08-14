@@ -1,0 +1,130 @@
+{
+  "schema_version": "eew.implementation-review/1",
+  "observed_at_utc": "2026-08-14T05:23:56Z",
+  "local_report_date": "2026-08-14",
+  "evidence_class": 6,
+  "evidence_label": "component tests and analytical reasoning; not provider, captured-replay, latency, scientific, or operational evidence",
+  "reviewed_commit": "55899c21a3cf0dc193768f3ad6347ffbe30e1c04",
+  "reviewed_tree": "working tree including untracked crates/eew-ingest/src/transport/",
+  "method": "direct inspection of source tree, dependency graph, and executed gate output; project prose checked against observation rather than relied upon",
+  "host": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0",
+    "cargo": "1.97.0"
+  },
+  "executed_gates": [
+    {
+      "command": "cargo build --workspace",
+      "result": "pass",
+      "detail": "clean build, 22.02s"
+    },
+    {
+      "command": "cargo nextest run --workspace --all-features",
+      "result": "pass",
+      "detail": "300 tests run, 300 passed, 0 skipped"
+    },
+    {
+      "command": "cargo xtask completion-status --json",
+      "result": "exit_nonzero_as_designed",
+      "detail": "software completion contract not satisfied"
+    }
+  ],
+  "not_executed": [
+    "cargo xtask ci",
+    "hosted GitHub Actions workflow",
+    "sanitizer campaigns"
+  ],
+  "completion_contract_observed": {
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 16,
+    "partial": 15,
+    "not_implemented": 65,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "operationally_qualified": false
+  },
+  "findings": [
+    {
+      "id": "REV-2026-08-14-01",
+      "severity": "critical",
+      "title": "eew-ingest is not reachable from any product binary",
+      "detail": "The 7457-line eew-ingest crate containing all SeedLink, miniSEED, and StationXML capability has exactly one workspace consumer: xtask, for a fuzz target. apps/eewd depends on eew-capture and eew-core; apps/eewctl depends on eew-core. Neither references eew-ingest. The daemon still starts GroundworkPipeline over synthetic fixtures.",
+      "consequence": "Phase C produced a horizontal slice. SC-CR-01 cannot leave partial and every later phase inherits the block.",
+      "affected_rows": ["SC-AD-01", "SC-AD-02", "SC-CR-01", "SC-AD-12"],
+      "character": "wiring gap, not a defect in either half"
+    },
+    {
+      "id": "REV-2026-08-14-02",
+      "severity": "high",
+      "title": "Effort allocation still favors audit scaffolding over product",
+      "detail": "provider_audit is 29088 lines against 12077 lines of production crates and 23161 lines of internal markdown. Audit tooling exceeds product code by roughly 2.4 to 1.",
+      "consequence": "The reorientation prompt's rebalance requirement is only partially satisfied; recent commits comply but the accumulated ratio does not.",
+      "recommendation": "Freeze provider_audit into maintenance; its selection purpose is discharged by ADR-0026."
+    },
+    {
+      "id": "REV-2026-08-14-03",
+      "severity": "high",
+      "title": "Format correctness rests on pre-1.0 dependencies with no differential corpus",
+      "detail": "seedlink-rs-protocol 0.4.0, miniseed-rs 0.2.1, and stationxml-rs 0.2.4 carry the entire format-correctness story. Project-owned bounds, panic containment, and count cross-checks mitigate crash and resource risk but cannot detect silent misinterpretation of a structurally valid record.",
+      "consequence": "Highest remaining correctness risk in the ingestion path.",
+      "recommendation": "Differential corpus against official libmseed before any scientific stage consumes decoded samples."
+    },
+    {
+      "id": "REV-2026-08-14-04",
+      "severity": "medium",
+      "title": "The completion contract cannot detect unreachable implementations",
+      "detail": "completion-status validates schema, row count, identifiers, uniqueness, state vocabulary, and the qualification flag. It cannot verify that a row corresponds to reachable behavior. Finding REV-2026-08-14-01 is the concrete demonstration.",
+      "consequence": "The command is a discipline device, not an independent audit of the tree."
+    }
+  ],
+  "records_accuracy": {
+    "inflated_capability_claims_found": 0,
+    "fabricated_evidence_found": 0,
+    "gates_reported_passing_that_fail": 0,
+    "divergences": [
+      {
+        "record": "internal/STATUS.md",
+        "claim": "278 nextest cases",
+        "observed": "300 nextest cases",
+        "direction": "conservative",
+        "cause": "untracked transport work postdates the status update"
+      }
+    ]
+  },
+  "capability_boundary_confirmed": {
+    "ui_rendering_plotting_serving_dependencies": 0,
+    "detector": false,
+    "picker": false,
+    "associator": false,
+    "locator": false,
+    "magnitude_estimator": false,
+    "ground_motion_product": false,
+    "alert_policy": false,
+    "distribution_protocol": false,
+    "client_or_visualization": false
+  },
+  "roadmap_position": {
+    "phase_a_reorientation": "complete",
+    "phase_b_region_provider_selection": "complete",
+    "phase_c_ingestion_and_exact_capture": "partial_unintegrated",
+    "phases_d_through_m": "absent"
+  },
+  "line_counts": {
+    "provider_audit": 29088,
+    "production_crates_total": 12077,
+    "internal_markdown": 23161,
+    "xtask_build_ci_gates": 4234,
+    "product_binaries": 390,
+    "untracked_transport": 2242
+  },
+  "recommended_next_milestone": "Implement the ingest-to-capture seam: a configured SeedLink session whose received frames persist through the existing immutable capture path, reachable from eewctl and eewd. Commit the untracked transport work first.",
+  "qualification": {
+    "scientific": false,
+    "operational": false,
+    "public_candidate": false,
+    "provider": false
+  }
+}

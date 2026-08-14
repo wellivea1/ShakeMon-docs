@@ -1,0 +1,184 @@
+{
+  "schema_version": "eew.france-seedlink-identity-observation/1",
+  "recorded_at_utc": "2026-08-13T12:02:13.6147812Z",
+  "evidence_class": "component_only",
+  "registration": {
+    "registration_id": "iteration-0-france-seedlink-identity-2026-08-13-v1",
+    "path": "internal/audits/2026-08-13-france-seedlink-identity-registration-v1.json",
+    "integration_commit": "022e8cb3be4aef671ce78cfd1bb9b40e7a280117",
+    "bytes": 2880,
+    "sha256": "e033489dcf8b7352935dff18c83fdf4fca94ca35ed451ca652ade67fcf181bd7",
+    "worktree_clean_before_execution": true,
+    "registration_active_before_execution": true,
+    "temporary_path_absent_before_execution": true,
+    "final_preflight_at_utc": "2026-08-13T11:59:56.8623847Z",
+    "clean_registration_gate": {
+      "command": "cargo xtask ci",
+      "exit_code": 0,
+      "nextest_tests_passed": 174,
+      "nextest_tests_skipped": 0,
+      "doctests_passed": 1,
+      "all_local_gates_passed": true,
+      "hosted_matrix_observed": false
+    }
+  },
+  "implementation_lineage": {
+    "decision_commit": "30f50296f0d6b3a6280e2f06f68aac0e0b9bd65b",
+    "implementation_commit": "25cb5b82f545ed983e394196326da5a6442e979d",
+    "implementation_evidence_commit": "b086bd4f37ccedce349763d1785370bc86575951",
+    "registration_integration_commit": "022e8cb3be4aef671ce78cfd1bb9b40e7a280117",
+    "predecessor_result_commit": "5cc9e09447cbcd663704361ad618301dbf92dc61",
+    "predecessor_result_sha256": "c4047ff86d459db467e651a7f0c4d4a71c0c8fd1c6e1cc375cd7f07c5c234985",
+    "predecessor_authority_consumed": true,
+    "predecessor_retried": false
+  },
+  "execution": {
+    "started_at_utc": "2026-08-13T12:00:18.1006516Z",
+    "completed_at_utc": "2026-08-13T12:00:19.8085436Z",
+    "duration_monotonic_ns": 1707866600,
+    "registered_attempts": 1,
+    "authority_consumed": true,
+    "retry_permitted": false,
+    "executor_verdict": "pass",
+    "identity_verdict": "seedlink_3_1_identity_observed_unqualified",
+    "info_commands": 0,
+    "station_commands": 0,
+    "selector_commands": 0,
+    "data_commands": 0,
+    "waveform_requests": 0,
+    "provider_data_packets_requested": 0,
+    "credential_or_authentication_commands": 0
+  },
+  "request": {
+    "host": "rtserve.resif.fr",
+    "port": 18000,
+    "transport": "plaintext_tcp",
+    "server_authenticated": false,
+    "command_name": "HELLO",
+    "command_bytes": 7,
+    "command_sha256": "be9478591b86d67c374ab4a5e356cc09094065cc9ebcc2323f85ea839e5d8b97",
+    "maximum_response_lines": 2,
+    "maximum_line_bytes_including_crlf": 1024,
+    "maximum_response_bytes": 2048,
+    "operation_timeout_seconds": 10,
+    "total_timeout_seconds": 20
+  },
+  "transport": {
+    "network_access": true,
+    "dns_queries": 1,
+    "resolved_address_count": 1,
+    "resolved_addresses_retained": false,
+    "selected_address_is_first": true,
+    "address_attempts": 1,
+    "connections_opened": 1,
+    "connected_peer_matches_selected": true,
+    "connected_peer_retained": false,
+    "command_write_attempts": 1,
+    "command_fully_written": true,
+    "response_line_read_attempts": 2,
+    "response_lines_completed": 2,
+    "response_bytes_received": 171,
+    "retries": 0,
+    "alternate_address_attempts": 0,
+    "fallback_used": false,
+    "proxy_used": false,
+    "phases": {
+      "dns": {
+        "started_monotonic_ns": 277300,
+        "completed_monotonic_ns": 347857100,
+        "duration_monotonic_ns": 347579800
+      },
+      "tcp_connect": {
+        "started_monotonic_ns": 347875700,
+        "completed_monotonic_ns": 454290300,
+        "duration_monotonic_ns": 106414600
+      },
+      "peer_validation": {
+        "started_monotonic_ns": 454304200,
+        "completed_monotonic_ns": 454306300,
+        "duration_monotonic_ns": 2100
+      },
+      "request_write": {
+        "started_monotonic_ns": 454310000,
+        "completed_monotonic_ns": 454359600,
+        "duration_monotonic_ns": 49600
+      },
+      "greeting_line_one": {
+        "started_monotonic_ns": 454359800,
+        "completed_monotonic_ns": 1707918200,
+        "duration_monotonic_ns": 1253558400
+      },
+      "greeting_line_two": {
+        "started_monotonic_ns": 1707918500,
+        "completed_monotonic_ns": 1707978000,
+        "duration_monotonic_ns": 59500
+      }
+    }
+  },
+  "identity": {
+    "server_line": "SeedLink v3.1 (2020.075 RingServer) :: SLPROTO:3.1 CAP EXTREPLY NSWILDCARD BATCH WS:13",
+    "organization_line": "Epos-France Ring Server | https://seismology.epos-france.fr | sismo-help@resif.fr",
+    "protocol_major": 3,
+    "protocol_minor": 1,
+    "response_bytes": 171,
+    "response_sha256": "db7090c1c60e527183c7fa06ef21954596b61c46b7a56a7157c8232d5ad7bf53",
+    "classification": "seedlink_protocol_identity_observed_unqualified"
+  },
+  "temporary_evidence": {
+    "directory": "target/france-seedlink-identity-v1",
+    "files": [
+      {
+        "name": "attempt.json",
+        "bytes": 4703,
+        "sha256": "56e469b29f6c15cdff859bd394da49fec4f471274cb170989fa9a5fe44105c5f"
+      }
+    ],
+    "strict_readback_passed": true,
+    "response_hash_rederived": true,
+    "registration_hash_rederived": true,
+    "critical_counts_rederived": true
+  },
+  "retention_and_cleanup": {
+    "temporary_directory": "target/france-seedlink-identity-v1",
+    "files_deleted": 1,
+    "bytes_deleted": 4703,
+    "deleted_at_utc": "2026-08-13T12:05:06.3966458Z",
+    "cleanup_complete": true,
+    "verified_absent": true,
+    "recoverable_after_cleanup": false,
+    "raw_response_file_retained": false,
+    "partial_response_text_retained": false,
+    "resolved_addresses_retained": false,
+    "credentials_retained": false,
+    "provider_data_packets_retained": false
+  },
+  "interpretation": {
+    "supported_next_offline_scope": "preserve an official SeedLink 3 protocol specification and implement and fuzz the corresponding bounded INFO framing offline before drafting any INFO authority",
+    "provider_contact_authorized_by_this_result": false,
+    "info_or_station_request_authorized_by_this_result": false,
+    "raw_capture_authorized_by_this_result": false,
+    "reason": "the endpoint advertised SeedLink 3.1; the existing SeedLink 4 JI/JE parser cannot be assumed compatible with the version-3 INFO packet framing"
+  },
+  "platform_limitations": [
+    "The endpoint transport is plaintext and cannot authenticate the server or protect the identity exchange from an intermediary.",
+    "DNS ordering varies by host; this execution resolved one address, and the executor would never have fallen back to another.",
+    "Same-directory rename and durability guarantees vary by platform and filesystem; portable directory fsync is unavailable in the current implementation.",
+    "Hosted Linux, Windows, and macOS execution for this exact commit was not observed."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Commit and clean-gate this consumed result, then preserve an official SeedLink 3 specification and implement and fuzz only the legacy INFO framing offline before drafting any INFO authority."
+}

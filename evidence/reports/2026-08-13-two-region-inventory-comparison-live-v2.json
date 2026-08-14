@@ -1,0 +1,192 @@
+{
+  "schema_version": "eew.region-inventory-comparison-observation/2",
+  "protocol_version": "eew.region-inventory-comparison-protocol/2",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-inventory-comparison-live-2026-08-13",
+  "registration_sha256": "b9cf9d084b08c18f818ca57e3f8e029a93fd1e105233b4be7f53f1a97137b450",
+  "source_review": {
+    "path": "internal/evidence/reports/2026-08-13-provider-source-recheck-v2.json",
+    "sha256": "277427db902e5585e67e310b551ed996bcf75e37b6fbdf09569bb1c1e980c9ad",
+    "retrieved_at_utc": "2026-08-13T03:53:42.2783326Z"
+  },
+  "implementation_commit": "113fc342f156d1f1340387b1bbd3817231e4a307",
+  "worktree_clean_before_output": true,
+  "execution_mode": "live_provider_metadata_inventory_only",
+  "evidence_class": "component_only",
+  "network_access": true,
+  "provider_bytes_received": true,
+  "execution_host": {
+    "operating_system": "windows",
+    "architecture": "x86_64"
+  },
+  "started_at_utc": "2026-08-13T04:04:33.7782544Z",
+  "completed_at_utc": "2026-08-13T04:04:35.1164628Z",
+  "started_monotonic_ns": 186900,
+  "completed_monotonic_ns": 1338387400,
+  "duration_monotonic_ns": 1338200500,
+  "registered_request_order": [
+    "aotearoa_new_zealand_geonet_nrt",
+    "northern_chile_ipoc_geofon"
+  ],
+  "requests_attempted": 1,
+  "total_response_bytes": 410,
+  "candidates": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "provider": "GeoNet",
+      "network": "NZ",
+      "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+      "canonical_request_sha256": "32453fd51ce17433f4ed16a97d25b2c5c448c96b6a4301d67f888f9854544e21",
+      "started_at_utc": "2026-08-13T04:04:33.7782653Z",
+      "completed_at_utc": "2026-08-13T04:04:35.1163969Z",
+      "started_monotonic_ns": 189500,
+      "completed_monotonic_ns": 1338332700,
+      "duration_monotonic_ns": 1338143200,
+      "outcome": "failed",
+      "transport": {
+        "requested_host": "service-nrt.geonet.org.nz",
+        "requested_url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+        "resolved_addresses": [
+          "52.64.126.111:443",
+          "13.210.172.185:443"
+        ],
+        "selected_address": "52.64.126.111:443",
+        "connected_peer": "52.64.126.111:443",
+        "dns_queries": 1,
+        "address_attempts": 1,
+        "connections_opened": 1,
+        "tls_protocol": "TLSv1_2",
+        "tls_cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "alpn_protocol": "http/1.1",
+        "peer_certificate_sha256": "a7ccd1a655b7fd6833962d3c1082beb4e552298a4885131b8974ff995ccddd79",
+        "redirects_followed": 0,
+        "retries": 0,
+        "proxy_used": false,
+        "plaintext_fallback": false,
+        "connection_reused": false,
+        "http_bytes_received": 1309,
+        "phases": {
+          "dns": {
+            "started_monotonic_ns": 220400,
+            "completed_monotonic_ns": 232075900,
+            "duration_monotonic_ns": 231855500
+          },
+          "tcp_connect": {
+            "started_monotonic_ns": 232167500,
+            "completed_monotonic_ns": 430456200,
+            "duration_monotonic_ns": 198288700
+          },
+          "tls_handshake": {
+            "started_monotonic_ns": 431059400,
+            "completed_monotonic_ns": 1128513800,
+            "duration_monotonic_ns": 697454400
+          },
+          "request_write": {
+            "started_monotonic_ns": 1128560300,
+            "completed_monotonic_ns": 1128631300,
+            "duration_monotonic_ns": 71000
+          },
+          "response_header": {
+            "started_monotonic_ns": 1128631600,
+            "completed_monotonic_ns": 1338245600,
+            "duration_monotonic_ns": 209614000
+          },
+          "response_body": {
+            "started_monotonic_ns": 1338245600,
+            "completed_monotonic_ns": 1338251400,
+            "duration_monotonic_ns": 5800
+          }
+        }
+      },
+      "http": {
+        "version": "HTTP/1.1",
+        "status": 400,
+        "framing": "content_length",
+        "header_bytes": 899,
+        "header_fields": 12,
+        "media_type": "text/plain; charset=utf-8",
+        "content_encoding": null,
+        "location_header_present": false,
+        "authentication_challenge_present": false,
+        "set_cookie_present": false,
+        "upgrade_present": false,
+        "declared_content_length": 410,
+        "response_bytes": 410,
+        "response_sha256": "e0683c9e4a58cf4e937c036a652ef56de25e468375e26cc334f443183efe479f"
+      },
+      "row_count": 0,
+      "station_count": 0,
+      "family_summaries": [
+        {
+          "family": "BH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "BN?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HN?",
+          "row_count": 0,
+          "station_count": 0
+        }
+      ],
+      "missing_families": [
+        "BH?",
+        "HH?",
+        "BN?",
+        "HN?"
+      ],
+      "normalized_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": [],
+      "failure": {
+        "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+        "stage": "validation",
+        "category": "unexpected_http_status",
+        "detail": "unexpected_http_status: HTTP status 400 is not registered",
+        "retryable": false
+      }
+    }
+  ],
+  "failure_count": 1,
+  "failures": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "stage": "validation",
+      "category": "unexpected_http_status",
+      "detail": "unexpected_http_status: HTTP status 400 is not registered",
+      "retryable": false
+    }
+  ],
+  "executor_verdict": "fail",
+  "comparison_verdict": "insufficient_evidence",
+  "retention": {
+    "raw_http_response_persisted": false,
+    "raw_http_response_sha256_persisted": true,
+    "normalized_station_channel_metadata_persisted": true,
+    "dns_tls_http_phase_evidence_persisted": true,
+    "certificate_bytes_persisted": false,
+    "waveform_requested": false,
+    "waveform_persisted": false,
+    "credentials_persisted": false,
+    "public_redistribution_authorized": false
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

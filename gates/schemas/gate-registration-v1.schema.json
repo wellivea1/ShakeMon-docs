@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eew:schema:gate-registration:1",
+  "title": "Frozen EEW gate registration version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "lineage_id",
+    "gate_id",
+    "gate_class",
+    "status",
+    "source_registry_sha256",
+    "metric_definition",
+    "threshold",
+    "corpus",
+    "registered_slices",
+    "evidence_classes",
+    "workflow",
+    "hardware_profile",
+    "artifact_hashes",
+    "statistical_plan",
+    "verdict_logic",
+    "owner",
+    "reviewers",
+    "result_schema_version",
+    "human_report_path",
+    "protected_access",
+    "frozen_at_utc"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "eew.gate-registration/1"
+    },
+    "lineage_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "gate_id": {
+      "type": "string",
+      "pattern": "^(DP|PK|AS|LO|MG|GM|WT)-[1-9][0-9]*$"
+    },
+    "gate_class": {
+      "enum": ["E", "R", "C", "S"]
+    },
+    "status": {
+      "const": "frozen"
+    },
+    "source_registry_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "metric_definition": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "threshold": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "manifest_sha256", "access_state"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "access_state": {
+          "enum": ["open_development", "protected_holdout", "prospective"]
+        }
+      }
+    },
+    "registered_slices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "definition", "exclusion_rule"],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "definition": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "exclusion_rule": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "evidence_classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/evidenceClass"
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "invocation"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "invocation": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "hardware_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "manifest_sha256"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code_commit",
+        "build_provenance_sha256",
+        "configuration_sha256",
+        "models",
+        "coefficients",
+        "preprocessing_sha256"
+      ],
+      "properties": {
+        "code_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "build_provenance_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "configuration_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "models": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/namedHash"
+          }
+        },
+        "coefficients": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/namedHash"
+          }
+        },
+        "preprocessing_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "statistical_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independence_unit",
+        "interval_method",
+        "conservative_bound_rule",
+        "multiple_comparison_policy"
+      ],
+      "properties": {
+        "independence_unit": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "interval_method": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "conservative_bound_rule": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "multiple_comparison_policy": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "verdict_logic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "fail", "insufficient_evidence", "sentinel_only"],
+      "properties": {
+        "pass": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fail": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "insufficient_evidence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sentinel_only": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "owner": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "reviewers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "result_schema_version": {
+      "const": "eew.gate-result/1"
+    },
+    "human_report_path": {
+      "type": "string",
+      "pattern": "^internal/evidence/reports/[a-zA-Z0-9._-]+\\.md$"
+    },
+    "protected_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protected_splits",
+        "access_log_path",
+        "outcome_accessed_at_freeze"
+      ],
+      "properties": {
+        "protected_splits": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "access_log_path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "outcome_accessed_at_freeze": {
+          "const": false
+        }
+      }
+    },
+    "frozen_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidenceClass": {
+      "enum": [
+        "prospective",
+        "captured_latency_replay",
+        "modeled_latency_replay",
+        "historical_scientific_replay",
+        "synthetic_fault_injection",
+        "component_only"
+      ]
+    },
+    "namedHash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sha256"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

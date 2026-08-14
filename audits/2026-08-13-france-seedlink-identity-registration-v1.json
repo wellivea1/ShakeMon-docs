@@ -1,0 +1,78 @@
+{
+  "schema_version": "eew.france-seedlink-identity-registration/1",
+  "registration_id": "iteration-0-france-seedlink-identity-2026-08-13-v1",
+  "protocol_version": "eew.france-seedlink-identity-protocol/1",
+  "registered_at_utc": "2026-08-13T11:50:00Z",
+  "expires_at_utc": "2026-08-14T23:59:59Z",
+  "execution_authorized": true,
+  "maximum_attempts": 1,
+  "decision_commit": "30f50296f0d6b3a6280e2f06f68aac0e0b9bd65b",
+  "implementation_checkpoint_commit": "25cb5b82f545ed983e394196326da5a6442e979d",
+  "implementation_evidence": {
+    "checkpoint_commit": "b086bd4f37ccedce349763d1785370bc86575951",
+    "machine_path": "internal/evidence/reports/2026-08-13-france-seedlink-identity-v1-implementation.json",
+    "machine_bytes": 9305,
+    "machine_sha256": "f75391f840876799d8d7bc87c30e73291286568a6ce0fc7cd64f5482b3ebc15b",
+    "human_path": "internal/evidence/reports/2026-08-13-france-seedlink-identity-v1-implementation.md",
+    "human_bytes": 6813,
+    "human_sha256": "0379501111984edd261e69b9a34edc94682c802cd06be781fc00721c2a572692",
+    "clean_gate_passed": true,
+    "nextest_tests_passed": 172,
+    "nextest_tests_skipped": 0
+  },
+  "immutable_predecessor": {
+    "result_commit": "5cc9e09447cbcd663704361ad618301dbf92dc61",
+    "result_sha256": "c4047ff86d459db467e651a7f0c4d4a71c0c8fd1c6e1cc375cd7f07c5c234985",
+    "authority_consumed": true,
+    "retry_permitted": false
+  },
+  "source": {
+    "source_id": "fr_realtime_seedlink_endpoint_identity",
+    "host": "rtserve.resif.fr",
+    "port": 18000,
+    "provider_endpoint": true,
+    "plaintext": true,
+    "authenticated": false
+  },
+  "output": {
+    "temporary_directory": "target/france-seedlink-identity-v1",
+    "create_new_only": true,
+    "internal_only": true
+  },
+  "request": {
+    "command_name": "HELLO",
+    "command_bytes": 7,
+    "command_sha256": "be9478591b86d67c374ab4a5e356cc09094065cc9ebcc2323f85ea839e5d8b97",
+    "response_lines": 2,
+    "maximum_line_bytes_including_crlf": 1024,
+    "maximum_response_bytes": 2048,
+    "maximum_resolved_addresses": 64,
+    "dns_queries": 1,
+    "address_attempts": 1,
+    "connections": 1,
+    "retries": 0,
+    "alternate_address_attempts": 0,
+    "operation_timeout_seconds": 10,
+    "total_timeout_seconds": 20,
+    "info_commands": 0,
+    "data_commands": 0,
+    "waveform_requests": 0,
+    "credentials": false,
+    "proxy": false
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

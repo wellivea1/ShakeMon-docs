@@ -1,0 +1,97 @@
+{
+  "schema_version": "eew.fdsn-successor-v4-implementation/1",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-fdsn-compatible-split-inventory-comparison-2026-08-13",
+  "registration_sha256": "339107fd8256c7bc1d73f07a12cb049ebd633d3f778713fd830a6631e3d61b4b",
+  "implementation_commit": "6540e43684063d1c96c32ba5c6de45ca2c7bf2c2",
+  "recorded_at_utc": "2026-08-13T07:51:25Z",
+  "evidence_classes": [
+    "official_standard_derived_synthetic_fixture",
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "network_access": false,
+  "provider_access": false,
+  "waveform_access": false,
+  "dependencies_introduced": false,
+  "implementation_source": {
+    "path": "xtask/src/provider_audit/inventory_compare/live/successor.rs",
+    "bytes": 149570,
+    "sha256": "18828b8c9b714d218080cb37a195307a384480febde55da383ef8a8e0bff9d51"
+  },
+  "fixtures": [
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geonet-nz-bh.txt",
+      "bytes": 576,
+      "sha256": "5fbedac0c6dd89f808f43b0c82e7403d898f122b6e2b4584fe51df49e95249cb"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geonet-nz-hh.txt",
+      "bytes": 591,
+      "sha256": "6e9718fbeb30d2f3f18f0a1e29c1321b167f0376fa5884bfde098df2d28cb9dc"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geonet-nz-bn.txt",
+      "bytes": 538,
+      "sha256": "ef3ae79fdf9a423bce0357111f1b90090559e8485b3e2a18a20ba089fe4e14b7"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geonet-nz-hn.txt",
+      "bytes": 546,
+      "sha256": "6834920260557671fd39c49d131857da71eedada56bddce3c06b71b34a6f60a7"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geofon-cx-bh.txt",
+      "bytes": 583,
+      "sha256": "06fcf42e013286306184dc3866f940988ff9a0bab37b82693c40bb43b30d3938"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geofon-cx-hh.txt",
+      "bytes": 535,
+      "sha256": "6e33bd90379acf781260b960705c0b5b8cc63e7a1f58d9557adce02313f746cf"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geofon-cx-bn.txt",
+      "bytes": 577,
+      "sha256": "c345625e23f774fc9ecd7da34df36d586244251be2d3a212bb6dd898078ddee1"
+    },
+    {
+      "path": "tests/fixtures/inventory-compare/v4/geofon-cx-hn.txt",
+      "bytes": 547,
+      "sha256": "b28dc676b44170751728ab336998167c70ebfbdb101faacc13241696ced4653e"
+    }
+  ],
+  "fixture_result": {
+    "path": "internal/evidence/reports/2026-08-13-two-region-inventory-comparison-split-fixture-v4.json",
+    "bytes": 32055,
+    "sha256": "67738e31b86399573e71565314d53e86567555e74addcb533d9a4ce8628f7ebf"
+  },
+  "quality_gates": [
+    {
+      "command": "cargo test -p xtask provider_audit::inventory_compare::live::successor::tests",
+      "outcome": "pass",
+      "details": "13 successor-lineage tests passed with no failures."
+    },
+    {
+      "command": "cargo xtask provider-audit compare-inventory-fixture --registration internal/audits/2026-08-13-two-region-inventory-comparison-registration-v4.json --output internal/evidence/reports/2026-08-13-two-region-inventory-comparison-split-fixture-v4.json",
+      "outcome": "pass",
+      "details": "Eight synthetic requests completed; both candidates produced 12 canonical rows; strict durable read-back passed."
+    },
+    {
+      "command": "cargo xtask ci",
+      "outcome": "pass",
+      "details": "Exact clean implementation commit passed formatting, all-target checks, warning-denied Clippy, 141 nextest tests, doctests, warning-denied Rustdoc, dependency policy, stable fuzz smoke, spelling, explicit workflow lint, and TOML validation."
+    }
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

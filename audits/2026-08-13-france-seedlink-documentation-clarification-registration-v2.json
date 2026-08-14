@@ -1,0 +1,77 @@
+{
+  "schema_version": "eew.france-seedlink-documentation-registration/2",
+  "registration_id": "iteration-0-france-seedlink-documentation-clarification-2026-08-13-v2",
+  "protocol_version": "eew.france-seedlink-documentation-protocol/2",
+  "registered_at_utc": "2026-08-13T10:50:00Z",
+  "expires_at_utc": "2026-08-14T23:59:59Z",
+  "execution_authorized": true,
+  "maximum_retrievals": 1,
+  "decision_commit": "c013e4089aca36b28997c8e682993c76aca6692e",
+  "implementation_checkpoint_commit": "f4aaf857e2234b8b6c624aaff6f4f085f99986b5",
+  "implementation_evidence": {
+    "checkpoint_commit": "15c4e449917a2346f6c13e98d12ccd97435df3c2",
+    "machine_path": "internal/evidence/reports/2026-08-13-france-seedlink-documentation-v2-implementation.json",
+    "machine_bytes": 4133,
+    "machine_sha256": "cc9dac1a3cb8485148b07afaf81ca3a9aa635530225714d133a40c5995cc6760",
+    "human_path": "internal/evidence/reports/2026-08-13-france-seedlink-documentation-v2-implementation.md",
+    "human_bytes": 7743,
+    "human_sha256": "7b54edd71d835b8696847d8a4f661e1a0db055e4dc53627a449e6207c1fd114a",
+    "clean_gate_passed": true,
+    "nextest_tests_passed": 154,
+    "nextest_tests_skipped": 0
+  },
+  "immutable_predecessor": {
+    "result_commit": "fa6cbe1249d9aaba9be9bbac0c09ad0c47c4c305",
+    "result_sha256": "daf99254eeac10f9adfcbd83cc6567afd67595a0e5c8da016a572e7f24eac5e1",
+    "authority_consumed": true,
+    "retry_permitted": false
+  },
+  "source": {
+    "source_id": "fr_realtime_seedlink_documentation",
+    "url": "https://seismology.epos-france.fr/real-time-seedlink/",
+    "host": "seismology.epos-france.fr",
+    "request_target": "/real-time-seedlink/",
+    "provider_endpoint": false
+  },
+  "outputs": {
+    "temporary_directory": "target/france-seedlink-documentation-clarification-v2",
+    "create_new_only": true,
+    "internal_only": true
+  },
+  "request": {
+    "method": "GET",
+    "user_agent": "eew-iteration0-france-seedlink-doc/2.0",
+    "accept": "text/html, text/plain;q=0.8",
+    "accept_encoding": "identity",
+    "maximum_header_bytes": 65536,
+    "maximum_header_fields": 64,
+    "maximum_body_bytes": 2097152,
+    "connect_timeout_seconds": 10,
+    "read_write_timeout_seconds": 10,
+    "operation_timeout_seconds": 30,
+    "dns_queries": 1,
+    "address_attempts": 1,
+    "connections": 1,
+    "redirects": 0,
+    "retries": 0,
+    "proxy": false,
+    "credentials": false,
+    "cookies_sent": false,
+    "follow_up_requests": 0,
+    "provider_endpoint_requests": 0
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "raw_retention_rights_established": false,
+    "provider_contact_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

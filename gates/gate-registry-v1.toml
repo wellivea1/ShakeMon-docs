@@ -1,0 +1,524 @@
+schema_version = "eew.gate-registry-source/1"
+registry_id = "iteration-0-provisional-gates-v1"
+release_stage = "r0_offline_research"
+freeze_state = "provisional_unfrozen"
+canonical_source_path = "internal/planning/02-evaluation-goals.md"
+canonical_source_sha256 = "02f844e76f37fd1412c0a80d3b5baa8e2a330cd38f054d6b4cee26a9ea146bad"
+registration_schema_path = "internal/gates/schemas/gate-registration-v1.schema.json"
+result_schema_path = "internal/gates/schemas/gate-result-v1.schema.json"
+access_event_schema_path = "internal/gates/schemas/gate-access-event-v1.schema.json"
+expected_gate_count = 73
+
+[[gates]]
+gate_id = "DP-1"
+classes = ["E"]
+metric = "Complete stream identity"
+provisional_target = "Zero silent source-ID/NSLC collisions or metadata-epoch substitutions"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-2"
+classes = ["E"]
+metric = "Unsupported calibration"
+provisional_target = "Quarantine or downgrade explicitly; never assume physical units silently"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-3"
+classes = ["E"]
+metric = "Reorder buffer"
+provisional_target = "Configurable and bounded; priority-path default initially ≤250 ms"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-4"
+classes = ["E"]
+metric = "Gap handling"
+provisional_target = "No indefinite station or provider stall; explicit gap event after deadline"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-5"
+classes = ["E"]
+metric = "Duplicate handling"
+provisional_target = "Idempotent packet/sample processing with counted duplicates"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-6"
+classes = ["E"]
+metric = "Ingestion overhead"
+provisional_target = "Baseline profile P95 ≤30 ms, P99 ≤100 ms from packet receipt to normalized availability"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-7"
+classes = ["E"]
+metric = "Priority backlog"
+provisional_target = "Baseline P99 ≤100 ms; overload state surfaced before stale work is used"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-8"
+classes = ["E"]
+metric = "Reference-load stability"
+provisional_target = "24-hour baseline run without unbounded memory, queue growth, or silent data loss"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-9"
+classes = ["E"]
+metric = "Stress-load degradation"
+provisional_target = "Preserve capture, active-event processing, and alert distribution while shedding lower priorities"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-10"
+classes = ["E"]
+metric = "Cancellation propagation"
+provisional_target = "P95 ≤2 s after authoritative invalidation reaches the policy layer"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-11"
+classes = ["E"]
+metric = "Client publish-to-receipt"
+provisional_target = "Instrumented connected reference clients P95 ≤250 ms, P99 ≤750 ms on the registered network profile"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-12"
+classes = ["E"]
+metric = "Client presentation"
+provisional_target = "Visual P95 ≤100 ms; audio P95 ≤150 ms after validated receipt on reference hardware"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-13"
+classes = ["E"]
+metric = "Silent failure detection"
+provisional_target = "Critical-stage stall or stale-feed condition surfaced within 30 s; active alert path uses a stricter registered deadline"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-14"
+classes = ["E"]
+metric = "Canonical replay"
+provisional_target = "Same pinned platform/input/build/model/config yields identical canonical decision ledger"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-15"
+classes = ["E"]
+metric = "Recovery"
+provisional_target = "No event/alert identity loss across restart; registered takeover objective initially ≤2 s"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "DP-16"
+classes = ["C"]
+metric = "Shadow availability"
+provisional_target = "Monthly alert-decision availability objective ≥99.5%, with planned/unplanned and upstream/internal causes separated"
+source_section = "5 Data-plane and computational gates"
+
+[[gates]]
+gate_id = "PK-1"
+classes = ["R"]
+metric = "Causal P arrival-to-accepted-pick delay"
+provisional_target = "Median ≤0.25 s; P95 ≤0.75 s for registered SNR ≥5 stratum"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-2"
+classes = ["R"]
+metric = "P-pick absolute error"
+provisional_target = "Median ≤0.10 s; P95 ≤0.35 s for SNR ≥5"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-3"
+classes = ["R"]
+metric = "P-pick recall"
+provisional_target = "≥98% for SNR ≥5 analyst-label stratum"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-4"
+classes = ["R"]
+metric = "P-pick precision"
+provisional_target = "≥99% for SNR ≥5 analyst-label stratum"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-5"
+classes = ["R"]
+metric = "S-pick absolute error"
+provisional_target = "Median ≤0.20 s; P95 ≤0.60 s in eligible data"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-6"
+classes = ["R"]
+metric = "Continuous false-pick burden"
+provisional_target = "Report false picks per station-hour and provider-hour; target set after baseline exposure"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-7"
+classes = ["R"]
+metric = "Probability calibration"
+provisional_target = "Reliability, Brier/log score, interval coverage, and interval width"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "PK-8"
+classes = ["S"]
+metric = "Domain shift"
+provisional_target = "Performance by unseen network, instrument family, and noise regime"
+source_section = "6.2 Phase detection and picking provisional research targets"
+
+[[gates]]
+gate_id = "AS-1"
+classes = ["R"]
+metric = "In-network event recall, reference M≥4.5"
+provisional_target = "≥98%"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-2"
+classes = ["R"]
+metric = "In-network event recall, reference M≥3.5"
+provisional_target = "≥95%"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-3"
+classes = ["S"]
+metric = "Missed M≥5 references"
+provisional_target = "Count and investigate every case; zero on the locked historical suite is a target, not prospective proof"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-4"
+classes = ["R"]
+metric = "Alert-eligible event precision"
+provisional_target = "≥99.9% under continuous exposure"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-5"
+classes = ["R"]
+metric = "Duplicate public declarations"
+provisional_target = "<1% of matched reference events"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-6"
+classes = ["R"]
+metric = "Incorrect event merges"
+provisional_target = "<1% of matched events"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-7"
+classes = ["E", "R"]
+metric = "Newest required pick to first hypothesis"
+provisional_target = "P95 ≤200 ms after the configured evidence rule is satisfied"
+source_section = "7.2 Association and event-detection provisional targets"
+classification_issue = "Canonical source uses E/R despite requiring one class; resolve by canonical decision before freeze."
+
+[[gates]]
+gate_id = "AS-8"
+classes = ["R"]
+metric = "Simultaneous-event matrix recall"
+provisional_target = "≥95% on the registered separation/time/SNR matrix"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-9"
+classes = ["R"]
+metric = "Pick-assignment precision/recall"
+provisional_target = "Report by phase, event density, and network geometry"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-10"
+classes = ["S"]
+metric = "Out-of-network/teleseismic behavior"
+provisional_target = "No public site alert unless observed or predicted regional threshold criteria are independently satisfied"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "AS-11"
+classes = ["S"]
+metric = "Hypothesis churn"
+provisional_target = "Birth/split/merge/cancel counts per true event and per quiet network-day"
+source_section = "7.2 Association and event-detection provisional targets"
+
+[[gates]]
+gate_id = "LO-1"
+classes = ["R"]
+metric = "Epicentral error median"
+provisional_target = "≤5 km"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-2"
+classes = ["R"]
+metric = "Epicentral error P90"
+provisional_target = "≤12 km"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-3"
+classes = ["R"]
+metric = "Epicentral error P95"
+provisional_target = "≤20 km"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-4"
+classes = ["R"]
+metric = "Origin-time absolute error median"
+provisional_target = "≤0.25 s"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-5"
+classes = ["R"]
+metric = "Origin-time absolute error P95"
+provisional_target = "≤0.8 s"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-6"
+classes = ["R"]
+metric = "Depth MAE where reference depth is sufficiently constrained"
+provisional_target = "≤8 km"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-7"
+classes = ["R"]
+metric = "90% horizontal region coverage"
+provisional_target = "85–95%, with area/sharpness reported"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-8"
+classes = ["R"]
+metric = "90% depth interval coverage"
+provisional_target = "85–95%, with width reported"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-9"
+classes = ["S"]
+metric = "Catastrophic error >100 km"
+provisional_target = "Count must be zero on the alert-eligible locked in-network suite; publish all prospective cases"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "LO-10"
+classes = ["S"]
+metric = "Revision stability"
+provisional_target = "Distance and origin jumps between revisions; report alert-impacting jumps separately"
+source_section = "8 Location and origin time"
+
+[[gates]]
+gate_id = "MG-1"
+classes = ["R"]
+metric = "Magnitude MAE and absolute bias at 3 s after first accepted P pick"
+provisional_target = "MAE ≤0.50; absolute bias ≤0.25"
+source_section = "9.2 Magnitude M3.5–6.5 provisional targets"
+
+[[gates]]
+gate_id = "MG-2"
+classes = ["R"]
+metric = "Magnitude MAE and absolute bias at 5 s after first accepted P pick"
+provisional_target = "MAE ≤0.40; absolute bias ≤0.20"
+source_section = "9.2 Magnitude M3.5–6.5 provisional targets"
+
+[[gates]]
+gate_id = "MG-3"
+classes = ["R"]
+metric = "Magnitude MAE and absolute bias at 10 s after first accepted P pick"
+provisional_target = "MAE ≤0.30; absolute bias ≤0.15"
+source_section = "9.2 Magnitude M3.5–6.5 provisional targets"
+
+[[gates]]
+gate_id = "MG-4"
+classes = ["R"]
+metric = "Magnitude MAE and absolute bias at 30 s after first accepted P pick"
+provisional_target = "MAE ≤0.20; absolute bias ≤0.10"
+source_section = "9.2 Magnitude M3.5–6.5 provisional targets"
+
+[[gates]]
+gate_id = "MG-5"
+classes = ["S", "R"]
+metric = "Underestimation by >1.0 at 20 s"
+provisional_target = "<5% across the registered historical plus synthetic suite; no claim of prospective rate without evidence"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+classification_issue = "Canonical source uses S/R despite requiring one class; resolve by canonical decision before freeze."
+
+[[gates]]
+gate_id = "MG-6"
+classes = ["S", "R"]
+metric = "Underestimation by >0.7 at 30 s"
+provisional_target = "<5% on the registered suite"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+classification_issue = "Canonical source uses S/R despite requiring one class; resolve by canonical decision before freeze."
+
+[[gates]]
+gate_id = "MG-7"
+classes = ["R"]
+metric = "60-s magnitude MAE"
+provisional_target = "≤0.30 where a valid target scale exists"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+
+[[gates]]
+gate_id = "MG-8"
+classes = ["R"]
+metric = "90% interval calibration"
+provisional_target = "Coverage plus sharpness; 85–95% coverage target"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+
+[[gates]]
+gate_id = "MG-9"
+classes = ["E"]
+metric = "Unflagged known saturation/clipping"
+provisional_target = "Zero in registered test cases"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+
+[[gates]]
+gate_id = "MG-10"
+classes = ["S"]
+metric = "Post-alert downward revision"
+provisional_target = "Distribution and action consequences reported"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+
+[[gates]]
+gate_id = "MG-11"
+classes = ["S"]
+metric = "Time to credible lower bound"
+provisional_target = "Report for every large event"
+source_section = "9.3 Magnitude M≥7 sentinel and research targets"
+
+[[gates]]
+gate_id = "GM-1"
+classes = ["R"]
+metric = "MMI MAE at eligible recording sites"
+provisional_target = "≤0.75"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-2"
+classes = ["R"]
+metric = "Observations within ±1 MMI"
+provisional_target = "≥80%"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-3"
+classes = ["R"]
+metric = "MMI≥4 and MMI≥5 discrimination"
+provisional_target = "Report precision, recall, F1, AUPRC, Brier score, and log score; provisional F1 ≥0.85 at registered operating point"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-4"
+classes = ["R"]
+metric = "PGA/PGV residual bias"
+provisional_target = "Registered regional tolerance and confidence interval includes zero without relying on an underpowered test"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-5"
+classes = ["R"]
+metric = "Probability calibration"
+provisional_target = "Reliability diagrams, calibration slope/intercept, Brier/log score"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-6"
+classes = ["R"]
+metric = "Population-weighted missed warnable exposure at MMI≥5"
+provisional_target = "Provisional ≤10%"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-7"
+classes = ["R"]
+metric = "Footprint accuracy"
+provisional_target = "Area- and population-weighted precision/recall by threshold"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-8"
+classes = ["R"]
+metric = "Site-model value"
+provisional_target = "Demonstrable paired improvement over no-site baseline without material calibration regression"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-9"
+classes = ["S"]
+metric = "Direct-motion versus source-forecast disagreement"
+provisional_target = "Report spatially and over time"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "GM-10"
+classes = ["S"]
+metric = "Lead-time-weighted utility"
+provisional_target = "Report for each policy cost profile"
+source_section = "10.2 Ground-motion and intensity provisional targets"
+
+[[gates]]
+gate_id = "WT-1"
+classes = ["R"]
+metric = "MMI≥4 opportunity-conditioned recall"
+provisional_target = "≥90%"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-2"
+classes = ["R"]
+metric = "MMI≥5 opportunity-conditioned recall"
+provisional_target = "≥85%"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-3"
+classes = ["R"]
+metric = "Alert ≥3 s before MMI≥4 threshold"
+provisional_target = "≥80% of MMI≥4 opportunity-conditioned sites under registered rule"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-4"
+classes = ["R"]
+metric = "Median retained opportunity"
+provisional_target = "≥70% under registered rule"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-5"
+classes = ["E"]
+metric = "Policy-to-reference-client contribution"
+provisional_target = "P95 ≤250 ms under registered network profile"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-6"
+classes = ["S"]
+metric = "Negative or zero warning time"
+provisional_target = "Report explicitly in all-site and opportunity-conditioned populations"
+source_section = "11.2 Warning-time and opportunity provisional targets"
+
+[[gates]]
+gate_id = "WT-7"
+classes = ["S"]
+metric = "Near-source outcomes"
+provisional_target = "Separate scorecard; never hide behind conditional metrics"
+source_section = "11.2 Warning-time and opportunity provisional targets"

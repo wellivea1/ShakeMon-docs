@@ -1,0 +1,140 @@
+{
+  "schema_version": "eew.seedlink-miniseed-admission/1",
+  "observed_at_utc": "2026-08-14T03:39:01Z",
+  "local_report_date": "2026-08-13",
+  "evidence_class": 6,
+  "evidence_label": "component tests and analytical reasoning; not provider, captured-replay, latency, scientific, or qualification evidence",
+  "evaluated_parent_commit": "ae839eee9b01a46b1441f177e5bd937722456ec8",
+  "evaluated_tree": "containing commit",
+  "decision": "internal/decisions/0027-production-seismic-standards-boundary.md",
+  "retention": {
+    "provider_payload_bytes_retained": false,
+    "provider_metadata_retained": false,
+    "credentials_used": false,
+    "network_access_during_tests": false,
+    "fixtures": "deterministic synthetic records generated in memory"
+  },
+  "dependencies": [
+    {
+      "name": "seedlink-rs-protocol",
+      "version": "0.4.0",
+      "source_commit": "16f1f0f04e6da0b6fed7029618f665c4fe127a2b",
+      "license": "Apache-2.0",
+      "boundary": "complete bounded frame cross-check only"
+    },
+    {
+      "name": "miniseed-rs",
+      "version": "0.2.1",
+      "source_commit": "d83caecdba9280d5d4d6bf4cd1097f22f12d9cdc",
+      "license": "Apache-2.0",
+      "boundary": "strict preflight, panic containment, and decoded-field cross-check"
+    }
+  ],
+  "default_limits": {
+    "seedlink_v4_payload_bytes": 1048576,
+    "seedlink_complete_frame_bytes": 1048848,
+    "single_frame_timeout_seconds": 15,
+    "miniseed_record_bytes": 1048576,
+    "miniseed_samples": 262144,
+    "tracked_stations_maximum": 65536
+  },
+  "component_gate": {
+    "command": "cargo test -p eew-ingest",
+    "verdict": "pass",
+    "tests_passed": 23,
+    "tests_failed": 0,
+    "proptest_cases": 512,
+    "proptest_byte_length_range_inclusive_exclusive": [0, 2048]
+  },
+  "lint_gate": {
+    "command": "cargo clippy -p eew-ingest --all-targets -- -D warnings",
+    "verdict": "pass"
+  },
+  "complete_repository_gate": {
+    "command": "cargo xtask ci",
+    "initial_run": {
+      "verdict": "fail",
+      "failed_step": "taplo format --check --diff",
+      "reason": "workspace Tokio feature list required canonical multiline TOML formatting",
+      "threshold_changed": false
+    },
+    "correction": "taplo format Cargo.toml",
+    "final_rerun": {
+      "verdict": "pass",
+      "nextest_passed": 260,
+      "nextest_failed": 0,
+      "nextest_skipped": 0,
+      "compile_fail_doctests_passed": 1,
+      "deterministic_fuzz_smoke_cases": 21919,
+      "fuzz_corpus_files": 89,
+      "cargo_deny_categories_passed": [
+        "advisories",
+        "bans",
+        "licenses",
+        "sources"
+      ],
+      "formatting": "pass",
+      "spelling": "pass",
+      "actionlint": "pass"
+    }
+  },
+  "gate_verdicts": [
+    {
+      "gate": "exact_bounded_seedlink_framing",
+      "class": "E",
+      "verdict": "pass"
+    },
+    {
+      "gate": "station_sequence_diagnostics",
+      "class": "E",
+      "verdict": "pass",
+      "claim_limit": "a sequence discontinuity is not evidence of packet loss"
+    },
+    {
+      "gate": "strict_miniseed_2_3_admission",
+      "class": "E",
+      "verdict": "pass",
+      "scope": "supported synthetic encodings and registered faults"
+    },
+    {
+      "gate": "official_libmseed_differential_corpus",
+      "class": "E",
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "gate": "live_provider_negotiation_capture_reconnect",
+      "class": "E",
+      "verdict": "insufficient_evidence"
+    }
+  ],
+  "completion_status": {
+    "terminal_status": "Checkpoint — continuation required",
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 16,
+    "partial": 14,
+    "not_implemented": 66,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "operationally_qualified": false,
+    "changed_row": {
+      "id": "SC-AD-01",
+      "before": "not_implemented",
+      "after": "partial"
+    }
+  },
+  "claim_limits": {
+    "production_network_adapter": false,
+    "exact_live_capture": false,
+    "stationxml_epochs": false,
+    "official_differential_pass": false,
+    "provider_compatibility": false,
+    "latency_or_continuity_claim": false,
+    "scientific_processing": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "Implement bounded StationXML 1.2 snapshot and non-overlapping channel-epoch admission before transport integration."
+}

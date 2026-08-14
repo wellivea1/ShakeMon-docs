@@ -1,0 +1,127 @@
+{
+  "schema_version": "eew.fuzz-campaign/1",
+  "report_id": "provider-audit-parser-fuzz-2026-08-12",
+  "recorded_at_utc": "2026-08-12T22:19:27.449Z",
+  "release_stage": "r0_offline_research",
+  "implementation_commit": "bf57c259f5317326a9833505686cf833ed094ee6",
+  "target": {
+    "name": "provider_audit",
+    "scope": "bounded SeedLink v4 audit framing, station identity, INFO JSON, and CRLF response parsing",
+    "shared_production_source": "xtask/src/provider_audit/parser.rs",
+    "waveform_decoding": false,
+    "network_access": false
+  },
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "qualification": {
+    "audit_parser_subscope": "complete",
+    "global_sec_001": "open",
+    "provider_capture_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientifically_qualified": false,
+    "operationally_qualified": false,
+    "security_certification": false
+  },
+  "platform": {
+    "operating_system": "windows",
+    "architecture": "x86_64",
+    "rust_stable": "1.97.0 (2d8144b78 2026-07-07)",
+    "rust_nightly": "1.99.0-nightly (12c36e253 2026-08-10)",
+    "nightly_selector": "nightly-2026-08-11",
+    "llvm_nightly": "23.1.0",
+    "cargo_fuzz": "0.13.2",
+    "libfuzzer_sys": "0.4.13",
+    "fuzz_lock_sha256": "0bc9112fd56a630b39768d4f858ba674d2ce5671a901d6873e7d5effe46fdcf8",
+    "sanitizer_runtime": "MSVC AddressSanitizer runtime from Visual Studio 18 Community"
+  },
+  "reviewed_corpus": {
+    "directory": "fuzz/corpus/provider_audit",
+    "files": 14,
+    "encoded_bytes": 575,
+    "sha256_over_names_and_bytes": "9f1e9b65cc00509fff4cbf59d560bc3499e0d67ecad1b1e6c30da883176eb454",
+    "provider_derived_data": false,
+    "compact_boundaries": [
+      "maximum INFO bytes plus one",
+      "maximum response-line bytes plus one"
+    ]
+  },
+  "stable_smoke": {
+    "command": "cargo xtask fuzz smoke",
+    "outcome": "pass",
+    "executed_cases": 3026,
+    "sanitizer_instrumented": false,
+    "deterministic": true,
+    "interpretation": "finite cross-platform regression coverage; not a substitute for coverage-guided sanitizer fuzzing"
+  },
+  "sanitizer_campaign": {
+    "command": "cargo +nightly-2026-08-11 fuzz run provider_audit -- -runs=100000 -max_len=524292 -timeout=5 -rss_limit_mb=1024",
+    "outcome": "pass",
+    "runs": 100000,
+    "seed": 1878281870,
+    "elapsed_seconds": 8,
+    "executions_per_second": 12500,
+    "final_coverage_edges": 1346,
+    "final_features": 2491,
+    "final_internal_corpus_inputs": 764,
+    "final_internal_corpus_bytes_approximate": 28672,
+    "maximum_observed_fuzzer_input_bytes": 122,
+    "maximum_rss_mib": 335,
+    "crashes": 0,
+    "hangs": 0,
+    "failure_artifacts": 0,
+    "transient_generated_mutations_removed": 750,
+    "reviewed_seed_files_retained": 14
+  },
+  "quality_gates": [
+    {
+      "command": "cargo xtask ci",
+      "outcome": "pass",
+      "details": "formatting, stable and fuzz-package check/Clippy, 71 nextest tests, compile-fail doctest, warning-denied Rustdoc, both dependency graphs, stable fuzz smoke, spelling, workflow lint, and TOML validation passed"
+    },
+    {
+      "command": "cargo llvm-cov nextest --workspace --all-features --profile ci --lcov --output-path target/coverage/lcov.info",
+      "outcome": "pass",
+      "details": "71 tests passed; the ignored 189200-byte LCOV diagnostic had SHA-256 a8f64de5a2cf96f0d219d1c9d8ce4675f5ab0b34d13078cdfcc1610e94736ec2"
+    },
+    {
+      "command": "cargo +nightly-2026-08-11 fuzz run provider_audit -- -runs=100000 -max_len=524292 -timeout=5 -rss_limit_mb=1024",
+      "outcome": "pass",
+      "details": "100000 AddressSanitizer-instrumented executions; no crash, hang, or failure artifact"
+    }
+  ],
+  "observed_execution_conditions": [
+    {
+      "condition": "sandboxed cargo-deny advisory-cache lock",
+      "outcome": "pre_gate_environment_failure",
+      "resolution": "the same cargo xtask ci command passed with access to the existing advisory cache"
+    },
+    {
+      "condition": "MSVC AddressSanitizer runtime absent from PATH",
+      "outcome": "pre_target_environment_failure",
+      "resolution": "the matching Visual Studio runtime directory was prepended and the exact committed campaign passed"
+    }
+  ],
+  "not_run": [
+    {
+      "check": "remote pinned Linux sanitizer campaign and Linux/Windows/macOS CI matrix",
+      "outcome": "not_run",
+      "reason": "the workflow is committed and locally linted, but no remote run was observed in this session"
+    },
+    {
+      "check": "live-provider, waveform, scientific, latency, availability, and public-candidate gates",
+      "outcome": "not_run",
+      "reason": "outside this local synthetic parser-hardening milestone"
+    }
+  ],
+  "limitations": [
+    "The campaign covers only the audit parser and does not authorize external transport or capture bytes.",
+    "The largest raw libFuzzer input observed was 122 bytes; deterministic compact directives and unit tests exercise decoded over-limit INFO and response boundaries.",
+    "A 100000-run local campaign cannot prove absence of parser vulnerabilities.",
+    "Global SEC-001 remains open for format-1 envelope and manifest readers, longer scheduled campaigns, and an assigned triage owner.",
+    "No provider payload, credential, network observation, or scientific result was used."
+  ],
+  "next_bounded_action": "fuzz the production format-1 envelope decoder and manifest verification entry points with reviewed synthetic corpora, without accepting external data or beginning scientific processing"
+}

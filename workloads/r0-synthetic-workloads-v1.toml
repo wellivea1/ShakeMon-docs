@@ -1,0 +1,75 @@
+schema_version = "eew.workload-profile-input/1"
+release_stage = "r0_offline_research"
+deployment_profile = "r0_local_single_host"
+
+[[scenarios]]
+id = "fixture_single_record"
+purpose = "Represent the exact committed 191-byte synthetic fixture for one record."
+records_per_second = 1
+duration_seconds = 1
+payload_bytes = 191
+channel_capacity = 64
+unknowns = [
+  "The fixture is project-authored opaque data and is not representative of miniSEED, a provider, or a region.",
+  "No CPU, latency, RSS, crash-durability, or throughput measurement is implied.",
+]
+
+[[scenarios]]
+id = "default_configuration_envelope"
+purpose = "Bound capture-owned payload and serialization buffers at the committed 64-slot, 1 MiB configuration maxima."
+records_per_second = 1
+duration_seconds = 1
+payload_bytes = 1048576
+channel_capacity = 64
+unknowns = [
+  "The configured maximum is an admission limit, not the expected size of each record or an allocation made at startup.",
+  "The capture-owned buffer estimate is not total process RSS and is not a throughput or latency result.",
+]
+
+[[scenarios]]
+id = "illustrative_one_kib_day"
+purpose = "Expose format-1 byte and file accumulation for one synthetic 1 KiB record each second over one day."
+records_per_second = 1
+duration_seconds = 86400
+payload_bytes = 1024
+channel_capacity = 64
+unknowns = [
+  "One record per second is an arithmetic input, not an observed or expected provider rate.",
+  "Filesystem metadata, allocation units, logs, cache, temporary writes, and retention overhead are excluded.",
+]
+
+[[scenarios]]
+id = "illustrative_four_kib_hour"
+purpose = "Expose format-1 byte and file accumulation for 100 synthetic 4 KiB records each second over one hour."
+records_per_second = 100
+duration_seconds = 3600
+payload_bytes = 4096
+channel_capacity = 64
+unknowns = [
+  "The record rate and payload size are illustrative and are not derived from provider, station, or compression evidence.",
+  "The serial writer has not been benchmarked at this rate and support is not claimed.",
+]
+
+[[scenarios]]
+id = "admission_boundary_large_records"
+purpose = "Exercise the 256 MiB queue-payload admission boundary with sixteen maximum-size format-1 payloads."
+records_per_second = 1
+duration_seconds = 1
+payload_bytes = 16777216
+channel_capacity = 16
+unknowns = [
+  "This boundary demonstrates validation arithmetic, not practical memory use or an endorsed configuration.",
+  "Total RSS includes unbounded-by-this-calculation runtime, allocator, stack, filesystem-cache, and operating-system costs.",
+]
+
+[[scenarios]]
+id = "admission_boundary_many_small_records"
+purpose = "Exercise the same 256 MiB admission boundary with 4,096 queue slots and 64 KiB payloads."
+records_per_second = 1
+duration_seconds = 1
+payload_bytes = 65536
+channel_capacity = 4096
+unknowns = [
+  "This boundary demonstrates validation arithmetic and does not endorse a 4,096-slot latency profile.",
+  "Record metadata, channel nodes, response handles, allocator behavior, and total RSS are excluded from the payload product.",
+]

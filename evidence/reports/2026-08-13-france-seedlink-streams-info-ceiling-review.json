@@ -1,0 +1,253 @@
+{
+  "schema_version": "eew.france-seedlink-streams-info-ceiling-review/1",
+  "review_id": "france-seedlink-streams-info-ceiling-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T16:12:40.0732684Z",
+  "evidence_class": "component_only",
+  "scope": "offline disposition of the consumed 512-frame INFO STREAMS ceiling and selection of a no-network metadata successor design",
+  "repository_checkpoint": "47705928662c37409a966bb266fa53f5e468e050",
+  "network_access": {
+    "official_source_repository_access": true,
+    "official_provider_page_access": false,
+    "provider_endpoint_access": false,
+    "provider_dns_queries": 0,
+    "provider_connections": 0,
+    "provider_commands": 0,
+    "provider_bytes_received": false,
+    "waveform_access": false,
+    "credentials_used": false
+  },
+  "immutable_inputs": [
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-streams-info-v1.json",
+      "bytes": 8397,
+      "sha256": "04d0e78337e1ff6bf9c09d20afc9178ba9020aec2fcb37a11429c1aff6d2abd3",
+      "commit": "1a4a89b8c7faf9c11e4ea690674c8a1f94caa708",
+      "use": "consumed one-use bounded transport result"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-streams-info-source-review.json",
+      "bytes": 13452,
+      "sha256": "95cfcb4cb83582297faeacd900a80bc99e583a00b529b2bc8b10df92395db63b",
+      "use": "pre-execution source and wire-contract review"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-documentation-clarification-v2.json",
+      "bytes": 9904,
+      "sha256": "c4047ff86d459db467e651a7f0c4d4a71c0c8fd1c6e1cc375cd7f07c5c234985",
+      "use": "retained official endpoint, permanent-network, and FDSN metadata-service facts"
+    },
+    {
+      "path": "internal/decisions/0023-france-seedlink-streams-info-compatibility-preflight.md",
+      "bytes": 16971,
+      "sha256": "f78d1ddebe543c9771881334a08e6b5aa721079f2383537523810fb08927b933",
+      "use": "immutable consumed request and response-ceiling contract"
+    }
+  ],
+  "consumed_observation": {
+    "authority_consumed": true,
+    "retry_permitted": false,
+    "retry_will_be_attempted": false,
+    "greeting_exact_match": true,
+    "info_streams_commands_completed": 1,
+    "complete_outer_frames": 512,
+    "continued_frames": 512,
+    "final_frames": 0,
+    "wire_bytes": 266240,
+    "registered_xml_capacity_bytes": 233472,
+    "outer_frame_validation_completed_per_frame": true,
+    "inner_record_parser_entered": false,
+    "xml_parser_entered": false,
+    "failure_stage": "info_read",
+    "failure_category": "missing_final_frame",
+    "raw_provider_content_retained": false,
+    "inventory_summary_retained": false
+  },
+  "exact_source_revisions": [
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/ringserver.git",
+      "tag": "v2020.075",
+      "commit": "5739caf9ab6f4446556f613f7f9f6f91564f8209",
+      "tree": "6d0478bb5c21edc13ee9f963c5f82335e8eebae8",
+      "license": "Apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "src/slclient.c",
+          "bytes": 69636,
+          "sha256": "294c9e53c581724ba4fcb0524a31fb9c3a97cdeac225c3d56564138ee6c3b0da",
+          "relevant_lines": [1095, 1105, 1258, 1383, 1515, 1538, 1589, 1624, 1719, 1734]
+        },
+        {
+          "path": "src/ring.c",
+          "bytes": 65960,
+          "sha256": "63192dc047837dcb959753b9b5192c87a7dee64c4183ffd578f5e139d88c455a",
+          "relevant_lines": [1805, 1895]
+        },
+        {
+          "path": "doc/ringserver.1",
+          "bytes": 20243,
+          "sha256": "30b6a8e208335a84a8f3a624c2d28caffc2f09e986cb50931542aee2de61a318",
+          "relevant_lines": [195, 205, 218, 229, 247, 285]
+        }
+      ],
+      "findings": [
+        "INFO STREAMS is accepted before the streaming state.",
+        "The producer enumerates every stream visible through the server-side RingReader limit, match, and reject expressions and creates one stream element per entry.",
+        "The complete XML is materialized before transmission; the send loop has no XML-byte or frame-count ceiling.",
+        "Each 512-byte record carries at most 456 XML bytes.",
+        "Only the record that reaches the complete XML length is marked terminating; all earlier records carry the continued marker.",
+        "The HTTP streams and streamids resources support filtering in the reviewed server but are not authorized by retained provider documentation."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/libslink.git",
+      "tag": "v2.7.1",
+      "commit": "75f3eae9c4da80b4c4128d137006e11bdfe82f83",
+      "tree": "6670a71a35014e58cc5b932aadaa7081956d2f8b",
+      "license": "Apache-2.0",
+      "reviewed_files": [
+        {
+          "path": "network.c",
+          "bytes": 43975,
+          "sha256": "0ed56847faa7667da54d33da029fdad30dcd3dbdacea6c2bfb62d6478bad15e0",
+          "relevant_lines": [288, 324]
+        },
+        {
+          "path": "slutils.c",
+          "bytes": 43614,
+          "sha256": "adcf9c7503490adba2cd7c4812092a5796496531e16c62f7a37c8c40d60b6945",
+          "relevant_lines": [1251, 1273]
+        },
+        {
+          "path": "libslink.h",
+          "bytes": 19468,
+          "sha256": "ff79dedfaabf5c79256f548a9e07407a9467e227bfa79227e7d19a6323ff93e9",
+          "relevant_lines": [187, 206]
+        }
+      ],
+      "findings": [
+        "The legacy client sends INFO followed by the bounded level and carriage return.",
+        "The first six outer-header bytes identify INFO and any last header byte other than an asterisk is treated as terminating."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/slinktool.git",
+      "tag": "v4.5.0",
+      "commit": "735eeca2fe4eeb98016c9f42cd0a06f8fb36b2e6",
+      "tree": "c78cc0175b5194f91df087f6e420eaa416d2e18a",
+      "license": "LGPL-3.0-only",
+      "reviewed_files": [
+        {
+          "path": "src/slinktool.c",
+          "bytes": 28812,
+          "sha256": "1095497ecbe6d9b4e2a4d3860405f14498239f292b87921c792e8fa4dfdefd33",
+          "relevant_lines": [136, 138, 193, 214, 283, 405, 521, 529]
+        },
+        {
+          "path": "src/slinkxml.c",
+          "bytes": 8147,
+          "sha256": "ce6d449a896a2df3223eb266b6d5c6b4dd323ed2fdd115b05c09426cdbf7b7a1"
+        },
+        {
+          "path": "doc/slinktool.1",
+          "bytes": 13798,
+          "sha256": "fa0c60564266d422c17d303e27e7db3bd1d14fa62e9d73bd5a8f667b7c450c73",
+          "relevant_lines": [152, 161]
+        }
+      ],
+      "findings": [
+        "The Q option maps to INFO STREAMS and the no-stream query exits only after a terminating INFO packet.",
+        "The handler accumulates XML fragments and rejects a buffer beyond 10485760 bytes before parsing.",
+        "The 10 MiB limit is an official-client sanity policy, not a producer or protocol guarantee."
+      ]
+    }
+  ],
+  "ceiling_arithmetic": {
+    "producer_fragment_bytes_per_frame": 456,
+    "registered_frames": 512,
+    "registered_xml_capacity_bytes": 233472,
+    "registered_wire_capacity_bytes": 266240,
+    "official_client_xml_sanity_limit_bytes": 10485760,
+    "official_client_compatible_maximum_frames": 22996,
+    "official_client_compatible_maximum_wire_bytes": 11957920,
+    "exact_limit_final_fragment_bytes": 40,
+    "official_client_to_registered_xml_capacity_ratio": 44.91228070175438,
+    "producer_equivalent_limit_present": false,
+    "protocol_equivalent_limit_established": false,
+    "provider_response_maximum_established": false
+  },
+  "hypothesis_disposition": [
+    {
+      "hypothesis": "full_stream_listing_exceeded_registered_project_ceiling",
+      "disposition": "source_supported_and_consistent_with_observed_prefix",
+      "limitation": "does not prove the discarded response length, content, validity, or deployed binary identity"
+    },
+    {
+      "hypothesis": "registered_final_marker_rule_was_incompatible",
+      "disposition": "not_supported_for_exact_reviewed_producer_and_client",
+      "limitation": "deployed producer identity remains unauthenticated"
+    },
+    {
+      "hypothesis": "received_prefix_used_invalid_outer_framing",
+      "disposition": "contradicted_for_all_512_accepted_frames",
+      "limitation": "no claim is made about bytes beyond the consumed ceiling"
+    }
+  ],
+  "decision": {
+    "accepted_adr": "ADR-0024",
+    "classification": "registered_ceiling_insufficient_for_full_streams_response",
+    "consumed_result_mutated": false,
+    "retry_consumed_request": false,
+    "raise_seedlink_limit_and_retry": false,
+    "contact_ringserver_http_resources": false,
+    "next_candidate_path": "offline review of a separately versioned bounded HTTPS FDSN station metadata query",
+    "documented_service_url": "https://seisdata.epos-france.fr/fdsnws/station/1",
+    "documented_service_contacted": false,
+    "permanent_network_codes": ["FR", "RD", "RA", "MT", "G", "WI", "ND", "CL", "MQ", "PF", "GL"],
+    "temporary_campaigns_excluded": true,
+    "future_network_request_authorized": false
+  },
+  "temporary_source_review": {
+    "paths": [
+      "target/reference-ceiling-libslink",
+      "target/reference-ceiling-ringserver",
+      "target/reference-ceiling-slinktool"
+    ],
+    "files_deleted": 932,
+    "directories_counted_below_roots": 58,
+    "root_directories_deleted": 3,
+    "bytes_deleted": 35315796,
+    "deleted_at_utc": "2026-08-13T16:19:17.0749077Z",
+    "deletion_verified": true,
+    "source_code_copied_or_linked": false,
+    "new_dependency_added": false
+  },
+  "limitations": [
+    "The consumed transport was plaintext and unauthenticated.",
+    "Exact tagged source and a matching greeting cannot prove that the deployed binary is identical.",
+    "The discarded XML, provider identities, times, sequences, response length, and inventory cannot be reconstructed or inferred.",
+    "The official-client 10 MiB sanity limit is not a protocol, producer, or provider guarantee.",
+    "Provider metadata rights and raw waveform capture or redistribution rights remain separate gates.",
+    "Hosted Linux, macOS, and additional Windows evidence remains unobserved in this checkout."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_fully_established": false,
+    "inventory_accepted": false,
+    "inventory_completeness_claim": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "commit and clean-gate ADR-0024 and this offline review; then perform an offline-only source and exact-query-contract review for a separately versioned HTTPS FDSN station metadata preflight without contacting the provider, retrying either consumed SeedLink authority, accepting inventory, enabling capture, or beginning scientific processing"
+}

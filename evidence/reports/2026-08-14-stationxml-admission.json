@@ -1,0 +1,186 @@
+{
+  "schema_version": "eew.stationxml-admission/1",
+  "observed_at_utc": "2026-08-14T04:27:04Z",
+  "local_report_date": "2026-08-14",
+  "evidence_class": 6,
+  "evidence_label": "component tests and analytical reasoning; not provider, captured-replay, latency, scientific, XSD-qualification, or operational evidence",
+  "evaluated_parent_commit": "ca37157d15813b0fc5c3b66120f0373e9893b53c",
+  "evaluated_tree": "containing commit",
+  "decision": "internal/decisions/0027-production-seismic-standards-boundary.md",
+  "retention": {
+    "provider_payload_bytes_retained": false,
+    "provider_metadata_retained": false,
+    "credentials_used": false,
+    "network_access_during_tests": false,
+    "fixtures": "deterministic synthetic StationXML generated in tests or committed under fuzz/corpus/stationxml"
+  },
+  "decoder": {
+    "name": "stationxml-rs",
+    "version": "0.2.4",
+    "source_commit": "0b063495e469a249493bfc9681a90bc3bf3fa967",
+    "license": "Apache-2.0",
+    "parser_identity": "stationxml-rs/0.2.4+eew-preflight/1",
+    "boundary": "bounded XML preflight, panic containment, decoded-count cross-check, and semantic epoch/response validation"
+  },
+  "default_limits": {
+    "document_bytes": 16777216,
+    "networks": 4096,
+    "stations": 100000,
+    "channels": 250000,
+    "response_stages": 1000000,
+    "response_values": 4000000,
+    "elements": 8000000,
+    "depth": 128,
+    "attributes_per_element": 64,
+    "attribute_value_bytes": 4096,
+    "element_name_bytes": 128,
+    "text_cdata_comment_node_bytes": 65536
+  },
+  "admission_contract": {
+    "namespace": "http://www.fdsn.org/xml/station/1",
+    "schema_version": "1.2",
+    "xml_version": "1.0",
+    "encoding": "UTF-8",
+    "explicit_offset_timestamps_required": true,
+    "channel_start_required": true,
+    "channel_epoch_start_inclusive": true,
+    "channel_epoch_end_exclusive": true,
+    "full_xsd_validation": false,
+    "prohibited_constructs": [
+      "UTF-8 BOM",
+      "DTD",
+      "processing instruction",
+      "custom entity",
+      "prefixed element",
+      "nested namespace redeclaration"
+    ],
+    "calibration_support_levels": [
+      "complete_response",
+      "sensitivity_only",
+      "unsupported"
+    ],
+    "unsupported_issues": [
+      "missing_response",
+      "missing_sensitivity",
+      "unsupported_input_units",
+      "output_units_are_not_counts",
+      "missing_stage_units",
+      "response_unit_chain_mismatch"
+    ]
+  },
+  "component_gate": {
+    "command": "cargo test -p eew-ingest --all-features",
+    "verdict": "pass",
+    "tests_passed": 41,
+    "tests_failed": 0,
+    "stationxml_tests": 18,
+    "stationxml_proptest_cases": 512,
+    "proptest_byte_length_range_inclusive_exclusive": [
+      0,
+      4096
+    ]
+  },
+  "lint_gate": {
+    "command": "cargo clippy -p eew-ingest --all-targets --all-features -- -D warnings",
+    "verdict": "pass"
+  },
+  "fuzz_gate": {
+    "target": "stationxml",
+    "corpus_files": 6,
+    "corpus_bytes": 1912,
+    "executed_cases": 1498,
+    "corpus_sha256": "22689036a67268f755874ac8d4ac417dc7e9dfb94b4aec0b2ab383345d922048",
+    "synthetic_only": true,
+    "sanitizer_instrumented": false
+  },
+  "complete_repository_gate": {
+    "command": "cargo xtask ci",
+    "verdict": "pass",
+    "nextest_passed": 278,
+    "nextest_failed": 0,
+    "nextest_skipped": 0,
+    "compile_fail_doctests_passed": 1,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "fuzz_corpus_files": 95,
+    "fuzz_corpus_set_sha256": "ef4df8d05fe8f47ceff970b6d3666df41ad01eeac99ec99f6dbadf65cc35b003",
+    "cargo_deny_categories_passed": [
+      "advisories",
+      "bans",
+      "licenses",
+      "sources"
+    ],
+    "formatting": "pass",
+    "documentation": "pass",
+    "spelling": "pass",
+    "actionlint": "pass"
+  },
+  "gate_verdicts": [
+    {
+      "gate": "bounded_stationxml_preflight",
+      "class": "E",
+      "verdict": "pass",
+      "scope": "registered synthetic fixtures and faults"
+    },
+    {
+      "gate": "explicit_offset_timestamp_admission",
+      "class": "E",
+      "verdict": "pass"
+    },
+    {
+      "gate": "decoder_panic_containment_and_count_agreement",
+      "class": "E",
+      "verdict": "pass"
+    },
+    {
+      "gate": "non_overlapping_channel_epoch_catalog",
+      "class": "E",
+      "verdict": "pass"
+    },
+    {
+      "gate": "response_calibration_support_classification",
+      "class": "E",
+      "verdict": "pass"
+    },
+    {
+      "gate": "complete_official_stationxml_xsd_conformance",
+      "class": "E",
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "gate": "live_metadata_retrieval_refresh_storage_join",
+      "class": "E",
+      "verdict": "insufficient_evidence"
+    }
+  ],
+  "completion_status": {
+    "terminal_status": "Checkpoint — continuation required",
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 16,
+    "partial": 15,
+    "not_implemented": 65,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "operationally_qualified": false,
+    "changed_row": {
+      "id": "SC-AD-02",
+      "before": "not_implemented",
+      "after": "partial"
+    }
+  },
+  "claim_limits": {
+    "production_metadata_adapter": false,
+    "metadata_refresh_or_immutable_storage": false,
+    "waveform_epoch_join": false,
+    "full_xsd_conformance": false,
+    "counts_to_physical_units": false,
+    "provider_compatibility": false,
+    "latency_or_continuity_claim": false,
+    "scientific_processing": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "Implement configured SeedLink 3 plaintext and authenticated SeedLink 4 transport, negotiation, reconnect/resume, exact capture-before-forwarding, bounded queues, data-age state, and experimental CLI/daemon integration."
+}

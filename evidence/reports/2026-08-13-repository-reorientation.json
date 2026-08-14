@@ -1,0 +1,89 @@
+{
+  "schema_version": "eew.repository-reorientation/1",
+  "observed_at_utc": "2026-08-14T01:41:47Z",
+  "evidence_class": "component_tests_and_analytical_reasoning",
+  "workspace": {
+    "root": "C:/Users/Guardian/Documents/Seismic Code",
+    "host": "Windows 11 Pro x86_64",
+    "initial_branch": "main",
+    "initial_head": "6a229fbab8d82bbe951b4d3a33ca46757d3c5f5a",
+    "initial_worktree_clean": true,
+    "initial_remote_count": 0,
+    "initial_tag_count": 0
+  },
+  "github": {
+    "owner": "wellivea1",
+    "repository": "wellivea1/seismic-code",
+    "url": "https://github.com/wellivea1/seismic-code",
+    "visibility": "private",
+    "default_history_branch": "main",
+    "history_pushed": true,
+    "hosted_ci_state": "initial_run_failed_actionlint_path_fix_pending_push",
+    "initial_hosted_run": "https://github.com/wellivea1/seismic-code/actions/runs/31761314216"
+  },
+  "product_tracking": {
+    "milestone_number": 1,
+    "milestone_title": "v0.1 Experimental Software Complete",
+    "dependency_ordered_issue_numbers": [1, 4, 6, 3, 5, 2]
+  },
+  "toolchain": {
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "licensing": {
+    "project_expression": "GPL-3.0-only",
+    "workspace_packages_with_expression": 6,
+    "license_bytes": 35149,
+    "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "completion_status": {
+    "terminal_status": "Checkpoint — continuation required",
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 15,
+    "partial": 14,
+    "not_implemented": 67,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "operationally_qualified": false
+  },
+  "observed_gates": [
+    {
+      "command": "cargo test -p xtask completion_status",
+      "verdict": "pass",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "command": "cargo xtask completion-status",
+      "verdict": "expected_incomplete_exit_1"
+    },
+    {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "nextest_passed": 237,
+      "nextest_failed": 0,
+      "deterministic_fuzz_cases": 21919
+    },
+    {
+      "command": "hosted CI at initial transferred head",
+      "verdict": "fail",
+      "failed_job": "repository-lint-linux",
+      "root_cause": "actionlint install directory absent from subsequent step PATH",
+      "other_hosted_jobs_passed": true,
+      "focused_fix_locally_linted": true
+    }
+  ],
+  "claim_limits": {
+    "provider_selected": false,
+    "region_selected": false,
+    "production_ingestion": false,
+    "scientific_processing": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "Compare controlled current provider metadata for metropolitan France and at least one serious alternative, then select the initial region/provider or record an external blocker."
+}

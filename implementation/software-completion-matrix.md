@@ -1,0 +1,365 @@
+# Software-completion matrix
+
+Status date: 2026-08-14.
+
+Completion contract schema: `eew.software-completion-contract/1`
+
+Expected matrix rows: `97`
+
+Operationally qualified: `false`
+
+The first full baseline was audited at commit
+`2fffe3830da7b441b32f0b553883d46e7145c4b0`; rows below include subsequent
+provenance, R0 workload/deployment, bounded parser-hardening, deterministic
+inventory-comparison executor, authenticated metadata-audit transport,
+candidate-isolated versions 3 and 4 live evidence, GPL-3.0-only licensing, and
+ADR-0018's shared direct-Rust documentation transport plus its one-shot
+official-page observation, ADR-0022's implemented exact offline legacy XML
+profile and parser evidence, and ADR-0023's implemented no-retention metadata
+compatibility transport plus its consumed bounded `missing_final_frame` result,
+ADR-0024's offline classification of that result as an insufficient registered
+ceiling for an unpaginated full listing, ADR-0025's implemented live-disabled
+four-request France FDSN metadata contract, plus ADR-0013's
+standards-compatible station-text implementation and renewed deterministic/
+sanitizer evidence. ADR-0026 now selects metropolitan France and direct
+EPOS-France as the initial development path from bounded current metadata and
+waveform diagnostics while retaining Southern California `CI` through
+EarthScope as an authenticated conformance provider.
+ADR-0027 now also supplies bounded exact StationXML 1.2 snapshot admission and
+a non-overlapping channel-epoch catalog around the reviewed Rust decoder; live
+retrieval, refresh, joining, and production activation remain absent.
+Version 4 validates the exact previously rejected GEOFON body into 69 `BH?`
+rows, but GeoNet again returned HTTP 400 and the two-candidate comparison
+remains insufficient.
+
+This is an honest implementation map for the continuous software-completion
+objective. It is not a qualification scorecard. A row is `implemented` only
+when useful behavior and evidence exist for the full current criterion; a
+placeholder type, planned iteration, or CI configuration alone does not count.
+
+States:
+
+- `implemented` - the criterion is implemented and locally evidenced;
+- `partial` - useful implementation exists, but the complete criterion does not;
+- `not_implemented` - no claim of support;
+- `externally_blocked` - software work cannot finish without the named external input;
+- `superseded` - a newer accepted repository decision replaced the literal
+  requirement while preserving its intent.
+
+Canonical iteration ordering still applies. Rows for future scientific stages
+are not permission to begin them before Iteration 0 exits.
+
+## Repository and architecture
+
+| ID | Criterion | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-RA-01 | Coherent documented architecture | implemented | ADR-0001, workspace crate boundaries, implementation notes, and modular-monolith layout. |
+| SC-RA-02 | Rust production real-time path | implemented | Rust 2024 workspace; Python is absent from runtime. |
+| SC-RA-03 | Python restricted to research/artifacts | implemented | No maintained Python code; research boundary documented. |
+| SC-RA-04 | Modular monolith until measurement justifies separation | implemented | ADR-0005 fixes one single-host process, two async workers, one serial capture consumer, and at most one capture blocking job; no broker or service topology. |
+| SC-RA-05 | All internal queues bounded | implemented | Tokio channel capacity is validated, queue slots times maximum payload cannot exceed 256 MiB, and full queues reject explicitly. Every future queue must repeat this evidence. |
+| SC-RA-06 | Explicit backpressure, overflow, shutdown, and failure behavior | implemented | Tests cover full/closed channels and draining accepted work; future priority forwarding and persistence tee remain unimplemented. |
+| SC-RA-07 | Clock domains cannot be conflated | partial | UTC and monotonic types are distinct with compile-fail evidence; event, observation-wait, compute, and delivery boundary types do not exist yet. |
+| SC-RA-08 | Typed source identity, units, calibration, orientation, provenance, provider | partial | Provider/session/capture identity and strict miniSEED identities/provenance exist. Bounded StationXML admission now retains channel geometry/orientation, sample rate, exact response/snapshot hashes, normalized units, calibration-support level, channel epoch, provider/endpoint/session/retrieval provenance, and canonical FDSN source identity. Waveform records are not yet joined to metadata epochs or typed physical sample units. |
+| SC-RA-09 | Unsafe code confined to reviewed boundary | implemented | Workspace forbids unsafe code; no FFI crate exists. |
+| SC-RA-10 | No global mutable state or undocumented singleton | implemented | Ownership and explicit handles are used in current code. |
+| SC-RA-11 | Separate event lifecycle and alert-action state machines | not_implemented | Iteration 10 after event/product foundations. |
+| SC-RA-12 | Raw evidence separate from semantic decision ledger | partial | Immutable raw capture is separate by design; no semantic ledger exists. |
+| SC-RA-13 | Scientific results trace to exact records/models/coefficients/config | not_implemented | No scientific result or canonical decision trace exists. |
+
+## Acquisition and data streams
+
+No production stream class is currently supported. The audit-only SeedLink INFO
+probe is not an acquisition adapter.
+
+| ID | Required stream or capability | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-AD-01 | SeedLink and miniSEED waveform input | partial | ADR-0027 and `eew-ingest` implement bounded byte-exact SeedLink 3/4 frame reads, station-level sequence diagnostics, strict miniSEED 2/3 waveform admission, v3 CRC/JSON, v2 blockette/time-correction checks, exact raw provenance, decoder panic containment/cross-checks, and declared-format enforcement. Network negotiation, reconnect/resume, live exact capture, provider configuration, differential libmseed evidence, and operational integration remain unimplemented. |
+| SC-AD-02 | StationXML metadata | partial | ADR-0027 and `eew-ingest` now preflight bounded exact StationXML 1.2 bytes, reject unsafe XML/time/geometry/response structures, panic-contain and cross-check `stationxml-rs` 0.2.4, retain snapshot/retrieval/parser provenance, classify calibration support, and index non-overlapping start-inclusive/end-exclusive channel epochs. Provider retrieval/refresh, immutable snapshot storage, waveform-to-epoch joining, XSD conformance evidence, and live operational integration remain unimplemented. |
+| SC-AD-03 | Terrestrial seismic channels | not_implemented | ADR-0026 selects configured open permanent-network `FR/HH?` channels for initial admission, but no production stream support exists yet. |
+| SC-AD-04 | Strong-motion channels | not_implemented | Current `FR/HN?` and `RA/HN?` metadata plus bounded live `CI/HN?` establish development candidates. The generic StationXML boundary can explicitly classify units/response support, but no selected strong-motion stream is configured, joined, normalized, or scientifically admitted. |
+| SC-AD-05 | Borehole channels where available | not_implemented | Region-dependent. |
+| SC-AD-06 | Ocean-bottom observations where available | not_implemented | Region-dependent specialized metadata and common-mode model required. |
+| SC-AD-07 | GNSS observations/displacement products | not_implemented | Access, latency, geometry, and rights audit required. |
+| SC-AD-08 | DAS edge products/arrays | not_implemented | Specialized metadata, edge-product contract, and provider agreement required. |
+| SC-AD-09 | External picks and amplitudes | not_implemented | Language-neutral observation schema and provenance policy required. |
+| SC-AD-10 | Official/agency event products | not_implemented | Must remain distinct from experimental identity and products. |
+| SC-AD-11 | Source-based/direct observed-motion products | not_implemented | Iterations 8-10. |
+| SC-AD-12 | Health, latency, timing, and quality observations | partial | Local groundwork health plus explicit sequence dispositions, miniSEED timing flags/quality, applied v2 correction, and expected-next-sample time exist at the parser boundary. Station/provider continuity, data-age state, clock relation, and live metrics remain unimplemented. |
+| SC-AD-13 | Deterministic historical and captured replay input | not_implemented | Iteration 1 ledger/replay. |
+| SC-AD-14 | Per-stream support level, admission, metrics, provenance, legal status, fixtures, failures, assumptions | not_implemented | Must be delivered with each selected stream; no placeholder support claim. |
+
+## Capture and deterministic replay
+
+| ID | Criterion | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-CR-01 | Capture exact live records with receipt/session provenance | partial | Exact opaque records and provenance can be stored synthetically; ADR-0026 supplies an open development path, but no production live adapter has captured an exact received frame. |
+| SC-CR-02 | Immutable integrity-checked finalized capture | implemented | Atomic no-clobber finalization, hashes, manifests, read-back, corruption and incomplete-write tests. |
+| SC-CR-03 | Original-time, accelerated, and step replay | not_implemented | Iteration 1. |
+| SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | partial | Storage, corruption, duplicate, channel, and shutdown faults exist; replay fault engine does not. |
+| SC-CR-05 | Deterministic canonical decisions on pinned platform | not_implemented | No decision ledger or scientific decision exists. |
+| SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Requires numerical/scientific outputs. |
+| SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | No alert or ledger. |
+| SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Requires lineage and evidence stores. |
+| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | `eew.raw-capture-feasibility-plan/1` defines eleven hard go/no-go gates and bounded registration/result requirements. Every live gate is currently `no_go`; no provider contact or Iteration 0.5 authorization occurred. |
+
+## Waveform normalization and station health
+
+| ID | Criterion group | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | not_implemented | Iteration 2. |
+| SC-WN-02 | Separate causal and finalized processing | not_implemented | Iteration 2 onward. |
+| SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | not_implemented | Iteration 2. |
+| SC-WN-04 | Station health affects downstream weighting | not_implemented | Requires normalized observations and scientific consumers. |
+| SC-WN-05 | Unknown units/calibration cannot become physical measurements | not_implemented | Admission policy and typed units required before waveform processing. |
+| SC-WN-06 | Specialized OBS/DAS metadata and dependency models | not_implemented | Region-dependent later tracks. |
+| SC-WN-07 | Common-mode cable/clock/provider/power/landing/interrogator dependencies | not_implemented | Dependency identity model required. |
+
+## Scientific processing
+
+All rows below are `not implemented`. Starting them before Iteration 0 exits
+would violate the canonical build order.
+
+| ID | Criterion group | State | Canonical destination/prerequisite |
+|---|---|---|---|
+| SC-SP-01 | Transparent classical causal detector | not_implemented | Iteration 3 after acquisition, normalization, ledger, and corpus. |
+| SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iterations 3-4 with registered experiment and locked artifacts. |
+| SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
+| SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
+| SC-SP-05 | Multiple simultaneous probabilistic event hypotheses | not_implemented | Iteration 5. |
+| SC-SP-06 | Event birth/update/split/merge/supersession/cancel/retire/expire | not_implemented | Iterations 5 and 10. |
+| SC-SP-07 | Duplicate/merge, edge, and teleseismic association tests | not_implemented | Iteration 5 registered corpus. |
+| SC-SP-08 | One canonical event-identity authority; no station-count-only alert eligibility | not_implemented | Iterations 5 and 10. |
+| SC-SP-09 | Fast regional locator and global/out-of-region fallback | not_implemented | Iteration 6 after region selection. |
+| SC-SP-10 | Versioned travel-time models/corrections and calibrated source uncertainty | not_implemented | Iteration 6. |
+| SC-SP-11 | Catastrophic-error, poor-geometry, offshore/edge tracking and refinement path | not_implemented | Iteration 6. |
+| SC-SP-12 | Time-dependent magnitude distribution and correlated evidence | not_implemented | Iteration 7. |
+| SC-SP-13 | Explicit saturation/clipping/incomplete/growing states and large-event sentinel | not_implemented | Iteration 7. |
+| SC-SP-14 | Separately inspectable finite-fault, geodetic, point-source, and direct-motion tracks | not_implemented | Iterations 7-10; region/data dependent. |
+| SC-SP-15 | Source-based PGA/PGV/SA/intensity products | not_implemented | Iteration 8. |
+| SC-SP-16 | Direct observed-motion path independent of association | not_implemented | Iteration 9. |
+| SC-SP-17 | Site response, separate observed/predicted provenance, calibrated uncertainty | not_implemented | Iterations 8-9. |
+| SC-SP-18 | Distinct MMI/JMA/finalized/causal/long-period semantics | not_implemented | Region decision plus Iterations 8-9. |
+| SC-SP-19 | Explicit ground-motion product fusion policy | not_implemented | Iteration 10 after independent track evidence. |
+
+## Alert policy, distribution, desktop, and post-event products
+
+| ID | Criterion group | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-AP-01 | Probability/arrival-based regional or site policy | not_implemented | Iteration 10. |
+| SC-AP-02 | Separate human, fixed-asset, and protective-action policy classes | not_implemented | Iteration 10; R5 remains a separate program. |
+| SC-AP-03 | Issue/update/escalate/expand/downgrade/cancel/expire with hysteresis | not_implemented | Iteration 10. |
+| SC-AP-04 | Exact policy/science provenance and separated outcome metrics | not_implemented | Iteration 10 ledger and evaluation. |
+| SC-AP-05 | Distinguish physically unwarnable sites from software failures | not_implemented | Iteration 10 evaluation. |
+| SC-DP-01 | Versioned language-neutral internal schemas for all products/health | not_implemented | Iterations 1, 10, and 11. Capture JSON is not the semantic protocol. |
+| SC-DP-02 | Ordered, idempotent, expiring revisions with stable IDs/provenance/uncertainty | not_implemented | Iteration 11. |
+| SC-DP-03 | Signing, replay protection, reconnect, and state recovery | not_implemented | Iterations 11 and 13; keys/operator externally blocked for activation. |
+| SC-DP-04 | Appropriate external adapters without dictating internal model | not_implemented | Iteration 11, consumer-driven. |
+| SC-DP-05 | Distribution latency separate from scientific latency | not_implemented | Iteration 11. |
+| SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is a background process, but no alert engine or UI exists. |
+| SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | not_implemented | Iteration 12 with privacy controls. |
+| SC-UI-03 | Distinguish product/source types and expose P/S arrivals | not_implemented | Iteration 12. |
+| SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
+| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | not_implemented | Iteration 12. |
+| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | not_implemented | Iteration 12 and independent review before public stages. |
+| SC-UI-07 | Never present stale/expired alerts as current | not_implemented | Iterations 11-12 conformance tests. |
+| SC-PE-01 | Warning and later impact products remain separate | not_implemented | Later product lifecycle. |
+| SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Immutable ledger required. |
+| SC-PE-03 | Final products labeled and original-time evaluation preserved | not_implemented | Ledger/replay and post-event schemas required. |
+
+## Reliability, security, observability, and gates
+
+| ID | Criterion | State | Current evidence or remaining work |
+|---|---|---|---|
+| SC-RS-01 | Critical health, latency, data-age, queue, failure, and version metrics | partial | Structured local health exists; provider/station/model/client metrics do not. |
+| SC-RS-02 | Model divergence and stream-quality shift observability | not_implemented | No models or live streams. |
+| SC-RS-03 | Server/gateway/client/disk/GPU/network failure tests | partial | Disk/storage and local channel failures plus deterministic DNS/connect/deadline, generated-CA TLS, plaintext, certificate, HTTP framing, HTTP policy, cookie-name, strict temporary-output, registration-window, evidence-tamper, unregistered-output, and dirty-worktree faults exist for audit-only tooling. Consumed live versions 2-4 demonstrate append-only fail-closed HTTP/parser evidence and zero retries. Versions 3 and 4 prove candidate isolation after GeoNet HTTP 400; version 4 continues through all four GEOFON requests, validates 138 rows, handles two 204 responses, durably reads back the result, and retains no raw body. ADR-0018's France documentation fixture proves exact body routing and value-free cookie evidence; its one registered official-page request then passed with one connection, zero retry, no provider endpoint access, strict read-back, and exact cleanup. ADR-0019 adds first-address-only/peer-match, DNS/connect/read/total-timeout, malformed/incomplete/oversized greeting, strict failure-record, storage, corruption, and no-retry coverage. Its one identity execution consumed one DNS/address/connection/write, returned two bounded SeedLink 3.1 lines, sent no INFO/data command, retried nothing, and retained no raw bytes or addresses. ADR-0020 adds empty/truncated/overbound, bad-signature/filler/marker, missing-final, and trailing-after-final failure coverage for strict offline legacy INFO frames. ADR-0021 adds every inner identity/time/blockette/count/text/padding fault plus error-channel, sequence/timestamp disagreement, and short-continuation coverage. ADR-0023 adds injected DNS/connect/peer/partial-read/partial-write/phase-timeout/closure/allocation/reservation/finalization/schema/hash/retention/expiry/dirty-worktree faults, exact final-frame stop, and no-retry/no-retention validation for the composed transport. Its sole registered live attempt matched the greeting, wrote INFO once, received exactly 512 valid continued frames without a final marker, stopped with typed `missing_final_frame`, retried nothing, retained no provider content or parser summary, and cleaned its temporary output. ADR-0024's offline exact-source review classifies that as an insufficient registered ceiling for the producer's unpaginated full listing, rejects retry and arbitrary cap escalation, and authorizes no endpoint. Production provider, gateway, GPU, and client components do not exist. |
+| SC-RS-04 | No committed secrets | implemented | Examples contain no credentials; local env/capture paths are ignored. |
+| SC-RS-05 | Signed configuration/model artifacts | not_implemented | Requires schema, keys, and ownership decision. |
+| SC-RS-06 | Dependency/license/advisory/source checks | implemented | ADR-0010 selects `GPL-3.0-only`; every project Cargo package reports that expression, root/fuzz `cargo deny` license checks pass, and the current 197-record provenance observation separates project, dependency, provider, fixture, and internal-reference rights, including exact no-feature `quick-xml` 0.41.0. Release legal review remains separate. |
+| SC-RS-07 | Release provenance and SBOM | partial | Root `LICENSE` and scoped `NOTICE` exist and a validated machine-readable Iteration 0 inventory records 197 items. Release-grade SPDX/CycloneDX, complete third-party notices, Corresponding Source packaging, attestations, authorship approval, and reproducible-build evidence remain Iteration 13 work. |
+| SC-RS-08 | Location/community-sensor privacy policy enforced | partial | ADR-0004 and the R0/R1 threat/privacy model forbid central collection; no client, consent/deletion flow, or community-sensor path exists. |
+| SC-RS-09 | No silent failure | implemented | Typed errors and failure tests cover existing paths; must be re-proven per component. |
+| SC-RS-10 | Untrusted parser fuzz boundaries | partial | Six shared targets now have 95 reviewed synthetic seeds and a 23,417-case deterministic gate; the new StationXML target contributes six seeds and 1,498 stable cases through the production admission API. ADR-0022 extends the provider-audit target to 44 seeds and composes strict outer-frame, inner-record, and producer-specific XML parsing. Exact commit `6974633c81f896ae1e14255981cd01837ead382f` passed 100,000 Windows AddressSanitizer executions with final coverage 2,594, 5,424 features, 435 MiB reported peak RSS, and no failure artifact. Exact ADR-0023 transport commit `c6340df67e0e92ac969430edba3e0c570e901e1f` reran the same parser boundary for 100,000 executions with fixed seed 230823, final coverage 2,553, 5,475 features, 438 MiB reported peak RSS, and no crash, hang, timeout, or artifact; its separate transport state machine has injected partial-I/O property/fault tests rather than a dedicated fuzz target. The StationXML target has no sanitizer campaign yet. Earlier exact commits preserve separately reported reader campaigns. Remote Linux observation, longer scheduled campaigns, a triage owner, production transport disposition, and every future parser remain open under SEC-001. |
+| SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
+| SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the agent-authored Python document validator; internal records are excluded from public export and reviewed directly. |
+| SC-QG-03 | Maintained Python locked/linted/typed/tested | implemented | No maintained Python code exists. Re-evaluate when research code is introduced. |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. |
+| SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | ADR-0006, 73-row strict inventory, deterministic validator, and registration/result/access JSON Schemas exist; zero gates are frozen or executed and future instance validation remains required. |
+
+## External blockers versus unimplemented software
+
+Most rows are unimplemented, not externally blocked. The project can continue
+through Iteration 0 documentation, local security, deterministic replay design,
+and synthetic tooling without provider data. External blockers currently are:
+
+| Blocker | Prevents | Resume input |
+|---|---|---|
+| Provider/network-specific redistribution review beyond the selected open EPOS-France profile | Public reusable waveform corpora for every supported network | Written terms, permission, attribution/provenance review, or a demonstrably compatible public-data policy for each network. |
+| Authorship/employer clearance and qualified release legal review | Public source distribution | GPL-3.0-only is selected and current Git identities are inventoried; a reviewer must still confirm authority, complete notices/SBOM, and approve the exact export. |
+| Public operator entity, funding, support, and liability allocation | R2-R5 activation | Named accountable organization and approved responsibilities. |
+| Signing keys/deployment accounts | External signed pilot/service activation | Operator-controlled credentials and key-management plan. |
+| Reference and physical target hardware/facilities | Measured CPU/RSS/throughput budgets and real device/audio/sleep/GPU/protective-action qualification | Select reference hardware after provider workload evidence; for R5, add representative hardware and site-specific commissioning. |
+| Prospective exposure, independent review, and safety approval | Operational qualification | Elapsed evidence, reviewers, and governance approval; cannot be simulated into existence. |
+
+## Current conclusion
+
+The repository is **groundwork-complete for its synthetic capture slice**, but it
+is not software-complete and not operationally qualified. The charter, initial
+R0/R1 threat/privacy model, current-scope provenance inventory, synthetic R0
+workload/deployment envelope, provisional gate registry/metric-freeze procedure,
+and GPL-3.0-only project-license decision are complete. The raw-capture
+feasibility plan fixes legal, data, clock, format, storage, backpressure,
+security, recovery, and provenance no-go conditions without authorizing live
+capture. The bounded audit, FDSN station channel-text, HTTP/1.1 response, and
+both existing format-1 reader boundaries have deterministic and local sanitizer
+evidence. ADR-0013 records the station-text standards mismatch exposed by the
+consumed version-3 observation, and exact implementation commit
+`897ac518fe345b3320d876f6897fe5b6604deca4` now passes the standards-derived
+fixture, unit/property tests, 14,181-case stable fuzz gate, clean 138-test
+aggregate, and a 100,000-run local AddressSanitizer campaign. This does not
+reinterpret the discarded response or qualify a provider.
+
+Version 2 ran once: GeoNet returned HTTP 400, the append-only result records
+`fail` and `insufficient_evidence`, and GEOFON was not attempted under the
+frozen stop policy. ADR-0009's version-3 executor, synthetic fixture, source
+review, and clean pre-execution gate then passed. Its one execution isolated the
+candidate failures: GeoNet again returned HTTP 400; GEOFON returned HTTP 200 but
+its first channel row failed the registered RFC 3339 timestamp invariant. Both
+authorizations are consumed, neither request was retried, no raw response body
+was retained, and no region/provider qualification follows.
+
+Production acquisition/exact capture, public-history and release-notice review,
+a fuzz triage owner, and longer scheduled campaigns remain separate gates.
+Hosted run `31762918019` now passes all configured supported-OS, coverage,
+dependency, lint, and five sanitizer jobs. ADR-0014's registered version-aware
+shared executor, strict reader, exact implementation-evidence boundary, and canonical
+suffix-free version-4 synthetic fixture are implemented at clean commit
+`6540e43684063d1c96c32ba5c6de45ca2c7bf2c2`; its 141-test aggregate passes.
+Registration
+`339107fd8256c7bc1d73f07a12cb049ebd633d3f778713fd830a6631e3d61b4b`
+still is not live eligibility by itself. Clean evidence checkpoint
+`fa913222f5ad1b3d100981e3b07cb75c00d390c6` passes the aggregate; the absent-
+review preflight stopped before resolver construction; and the fresh ten-source
+review found no material documentation change while retaining no page body.
+The single version-4 execution is now consumed: GeoNet returned HTTP 400;
+GEOFON completed with 138 `BH?`/`HH?` rows and 204 for `BN?`/`HN?`; zero
+requests were retried; and comparison remains insufficient. Exact result commit
+`6f2566488cf868758517f99d7262ea5ec6c842e4` passes every local gate.
+ADR-0015 now retires the current GeoNet audit endpoint, retains GEOFON/CX only
+as an unselected degraded metadata benchmark, and requires a strict
+documentation-only screen of at least three serious replacement candidates.
+Version 1 registered 29 official pages across France, Switzerland, and southern
+California and passed its exact clean gate. Its first Epos-France documentation
+page returned HTTP 200 plus a language-preference `Set-Cookie`; the registered
+global stop left 28 pages untouched. No provider data endpoint was contacted,
+no cookie value or body was retained, and the screen remains insufficient.
+Exact result commit `7dba0f59da386cd5492071620dcd4fa314e7e86f` passes all
+local gates. ADR-0016 now permits a separately versioned successor to ignore an
+unsolicited response cookie only on a directly available exact public HTTP 200
+page with no redirect, challenge, access denial, required state, consent action,
+or unavailable content. Cookies remain unsent, unpersisted, and unreused; every
+ambiguous access-control signal is a global stop. The next dependency-ordered
+work is a registration containing only the 28 unattempted pages plus the
+immutable carried-forward source evidence. That v2 registration is now frozen:
+15,842 bytes, SHA-256
+`9a8cf0052fb835070dc5bdf4fea074d7b7c56d51d1dd6d5c837b452c47f51452`,
+with exact source-set/order validation, no provider service-query URL, and all
+qualification fields false. Its exact clean registration gate and one-shot
+documentation execution then passed: all 28 exact URLs returned HTTP 200 with
+zero redirect, retry, credentials, cookie use, or provider-data access. The
+48,230-byte strict result has SHA-256
+`ef37818e0489f26cc967f1e42a6fb3b0734b14bf272832adddffd9cf337e5eb9`,
+selects metropolitan France only as the priority for a later exact registration,
+and leaves every qualification field false. Exact clean result commit
+`9e39e42414220bf4da6a262b91e398a93b885677` passes `cargo xtask ci` with
+141/141 tests and every local repository gate. Switzerland remains incomplete on
+current CH-to-ORFEUS mapping and seismic rights; southern California remains
+incomplete on current CI mapping and stream rights. The exact France
+SeedLink endpoint/selector, live inventory, latency, continuity, and
+capture-specific rights are still unobserved. The consumed page may not be
+retried. ADR-0017 and its 8,676-byte registration now freeze exactly one new
+human-facing Epos-France SeedLink documentation page, SHA-256
+`c0d6bfb4e68b3d430b57030c8ad1daae7ec3b8b5eaf0fb78cb70e15f7f58984f`.
+The registration authorizes no provider endpoint or follow-up link and keeps
+every qualification field false. Exact clean registration commit
+`6eec5095578643aca213004ddb3560fbcd8b80af` passes all local gates. The one-shot
+request is now consumed: the exact page returned HTTP 200 headers, but a
+diagnosed Windows PowerShell empty-native-argument shift prevented the
+registered address pin and body review. The 6,450-byte failure result has
+SHA-256 `daf99254eeac10f9adfcbd83cc6567afd67595a0e5c8da016a572e7f24eac5e1`,
+zero provider endpoint requests, insufficient evidence, and all qualification
+fields false. Exact clean result commit
+`fa6cbe1249d9aaba9be9bbac0c09ad0c47c4c305` passes all local gates with
+141/141 tests. ADR-0018's tested version-2 transport now passes at exact clean
+commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5`, including a strict
+documentation fixture and 154-test aggregate. Exact clean registration commit
+`eb5943a7ee0356d4f1849716874b3c23904f1038` then passes 156/156 tests. Its one
+official-page GET completed under the direct transport, documented
+`rtserve.resif.fr:18000`, eleven permanent network codes, metadata-only client
+commands, and temporary-campaign exclusion, contacted no provider endpoint,
+deleted 64,478 temporary bytes, and leaves every qualification field false. A
+clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` passes all
+local gates with 156/156 tests. ADR-0019 now requires a `HELLO`-only identity
+observation before any version-specific station-list parser or command. Exact
+implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes its
+deterministic fixture, strict failure reader, greeting parser/fuzz seeds, and
+clean 172-test gate. The one-use registration then passed its clean 174-test
+integration gate and was consumed exactly once: one HELLO exchange observed
+SeedLink 3.1, with zero INFO/data command, retry, provider payload, or waveform
+retention. ADR-0020 records that no formal legacy specification exists and
+accepts only a strict de facto 520-byte outer-frame profile. Exact offline
+implementation commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes the
+clean 180-test gate and a 100,000-run local sanitizer campaign. ADR-0021 accepts
+and exact commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` implements the
+RingServer `v2020.075` 56/456 inner-record profile from the official FDSN manual
+and exact tagged source, while incompatible producer and test-fixture variants
+are explicit. Its clean 187-test gate and separate 100,000-run sanitizer
+campaign pass. ADR-0022 accepts and exact commit
+`6974633c81f896ae1e14255981cd01837ead382f` implements an offline
+producer-specific XML profile through a no-feature `quick-xml` 0.41.0 pull
+reader. Its clean 204-test gate, deterministic corpus, coverage diagnostic, and
+100,000-run local sanitizer campaign pass. ADR-0023 now freezes and exact
+commit `c6340df67e0e92ac969430edba3e0c570e901e1f` implements the same-session
+`HELLO`/`INFO STREAMS` bytes, single-connection/no-retry deadlines, strict
+parser composition, temporary/promoted schemas, retention exclusions, and
+failure stops. Its deterministic fixture, 15 focused implementation tests,
+clean 219-test aggregate, local sanitizer parser campaign, and coverage
+diagnostic pass. A separate 5,464-byte expiring registration (SHA-256
+`0fc430e01965a582b7ac5bb8317025d83329dfda2885553be563ebbfae7b9626`)
+binds that lineage and adds a sixteenth focused integration test. Exact clean
+commit `435be8805db7c785b1d633917827feb0830ed267` passes the 220-test gate.
+The one-use attempt is consumed: the exact greeting matched and INFO write
+completed, but 512 complete frames contained no registered final marker, so the
+executor stopped with `missing_final_frame`, retained no parser/inventory
+summary or raw provider content, retried nothing, and verified cleanup. The
+result remains insufficient for provider, inventory, region, or capture
+qualification. ADR-0024's offline exact-source review now classifies the 512
+valid continued frames as an insufficient registered project ceiling for
+RingServer's unpaginated full listing. It rejects retry and a guessed 10 MiB
+ceiling escalation, deletes all source-review clones, and selects only a future
+offline contract review of the documented HTTPS FDSN station service.
+ADR-0025 completes that offline review and freezes four serial `FR/BH?`,
+`FR/HH?`, `FR/HN?`, and `RA/HN?` requests with exact hashes, one 45-second
+monotonic budget, strict shared transport/parser/retention policy, and empty
+initial live constants. Exact implementation commit `e596d419...` and evidence
+checkpoint `2b85051...` add the caller, deterministic fixture, strict reader,
+injected transport/storage failures, and local sanitizer evidence. No request
+was made through that profile and no provider, inventory, region, capture, or
+scientific qualification follows from the implementation.
+
+ADR-0026 and its adjacent Phase B machine/human reports now select metropolitan
+France and direct EPOS-France SeedLink for the initial production-development
+path. Current serial FDSN observations identified complete `FR/BH?`, `FR/HH?`,
+and `FR/HN?` three-component groups plus substantial `RA/HN?` inventory. A
+bounded direct continuous selection returned all nine requested `FR/HH?`
+sources; an authenticated EarthScope SeedLink 4 `CI/HN?` selection also
+succeeded and remains the cross-provider conformance path. No raw waveform byte
+was retained, the samples are non-simultaneous component diagnostics, no
+same-region secondary is confirmed, and no general latency, continuity,
+provider, capture, scientific, or operational qualification follows. Phase C
+now has class-6 bounded SeedLink/miniSEED and StationXML admission boundaries,
+but configured live transport, exact capture integration, metadata retrieval/
+refresh and waveform-epoch joining, and the complete production acquisition
+path remain unimplemented.
+No scientific stage may be inferred from this matrix.

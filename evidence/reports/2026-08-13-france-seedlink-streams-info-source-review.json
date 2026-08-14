@@ -1,0 +1,315 @@
+{
+  "schema_version": "eew.france-seedlink-streams-info-source-review/1",
+  "review_id": "france-seedlink-streams-info-source-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T14:39:50.4652034Z",
+  "evidence_class": "official_document_and_exact_source_review",
+  "scope": "eligibility and exact preflight contract for one metadata-only RingServer INFO STREAMS compatibility observation",
+  "repository_checkpoint": "e6053fe247b005f5ca1581db9118815206827550",
+  "official_page_network_access_during_this_review": false,
+  "official_source_repository_access_during_this_review": true,
+  "provider_access": false,
+  "provider_endpoint_access": false,
+  "dns_query_for_provider": false,
+  "connection_to_provider": false,
+  "hello_command_sent": false,
+  "info_command_sent": false,
+  "waveform_access": false,
+  "credentials_used": false,
+  "provider_bytes_received": false,
+  "provider_bytes_retained": false,
+  "immutable_project_evidence": [
+    {
+      "path": "internal/evidence/reports/2026-08-13-provider-candidate-document-screen-v2.json",
+      "bytes": 48230,
+      "sha256": "ef37818e0489f26cc967f1e42a6fb3b0734b14bf272832adddffd9cf337e5eb9",
+      "use": "previously retained exact official data-policy and service-terms observations"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-documentation-clarification-v2.json",
+      "bytes": 9904,
+      "sha256": "c4047ff86d459db467e651a7f0c4d4a71c0c8fd1c6e1cc375cd7f07c5c234985",
+      "use": "previously retained exact endpoint and published slinktool command observation"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-identity-v1.json",
+      "bytes": 7493,
+      "sha256": "8ad524a3cbbbb7891ef8ef3fcf3b34c9aefdd8cd1c3566af00feb7670e4c0427",
+      "use": "consumed one-use plaintext identity observation and exact greeting hash"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-ringserver-streams-xml-source-review.json",
+      "sha256": "31800bc5aac2aa05c8dcd46f8db50021c822dca4748db0371ce46a56d2fa4f3c",
+      "use": "exact producer XML grammar and dependency review"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-seedlink3-info-framing-implementation.json",
+      "sha256": "912e1c3ba7713a4383c1cfce619798800cc493a33a94a27b557cf85e481f22f0",
+      "use": "strict outer-frame implementation evidence"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-ringserver-miniseed2-info-implementation.json",
+      "sha256": "b42655789b7ed6ff1db7bf1a8234b64c71737714bc8f79de600f7066eefe9f9d",
+      "use": "strict inner-record implementation evidence"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-ringserver-streams-xml-implementation.json",
+      "sha256": "8542d13f082bc3bac528af3198f79a288a5c582dfe918ab502602cf5cef0dc3f",
+      "use": "strict XML implementation evidence"
+    }
+  ],
+  "provider_document_findings": [
+    {
+      "source_id": "fr_realtime_seedlink",
+      "url": "https://seismology.epos-france.fr/real-time-seedlink/",
+      "observed_body_bytes": 60319,
+      "observed_body_sha256": "1f3971317e59b94ab5a44f14930032183bb9d059e02e913f99a0ee71e44a02d8",
+      "body_retained": false,
+      "facts": [
+        "The page publishes rtserve.resif.fr:18000 as the SeedLink endpoint.",
+        "The page publishes slinktool -I, -L, and -Q metadata examples with no credential or state argument.",
+        "The page limits the described real-time distribution to listed permanent networks and generally excludes temporary campaigns."
+      ]
+    },
+    {
+      "source_id": "fr_data_policy",
+      "url": "https://seismology.epos-france.fr/data-policy/",
+      "observed_body_bytes": 55243,
+      "observed_body_sha256": "ea882b863fa36d06e8539b0642c4838031d73792061750cff3f0d406c9cd295a",
+      "body_retained": false,
+      "facts": [
+        "Most data are described as open through FDSN services, EIDA, and SeedLink.",
+        "Network metadata are described as always public.",
+        "Temporary-network data may be restricted and are outside this compatibility observation.",
+        "The observation does not infer raw-capture or redistribution rights for future provider payloads."
+      ]
+    },
+    {
+      "source_id": "fr_service_terms",
+      "url": "https://ws.resif.fr/terms_of_services/",
+      "observed_body_bytes": 12135,
+      "observed_body_sha256": "aae454f2e35bc2f5a928a361305b7dec54cdeeb100bd1ea8c77f6cb8e898edf0",
+      "body_retained": false,
+      "facts": [
+        "The terms require fair use and direct continuous users toward streaming rather than web-service polling.",
+        "A user is limited to five active real-time stream connections.",
+        "Client IP addresses may be recorded for operations and anonymized usage statistics.",
+        "The proposed action uses one connection and no retry, recurring stream, or waveform request."
+      ]
+    }
+  ],
+  "exact_source_revisions": [
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/libslink.git",
+      "tag": "v2.7.1",
+      "commit": "75f3eae9c4da80b4c4128d137006e11bdfe82f83",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "reviewed_files": [
+        {
+          "path": "network.c",
+          "bytes": 43975,
+          "sha256": "0ed56847faa7667da54d33da029fdad30dcd3dbdacea6c2bfb62d6478bad15e0",
+          "relevant_lines": [303, 377, 623]
+        }
+      ],
+      "findings": [
+        "The exact legacy client sends INFO followed by a maximum fifteen-character level and a carriage return.",
+        "The exact legacy client sends HELLO followed by a carriage return."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/ringserver.git",
+      "tag": "v2020.075",
+      "commit": "5739caf9ab6f4446556f613f7f9f6f91564f8209",
+      "license": "Apache-2.0",
+      "license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "reviewed_files": [
+        {
+          "path": "clients.c",
+          "bytes": 37555,
+          "sha256": "ddebff6bd67c526247aca081f1de48b88e760f077b6ece56167e39943ea80b9b",
+          "relevant_lines": [966, 967, 1061]
+        },
+        {
+          "path": "slclient.c",
+          "bytes": 69636,
+          "sha256": "294c9e53c581724ba4fcb0524a31fb9c3a97cdeac225c3d56564138ee6c3b0da",
+          "relevant_lines": [1099, 1104, 1730, 1732]
+        }
+      ],
+      "findings": [
+        "The command reader terminates on carriage return and consumes one optional following line feed.",
+        "INFO STREAMS is accepted in the initial SeedLink command state.",
+        "Continued and final legacy INFO frames use exact headers SLINFO * and SLINFO two-spaces respectively."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/slinktool.git",
+      "tag": "v4.5.0",
+      "commit": "735eeca2fe4eeb98016c9f42cd0a06f8fb36b2e6",
+      "license": "LGPL-3.0-only",
+      "license_file": {
+        "path": "LICENSE.txt",
+        "bytes": 43842,
+        "sha256": "f45befc36c3f36c4418719aa79e518f9c886262548c24f960a7ba0c7a9899014"
+      },
+      "reviewed_files": [
+        {
+          "path": "src/slinktool.c",
+          "bytes": 28812,
+          "sha256": "1095497ecbe6d9b4e2a4d3860405f14498239f292b87921c792e8fa4dfdefd33",
+          "relevant_lines": [528]
+        },
+        {
+          "path": "doc/slinktool.1",
+          "bytes": 13798,
+          "sha256": "fa0c60564266d422c17d303e27e7db3bd1d14fa62e9d73bd5a8f667b7c450c73",
+          "relevant_lines": [152, 161]
+        }
+      ],
+      "findings": [
+        "The published -Q operation maps to an INFO request at level STREAMS.",
+        "The command prints the stream list and exits; the general INFO option is documented as raw XML."
+      ]
+    }
+  ],
+  "wire_profile": {
+    "hello_command_ascii": "HELLO\\r",
+    "hello_command_hex": "48454c4c4f0d",
+    "hello_command_bytes": 6,
+    "hello_command_sha256": "696bec79555cd7b260d44057b7a36f23a22f4601a497e0f878b19eef707f6a7f",
+    "required_greeting_response_bytes": 171,
+    "required_greeting_response_sha256": "db7090c1c60e527183c7fa06ef21954596b61c46b7a56a7157c8232d5ad7bf53",
+    "info_command_ascii": "INFO STREAMS\\r",
+    "info_command_hex": "494e464f2053545245414d530d",
+    "info_command_bytes": 13,
+    "info_command_sha256": "7e869b32caa827ec98c350508b11b4faf7028822959af4b2c38ecb7788ca4e4f",
+    "maximum_frames": 512,
+    "frame_bytes": 520,
+    "maximum_wire_bytes": 266240,
+    "maximum_xml_bytes": 233472,
+    "per_operation_timeout_seconds": 10,
+    "total_timeout_seconds": 30,
+    "connection_attempts": 1,
+    "retries": 0,
+    "alternate_addresses": 0
+  },
+  "selected_execution_contract": {
+    "distinct_authority_required": true,
+    "reserve_create_new_output_before_dns": true,
+    "one_dns_query": true,
+    "maximum_deduplicated_addresses": 64,
+    "connect_first_address_only": true,
+    "peer_equality_checked_without_address_retention": true,
+    "plaintext_unauthenticated": true,
+    "same_connection_identity_gate_before_info": true,
+    "stop_before_info_on_greeting_mismatch": true,
+    "compose_adr_0020_0021_0022_parsers": true,
+    "drop_connection_after_final_frame": true,
+    "raw_greeting_retained": false,
+    "raw_info_frames_retained": false,
+    "raw_xml_retained": false,
+    "provider_identifiers_retained": false,
+    "provider_timestamps_or_sequences_retained": false,
+    "allowed_result_fields": [
+      "schema and registration identities",
+      "local UTC and monotonic phase evidence",
+      "bounded operation counts and booleans",
+      "command and response byte counts and SHA-256 values",
+      "exact greeting-match boolean",
+      "parser profile and typed classification",
+      "unqualified station and stream counts",
+      "bounded provider-content-free failure category",
+      "all-false qualification fields"
+    ],
+    "forbidden_commands": [
+      "CAPABILITIES",
+      "SLPROTO",
+      "USERAGENT",
+      "STATION",
+      "SELECT",
+      "DATA",
+      "FETCH",
+      "TIME",
+      "END",
+      "ENDFETCH",
+      "BYE",
+      "heartbeat",
+      "authentication"
+    ]
+  },
+  "one_use_state": {
+    "identity_authority_consumed": true,
+    "identity_authority_retry_permitted": false,
+    "identity_authority_will_be_retried": false,
+    "future_info_authority_is_distinct": true,
+    "future_info_authority_created": false,
+    "future_info_authority_executed": false,
+    "reservation_consumes_or_makes_uncertain_future_authority": true
+  },
+  "eligibility": {
+    "implementation_eligible": true,
+    "separate_registration_eligible_after_clean_implementation_evidence": true,
+    "live_execution_authorized_by_this_review": false,
+    "rationale": [
+      "The provider publishes the exact metadata client operation without credentials.",
+      "Exact client source maps that operation to INFO STREAMS and exact server source defines the accepted wire behavior.",
+      "The retained provider policy describes network metadata as public.",
+      "One no-retry connection is below the documented five-active-connection limit.",
+      "No-retention parsing minimizes provider-content handling and does not infer capture rights."
+    ]
+  },
+  "source_code_copied_or_linked": false,
+  "new_dependency_required": false,
+  "temporary_review": {
+    "directories_deleted": 3,
+    "files_deleted": 932,
+    "directories_counted": 58,
+    "bytes_deleted": 35315868,
+    "paths": [
+      "target/reference-live-info-libslink-v2.7.1",
+      "target/reference-live-info-ringserver-v2020.075",
+      "target/reference-live-info-slinktool-v4.5.0"
+    ],
+    "deletion_verified": true
+  },
+  "source_fact_validation": {
+    "repository": "https://github.com/EarthScope/slinktool.git",
+    "tag": "v4.5.0",
+    "commit": "735eeca2fe4eeb98016c9f42cd0a06f8fb36b2e6",
+    "verified_source_and_manpage_hashes": true,
+    "verified_license_expression": "LGPL-3.0-only",
+    "temporary_path": "target/reference-verify-slinktool-v4.5.0",
+    "files_deleted": 113,
+    "directories_deleted": 16,
+    "bytes_deleted": 736981,
+    "deletion_verified": true
+  },
+  "accepted_decision": "ADR-0023",
+  "limitations": [
+    "The earlier greeting and any future INFO exchange use unauthenticated plaintext TCP.",
+    "Exact tagged source cannot prove that the deployed binary is unmodified or currently unchanged.",
+    "A metadata compatibility observation cannot qualify a provider, select a region, establish inventory completeness, or establish raw-capture rights.",
+    "The future executor must not retain source identifiers, provider timestamps, sequence values, greeting text, XML, or raw frames.",
+    "Provider-side IP logging remains outside the repository's control.",
+    "Hosted cross-platform execution evidence is not available in this checkout."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_fully_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

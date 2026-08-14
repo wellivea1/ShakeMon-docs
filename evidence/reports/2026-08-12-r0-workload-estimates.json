@@ -1,0 +1,210 @@
+{
+  "schema_version": "eew.workload-estimates/1",
+  "release_stage": "r0_offline_research",
+  "deployment_profile": "r0_local_single_host",
+  "evidence_class": "synthetic_fault_injection",
+  "qualification": "integer sizing arithmetic for implemented R0 mechanics only; not a benchmark, provider workload, scientific result, operational capacity, or warning qualification",
+  "warning_capability": false,
+  "generator": "cargo xtask workload",
+  "input": {
+    "path": "internal/workloads/r0-synthetic-workloads-v1.toml",
+    "canonical_lf_sha256": "15643df9f5bc31aded5435362d1fdd061f06f81f354f83a2ff61d81f569cf917",
+    "schema_version": "eew.workload-profile-input/1"
+  },
+  "deployment": {
+    "topology": "single-host modular monolith",
+    "application_processes": 1,
+    "async_worker_threads": 2,
+    "serial_capture_consumers": 1,
+    "maximum_concurrent_capture_blocking_jobs": 1,
+    "provider_connections": 0,
+    "scientific_workers": 0,
+    "gpu_workers": 0,
+    "broker_nodes": 0,
+    "database_nodes": 0,
+    "user_interfaces": 0,
+    "queue_overflow_behavior": "try_send returns explicit backpressure; no record is silently dropped or accepted",
+    "queue_shutdown_behavior": "accepted capture work is drained before explicit shutdown acknowledgement",
+    "retention_policy": "none; fixtures are finite and operator-controlled; continuous capture is unauthorized",
+    "total_rss_bound": "unknown and not represented by capture-owned buffer arithmetic",
+    "cpu_capacity": "unknown; no throughput or utilization benchmark has been run"
+  },
+  "implementation_limits": {
+    "maximum_channel_capacity": 4096,
+    "maximum_payload_bytes": 16777216,
+    "maximum_queued_payload_bytes": 268435456,
+    "envelope_prefix_bytes": 22,
+    "maximum_header_bytes": 65536,
+    "maximum_manifest_bytes": 65536,
+    "final_storage_overhead_per_record_bytes": 131094,
+    "final_files_per_record": 2
+  },
+  "scenarios": [
+    {
+      "id": "fixture_single_record",
+      "purpose": "Represent the exact committed 191-byte synthetic fixture for one record.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 1,
+        "duration_seconds": 1,
+        "payload_bytes": 191,
+        "channel_capacity": 64
+      },
+      "estimates": {
+        "record_count": 1,
+        "payload_volume_bytes": 191,
+        "queue_payload_capacity_bytes": 12224,
+        "capture_owned_buffer_upper_bytes": 143700,
+        "final_storage_per_record_upper_bytes": 131285,
+        "final_storage_upper_bytes": 131285,
+        "final_file_count": 2
+      },
+      "unknowns": [
+        "The fixture is project-authored opaque data and is not representative of miniSEED, a provider, or a region.",
+        "No CPU, latency, RSS, crash-durability, or throughput measurement is implied."
+      ]
+    },
+    {
+      "id": "default_configuration_envelope",
+      "purpose": "Bound capture-owned payload and serialization buffers at the committed 64-slot, 1 MiB configuration maxima.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 1,
+        "duration_seconds": 1,
+        "payload_bytes": 1048576,
+        "channel_capacity": 64
+      },
+      "estimates": {
+        "record_count": 1,
+        "payload_volume_bytes": 1048576,
+        "queue_payload_capacity_bytes": 67108864,
+        "capture_owned_buffer_upper_bytes": 69337110,
+        "final_storage_per_record_upper_bytes": 1179670,
+        "final_storage_upper_bytes": 1179670,
+        "final_file_count": 2
+      },
+      "unknowns": [
+        "The configured maximum is an admission limit, not the expected size of each record or an allocation made at startup.",
+        "The capture-owned buffer estimate is not total process RSS and is not a throughput or latency result."
+      ]
+    },
+    {
+      "id": "illustrative_one_kib_day",
+      "purpose": "Expose format-1 byte and file accumulation for one synthetic 1 KiB record each second over one day.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 1,
+        "duration_seconds": 86400,
+        "payload_bytes": 1024,
+        "channel_capacity": 64
+      },
+      "estimates": {
+        "record_count": 86400,
+        "payload_volume_bytes": 88473600,
+        "queue_payload_capacity_bytes": 65536,
+        "capture_owned_buffer_upper_bytes": 198678,
+        "final_storage_per_record_upper_bytes": 132118,
+        "final_storage_upper_bytes": 11414995200,
+        "final_file_count": 172800
+      },
+      "unknowns": [
+        "One record per second is an arithmetic input, not an observed or expected provider rate.",
+        "Filesystem metadata, allocation units, logs, cache, temporary writes, and retention overhead are excluded."
+      ]
+    },
+    {
+      "id": "illustrative_four_kib_hour",
+      "purpose": "Expose format-1 byte and file accumulation for 100 synthetic 4 KiB records each second over one hour.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 100,
+        "duration_seconds": 3600,
+        "payload_bytes": 4096,
+        "channel_capacity": 64
+      },
+      "estimates": {
+        "record_count": 360000,
+        "payload_volume_bytes": 1474560000,
+        "queue_payload_capacity_bytes": 262144,
+        "capture_owned_buffer_upper_bytes": 401430,
+        "final_storage_per_record_upper_bytes": 135190,
+        "final_storage_upper_bytes": 48668400000,
+        "final_file_count": 720000
+      },
+      "unknowns": [
+        "The record rate and payload size are illustrative and are not derived from provider, station, or compression evidence.",
+        "The serial writer has not been benchmarked at this rate and support is not claimed."
+      ]
+    },
+    {
+      "id": "admission_boundary_large_records",
+      "purpose": "Exercise the 256 MiB queue-payload admission boundary with sixteen maximum-size format-1 payloads.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 1,
+        "duration_seconds": 1,
+        "payload_bytes": 16777216,
+        "channel_capacity": 16
+      },
+      "estimates": {
+        "record_count": 1,
+        "payload_volume_bytes": 16777216,
+        "queue_payload_capacity_bytes": 268435456,
+        "capture_owned_buffer_upper_bytes": 302120982,
+        "final_storage_per_record_upper_bytes": 16908310,
+        "final_storage_upper_bytes": 16908310,
+        "final_file_count": 2
+      },
+      "unknowns": [
+        "This boundary demonstrates validation arithmetic, not practical memory use or an endorsed configuration.",
+        "Total RSS includes unbounded-by-this-calculation runtime, allocator, stack, filesystem-cache, and operating-system costs."
+      ]
+    },
+    {
+      "id": "admission_boundary_many_small_records",
+      "purpose": "Exercise the same 256 MiB admission boundary with 4,096 queue slots and 64 KiB payloads.",
+      "status": "synthetic_arithmetic_only",
+      "inputs": {
+        "records_per_second": 1,
+        "duration_seconds": 1,
+        "payload_bytes": 65536,
+        "channel_capacity": 4096
+      },
+      "estimates": {
+        "record_count": 1,
+        "payload_volume_bytes": 65536,
+        "queue_payload_capacity_bytes": 268435456,
+        "capture_owned_buffer_upper_bytes": 268697622,
+        "final_storage_per_record_upper_bytes": 196630,
+        "final_storage_upper_bytes": 196630,
+        "final_file_count": 2
+      },
+      "unknowns": [
+        "This boundary demonstrates validation arithmetic and does not endorse a 4,096-slot latency profile.",
+        "Record metadata, channel nodes, response handles, allocator behavior, and total RSS are excluded from the payload product."
+      ]
+    }
+  ],
+  "deferred_profiles": [
+    {
+      "id": "future_regional_baseline",
+      "verdict": "insufficient_evidence",
+      "registered_definition": "1,000 stations; up to three components; mixed 50/100/200 sample/s; realistic miniSEED record lengths and compression; at least three providers; health plus one event",
+      "unknowns": [
+        "region and providers are unselected",
+        "recordization, compression, reconnect behavior, and byte rate are unmeasured",
+        "reference hardware, CPU, RSS, disk, and retention rights are unselected"
+      ]
+    },
+    {
+      "id": "future_stress_profile",
+      "verdict": "insufficient_evidence",
+      "registered_definition": "5,000 three-component stations at 100 sample/s equivalent; provider reconnects; ten future hypotheses; UI/archive deprioritization; GPU failure",
+      "unknowns": [
+        "no provider workload or scientific pipeline exists",
+        "record rate, byte rate, compression, CPU, RSS, disk, and recovery behavior are unmeasured",
+        "GPU, event-hypothesis, UI, and archive workers are not implemented in R0"
+      ]
+    }
+  ]
+}

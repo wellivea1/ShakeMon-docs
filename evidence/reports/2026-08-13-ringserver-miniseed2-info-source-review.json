@@ -1,0 +1,223 @@
+{
+  "schema_version": "eew.ringserver-miniseed2-info-source-review/1",
+  "review_id": "ringserver-miniseed2-info-source-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T12:58:03.8604938Z",
+  "evidence_class": "official_standard_and_exact_tagged_implementation_review",
+  "scope": "offline miniSEED 2 log-record payload extraction for already framed synthetic SeedLink 3 INFO records",
+  "repository_checkpoint": "af79547fbce1c4f8e1db90852af16d9bffbf6547",
+  "official_source_network_access": true,
+  "provider_access": false,
+  "provider_endpoint_access": false,
+  "info_command_sent": false,
+  "waveform_access": false,
+  "credentials_used": false,
+  "provider_bytes_received": false,
+  "raw_provider_data_retained": false,
+  "observed_identity_basis": {
+    "advertised_protocol": "SeedLink 3.1",
+    "advertised_software": "2020.075 RingServer",
+    "evidence": "2026-08-13-france-seedlink-identity-v1.json",
+    "exact_tag_match": "v2020.075",
+    "provenance_limit": "The greeting exactly matches the tagged source's version string, but does not authenticate the endpoint or prove the deployed binary was built from that tag."
+  },
+  "normative_source": {
+    "publisher": "International Federation of Digital Seismograph Networks",
+    "title": "Standard for the Exchange of Earthquake Data, SEED Reference Manual, version 2.4",
+    "url": "https://www.fdsn.org/pdf/SEEDManual_V2.4.pdf",
+    "bytes": 4428799,
+    "sha256": "aa64b4a4a101e27e7edbfcdc1e3baf8dfd679ea56ca424729916003294f09ce1",
+    "reviewed_pdf_pages": [37, 112, 113, 127, 131, 200, 201],
+    "findings": [
+      "The fixed section data header is exactly 48 bytes and defines the six-digit sequence, record identity, BTIME, sample count, rates, flags, time correction, data offset, and first-blockette offset.",
+      "BTIME uses big-or-little-endian 16-bit year, day of year, and 0.0001-second fields around byte-sized hour, minute, second, and an unused alignment byte; the documented ranges are day 1 through the year's last day, hour 0 through 23, minute 0 through 59, second 0 through 60, and fraction 0 through 9999.",
+      "Blockette 1000 is exactly eight bytes; encoding 0 denotes ASCII text, word order 0 is little-endian and 1 is big-endian, and the record-length byte is a power-of-two exponent.",
+      "The data section begins at the fixed header's explicit data offset and may begin immediately after the last blockette.",
+      "Every Data Only SEED record must contain blockette 1000 and the fixed-header byte order must match its word-order field."
+    ]
+  },
+  "selected_producer_source": {
+    "publisher": "EarthScope Consortium",
+    "repository": "https://github.com/EarthScope/ringserver.git",
+    "tag": "v2020.075",
+    "commit": "5739caf9ab6f4446556f613f7f9f6f91564f8209",
+    "license": "Apache-2.0",
+    "license_file": {
+      "path": "LICENSE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    "reviewed_files": [
+      {
+        "path": "src/slclient.c",
+        "bytes": 69636,
+        "sha256": "294c9e53c581724ba4fcb0524a31fb9c3a97cdeac225c3d56564138ee6c3b0da",
+        "relevant_lines": [33, 35, 1036, 1536, 1539, 1553, 1556, 1562, 1585, 1592, 1597, 1602, 1605, 1619, 1624]
+      },
+      {
+        "path": "src/slclient.h",
+        "bytes": 4407,
+        "sha256": "396abd2222f946dabf8b0c0417c9f31189a208ccd0c0dcb63a2848261457ff7c",
+        "relevant_lines": [41]
+      },
+      {
+        "path": "README.md",
+        "bytes": 1437,
+        "sha256": "c9ba1577599f79ec6c2024f71ce2ba68fca561b9dbada24458bd26c3261fea97",
+        "relevant_lines": []
+      }
+    ],
+    "identity_findings": [
+      "The tag defines VERSION as 2020.075 and renders the exact advertised SeedLink v3.1 RingServer greeting observed by the consumed identity audit.",
+      "INFORECSIZE is 512 bytes and the record buffer is zero-initialized before the XML document is partitioned."
+    ],
+    "record_findings": {
+      "record_bytes": 512,
+      "byte_order": "big_endian",
+      "sequence": "six decimal digits beginning at 000001 and incrementing by one per record",
+      "data_quality": "D",
+      "reserved": "ASCII space",
+      "station": "INFO ",
+      "location": "  ",
+      "success_channel": "INF",
+      "error_channel": "ERR",
+      "network": "SL",
+      "sample_rate_factor": 0,
+      "sample_rate_multiplier": 0,
+      "activity_flags": 0,
+      "io_flags": 0,
+      "data_quality_flags": 0,
+      "number_of_blockettes": 1,
+      "time_correction": 0,
+      "data_offset": 56,
+      "first_blockette_offset": 48,
+      "blockette_1000": {
+        "offset": 48,
+        "type": 1000,
+        "next_offset": 0,
+        "encoding": 0,
+        "word_order": 1,
+        "record_length_exponent": 9,
+        "reserved": 0
+      },
+      "fragment_offset": 56,
+      "maximum_fragment_bytes": 456,
+      "sample_count_semantics": "exact XML fragment byte count",
+      "continued_fragment_bytes": 456,
+      "final_fragment_bytes": "1 through 456",
+      "trailing_padding": "zero bytes",
+      "response_timestamp": "computed once before record partitioning and unchanged across all records"
+    }
+  },
+  "variation_review": [
+    {
+      "source": "EarthScope ringserver",
+      "repository": "https://github.com/EarthScope/ringserver.git",
+      "commit": "2ede73ff4dde83f2bf4fc956d4e069d1ab5d5e29",
+      "reviewed_file": {
+        "path": "src/slclient.c",
+        "bytes": 88691,
+        "sha256": "46df49ccbde71cf12aef75eab2e9719094a266b79ec185edb6e0c4a1e17d2d0f"
+      },
+      "finding": "The current source retains the 56-byte offset and 456-byte fragment profile but uses network XX rather than the selected tag's SL. It is not the selected identity profile."
+    },
+    {
+      "source": "SeisComP seedlink",
+      "repository": "https://github.com/SeisComP/seedlink.git",
+      "commit": "4d9e076eca922dc288d82022fc377436004be437",
+      "license": "AGPL-3.0",
+      "reviewed_files": [
+        {
+          "path": "apps/seedlink/mseed.cc",
+          "bytes": 5024,
+          "sha256": "fb068db93c34b25e86b9f0d1e3eea4d301816e5efdfa795a89b2d23c49c6f19d",
+          "relevant_lines": [42, 45, 46, 76, 81, 82, 85, 91]
+        },
+        {
+          "path": "apps/seedlink/monitor.cc",
+          "bytes": 64347,
+          "sha256": "46f0e126264b91e58afb23e16bbf61d300ccc5b6aeba85a8d62a806c3e3aaedc",
+          "relevant_lines": [153, 161, 168, 185, 196, 204]
+        },
+        {
+          "path": "apps/seedlink/iosystem.cc",
+          "bytes": 79947,
+          "sha256": "8ccb9a025d23e876088a08d89052ac69819158457287dc58b61e1e5b24dfeb4e",
+          "relevant_lines": [2446, 2452]
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 35971,
+          "sha256": "9fe77bcc7882d2b75b8111e3523a3934cbf960b1eee5a8be8ebe42ae2f848ff5"
+        }
+      ],
+      "finding": "This independent legacy server aligns its INFO payload to byte 64, leaving 448 payload bytes in a 512-byte record. The difference proves that payload offsets and capacities are producer profiles, not safe global assumptions."
+    },
+    {
+      "source": "EarthScope libslink v4.3.0 test helper",
+      "repository": "https://github.com/EarthScope/libslink.git",
+      "commit": "ffd13678b250e062ba1e6f8fbd3b5c8dec16ffc5",
+      "license": "Apache-2.0",
+      "reviewed_file": {
+        "path": "tests/slmock/mseed.py",
+        "bytes": 6327,
+        "sha256": "fb085507eaa8e64726f30a252f26d78520fcd6a775f072ac3f1a52a780917e00",
+        "relevant_lines": [35, 47, 68, 73, 93, 100]
+      },
+      "finding": "The transport-oriented helper places text at byte 56 but leaves number-of-samples at its zero default and uses a generic identity. It is excluded as payload-extraction conformance evidence."
+    }
+  ],
+  "accepted_profile": {
+    "decision": "ADR-0021",
+    "parser_location": "xtask/src/provider_audit/parser.rs",
+    "single_record_input_bytes": 512,
+    "maximum_response_records": 512,
+    "maximum_extracted_bytes": 233472,
+    "allocation_policy": "checked accounting followed by fallible exact reservation",
+    "payload_policy": "borrow the exact declared fragment; accept only tab, LF, CR, and printable 7-bit ASCII; require zero padding",
+    "response_policy": "outer frames must already pass ADR-0020; record sequence must equal one-based frame position; timestamp must be identical; every continued fragment must be 456 bytes; ERR records fail explicitly; the final fragment is 1 through 456 bytes",
+    "xml_policy": "extract bytes only; do not parse XML grammar, inventory, stations, streams, or provider semantics"
+  },
+  "rejected_profiles": [
+    "generic miniSEED 2 decoding or automatic payload-offset discovery",
+    "SeisComP's 64-byte header and 448-byte payload profile",
+    "the libslink test helper's zero sample-count fallback",
+    "trimming trailing zero bytes instead of honoring the validated sample count",
+    "accepting little-endian, non-ASCII, alternate identity, alternate blockette, or alternate record-length variants",
+    "adding libmseed, libslink, C/FFI, unsafe code, a provider client, or an XML parser"
+  ],
+  "accepted_decision": "ADR-0021",
+  "implementation_scope": "offline strict RingServer v2020.075 miniSEED 2 INFO log-record fragment extraction only",
+  "implementation_required": true,
+  "live_info_registration_authorized": false,
+  "source_code_copied_or_linked": false,
+  "new_dependency_required": false,
+  "temporary_review": {
+    "directories_deleted": 246,
+    "files_deleted": 2609,
+    "bytes_deleted": 80009168,
+    "path": "target/miniseed2-source-review",
+    "deletion_verified": true
+  },
+  "limitations": [
+    "The exact greeting-to-tag match is strong implementation evidence but not authenticated deployment provenance.",
+    "The selected profile is producer-specific and intentionally rejects other valid miniSEED 2 and SeedLink 3 INFO layouts.",
+    "No provider INFO response, public access behavior, provider terms, station inventory, latency, continuity, or capture right was observed.",
+    "No XML grammar or semantic content is validated by this profile.",
+    "The provider endpoint remains plaintext and unauthenticated."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

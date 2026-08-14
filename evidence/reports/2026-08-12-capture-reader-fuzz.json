@@ -1,0 +1,186 @@
+{
+  "schema_version": "eew.fuzz-campaign-set/1",
+  "report_id": "capture-reader-fuzz-2026-08-12",
+  "recorded_at_utc": "2026-08-12T22:44:28.860Z",
+  "release_stage": "r0_offline_research",
+  "implementation_commit": "ae3e09ab68d2c1ba8946759efc2b3335dfc8d0b4",
+  "targets": [
+    {
+      "name": "capture_envelope",
+      "scope": "format-1 opaque capture-envelope decoding and integrity validation",
+      "shared_production_entry_point": "eew_capture::decode_envelope",
+      "reviewed_corpus": {
+        "directory": "fuzz/corpus/capture_envelope",
+        "files": 8,
+        "encoded_bytes": 1815,
+        "stable_executed_cases": 2008,
+        "sha256_over_names_and_bytes": "61da5fb944cd20f559941b099ad21474a7eea4ef0b6399b976abcdd70440d972"
+      },
+      "sanitizer_campaign": {
+        "command": "cargo +nightly-2026-08-11 fuzz run capture_envelope -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024",
+        "outcome": "pass",
+        "runs": 100000,
+        "seed": 3905649112,
+        "elapsed_seconds": 2,
+        "executions_per_second": 50000,
+        "final_coverage_edges": 887,
+        "final_features": 1471,
+        "final_internal_corpus_inputs_reported": 257,
+        "final_internal_corpus_bytes_reported_approximate": 156672,
+        "final_mutation_length_limit_bytes": 1547,
+        "maximum_rss_mib": 197,
+        "crashes": 0,
+        "hangs": 0,
+        "failure_artifacts": 0,
+        "transient_generated_mutations_removed": 249,
+        "reviewed_seed_files_retained": 8
+      }
+    },
+    {
+      "name": "capture_manifest",
+      "scope": "format-1 manifest and referenced chunk parsing, versioning, identity, and integrity validation",
+      "shared_production_entry_point": "eew_capture::verify_manifest_bytes",
+      "reviewed_corpus": {
+        "directory": "fuzz/corpus/capture_manifest",
+        "files": 8,
+        "encoded_bytes": 5771,
+        "stable_executed_cases": 1944,
+        "sha256_over_names_and_bytes": "d344d0ce6960040a0e1d29741258f12a93d6833356d3ccc690c8bc705fe5d115"
+      },
+      "sanitizer_campaign": {
+        "command": "cargo +nightly-2026-08-11 fuzz run capture_manifest -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024",
+        "outcome": "pass",
+        "runs": 100000,
+        "seed": 4043523821,
+        "elapsed_seconds": 2,
+        "executions_per_second": 50000,
+        "final_coverage_edges": 1049,
+        "final_features": 1975,
+        "final_internal_corpus_inputs_reported": 291,
+        "post_run_corpus_files_observed": 290,
+        "final_internal_corpus_bytes_reported_approximate": 124928,
+        "final_mutation_length_limit_bytes": 2533,
+        "maximum_rss_mib": 194,
+        "crashes": 0,
+        "hangs": 0,
+        "failure_artifacts": 0,
+        "transient_generated_mutations_removed": 282,
+        "reviewed_seed_files_retained": 8,
+        "accounting_note": "libFuzzer reported 291 in its final internal corpus while 290 files were present after process exit; both observations are retained"
+      }
+    }
+  ],
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "qualification": {
+    "existing_format_1_reader_subscope": "complete_locally",
+    "all_current_untrusted_parsers_have_local_campaigns": true,
+    "global_sec_001": "open",
+    "external_capture_authorized": false,
+    "provider_capture_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientifically_qualified": false,
+    "operationally_qualified": false,
+    "security_certification": false
+  },
+  "platform": {
+    "operating_system": "windows",
+    "architecture": "x86_64",
+    "rust_stable": "1.97.0 (2d8144b78 2026-07-07)",
+    "rust_nightly": "1.99.0-nightly (12c36e253 2026-08-10)",
+    "nightly_selector": "nightly-2026-08-11",
+    "llvm_nightly": "23.1.0",
+    "cargo_fuzz": "0.13.2",
+    "libfuzzer_sys": "0.4.13",
+    "fuzz_lock_sha256": "88942cde70e34a79ec9eaee5e83ac5687bf54f2a26badba05c84e77175f3a413",
+    "sanitizer_runtime": "MSVC AddressSanitizer runtime from Visual Studio 18 Community"
+  },
+  "stable_smoke": {
+    "schema_version": "eew.fuzz-smoke/2",
+    "command": "cargo xtask fuzz smoke",
+    "outcome": "pass",
+    "targets": 3,
+    "corpus_files": 30,
+    "corpus_bytes": 8161,
+    "executed_cases": 6978,
+    "corpus_set_sha256": "a6cc530f1b92a9d81191bd6c607df25331b501b2aa85b84f23bf4784e077610d",
+    "network_access": false,
+    "provider_derived_data": false,
+    "external_capture_data": false,
+    "sanitizer_instrumented": false,
+    "interpretation": "finite cross-platform regression coverage; not a substitute for coverage-guided sanitizer fuzzing"
+  },
+  "data_provenance": {
+    "synthetic_only": true,
+    "committed_fixture_payload_bytes": 191,
+    "provider_derived_data": false,
+    "external_capture_data": false,
+    "network_access": false,
+    "raw_input_logging": false,
+    "fuzz_input_retention": false
+  },
+  "quality_gates": [
+    {
+      "command": "cargo xtask ci",
+      "outcome": "pass",
+      "details": "root/fuzz formatting, stable and fuzz-package check/Clippy, 78 nextest tests, compile-fail doctest, warning-denied Rustdoc, both dependency graphs, three-target stable fuzz smoke, spelling, workflow lint, and TOML validation passed"
+    },
+    {
+      "command": "cargo llvm-cov nextest --workspace --all-features --profile ci --lcov --output-path target/coverage/lcov.info",
+      "outcome": "pass",
+      "details": "78 tests passed; the ignored 197992-byte LCOV diagnostic had SHA-256 888b1efd77d75c49ff2ddc6cc7d53355aee837a7f581c1c56b895a1dcd5862df"
+    },
+    {
+      "command": "cargo xtask fuzz smoke",
+      "outcome": "pass",
+      "details": "three targets, 30 reviewed files, 8161 bytes, 6978 deterministic cases, exact aggregate hash"
+    },
+    {
+      "command": "two pinned 100000-run cargo-fuzz commands recorded per target",
+      "outcome": "pass",
+      "details": "200000 AddressSanitizer-instrumented executions total; no crash, hang, or failure artifact"
+    }
+  ],
+  "observed_execution_conditions": [
+    {
+      "condition": "sandboxed crates.io fetch failed with Schannel SEC_E_NO_CREDENTIALS before compilation",
+      "outcome": "pre_gate_environment_failure",
+      "resolution": "the same pinned registry operation succeeded with approved access"
+    },
+    {
+      "condition": "initial local eew-capture fuzz dependency had wildcard version policy",
+      "outcome": "dependency_policy_failure",
+      "resolution": "the dependency was pinned to exact local version =0.1.0 before the implementation commit and the final deny gate passed"
+    }
+  ],
+  "not_run": [
+    {
+      "check": "remote pinned Linux sanitizer target matrix and Linux/Windows/macOS CI matrix",
+      "outcome": "not_run",
+      "reason": "the workflow is committed and locally linted, but this checkout has no configured remote and no remote result was observed"
+    },
+    {
+      "check": "live-provider, waveform, scientific, latency, availability, and public-candidate gates",
+      "outcome": "not_run",
+      "reason": "outside this local synthetic parser-hardening milestone"
+    }
+  ],
+  "dependencies": {
+    "new_third_party_crates": [],
+    "new_local_dependency": "eew-capture =0.1.0",
+    "reason": "exercise the exact production format-1 reader entry points from the separately locked fuzz package",
+    "license_decision_changed": false
+  },
+  "limitations": [
+    "The campaigns do not authorize external capture, provider access, or production ingestion.",
+    "The remote Linux sanitizer matrix has not been observed.",
+    "Two 100000-run local campaigns cannot prove absence of parser vulnerabilities or replace independent security review.",
+    "Pure reader fuzzing does not test platform-specific atomic-finalization or power-loss durability guarantees.",
+    "Global SEC-001 remains open for owned longer campaigns, a named triage owner, provider-specific transport disposition, and every future untrusted parser.",
+    "No provider payload, credential, network observation, protected outcome, or scientific result was used."
+  ],
+  "next_bounded_action": "draft and review an exact no-retention inventory comparison registration for two plausible first-region candidates without contacting a provider or requesting payload bytes"
+}

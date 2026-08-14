@@ -1,0 +1,254 @@
+{
+  "schema_version": "eew.region-inventory-comparison-registration/1",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-inventory-comparison-2026-08-12",
+  "protocol_version": "eew.region-inventory-comparison-protocol/1",
+  "registered_at_utc": "2026-08-12T22:54:54.675Z",
+  "expires_at_utc": "2026-08-19T23:59:59Z",
+  "release_stage": "r0_offline_research",
+  "evidence_class": "component_only",
+  "observation_mode": "live_provider_metadata_inventory_only",
+  "execution_state": "frozen_pending_executor_and_human_review",
+  "execution_authorized": false,
+  "prior_earthscope_registration_modified": false,
+  "comparison_claim": "candidate metadata inventory only; no region selection or live-stream qualification",
+  "reference_interval_utc": {
+    "start": "2026-08-12T00:00:00Z",
+    "end": "2026-08-13T00:00:00Z",
+    "semantics": "channel metadata epoch overlaps this interval"
+  },
+  "planned_executor": {
+    "language": "rust",
+    "repository_component": "xtask",
+    "command": "cargo xtask provider-audit compare-inventory --registration internal/audits/2026-08-12-two-region-inventory-comparison-registration.json --output internal/evidence/reports/<new-observation>.json",
+    "implemented": false,
+    "live_execution_permitted_during_implementation_milestone": false,
+    "required_result_schema_version": "eew.region-inventory-comparison-observation/1"
+  },
+  "requests": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "candidate_region_label": "Aotearoa New Zealand GeoNet NZ network footprint",
+      "provider": "GeoNet",
+      "method": "GET",
+      "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+      "canonical_request_sha256": "32453fd51ce17433f4ed16a97d25b2c5c448c96b6a4301d67f888f9854544e21",
+      "service": "fdsnws-station",
+      "service_specification": "1.1",
+      "transport": "https_required_platform_trust_roots_no_redirect",
+      "network": "NZ",
+      "channel_families": [
+        "BH?",
+        "HH?",
+        "BN?",
+        "HN?"
+      ],
+      "level": "channel",
+      "include_restricted": false,
+      "format": "text",
+      "no_data_status": 204,
+      "terms_disposition": {
+        "station_metadata_access": "official_public_https_service_documented",
+        "data_policy": "free_of_charge_with_acknowledgement_requested",
+        "raw_waveform_retention": "not_evaluated_not_authorized",
+        "raw_waveform_redistribution": "not_evaluated_not_authorized",
+        "seedlink_access": "requires_provider_contact_and_is_excluded",
+        "license_identifier_for_this_registration": "unresolved"
+      }
+    },
+    {
+      "candidate_id": "northern_chile_ipoc_geofon",
+      "candidate_region_label": "Northern Chile GEOFON CX/IPOC network footprint",
+      "provider": "GEOFON Data Centre",
+      "method": "GET",
+      "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F%2CHH%3F%2CBN%3F%2CHN%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+      "canonical_request_sha256": "d573ddcbbc0ea5be92c0680f83b350ab17330879246bfc96f1573e3313a75101",
+      "service": "fdsnws-station",
+      "service_specification": "1.1",
+      "transport": "https_required_platform_trust_roots_no_redirect",
+      "network": "CX",
+      "network_doi": "10.14470/PK615318",
+      "channel_families": [
+        "BH?",
+        "HH?",
+        "BN?",
+        "HN?"
+      ],
+      "level": "channel",
+      "include_restricted": false,
+      "format": "text",
+      "no_data_status": 204,
+      "terms_disposition": {
+        "station_metadata_access": "official_public_https_service_documented",
+        "broadband_realtime_access": "network_page_states_freely_distributed",
+        "network_rights_field": "unknown",
+        "raw_waveform_retention": "unresolved_not_authorized",
+        "raw_waveform_redistribution": "unresolved_not_authorized",
+        "license_identifier_for_this_registration": "unresolved"
+      }
+    }
+  ],
+  "request_headers": {
+    "user_agent": "eew-iteration0-inventory-compare/0.1",
+    "accept": "text/plain",
+    "accept_encoding": "identity",
+    "cookies": false,
+    "credentials": false
+  },
+  "limits": {
+    "requests": 2,
+    "serial_execution": true,
+    "maximum_connections_per_request": 1,
+    "redirects": 0,
+    "retries": 0,
+    "maximum_response_bytes_per_candidate": 8388608,
+    "maximum_total_response_bytes": 16777216,
+    "maximum_line_bytes": 16384,
+    "maximum_rows_per_candidate": 50000,
+    "connect_timeout_seconds": 10,
+    "read_timeout_seconds": 15,
+    "candidate_deadline_monotonic_seconds": 45,
+    "total_deadline_monotonic_seconds": 90
+  },
+  "accepted_http_results": [
+    {
+      "status": 200,
+      "body": "bounded UTF-8 FDSN channel text"
+    },
+    {
+      "status": 204,
+      "body": "empty and recorded as no inventory rows"
+    }
+  ],
+  "retention": {
+    "raw_http_response_persisted": false,
+    "raw_http_response_sha256_persisted": true,
+    "normalized_station_channel_metadata_persisted": true,
+    "waveform_requested": false,
+    "waveform_persisted": false,
+    "credentials_persisted": false,
+    "public_redistribution_authorized": false,
+    "output_location": "internal/evidence/reports only"
+  },
+  "response_invariants": {
+    "expected_columns": [
+      "network",
+      "station",
+      "location",
+      "channel",
+      "latitude",
+      "longitude",
+      "elevation",
+      "depth",
+      "azimuth",
+      "dip",
+      "sensor_description",
+      "scale",
+      "scale_frequency",
+      "scale_units",
+      "sample_rate",
+      "start_time",
+      "end_time"
+    ],
+    "exact_identity_preserved": true,
+    "unknown_units_preserved": true,
+    "duplicate_identity_epoch_policy": "fail_candidate",
+    "unrequested_network_or_channel_policy": "fail_candidate",
+    "invalid_numeric_or_timestamp_policy": "fail_candidate",
+    "candidate_failure_comparison_verdict": "insufficient_evidence",
+    "selector_widening": false
+  },
+  "stop_rules": [
+    "registration expired or human approval absent",
+    "executor or dependency graph differs from reviewed commit",
+    "official documentation unavailable or materially changed",
+    "redirect, authentication challenge, cookie, or certificate validation failure",
+    "unexpected status, media type, encoding, host, network, or channel family",
+    "connection, timeout, byte, line, row, or total deadline limit exceeded",
+    "raw response persistence or waveform access would be required",
+    "response parser or append-only output validation fails"
+  ],
+  "official_source_review": {
+    "retrieved_at_utc": "2026-08-12T22:53:42.853Z",
+    "user_agent": "eew-iteration0-registration-review/0.1",
+    "documents": [
+      {
+        "url": "https://www.geonet.org.nz/data/access/FDSN",
+        "http_status": 200,
+        "bytes": 147082,
+        "media_type": "text/html",
+        "sha256": "dd670da4a67d4216109f4689523d27171f43c88ededb95f4eb2d6e29d7fa8359"
+      },
+      {
+        "url": "https://www.geonet.org.nz/policy",
+        "http_status": 200,
+        "bytes": 131664,
+        "media_type": "text/html",
+        "sha256": "4370ffa84e39b3d9ee88443f6ad24daea13fcddd672d11dbe5f630af3b383b32"
+      },
+      {
+        "url": "https://www.geonet.org.nz/data/types/seismic_waveforms",
+        "http_status": 200,
+        "bytes": 124161,
+        "media_type": "text/html",
+        "sha256": "938c51b0809e32695625fa368574603b44e4943947f2f64d66099640b46ca484"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/webservices/fdsnws.php",
+        "http_status": 200,
+        "bytes": 19755,
+        "media_type": "text/html",
+        "sha256": "8107a944b070928fa58ef755491e686bfea6df4daa38fc8a0d4b169dcdbbc08b"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/archive/network.php?ncode=CX",
+        "http_status": 200,
+        "bytes": 56505,
+        "media_type": "text/html",
+        "sha256": "3b07cbe3b4bf75a95d4b1d79df550453aee7d04d96036a7b4edf39228fe2b36b"
+      },
+      {
+        "url": "https://geofon.gfz.de/imprint/",
+        "http_status": 200,
+        "bytes": 9919,
+        "media_type": "text/html",
+        "sha256": "97c2332b191db9a58e306e90fd6e4352d218a082c9519abb95ac057d30709ee4"
+      },
+      {
+        "url": "https://geofon.gfz.de/waveform/seedlink.php",
+        "http_status": 200,
+        "bytes": 7883,
+        "media_type": "text/html",
+        "sha256": "d3b0c1814d6258e5bcf737f7c773f93643cfc953b626ea888725ad8bbd2ec5de"
+      },
+      {
+        "url": "https://www.fdsn.org/webservices/",
+        "http_status": 200,
+        "bytes": 8860,
+        "media_type": "text/html",
+        "sha256": "3300433d9942035ddce09f7fdbb283ad112515d819ebae11962ec590b870de66"
+      }
+    ],
+    "hash_change_policy": "manual review required; do not infer material change or permission automatically"
+  },
+  "review": {
+    "repository_contract_review": "pass",
+    "adr_0002_compatibility": "pass",
+    "human_maintainer_approval": "not_recorded",
+    "legal_review": "not_completed",
+    "executor_security_review": "not_applicable_executor_absent",
+    "execution_verdict": "not_authorized"
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  },
+  "next_bounded_action": "implement and locally test a single-purpose Rust xtask executor and strict result validator for this exact registration without live execution"
+}

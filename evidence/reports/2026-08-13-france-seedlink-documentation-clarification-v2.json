@@ -1,0 +1,235 @@
+{
+  "schema_version": "eew.france-seedlink-documentation-observation/2",
+  "recorded_at_utc": "2026-08-13T10:58:36.0640678Z",
+  "evidence_class": "component_only",
+  "registration": {
+    "registration_id": "iteration-0-france-seedlink-documentation-clarification-2026-08-13-v2",
+    "path": "internal/audits/2026-08-13-france-seedlink-documentation-clarification-registration-v2.json",
+    "commit": "eb5943a7ee0356d4f1849716874b3c23904f1038",
+    "bytes": 2977,
+    "sha256": "25f588be6ac63a2c07b69bc1ad153dc2545ac5d4faca1dd652b882b7b9a78553",
+    "worktree_clean_before_retrieval": true,
+    "registration_active_before_retrieval": true,
+    "temporary_path_absent_before_retrieval": true,
+    "preflight_at_utc": "2026-08-13T10:56:30.5962588Z",
+    "clean_registration_gate": {
+      "command": "cargo xtask ci",
+      "exit_code": 0,
+      "nextest_tests_passed": 156,
+      "nextest_tests_skipped": 0,
+      "all_local_gates_passed": true,
+      "hosted_matrix_observed": false
+    }
+  },
+  "implementation_lineage": {
+    "decision_commit": "c013e4089aca36b28997c8e682993c76aca6692e",
+    "implementation_commit": "f4aaf857e2234b8b6c624aaff6f4f085f99986b5",
+    "implementation_evidence_commit": "15c4e449917a2346f6c13e98d12ccd97435df3c2",
+    "predecessor_result_commit": "fa6cbe1249d9aaba9be9bbac0c09ad0c47c4c305",
+    "predecessor_result_sha256": "daf99254eeac10f9adfcbd83cc6567afd67595a0e5c8da016a572e7f24eac5e1",
+    "predecessor_authority_consumed": true,
+    "predecessor_retried": false
+  },
+  "execution": {
+    "started_at_utc": "2026-08-13T10:56:48.025273Z",
+    "completed_at_utc": "2026-08-13T10:56:49.3608023Z",
+    "duration_monotonic_ns": 1335508700,
+    "registered_retrievals_attempted": 1,
+    "registered_documentation_http_requests": 1,
+    "retrievals_completed_http_200": 1,
+    "authority_consumed": true,
+    "retry_permitted": false,
+    "provider_endpoint_requests": 0,
+    "follow_up_requests": 0,
+    "waveform_requests": 0,
+    "station_data_requests": 0,
+    "catalog_or_phase_data_requests": 0,
+    "gnss_data_requests": 0,
+    "credentials_used": false,
+    "cookies_sent_stored_or_reused": false,
+    "proxy_used": false,
+    "executor_verdict": "pass",
+    "clarification_verdict": "ready_for_future_provider_registration"
+  },
+  "request": {
+    "method": "GET",
+    "url": "https://seismology.epos-france.fr/real-time-seedlink/",
+    "host": "seismology.epos-france.fr",
+    "request_target": "/real-time-seedlink/",
+    "request_bytes": 205,
+    "request_sha256": "bcab2c55c7000e04d03264d2f0ac3d192fed91843baf53ee6b1f1be4ac20c407",
+    "accept_encoding": "identity",
+    "connection_close": true
+  },
+  "transport": {
+    "dns_queries": 1,
+    "resolved_address_count": 1,
+    "selected_address_is_first": true,
+    "resolved_address_value_retained": false,
+    "address_attempts": 1,
+    "connections_opened": 1,
+    "connected_peer_matches_selected": true,
+    "connected_peer_value_retained": false,
+    "tls_protocol": "TLSv1_3",
+    "tls_cipher_suite": "TLS13_AES_256_GCM_SHA384",
+    "alpn_protocol": "http/1.1",
+    "peer_certificate_sha256": "365b60a53151df443a49c78983d65320a67b26a71b2170b71fe6f2712e2b5b54",
+    "redirects_followed": 0,
+    "retries": 0,
+    "proxy_used": false,
+    "plaintext_fallback": false,
+    "connection_reused": false,
+    "http_bytes_received": 61772
+  },
+  "http": {
+    "version": "HTTP/1.1",
+    "status": 200,
+    "framing": "chunked",
+    "media_type": "text/html; charset=UTF-8",
+    "content_encoding": "identity",
+    "location_header_present": false,
+    "authentication_challenge_present": false,
+    "upgrade_present": false,
+    "header_bytes": 1385,
+    "header_fields": 15,
+    "body_bytes": 60319,
+    "body_sha256": "1f3971317e59b94ab5a44f14930032183bb9d059e02e913f99a0ee71e44a02d8",
+    "set_cookie_names": [
+      "pll_language"
+    ],
+    "cookie_classification": "ignored_non_access_control",
+    "cookie_classification_basis": "the exact page was directly and completely available in the one HTTP 200 response without redirect, location, authentication challenge, access denial, login, consent action, follow-up request, or required state; no cookie was sent, stored, or reused",
+    "cookie_values_or_attributes_retained": false
+  },
+  "bounded_review": {
+    "content_review_completed": true,
+    "links_followed": 0,
+    "forms_submitted": 0,
+    "provider_endpoints_contacted": 0,
+    "page_title": "Getting near-realtime data with seedlink",
+    "facts": {
+      "seedlink_endpoint": {
+        "host": "rtserve.resif.fr",
+        "port": 18000,
+        "transport_stated": "dedicated TCP port",
+        "contacted": false
+      },
+      "http_websocket_interface": {
+        "url": "http://rtserve.resif.fr:18000",
+        "plaintext": true,
+        "contacted": false,
+        "eligible_for_next_registration": false
+      },
+      "numeric_seedlink_versions_stated": [],
+      "compatibility_evidence": [
+        "the page identifies the endpoint as a SeedLink server",
+        "the page publishes slinktool -I, -L, and -Q examples against that endpoint",
+        "the page describes sequenced 512-byte MiniSEED packets and standard slinktool stream selection"
+      ],
+      "permanent_network_codes": [
+        "FR",
+        "RD",
+        "RA",
+        "MT",
+        "G",
+        "WI",
+        "ND",
+        "CL",
+        "MQ",
+        "PF",
+        "GL"
+      ],
+      "selector_examples": [
+        "RA_UBNA:HN?.D",
+        "FR_*:HH?.D",
+        "RD MFF",
+        "RD LOR",
+        "RD MTLF",
+        "RD ORIF",
+        "RD PGF",
+        "RD ROSF"
+      ],
+      "restricted_or_conditional_exclusions": [
+        "temporary-campaign data are usually excluded from real-time distribution unless acquired for a post-seismic campaign"
+      ],
+      "renag_or_authenticated_gnss_scope": "not mentioned by this page and not inferred",
+      "metadata_service_reference": {
+        "url": "https://seisdata.epos-france.fr/fdsnws/station/1",
+        "purpose_stated": "complete metadata for broadcast real-time streams",
+        "contacted": false
+      },
+      "metadata_and_info_commands": [
+        "slinktool -I rtserve.resif.fr:18000",
+        "slinktool -L rtserve.resif.fr:18000",
+        "slinktool -Q rtserve.resif.fr:18000"
+      ],
+      "authentication_requirement_stated": false,
+      "credentials_or_state_in_examples": false,
+      "page_explicitly_labels_endpoint_public": false,
+      "direct_no_credential_examples_published": true,
+      "connection_limits_stated": [],
+      "polling_guidance": "use SeedLink for continuous real-time retrieval rather than repeatedly polling web services",
+      "buffer_statements": [
+        "a real-time dispense-buffer lifetime of about 15 minutes",
+        "a SeedLink server time buffer of around 3 hours"
+      ],
+      "attribution_or_terms_requirements_stated": [],
+      "raw_capture_or_redistribution_rights_established": false,
+      "material_ambiguities": [
+        "no numeric SeedLink protocol version is stated",
+        "no numeric connection or fair-use limit is stated",
+        "the page gives both about 15 minutes and around 3 hours for differently named real-time buffers without defining their relationship",
+        "the page publishes direct no-credential examples but does not explicitly label the endpoint public"
+      ]
+    },
+    "readiness": {
+      "ready_for_future_provider_registration": true,
+      "authorized_next_scope": "draft and clean-gate a separate single-use, metadata-only SeedLink identification and station-list registration for rtserve.resif.fr:18000, excluding waveform streaming, the plaintext websocket, temporary campaigns, GNSS, credentials, retries, and follow-up endpoints",
+      "reason": "the official page provides an exact SeedLink host and port, explicit metadata-only slinktool commands, permanent-network scope, a temporary-campaign exclusion, and bounded operational guidance; the later observation must determine protocol/version and access behavior fail-closed",
+      "provider_contact_authorized_by_this_result": false
+    }
+  },
+  "retention_and_cleanup": {
+    "temporary_directory": "target/france-seedlink-documentation-clarification-v2",
+    "temporary_files": [
+      {
+        "name": "body.bin",
+        "bytes": 60319,
+        "sha256": "1f3971317e59b94ab5a44f14930032183bb9d059e02e913f99a0ee71e44a02d8"
+      },
+      {
+        "name": "transport.json",
+        "bytes": 4159,
+        "sha256": "96423dfaa9341244760d7de4f25e314edc14beb6d762290ad01075d82970c9ec"
+      }
+    ],
+    "files_deleted": 2,
+    "bytes_deleted": 64478,
+    "deleted_at_utc": "2026-08-13T11:01:31.2761088Z",
+    "verified_absent": true,
+    "cleanup_complete": true,
+    "recoverable_after_cleanup": false,
+    "documentation_body_retained": false,
+    "raw_headers_retained": false,
+    "cookie_values_or_attributes_retained": false,
+    "certificate_bytes_retained": false,
+    "resolved_addresses_retained": false,
+    "credentials_retained": false,
+    "provider_data_retained": false
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "raw_retention_rights_established": false,
+    "provider_contact_authorized_by_this_result": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "commit and clean-gate this immutable clarification result; then accept a separate provider-observation decision and implement a deterministic single-use metadata-only SeedLink identification/station-list preflight for rtserve.resif.fr:18000 without waveform commands, plaintext websocket use, temporary-network inclusion, credentials, retry, or scientific processing"
+}

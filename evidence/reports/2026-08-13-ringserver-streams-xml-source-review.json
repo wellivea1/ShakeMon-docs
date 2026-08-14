@@ -1,0 +1,231 @@
+{
+  "schema_version": "eew.ringserver-streams-xml-source-review/1",
+  "review_id": "ringserver-streams-xml-source-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T13:40:37.7654603Z",
+  "evidence_class": "exact_tagged_implementation_and_dependency_source_review",
+  "scope": "offline structural validation of RingServer v2020.075 SeedLink 3 INFO STREAMS XML after ADR-0020 and ADR-0021 framing and text extraction",
+  "repository_checkpoint": "083d95de2b565a25cf0e84b707013028892d8c87",
+  "official_source_network_access": true,
+  "package_registry_access": true,
+  "provider_access": false,
+  "provider_endpoint_access": false,
+  "info_command_sent": false,
+  "station_inventory_received": false,
+  "waveform_access": false,
+  "credentials_used": false,
+  "provider_bytes_received": false,
+  "raw_provider_data_retained": false,
+  "legacy_protocol_context": {
+    "carried_forward_evidence": "2026-08-13-seedlink3-framing-source-review.json",
+    "finding": "FDSN states that pre-version-4 SeedLink has no formal specification; the XML profile therefore must remain producer- and version-specific rather than being described as a universal SeedLink 3 schema."
+  },
+  "observed_identity_basis": {
+    "advertised_protocol": "SeedLink 3.1",
+    "advertised_software": "2020.075 RingServer",
+    "evidence": "2026-08-13-france-seedlink-identity-v1.json",
+    "exact_tag_match": "v2020.075",
+    "provenance_limit": "The plaintext greeting exactly matches the tagged source's version string, but does not authenticate the endpoint or prove the deployed binary was built from that tag."
+  },
+  "selected_producer_source": {
+    "publisher": "EarthScope Consortium",
+    "repository": "https://github.com/EarthScope/ringserver.git",
+    "tag": "v2020.075",
+    "commit": "5739caf9ab6f4446556f613f7f9f6f91564f8209",
+    "license": "Apache-2.0",
+    "license_file": {
+      "path": "LICENSE",
+      "bytes": 11558,
+      "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    },
+    "reviewed_files": [
+      {
+        "path": "src/slclient.c",
+        "bytes": 69636,
+        "sha256": "294c9e53c581724ba4fcb0524a31fb9c3a97cdeac225c3d56564138ee6c3b0da",
+        "relevant_lines": [990, 1043, 1052, 1062, 1066, 1067, 1068, 1095, 1105, 1257, 1272, 1282, 1287, 1329, 1336, 1337, 1338, 1339, 1340, 1341, 1343, 1348, 1354, 1361, 1362, 1363, 1365, 1367, 1369, 1383, 1508, 1512, 1515, 1525, 1530]
+      },
+      {
+        "path": "src/slclient.h",
+        "bytes": 4407,
+        "sha256": "396abd2222f946dabf8b0c0417c9f31189a208ccd0c0dcb63a2848261457ff7c",
+        "relevant_lines": [32, 34, 35, 41, 89, 90, 91, 96]
+      },
+      {
+        "path": "src/generic.c",
+        "bytes": 7582,
+        "sha256": "caebbe1ce957c8c823892dc51654b1b3e15d57f0927b9777ad4593c078fe8513",
+        "relevant_lines": [39, 42, 48, 49, 55, 84, 92, 103, 116, 124, 135, 146, 157]
+      },
+      {
+        "path": "src/ring.c",
+        "bytes": 65960,
+        "sha256": "63192dc047837dcb959753b9b5192c87a7dee64c4183ffd578f5e139d88c455a",
+        "relevant_lines": [1788, 1797, 1805, 1807, 1811, 1818, 1835, 1842, 1874, 1884, 1887]
+      },
+      {
+        "path": "src/rbtree.c",
+        "bytes": 22710,
+        "sha256": "fdf766904a64425df4e807bb7747abe1aad00909a0225aa34b6d9e45cbb10dbe",
+        "relevant_lines": [778, 780, 784, 788, 790, 792, 797]
+      },
+      {
+        "path": "src/stack.c",
+        "bytes": 6321,
+        "sha256": "d9f62e11560d5c4d3ed5d6ffef433c1606c8da5748f91ae3b6f56cfcb5126a6a",
+        "relevant_lines": [57, 58, 63, 84, 88, 97, 178, 180, 188, 244, 271, 276]
+      },
+      {
+        "path": "src/ringserver.c",
+        "bytes": 94174,
+        "sha256": "b3c8f06cc0eb226e30a623465c04ab515ff84870ae5c48585ac7a3040e4a0682",
+        "relevant_lines": [84, 118, 1205, 1344, 1346, 1768, 1771]
+      },
+      {
+        "path": "src/ringserver.h",
+        "bytes": 3115,
+        "sha256": "752f0e0461e8afe825ddd7d4efb98a353e7e9d793cec476b31360c43af0f9646",
+        "relevant_lines": [33, 93]
+      },
+      {
+        "path": "libmseed/genutils.c",
+        "bytes": 49637,
+        "sha256": "b4e035d961005636e1598096a3358ceb960e3eb395d678b3484b6f23588ae447",
+        "relevant_lines": [724, 729, 738, 748, 759, 762, 768, 772]
+      },
+      {
+        "path": "mxml/README.md",
+        "bytes": 6435,
+        "sha256": "c5e897e9cfb2efac7904deeac9b2a09b774afe93fbd9142d2fa23cfec92fb363",
+        "relevant_lines": [1, 22, 195, 197]
+      },
+      {
+        "path": "mxml/mxml-node.c",
+        "bytes": 20609,
+        "sha256": "2765df1ee719d553118776c10f84e22ac7cc569bda13b0a101bf6746dc5aacb6",
+        "relevant_lines": [696, 698, 704, 710, 713]
+      },
+      {
+        "path": "mxml/mxml-file.c",
+        "bytes": 71373,
+        "sha256": "b8a602ab0c3f0b65a7022e1da6584ef44cda32f4833f72cf01e28c81a1371727",
+        "relevant_lines": [186, 194, 202, 215, 220, 227, 2756, 2787, 2829, 2838, 2862, 2871, 2884, 2898, 3018, 3045, 3076, 3088]
+      },
+      {
+        "path": "mxml/mxml-entity.c",
+        "bytes": 10106,
+        "sha256": "1c0fd7e0adc79dbb404f883a1a00b37a145f0687a327ad3d4b19977a346bef65",
+        "relevant_lines": [48, 54, 56, 58, 61, 64, 67]
+      }
+    ]
+  },
+  "producer_grammar": {
+    "serialization": "Mini-XML 3.1, XML declaration version 1.0 with encoding utf-8, wrapping disabled, no whitespace callback, final serializer newline removed",
+    "document_shape": "declaration followed by one seedlink root; zero or more station children; one or more empty stream children per station",
+    "root": {
+      "element": "seedlink",
+      "attributes_in_producer_order": ["software", "organization", "started"],
+      "software": "SeedLink v3.1 (2020.075 RingServer) :: SLPROTO:3.1 CAP EXTREPLY NSWILDCARD BATCH WS:13",
+      "organization": "configured serverid, default Ring Server",
+      "started": "UTC generated once from server start time as YYYY-MM-DD HH:MM:SS"
+    },
+    "station": {
+      "element": "station",
+      "attributes_in_producer_order": ["name", "network", "description", "begin_seq", "end_seq", "stream_check"],
+      "description": "network plus literal space Station",
+      "sequence": "canonical uppercase hexadecimal with minimum width six; positive ring packet identifiers",
+      "stream_check": "enabled",
+      "identity_components": "network and station are independently copied into ten-byte buffers with at most nine content bytes"
+    },
+    "stream": {
+      "element": "stream",
+      "empty_element": true,
+      "attributes_in_producer_order": ["location", "seedname", "type", "begin_time", "end_time"],
+      "type": "D",
+      "time": "UTC at whole-second precision as YYYY-MM-DD HH:MM:SS",
+      "identity_components": "location and channel are independently copied into ten-byte buffers with at most nine content bytes; location may be empty"
+    },
+    "ordering": "stations are emitted in ascending network then station byte order; streams are emitted in ascending full RingServer stream-id byte order, which reduces to ascending location then channel inside one unambiguous network-station group",
+    "escaping": "Mini-XML escapes ampersand, less-than, greater-than, and double-quote characters in attribute values",
+    "empty_inventory": "a successful response with no selected streams serializes the seedlink root as an empty element",
+    "error_boundary": "unsupported or mid-stream requests use ERR miniSEED channel identity; ADR-0021 rejects those records before XML parsing"
+  },
+  "selected_parser_dependency": {
+    "name": "quick-xml",
+    "version": "0.41.0",
+    "exact_version_required": true,
+    "repository": "https://github.com/tafia/quick-xml.git",
+    "tag": "v0.41.0",
+    "commit": "4deda08abeffdc188c269360229cf47e12a77a9f",
+    "registry": "https://crates.io/crates/quick-xml/0.41.0",
+    "crate_sha256": "e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f3473ec1",
+    "license": "MIT",
+    "license_file_sha256": "5b2c207dcf571267ebe0bbdd5bf321f561ddc22ff597e7b363e96f4539507a29",
+    "minimum_rust_version": "1.79",
+    "default_features": [],
+    "selected_features": [],
+    "direct_runtime_dependencies": ["memchr 2.8.3 already present in the workspace lockfile"],
+    "unsafe_policy": "the crate root forbids unsafe code and the reviewed Rust sources contain no unsafe block",
+    "security_relevance": "version 0.41.0 fixes quadratic duplicate-attribute checking; the selected Reader path also keeps dangling ampersands and unmatched end tags rejected and enables all available well-formedness checks",
+    "usage_boundary": "synchronous slice-backed pull events in xtask only; no Serde XML, DOM, namespaces, async feature, encoding feature, HTML entities, writer, or production crate coupling"
+  },
+  "accepted_profile": {
+    "decision": "ADR-0022",
+    "input_policy": "compose ADR-0020 outer framing and ADR-0021 exact text extraction; independently reject empty or greater-than-233472-byte XML slices",
+    "declaration_policy": "require one leading XML 1.0 declaration with exact utf-8 encoding and no standalone field",
+    "schema_policy": "accept only the exact seedlink/station/stream hierarchy and exact producer attribute sets and order; reject all text, comments, CDATA, DTD, processing instructions, general references outside attributes, namespaces, unknown nodes, and trailing content",
+    "identity_policy": "preserve decoded network, station, location, and channel components separately without case folding, trimming, separator joining, or canonical substitution; reject empty required or non-visible components and any component above nine bytes",
+    "time_policy": "parse producer UTC-without-designator values into a dedicated whole-second type; validate Gregorian dates; compare only like clock types; require stream begin not after stream end; make no age or latency calculation",
+    "sequence_policy": "parse only canonical positive uppercase hexadecimal strings of width six through sixteen; do not impose numeric begin/end ordering because RingServer packet identifiers roll over",
+    "duplicate_and_order_policy": "require strict producer order and reject duplicate station or stream identity tuples",
+    "allocation_policy": "stream events directly, cap the whole input, use checked counters and fallible project-owned vector/string reservations, and retain no XML tree or raw provider body",
+    "maximum_stations": 1024,
+    "maximum_streams": 2200,
+    "count_bound_basis": "both limits are above the maximum number of minimum-size exact-schema elements that can fit in the 233472-byte extracted-response bound",
+    "output_policy": "return typed server identity, UTC-second metadata, station identity/sequence metadata, and stream identity/time metadata only; no waveform, station coordinates, units, sample rate, response, channel admission, or scientific interpretation"
+  },
+  "rejected_options": [
+    "treating the XML as a universal or formally specified SeedLink 3 schema",
+    "hand-writing a general XML tokenizer or using string/regular-expression extraction",
+    "using Serde XML or a DOM and accepting unknown fields",
+    "accepting DTDs, custom entities, namespaces, comments, mixed content, unknown elements, or unknown attributes",
+    "placing an XML dependency in eew-domain, eew-capture, eew-core, eewd, or eewctl",
+    "parsing station coordinates, units, sample rates, response metadata, waveform samples, or scientific values",
+    "contacting the provider or registering an INFO command as part of this decision"
+  ],
+  "accepted_decision": "ADR-0022",
+  "implementation_scope": "offline exact-producer structural STREAMS XML reader in existing provider-audit tooling",
+  "implementation_required": true,
+  "live_info_registration_authorized": false,
+  "source_code_copied_or_linked": false,
+  "new_dependency_required": true,
+  "temporary_review": {
+    "directories_deleted": 44,
+    "files_deleted": 770,
+    "bytes_deleted": 34454407,
+    "paths": ["target/ringserver-xml-review-v2020.075", "target/ringserver-xml-hash-review"],
+    "deletion_verified": true
+  },
+  "limitations": [
+    "The exact greeting-to-tag match is strong implementation evidence but not authenticated deployment provenance.",
+    "The selected schema is producer- and version-specific and intentionally rejects other valid XML and SeedLink implementations.",
+    "The source can expose only RingServer's derived network, station, location, channel, sequence, and time fields; it is not StationXML and establishes no coordinates, units, response, epoch, or channel suitability.",
+    "The timestamp strings omit a UTC designator even though the reviewed producer generates them with UTC conversion; no clock quality, data age, or latency is established.",
+    "No provider INFO response, public access behavior, provider terms, station inventory, latency, continuity, or capture right was observed.",
+    "Hosted Linux sanitizer and cross-platform CI evidence remain unobserved."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}

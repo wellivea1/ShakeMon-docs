@@ -1,0 +1,80 @@
+{
+  "schema_version": "eew.provider-inventory-observation/1",
+  "protocol_version": "eew.provider-inventory-query-protocol/1",
+  "audit_id": "iteration-0-earthscope-iu-anmo-inventory-2026-08-12",
+  "evidence_class": "component_only",
+  "observation_mode": "live_provider_inventory_only",
+  "terms": {
+    "reviewed_at_utc_date": "2026-08-12",
+    "access_verdict": "permitted_with_conditions",
+    "local_retention_verdict": "structured_inventory_only",
+    "redistribution_verdict": "raw_provider_payload_not_authorized_for_repository",
+    "service_terms_url": "https://www.earthscope.org/terms-of-service/",
+    "service_documentation_url": "https://docs.earthscope.org/service/seedlink",
+    "network_access_url": "https://www.earthscope.org/gsn/",
+    "network_registry_url": "https://fdsn.org/networks/detail/IU/",
+    "citation_url": "https://www.earthscope.org/how-to-cite/",
+    "protocol_url": "https://docs.fdsn.org/projects/seedlink/en/v4.0-d0/protocol.html"
+  },
+  "provider": {
+    "name": "EarthScope SeedLink Export Service",
+    "host": "rtserve.earthscope.org",
+    "port": 18000,
+    "transport_security": "none_public_data_inventory_only",
+    "seedlink_protocol": "4.0",
+    "endpoint_ip_observed": "3.146.240.204"
+  },
+  "registered_query": {
+    "wire_command": "INFO STREAMS IU_ANMO *",
+    "station_pattern": "IU_ANMO",
+    "stream_pattern": "*",
+    "maximum_info_payload_bytes": 262144,
+    "maximum_info_requests": 1,
+    "maximum_successful_connections": 1,
+    "heartbeat_sent": false,
+    "retry_count": 0,
+    "timeout_seconds": 45
+  },
+  "started_at_utc": "2026-08-12T19:51:18.5198504Z",
+  "completed_at_utc": "2026-08-12T19:51:20.2770646Z",
+  "duration_monotonic_ns": 1757217900,
+  "hello": [
+    "SeedLink v4.0 (RingServer/4.5.5) :: SLPROTO:4.0 SLPROTO:3.1 CAP WS:13",
+    "EarthScope Ring Server"
+  ],
+  "inventory": {
+    "outcome": "no_station_match",
+    "info_received_at_utc": "2026-08-12T19:51:20.2768639Z",
+    "info_arrival_monotonic_ns": 1757077800,
+    "info_payload_length": 137,
+    "info_payload_sha256": "36b23ca7d70f2f10b61767212135d5ae3ebc2c428022824096fc32f7120da36c",
+    "software": "SeedLink v4.0 (RingServer/4.5.5) :: SLPROTO:4.0 SLPROTO:3.1 CAP WS:13",
+    "organization": "EarthScope Ring Server",
+    "station_count": 0,
+    "stream_count": 0,
+    "stations": []
+  },
+  "execution": {
+    "info_requests_sent": 1,
+    "station_commands_sent": 0,
+    "select_commands_sent": 0,
+    "data_requests_sent": 0,
+    "waveform_packets_requested": 0,
+    "retry_count": 0
+  },
+  "retention": {
+    "raw_info_payload_persisted": false,
+    "raw_waveform_payloads_requested": false,
+    "raw_waveform_payloads_persisted": false,
+    "credentials_used": false,
+    "structured_inventory_persisted": true
+  },
+  "qualification": {
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

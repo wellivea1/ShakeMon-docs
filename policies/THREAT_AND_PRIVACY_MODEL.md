@@ -1,0 +1,308 @@
+# R0/R1 threat and privacy model
+
+- Status: initial baseline
+- Date: 2026-08-12
+- Scope: authorized R0 offline research and prerequisites for a future internal
+  R1 live-capture/shadow decision
+- Related decisions: ADR-0001, ADR-0002, ADR-0003, ADR-0004
+- Related risks: R12, R13, R14, R15, R16, R17, R18
+
+This model describes implemented data flows and explicitly marked future R1
+boundaries. It does not authorize provider ingestion, public alerts, a closed
+pilot, central location collection, signing-key use, or automated action.
+
+## Security objectives
+
+In descending priority:
+
+1. preserve evidence integrity and make loss, corruption, staleness, and
+   uncertainty visible;
+2. prevent untrusted input from escaping bounded parsing, memory, queue, and disk
+   limits;
+3. prevent experimental output from being mistaken for an official or qualified
+   warning;
+4. keep provider data, credentials, local paths, user locations, and sensor
+   identities within their authorized retention and disclosure boundaries;
+5. retain deterministic provenance for code, configuration, schemas, models,
+   coefficients, inputs, and decisions;
+6. fail closed at unsupported versions, identities, clock states, release stages,
+   and trust boundaries.
+
+Availability is important but cannot outrank evidence integrity. A visibly
+degraded or stopped research process is safer than silent stale success.
+
+## Scope, actors, and assumptions
+
+### In scope now
+
+- the Rust workspace and dependency/build pipeline;
+- strict local configuration;
+- `eewctl`, `eewd`, the bounded in-process capture pipeline, and format-1 capture;
+- local capture directories and machine-readable diagnostic output;
+- the opt-in audit-only EarthScope SeedLink INFO probe;
+- internal planning/evidence records and the reviewed public-export boundary.
+
+### Modeled for R1 entry, but not implemented or authorized
+
+- a legally permitted provider transport session;
+- exact raw-record capture and a nonblocking forwarding tee;
+- station/provider health, clock quality, explicit loss accounting, and a
+  canonical semantic decision ledger;
+- internal shadow products visible only to research operators.
+
+### Out of scope until a later model revision
+
+- public distribution, external client trust stores, signing keys, CAP or other
+  adapters;
+- invited participants, central saved locations, analytics, community sensors,
+  or user notification telemetry;
+- scientific models, coefficients, GPU execution, model registries, and public
+  policy promotion;
+- protective automation and site controllers.
+
+Those items are not considered safe because they are omitted. Their release
+stages remain unauthorized.
+
+### Actors
+
+| Actor | Capability and trust assumption |
+|---|---|
+| Local research operator | May run commands and alter local configuration/files; trusted to operate R0, but mistakes and compromised accounts are modeled. |
+| Maintainer/reviewer | May merge code and dependency changes; trusted only through review, gates, provenance, and separation of approval where required. |
+| Provider/network operator | Supplies external bytes and metadata; not assumed uncompromised, authenticated, complete, timely, or independent. |
+| Network attacker | May observe, delay, drop, replay, reorder, or alter plaintext traffic and DNS results. |
+| Malicious/corrupt input author | May construct malformed envelopes, manifests, metadata, protocol frames, or future waveform records. |
+| Local unprivileged process | May race filesystem operations or read files allowed by operating-system permissions. |
+| Dependency/build compromise | May inject code through crates, tools, actions, artifacts, or maintainer environments. |
+| Curious or mistaken recipient | May misread synthetic/replay output as current official warning information. |
+
+The local administrator and kernel are outside the R0 trust boundary. A fully
+compromised administrator can replace binaries or evidence; signed release and
+remote attestation are future controls, not current claims.
+
+## Assets and sensitivity
+
+| Asset | Integrity need | Confidentiality/privacy | Availability need |
+|---|---|---|---|
+| Original transport bytes and session/receipt metadata | Critical for replay evidence | Provider terms may restrict retention/redistribution | High during authorized capture |
+| Capture chunks, manifests, and hashes | Critical; immutable after finalization | May contain restricted raw provider data | High for audit/replay |
+| Canonical decision ledger | Critical and append-only | May expose sensitive operational context | High once implemented |
+| Configuration and release-stage policy | Critical | Paths and future secret references can be sensitive | High |
+| Model/coefficient/schema artifacts | Critical | Usually low, but license/model terms vary | High once used |
+| Clocks, sequence state, and loss records | Critical | Low | High |
+| Internal audits, incidents, and negative results | High | May contain endpoint/IP/security detail and nonpublic review material | Medium |
+| Build dependencies and CI definitions | Critical | Low | High |
+| Credentials and signing keys | Critical | Secret | Critical when introduced |
+| Precise user or household-sensor location | High | Highly sensitive personal data | Not collected at R0/R1 |
+| Device identity and behavioral/alert telemetry | High | Personal/linkable | Not collected at R0/R1 |
+
+## Data flows and trust boundaries
+
+### Implemented R0 synthetic path
+
+```text
+committed synthetic bytes + manual clock
+    -> validated RawTransportRecord
+    -> bounded in-process channel
+    -> blocking-pool filesystem capture
+    -> temporary chunk + atomic no-clobber finalization
+    -> versioned manifest
+    -> read-back/hash/byte verification
+    -> local human or versioned JSON result
+```
+
+Trust boundaries are the CLI input/config boundary, async-to-blocking worker
+boundary, filesystem boundary, and stdout/stderr boundary. The payload is trusted
+synthetic evidence, but local manifests and chunks may later be corrupt or
+malicious and therefore must still fail verification.
+
+### Implemented provider-audit path
+
+```text
+explicit xtask command
+    -> DNS + plaintext TCP to registered EarthScope endpoint
+    -> bounded SeedLink 4 negotiation and one INFO packet
+    -> bounded framing + JSON validation
+    -> raw INFO bytes discarded
+    -> structured append-only audit observation
+```
+
+The network and provider are untrusted. This path is isolated in `xtask`, sends
+no data command, is unavailable to `eewd`, and is not reusable as a production
+adapter. The provider records the caller IP under its terms.
+
+### Proposed R1 path requiring a later activation decision
+
+```text
+provider transport (untrusted)
+    -> protocol framing/parser boundary
+    -> one authoritative receipt UTC + process-monotonic timestamp
+    -> exact immutable capture + explicit loss accounting
+    -> nonblocking bounded forward path
+    -> validation/normalization/ledger (future)
+    -> internal shadow diagnostics only
+```
+
+R1 must not allow persistence latency to block priority forwarding. It must not
+silently drop, replay, normalize, or reinterpret raw records. Capture and ledger
+stores must be distinct.
+
+## Threat register
+
+Severity describes plausible impact at the highest modeled stage, not evidence
+that exploitation has occurred.
+
+| ID | Threat | Severity | Implemented control | Required control or residual risk |
+|---|---|---|---|---|
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, and shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, and format-1 capture readers | Global SEC-001 remains open for future parsers, observed remote campaigns, longer campaigns, and parser-specific conformance before production provider bytes. |
+| TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
+| TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
+| TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
+| TM-05 | Provider/metadata compromise supplies wrong station coordinates, response, or units | critical | No scientific processing exists; unknown physical metadata is not admitted | Signed/authenticated metadata where available, epoch pinning, provenance, cross-checks, and physical consistency before science. |
+| TM-06 | Shared upstreams are mistaken for independent corroboration | critical | Canonical plans prohibit that claim | Region package must model provider/network/station/power/cable/clock dependencies before corroboration policy. |
+| TM-07 | Disk full, permission loss, partial write, path traversal, or tamper destroys evidence | high | Worktree path rejection, path traversal rejection, sync, temp files, no-clobber finalization, hashes, incomplete-write and storage-failure tests | Capacity alarms, retention policy, directory permissions, startup orphan handling, backup/restore drill, and platform filesystem validation remain. |
+| TM-08 | Symlink, hard-link, network filesystem, or non-atomic rename invalidates immutability assumptions | high | No replacement and same-directory rename on supported local filesystems; limitations documented | R1 must restrict supported storage, detect unsafe configurations where practical, and test each deployment filesystem. |
+| TM-09 | Capture persistence silently blocks or drops the priority path | critical | Existing bounded queue rejects full/closed states and drains accepted work | Current fixture waits for persistence by design. R1 needs a measured nonblocking tee, explicit loss records, priority policy, and overload tests. |
+| TM-10 | Clock rollback/drift fabricates latency or corrupts ordering | high | UTC and monotonic types are distinct; monotonic ordering tests exist | R1 requires clock-quality observation, offset/holdover alarms, injected clock faults, and exclusion/degraded rules. |
+| TM-11 | Configuration error enables a provider or unsafe path | high | Strict TOML, unknown-field rejection, provider enablement rejection, conservative defaults | Signed deployment bundles, least privilege, audit trail, and staged approval are required later. |
+| TM-12 | Credentials, raw payloads, or sensitive paths leak through source, logs, JSON, or reports | high | No credentials exist; payloads are not logged; capture/log/env ignores; examples are secret-free | Local diagnostic paths are sensitive when shared. Add secret scanning and structured redaction before credentials or public issue intake. |
+| TM-13 | Audit tooling is mistaken for or repurposed as production ingestion | high | Audit is isolated in `xtask`, opt-in, exact-command bounded, and cannot enter data phase in the inventory protocol | Keep it out of daemon/core dependencies; production adapter requires a separate ADR, parser gate, and provider rights. |
+| TM-14 | Provider endpoint, protocol, inventory, or terms drift silently | high | Immutable dated audit evidence and explicit negative result | Living provider inventory, announcement monitoring, compatibility tests, and reauthorization rules are required for R1. |
+| TM-15 | Compromised dependency, action, tool, or build injects behavior | critical | Lockfile, pinned toolchain, action revisions, minimal CI permissions, `cargo deny`, trusted registry policy, no unsafe code | SBOM, release provenance, reproducible-build comparison, secret scanning, signed artifacts, and key ownership remain. |
+| TM-16 | Internal records, provider evidence, or machine history leak through public publication | high | Export-ignore boundary, reviewed archive procedure, no publication authorization | Public history must be created from reviewed archive content, never by mirroring this worktree history. |
+| TM-17 | Synthetic/replay/experimental output is mistaken for current official warning | critical | No alert path; warnings are disclaimed; machine/human diagnostics now include `r0_offline_research` | Every future message/UI needs source, stage, creation/expiry, simulation state, and stale-state enforcement plus human-factors testing. |
+| TM-18 | Local process/account tampering changes evidence while appearing valid | high | Content hashes and no-clobber writes expose accidental changes | Hashes are not signatures. Least privilege, append-only storage, signed manifests, audit logging, and recovery drills are future controls. |
+| TM-19 | Queue, CPU, network, or disk flood creates silent stale operation | critical | Current queue/memory bounds and explicit errors | R1 needs rate/priority policy, queue/data-age metrics, provider isolation, disk alarms, and visible degraded/stale state. |
+| TM-20 | Future artifact/signing key compromise legitimizes poisoned config, model, or alerts | critical | No keys or signed artifacts exist, so no signing claim | Key IDs, offline roots, rotation/revocation, compromise playbook, two-person promotion, and client trust-store recovery precede external feeds. |
+| TM-21 | Future FFI violates memory-safety assumptions | high | Unsafe code is workspace-forbidden and no FFI crate exists | Any FFI requires a dedicated crate/ADR, safety invariants, fuzzing, sanitizer/conformance evidence, and narrow ownership boundary. |
+| TM-22 | Local doctor success is interpreted as scientific/security qualification | high | Doctor embeds false warning/scientific flags and explicit qualification text | Keep release-stage labeling and separate engineering, research, public-candidate, and security verdicts. |
+
+No critical threat is retired for R1 merely by this document. TM-01, TM-03,
+TM-04, TM-05, TM-07 through TM-10, TM-14, TM-15, TM-18, and TM-19 are R1 entry
+work.
+
+## Privacy model
+
+### R0/R1 data-minimization decision
+
+- No central user account, saved location, household location, device identifier,
+  behavioral analytics, notification receipt, or community-sensor submission is
+  collected.
+- Site-policy calculation is local when it is eventually implemented. Regional
+  feeds must not require continuous precise client location.
+- Diagnostics remain local and opt-in. They are not uploaded by the application.
+- Local capture paths can reveal usernames or directory structure. Human/JSON
+  diagnostic output containing paths must be treated as potentially identifying
+  when copied into reports or issues.
+- Provider station locations and network identifiers are provenance data, not
+  user locations, but their provider terms still govern retention and
+  redistribution.
+- The audit provider may record the caller IP. That disclosure follows the
+  operator's explicit command and the reviewed provider terms; the repository
+  does not retain the IP as a user profile.
+
+### Data-category policy
+
+| Category | R0/R1 collection | Storage/retention | Disclosure |
+|---|---|---|---|
+| Synthetic fixtures and results | allowed | Repository fixture and local temporary/capture directory | Public source export may include synthetic fixture only. |
+| Raw provider waveform/metadata | not authorized yet | None until rights and retention decision | Never commit; redistribution requires explicit evidence. |
+| Provider inventory observation | one registered structured result retained | Append-only internal evidence | Internal working repository; cite provider when used. |
+| Local configuration/path | local only | Operator-controlled file; no secrets in TOML | Redact paths before public reports when identifying. |
+| Logs and doctor output | local only | Operator-controlled, bounded retention to be defined for R1 | No automatic upload; redact sensitive path/endpoint context as needed. |
+| Precise user/saved location | prohibited centrally | None | None. Future R2 requires consent and local-first design. |
+| Community-sensor location/device ID | prohibited | None | None. Future use requires separate terms, consent, deletion, minimization, and abuse controls. |
+| Alert interaction/behavior telemetry | prohibited | None | None. Future diagnostics must be opt-in, purpose-limited, and retained briefly. |
+| Credentials/signing keys | absent | Future dedicated secret/key source only | Never logs, TOML, fixtures, reports, or source. |
+
+### Requirements before R2 or any external client pilot
+
+1. document controller/operator identity, purpose, jurisdiction, and contact;
+2. obtain informed participant consent and provide deletion/export procedures;
+3. use coarse regional subscription and local site filtering by default;
+4. define field-level collection, retention, access, encryption, backup, and
+   breach-notification rules;
+5. prohibit sale, advertising use, unrelated research reuse, and public exposure
+   of household sensors;
+6. expose diagnostics as opt-in with a preview and explicit retention period;
+7. complete privacy, security, accessibility, and human-factors review;
+8. exercise incident response and demonstrate that deletion propagates to
+   replicas and derived personal-data indexes where legally required.
+
+Hashing a precise location or stable device ID does not make it anonymous. Such
+values remain linkable and must be treated as personal data.
+
+## Release-stage entry controls
+
+### R0 controls required now
+
+- provider connectivity disabled by default;
+- release stage on every operator-facing command/report;
+- no raw payload logging or committed capture;
+- bounded queues, payloads, and parser allocations;
+- strict config and explicit typed errors;
+- current dependency/advisory/source checks;
+- append-only security/audit evidence and honest gate verdicts.
+
+### Additional controls before R1 activation
+
+- provider/network access, retention, attribution, and redistribution verdict;
+- first-region and supported-stream ADR;
+- SEC-001 fuzz and parser conformance evidence;
+- provider-specific transport/authentication decision;
+- exact receipt/session provenance, reconnect/resume, gap, duplicate, and loss
+  semantics;
+- nonblocking forwarding/persistence architecture with overload tests;
+- filesystem/capacity/retention profile and recovery drill;
+- clock-quality, data-age, queue-depth, capture-loss, and stale-state metrics;
+- canonical ledger boundary that cannot be contaminated by replay;
+- least-privilege runtime identity, log retention/redaction, incident template,
+  and named R1 operations owner;
+- accepted R1 activation ADR. No public call to action is permitted.
+
+### R2 and later
+
+ADR-0004 and the canonical release stages remain authoritative. Signed messages,
+privacy/consent, support, independent review, prospective evidence, legal review,
+key ownership, accessibility, and liability are additional gates; R5 remains a
+separate program.
+
+## Verification and incident handling
+
+Current evidence includes malformed/oversized protocol framing tests, property
+round trips, hash/corruption checks, incomplete/storage failures, duplicate and
+path traversal rejection, bounded channel closure/full behavior, deterministic
+manual clocks, strict config tests, warning-denied builds, dependency policy, and
+the synthetic end-to-end fixture.
+
+Security tests must preserve the exact malicious input when legally safe, or its
+hash and generator when raw retention is not permitted. An incident must record
+event time, receipt time, discovery time, affected candidate/configuration,
+evidence loss, exposure excluded from scorecards, containment, recovery, and
+whether a frozen lineage remains valid. Never repair immutable evidence in
+place; add a superseding record.
+
+## Residual risk and next evidence
+
+R12, R14, R15, R16, R17, and R18 remain open. R13 and location privacy exposure
+are reduced at R0 because no alert UI or central personal-data collection exists,
+but future feature implementation reopens those surfaces.
+
+ADR-0008's metadata-audit HTTPS/TLS boundary, bounded framing, local adversarial
+TLS tests, explicit dependency/trust-root decision, and pinned local HTTP-parser
+sanitizer campaign are implemented. The next security evidence is the exact
+registered source recheck and one-shot metadata result.
+Provider bytes remain outside the production capture path while global SEC-001,
+rights, region selection, production transport review, and activation are open.
+
+## Provenance
+
+- [`../decisions/0001-groundwork-repository-architecture.md`](../decisions/0001-groundwork-repository-architecture.md)
+- [`../decisions/0002-iteration-0-provider-audit-boundary.md`](../decisions/0002-iteration-0-provider-audit-boundary.md)
+- [`../decisions/0003-internal-records-and-public-export-boundary.md`](../decisions/0003-internal-records-and-public-export-boundary.md)
+- [`../decisions/0004-initial-users-operator-and-release-boundary.md`](../decisions/0004-initial-users-operator-and-release-boundary.md)
+- [`../planning/01-direction-and-architecture.md`](../planning/01-direction-and-architecture.md)
+- [`../planning/03-iterative-build-plan.md`](../planning/03-iterative-build-plan.md)
+- [`../planning/05-licensing-and-governance.md`](../planning/05-licensing-and-governance.md)
+- [`../planning/06-risks-and-open-questions.md`](../planning/06-risks-and-open-questions.md)
+- [`SECURITY.md`](SECURITY.md)

@@ -1,0 +1,189 @@
+{
+  "schema_version": "eew.fdsn-station-text-compatibility-implementation/1",
+  "report_id": "fdsn-station-text-compatibility-implementation-2026-08-13",
+  "recorded_at_utc": "2026-08-13T07:14:17.9173546Z",
+  "release_stage": "r0_offline_research",
+  "decision": "ADR-0013",
+  "implementation_commit": "897ac518fe345b3320d876f6897fe5b6604deca4",
+  "scope": "shared bounded FDSN station channel-text parser and deterministic synthetic evidence",
+  "evidence_classes": [
+    "official_standard_derived_synthetic_fixture",
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "access_boundary": {
+    "network_access": false,
+    "provider_access": false,
+    "provider_endpoint_access": false,
+    "waveform_access": false,
+    "credentials_used": false,
+    "provider_derived_data": false,
+    "raw_provider_data_retained": false
+  },
+  "implementation": {
+    "shared_source": "xtask/src/provider_audit/inventory_compare/parser.rs",
+    "new_dependency": false,
+    "lockfile_changed": false,
+    "accepted_time_forms": [
+      "YYYY-MM-DD",
+      "YYYY-MM-DDTHH:MM:SS",
+      "YYYY-MM-DDTHH:MM:SS with one through six fractional digits",
+      "legacy project-authored whole-second or fractional form with terminal uppercase Z"
+    ],
+    "rejected_time_forms": [
+      "numeric UTC offsets",
+      "terminal lowercase z",
+      "leading or trailing whitespace",
+      "missing seconds",
+      "comma fractions",
+      "more than six fractional digits",
+      "invalid calendar or time fields",
+      "leap-second spelling"
+    ],
+    "time_semantics": "suffix-free values are UTC; date-only means midnight UTC; original input strings are preserved; comparisons use parsed UTC instants",
+    "duplicate_policy": "source identity plus semantically equal parsed epoch is a duplicate even when accepted timestamp lexemes differ",
+    "overlap_policy": "reference interval overlap is inclusive at both endpoints",
+    "header_policy": "accept exactly ScaleFreq or ScaleFrequency channel headers; require exactly one recognized header",
+    "comment_policy": "ignore bounded non-header hash-prefixed comments without retaining comment text",
+    "historical_compatibility": "version 1 through 3 registrations, results, readers, and project-authored uppercase-Z fixtures remain unchanged and readable",
+    "successor_constraint": "any provider-facing successor must use a new versioned registration and suffix-free whole-second query times"
+  },
+  "standards_derived_fixture": {
+    "path": "tests/fixtures/inventory-compare/fdsn-station-text-forms.txt",
+    "bytes": 1066,
+    "sha256": "86f34b73ee8d1d615098831923cc6bc078b5008a5fb84cc239bac596ddd3e1b1",
+    "project_authored_synthetic": true,
+    "provider_derived": false
+  },
+  "reviewed_fuzz_corpus": {
+    "directory": "fuzz/corpus/inventory_text",
+    "files": 19,
+    "bytes": 3531,
+    "sha256_over_names_and_bytes": "9a056ea1571a1f1e0bca71eb639182d6dd35cbd0fadf7b67dc8a1b2ed3f684eb",
+    "new_seed_names": [
+      "duplicate-time-alias",
+      "invalid-time-offset",
+      "valid-comments-formal-header",
+      "valid-fdsn-time-forms"
+    ],
+    "provider_derived_data": false
+  },
+  "stable_fuzz_smoke": {
+    "command": "cargo xtask fuzz smoke",
+    "outcome": "pass",
+    "inventory_text_cases": 4741,
+    "all_target_files": 59,
+    "all_target_bytes": 12343,
+    "all_target_cases": 14181,
+    "all_target_corpus_set_sha256": "8f8ed8ba2b12be726b5e6deaf8a7cc9272e974cc20ea78c7956766b01929e50c",
+    "network_access": false,
+    "sanitizer_instrumented": false
+  },
+  "platform": {
+    "operating_system": "windows",
+    "architecture": "x86_64",
+    "rust_stable": "1.97.0 (2d8144b78 2026-07-07)",
+    "rust_nightly": "1.99.0-nightly (12c36e253 2026-08-10)",
+    "nightly_selector": "nightly-2026-08-11",
+    "llvm_nightly": "23.1.0",
+    "cargo_fuzz": "0.13.2",
+    "libfuzzer_sys": "0.4.13",
+    "fuzz_lock_sha256": "a109af93bc405de58d97684a1f03dc625eed04b50866c3d461748336773d1895",
+    "sanitizer_runtime": "MSVC AddressSanitizer runtime from Visual Studio 18 Community"
+  },
+  "sanitizer_campaign": {
+    "build_command": "cargo +nightly-2026-08-11 fuzz build inventory_text",
+    "build_outcome": "pass",
+    "run_command": "cargo +nightly-2026-08-11 fuzz run inventory_text target/fdsn-asan-897ac51/corpus -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024 -artifact_prefix=target/fdsn-asan-897ac51/artifacts/",
+    "run_outcome": "pass",
+    "runs": 100000,
+    "seed": 417127390,
+    "elapsed_seconds": 3,
+    "final_coverage_edges": 734,
+    "final_features": 1656,
+    "maximum_rss_mib": 197,
+    "failure_artifacts": 0,
+    "initial_reviewed_files_on_disk": 19,
+    "initial_reviewed_bytes_on_disk": 3531,
+    "libfuzzer_initial_files_reported": 18,
+    "libfuzzer_final_internal_inputs_reported": 380,
+    "libfuzzer_final_internal_bytes_reported_approximately": 48128,
+    "post_run_files_on_disk": 397,
+    "post_run_bytes_on_disk": 49504,
+    "accounting_note": "libFuzzer's displayed initial and final corpus counts differ from the pre-run and post-run filesystem counts; the cause was not established, so neither count is substituted for the other",
+    "disposable_directory": "target/fdsn-asan-897ac51",
+    "disposable_files_removed": 397,
+    "disposable_bytes_removed": 49504,
+    "disposable_directory_removal_verified": true,
+    "reviewed_corpus_after_campaign_files": 19,
+    "reviewed_corpus_after_campaign_bytes": 3531,
+    "reviewed_corpus_after_campaign_sha256": "9a056ea1571a1f1e0bca71eb639182d6dd35cbd0fadf7b67dc8a1b2ed3f684eb"
+  },
+  "quality_gates": [
+    {
+      "command": "focused station-text parser unit and property tests",
+      "outcome": "pass",
+      "details": "20 of 20 tests passed"
+    },
+    {
+      "command": "cargo test -p xtask",
+      "outcome": "pass",
+      "details": "99 of 99 tests passed"
+    },
+    {
+      "command": "cargo nextest run --workspace --all-features --profile ci --status-level none --final-status-level fail",
+      "outcome": "pass",
+      "details": "138 of 138 tests passed with zero skipped"
+    },
+    {
+      "command": "cargo xtask ci",
+      "outcome": "pass",
+      "details": "exact clean implementation commit passed root and fuzz formatting/check, warning-denied Clippy, 138 nextest tests, doctest, warning-denied Rustdoc, both dependency-policy graphs, five-target stable fuzz smoke, spelling, explicit workflow lint, and TOML validation"
+    },
+    {
+      "command": "cargo +nightly-2026-08-11 fuzz build inventory_text",
+      "outcome": "pass",
+      "details": "the exact clean implementation commit built the AddressSanitizer-instrumented target"
+    },
+    {
+      "command": "cargo +nightly-2026-08-11 fuzz run inventory_text target/fdsn-asan-897ac51/corpus -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024 -artifact_prefix=target/fdsn-asan-897ac51/artifacts/",
+      "outcome": "pass",
+      "details": "100000 executions completed with no crash, hang, timeout, or failure artifact reported"
+    }
+  ],
+  "observed_corrections": [
+    {
+      "condition": "the first working-tree aggregate stopped during the fuzz-package check because a new private wrapper was unused under warning-denied dead-code lint",
+      "classification": "pre_checkpoint_compile_failure",
+      "resolution": "the wrapper was removed and the parser returned the typed validated epoch directly; focused tests, the exact clean aggregate, and the sanitizer campaign then passed",
+      "provider_request_occurred": false
+    }
+  ],
+  "not_run": [
+    {
+      "check": "hosted Linux sanitizer campaign and Linux, Windows, and macOS CI matrix",
+      "outcome": "not_run",
+      "reason": "the workflow is committed and locally linted, but this checkout has no configured remote and no hosted result was observed"
+    },
+    {
+      "check": "live provider successor, waveform, scientific, latency, availability, and public-candidate gates",
+      "outcome": "not_run",
+      "reason": "outside this offline parser implementation checkpoint; no successor was registered or executed"
+    }
+  ],
+  "qualification": {
+    "adr_0013_local_implementation": "complete",
+    "global_sec_001": "partial",
+    "successor_provider_observation_authorized": false,
+    "provider_qualified": false,
+    "region_selected": false,
+    "provider_permission_established": false,
+    "capture_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "register and preflight a version-4-or-later one-shot metadata-only successor using suffix-free FDSN query times, a fresh source review, new immutable paths and hashes, and the existing no-retention and no-retry safeguards before any provider access"
+}

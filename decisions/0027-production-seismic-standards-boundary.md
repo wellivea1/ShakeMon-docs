@@ -1,0 +1,208 @@
+# ADR-0027 - Bounded production boundary for SeedLink, miniSEED, and StationXML
+
+- Status: accepted
+- Date: 2026-08-13
+- Decision owners: project maintainer
+- Related iteration/gates/risks: Phase C / Iterations 0.5 and 2; DP-1,
+  DP-2, DP-5, DP-8, DP-9, DP-13; SC-AD-01, SC-AD-02, SC-AD-12,
+  SC-AD-14, SC-CR-01, SC-RS-03, SC-RS-10; SEC-001
+- Supersedes: none; ADR-0020's strict de facto SeedLink 3 outer-frame
+  profile remains compatible and its audit-only implementation remains immutable
+
+## Context
+
+ADR-0026 selects direct EPOS-France SeedLink 3.1 as the initial development
+stream and authenticated EarthScope SeedLink 4 as the cross-provider
+conformance path. Production acquisition must preserve the complete received
+frame before semantic transformation, enforce wire-derived bounds before
+allocation, support miniSEED 2 and 3, join exact StationXML epochs, and work on
+Linux, Windows, and macOS.
+
+The current official EarthScope releases reviewed on 2026-08-14 UTC are
+`libslink` 4.3.0 (published 2026-08-12) and `libmseed` 3.5.4 (published
+2026-08-06). They are mature operational C implementations and remain the
+standards/differential references. Directly embedding them would introduce a
+large C/FFI/build boundary into a workspace that currently forbids unsafe code.
+
+The maintained Rust candidates are recent rather than mature:
+
+| Package | Version / packaged source | Review result |
+|---|---|---|
+| `seedlink-rs-protocol` | 0.4.0 / `16f1f0f04e6da0b6fed7029618f665c4fe127a2b` | Apache-2.0, pure Rust, useful v3/v4 command and frame types. Its v4 parser is called only after project bounds. |
+| `seedlink-rs-client` | 0.4.0 / same repository | Not selected: it copies only decoded payload fields, discards exact wire headers, is TCP-only, and allocates a v4 payload directly from an untrusted `u32`. |
+| `miniseed-rs` | 0.2.1 / `d83caecdba9280d5d4d6bf4cd1097f22f12d9cdc` | Apache-2.0, pure Rust, miniSEED 2/3, Steim 1/2 and v3 CRC support. Direct untrusted use is rejected because malformed v2 offsets/blockette loops and arithmetic can panic or stall. |
+| `stationxml-rs` | 0.2.4 / `0b063495e469a249493bfc9681a90bc3bf3fa967` | Apache-2.0, pure Rust, useful StationXML 1.2 inventory/response model. Direct authoritative use is rejected because it has no caller bounds/schema validation and accepts timezone-free dates as UTC. |
+| `mseed` / `libmseed-sys` | 0.7.1 / bundled libmseed 3.1.3 | Not selected for production: the safe wrapper is inactive since 2024, bundles a materially older C release, and introduces a broad unsafe/build boundary. |
+
+The FDSN SeedLink 4 specification defines the variable frame header, 64-bit
+station-level sequence semantics, TLS port 18500, explicit v4 negotiation, and
+states that a sequence discontinuity does not by itself prove packet loss. It
+also states that no formal specification exists for SeedLink 3. The accepted
+v3 wire profile therefore remains the strict de facto `SL` plus six hexadecimal
+digits plus 512 payload bytes used by current `libslink`/RingServer behavior.
+
+FDSN miniSEED 3 revision 3.0-d2 requires exact checked record lengths, CRC-32C,
+ASCII Source Identifiers, extensible encodings/extra headers, and a signed
+sample-rate/period field. StationXML 1.2 defines the metadata/response document
+and recommends explicit `Z` UTC dates. Unknown future encodings must be
+capturable and diagnosable even when they cannot be decoded.
+
+## Decision drivers
+
+- Scientific effect: preserve identity, timing quality, sample rate, response
+  epoch, units, and decoder provenance before any waveform normalization.
+- Critical-path latency: parse bounded records in-process without blocking the
+  network reader on scientific work or waiting indefinitely for missing bytes.
+- Reliability/failure containment: allocation bounds precede dependency calls;
+  malformed frames, unsupported formats, parser panics, queue pressure, and
+  metadata ambiguity are typed events rather than silent drops.
+- Determinism/replay: capture exact full SeedLink frames and exact metadata
+  snapshot bytes/hashes before producing canonical observations.
+- Licensing/data/patent/FTO: project code remains GPL-3.0-only; selected Rust
+  dependencies are separately Apache-2.0 or MIT/Apache-2.0; provider data and
+  FDSN specifications retain separate terms.
+- Security/privacy: authenticated TLS uses Rustls plus platform verification;
+  plaintext is an explicit endpoint property with no credential support and no
+  fallback from TLS.
+- Operational cost and staffing: keep the unsafe boundary empty while the Rust
+  path is experimentally hardened; retain official tools as differential
+  oracles instead of shipping external executables.
+- Migration/compatibility: version raw envelopes, metadata snapshots, semantic
+  observations, and decoder identity; never rewrite released capture.
+
+## Options considered
+
+### Embed current official `libslink` and `libmseed`
+
+Deferred, not rejected permanently. This offers the strongest operational
+heritage but requires vendoring/building C, a reviewed unsafe FFI crate,
+cross-platform ABI and allocator ownership tests, notices, and a larger security
+patch surface. It remains the rollback option if the bounded Rust implementation
+cannot meet fuzz, differential, or performance gates.
+
+### Use the Rust clients/parsers directly
+
+Rejected. The client loses the exact SeedLink header and permits untrusted
+length-driven allocation. The miniSEED parser contains malformed-input panic and
+loop paths, while the StationXML reader silently interprets timezone-free dates.
+These are incompatible with exact capture, fail-closed timing, and parser-boundary
+requirements.
+
+### Implement every standard from scratch
+
+Rejected. SeedLink framing is intentionally small enough for a project-owned
+reader, but independently recreating all miniSEED encodings, CRC behavior, and
+StationXML response structures would add scientific and interoperability risk.
+
+### Use selected Rust models behind project-owned admission boundaries
+
+Selected. The project owns exact transport framing, bounds, identity and time
+validation, panic containment, semantic cross-checks, metadata admission, and
+versioned output. Dependency decoders run only after these checks.
+
+## Decision
+
+Create an `eew-ingest` crate with no unsafe code and these layers:
+
+1. A project-owned exact SeedLink frame reader performs counted, deadline-
+   bounded reads. It accepts only the explicit v3 or v4 session protocol,
+   validates signatures and checked lengths before allocation, caps complete
+   frames, and returns the entire byte sequence plus parsed header fields.
+2. `seedlink-rs-protocol` 0.4.0 may validate an already complete bounded frame
+   and provide protocol enums/command rendering. The high-level client is not
+   used. Exact bytes remain authoritative.
+3. A strict miniSEED preflight validates format agreement, exact record length,
+   offsets/blockette traversal, timestamp ranges, sample-rate semantics, sample
+   allocation bounds, ASCII identity, v3 extra-header JSON limits, and v3 CRC
+   eligibility before calling `miniseed-rs` 0.2.1. The dependency call is panic-
+   contained and its decoded fields must match the preflight. Unknown encodings
+   remain exactly captured but are not admitted to waveform processing.
+4. StationXML input is byte-capped and rejects document types/entities,
+   unsupported root/schema/namespace, timezone-free epoch values, excessive
+   counts, invalid numeric geometry/rates/sensitivity, duplicate/overlapping
+   channel epochs, and broken response-unit chains around
+   `stationxml-rs` 0.2.4. Exact snapshot bytes, source URL, retrieval/session
+   provenance, content hash, and parser version remain separate from the
+   normalized epoch index.
+5. Tokio transport uses `tokio-rustls` 0.26.4, Rustls 0.23.42, and
+   `rustls-platform-verifier` 0.7.0 for TLS. Hostname verification, SNI, TLS
+   1.2/1.3, and no early data/client authentication are mandatory. TLS failure
+   never falls back to plaintext. The EPOS-France plaintext profile is explicit,
+   credential-free, and visibly degraded.
+6. Sequence state is per provider endpoint and station. `first`, `contiguous`,
+   `discontinuity`, `duplicate`, `reordered`, and legacy-v3 wrap outcomes are
+   explicit. A discontinuity is never automatically labeled packet loss.
+7. Exact capture precedes downstream forwarding. Backpressure stops reading or
+   reconnects according to configured bounds; it cannot discard accepted bytes
+   silently. Unsupported or malformed complete frames produce a quarantined
+   exact-capture identity plus a typed admission event.
+
+The official `slinktool`/`libslink` 4.3.0 and `libmseed` 3.5.4 remain version-
+pinned development oracles. Their output cannot silently replace production
+results, and a differential mismatch is a gate failure requiring retained
+reproduction bytes where provider terms permit.
+
+## Consequences
+
+### Positive
+
+- Exact wire evidence survives dependency parsing and future decoder changes.
+- The initial implementation remains pure Rust and cross-platform.
+- Known third-party malformed-input weaknesses are isolated behind explicit
+  bounds and panic containment rather than ignored.
+- SeedLink 3 plaintext and SeedLink 4 authenticated security states cannot be
+  conflated.
+
+### Negative
+
+- The project owns more framing, validation, fuzzing, and differential tests.
+- Recent Rust dependencies are not sufficient evidence of production maturity.
+- Panic containment reports a dependency defect but cannot make a defective
+  decoded record scientifically usable.
+- StationXML validation and metadata snapshot management add memory/storage cost.
+
+### Unknown/residual risk
+
+- The Rust decoders may contain malformed or valid-record incompatibilities not
+  found by preflight, fuzzing, or current reference vectors.
+- Legacy SeedLink 3 producer behavior can diverge because no formal v3 standard
+  exists.
+- Platform trust-store and revocation behavior remain OS-dependent.
+- Official implementations may change; upgrades require a new exact source
+  review and renewed differential evidence.
+
+## Validation and rollback
+
+- Engineering gates: fragmentation/EOF/stall/oversize tests for v3/v4; exact-
+  byte round trips; all header/length/sequence boundary values; miniSEED 2/3
+  reference and malformed corpus; parser panic containment; StationXML root,
+  time, epoch, unit, count, and overlap faults; generated-CA TLS and hostname
+  failures; backpressure/reconnect/resume tests; stable fuzz targets; supported-
+  OS CI and sanitizers.
+- Differential gate: compare admitted miniSEED identity, timing, sample count,
+  sample values, and quality fields against exact `libmseed` 3.5.4 on the
+  registered corpus before scientific use. Report pass/fail by encoding and
+  format; sparse formats remain insufficient.
+- Success criterion: every complete consumed frame is exactly reconstructable;
+  no wire length bypasses allocation bounds; admitted waveform and metadata
+  identity/time/units are unambiguous; all failure/drop/reconnect states are
+  observable and replayable.
+- Failure/rollback trigger: silent byte loss, unbounded allocation/stall,
+  identity or epoch ambiguity, uncaught parser crash, TLS downgrade, or a
+  differential mismatch affecting admitted data. Disable the affected format or
+  provider profile; preserve raw readers; then migrate the narrow decoder layer
+  to current official `libmseed`/`libslink` behind a reviewed FFI boundary.
+- Compatibility plan: preserve readers for every released raw frame, metadata
+  snapshot, and observation schema. New dependency/source versions create a new
+  decoder provenance version and rerun the gates.
+
+## Provenance
+
+- FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`
+- FDSN SeedLink source: `https://github.com/FDSN/SeedLink`
+- FDSN miniSEED 3 revision 3.0-d2: `https://docs.fdsn.org/projects/miniseed3/`
+- FDSN miniSEED source: `https://github.com/FDSN/miniSEED3`
+- FDSN StationXML 1.2: `https://docs.fdsn.org/projects/stationxml/en/latest/`
+- EarthScope `libslink` 4.3.0 and `libmseed` 3.5.4 release/source repositories
+- Crates and packaged source commits listed above, reviewed from the exact local
+  crates.io packages on 2026-08-14 UTC

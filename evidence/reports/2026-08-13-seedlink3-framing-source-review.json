@@ -1,0 +1,183 @@
+{
+  "schema_version": "eew.seedlink3-framing-source-review/1",
+  "review_id": "seedlink3-framing-source-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T12:18:27.8735659Z",
+  "evidence_class": "official_source_and_implementation_review",
+  "scope": "offline SeedLink 3 INFO outer-framing facts only",
+  "repository_checkpoint": "562b6e553d52545691068a902276295e58d4cb11",
+  "official_source_network_access": true,
+  "provider_access": false,
+  "provider_endpoint_access": false,
+  "info_command_sent": false,
+  "waveform_access": false,
+  "credentials_used": false,
+  "provider_bytes_received": false,
+  "raw_provider_data_retained": false,
+  "formal_seedlink3_specification_available": false,
+  "formal_specification_discrepancy": "FDSN SeedLink 4 states that no formal specification exists for earlier SeedLink versions; ADR-0019's literal prerequisite cannot be satisfied.",
+  "sources": [
+    {
+      "publisher": "International Federation of Digital Seismograph Networks",
+      "repository": "https://github.com/FDSN/SeedLink.git",
+      "tag": "v4.0-d0",
+      "commit": "b81f22cafa759398e8a0c03eb4deb40f3751990c",
+      "license": "CC0-1.0",
+      "license_file": {
+        "bytes": 7169,
+        "sha256": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328"
+      },
+      "reviewed_files": [
+        {
+          "path": "protocol.rst",
+          "bytes": 29426,
+          "sha256": "d94ea7fae269d344fb43592ee2510f4469f5381b237ae7fac570926965793aef",
+          "relevant_lines": [14, 41, 484, 496]
+        },
+        {
+          "path": "versions.rst",
+          "bytes": 1255,
+          "sha256": "93b4fff8ff265b0b68dc35482c77028389cb1d937bd9aac641e5c8b4b0f1aa2b",
+          "relevant_lines": [24, 52]
+        }
+      ],
+      "findings": [
+        "The document is normative only for SeedLink 4 and says earlier versions have no formal specification.",
+        "Version 4 changed packet headers, introduced variable-length packets, and changed INFO from XML to JSON.",
+        "The repository history records INFO before version 3."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/libslink.git",
+      "tag": "v2.7.1",
+      "commit": "75f3eae9c4da80b4c4128d137006e11bdfe82f83",
+      "license": "Apache-2.0",
+      "license_file": {
+        "bytes": 11558,
+        "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+      },
+      "reviewed_files": [
+        {
+          "path": "libslink.h",
+          "bytes": 19468,
+          "sha256": "ff79dedfaabf5c79256f548a9e07407a9467e227bfa79227e7d19a6323ff93e9",
+          "relevant_lines": [179, 180, 181, 183, 187, 204, 205, 206, 207]
+        },
+        {
+          "path": "slutils.c",
+          "bytes": 43614,
+          "sha256": "adcf9c7503490adba2cd7c4812092a5796496531e16c62f7a37c8c40d60b6945",
+          "relevant_lines": [233, 237, 642, 646, 1267, 1270, 1271, 1273]
+        }
+      ],
+      "findings": [
+        "Legacy INFO uses an eight-byte SeedLink header with a six-byte SLINFO signature.",
+        "A star in the final header byte marks continuation; the implementation treats any other byte as termination.",
+        "INFO records are miniSEED log records containing XML; the default miniSEED record size is 512 bytes."
+      ]
+    },
+    {
+      "publisher": "EarthScope Consortium",
+      "repository": "https://github.com/EarthScope/libslink.git",
+      "tag": "v4.3.0",
+      "commit": "ffd13678b250e062ba1e6f8fbd3b5c8dec16ffc5",
+      "license": "Apache-2.0",
+      "license_file": {
+        "bytes": 11558,
+        "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+      },
+      "reviewed_files": [
+        {
+          "path": "libslink.h",
+          "bytes": 23134,
+          "sha256": "1b88b4c1661136d2204fda6c40e83a6d24c748005fc7b9479b7da223047fa767",
+          "relevant_lines": [205, 206, 209, 234, 235]
+        },
+        {
+          "path": "slutils.c",
+          "bytes": 81080,
+          "sha256": "bba16c6b588e8d46569dad433b0a1d32c926145129a3400d42dee44ff5b2fe10",
+          "relevant_lines": [604, 606, 607, 612]
+        },
+        {
+          "path": "tests/test_internals.c",
+          "bytes": 24890,
+          "sha256": "da51cc348fbe09f9bc830aacbb7010a75b3f74119911e3441815e0a0b70e1754",
+          "relevant_lines": [364, 365, 366, 372]
+        },
+        {
+          "path": "tests/fuzz/fuzz_detect.c",
+          "bytes": 7969,
+          "sha256": "d9f37ba05b2100c66ce85c77542b88442ed83d694a998b4a8c41764185c3b572",
+          "relevant_lines": [49, 50, 51, 52]
+        }
+      ],
+      "findings": [
+        "The modern implementation still distinguishes the eight-byte version-3 header from the 17-byte version-4 header.",
+        "Its version-3 INFO parser recognizes SLINFO and star continuation.",
+        "Its tests construct byte 6 as an ASCII-space filler and byte 7 as star for continuation or ASCII space for termination."
+      ]
+    }
+  ],
+  "contextual_source": {
+    "publisher": "GEMPA GmbH",
+    "title": "SeisComP 4.9.3 seedlink documentation",
+    "url": "https://docs.gempa.de/seiscomp/4.9.3/apps/seedlink.html",
+    "immutable_content_hash_available": false,
+    "content_retained": false,
+    "use": "Contextual corroboration only: eight-byte header plus default 512-byte miniSEED record and INFO XML in miniSEED log records; the page warns other sizes require rebuilding the server."
+  },
+  "cross_source_findings": {
+    "agreed_header_bytes": 8,
+    "agreed_info_signature_ascii": "SLINFO",
+    "agreed_continuation_marker_ascii": "*",
+    "strict_final_marker_ascii": " ",
+    "strict_filler_ascii": " ",
+    "selected_default_record_bytes": 512,
+    "selected_wire_frame_bytes": 520,
+    "selected_maximum_frames": 512,
+    "selected_maximum_record_bytes": 262144,
+    "selected_maximum_wire_bytes": 266240,
+    "record_contents": "opaque; miniSEED and XML are not parsed in this milestone",
+    "normative_status": "de_facto_profile_not_formal_seedlink3_specification"
+  },
+  "accepted_decision": "ADR-0020",
+  "implementation_scope": "offline strict outer-framing parser only",
+  "implementation_required": true,
+  "live_info_registration_authorized": false,
+  "source_code_copied_or_linked": false,
+  "new_dependency_required": false,
+  "temporary_review": {
+    "directories_deleted": 3,
+    "files_deleted": 511,
+    "bytes_deleted": 12039808,
+    "paths": [
+      "target/reference-fdsn-seedlink-v4.0-d0",
+      "target/reference-libslink-v2.7.1",
+      "target/reference-libslink-v4.3.0"
+    ],
+    "deletion_verified": true
+  },
+  "limitations": [
+    "No normative SeedLink 3 specification exists in the reviewed FDSN record.",
+    "The strict 512-byte profile may reject legacy servers compiled for another record size.",
+    "No provider response, INFO compatibility, miniSEED validity, or XML grammar was observed.",
+    "The plaintext provider remains unauthenticated and provider terms remain unresolved."
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_established": false,
+    "raw_capture_authorized": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  }
+}
+

@@ -1,0 +1,204 @@
+# Benchmark, Regression, Prospective, and Incident Reports
+
+Use:
+
+- [`../../templates/BENCHMARK_REPORT_TEMPLATE.md`](../../templates/BENCHMARK_REPORT_TEMPLATE.md)
+- [`../../templates/INCIDENT_REPORT_TEMPLATE.md`](../../templates/INCIDENT_REPORT_TEMPLATE.md)
+
+Machine-readable gate results should live beside or be linked from the human-readable report. Never replace a prior report in place.
+
+Current groundwork evidence:
+
+- [`2026-08-12-groundwork-capture-evidence.md`](2026-08-12-groundwork-capture-evidence.md)
+- [`2026-08-12-groundwork-capture-evidence.json`](2026-08-12-groundwork-capture-evidence.json)
+
+Current Iteration 0 provider-audit evidence:
+
+- [`2026-08-12-earthscope-provider-audit-attempt.md`](2026-08-12-earthscope-provider-audit-attempt.md)
+- [`2026-08-12-earthscope-provider-audit-attempt.json`](2026-08-12-earthscope-provider-audit-attempt.json)
+- [`2026-08-12-earthscope-provider-inventory-observation.md`](2026-08-12-earthscope-provider-inventory-observation.md)
+- [`2026-08-12-earthscope-provider-inventory-observation.json`](2026-08-12-earthscope-provider-inventory-observation.json)
+
+Current Iteration 0 provenance evidence:
+
+- [`2026-08-12-provenance-inventory.md`](2026-08-12-provenance-inventory.md)
+- [`2026-08-12-provenance-inventory.json`](2026-08-12-provenance-inventory.json)
+- [`2026-08-13-https-transport-provenance.json`](2026-08-13-https-transport-provenance.json),
+  the superseding 195-record lock/dependency observation for ADR-0008
+- [`2026-08-13-gplv3-provenance.json`](2026-08-13-gplv3-provenance.json),
+  the immutable pre-compatibility GPL checkpoint observation
+- [`2026-08-13-gplv3-provenance-v2.json`](2026-08-13-gplv3-provenance-v2.json),
+  the superseding 196-record GPL-3.0-only project/dependency observation after
+  ADR-0011 restored consumed-lineage compatibility
+- [`2026-08-13-gplv3-adoption.md`](2026-08-13-gplv3-adoption.md),
+  the human-readable licensing, history, compatibility, and gate report
+- [`2026-08-13-public-export-self-containment.md`](2026-08-13-public-export-self-containment.md),
+  the three-archive defect lineage and exact isolated public-source gate
+
+Current Iteration 0 workload/deployment evidence:
+
+- [`2026-08-12-r0-workload-and-deployment.md`](2026-08-12-r0-workload-and-deployment.md)
+- [`2026-08-12-r0-workload-estimates.json`](2026-08-12-r0-workload-estimates.json)
+
+Current Iteration 0 gate-registry evidence:
+
+- [`2026-08-12-gate-registry.md`](2026-08-12-gate-registry.md)
+- [`2026-08-12-gate-registry.json`](2026-08-12-gate-registry.json)
+
+Current Iteration 0 parser-hardening evidence:
+
+- [`2026-08-12-provider-audit-parser-fuzz.md`](2026-08-12-provider-audit-parser-fuzz.md)
+- [`2026-08-12-provider-audit-parser-fuzz.json`](2026-08-12-provider-audit-parser-fuzz.json)
+- [`2026-08-12-capture-reader-fuzz.md`](2026-08-12-capture-reader-fuzz.md)
+- [`2026-08-12-capture-reader-fuzz.json`](2026-08-12-capture-reader-fuzz.json)
+
+Current Iteration 0 frozen inventory-comparison executor evidence:
+
+- [`2026-08-12-two-region-inventory-executor-fixture.md`](2026-08-12-two-region-inventory-executor-fixture.md)
+- [`2026-08-12-two-region-inventory-executor-fixture.json`](2026-08-12-two-region-inventory-executor-fixture.json)
+- [`2026-08-13-https-transport-implementation.md`](2026-08-13-https-transport-implementation.md),
+  the local ADR-0008 transport/TLS/framing/fuzz evidence; no provider execution
+- [`2026-08-13-provider-source-recheck-v2.md`](2026-08-13-provider-source-recheck-v2.md)
+- [`2026-08-13-provider-source-recheck-v2.json`](2026-08-13-provider-source-recheck-v2.json),
+  the time-limited eight-source review for the conditionally authorized
+  metadata-only execution; no inventory or waveform request
+- [`2026-08-13-two-region-inventory-comparison-live-v2.md`](2026-08-13-two-region-inventory-comparison-live-v2.md)
+- [`2026-08-13-two-region-inventory-comparison-live-v2.json`](2026-08-13-two-region-inventory-comparison-live-v2.json),
+  the append-only one-shot failure observation: GeoNet returned HTTP 400 and the
+  frozen stop policy left GEOFON unattempted
+- [`2026-08-13-split-inventory-successor-implementation.md`](2026-08-13-split-inventory-successor-implementation.md)
+- [`2026-08-13-two-region-inventory-comparison-split-fixture-v3.json`](2026-08-13-two-region-inventory-comparison-split-fixture-v3.json),
+  the deterministic eight-request synthetic successor fixture; no provider
+  access or waveform data
+- [`2026-08-13-provider-source-recheck-v3.md`](2026-08-13-provider-source-recheck-v3.md)
+- [`2026-08-13-provider-source-recheck-v3.json`](2026-08-13-provider-source-recheck-v3.json),
+  the fresh eight-source review for the conditionally authorized split
+  metadata-only execution; no inventory or waveform request
+- [`2026-08-13-two-region-inventory-comparison-live-v3.md`](2026-08-13-two-region-inventory-comparison-live-v3.md)
+- [`2026-08-13-two-region-inventory-comparison-live-v3.json`](2026-08-13-two-region-inventory-comparison-live-v3.json),
+  the append-only one-shot split failure observation: GeoNet returned HTTP 400,
+  GEOFON returned HTTP 200 with a timestamp rejected by the registered parser,
+  no request was retried, and the comparison remains insufficient
+- [`2026-08-13-fdsn-station-text-compatibility-review.md`](2026-08-13-fdsn-station-text-compatibility-review.md)
+- [`2026-08-13-fdsn-station-text-compatibility-review.json`](2026-08-13-fdsn-station-text-compatibility-review.json),
+  the offline normative query/parser review and ADR-0013 input; no provider
+  endpoint access
+- [`2026-08-13-fdsn-station-text-compatibility-implementation.md`](2026-08-13-fdsn-station-text-compatibility-implementation.md)
+- [`2026-08-13-fdsn-station-text-compatibility-implementation.json`](2026-08-13-fdsn-station-text-compatibility-implementation.json),
+  the exact local parser, fixture, stable-fuzz, and 100,000-run sanitizer
+  checkpoint implementing ADR-0013; no provider or waveform access
+- [`2026-08-13-fdsn-successor-v4-implementation.md`](2026-08-13-fdsn-successor-v4-implementation.md)
+- [`2026-08-13-fdsn-successor-v4-implementation.json`](2026-08-13-fdsn-successor-v4-implementation.json),
+  the exact shared-engine, immutable-lineage, strict-reader, synthetic-fixture,
+  and implementation-precondition checkpoint for ADR-0014; no provider,
+  documentation-source, or waveform access
+- [`2026-08-13-two-region-inventory-comparison-split-fixture-v4.json`](2026-08-13-two-region-inventory-comparison-split-fixture-v4.json),
+  the canonical eight-request suffix-free synthetic successor observation;
+  comparison verdict `insufficient_evidence`
+- [`2026-08-13-provider-source-recheck-v4.md`](2026-08-13-provider-source-recheck-v4.md)
+- [`2026-08-13-provider-source-recheck-v4.json`](2026-08-13-provider-source-recheck-v4.json),
+  the fresh ten-source review for ADR-0014's conditionally authorized
+  metadata-only execution; no station-metadata or waveform endpoint access
+- [`2026-08-13-two-region-inventory-comparison-live-v4.md`](2026-08-13-two-region-inventory-comparison-live-v4.md)
+- [`2026-08-13-two-region-inventory-comparison-live-v4.json`](2026-08-13-two-region-inventory-comparison-live-v4.json),
+  the append-only single-use FDSN-compatible observation: GeoNet returned HTTP
+  400; GEOFON completed `BH?`/`HH?` with 138 rows and returned 204 for
+  `BN?`/`HN?`; zero retries, no raw body or waveform, insufficient comparison
+- [`2026-08-13-provider-candidate-document-screen-v1.md`](2026-08-13-provider-candidate-document-screen-v1.md)
+- [`2026-08-13-provider-candidate-document-screen-v1.json`](2026-08-13-provider-candidate-document-screen-v1.json),
+  the append-only documentation-screen failure: the first official page
+  returned HTTP 200 plus a language-preference cookie, the registered global
+  stop left 28 sources untouched, and no provider data endpoint was contacted
+- [`2026-08-13-provider-candidate-document-screen-v2.md`](2026-08-13-provider-candidate-document-screen-v2.md)
+- [`2026-08-13-provider-candidate-document-screen-v2.json`](2026-08-13-provider-candidate-document-screen-v2.json),
+  the completed ADR-0016 successor: 28 exact official pages plus one immutable
+  carried-forward source, metropolitan France as the sole later-registration
+  candidate, zero provider data endpoints, and every qualification field false
+- [`2026-08-13-france-seedlink-documentation-clarification-v1.md`](2026-08-13-france-seedlink-documentation-clarification-v1.md)
+- [`2026-08-13-france-seedlink-documentation-clarification-v1.json`](2026-08-13-france-seedlink-documentation-clarification-v1.json),
+  the consumed one-source clarification failure: exact HTTP 200 headers but a
+  diagnosed Windows PowerShell empty-native-argument shift, no registered body
+  review, zero provider endpoint requests, and insufficient evidence
+- [`2026-08-13-france-seedlink-documentation-clarification-v2.md`](2026-08-13-france-seedlink-documentation-clarification-v2.md)
+- [`2026-08-13-france-seedlink-documentation-clarification-v2.json`](2026-08-13-france-seedlink-documentation-clarification-v2.json),
+  the consumed direct-Rust official-page result: exact endpoint and
+  metadata-only examples, zero provider endpoint requests, no retained page,
+  and readiness only for a separately registered identity preflight
+- [`2026-08-13-france-seedlink-identity-v1-implementation.md`](2026-08-13-france-seedlink-identity-v1-implementation.md)
+- [`2026-08-13-france-seedlink-identity-v1-implementation.json`](2026-08-13-france-seedlink-identity-v1-implementation.json),
+  the deterministic HELLO-only implementation, strict success/failure reader,
+  no-network fixture, property/failure tests, and finite fuzz-smoke evidence
+- [`2026-08-13-france-seedlink-identity-v1.md`](2026-08-13-france-seedlink-identity-v1.md)
+- [`2026-08-13-france-seedlink-identity-v1.json`](2026-08-13-france-seedlink-identity-v1.json),
+  the consumed one-shot identity observation: SeedLink 3.1, one DNS/address/
+  connection/write, two bounded lines, zero retry/INFO/data/waveform requests,
+  verified cleanup, and every qualification field false
+- [`2026-08-13-seedlink3-framing-source-review.md`](2026-08-13-seedlink3-framing-source-review.md)
+- [`2026-08-13-seedlink3-framing-source-review.json`](2026-08-13-seedlink3-framing-source-review.json),
+  the exact tagged-source review and ADR-0020 input: FDSN confirms no formal
+  pre-version-4 specification exists; two EarthScope `libslink` tags support a
+  strict offline legacy INFO outer-framing profile; no provider endpoint or
+  waveform was accessed
+- [`2026-08-13-seedlink3-info-framing-implementation.md`](2026-08-13-seedlink3-info-framing-implementation.md)
+- [`2026-08-13-seedlink3-info-framing-implementation.json`](2026-08-13-seedlink3-info-framing-implementation.json),
+  the strict offline outer-frame implementation, byte-preservation and failure
+  tests, 23-seed deterministic corpus, 100,000-run local AddressSanitizer
+  campaign, and exact clean 180-test checkpoint; no provider access or INFO
+  command
+- [`2026-08-13-ringserver-miniseed2-info-source-review.md`](2026-08-13-ringserver-miniseed2-info-source-review.md)
+- [`2026-08-13-ringserver-miniseed2-info-source-review.json`](2026-08-13-ringserver-miniseed2-info-source-review.json),
+  the FDSN SEED 2.4 and exact RingServer `v2020.075` source review underlying
+  ADR-0021's strict producer-specific 56-byte-header/456-byte-fragment profile;
+  no provider endpoint, INFO command, XML semantic parser, or waveform access
+- [`2026-08-13-ringserver-miniseed2-info-implementation.md`](2026-08-13-ringserver-miniseed2-info-implementation.md)
+- [`2026-08-13-ringserver-miniseed2-info-implementation.json`](2026-08-13-ringserver-miniseed2-info-implementation.json),
+  the exact offline inner-record extraction implementation, full-header and
+  response-order failure coverage, 30-seed deterministic corpus, 100,000-run
+  local AddressSanitizer campaign, and clean 187-test checkpoint; extracted
+  bytes remain semantically opaque and no provider or INFO command was accessed
+- [`2026-08-13-ringserver-streams-xml-source-review.md`](2026-08-13-ringserver-streams-xml-source-review.md)
+- [`2026-08-13-ringserver-streams-xml-source-review.json`](2026-08-13-ringserver-streams-xml-source-review.json),
+  the exact RingServer `v2020.075` producer grammar and `quick-xml` 0.41.0
+  dependency review underlying ADR-0022's strict offline structural profile;
+  no provider endpoint, INFO command, inventory, or waveform was accessed
+- [`2026-08-13-ringserver-streams-xml-implementation.md`](2026-08-13-ringserver-streams-xml-implementation.md)
+- [`2026-08-13-ringserver-streams-xml-implementation.json`](2026-08-13-ringserver-streams-xml-implementation.json),
+  the exact offline XML state machine, typed identity/time and failure
+  coverage, 44-seed provider corpus, 100,000-run local AddressSanitizer
+  campaign, and clean 204-test checkpoint; it authorizes no provider request
+  and accepts no inventory
+- [`2026-08-13-ringserver-streams-xml-provenance.json`](2026-08-13-ringserver-streams-xml-provenance.json),
+  the fresh 197-record dependency/provenance observation after pinning
+  no-feature `quick-xml` 0.41.0; it is inventory evidence, not a release SBOM or
+  legal approval
+- [`2026-08-13-france-seedlink-streams-info-source-review.md`](2026-08-13-france-seedlink-streams-info-source-review.md)
+- [`2026-08-13-france-seedlink-streams-info-source-review.json`](2026-08-13-france-seedlink-streams-info-source-review.json),
+  the exact official-document and tagged-source review underlying ADR-0023's
+  one-connection, no-retry, no-retention `HELLO`/`INFO STREAMS` preflight
+  contract; it contacted no provider endpoint and authorizes no live request
+- [`2026-08-13-france-seedlink-streams-info-implementation.md`](2026-08-13-france-seedlink-streams-info-implementation.md)
+- [`2026-08-13-france-seedlink-streams-info-implementation.json`](2026-08-13-france-seedlink-streams-info-implementation.json),
+  the exact live-disabled audit transport, strict schemas/read-back,
+  no-network deterministic fixture, fault/property tests, 100,000-run local
+  AddressSanitizer parser campaign, coverage diagnostic, and clean 219-test
+  checkpoint; no provider request, inventory acceptance, or capture occurred
+- [`2026-08-13-france-seedlink-streams-info-v1.md`](2026-08-13-france-seedlink-streams-info-v1.md)
+- [`2026-08-13-france-seedlink-streams-info-v1.json`](2026-08-13-france-seedlink-streams-info-v1.json),
+  the consumed one-use no-retention result: the exact greeting matched and one
+  `INFO STREAMS` command returned 512 complete frames without the registered
+  final marker; the ceiling produced typed `missing_final_frame` evidence,
+  zero retry, no parser/inventory summary, verified cleanup, and every
+  qualification field false
+- [`2026-08-13-france-seedlink-streams-info-ceiling-review.md`](2026-08-13-france-seedlink-streams-info-ceiling-review.md)
+- [`2026-08-13-france-seedlink-streams-info-ceiling-review.json`](2026-08-13-france-seedlink-streams-info-ceiling-review.json),
+  the offline ADR-0024 source and ceiling disposition: exact producer/client
+  source explains the 512 continued frames as a project ceiling insufficient
+  for an unpaginated full listing, rejects retry or an arbitrary 10 MiB limit
+  escalation, deletes all temporary source trees, and selects only a future
+  no-network review of the documented HTTPS FDSN station service
+- [`2026-08-13-france-fdsn-station-metadata-source-review.md`](2026-08-13-france-fdsn-station-metadata-source-review.md)
+- [`2026-08-13-france-fdsn-station-metadata-source-review.json`](2026-08-13-france-fdsn-station-metadata-source-review.json),
+  the offline ADR-0025 source and exact-query review: four serial, bounded
+  `FR/BH?`, `FR/HH?`, `FR/HN?`, and `RA/HN?` FDSN station-text requests are
+  frozen for a live-disabled implementation; no provider or official page was
+  contacted and no live authority, inventory, capture, or qualification exists

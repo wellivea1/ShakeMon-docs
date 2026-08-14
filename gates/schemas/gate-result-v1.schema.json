@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eew:schema:gate-result:1",
+  "title": "EEW gate result version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registration_sha256",
+    "lineage_id",
+    "gate_id",
+    "gate_class",
+    "execution_status",
+    "evidence_class",
+    "code_commit",
+    "build_provenance_sha256",
+    "corpus_manifest_sha256",
+    "started_at_utc",
+    "finished_at_utc",
+    "duration_monotonic_nanos",
+    "aggregate",
+    "slice_results",
+    "failures",
+    "verdict",
+    "protected_access_log_sha256",
+    "human_report_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "eew.gate-result/1"
+    },
+    "registration_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "lineage_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "gate_id": {
+      "type": "string",
+      "pattern": "^(DP|PK|AS|LO|MG|GM|WT)-[1-9][0-9]*$"
+    },
+    "gate_class": {
+      "enum": ["E", "R", "C", "S"]
+    },
+    "execution_status": {
+      "enum": ["completed", "failed", "blocked"]
+    },
+    "evidence_class": {
+      "enum": [
+        "prospective",
+        "captured_latency_replay",
+        "modeled_latency_replay",
+        "historical_scientific_replay",
+        "synthetic_fault_injection",
+        "component_only"
+      ]
+    },
+    "code_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "build_provenance_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "corpus_manifest_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "started_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_monotonic_nanos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "aggregate": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metricValue"
+      }
+    },
+    "slice_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slice_id", "sample_size", "metrics", "status"],
+        "properties": {
+          "slice_id": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/metricValue"
+            }
+          },
+          "status": {
+            "enum": ["reported", "insufficient_evidence", "failed"]
+          }
+        }
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "count", "evidence_path"],
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence_path": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        }
+      }
+    },
+    "verdict": {
+      "enum": ["pass", "fail", "insufficient_evidence", "sentinel_only"]
+    },
+    "protected_access_log_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "human_report_path": {
+      "type": "string",
+      "pattern": "^internal/evidence/reports/[a-zA-Z0-9._-]+\\.md$"
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "metricValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric_id", "estimate", "sample_size", "interval"],
+      "properties": {
+        "metric_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "estimate": {
+          "type": ["number", "integer", "string", "null"]
+        },
+        "sample_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["level", "lower", "upper", "method"],
+          "properties": {
+            "level": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "lower": {
+              "type": ["number", "integer", "null"]
+            },
+            "upper": {
+              "type": ["number", "integer", "null"]
+            },
+            "method": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      }
+    }
+  }
+}

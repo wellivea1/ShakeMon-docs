@@ -1,0 +1,462 @@
+{
+  "schema_version": "eew.france-fdsn-station-metadata-implementation-evidence/1",
+  "evidence_class": "component_only_synthetic_fault_injection_property_and_local_sanitizer",
+  "milestone": "live-disabled no-raw-retention France FDSN station-metadata audit implementation",
+  "recorded_at_utc": "2026-08-13T17:23:48.7376274Z",
+  "decision": {
+    "adr": "ADR-0025",
+    "decision_commit": "0ecd83d22a3d939f6cba365cca5821136d226563",
+    "closure_commit": "b0cb601b817cc0030f2ccc14b5759698f8bdec05",
+    "decision_path": "internal/decisions/0025-france-fdsn-station-metadata-preflight.md",
+    "decision_bytes": 20037,
+    "decision_sha256": "dcf1382836c58ff5e0ceb378401cd11110045441b1642ee4461fb8fde1348491",
+    "source_review_machine_path": "internal/evidence/reports/2026-08-13-france-fdsn-station-metadata-source-review.json",
+    "source_review_machine_bytes": 20435,
+    "source_review_machine_sha256": "48edcb71bfebb83cc84ebb16a5d5ad94132ea291126328b6735eecf54936d9c7",
+    "source_review_human_path": "internal/evidence/reports/2026-08-13-france-fdsn-station-metadata-source-review.md",
+    "source_review_human_bytes": 8489,
+    "source_review_human_sha256": "c5021bc05a1df311883d7871f9edc72a78b0360dbe23a65af753569d2eea8281"
+  },
+  "implementation_commit": "e596d419e137f5d066d3a05938bcc909ee2dfc9f",
+  "scope": {
+    "xtask_only": true,
+    "production_crates_changed": false,
+    "network_transport_reused": true,
+    "live_entry_compiled_disabled": true,
+    "provider_contacted": false,
+    "official_page_contacted": false,
+    "dns_query_performed_by_fixture_or_tests": false,
+    "credentials_used": false,
+    "raw_provider_data_retained": false,
+    "waveform_access": false,
+    "seedlink_authority_reused": false,
+    "scientific_processing_added": false,
+    "capture_enabled": false,
+    "alerting_added": false,
+    "dependencies_added": [],
+    "lockfiles_changed": false
+  },
+  "frozen_requests": [
+    {
+      "ordinal": 1,
+      "request_id": "fr_bh",
+      "network": "FR",
+      "channel_family": "BH?",
+      "canonical_request_bytes": 211,
+      "canonical_request_sha256": "42ab105c14ac21cbc9cf434dc745dc4d72cc5a145236ac1140c5d5462577fd17",
+      "rendered_http_request_bytes": 342,
+      "rendered_http_request_sha256": "bf3de0fb720d32eaf3ac4f466ac9ac52fcd116633d81c120eaaa6e44a3640ac2"
+    },
+    {
+      "ordinal": 2,
+      "request_id": "fr_hh",
+      "network": "FR",
+      "channel_family": "HH?",
+      "canonical_request_bytes": 211,
+      "canonical_request_sha256": "80f5948793d91105fac89bb58b74c5aa108ae6bc9b9d6c4945b445f443c63136",
+      "rendered_http_request_bytes": 342,
+      "rendered_http_request_sha256": "32b7dc7427c115c98633769db0d59f65737c42d99733ad4e30d2f054b74fed70"
+    },
+    {
+      "ordinal": 3,
+      "request_id": "fr_hn",
+      "network": "FR",
+      "channel_family": "HN?",
+      "canonical_request_bytes": 211,
+      "canonical_request_sha256": "d6141081e8c792a01ae19a2fa79adb1548f56baa4a4fff981115d8b413a2cc3f",
+      "rendered_http_request_bytes": 342,
+      "rendered_http_request_sha256": "85bcd8c13dd96389ed69f98a00f982747809de52d753864e217c0456538b0ca4"
+    },
+    {
+      "ordinal": 4,
+      "request_id": "ra_hn",
+      "network": "RA",
+      "channel_family": "HN?",
+      "canonical_request_bytes": 211,
+      "canonical_request_sha256": "d170e261b335e94cfb15c24212df5c20ee84a01fdc32b62a033597cfca880443",
+      "rendered_http_request_bytes": 342,
+      "rendered_http_request_sha256": "a491da89d1c774a16a7ec42e0f1ff3a6a5dc32ebcbe10b7961eec9b2fde8f58e"
+    }
+  ],
+  "transport_and_bounds": {
+    "host": "seisdata.epos-france.fr",
+    "transport": "direct_https_rustls_platform_verifier_http_1_1",
+    "serial_requests": true,
+    "maximum_requests": 4,
+    "maximum_dns_queries": 4,
+    "maximum_connections": 4,
+    "address_policy": "one resolver result set per request, deduplicate, first address only",
+    "connected_peer_match_required": true,
+    "retry_permitted": false,
+    "redirect_permitted": false,
+    "fallback_permitted": false,
+    "proxy_permitted": false,
+    "credentials_permitted": false,
+    "request_cookie_permitted": false,
+    "decompression_permitted": false,
+    "user_agent": "eew-iteration0-france-fdsn-metadata/0.1",
+    "accept": "text/plain",
+    "accept_encoding": "identity",
+    "connection": "close",
+    "reference_start_utc": "2026-08-12T00:00:00Z",
+    "reference_end_utc": "2026-08-13T00:00:00Z",
+    "connect_timeout_seconds": 10,
+    "read_write_timeout_seconds": 15,
+    "shared_candidate_and_total_timeout_seconds": 45,
+    "maximum_header_bytes": 65536,
+    "maximum_header_fields": 64,
+    "maximum_body_bytes_per_response": 2097152,
+    "maximum_total_body_bytes": 8388608,
+    "maximum_line_bytes": 16384,
+    "maximum_rows_per_response": 15000,
+    "maximum_total_rows": 50000
+  },
+  "output_contract": {
+    "registration_schema": "eew.france-fdsn-station-metadata-registration/1",
+    "protocol_schema": "eew.france-fdsn-station-metadata-protocol/1",
+    "attempt_schema": "eew.france-fdsn-station-metadata-attempt/1",
+    "observation_schema": "eew.france-fdsn-station-metadata-observation/1",
+    "unknown_fields_rejected": true,
+    "temporary_write": "create-new attempt.json.partial, sync file, same-directory rename to attempt.json, strict read-back",
+    "promoted_write": "pre-reserve create-new result partial, write, sync file, same-directory rename, strict read-back",
+    "output_parent_must_remain_inside_allowed_scope": true,
+    "reuse_permitted": false,
+    "incomplete_reservation_consumed": true,
+    "raw_http_headers_retained": false,
+    "raw_http_bodies_retained": false,
+    "raw_error_bodies_retained": false,
+    "certificate_bytes_retained": false,
+    "address_values_retained": false,
+    "cookie_values_retained": false,
+    "credentials_retained": false,
+    "waveform_bytes_retained": false,
+    "normalized_public_metadata_retained": true,
+    "attribution_provenance_retained": true,
+    "failure_policy": "first terminal failure stops the remaining request sequence and emits only a strict closed category plus bounded normalized public diagnostic where permitted"
+  },
+  "implementation_artifacts": [
+    {
+      "path": ".gitattributes",
+      "bytes": 729,
+      "sha256": "bbe9041cd201323cad6146c0fd386f01593db629caf6913222c7503123b0edc7"
+    },
+    {
+      "path": "xtask/src/main.rs",
+      "bytes": 9384,
+      "sha256": "d158cf90b09bb7bdcde780eebc31dc978a27966062fcc0dc9e9c21b8461c18af"
+    },
+    {
+      "path": "xtask/src/provider_audit.rs",
+      "bytes": 46327,
+      "sha256": "8045c7533646ec17e5bc04a40423d547a9fc35b51f290a0abb492dd60e9db32a"
+    },
+    {
+      "path": "xtask/src/provider_audit/france_fdsn_metadata.rs",
+      "bytes": 132725,
+      "sha256": "e531d07d06004f6908fb571c0ad317d2eb7aea6c151ba70b8164ccccf251f97f"
+    },
+    {
+      "path": "tests/fixtures/france-fdsn-metadata/v1/fr-bh.txt",
+      "bytes": 492,
+      "sha256": "8bdb75c062f7ca1f0e3f2aea0cdf82993261b37ac237886459cbd99eb4bc7ca1"
+    },
+    {
+      "path": "tests/fixtures/france-fdsn-metadata/v1/fr-hh.txt",
+      "bytes": 352,
+      "sha256": "066f32b68fdd51bcdbf26cdfcc880a7103c2f9883413c7f703683cd842f0c434"
+    },
+    {
+      "path": "tests/fixtures/france-fdsn-metadata/v1/ra-hn.txt",
+      "bytes": 633,
+      "sha256": "4eee818f7d555807d3491e36a2748d6a222c2807cdea682488b17b6e7e4278ea"
+    }
+  ],
+  "reused_boundary_artifacts": [
+    {
+      "path": "xtask/src/provider_audit/https.rs",
+      "bytes": 61817,
+      "sha256": "8c239804a27e2db3566936b065fce636c807cb23620a8bf3dee703299c92d535"
+    },
+    {
+      "path": "xtask/src/provider_audit/http1.rs",
+      "bytes": 27749,
+      "sha256": "516fa8f18276acb4dd54f225e958bcac348c7de3a9872460a4b05f29a24ec49e"
+    },
+    {
+      "path": "xtask/src/provider_audit/inventory_compare/parser.rs",
+      "bytes": 36900,
+      "sha256": "c42661b316affc656298b9e8824d728e027c3804cca098ac6695efc3aa8290b8"
+    }
+  ],
+  "tests": {
+    "focused_command": "cargo test -p xtask france_fdsn_metadata --no-fail-fast",
+    "focused_tests_passed": 12,
+    "focused_tests_failed": 0,
+    "nextest_tests_passed": 232,
+    "nextest_tests_skipped": 0,
+    "doctests_passed": 1,
+    "wall_clock_sleeps": false,
+    "external_services": false,
+    "covered_invariants_and_failures": [
+      "all four exact canonical and rendered request byte counts, hashes, headers, and committed fixture identities",
+      "two-run byte determinism, exact normalized row equality, raw fixture-marker exclusion, and all-false qualification",
+      "live-disabled return before registration loading, output reservation, resolver construction, or socket construction",
+      "four serial authenticated scripted HTTPS requests with one connection each and zero retry or redirect",
+      "injected DNS failure stops after one request and retains only redacted transport evidence",
+      "redirect, authentication challenge, response cookie, content encoding, wrong media type, and parser failure are terminal",
+      "bounded normalized HTTP error reason excludes a raw second line",
+      "duplicate identity and metadata epoch fails without silent deduplication",
+      "one shared monotonic deadline stops before transport without a wall-clock sleep",
+      "unsupported schema, unknown field, corrupt JSON, mismatched content hash, incomplete attempt, and pre-existing result partial are rejected",
+      "simulated storage failure preserves create-only reservations and blocks reuse",
+      "promotion requires a complete attempt and consumes its reservation only once",
+      "closed failure-category validation rejects invented categories and continuation after a terminal failure",
+      "shared parser property, malformed-corpus, HTTP framing, and generated-CA HTTPS tests pass in the aggregate suite"
+    ]
+  },
+  "fixture_execution": {
+    "commands": [
+      "cargo xtask provider-audit france-fdsn-station-metadata-v1-fixture --temporary-output target/france-fdsn-clean-one --result-output target/france-fdsn-clean-one.json",
+      "cargo xtask provider-audit france-fdsn-station-metadata-v1-fixture --temporary-output target/france-fdsn-clean-two --result-output target/france-fdsn-clean-two.json"
+    ],
+    "implementation_commit": "e596d419e137f5d066d3a05938bcc909ee2dfc9f",
+    "worktree_clean_before_runs": true,
+    "runs": 2,
+    "network_access": false,
+    "synthetic_only": true,
+    "observation_bytes": 14952,
+    "observation_sha256": "8822eea925653e74713636d1c03f62300e5843e0d2db14b35a30726c7c9d6c79",
+    "observations_byte_equivalent": true,
+    "attempt_bytes": 13776,
+    "attempt_sha256": "e243298914dbe3e62fc9f060062b6f50d5fd0a335a85645b70f9a604f98d4836",
+    "requests_completed": 4,
+    "http_200_responses": 3,
+    "http_204_responses": 1,
+    "response_body_bytes": 1477,
+    "normalized_row_count": 6,
+    "normalized_rows_sha256": "8252481cecf7c1d04c322f6b5b12fa03508029eaa8a45d1839fe56d29a74be26",
+    "temporary_directories_absent_after_promotion": true,
+    "interpretation": "deterministic project-authored HTTPS-response and FDSN parser composition only; not provider compatibility, inventory, access, latency, or continuity evidence"
+  },
+  "live_disabled_check": {
+    "command": "cargo xtask provider-audit france-fdsn-station-metadata-v1 --registration internal/audits/absent-france-fdsn-registration.json --temporary-output target/france-fdsn-clean-live-disabled",
+    "implementation_commit": "e596d419e137f5d066d3a05938bcc909ee2dfc9f",
+    "expected_exit_code": 1,
+    "verdict": "pass_expected_failure",
+    "reason": "compiled registration and evidence-checkpoint constants are empty",
+    "output_directory_created": false,
+    "registration_loaded": false,
+    "resolver_constructed": false,
+    "socket_constructed": false,
+    "provider_contacted": false
+  },
+  "deterministic_fuzz_smoke": {
+    "command": "cargo xtask fuzz smoke",
+    "verdict": "pass",
+    "sanitizer_instrumented": false,
+    "inventory_text": {
+      "corpus_files": 19,
+      "corpus_bytes": 3531,
+      "executed_cases": 4741,
+      "corpus_sha256": "9a056ea1571a1f1e0bca71eb639182d6dd35cbd0fadf7b67dc8a1b2ed3f684eb"
+    },
+    "all_targets": {
+      "corpus_files": 89,
+      "corpus_bytes": 31624,
+      "executed_cases": 21919,
+      "corpus_set_sha256": "0dea72da3c18e3a3f5fbf794a5a61d3484cd0aeb544547fdd4ad69334e75a435"
+    }
+  },
+  "sanitizer_campaign": {
+    "initial_launch": {
+      "verdict": "failed_local_setup_precondition",
+      "reason": "the requested artifact-prefix directory did not exist",
+      "cases_executed": 0,
+      "provider_access": false,
+      "resolution": "created isolated artifact and copied-corpus directories, then reran from the same clean implementation commit"
+    },
+    "command": "cargo +nightly-2026-08-11 fuzz run inventory_text <isolated-copied-corpus-under-target> -- -runs=100000 -max_len=32768 -timeout=5 -rss_limit_mb=1024 -artifact_prefix=<isolated-artifacts-under-target>",
+    "implementation_commit": "e596d419e137f5d066d3a05938bcc909ee2dfc9f",
+    "verdict": "pass",
+    "instrumentation": "AddressSanitizer through cargo-fuzz/libFuzzer",
+    "host": "Windows x86_64 MSVC",
+    "rust_nightly": "1.99.0-nightly (12c36e253 2026-08-10)",
+    "cargo_nightly": "1.99.0-nightly (b07e5a086 2026-08-07)",
+    "cargo_fuzz": "0.13.2",
+    "asan_runtime": "Visual Studio 18 Community Hostx64 MSVC AddressSanitizer runtime",
+    "libfuzzer_seed": 1464064748,
+    "initial_corpus_files": 19,
+    "initial_corpus_bytes": 3531,
+    "libfuzzer_reported_initial_active_files": 18,
+    "executions": 100000,
+    "elapsed_seconds_reported": 2,
+    "final_coverage": 732,
+    "final_features": 1667,
+    "peak_rss_mib_reported": 168,
+    "crash": false,
+    "hang": false,
+    "timeout": false,
+    "failure_artifact": false,
+    "generated_disposable_corpus_files": 400,
+    "final_disposable_corpus_files": 419,
+    "final_disposable_corpus_bytes": 51910,
+    "failure_artifact_files": 0,
+    "isolated_campaign_tree_deleted": true,
+    "cleanup_verified": true,
+    "committed_corpus_files_after_campaign": 19,
+    "committed_corpus_bytes_after_campaign": 3531,
+    "committed_corpus_unchanged_after_campaign": true,
+    "scope_limitation": "the existing inventory_text target fuzzes the reused untrusted FDSN channel-text parser; deterministic injected seams cover orchestration, storage, clock, and HTTPS-policy behavior"
+  },
+  "coverage_diagnostic": {
+    "commands": [
+      "cargo llvm-cov nextest --workspace --all-features --profile ci --lcov --output-path target/france-fdsn-metadata-clean-coverage.lcov",
+      "cargo llvm-cov report --summary-only"
+    ],
+    "cargo_llvm_cov": "0.8.7",
+    "verdict": "pass",
+    "tests_passed": 232,
+    "tests_skipped": 0,
+    "workspace_line_coverage_percent": 70.01,
+    "workspace_region_coverage_percent": 71.49,
+    "workspace_function_coverage_percent": 59.37,
+    "new_module_line_coverage_percent": 69.10,
+    "new_module_lines": 2786,
+    "new_module_missed_lines": 861,
+    "new_module_region_coverage_percent": 71.77,
+    "new_module_function_coverage_percent": 50.64,
+    "lcov_bytes": 851868,
+    "lcov_sha256": "21d667c16e9da6a0046a34d7874c93b668f81ebecb0fedd3a7985adc6323aded",
+    "committed": false,
+    "interpretation": "diagnostic coverage is not evidence of provider compatibility, vulnerability absence, inventory quality, or scientific correctness"
+  },
+  "quality_gates": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo fmt --manifest-path fuzz/Cargo.toml -- --check",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo check --workspace --all-targets --all-features",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo check --manifest-path fuzz/Cargo.toml --all-targets --locked",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo clippy --manifest-path fuzz/Cargo.toml --all-targets --locked -- -D warnings",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo nextest run --workspace --all-features --profile ci",
+      "verdict": "pass",
+      "passed": 232,
+      "skipped": 0
+    },
+    {
+      "command": "cargo test --workspace --doc",
+      "verdict": "pass",
+      "passed": 1
+    },
+    {
+      "command": "RUSTDOCFLAGS=-D warnings cargo doc --workspace --all-features --no-deps",
+      "verdict": "pass"
+    },
+    {
+      "command": "cargo deny check",
+      "verdict": "pass_with_configured_warnings"
+    },
+    {
+      "command": "cargo deny --manifest-path fuzz/Cargo.toml check",
+      "verdict": "pass_with_configured_warnings"
+    },
+    {
+      "command": "cargo xtask fuzz smoke",
+      "verdict": "pass"
+    },
+    {
+      "command": "typos --format brief",
+      "verdict": "pass"
+    },
+    {
+      "command": "actionlint .github/workflows/ci.yml",
+      "verdict": "pass"
+    },
+    {
+      "command": "taplo format --check --diff",
+      "verdict": "pass"
+    }
+  ],
+  "aggregate_gate": {
+    "command": "cargo xtask ci",
+    "implementation_commit": "e596d419e137f5d066d3a05938bcc909ee2dfc9f",
+    "worktree_clean_before_run": true,
+    "verdict": "pass",
+    "host": "Windows x86_64 MSVC",
+    "rust_toolchain": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "cargo_nextest": "0.9.143",
+    "nextest_tests_passed": 232,
+    "nextest_tests_skipped": 0,
+    "doctests_passed": 1,
+    "hosted_linux_windows_macos_matrix": "not_run"
+  },
+  "dependency_policy": {
+    "new_dependency_or_lockfile_change": false,
+    "cargo_lock_bytes": 42054,
+    "cargo_lock_sha256": "0d1f95295767a1abdf495f34d46aba04bfb6bed095f3d96b8ab6448552ba73ea",
+    "fuzz_cargo_lock_bytes": 12568,
+    "fuzz_cargo_lock_sha256": "b6fc6a002f6e640bd36a078b533e2084eee6a2aa64e7a9a0317e121792203ef7",
+    "advisories": "pass",
+    "bans": "pass",
+    "licenses": "pass",
+    "sources": "pass",
+    "configured_non_failing_warnings": [
+      "existing duplicate getrandom, syn, and winnow versions in the root graph",
+      "existing unmatched NCSA libfuzzer exception in the root graph",
+      "existing unmatched BSD-3-Clause and ISC allowances in the fuzz graph",
+      "existing duplicate syn versions in the fuzz graph"
+    ]
+  },
+  "platform_and_evidence_limitations": [
+    "Platform-root trust, DNS answers, resolver ordering, remote certificates, and remote logging are external to this local evidence.",
+    "Only the first deduplicated address is attempted for each request; another address is never tried after failure.",
+    "Same-directory rename provides useful atomic replacement behavior on tested local filesystems, but network filesystems, power loss, directory-entry durability, and Windows open handles do not provide identical guarantees; portable directory fsync is absent.",
+    "Local Windows sanitizer execution requires the matching installed MSVC AddressSanitizer runtime on PATH.",
+    "The shared sanitizer target covers the untrusted channel-text parser, while deterministic injected tests cover transport policy, the shared deadline, storage, and promotion.",
+    "Hosted Linux, Windows, and macOS CI for this exact commit was not observed.",
+    "The fixtures are project-authored and synthetic; their six rows are not provider inventory, completeness, availability, rights, latency, or continuity evidence.",
+    "No raw-capture, provider-retention, or redistribution right is established by this implementation.",
+    "No registration or implementation-evidence checkpoint is compiled into the live entry, so this record authorizes no request."
+  ],
+  "implementation_verdict": "pass",
+  "eligible_for_separate_registration": true,
+  "live_request_authorized_by_this_record": false,
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "public_access_established": false,
+    "provider_terms_fully_established": false,
+    "inventory_accepted": false,
+    "inventory_completeness_claim": false,
+    "live_broadcast_membership_established": false,
+    "raw_capture_authorized": false,
+    "raw_waveform_rights_established": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "After this evidence and STATUS closure are committed and the exact clean aggregate passes, draft a separate expiring one-use registration that binds ADR-0025, its source review, the implementation commit, the evidence checkpoint, all four exact requests, shared deadline, retention exclusions, and a new create-only target path. Do not contact the provider until that registration is committed and its integration gate passes."
+}

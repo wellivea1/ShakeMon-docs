@@ -1,0 +1,400 @@
+{
+  "schema_version": "eew.region-inventory-comparison-observation/3",
+  "protocol_version": "eew.region-inventory-comparison-protocol/3",
+  "registration_id": "iteration-0-geonet-nz-geofon-cx-split-inventory-comparison-2026-08-13",
+  "registration_sha256": "7306433fb84c80def4b4a7cb35b4546e6f6fe776ff9332378b1fcbc872ef94c5",
+  "source_review": {
+    "path": "internal/evidence/reports/2026-08-13-provider-source-recheck-v3.json",
+    "sha256": "fc6c0e004173463b50b865f72833dc7cbc2fc59c59c7058626eae54dc42b580e",
+    "retrieved_at_utc": "2026-08-13T05:12:13.9883914Z"
+  },
+  "implementation_commit": "c86aee32b67b10881a86d3b3f0d4db3a05f2ef47",
+  "worktree_clean_before_output": true,
+  "execution_mode": "live_provider_metadata_split_inventory_only",
+  "evidence_class": "component_only",
+  "network_access": true,
+  "provider_bytes_received": true,
+  "execution_host": {
+    "operating_system": "windows",
+    "architecture": "x86_64"
+  },
+  "started_at_utc": "2026-08-13T05:16:45.4407783Z",
+  "completed_at_utc": "2026-08-13T05:16:49.8616916Z",
+  "started_monotonic_ns": 216100,
+  "completed_monotonic_ns": 4421126800,
+  "duration_monotonic_ns": 4420910700,
+  "registered_request_order": [
+    "geonet_nz_bh",
+    "geonet_nz_hh",
+    "geonet_nz_bn",
+    "geonet_nz_hn",
+    "geofon_cx_bh",
+    "geofon_cx_hh",
+    "geofon_cx_bn",
+    "geofon_cx_hn"
+  ],
+  "requests_attempted": 2,
+  "total_response_bytes": 9289,
+  "candidates": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "provider": "GeoNet",
+      "network": "NZ",
+      "started_at_utc": "2026-08-13T05:16:45.4407983Z",
+      "completed_at_utc": "2026-08-13T05:16:46.5156967Z",
+      "started_monotonic_ns": 221700,
+      "completed_monotonic_ns": 1075132200,
+      "duration_monotonic_ns": 1074910500,
+      "outcome": "failed_no_rows",
+      "complete": false,
+      "response_bytes": 386,
+      "requests": [
+        {
+          "request_id": "geonet_nz_bh",
+          "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+          "channel_family": "BH?",
+          "url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "b436261d30ddf2cab83f4453ad751d000ce9ee79da4683ad7b534ff7b65aa884",
+          "started_at_utc": "2026-08-13T05:16:45.4408046Z",
+          "completed_at_utc": "2026-08-13T05:16:46.5156967Z",
+          "started_monotonic_ns": 227900,
+          "completed_monotonic_ns": 1075132200,
+          "duration_monotonic_ns": 1074904300,
+          "outcome": "failed",
+          "transport": {
+            "requested_host": "service-nrt.geonet.org.nz",
+            "requested_url": "https://service-nrt.geonet.org.nz/fdsnws/station/1/query?network=NZ&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+            "resolved_addresses": [
+              "52.64.126.111:443",
+              "13.210.172.185:443"
+            ],
+            "selected_address": "52.64.126.111:443",
+            "connected_peer": "52.64.126.111:443",
+            "dns_queries": 1,
+            "address_attempts": 1,
+            "connections_opened": 1,
+            "tls_protocol": "TLSv1_2",
+            "tls_cipher_suite": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+            "alpn_protocol": "http/1.1",
+            "peer_certificate_sha256": "a7ccd1a655b7fd6833962d3c1082beb4e552298a4885131b8974ff995ccddd79",
+            "redirects_followed": 0,
+            "retries": 0,
+            "proxy_used": false,
+            "plaintext_fallback": false,
+            "connection_reused": false,
+            "http_bytes_received": 1285,
+            "phases": {
+              "dns": {
+                "started_monotonic_ns": 274000,
+                "completed_monotonic_ns": 29011600,
+                "duration_monotonic_ns": 28737600
+              },
+              "tcp_connect": {
+                "started_monotonic_ns": 29117000,
+                "completed_monotonic_ns": 232490500,
+                "duration_monotonic_ns": 203373500
+              },
+              "tls_handshake": {
+                "started_monotonic_ns": 233082800,
+                "completed_monotonic_ns": 866636400,
+                "duration_monotonic_ns": 633553600
+              },
+              "request_write": {
+                "started_monotonic_ns": 866687800,
+                "completed_monotonic_ns": 866763800,
+                "duration_monotonic_ns": 76000
+              },
+              "response_header": {
+                "started_monotonic_ns": 866764000,
+                "completed_monotonic_ns": 1075009200,
+                "duration_monotonic_ns": 208245200
+              },
+              "response_body": {
+                "started_monotonic_ns": 1075009200,
+                "completed_monotonic_ns": 1075013400,
+                "duration_monotonic_ns": 4200
+              }
+            }
+          },
+          "http": {
+            "version": "HTTP/1.1",
+            "status": 400,
+            "framing": "content_length",
+            "header_bytes": 899,
+            "header_fields": 12,
+            "media_type": "text/plain; charset=utf-8",
+            "content_encoding": null,
+            "location_header_present": false,
+            "authentication_challenge_present": false,
+            "set_cookie_present": false,
+            "upgrade_present": false,
+            "declared_content_length": 386,
+            "response_bytes": 386,
+            "response_sha256": "3c1016f743c9bcf60cdd88396c630744c96846c7d8f97efd37175416b39243b3"
+          },
+          "error_diagnostic": {
+            "kind": "fdsn_error_first_line",
+            "observed_status": 400,
+            "reason": "Bad Request",
+            "reason_truncated": false
+          },
+          "row_count": 0,
+          "normalized_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "failure": {
+            "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+            "request_id": "geonet_nz_bh",
+            "stage": "validation",
+            "category": "unexpected_http_status",
+            "detail": "unexpected_http_status: HTTP status 400 is not registered",
+            "scope": "candidate_local",
+            "retryable": false
+          }
+        }
+      ],
+      "row_count": 0,
+      "station_count": 0,
+      "three_component_group_count": 0,
+      "family_summaries": [
+        {
+          "family": "BH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "BN?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HN?",
+          "row_count": 0,
+          "station_count": 0
+        }
+      ],
+      "missing_families": [
+        "BH?",
+        "HH?",
+        "BN?",
+        "HN?"
+      ],
+      "sample_rate_summaries": [],
+      "normalized_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": [],
+      "failure": {
+        "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+        "request_id": "geonet_nz_bh",
+        "stage": "validation",
+        "category": "unexpected_http_status",
+        "detail": "unexpected_http_status: HTTP status 400 is not registered",
+        "scope": "candidate_local",
+        "retryable": false
+      }
+    },
+    {
+      "candidate_id": "northern_chile_ipoc_geofon",
+      "provider": "GEOFON Data Centre",
+      "network": "CX",
+      "started_at_utc": "2026-08-13T05:16:46.5158866Z",
+      "completed_at_utc": "2026-08-13T05:16:49.8616916Z",
+      "started_monotonic_ns": 1075311300,
+      "completed_monotonic_ns": 4421126800,
+      "duration_monotonic_ns": 3345815500,
+      "outcome": "failed_no_rows",
+      "complete": false,
+      "response_bytes": 8903,
+      "requests": [
+        {
+          "request_id": "geofon_cx_bh",
+          "candidate_id": "northern_chile_ipoc_geofon",
+          "channel_family": "BH?",
+          "url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+          "canonical_request_sha256": "6593774707bdc3ca6c3e27c24cbe82b8bcb10867c93a31f769daa2f12cdf55bb",
+          "started_at_utc": "2026-08-13T05:16:46.5158905Z",
+          "completed_at_utc": "2026-08-13T05:16:49.8616916Z",
+          "started_monotonic_ns": 1075313800,
+          "completed_monotonic_ns": 4421126800,
+          "duration_monotonic_ns": 3345813000,
+          "outcome": "failed",
+          "transport": {
+            "requested_host": "geofon.gfz.de",
+            "requested_url": "https://geofon.gfz.de/fdsnws/station/1/query?network=CX&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00Z&endtime=2026-08-13T00%3A00%3A00Z&level=channel&includerestricted=false&format=text&nodata=204",
+            "resolved_addresses": [
+              "139.17.228.65:443"
+            ],
+            "selected_address": "139.17.228.65:443",
+            "connected_peer": "139.17.228.65:443",
+            "dns_queries": 1,
+            "address_attempts": 1,
+            "connections_opened": 1,
+            "tls_protocol": "TLSv1_3",
+            "tls_cipher_suite": "TLS13_AES_256_GCM_SHA384",
+            "alpn_protocol": "http/1.1",
+            "peer_certificate_sha256": "c891a66ebe239218c3a3c66a2bacb8e9106c227855eb1da175f73d856c14cd06",
+            "redirects_followed": 0,
+            "retries": 0,
+            "proxy_used": false,
+            "plaintext_fallback": false,
+            "connection_reused": false,
+            "http_bytes_received": 9224,
+            "phases": {
+              "dns": {
+                "started_monotonic_ns": 1075321800,
+                "completed_monotonic_ns": 1076309200,
+                "duration_monotonic_ns": 987400
+              },
+              "tcp_connect": {
+                "started_monotonic_ns": 1076324300,
+                "completed_monotonic_ns": 1184730400,
+                "duration_monotonic_ns": 108406100
+              },
+              "tls_handshake": {
+                "started_monotonic_ns": 1184957200,
+                "completed_monotonic_ns": 1314128600,
+                "duration_monotonic_ns": 129171400
+              },
+              "request_write": {
+                "started_monotonic_ns": 1314174400,
+                "completed_monotonic_ns": 1314187900,
+                "duration_monotonic_ns": 13500
+              },
+              "response_header": {
+                "started_monotonic_ns": 1314188100,
+                "completed_monotonic_ns": 4420392900,
+                "duration_monotonic_ns": 3106204800
+              },
+              "response_body": {
+                "started_monotonic_ns": 4420392900,
+                "completed_monotonic_ns": 4421039500,
+                "duration_monotonic_ns": 646600
+              }
+            }
+          },
+          "http": {
+            "version": "HTTP/1.1",
+            "status": 200,
+            "framing": "chunked",
+            "header_bytes": 301,
+            "header_fields": 8,
+            "media_type": "text/plain; charset=utf-8",
+            "content_encoding": null,
+            "location_header_present": false,
+            "authentication_challenge_present": false,
+            "set_cookie_present": false,
+            "upgrade_present": false,
+            "declared_content_length": null,
+            "response_bytes": 8903,
+            "response_sha256": "0d4c37cf0a2f2f8b5fb987b3248643509821bc31cdc59e8425f538d4cc114d72"
+          },
+          "error_diagnostic": null,
+          "row_count": 0,
+          "normalized_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "failure": {
+            "candidate_id": "northern_chile_ipoc_geofon",
+            "request_id": "geofon_cx_bh",
+            "stage": "validation",
+            "category": "invalid_timestamp",
+            "detail": "invalid_timestamp: invalid_timestamp: line 2: start_time is not an RFC 3339 timestamp",
+            "scope": "candidate_local",
+            "retryable": false
+          }
+        }
+      ],
+      "row_count": 0,
+      "station_count": 0,
+      "three_component_group_count": 0,
+      "family_summaries": [
+        {
+          "family": "BH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HH?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "BN?",
+          "row_count": 0,
+          "station_count": 0
+        },
+        {
+          "family": "HN?",
+          "row_count": 0,
+          "station_count": 0
+        }
+      ],
+      "missing_families": [
+        "BH?",
+        "HH?",
+        "BN?",
+        "HN?"
+      ],
+      "sample_rate_summaries": [],
+      "normalized_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": [],
+      "failure": {
+        "candidate_id": "northern_chile_ipoc_geofon",
+        "request_id": "geofon_cx_bh",
+        "stage": "validation",
+        "category": "invalid_timestamp",
+        "detail": "invalid_timestamp: invalid_timestamp: line 2: start_time is not an RFC 3339 timestamp",
+        "scope": "candidate_local",
+        "retryable": false
+      }
+    }
+  ],
+  "failure_count": 2,
+  "failures": [
+    {
+      "candidate_id": "aotearoa_new_zealand_geonet_nrt",
+      "request_id": "geonet_nz_bh",
+      "stage": "validation",
+      "category": "unexpected_http_status",
+      "detail": "unexpected_http_status: HTTP status 400 is not registered",
+      "scope": "candidate_local",
+      "retryable": false
+    },
+    {
+      "candidate_id": "northern_chile_ipoc_geofon",
+      "request_id": "geofon_cx_bh",
+      "stage": "validation",
+      "category": "invalid_timestamp",
+      "detail": "invalid_timestamp: invalid_timestamp: line 2: start_time is not an RFC 3339 timestamp",
+      "scope": "candidate_local",
+      "retryable": false
+    }
+  ],
+  "executor_verdict": "fail",
+  "comparison_verdict": "insufficient_evidence",
+  "retention": {
+    "raw_http_response_persisted": false,
+    "raw_http_response_sha256_persisted": true,
+    "normalized_error_first_line_persisted_when_safe": true,
+    "normalized_station_channel_metadata_persisted": true,
+    "partial_candidate_rows_persisted": true,
+    "dns_tls_http_phase_evidence_persisted": true,
+    "certificate_bytes_persisted": false,
+    "waveform_requested": false,
+    "waveform_persisted": false,
+    "credentials_persisted": false,
+    "public_redistribution_authorized": false
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "availability_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

@@ -1,0 +1,83 @@
+# Security Policy
+
+This repository is an experimental R0 research workspace. It has no public alert
+service, production provider connection, credential, signing key, or automated
+protective action. A successful local doctor report is not a security
+certification.
+
+## Reporting a vulnerability
+
+When the repository is hosted on a platform with private security advisories, use
+that private channel. Otherwise contact the current maintainers through a private
+channel listed by the repository host before opening a public issue. Do not attach
+credentials, restricted waveform data, raw capture objects, or exploitable
+payloads to a public report.
+
+Include affected commit, platform, minimal reproduction, impact, and whether the
+issue can corrupt or suppress capture evidence. Maintainers should preserve the
+report and affected immutable evidence, classify exposure, issue a corrective
+release or rollback, and publish an incident record when disclosure is safe.
+
+## Groundwork security controls
+
+- unsafe Rust is forbidden;
+- inputs and metadata headers have fixed size limits;
+- queues and payloads are bounded;
+- capture identities and objects use SHA-256;
+- immutable writes refuse replacement;
+- temporary and orphaned objects fail verification;
+- strict TOML rejects unknown fields and real-provider enablement;
+- paths inside the Git worktree are rejected for capture data;
+- raw payloads are excluded from normal tracing;
+- dependencies are locked and checked by `cargo deny`;
+- CI requires no repository secret for pull-request validation.
+
+These controls do not authenticate a provider, prove crash durability on every
+filesystem, or validate seismological evidence. The
+[R0/R1 threat and privacy model](THREAT_AND_PRIVACY_MODEL.md) records the current
+trust boundaries, abuse cases, residual risks, and release-entry controls.
+Component-specific provider, distribution, signing, client, scientific-model,
+and operational threat models remain gated future work.
+
+The opt-in Iteration 0 provider-audit probe is a separately bounded evidence
+tool. Its plaintext public-data connection is unauthenticated, its header and
+INFO inputs are size bounded, and opaque payloads are hashed in memory and
+discarded. It is not approved for production ingestion or raw retention. The
+production network boundary remains blocked on the threat model, trusted
+transport, provider terms, and SEC-001 fuzz evidence.
+
+The separately registered inventory-only probe uses the same unauthenticated
+transport limitation but is constrained to one INFO request. It rejects
+oversized or malformed framing before retaining structured inventory, discards
+the original INFO JSON, sends no data-phase command, and is covered by a local
+loopback mock. Those controls do not authenticate the provider or authorize
+production ingestion.
+
+The version-2 GeoNet/GEOFON metadata comparison uses a separate authenticated
+HTTPS boundary accepted in ADR-0008. It performs direct platform-root Rustls
+TLS 1.2/1.3 with hostname verification and HTTP/1.1-only ALPN, attempts only the
+first resolved address once, and has no proxy, credential, cookie, redirect,
+retry, decompression, pooling, reuse, key logging, or plaintext fallback. A
+generated-CA loopback suite covers a valid exchange plus wrong-host, expired,
+not-yet-valid, untrusted, and plaintext failures. Resolver/connect/deadline and
+HTTP policy faults are deterministic and network-free. This is an opt-in
+two-request metadata audit in `xtask`, not a daemon adapter or production trust
+boundary; platform-root and revocation behavior remains operating-system
+specific as documented in ADR-0008.
+
+The audit framing/INFO parser, FDSN station channel-text parser, narrow HTTP/1.1
+response parser, and both existing format-1 capture readers now share their
+production byte boundaries with unit tests, a deterministic cross-platform
+smoke runner, and pinned cargo-fuzz AddressSanitizer targets. All five current
+parser sub-scopes have passing local sanitizer evidence.
+This does not authenticate a provider, authorize external capture or provider
+bytes to enter the production path, replace independent security review, or
+close global SEC-001. Observed remote campaigns, longer owned campaigns, a
+named triage owner, future parser boundaries, and any production provider
+transport-authentication decision remain open.
+
+## Supported versions
+
+Only the current main branch and the latest released groundwork revision, if any,
+receive security fixes. No stable public API or warning-service support promise
+exists yet. Format-1 readers must nevertheless be retained for compatibility.

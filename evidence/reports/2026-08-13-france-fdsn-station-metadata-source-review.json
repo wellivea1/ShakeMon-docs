@@ -1,0 +1,411 @@
+{
+  "schema_version": "eew.france-fdsn-station-metadata-source-review/1",
+  "review_id": "france-fdsn-station-metadata-source-review-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T16:34:39.9272576Z",
+  "evidence_class": "official_standard_and_retained_provider_document_review",
+  "scope": "offline source and exact-query-contract review for a separately versioned France FDSN station-metadata preflight",
+  "repository_checkpoint": "6bab11549737f9212f810272a264c12258d1ac9b",
+  "network_access": {
+    "network_used_during_this_review": false,
+    "official_page_requests": 0,
+    "standard_document_requests": 0,
+    "provider_dns_queries": 0,
+    "provider_connections": 0,
+    "provider_http_requests": 0,
+    "provider_bytes_received": false,
+    "waveform_requests": 0,
+    "credentials_used": false
+  },
+  "immutable_inputs": [
+    {
+      "path": "internal/evidence/reports/2026-08-13-provider-candidate-document-screen-v2.json",
+      "bytes": 48230,
+      "sha256": "ef37818e0489f26cc967f1e42a6fb3b0734b14bf272832adddffd9cf337e5eb9",
+      "use": "retained official provider policy, terms, mainland-network, channel-family, and metadata-publication findings"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-france-seedlink-documentation-clarification-v2.json",
+      "bytes": 9904,
+      "sha256": "c4047ff86d459db467e651a7f0c4d4a71c0c8fd1c6e1cc375cd7f07c5c234985",
+      "use": "retained exact FDSN station service reference and permanent-network list"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-fdsn-station-text-compatibility-review.json",
+      "bytes": 3651,
+      "sha256": "6e706700cb63a6414f11c58aeede6ca01e5191aa421e1bd6ff9c22e4d260b363",
+      "use": "retained normative FDSN query and channel-text compatibility findings"
+    },
+    {
+      "path": "internal/evidence/reports/2026-08-13-fdsn-station-text-compatibility-implementation.json",
+      "bytes": 8838,
+      "sha256": "fcf4b3c3048773527266e133a0e4f7a8c5166cf7fc6e0023bbb0163c5a6814f6",
+      "use": "existing parser implementation and deterministic/sanitizer evidence"
+    },
+    {
+      "path": "internal/decisions/0008-inventory-comparison-https-transport.md",
+      "bytes": 10952,
+      "sha256": "caaa2c7d3f9fff9c451f0feddad4132d99472af08fc887f854bd85090ad675ca",
+      "use": "accepted direct authenticated HTTPS transport policy"
+    },
+    {
+      "path": "internal/decisions/0013-fdsn-station-text-time-and-header-compatibility.md",
+      "bytes": 10499,
+      "sha256": "cbd43919ee74c9e290dc69a16b3272bfd51d5616af1d02e512a5d3a8747d459c",
+      "use": "accepted suffix-free UTC and strict FDSN channel-text profile"
+    },
+    {
+      "path": "internal/decisions/0024-unpaginated-streams-ceiling-and-fdsn-metadata-successor.md",
+      "bytes": 11530,
+      "sha256": "0f61b83eb56ae7c24c57e66d6a1c37277e69022a0557e3e6e4122a87f303c2cd",
+      "use": "consumed SeedLink disposition and authorization for this offline design review only"
+    }
+  ],
+  "official_evidence": {
+    "standards": [
+      {
+        "publisher": "International Federation of Digital Seismograph Networks",
+        "title": "FDSN Web Service Specification Commonalities 1.2",
+        "url": "https://www.fdsn.org/webservices/FDSN-WS-Specification-Commonalities-1.2.pdf",
+        "bytes": 268186,
+        "sha256": "4ffbcbebd66db7d75200edcee142e093d1bb48817c0951159567ed266446ca48",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "relevant_findings": [
+          "FDSN query times are UTC and the registered wire form omits a zone suffix.",
+          "A question mark is a single-character wildcard.",
+          "HTTP errors and no-data behavior are explicitly representable."
+        ]
+      },
+      {
+        "publisher": "International Federation of Digital Seismograph Networks",
+        "title": "FDSN WS Specification - fdsnws-station 1.1",
+        "url": "https://www.fdsn.org/webservices/fdsnws-station-1.1.pdf",
+        "bytes": 285148,
+        "sha256": "159159281b710d58bca826930f9deeedd0d66c0abc40b5e27ea4fadb0a35a755",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "relevant_findings": [
+          "The query method supports network, channel, starttime, endtime, level, includerestricted, format, and nodata parameters.",
+          "Channel-level text output has a documented pipe-delimited schema and bounded comments.",
+          "Metadata epochs intersecting either inclusive query boundary are eligible."
+        ]
+      }
+    ],
+    "provider_documents": [
+      {
+        "source_id": "fr_data_policy",
+        "url": "https://seismology.epos-france.fr/data-policy/",
+        "retained_body_sha256": "ea882b863fa36d06e8539b0642c4838031d73792061750cff3f0d406c9cd295a",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "finding": "network metadata are stated to be public; open data are CC BY 4.0 with attribution; temporary-network data can be restricted"
+      },
+      {
+        "source_id": "fr_service_terms",
+        "url": "https://ws.resif.fr/terms_of_services/",
+        "retained_body_sha256": "aae454f2e35bc2f5a928a361305b7dec54cdeeb100bd1ea8c77f6cb8e898edf0",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "finding": "continuous real-time use must not poll web services; one bounded metadata audit is distinct from continuous polling; client IP logging is documented"
+      },
+      {
+        "source_id": "fr_seismology_information_system",
+        "url": "https://seismology.epos-france.fr/resif-information-system/",
+        "retained_body_sha256": "03e7c608072b0a182b3e4af9519f2883d0d42d077b4082f4617a9cd71b95fb6d",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "finding": "RLBP provides mainland broadband coverage and RAP provides permanent accelerometric coverage"
+      },
+      {
+        "source_id": "fr_webservice_examples",
+        "url": "https://seismology.epos-france.fr/url-examples/",
+        "retained_body_sha256": "f4205a13fad66234937e03399f48e11ec89b115575bab8faaba1a6da55c5384a",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "finding": "station-query shapes include BH and HH broadband examples and FR/RA HN accelerometric examples; restricted access uses a separate queryauth path"
+      },
+      {
+        "source_id": "fr_seedlink_documentation_clarification",
+        "url": "https://seismology.epos-france.fr/real-time-seedlink/",
+        "retained_body_sha256": "1f3971317e59b94ab5a44f14930032183bb9d059e02e913f99a0ee71e44a02d8",
+        "retrieved_during_this_review": false,
+        "retained_body_present": false,
+        "finding": "the page identifies https://seisdata.epos-france.fr/fdsnws/station/1 as complete metadata for broadcast real-time streams and lists permanent network codes"
+      }
+    ]
+  },
+  "local_source_review": [
+    {
+      "path": "xtask/src/provider_audit/https.rs",
+      "bytes": 61817,
+      "sha256": "8c239804a27e2db3566936b065fce636c807cb23620a8bf3dee703299c92d535",
+      "relevant_lines": [349, 404, 630, 646, 682, 852, 1063],
+      "finding": "existing synchronous transport exposes injected clock/resolver/connector seams, exact request rendering, first-address-only direct TLS, redacted evidence, and explicit validation"
+    },
+    {
+      "path": "xtask/src/provider_audit/http1.rs",
+      "bytes": 27749,
+      "sha256": "516fa8f18276acb4dd54f225e958bcac348c7de3a9872460a4b05f29a24ec49e",
+      "relevant_lines": [10, 17, 34, 76, 83, 118, 664],
+      "finding": "existing reader bounds headers and bodies and supports only explicit content-length, chunked, or close-delimited HTTP/1.1 framing"
+    },
+    {
+      "path": "xtask/src/provider_audit/inventory_compare/parser.rs",
+      "bytes": 36900,
+      "sha256": "c42661b316affc656298b9e8824d728e027c3804cca098ac6695efc3aa8290b8",
+      "relevant_lines": [55, 96, 231, 317, 372, 600],
+      "finding": "existing shared parser preserves exact rows, validates one exact network and registered family, implements strict FDSN UTC and duplicate/interval rules, and has a shared fuzz entry"
+    },
+    {
+      "path": "xtask/src/provider_audit/inventory_compare/live/successor.rs",
+      "bytes": 150683,
+      "sha256": "e70256ef91f9db932028be9daf12f61e2a4e3c85fcbd99760075434dd5bdd095",
+      "relevant_lines": [115, 128, 1373, 1625, 1810, 1878, 1909, 2806],
+      "finding": "the version-4 caller demonstrates four serial requests per candidate, exact canonical hashing, candidate byte/row/deadline accumulation, strict normalization, and read-back without requiring a new dependency"
+    }
+  ],
+  "scope_decision": {
+    "candidate_id": "metropolitan_france_epos_france_fdsn_metadata",
+    "service_root": "https://seisdata.epos-france.fr/fdsnws/station/1",
+    "query_endpoint": "https://seisdata.epos-france.fr/fdsnws/station/1/query",
+    "selected_network_families": [
+      { "network": "FR", "channel_family": "BH?", "basis": "retained RLBP mainland broadband and BH example" },
+      { "network": "FR", "channel_family": "HH?", "basis": "retained RLBP mainland broadband and HH example" },
+      { "network": "FR", "channel_family": "HN?", "basis": "retained FR accelerometric HN example" },
+      { "network": "RA", "channel_family": "HN?", "basis": "retained RAP permanent accelerometric and RA HN example" }
+    ],
+    "excluded_permanent_networks": ["RD", "MT", "G", "WI", "ND", "CL", "MQ", "PF", "GL"],
+    "excluded_channel_families": ["BN?"],
+    "exclusion_reason": "no exact retained metropolitan-France role and family mapping is needed or sufficiently documented for this bounded preflight",
+    "temporary_networks_excluded": true,
+    "restricted_metadata_excluded": true,
+    "queryauth_excluded": true
+  },
+  "query_contract": {
+    "method": "GET",
+    "host": "seisdata.epos-france.fr",
+    "reference_start_utc": "2026-08-12T00:00:00Z",
+    "reference_end_utc": "2026-08-13T00:00:00Z",
+    "wire_starttime": "2026-08-12T00:00:00",
+    "wire_endtime": "2026-08-13T00:00:00",
+    "wire_time_profile": "FDSN UTC whole seconds without a zone suffix",
+    "interval_intersection": "inclusive at both boundaries",
+    "canonical_request_definition": "UTF-8 bytes of GET, LF, exact full URL, LF",
+    "requests": [
+      {
+        "ordinal": 1,
+        "request_id": "fr_bh",
+        "network": "FR",
+        "channel_family": "BH?",
+        "url": "https://seisdata.epos-france.fr/fdsnws/station/1/query?network=FR&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "request_target": "/fdsnws/station/1/query?network=FR&channel=BH%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "canonical_request_bytes": 211,
+        "canonical_request_sha256": "42ab105c14ac21cbc9cf434dc745dc4d72cc5a145236ac1140c5d5462577fd17",
+        "rendered_http_request_bytes": 342,
+        "rendered_http_request_sha256": "bf3de0fb720d32eaf3ac4f466ac9ac52fcd116633d81c120eaaa6e44a3640ac2"
+      },
+      {
+        "ordinal": 2,
+        "request_id": "fr_hh",
+        "network": "FR",
+        "channel_family": "HH?",
+        "url": "https://seisdata.epos-france.fr/fdsnws/station/1/query?network=FR&channel=HH%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "request_target": "/fdsnws/station/1/query?network=FR&channel=HH%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "canonical_request_bytes": 211,
+        "canonical_request_sha256": "80f5948793d91105fac89bb58b74c5aa108ae6bc9b9d6c4945b445f443c63136",
+        "rendered_http_request_bytes": 342,
+        "rendered_http_request_sha256": "32b7dc7427c115c98633769db0d59f65737c42d99733ad4e30d2f054b74fed70"
+      },
+      {
+        "ordinal": 3,
+        "request_id": "fr_hn",
+        "network": "FR",
+        "channel_family": "HN?",
+        "url": "https://seisdata.epos-france.fr/fdsnws/station/1/query?network=FR&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "request_target": "/fdsnws/station/1/query?network=FR&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "canonical_request_bytes": 211,
+        "canonical_request_sha256": "d6141081e8c792a01ae19a2fa79adb1548f56baa4a4fff981115d8b413a2cc3f",
+        "rendered_http_request_bytes": 342,
+        "rendered_http_request_sha256": "85bcd8c13dd96389ed69f98a00f982747809de52d753864e217c0456538b0ca4"
+      },
+      {
+        "ordinal": 4,
+        "request_id": "ra_hn",
+        "network": "RA",
+        "channel_family": "HN?",
+        "url": "https://seisdata.epos-france.fr/fdsnws/station/1/query?network=RA&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "request_target": "/fdsnws/station/1/query?network=RA&channel=HN%3F&starttime=2026-08-12T00%3A00%3A00&endtime=2026-08-13T00%3A00%3A00&level=channel&includerestricted=false&format=text&nodata=204",
+        "canonical_request_bytes": 211,
+        "canonical_request_sha256": "d170e261b335e94cfb15c24212df5c20ee84a01fdc32b62a033597cfca880443",
+        "rendered_http_request_bytes": 342,
+        "rendered_http_request_sha256": "a491da89d1c774a16a7ec42e0f1ff3a6a5dc32ebcbe10b7961eec9b2fde8f58e"
+      }
+    ],
+    "headers_in_order": [
+      "Host: seisdata.epos-france.fr",
+      "User-Agent: eew-iteration0-france-fdsn-metadata/0.1",
+      "Accept: text/plain",
+      "Accept-Encoding: identity",
+      "Connection: close"
+    ],
+    "forbidden_headers": ["Authorization", "Cookie", "If-Modified-Since", "If-None-Match", "Range", "Referer", "Origin", "Forwarded", "X-Forwarded-For"],
+    "tls": {
+      "server_authenticated": true,
+      "hostname_verification": "exact registered host",
+      "sni": true,
+      "versions": ["TLS1.2", "TLS1.3"],
+      "alpn": ["http/1.1"],
+      "platform_trust_verifier": true,
+      "client_authentication": false,
+      "plaintext_fallback": false,
+      "proxy": false,
+      "redirects": 0,
+      "retries": 0,
+      "connection_reuse": false,
+      "compression": false,
+      "key_logging": false
+    },
+    "ordering": {
+      "serial": true,
+      "stop_after_first_failure": true,
+      "dns_resolutions_maximum": 4,
+      "addresses_attempted_per_request": 1,
+      "connections_maximum": 4,
+      "fallback_addresses": 0,
+      "request_retries": 0
+    },
+    "limits": {
+      "connect_timeout_ns_per_request": 10000000000,
+      "read_write_stall_timeout_ns": 15000000000,
+      "candidate_and_total_deadline_ns": 45000000000,
+      "maximum_header_bytes_per_response": 65536,
+      "maximum_header_fields_per_response": 64,
+      "maximum_body_bytes_per_response": 2097152,
+      "maximum_total_body_bytes": 8388608,
+      "maximum_line_bytes": 16384,
+      "maximum_rows_per_response": 15000,
+      "maximum_total_rows": 50000,
+      "maximum_error_input_bytes": 16384,
+      "maximum_error_reason_bytes": 160,
+      "maximum_registration_bytes": 65536,
+      "maximum_observation_bytes": 67108864
+    },
+    "response_policy": {
+      "accepted_statuses": [200, 204],
+      "http_200_media_type": "text/plain with optional parameters, case-insensitive base media type",
+      "http_204_body": "must be empty",
+      "accepted_framing": ["content_length", "chunked", "close_delimited"],
+      "global_stops": [
+        "redirect_status_or_location",
+        "authentication_challenge",
+        "set_cookie",
+        "protocol_upgrade",
+        "non_identity_content_encoding",
+        "ambiguous_or_malformed_framing",
+        "truncation",
+        "bounds_failure",
+        "candidate_deadline",
+        "registration_or_source_drift",
+        "storage_failure"
+      ],
+      "raw_error_body_retained": false,
+      "bounded_safe_first_line_error_normalization": true
+    },
+    "parser": {
+      "implementation": "shared ADR-0013 FDSN channel-text parser",
+      "expected_networks_per_request": 1,
+      "expected_channel_families_per_request": 1,
+      "preserve_original_identity": true,
+      "preserve_original_numeric_unit_sensor_and_timestamp_text": true,
+      "identity_case_normalization": false,
+      "canonical_row_sort": true,
+      "semantic_duplicate_rejection": true,
+      "cross_request_duplicate_rejection": true,
+      "invalid_utf8_rejected": true,
+      "unknown_or_duplicate_header_rejected": true,
+      "invalid_network_family_identity_numeric_or_time_rejected": true
+    },
+    "retention": {
+      "raw_http_headers": false,
+      "raw_http_body": false,
+      "raw_error_body": false,
+      "certificate_bytes": false,
+      "resolved_or_peer_addresses": false,
+      "cookie_values": false,
+      "credentials": false,
+      "waveforms": false,
+      "body_hash": true,
+      "canonical_normalized_rows": true,
+      "normalized_rows_hash": true,
+      "redacted_transport_counts_tls_and_timing": true,
+      "typed_failure": true,
+      "attribution_provenance_required": true
+    }
+  },
+  "implementation_contract": {
+    "module": "xtask/src/provider_audit/france_fdsn_metadata.rs",
+    "new_crates": 0,
+    "new_third_party_dependencies": 0,
+    "historical_modules_to_modify": [],
+    "shared_components_to_call": [
+      "provider_audit::https",
+      "provider_audit::http1",
+      "provider_audit::inventory_compare::parser",
+      "existing bounded file/hash/Git-state helpers"
+    ],
+    "live_disabled_initially": true,
+    "disabled_failure_must_precede": ["output_reservation", "dns", "socket_creation", "provider_byte"],
+    "fixture_required": true,
+    "injected_clock_required": true,
+    "strict_attempt_and_result_readback_required": true,
+    "create_only_temporary_and_final_paths_required": true,
+    "same_volume_atomic_promotion_where_supported": true,
+    "incomplete_temporary_is_not_valid_evidence": true,
+    "post_contact_storage_failure_does_not_restore_authority": true,
+    "schema_versions": [
+      "eew.france-fdsn-station-metadata-registration/1",
+      "eew.france-fdsn-station-metadata-protocol/1",
+      "eew.france-fdsn-station-metadata-attempt/1",
+      "eew.france-fdsn-station-metadata-observation/1"
+    ]
+  },
+  "authorization": {
+    "adr_accepts_query_contract": true,
+    "implementation_authorized": true,
+    "fixture_execution_authorized": true,
+    "provider_contact_authorized": false,
+    "live_registration_exists": false,
+    "live_registration_required": true,
+    "fresh_official_document_recheck_required_before_live_registration": true,
+    "registration_must_be_expiring_and_one_use": true,
+    "seedlink_identity_retry_authorized": false,
+    "seedlink_streams_retry_authorized": false,
+    "ringserver_http_workaround_authorized": false
+  },
+  "alternatives_rejected": [
+    "retrying either consumed SeedLink authority",
+    "raising the legacy INFO STREAMS ceiling without a provider bound",
+    "querying all eleven permanent networks",
+    "adding the undocumented BN family",
+    "using queryauth or credentials",
+    "starting with StationXML or a generic metadata client",
+    "continuous polling or daemon integration"
+  ],
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "inventory_accepted": false,
+    "live_broadcast_membership_established": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "raw_waveform_access_or_retention_rights_established": false,
+    "capture_authorized": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "accepted_decision": "ADR-0025",
+  "next_bounded_action": "commit and clean-gate ADR-0025 and this offline review, then implement only the live-disabled France FDSN metadata caller, strict schemas/read-back, deterministic four-response fixture, injected failures, parser properties, and local security evidence without provider contact"
+}

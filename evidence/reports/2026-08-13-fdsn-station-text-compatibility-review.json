@@ -1,0 +1,88 @@
+{
+  "schema_version": "eew.fdsn-station-text-compatibility-review/1",
+  "review_id": "fdsn-station-text-compatibility-2026-08-13",
+  "reviewed_at_utc": "2026-08-13T06:53:52.8209029Z",
+  "evidence_class": "official_standard_document_review",
+  "scope": "offline query grammar and station channel-text compatibility",
+  "provider_access": false,
+  "provider_endpoint_access": false,
+  "waveform_access": false,
+  "credentials_used": false,
+  "raw_provider_data_retained": false,
+  "sources": [
+    {
+      "publisher": "International Federation of Digital Seismograph Networks",
+      "title": "FDSN Web Service Specification Commonalities 1.2",
+      "url": "https://www.fdsn.org/webservices/FDSN-WS-Specification-Commonalities-1.2.pdf",
+      "bytes": 268186,
+      "sha256": "4ffbcbebd66db7d75200edcee142e093d1bb48817c0951159567ed266446ca48",
+      "relevant_pages": [5, 6]
+    },
+    {
+      "publisher": "International Federation of Digital Seismograph Networks",
+      "title": "FDSN WS Specification - fdsnws-station 1.1",
+      "url": "https://www.fdsn.org/webservices/fdsnws-station-1.1.pdf",
+      "bytes": 285148,
+      "sha256": "159159281b710d58bca826930f9deeedd0d66c0abc40b5e27ea4fadb0a35a755",
+      "relevant_pages": [2, 3, 4, 5, 6]
+    }
+  ],
+  "temporary_review": {
+    "directory": "tmp/pdfs",
+    "files_deleted": 9,
+    "bytes_deleted": 2714579,
+    "deletion_verified": true
+  },
+  "findings": [
+    {
+      "finding_id": "time_lexical_profile",
+      "current_behavior": "requires RFC 3339 with an explicit UTC offset",
+      "standard_behavior": "UTC date-only, whole-second, or one-to-six fractional-digit forms without an offset suffix",
+      "verdict": "incompatible"
+    },
+    {
+      "finding_id": "frozen_query_time_values",
+      "current_behavior": "starttime and endtime use a trailing Z",
+      "standard_behavior": "the documented UTC wire forms omit a zone suffix",
+      "verdict": "incompatible_for_successor"
+    },
+    {
+      "finding_id": "query_structure",
+      "current_behavior": "single GET values, registered network, percent-encoded question-mark channel wildcard, channel level, text format, restricted false, nodata 204",
+      "standard_behavior": "all listed parameters and values are supported; question mark is a defined single-character wildcard",
+      "verdict": "compatible"
+    },
+    {
+      "finding_id": "channel_header_scale_frequency",
+      "current_behavior": "accepts ScaleFreq only",
+      "standard_behavior": "formal header uses ScaleFrequency and worked example uses ScaleFreq",
+      "verdict": "incomplete_compatibility"
+    },
+    {
+      "finding_id": "comment_lines",
+      "current_behavior": "requires the exact header first and rejects later hash-prefixed lines",
+      "standard_behavior": "hash-prefixed lines are comments",
+      "verdict": "incomplete_compatibility"
+    },
+    {
+      "finding_id": "interval_boundaries",
+      "current_behavior": "uses half-open rejection at both reference boundaries",
+      "standard_behavior": "selection is inclusive and includes intersecting metadata epochs",
+      "verdict": "incompatible_at_touching_boundaries"
+    }
+  ],
+  "accepted_decision": "ADR-0013",
+  "implementation_required": true,
+  "successor_registration_required": true,
+  "consumed_commands_may_be_retried": false,
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "provider_permission_established": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false
+  }
+}

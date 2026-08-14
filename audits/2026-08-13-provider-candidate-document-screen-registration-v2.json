@@ -1,0 +1,365 @@
+{
+  "schema_version": "eew.provider-candidate-document-screen-registration/2",
+  "registration_id": "iteration-0-provider-candidate-document-screen-2026-08-13-v2",
+  "protocol_version": "eew.provider-candidate-document-screen-protocol/2",
+  "registered_at_utc": "2026-08-13T08:43:39.4434787Z",
+  "expires_at_utc": "2026-08-20T23:59:59Z",
+  "release_stage": "r0_offline_research",
+  "evidence_class": "component_only",
+  "observation_mode": "official_documentation_only",
+  "execution_state": "authorized_after_clean_registration_commit",
+  "execution_authorized": true,
+  "maximum_retrievals_per_source": 1,
+  "decision_commit": "91f8bf1b41f476b2bccb8f9e806996f4afd9e679",
+  "decision_path": "internal/decisions/0016-documentation-response-cookie-semantics.md",
+  "claim": "current official-document comparison only; no provider, region, stream, latency, continuity, rights, capture, scientific, warning, public-candidate, or operational qualification claim",
+  "immutable_predecessor": {
+    "registration_id": "iteration-0-provider-candidate-document-screen-2026-08-13-v1",
+    "registration_path": "internal/audits/2026-08-13-provider-candidate-document-screen-registration-v1.json",
+    "registration_commit": "844c663f73d44ad0224a4fbbbfe04a20044fb872",
+    "registration_bytes": 12826,
+    "registration_sha256": "9f24f4bae6a63602973018e8bcb8b5802c4b33a51732536e942e15ab5fad0328",
+    "result_path": "internal/evidence/reports/2026-08-13-provider-candidate-document-screen-v1.json",
+    "result_commit": "7dba0f59da386cd5492071620dcd4fa314e7e86f",
+    "result_bytes": 19024,
+    "result_sha256": "ffddfcc5d50f0420e718a00918f4b9be626686f2b301d5f1718eb5117cda7a5f",
+    "executor_verdict": "fail",
+    "screen_verdict": "insufficient_evidence",
+    "retrievals_attempted": 1,
+    "retrievals_unattempted": 28,
+    "consumed_request_must_not_be_retried": true
+  },
+  "carried_forward_sources": [
+    {
+      "candidate_id": "metropolitan_france_epos_france",
+      "source_id": "fr_seismology_portal",
+      "url": "https://seismology.epos-france.fr/",
+      "v1_request_attempted": true,
+      "v2_request_authorized": false,
+      "http_status": 200,
+      "body_bytes": 62323,
+      "body_sha256": "7a97442e01bdb2592af2fd8539c0346228b728ec917883f38df133b6862e0e34",
+      "final_url_exact": true,
+      "redirect_count": 0,
+      "tls_verified": true,
+      "set_cookie_names": ["pll_language"],
+      "set_cookie_values_retained": false,
+      "cookie_sent_stored_or_reused": false,
+      "body_retained": false,
+      "headers_retained": false,
+      "manual_review": "The page identifies a near-real-time data server and states that all Epos-France portal data are CC BY 4.0, freely reusable and redistributable with producer credit and no additional redistribution restriction. It does not, by itself, identify an exact inventory or stream endpoint, channel coverage, capture-retention terms, catalog/phase product, GNSS path, or regional-hazard product."
+    }
+  ],
+  "outputs": {
+    "machine_result": "internal/evidence/reports/2026-08-13-provider-candidate-document-screen-v2.json",
+    "human_report": "internal/evidence/reports/2026-08-13-provider-candidate-document-screen-v2.md",
+    "create_new_only": true,
+    "internal_only": true
+  },
+  "retrieval_contract": {
+    "method": "GET",
+    "https_only": true,
+    "documentation_only": true,
+    "serial_in_registration_order": true,
+    "review_before_next_request": true,
+    "user_agent": "eew-iteration0-document-screen/2.0",
+    "accept": "text/html, application/pdf;q=0.9, text/plain;q=0.8",
+    "accept_encoding": "identity",
+    "cookies_sent": false,
+    "cookie_jar": false,
+    "cookie_values_or_attributes_retained": false,
+    "credentials": false,
+    "authorization": false,
+    "proxy": false,
+    "redirects": 0,
+    "retries": 0,
+    "unregistered_fallback": false,
+    "maximum_response_bytes_per_source": 2097152,
+    "maximum_total_response_bytes": 33554432,
+    "connect_timeout_seconds": 10,
+    "total_timeout_seconds_per_source": 30,
+    "temporary_directory_parent": "target",
+    "temporary_body_retention": "only_until_hashing_and_per-source_manual_review",
+    "permanent_body_retention": false,
+    "headers_retained": false,
+    "certificate_bytes_retained": false,
+    "provider_data_retained": false
+  },
+  "response_cookie_policy": {
+    "allowed_classification": "ignored_non_access_control",
+    "required_conditions": [
+      "http_200",
+      "verified_https",
+      "exact_registered_url",
+      "no_redirect_or_location",
+      "no_authentication_or_proxy_challenge",
+      "no_access_denial_status",
+      "documentation_directly_available_without_follow_up",
+      "no_login_form_submission_or_consent_action",
+      "cookie_not_sent_stored_persisted_or_reused",
+      "bounded_review_finds_no_required_state"
+    ],
+    "cookie_name_may_be_retained": true,
+    "cookie_value_or_attributes_may_be_retained": false,
+    "cookie_may_be_sent_stored_or_reused": false,
+    "cookie_name_alone_proves_classification": false,
+    "ambiguous_or_required_state": "stop_all_retrievals"
+  },
+  "forbidden_endpoint_classes": [
+    "fdsn_query",
+    "fdsn_extent",
+    "fdsn_availability",
+    "seedlink_connection",
+    "websocket",
+    "ntrip",
+    "dart_or_realtime_file_tree",
+    "waveform_download",
+    "station_data_response",
+    "catalog_or_phase_data_response",
+    "gnss_data_response",
+    "form_submission",
+    "api_builder_execution"
+  ],
+  "required_disposition_fields": [
+    "station_inventory",
+    "realtime_transport",
+    "broadband_high_rate",
+    "strong_motion",
+    "public_access",
+    "attribution",
+    "local_raw_retention",
+    "redistribution",
+    "catalog_phase",
+    "ground_motion_truth",
+    "gnss",
+    "regional_hazard",
+    "bounded_no_credential_observation"
+  ],
+  "allowed_disposition_verdicts": [
+    "documented",
+    "partially_documented",
+    "unknown",
+    "blocked"
+  ],
+  "allowed_candidate_verdicts": [
+    "eligible_for_future_registration",
+    "insufficient_evidence",
+    "externally_blocked"
+  ],
+  "allowed_overall_verdicts": [
+    "one_candidate_eligible_for_future_registration",
+    "insufficient_evidence",
+    "externally_blocked"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "metropolitan_france_epos_france",
+      "region": "Metropolitan France",
+      "provider_boundary": "Epos-France Seismological Data Center with RLBP, RAP, France Seisme, and Renag official documentation",
+      "sources": [
+        {
+          "source_id": "fr_data_policy",
+          "category": ["public_access", "station_inventory", "realtime_transport", "redistribution"],
+          "url": "https://seismology.epos-france.fr/data-policy/"
+        },
+        {
+          "source_id": "fr_service_terms",
+          "category": ["public_access", "realtime_transport", "privacy", "limits"],
+          "url": "https://ws.resif.fr/terms_of_services/"
+        },
+        {
+          "source_id": "fr_seismology_information_system",
+          "category": ["broadband_high_rate", "strong_motion", "realtime_transport", "ground_motion_truth"],
+          "url": "https://seismology.epos-france.fr/resif-information-system/"
+        },
+        {
+          "source_id": "fr_webservice_examples",
+          "category": ["station_inventory", "strong_motion", "catalog_phase"],
+          "url": "https://seismology.epos-france.fr/url-examples/"
+        },
+        {
+          "source_id": "fr_preassembled_strong_motion",
+          "category": ["strong_motion", "ground_motion_truth"],
+          "url": "https://seismology.epos-france.fr/preassembled-data/"
+        },
+        {
+          "source_id": "fr_reference_catalog",
+          "category": ["catalog_phase"],
+          "url": "https://sismicite.epos-france.fr/axes/axes-1-et-2-bulletin-multi-origines-et-catalogue-de-reference/"
+        },
+        {
+          "source_id": "fr_renag_data",
+          "category": ["gnss", "realtime_transport", "public_access"],
+          "url": "https://renag.epos-france.fr/donnees/"
+        },
+        {
+          "source_id": "fr_renag_policy",
+          "category": ["gnss", "attribution", "redistribution", "local_raw_retention"],
+          "url": "https://renag.epos-france.fr/donnees/politique-de-distribution-et-citation/"
+        },
+        {
+          "source_id": "fr_regional_hazard",
+          "category": ["regional_hazard"],
+          "url": "https://sismicite.epos-france.fr/alea-et-risque-sismique/alea-et-risque-sismiques-en-europe/"
+        }
+      ]
+    },
+    {
+      "candidate_id": "switzerland_sed_ch",
+      "region": "Switzerland",
+      "provider_boundary": "Swiss Seismological Service CHNet with ORFEUS public real-time documentation",
+      "sources": [
+        {
+          "source_id": "ch_waveform_data",
+          "category": ["public_access", "broadband_high_rate", "strong_motion", "ground_motion_truth"],
+          "url": "https://www.seismo.ethz.ch/en/knowledge/earthquake-data-and-analysis-tools/waveform-data/"
+        },
+        {
+          "source_id": "ch_national_network",
+          "category": ["broadband_high_rate", "strong_motion", "realtime_transport"],
+          "url": "https://www.seismo.ethz.ch/en/monitoring/national-seismic-network/"
+        },
+        {
+          "source_id": "ch_network_registry",
+          "category": ["station_inventory", "public_access", "attribution"],
+          "url": "https://networks.seismo.ethz.ch/en/networks/ch/"
+        },
+        {
+          "source_id": "ch_fdsn_documentation",
+          "category": ["station_inventory", "catalog_phase", "public_access"],
+          "url": "https://www.seismo.ethz.ch/en/knowledge/earthquake-data-and-analysis-tools/fdsn-web-services/"
+        },
+        {
+          "source_id": "ch_orfeus_public_seedlink",
+          "category": ["realtime_transport", "public_access"],
+          "url": "https://www.orfeus-eu.org/data/odc/realtime/"
+        },
+        {
+          "source_id": "ch_earthquake_catalogues",
+          "category": ["catalog_phase", "ground_motion_truth"],
+          "url": "https://www.seismo.ethz.ch/en/knowledge/earthquake-data-and-analysis-tools/earthquake-catalogues/"
+        },
+        {
+          "source_id": "ch_swipos_terms",
+          "category": ["gnss", "public_access", "local_raw_retention", "redistribution"],
+          "url": "https://www.swisstopo.admin.ch/en/swiss-positioning-service-swipos-general-terms-and-conditions"
+        },
+        {
+          "source_id": "ch_regional_hazard",
+          "category": ["regional_hazard", "ground_motion_truth"],
+          "url": "https://www.seismo.ethz.ch/en/earthquake-country-switzerland/hazard/for-professionals/"
+        }
+      ]
+    },
+    {
+      "candidate_id": "southern_california_scedc_earthscope",
+      "region": "Southern California",
+      "provider_boundary": "Southern California Earthquake Data Center and SCSN, with EarthScope real-time export and USGS/CGS reference products",
+      "sources": [
+        {
+          "source_id": "socal_scedc_services",
+          "category": ["station_inventory", "catalog_phase", "public_access"],
+          "url": "https://service.scedc.caltech.edu/"
+        },
+        {
+          "source_id": "socal_dataselect_documentation",
+          "category": ["realtime_transport", "public_access", "limits"],
+          "url": "https://service.scedc.caltech.edu/fdsnws/dataselect/1/"
+        },
+        {
+          "source_id": "socal_station_map_help",
+          "category": ["station_inventory", "broadband_high_rate", "strong_motion"],
+          "url": "https://service.scedc.caltech.edu/SCSNStationMap/help.html"
+        },
+        {
+          "source_id": "socal_earthscope_seedlink",
+          "category": ["realtime_transport", "public_access", "limits"],
+          "url": "https://docs.earthscope.org/service/seedlink"
+        },
+        {
+          "source_id": "socal_earthscope_terms",
+          "category": ["public_access", "local_raw_retention", "redistribution", "privacy"],
+          "url": "https://www.earthscope.org/terms-of-service/"
+        },
+        {
+          "source_id": "socal_scedc_citation",
+          "category": ["attribution"],
+          "url": "https://scedc.caltech.edu/about/citation.html"
+        },
+        {
+          "source_id": "socal_realtime_gnss",
+          "category": ["gnss", "realtime_transport", "ground_motion_truth"],
+          "url": "https://scedc.caltech.edu/data/AIST/AISTstp.html"
+        },
+        {
+          "source_id": "socal_webstp_documentation",
+          "category": ["catalog_phase", "strong_motion", "ground_motion_truth"],
+          "url": "https://service.scedc.caltech.edu/webstp/"
+        },
+        {
+          "source_id": "socal_cesmd_policy",
+          "category": ["ground_motion_truth", "public_access", "attribution", "redistribution"],
+          "url": "https://www.strongmotioncenter.org/NCESMD/reports/CESMD_DataPolicy.htm"
+        },
+        {
+          "source_id": "socal_usgs_hazard_model",
+          "category": ["regional_hazard", "ground_motion_truth"],
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/science/2023-50-state-long-term-national-seismic-hazard-model"
+        },
+        {
+          "source_id": "socal_realtime_network_mapping_notice",
+          "category": ["realtime_transport", "station_inventory"],
+          "url": "https://scedc.caltech.edu/news/index.html"
+        }
+      ]
+    }
+  ],
+  "retrieval_source_count": 28,
+  "carried_forward_source_count": 1,
+  "combined_source_count": 29,
+  "candidate_count": 3,
+  "failure_policy": {
+    "ordinary_source_failure": "record_once_without_retry_and_continue_to_other_registered_sources",
+    "redirect_or_location": "stop_all_retrievals_without_following",
+    "authentication_proxy_or_access_control": "stop_all_retrievals",
+    "required_cookie_session_or_consent_state": "stop_all_retrievals",
+    "ignored_non_access_control_cookie": "record_names_only_when_every_response_cookie_policy_condition_is_met_and_continue_without_sending_storing_or_reusing_state",
+    "provider_data_response": "stop_all_retrievals_and_retain_no_body",
+    "body_too_large": "fail_source_and_delete_partial_body",
+    "material_document_change": "record_current_document_and_do_not_infer_a_previously_registered_claim",
+    "candidate_unknowns": "remain_explicit_and_cannot_be_upgraded_by_inference"
+  },
+  "result_invariants": {
+    "exact_candidate_order": [
+      "metropolitan_france_epos_france",
+      "switzerland_sed_ch",
+      "southern_california_scedc_earthscope"
+    ],
+    "exact_retrieval_source_order": "registration order within each candidate",
+    "carried_forward_source_not_requested": true,
+    "all_combined_sources_have_one_result": true,
+    "sha256_lowercase_hex_when_body_received": true,
+    "body_retained_false": true,
+    "headers_retained_false": true,
+    "cookie_values_or_attributes_retained_false": true,
+    "cookies_sent_stored_or_reused_false": true,
+    "source_references_must_resolve": true,
+    "at_most_one_registration_candidate": true,
+    "candidate_selection_is_not_region_selection": true,
+    "qualification_fields_all_false": true
+  },
+  "qualification": {
+    "region_selected": false,
+    "provider_qualified": false,
+    "realtime_stream_inventory_claim": false,
+    "latency_claim": false,
+    "continuity_claim": false,
+    "raw_retention_rights_established": false,
+    "earthquake_detector_exists": false,
+    "warning_capability": false,
+    "scientific_gate_satisfied": false,
+    "public_candidate_gate_satisfied": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "commit this immutable registration, pass cargo xtask ci from the exact clean commit, then retrieve only the 28 exact official documentation URLs once in order with per-source review; never retry the carried-forward source or contact a provider data endpoint"
+}

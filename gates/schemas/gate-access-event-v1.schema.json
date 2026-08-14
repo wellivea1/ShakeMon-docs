@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eew:schema:gate-access-event:1",
+  "title": "Protected gate-corpus access event version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sequence",
+    "actor_id",
+    "actor_role",
+    "occurred_at_utc",
+    "registration_sha256",
+    "corpus_manifest_sha256",
+    "corpus_split",
+    "operation",
+    "reason",
+    "approved_by",
+    "previous_event_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "eew.gate-access-event/1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "actor_id": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "actor_role": {
+      "enum": [
+        "registry_owner",
+        "corpus_custodian",
+        "evaluator",
+        "independent_reviewer",
+        "security_auditor"
+      ]
+    },
+    "occurred_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "registration_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "corpus_manifest_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "corpus_split": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "operation": {
+      "enum": [
+        "metadata_read",
+        "development_read",
+        "protected_outcome_unblind",
+        "result_write",
+        "independent_review"
+      ]
+    },
+    "reason": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "approved_by": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "previous_event_sha256": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
