@@ -31,3 +31,7 @@ Accepted decisions:
 - [`0023-france-seedlink-streams-info-compatibility-preflight.md`](0023-france-seedlink-streams-info-compatibility-preflight.md)
 - [`0024-unpaginated-streams-ceiling-and-fdsn-metadata-successor.md`](0024-unpaginated-streams-ceiling-and-fdsn-metadata-successor.md)
 - [`0025-france-fdsn-station-metadata-preflight.md`](0025-france-fdsn-station-metadata-preflight.md)
+- [`0026-initial-region-and-provider.md`](0026-initial-region-and-provider.md)
+- [`0027-production-seismic-standards-boundary.md`](0027-production-seismic-standards-boundary.md)
+- [`0028-canonical-capture-replay-and-ledger-v1.md`](0028-canonical-capture-replay-and-ledger-v1.md)
+- [`0029-analysis-before-interface-ordering.md`](0029-analysis-before-interface-ordering.md)

@@ -16,12 +16,13 @@ two produced.
 Read `internal/evidence/reports/2026-08-14-independent-implementation-review.md`
 in full before starting. Its three load-bearing findings:
 
-**The product is not wired together.** `eew-ingest` holds every seismic
+**The product was not wired together.** `eew-ingest` held every seismic
 capability in the project — 7,457 lines of SeedLink framing, miniSEED
-admission, StationXML epochs, and transport. Its only workspace consumer is
-`xtask`, for a fuzz target. `eewd` and `eewctl` do not reference it. The daemon
-still runs a synthetic fixture pipeline. Phase C built two good halves and never
-joined them.
+admission, StationXML epochs, and transport — and its only workspace consumer
+was `xtask`, for a fuzz target. Phase C built two good halves and never joined
+them. *Resolved at commit `d59479b`; see §5. The lesson stands even though the
+instance is closed: a capability that no binary can reach is not implemented,
+whatever the matrix says.*
 
 **Ceremony consumed the majority of the project.** Removing `internal/` from
 history dropped the repository from 112 commits to 43. Sixty-nine commits — 62%
@@ -99,38 +100,34 @@ changes. That is maintenance, not a milestone.
 
 ---
 
-## 5. Milestone 1 — close the ingest-to-capture seam
+## 5. Where the build actually is
 
-This is the next thing you build. Nothing else starts first.
+Verify this against the tree before trusting it.
 
-Make a configured SeedLink session persist its received frames through the
-existing immutable capture path, reachable from both binaries.
+**Done and committed.** The ingest-to-capture seam closed at commit `d59479b`,
+"Close SeedLink ingest-to-capture seam". `eew-ingest` is now reachable from both
+binaries: `eewd` runs the configured SeedLink capture path continuously when
+explicitly enabled and keeps its no-connect dry-run, and `eewctl` can capture a
+bounded number of configured provider frames. The finding that motivated this
+prompt is resolved.
 
-Required behavior:
+**In flight, uncommitted.** Deterministic replay and the canonical input ledger:
+`crates/eew-core/src/replay.rs` (2,269 lines), `crates/eew-core/tests/replay.rs`
+(527 lines), roughly 313 added lines of `eewctl` replay and ledger-verify
+commands, plus `eew-core` module and README updates. The fault engine is
+implemented with hash-addressed registrations and checked transformations for
+delay, reorder, duplicate, loss, payload corruption, clock offset, stream
+outage, byte-range clipping, and concurrent synthetic records. Faulted payloads
+exist only in memory; immutable captures are untouched.
 
-- `eewctl` gains a command that connects to a configured provider, subscribes to
-  a configured selector, and captures received frames.
-- `eewd` can run the same path continuously under its existing bounded queue and
-  shutdown semantics.
-- Every captured record carries provider, endpoint, session, and sequence
-  provenance end to end. No identity is reconstructed downstream.
-- Exact received bytes are captured before any decode is trusted.
-- Gaps, overlaps, and sequence resets produce explicit typed dispositions, not
-  silence and not a stall.
-- Per-stream data age is observable.
-- Reconnect and resume use the existing `ResumeState` without duplicating or
-  silently dropping records across the boundary.
-- Backpressure is explicit. A full queue rejects visibly.
-- Live raw retention stays disabled until permitted retention is configured.
+The previous session was interrupted deliberately at 2026-08-14T07:52:46Z, one
+minute after the fault engine landed. It was not blocked and did not fail. The
+tree compiles and 319/319 nextest cases pass.
 
-Both halves already exist and expose the types the seam needs. This is wiring,
-provenance threading, and failure behavior — not new subsystem design. If it
-starts looking like a new subsystem, stop and re-read the existing types.
-
-Definition of done: a real frame from a configured provider lands in an
-immutable capture object with complete provenance, verified by read-back, with
-failure-mode tests for disconnect, malformed frame, sequence reset, and queue
-saturation. `SC-CR-01` and `SC-AD-01` change state on evidence, not assertion.
+**Your first action:** finish and commit the replay work. Run the full gate,
+confirm the ledger references capture hashes without copying raw payload bytes,
+and confirm original-time, accelerated, and stepped modes are deterministic
+across runs. Then continue down §6.
 
 ---
 
@@ -142,32 +139,38 @@ recorded decision.
 1. **Replay** — deterministic replay from exact captures. Original-time,
    accelerated, and step modes; virtual clock; delay, loss, duplication,
    reorder, corruption, clock-error, and outage injection; live receipt time
-   kept distinct from replay time.
+   kept distinct from replay time. *(in flight — finish and commit first)*
 2. **Normalization and station health** — three-component grouping, response and
    sensitivity, explicit physical units, causal filters, orientation, clipping
    and saturation detection, stuck-channel and timing checks, station health
    states. Unknown units or calibration must never become a physical
    measurement.
-3. **Monitoring surface** — see §7. This is where the maintainer's stated goal
-   of a visualization system can first be served.
-4. **Detection and picking** — transparent classical causal baseline first, then
+3. **Detection and picking** — transparent classical causal baseline first, then
    at most one justified learned challenger. Measure arrival-to-pick delay, pick
    error, precision/recall, false picks per station-hour, calibration, and
    low-SNR behavior.
-5. **Association and event identity** — incremental multi-hypothesis
+4. **Association and event identity** — incremental multi-hypothesis
    associator; birth, update, split, merge, supersession, cancel, retire,
    expire; one canonical event-identity authority.
-6. **Location and uncertainty** — fast regional point-source location, regional
+5. **Location and uncertainty** — fast regional point-source location, regional
    travel-time models, station corrections, robust outlier handling, calibrated
    uncertainty, out-of-region fallback.
-7. **Magnitude and large events** — time-dependent magnitude distributions,
-   explicit saturation and clipping states, lower bounds for growing events.
-8. **Ground motion** — source-based and direct-observed products on separate
-   inspectable tracks with separate provenance.
-9. **Alert policy and lifecycle** — issue, update, escalate, expand, downgrade,
+6. **Magnitude and large events** — time-dependent magnitude distributions,
+   explicit saturation and clipping states, lower bounds for growing events,
+   correlated-station handling, finite-fault or evolving-rupture track.
+7. **Ground motion and intensity** — source-based PGA, PGV, spectral
+   acceleration, and intensity products; direct observed-motion propagation
+   independent of source association; site response where available; separate
+   provenance for observed versus predicted; causal real-time intensity kept
+   distinct from finalized intensity; explicit product-fusion policy.
+8. **Alert policy and lifecycle** — issue, update, escalate, expand, downgrade,
    cancel, expire, with exact input and policy-version provenance.
-10. **Distribution and client** — versioned language-neutral protocol, signed
-    revisioned messages, background alert engine independent of any UI.
+9. **Distribution protocol** — versioned language-neutral messages, signed and
+   revisioned, ordered and idempotent, with replay protection and state
+   recovery. The background alert engine is independent of any UI and survives
+   UI closure.
+10. **Desktop client and visualization** — see §7. Everything in items 3 through
+    7 must exist and be scored before this starts.
 11. **Reliability and packaging** — observability, chaos and failover tests,
     SBOM and notices, three-platform packaging, private releases.
 
@@ -179,25 +182,44 @@ abuse; it cannot catch a structurally valid wrong decode.
 
 ---
 
-## 7. The visualization question — decide it, do not drift
+## 7. Visualization comes after the analysis chain — decided
 
-The maintainer's stated goal is a "robust seismic monitoring program **and
-visualization system**." The inherited roadmap defers all UI to Phase L, twelfth
-of thirteen. That ordering is probably wrong for this goal.
+**This is a settled maintainer decision. Do not reopen it and do not route
+around it.**
 
-A monitoring and visualization surface — live waveform display, station and
-channel health, data age, gap and sequence state, capture throughput — depends
-only on ingestion and normalization. It needs **no** detector, associator,
-locator, magnitude estimator, or alert policy. It can therefore land at position
-3 above, immediately after normalization, and it would make every later stage
-easier to debug and demonstrate.
+An earlier draft of this prompt suggested pulling a monitoring surface forward
+to just after normalization, on the argument that waveform and health display
+needs no science. The maintainer rejected that ordering. The product must
+develop **automated seismic analysis and interpretation — including intensity
+and magnitude estimation — before any user interface is built.**
 
-An *alerting* UI is different: it depends on the full science chain and stays at
-position 10.
+Concretely: items 3 through 7 of §6 — detection and picking, association,
+location, magnitude, and ground motion and intensity — must all exist, be
+tested, and be scored against their registered metrics before work starts on
+item 10.
 
-Raise this with the maintainer once, take the decision, record it in one ADR,
-and follow it. Do not defer it silently and do not build a UI as a side effect
-of something else.
+What this rules out:
+
+- No waveform viewer, station map, health dashboard, or "just a small debug UI"
+  ahead of the analysis chain.
+- No visualization built as a side effect of something else. If you find
+  yourself adding a rendering dependency before item 10, stop.
+- No treating a plotting script as a deliverable. Offline diagnostic plots
+  produced during scientific evaluation are research artifacts under
+  `internal/`, not product surface, and they do not migrate into the client.
+
+What this does **not** rule out: structured, machine-readable observability.
+Health, data age, queue depth, per-stream continuity, and gap and sequence state
+should be emitted as versioned structured records throughout, exactly as
+`SC-RS-01` requires. That is instrumentation, and later it is what the client
+consumes. Emitting it is required; drawing it is deferred.
+
+When item 10 does begin, the client is the full one: saved locations, policy
+profiles, full-screen visual alerts, audio and spoken alerts, P/S arrival
+information, observed versus predicted shaking, uncertainty and solution
+disagreement, finite rupture display, station and data-age health, replay and
+scenario mode, waveform inspection, accessibility, background operation, and
+protection against presenting stale or expired alerts as current.
 
 ---
 
@@ -236,10 +258,10 @@ cargo xtask ci
 cargo xtask completion-status --json
 ```
 
-Baseline at the time of writing: 300/300 nextest cases pass; the completion
-contract reports 16 implemented, 15 partial, 65 not implemented,
-`software_complete = false`. A drop below that test count without an explicit
-reason is a regression.
+Baseline at the time of writing: 319/319 nextest cases pass on the uncommitted
+replay tree; the completion contract reports 18 implemented, 13 partial, 65 not
+implemented, `software_complete = false`. A drop below that test count without an
+explicit reason is a regression.
 
 Do not claim hosted CI success unless you observed the GitHub checks.
 
