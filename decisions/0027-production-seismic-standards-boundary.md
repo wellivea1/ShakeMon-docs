@@ -388,6 +388,48 @@ Evidence:
 `../evidence/reports/2026-08-14-causal-passband-filter.md` and
 `../evidence/reports/2026-08-14-causal-passband-filter.json`.
 
+## Validation result - bounded StationXML response-stage retention - 2026-08-14
+
+Exact public commit `ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b`
+retains every validated decoded response under the project-owned
+`eew.stationxml.instrument-response/1` schema instead of discarding stage
+parameters after calibration classification. Each admitted channel epoch now
+keeps the pinned parser identity, exact raw snapshot hash, decoded-response
+hash, streaming full-model hash, normalized sensitivity/unit data, and stages
+sorted by unique contiguous one-based number. Each stage retains a decoded
+stage hash, resolved units, optional gain, one poles/zeros, coefficient, FIR,
+or gain-only representation, and optional decimation parameters.
+
+The existing preflight and decoded-structure bounds remain authoritative.
+The full-model hash streams the retained representation into SHA-256 without
+allocating another complete serialization. Missing response remains absent;
+sensitivity-only response remains a zero-stage model; unsupported unit chains
+remain retained for audit while calibration stays explicitly unsupported.
+Ambiguous transfer functions, malformed numbering, duplicate pole/zero IDs,
+non-finite values, zero decimation factors, and overbound input continue to
+fail closed.
+
+Normalized product schema `eew.waveform-normalization.summary/2` and CLI schema
+`eewctl.waveform.normalize/2` expose fixed-size schema/parser/hash, stage-family,
+gain, and decimation observations only. Response arrays and sample values are
+not serialized. Original digital and scalar-sensitivity values remain
+unchanged, and no response correction or removal occurs.
+
+Twenty-one focused StationXML cases, nine focused normalization cases, seven
+CLI cases, and the complete 373-test local gate pass on class-5 registered
+synthetic/fault-injection and class-6 component evidence. This validates
+ADR-0027's bounded metadata, exact provenance, explicit unsupported-state, and
+product-reachability contracts without changing the decision. It does not
+validate complete StationXML conformance, a raw response XML subtree hash,
+response correction, physical accuracy, representative metadata, latency,
+resource performance, or operational behavior. No dependency, FFI,
+provider-terms, redistribution, patent/FTO, privacy, credential, signing, or
+network boundary changed.
+
+Evidence:
+`../evidence/reports/2026-08-14-stationxml-response-stage-retention.md` and
+`../evidence/reports/2026-08-14-stationxml-response-stage-retention.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`

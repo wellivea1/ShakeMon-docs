@@ -1,0 +1,171 @@
+{
+  "schema": "eew.stationxml-response-stage-retention-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b",
+  "public_commit_pushed": true,
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "response_schema": "eew.stationxml.instrument-response/1",
+    "normalization_summary_schema": "eew.waveform-normalization.summary/2",
+    "cli_schema": "eewctl.waveform.normalize/2",
+    "parser_identity": "stationxml-rs/0.2.4+eew-preflight/1",
+    "stage_order": "ascending_unique_contiguous_one_based_number",
+    "retained_stage_families": [
+      "gain_only",
+      "poles_zeros",
+      "coefficients",
+      "fir"
+    ],
+    "retained_lineage": [
+      "exact_snapshot_sha256",
+      "decoded_response_sha256",
+      "streamed_retained_model_sha256",
+      "decoded_stage_sha256",
+      "parser_identity"
+    ],
+    "retained_fields": [
+      "instrument_sensitivity",
+      "normalized_input_output_units",
+      "stage_gain_and_reference_frequency",
+      "pole_zero_convention_normalization_and_values",
+      "coefficient_convention_numerators_denominators",
+      "fir_symmetry_and_coefficients",
+      "decimation_input_rate_factor_offset_delay_correction"
+    ],
+    "response_removed": false,
+    "samples_changed": false,
+    "serialized_response_arrays_in_normalization_summary": false
+  },
+  "limits": {
+    "default_max_document_bytes": 16777216,
+    "default_max_response_stages": 1000000,
+    "default_max_response_values": 4000000,
+    "default_max_elements": 8000000,
+    "default_max_depth": 128,
+    "hard_max_document_bytes": 67108864,
+    "hard_max_response_stages": 16000000,
+    "hard_max_response_values": 32000000,
+    "hard_max_elements": 64000000,
+    "hard_max_depth": 256,
+    "retained_model_hash_allocation": "streaming_sha256_no_additional_whole_model_buffer"
+  },
+  "fixture": {
+    "source": "project_authored_inline_stationxml",
+    "channel_count": 1,
+    "stage_count": 4,
+    "response_value_count": 9,
+    "stage_families": [
+      "laplace_radians_poles_zeros",
+      "digital_coefficients_with_decimation",
+      "even_symmetry_fir",
+      "gain_only"
+    ],
+    "provider_derived": false
+  },
+  "verdicts": [
+    {
+      "gate": "stationxml_response_stage_retention_engineering_boundary",
+      "class": "E",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "bounded admitted metadata retention, deterministic lineage, explicit unsupported calibration, and fixed-size product summaries only"
+    },
+    {
+      "gate": "SC-RA-08",
+      "verdict": "partial",
+      "claim_limit": "response-stage provenance is retained; live metadata versioning, causal correction, orientation transformation, and complete station health remain absent"
+    },
+    {
+      "gate": "SC-AD-02",
+      "verdict": "partial",
+      "claim_limit": "the admitted snapshot now retains a project-owned response model; provider retrieval, refresh, immutable snapshot storage, and live daemon integration remain absent"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "full bounded response-stage metadata is product-reachable; no response correction, resampling, orientation transformation, coherence, or representative record exists"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "fixed-size response schema/hash/stage-family/gain/decimation observations exist; no durable metric export, aggregation, SLO, dashboard, or paging exists"
+    },
+    {
+      "gate": "scientific_R_S_gates",
+      "verdict": "not_run",
+      "claim_limit": "metadata retention produces no scientific estimate"
+    },
+    {
+      "gate": "public_candidate_C_gates",
+      "verdict": "not_run",
+      "claim_limit": "no warning candidate, prospective exposure, or independent review exists"
+    }
+  ],
+  "tests": {
+    "focused_stationxml": {
+      "passed": 21,
+      "failed": 0
+    },
+    "focused_normalization": {
+      "passed": 9,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 7,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 373,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_xtask_ci": "pass"
+  },
+  "registered_slices": [
+    "exact_snapshot_lineage",
+    "decoded_response_lineage",
+    "streamed_full_model_hash",
+    "instrument_sensitivity",
+    "numeric_stage_order",
+    "poles_zeros",
+    "coefficients",
+    "fir",
+    "gain_only",
+    "decimation",
+    "unit_chain_mismatch_auditable_unsupported",
+    "sensitivity_only",
+    "missing_response",
+    "content_sensitive_identity",
+    "fixed_size_value_free_product_summary",
+    "existing_resource_limits"
+  ],
+  "claims_not_made": [
+    "raw_response_xml_subtree_hash",
+    "comprehensive_stationxml_conformance",
+    "full_instrument_response_removal",
+    "response_deconvolution",
+    "passband_limited_response_correction",
+    "physical_accuracy",
+    "stable_resampling",
+    "orientation_transformation",
+    "component_coherence",
+    "representative_natural_record_equivalence",
+    "processing_latency",
+    "throughput",
+    "resource_improvement",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "dependency_changed": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
