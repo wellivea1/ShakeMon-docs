@@ -1,0 +1,240 @@
+{
+  "schema": "eew.canonical-orientation-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "bbcd6783a4b8378bf5324fde9d084a2e227cecc9",
+  "public_commit_pushed": true,
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "orientation_identity": "eew-core/stationxml-direction-cosine-zne/1",
+    "analytical_reference_identity": "closed-form-3x3-direction-cosine-inversion/1",
+    "stationxml_reference": "https://docs.fdsn.org/projects/stationxml/en/latest/reference.html",
+    "design_schema": "eew.canonical-orientation.design/1",
+    "window_summary_schema": "eew.canonical-orientation-component-window.summary/1",
+    "statistics_schema": "eew.canonical-orientation.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/6",
+    "input_basis": "three_complete_separately_typed_causal_resampled_response_removed_components",
+    "canonical_axis_order": [
+      "z_up",
+      "north",
+      "east"
+    ],
+    "direction_cosine_equation": "sensor=-sin(dip)*z_up+cos(dip)*cos(azimuth)*north+cos(dip)*sin(azimuth)*east",
+    "stationxml_azimuth_semantics": "clockwise_from_geographic_true_north_degrees_in_[0,360)",
+    "stationxml_dip_semantics": "positive_down_degrees_in_[-90,90]",
+    "solver": "closed_form_3x3_inverse_infinity_norm_condition_bound",
+    "input_row_order": "canonical_source_lexicographic",
+    "channel_labels_used_for_direction": false,
+    "minimum_absolute_determinant": 0.1,
+    "maximum_infinity_norm_condition_number": 10.0,
+    "normalized_reconstruction_residual_tolerance": 1.0e-12,
+    "direction_cosine_snap_tolerance": 1.0e-15,
+    "metadata_orientation_uncertainty": "unavailable_current_admission_does_not_retain_azimuth_dip_error_attributes",
+    "causal": true,
+    "lookahead_samples": 0,
+    "stateless_transform": true,
+    "default_maximum_samples_per_axis": 262144,
+    "hard_maximum_samples_per_axis": 1048576,
+    "validity_semantics": "maximum_of_three_valid_from_indices_only_when_all_are_valid",
+    "response_removed_for_supported_product": true,
+    "passband_limited": true,
+    "prior_representations_changed": false,
+    "unrotated_fallback_claiming_canonical_axes": false,
+    "serialized_sample_values": false
+  },
+  "analytical_results": [
+    {
+      "metric": "identity_axis_transform",
+      "threshold": "exact",
+      "estimate": "exact",
+      "estimate_retained": true,
+      "verdict": "pass"
+    },
+    {
+      "metric": "horizontal_and_oblique_vector_maximum_absolute_error",
+      "threshold": 2.0e-14,
+      "estimate": null,
+      "estimate_retained": false,
+      "verdict": "pass"
+    },
+    {
+      "metric": "orthogonal_vector_norm_absolute_error",
+      "threshold": 5.0e-14,
+      "estimate": null,
+      "estimate_retained": false,
+      "verdict": "pass"
+    },
+    {
+      "metric": "end_to_end_horizontal_and_oblique_product_maximum_absolute_error",
+      "threshold": 2.0e-12,
+      "estimate": null,
+      "estimate_retained": false,
+      "vectors_per_geometry": 80,
+      "geometry_count": 2,
+      "axis_count": 3,
+      "verdict": "pass"
+    },
+    {
+      "metric": "normalized_solve_reconstruction_residual",
+      "threshold": 1.0e-12,
+      "estimate": null,
+      "estimate_retained": false,
+      "checked_for_every_emitted_vector": true,
+      "verdict": "pass"
+    }
+  ],
+  "verdicts": [
+    {
+      "gate": "metadata_derived_canonical_orientation_engineering_boundary",
+      "class": "E",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "complete response-removed causal-resampled triads with exact metadata, basis, grid, validity, geometry, bounds, rollback, and analytical synthetic cases only"
+    },
+    {
+      "gate": "SC-RA-08",
+      "verdict": "partial",
+      "claim_limit": "canonical output retains exact orientation, epoch, unit, response, correction, resampling, grid, validity, and value lineage; live metadata selection and refresh, broader response support, and complete station health remain absent"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "bounded metadata-derived canonical ZNE transformation exists; component coherence, broader response families, representative natural records, and regional passband selection remain absent"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "orientation availability, reasons, determinant, condition number, handedness, uncertainty availability, validity, reset, sample, capacity, and hash observations exist; durable export, aggregation, SLOs, dashboards, and paging do not"
+    },
+    {
+      "gate": "representative_natural_record_and_surveyed_orientation_evidence_requirement",
+      "verdict": "insufficient_evidence",
+      "claim_limit": "no legally reusable representative natural record or surveyed orientation uncertainty was evaluated"
+    },
+    {
+      "gate": "scientific_R_S_gates",
+      "verdict": "not_run",
+      "claim_limit": "no natural-data accuracy, calibration, latency, throughput, resource, detector, source, ground-motion, or warning evaluation was registered"
+    },
+    {
+      "gate": "public_candidate_C_gates",
+      "verdict": "not_run",
+      "claim_limit": "no frozen warning candidate, prospective exposure, independent review, or operational approval exists"
+    }
+  ],
+  "tests": {
+    "focused_canonical_orientation": {
+      "passed": 7,
+      "failed": 0
+    },
+    "eew_core_unit": {
+      "passed": 84,
+      "failed": 0
+    },
+    "eew_core_capture_integration": {
+      "passed": 4,
+      "failed": 0
+    },
+    "eew_core_replay_integration": {
+      "passed": 13,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 8,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 400,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "warning_denied_core_clippy": "pass",
+    "warning_denied_eewctl_clippy": "pass",
+    "full_xtask_ci": "pass"
+  },
+  "hosted_ci": {
+    "run_id": 31823535606,
+    "url": "https://github.com/wellivea1/seismic-code/actions/runs/31823535606",
+    "total_jobs": 12,
+    "jobs_with_steps": 0,
+    "annotated_job_id": 94842190859,
+    "verdict": "externally_blocked_account_billing_or_spending_limit",
+    "code_verdict": false,
+    "cross_platform_evidence": false
+  },
+  "registered_slices": [
+    "identity_axis_exact",
+    "positive_up_sign",
+    "horizontal_rotation",
+    "oblique_triad",
+    "input_permutation",
+    "input_sign",
+    "impulse",
+    "orthogonal_vector_norm",
+    "numeric_channel_labels_not_used_for_direction",
+    "canonical_source_sorted_row_order",
+    "exact_timestamps_count_unit_rate_grid_group_delay_and_response_lineage",
+    "asymmetric_validity_intersection",
+    "incomplete_component_unavailable",
+    "duplicate_component_unavailable",
+    "invalid_azimuth_and_dip_unavailable",
+    "near_singular_geometry_unavailable",
+    "ill_conditioned_geometry_unavailable",
+    "upstream_resampling_unavailable_no_fallback",
+    "non_finite_sensor_input_fail_closed",
+    "sample_capacity_atomicity",
+    "transactional_rollback_and_recovery",
+    "three_channel_gap_reset_visibility_and_recovery",
+    "repeatability",
+    "geometry_input_and_axis_value_hashes",
+    "cli_requires_resampling_for_orientation",
+    "three_component_cli_product_path",
+    "fixed_size_value_free_cli_product"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "window_summary_mismatch",
+    "input_basis_mismatch",
+    "sample_capacity_exceeded",
+    "non_finite_input",
+    "non_finite_output",
+    "solve_residual_exceeded",
+    "sample_arithmetic_overflow",
+    "counter_overflow"
+  ],
+  "claims_not_made": [
+    "zero_orientation_uncertainty",
+    "surveyed_orientation_accuracy",
+    "representative_natural_record_equivalence",
+    "regional_or_instrument_calibration",
+    "general_stationxml_conformance",
+    "broader_response_correction",
+    "component_coherence",
+    "calibrated_station_weighting",
+    "cross_platform_numeric_equivalence",
+    "processing_latency",
+    "throughput",
+    "resource_improvement",
+    "physical_accuracy",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "implemented_but_not_individually_injected_by_the_seven_focused_cases": [
+    "position_snapshot_unit_rate_grid_count_design_and_config_mismatch",
+    "non_finite_geometry_or_output",
+    "solve_residual_exceeded",
+    "sample_or_counter_overflow"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "production_dependency_added": false,
+  "offline_reference_dependency_added": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
