@@ -430,6 +430,69 @@ Evidence:
 `../evidence/reports/2026-08-14-stationxml-response-stage-retention.md` and
 `../evidence/reports/2026-08-14-stationxml-response-stage-retention.json`.
 
+## Validation result - bounded causal response correction - 2026-08-14
+
+Exact public commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c`
+implements response-correction availability over the retained response model
+and a separate corrected representation for one deliberately narrow subset.
+The subset requires complete scalar-sensitivity physical values, exactly one
+shaped continuous-time `LAPLACE (RADIANS/SECOND)` poles/zeros stage, two exact
+origin zeros, two stable real or conjugate poles, explicit finite positive
+gains and contiguous units at every stage, no decimation, and a valid
+sensitivity reference frequency below Nyquist. Additional stages may be only
+shape-neutral gain-only or empty poles/zeros stages.
+
+The scalar sensitivity anchors absolute amplitude. The sensor origin zeros
+are cancelled only inside the configured second-order causal high-pass; the
+sensor poles map to numerator zeros under a Tustin transform. The numerator is
+anchored to the ordinary high-pass magnitude at the sensitivity frequency,
+then the existing second-order causal low-pass is applied. Both sections use
+direct-form II transposed state, zero state after visible reset, zero
+lookahead, caller-owned warmup, and frequency-dependent phase. Original
+counts, scalar-sensitivity values, and passband-only values remain separate
+and unchanged.
+
+Digital poles/zeros, coefficients, FIR, decimation, multiple shaped stages,
+missing gains, unsupported conventions, invalid root structure, unstable
+poles, Nyquist conflicts, and numerical failures are explicit. Sensitivity-
+only metadata clears correction state, preserves scalar values, and cannot
+claim response removal. Gap, overlap, metadata/rate/session change, explicit
+reset, overload, and summary mismatch behavior is visible and atomic.
+
+A pinned project-authored 128-sample three-tone/impulse/step fixture compares
+coefficients, corrected output, split streaming state, and eight frequency
+responses with offline SciPy 1.18.0 and NumPy 2.5.2. Maximum absolute errors
+are `8.881784197001252e-16` for coefficients,
+`7.882583474838611e-14` for output, `7.716050021144838e-14` for state,
+`1.6484591469634324e-12` for response magnitude, and
+`3.0475622025960547e-14` radians for phase, all within the registered
+tolerances. Fixture regeneration is byte-identical. SciPy and NumPy are not
+linked, vendored, imported by production code, or available as runtime
+fallbacks.
+
+Eight focused correction cases, seven CLI cases, and the complete 381-test
+local gate pass on class-5 registered synthetic/fault-injection and class-6
+component evidence. This validates ADR-0027's stable causal subset, exact
+provenance, explicit unavailability, bounded state, reset/recovery, atomic
+failure, and independent synthetic comparison contracts without changing the
+decision. No legally reusable representative natural record was evaluated,
+so natural-record equivalence is insufficient evidence and no scientific gate
+changed. This does not validate generic evalresp equivalence, noncausal FFT
+deconvolution, complete StationXML response support, regional passband
+selection, physical accuracy, resampling, orientation transformation,
+component coherence, latency/resource performance, scientific accuracy, or
+operational station health.
+
+No Cargo dependency, FFI, provider data, provider-terms, redistribution,
+patent/FTO, privacy, credential, signing, deployment, or network boundary
+changed. The maintained offline Python generators are now acknowledged in the
+completion matrix: they are version-pinned and deterministically checked, but
+lack an automated lint/type gate.
+
+Evidence:
+`../evidence/reports/2026-08-14-causal-response-correction.md` and
+`../evidence/reports/2026-08-14-causal-response-correction.json`.
+
 ## Provenance
 
 - FDSN SeedLink 4 protocol: `https://docs.fdsn.org/projects/seedlink/en/latest/protocol.html`

@@ -1,0 +1,234 @@
+{
+  "schema": "eew.causal-response-correction-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "5faf60669584d40b37f36527d18ce6fd6ebf9f5c",
+  "public_commit_pushed": true,
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "correction_identity": "eew-core/causal-sensitivity-anchored-pz-correction/1",
+    "independent_reference_identity": "scipy.signal.butter+bilinear_zpk+zpk2sos+sosfilt+sosfreqz/1.18.0",
+    "channel_summary_schema": "eew.causal-response-correction-channel.summary/1",
+    "window_summary_schema": "eew.causal-response-correction-component-window.summary/1",
+    "statistics_schema": "eew.causal-response-correction.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/4",
+    "supported_shaped_stage_count": 1,
+    "maximum_response_stages": 16,
+    "supported_transfer_convention": "LAPLACE (RADIANS/SECOND)",
+    "required_origin_zeros": 2,
+    "required_stable_poles": 2,
+    "additional_shape_neutral_stages_allowed": true,
+    "decimation_allowed": false,
+    "direct_form": "direct_form_ii_transposed",
+    "discretization": "tustin_root_mapping_with_sensitivity_frequency_anchor",
+    "section_order": [
+      "response_correction_high_pass",
+      "low_pass"
+    ],
+    "initialization": "zero_state_after_visible_reset",
+    "lookahead_samples": 0,
+    "constant_group_delay_samples": null,
+    "phase_semantics": "frequency_dependent_causal_iir",
+    "cutoff_defaults": null,
+    "warmup_default": null,
+    "default_maximum_tracked_streams": 3072,
+    "default_maximum_samples_per_record": 262144,
+    "hard_maximum_samples_per_record": 16777216,
+    "input_basis": "typed_scalar_sensitivity_physical_samples_plus_complete_retained_response",
+    "response_removed_for_supported_product": true,
+    "passband_limited": true,
+    "original_samples_changed": false,
+    "scalar_sensitivity_samples_changed": false,
+    "passband_only_samples_changed": false,
+    "serialized_sample_values": false
+  },
+  "reference_fixture": {
+    "schema": "eew.scipy-response-correction-reference/1",
+    "generator": "generate_reference.py/1",
+    "input_definition": "three_tones+impulse+step/1",
+    "numpy_version": "2.5.2",
+    "scipy_version": "1.18.0",
+    "sample_rate_hz": 100.0,
+    "high_pass_hz": 0.5,
+    "low_pass_hz": 20.0,
+    "sensitivity_frequency_hz": 10.0,
+    "normalization_frequency_hz": 10.0,
+    "sensor_zero_count": 2,
+    "sensor_pole_count": 2,
+    "sample_count": 128,
+    "streaming_split_index": 61,
+    "frequency_count": 8,
+    "fixture_sha256": "c3b643146322893ebf28d4baaeee1bd2f75269732b687f2a653453a242473075",
+    "generator_sha256": "e87b57d38effd988fa18932116c168d4cd2e88f5700f9abeec3a44e403c42429",
+    "requirements_sha256": "cf4d1dc9a101f290fca565d8a6fb4f3ca3f1ada0912c93a81bf37f3fcdf20973",
+    "byte_identical_regeneration": true,
+    "provider_derived": false
+  },
+  "differential_results": [
+    {
+      "metric": "coefficient_maximum_absolute_error",
+      "threshold": 8e-13,
+      "estimate": 8.881784197001252e-16,
+      "verdict": "pass"
+    },
+    {
+      "metric": "corrected_output_maximum_absolute_error",
+      "threshold": 3e-12,
+      "estimate": 7.882583474838611e-14,
+      "verdict": "pass"
+    },
+    {
+      "metric": "streaming_state_maximum_absolute_error",
+      "threshold": 2e-12,
+      "estimate": 7.716050021144838e-14,
+      "verdict": "pass"
+    },
+    {
+      "metric": "frequency_response_magnitude_maximum_absolute_error",
+      "threshold": 2e-12,
+      "estimate": 1.6484591469634324e-12,
+      "verdict": "pass"
+    },
+    {
+      "metric": "frequency_response_phase_radians_maximum_absolute_error",
+      "threshold": 2e-12,
+      "estimate": 3.0475622025960547e-14,
+      "verdict": "pass"
+    }
+  ],
+  "verdicts": [
+    {
+      "gate": "causal_response_correction_engineering_boundary",
+      "class": "E",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "one sensitivity-anchored analog two-origin-zero/two-stable-pole subset with explicit state, reset, warmup, provenance, overload, value-free summaries, and pinned SciPy differential cases only"
+    },
+    {
+      "gate": "SC-RA-03",
+      "verdict": "implemented",
+      "claim_limit": "Python remains restricted to deterministic offline reference generators and cannot enter the production runtime"
+    },
+    {
+      "gate": "SC-RA-08",
+      "verdict": "partial",
+      "claim_limit": "one exact response subset is correction-capable; live metadata refresh, orientation transformation, and complete station health remain absent"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "a separate causal passband-limited correction exists for one retained analog subset; resampling, orientation transformation, coherence, representative natural records, and regional passband calibration remain absent"
+    },
+    {
+      "gate": "SC-WN-02",
+      "verdict": "partial",
+      "claim_limit": "the corrected causal representation is separately identified; no finalized or noncausal processing counterpart exists"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "correction availability, validity, resets, lineage hashes, counters, and capacity outcomes exist; no durable metric export, aggregation, SLO, dashboard, or paging exists"
+    },
+    {
+      "gate": "SC-QG-03",
+      "verdict": "partial",
+      "prior_verdict": "implemented",
+      "claim_limit": "two deterministic offline Python generators have pinned runtime requirements and byte checks but no automated lint or type-check gate"
+    },
+    {
+      "gate": "representative_natural_record_evidence_requirement",
+      "verdict": "insufficient_evidence",
+      "claim_limit": "no legally reusable representative natural record was evaluated"
+    },
+    {
+      "gate": "scientific_R_S_gates",
+      "verdict": "not_run",
+      "claim_limit": "no natural-data accuracy, calibration, latency, throughput, or resource evaluation was registered"
+    },
+    {
+      "gate": "public_candidate_C_gates",
+      "verdict": "not_run",
+      "claim_limit": "no frozen warning candidate, prospective exposure, or independent review exists"
+    }
+  ],
+  "tests": {
+    "focused_response_correction": {
+      "passed": 8,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 7,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 381,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_xtask_ci": "pass"
+  },
+  "registered_slices": [
+    "real_and_conjugate_stable_poles",
+    "unstable_and_nonconjugate_poles_unavailable",
+    "exact_two_origin_zeros",
+    "nonorigin_zero_unavailable",
+    "shape_neutral_extra_stages",
+    "digital_poles_zeros_coefficients_fir_unavailable",
+    "multiple_shaped_stages_unavailable",
+    "missing_or_invalid_gain_unavailable",
+    "decimation_unavailable",
+    "sensitivity_frequency_nyquist_unavailable",
+    "sensitivity_only_no_fallback",
+    "scipy_coefficients_output_state_frequency_response",
+    "streaming_split",
+    "strict_post_warmup_validity",
+    "continuity_and_metadata_resets",
+    "window_mismatch_atomic_rollback",
+    "sample_and_stream_capacity_atomicity",
+    "exact_value_and_metadata_lineage",
+    "fixed_size_value_free_cli_product"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "window_summary_mismatch",
+    "tracked_stream_capacity_exceeded",
+    "sample_capacity_exceeded",
+    "non_finite_input",
+    "non_finite_section_output",
+    "sample_arithmetic_overflow",
+    "time_arithmetic_overflow",
+    "counter_overflow",
+    "invalid_frequency_response_query",
+    "non_finite_frequency_response"
+  ],
+  "claims_not_made": [
+    "generic_evalresp_equivalence",
+    "noncausal_fft_deconvolution_equivalence",
+    "complete_stationxml_response_support",
+    "regional_or_instrument_passband_suitability",
+    "representative_natural_record_equivalence",
+    "physical_accuracy",
+    "stable_resampling",
+    "orientation_transformation",
+    "component_coherence",
+    "calibrated_station_weighting",
+    "cross_platform_bit_identity",
+    "processing_latency",
+    "throughput",
+    "resource_improvement",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "production_dependency_added": false,
+  "offline_reference_requirements_added": true,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
