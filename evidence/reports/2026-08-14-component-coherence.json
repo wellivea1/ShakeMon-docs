@@ -1,0 +1,248 @@
+{
+  "schema": "eew.component-coherence-evidence/1",
+  "date": "2026-08-14",
+  "public_commit": "28acf652f32e2b0b168904df485197f7568185c9",
+  "implementation_commit": "a53d38afe33cb50efbff3f5cc57facd96f9b0914",
+  "public_commit_pushed": true,
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "coherence_identity": "eew-core/causal-centered-zero-lag-component-correlation/1",
+    "analytical_reference_identity": "analytical-centered-pearson-correlation/1",
+    "conceptual_reference": "https://service.earthscope.org/mustang/metrics/docs/1/desc/cross_talk/",
+    "conceptual_reference_equivalent": false,
+    "spectral_coherence": false,
+    "event_selected": false,
+    "window_summary_schema": "eew.component-coherence-window.summary/1",
+    "basis_schema": "eew.component-coherence-basis-identity/1",
+    "statistics_schema": "eew.component-coherence.statistics/1",
+    "cli_schema": "eewctl.waveform.assemble/7",
+    "input_basis": "available_canonical_z_up_north_east_valid_vectors_only",
+    "pair_order": [
+      "z_up_north",
+      "z_up_east",
+      "north_east"
+    ],
+    "centered": true,
+    "zero_lag": true,
+    "causal": true,
+    "lookahead_samples": 0,
+    "arithmetic": "two_pass_axis_scale_normalized_compensated_sum",
+    "normalized_centered_energy_per_sample_floor": "4096*f64_epsilon^2",
+    "correlation_roundoff_clamp_tolerance": 1.0e-12,
+    "default_minimum_valid_vectors": 32,
+    "default_analysis_window_vectors": 256,
+    "default_maximum_tracked_groups": 1024,
+    "default_maximum_input_vectors": 262144,
+    "hard_maximum_analysis_window_vectors": 65536,
+    "hard_maximum_tracked_groups": 100000,
+    "hard_maximum_input_vectors": 1048576,
+    "rolling_state": true,
+    "exact_basis_grid_time_continuity_required": true,
+    "serialized_sample_values": false,
+    "health_classification_calibrated": false,
+    "numeric_station_weight_emitted": false,
+    "automatic_weight_change": false,
+    "available_recommendation": "observation_only_no_automatic_weight_change",
+    "prior_representations_changed": false
+  },
+  "analytical_results": [
+    {
+      "metric": "affine_scale_sign_offset_correlation_absolute_error",
+      "threshold": 5.0e-13,
+      "estimate": null,
+      "estimate_retained": false,
+      "vectors": 64,
+      "pairs": 3,
+      "expected_coefficients": [1.0, -1.0, -1.0],
+      "verdict": "pass"
+    },
+    {
+      "metric": "tiny_amplitude_orthogonal_tone_absolute_correlation",
+      "threshold": 5.0e-15,
+      "estimate": null,
+      "estimate_retained": false,
+      "amplitude": 1.0e-200,
+      "vectors": 64,
+      "pairs": 3,
+      "expected_coefficients": [0.0, 0.0, 0.0],
+      "verdict": "pass"
+    },
+    {
+      "metric": "split_window_versus_one_shot_coefficient_difference",
+      "threshold": 2.0e-12,
+      "estimate": null,
+      "estimate_retained": false,
+      "retained_vectors": 55,
+      "pairs": 3,
+      "partial_segment_eviction_exercised": true,
+      "verdict": "pass"
+    }
+  ],
+  "verdicts": [
+    {
+      "gate": "causal_component_correlation_engineering_boundary",
+      "class": "E",
+      "verdict": "pass_for_registered_synthetic_boundary",
+      "claim_limit": "available canonical vectors with exact basis/grid/validity/lineage, bounded rolling state, numerical degeneracy, reset, rollback, analytical synthetic cases, and observation-only output"
+    },
+    {
+      "gate": "SC-AD-12",
+      "verdict": "partial",
+      "claim_limit": "component correlation availability, reset, bounds, and exact lineage are observable; provider/station aggregation, long-run continuity, durable export, and calibrated health remain absent"
+    },
+    {
+      "gate": "SC-WN-01",
+      "verdict": "partial",
+      "claim_limit": "canonical triads now reach a separate bounded component-correlation observation; broader response families, representative natural records, regional passband selection, and calibrated downstream use remain absent"
+    },
+    {
+      "gate": "SC-WN-03",
+      "verdict": "partial",
+      "claim_limit": "causal component correlation adds one explicit diagnostic with no fallback or automatic weight; physical rails, feed staleness, common-mode causes, representative natural records, and calibrated thresholds remain incomplete"
+    },
+    {
+      "gate": "SC-RS-01",
+      "verdict": "partial",
+      "claim_limit": "value-free correlation availability/reason, pair, energy, reset, lineage, count, and capacity statistics exist; durable metrics, aggregation, dashboards, SLOs, and paging do not"
+    },
+    {
+      "gate": "SC-RS-02",
+      "verdict": "partial",
+      "claim_limit": "a bounded component-relationship observation exists, but no continuous-data calibration, station/provider aggregation, model-divergence consumer, or durable alert exists"
+    },
+    {
+      "gate": "representative_natural_record_and_station_health_calibration_requirement",
+      "verdict": "insufficient_evidence",
+      "claim_limit": "no legally reusable representative natural record, causal station-health labels, or independent cross-talk truth was evaluated"
+    },
+    {
+      "gate": "scientific_R_S_gates",
+      "verdict": "not_run",
+      "claim_limit": "no natural-data health accuracy, detector, source, ground-motion, warning, latency, throughput, or resource evaluation was registered"
+    },
+    {
+      "gate": "public_candidate_C_gates",
+      "verdict": "not_run",
+      "claim_limit": "no frozen warning candidate, prospective exposure, independent review, or operational approval exists"
+    }
+  ],
+  "tests": {
+    "focused_component_coherence": {
+      "passed": 8,
+      "failed": 0
+    },
+    "eew_core_unit": {
+      "passed": 92,
+      "failed": 0
+    },
+    "eew_core_capture_integration": {
+      "passed": 4,
+      "failed": 0
+    },
+    "eew_core_replay_integration": {
+      "passed": 13,
+      "failed": 0
+    },
+    "eewctl": {
+      "passed": 8,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 408,
+      "failed": 0,
+      "skipped": 0
+    },
+    "compile_fail_doctests": 1,
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "warning_denied_workspace_clippy": "pass",
+    "full_xtask_ci": "pass"
+  },
+  "hosted_ci": {
+    "run_id": 31827891057,
+    "url": "https://github.com/wellivea1/seismic-code/actions/runs/31827891057",
+    "total_jobs": 12,
+    "jobs_with_steps": 0,
+    "jobs_with_assigned_runner": 0,
+    "annotated_job_id": 94856300900,
+    "verdict": "externally_blocked_account_billing_or_spending_limit",
+    "code_verdict": false,
+    "cross_platform_evidence": false
+  },
+  "registered_slices": [
+    "fixed_z_n_z_e_n_e_pair_order",
+    "positive_negative_scale_and_offset_invariance",
+    "orthogonal_phase_and_frequency_zero_correlation",
+    "tiny_physical_amplitude_without_absolute_cutoff",
+    "constant_axis_unavailable",
+    "non_finite_axis_fail_closed",
+    "minimum_history_warmup",
+    "no_valid_samples_unavailable",
+    "rolling_split_window_state",
+    "partial_trailing_segment_eviction",
+    "split_versus_one_shot_agreement",
+    "upstream_orientation_unavailable_no_fallback",
+    "upstream_gap_and_grid_reset",
+    "orientation_basis_change_reset",
+    "explicit_analyzer_reset_and_missing_state",
+    "tracked_group_capacity_atomicity",
+    "input_vector_capacity_atomicity",
+    "rollback_overload_count_and_recovery",
+    "repeatability",
+    "basis_input_and_observation_hashes",
+    "cli_requires_orientation_for_component_coherence",
+    "three_component_cli_product_path",
+    "fixed_size_value_free_cli_product",
+    "observation_only_no_automatic_weight_change"
+  ],
+  "hard_failures": [
+    "invalid_configuration",
+    "input_summary_mismatch",
+    "basis_serialization",
+    "tracked_group_capacity_exceeded",
+    "input_vector_capacity_exceeded",
+    "state_allocation_failed",
+    "non_finite_input",
+    "non_finite_arithmetic",
+    "correlation_outside_bounds",
+    "time_arithmetic_overflow",
+    "sample_arithmetic_overflow",
+    "counter_overflow"
+  ],
+  "claims_not_made": [
+    "earthscope_mustang_cross_talk_equivalence",
+    "spectral_coherence",
+    "cross_talk_cause_identification",
+    "station_health_classification",
+    "calibrated_correlation_threshold",
+    "calibrated_station_weight",
+    "automatic_station_eligibility_change",
+    "representative_natural_record_behavior",
+    "regional_or_instrument_calibration",
+    "station_or_provider_aggregation",
+    "common_mode_dependency_model",
+    "cross_platform_numeric_equivalence",
+    "processing_latency",
+    "throughput",
+    "resource_improvement",
+    "physical_accuracy",
+    "scientific_accuracy",
+    "warning_capability",
+    "operational_qualification"
+  ],
+  "implemented_but_not_deterministically_injected": [
+    "allocator_failure",
+    "time_sample_or_counter_overflow",
+    "correlation_bound_excursion_beyond_roundoff_tolerance"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "production_dependency_added": false,
+  "offline_reference_dependency_added": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
