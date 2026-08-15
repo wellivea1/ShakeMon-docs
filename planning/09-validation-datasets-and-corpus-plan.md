@@ -20,6 +20,92 @@ data and does not claim that every listed dataset is already downloaded or
 legally admitted. Each exact dataset/version must receive a provenance and
 terms review before use.
 
+## 1.1 Open decision — the corpus region is not yet chosen
+
+ADR-0026 selected metropolitan France and direct EPOS-France as the initial
+**transport and acquisition** development path. Its decision drivers were stream
+availability, record-end age, licensing, and transport security. It explicitly
+called for "one provider-generic adapter... rather than a region-specific
+scientific fork," and it retained Southern California `CI` through authenticated
+EarthScope SeedLink 4 as a supported conformance path.
+
+ADR-0026 did **not** decide which region supplies the scientific validation
+corpus. This document and document 08 inherited France for that role by
+proximity rather than by decision. Given that the stated product goal is
+alerting anywhere — subject to sensor density, latency, and distance — and given
+the event-rate constraint in
+[`11-regional-statistical-power-and-latency-budget.md`](11-regional-statistical-power-and-latency-budget.md)
+§2, that inheritance should be examined before the corpus is frozen.
+
+The live transport region and the scientific corpus region **do not have to be
+the same place.** The adapter is already provider-generic and multi-provider
+transport is already implemented.
+
+### Comparative basis
+
+Approximate published rates and access terms. Verify each before relying on it.
+
+| | Metropolitan France | Southern California | Japan | Italy |
+|---|---|---|---|---|
+| M≥3.0 / year | 10–15 | ~123 | very high | high |
+| M≥4.0 / year | **<1** | ~5–12 (long-term 10–12) | many | several |
+| M≥5.0 / year | rare | ~0.7 | frequent | ~1+ |
+| Live streaming to this project | proven, plaintext SeedLink 3.1 | **proven, authenticated SeedLink 4 via EarthScope** | not publicly available | open via INGV/ORFEUS |
+| Operational EEW to compare against | none | **ShakeAlert** | **JMA EEW, since 2007** | partial/research |
+| Labeled ML corpus | build from BCSF-RéNaSS | **SCEDC in SeisBench, millions of manual picks** | JMA unified catalog; no standard SeisBench set | **INSTANCE, ~1.2M traces** |
+| Redistribution terms | CC BY 4.0 after embargo | US federal/SCEDC open | **redistribution strictly prohibited** | CC BY |
+
+### What each option actually buys
+
+**Japan** has the largest supply of large events and the most mature operational
+EEW, and is the strongest available answer to the large-event evidence gap. Two
+hard constraints apply. NIED K-NET/KiK-net publishes archived downloads with
+mandatory registration and DOI citation, and states that **re-distribution,
+selling, and alteration are strictly prohibited** — materially more restrictive
+than EPOS-France CC BY 4.0. No public real-time streaming path was found. Japan
+is therefore usable as an **offline large-event and EEW-comparison corpus**, and
+is not usable as a live transport target or as the basis of any redistributable
+corpus. A model fine-tuned on it inherits an encumbered training-data provenance
+that must be recorded under document 09 §8.2.
+
+**Southern California** is the strongest all-round option and the cheapest to
+adopt, because this project has already proven authenticated EarthScope SeedLink
+4 access to `CI`. It supplies roughly ten times the France M≥3 rate, an
+operational EEW system (ShakeAlert) whose event summaries are published through
+USGS/NEIC for retrospective comparison, and a very large manually picked corpus
+already packaged in SeisBench. It makes live transport, labels, large events, and
+an alerting reference available from one region under open terms.
+
+**Italy** is the best open-terms middle option: real-time access through
+INGV/ORFEUS, CC BY data, INSTANCE already in SeisBench at ~1.2M traces, and
+substantially higher seismicity than France.
+
+**France** remains a legitimate live transport target and a genuine
+low-seismicity stress case. It is a poor primary scientific corpus for the
+reasons in document 11 §2.
+
+### Recommended structure
+
+Separate the two roles explicitly:
+
+1. **Scientific corpus region** — choose a region with enough events to populate
+   the mandatory slices and an operational EEW system to compare against.
+   Southern California is the current recommendation on access, terms, event
+   rate, and existing proven transport.
+2. **Large-event and EEW-comparison corpus** — Japan, offline, under NIED
+   registration and no-redistribution terms.
+3. **Live transport targets** — France and any other provider, exercising the
+   provider-generic adapter and proving the "anywhere" claim.
+4. **Transfer evaluation** — because the product goal is alerting anywhere,
+   cross-region transfer is a first-class result rather than a footnote. The
+   Münchmeyer benchmark reports that models transfer between regions with only
+   mild degradation when distance ranges stay similar, and fail from regional to
+   teleseismic. Multi-region evaluation therefore serves the stated goal
+   directly.
+
+This requires a new ADR. It does not supersede ADR-0026, which decided a
+transport path and remains valid.
+
 ## 2. Corpus layers
 
 Use four distinct corpus layers.
@@ -218,6 +304,90 @@ PiSDL includes induced-seismicity examples, including Vendenheim in France.
 - dataset construction and pre-processing must be reviewed before comparing
   absolute latency or amplitudes;
 - it cannot replace continuous FR/RA negative exposure.
+
+### 3.6a Japanese large-event sources — NIED and JMA
+
+- [K-NET / KiK-net strong-motion networks](https://www.kyoshin.bosai.go.jp/en/)
+- [K-NET / KiK-net released-data terms](https://www.kyoshin.bosai.go.jp/en/about_pubdata/)
+- [Neural phase picker trained on the JMA unified catalog](https://doi.org/10.1186/s40623-024-02091-8)
+- [SegPhase arrival-time picking for Japan's network](https://doi.org/10.1186/s40623-025-02249-y)
+
+**What it provides**
+
+- the densest strong-motion and borehole coverage available anywhere, including
+  paired surface/borehole KiK-net sites;
+- a very high rate of M≥4 and M≥5 events, which no European region supplies;
+- the JMA unified catalog with extensive analyst phase observations;
+- published Japanese picker corpora, including a 100 Hz set of about 143,540
+  three-component waveforms drawn from NIED, AIST, JMA, Kyoto University, and
+  University of Tokyo stations;
+- an operational EEW system running since 2007 with a long public record of
+  issued warnings and published performance evaluations.
+
+**Why it matters**
+
+It is the only practical route to a statistically meaningful sample of
+alert-relevant magnitudes, and the only place where a long history of real
+issued early warnings can be compared against the project's own retrospective
+output.
+
+**Terms — read before any use**
+
+NIED requires user registration, mandates citation of DOI 10.17598/NIED.0004,
+requests copies of resulting papers, and states that **re-distribution, selling,
+and alteration are strictly prohibited**. Data ownership remains with NIED.
+This is materially more restrictive than EPOS-France CC BY 4.0.
+
+Consequences the project must accept before using it:
+
+- no Japanese waveform or derived corpus may be redistributed, published, or
+  included in any public export;
+- a model trained or fine-tuned on it carries encumbered training-data
+  provenance that must be recorded under §8.2, and its own redistributability
+  must be assessed separately rather than assumed;
+- results may be reported as aggregate statistics only, subject to the same
+  review.
+
+**Limitations**
+
+- no public real-time or near-real-time streaming path was identified, so Japan
+  cannot serve as a live transport target for this project;
+- Japanese instrument, site, and path characteristics differ substantially from
+  European ones, so transfer to any European deployment must be measured rather
+  than assumed;
+- no standard Japanese dataset is currently packaged as a SeisBench benchmark,
+  so corpus construction is more work than INSTANCE or SCEDC;
+- JMA EEW comparison is a comparison against another system's output, not
+  against physical truth, and inherits that system's own error characteristics.
+
+### 3.6b Southern California — SCEDC and ShakeAlert
+
+- [SCEDC through SeisBench](https://seisbench.readthedocs.io/en/stable/pages/data/benchmark_datasets.html)
+- [ShakeAlert](https://www.shakealert.org/)
+
+**What it provides**
+
+- roughly 123 M≥3.0 and 5–12 M≥4.0 events per year, about ten times the France
+  M≥3 rate;
+- millions of manually picked traces already packaged in SeisBench;
+- an operational EEW system whose event summaries and parameters are published
+  through USGS/NEIC, with waveforms archived at SCEDC;
+- **an authenticated EarthScope SeedLink 4 path to `CI` already proven by this
+  project** under ADR-0026 as the cross-provider conformance route.
+
+**Why it matters**
+
+It is the only candidate that supplies live transport, analyst labels, adequate
+large-event rate, and an operational alerting reference simultaneously, under
+open terms, using access this project has already demonstrated.
+
+**Limitations**
+
+- source, path, and site conditions differ from Europe; a France deployment
+  would require measured transfer;
+- ShakeAlert comparison is a comparison against another system, with its own
+  latency and error characteristics;
+- credentialed EarthScope access must remain within its terms of use.
 
 ### 3.7 European Strong-Motion database and ESM25
 
