@@ -1,14 +1,22 @@
-# Whole-chain invariance evidence — DSP Gate A contribution
+# Whole-chain invariance and reset evidence — DSP Gate A contribution
 
 Date: 2026-08-15
 Evidence class: 6 — component tests and analytical reasoning
 Scope: `planning/10` Gate A criterion 2 only. **This does not close Gate A.**
 
+Covers two increments of the same work package, combined into one report under
+the record-volume rule: composed metamorphic invariance, and composed reset and
+gap-locality semantics.
+
 ## What was done
 
-Added `crates/eew-core/src/chain_invariance_tests.rs`: four metamorphic tests
-that compare one execution of the composed causal chain against another, rather
-than against an expected value.
+Added two test modules holding eight tests that compare one execution of the
+composed causal chain against another, rather than against an expected value:
+
+- `crates/eew-core/src/chain_invariance_tests.rs` — packetization, cross-station
+  isolation, and prefix invariance;
+- `crates/eew-core/src/chain_reset_tests.rs` — composed gap reset, post-gap
+  state discard, gap locality across stations, and reset recovery.
 
 Document 10 §3.1 states the gap these address directly: a module can be locally
 correct while the composed chain is wrong. Before this change every invariance
@@ -33,6 +41,13 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `record_boundaries_do_not_change_canonical_three_component_output` | Packetization invariance through the resampler and orientation | Four plans over 400 samples: `[400]`, `[200,200]`, `[100×4]`, `[40,60,100,100,100]` |
 | `unrelated_station_traffic_does_not_change_filtered_output` | Cross-station isolation | A second station, record-by-record interleaved |
 | `appending_later_records_does_not_change_earlier_output` | Prefix invariance | 100-sample prefix against the 300-sample continuation |
+| `a_gap_resets_every_composed_stage_with_an_explicit_reason` | Composed gap reset | A one-second gap; health, response correction, and resampling continuity each inspected |
+| `output_after_a_gap_matches_a_fresh_stream` | Post-gap state discard | Gapped run's tail against the same spans as a fresh stream, with a contiguous control |
+| `a_gap_in_one_station_does_not_disturb_another` | Gap locality across stations | A gapped station interleaved with a contiguous one |
+| `a_gap_does_not_latch_or_poison_later_windows` | Reset recovery | Continuity of the window following the post-gap reset |
+
+The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
+two contiguous windows, a one-second discontinuity, then two more.
 
 Warmup is set to the configuration floor of 1 ms — a tenth of one sample at
 100 Hz. A longer warmup would let a warmup difference mask or mimic the
@@ -57,9 +72,29 @@ observed, and reverted:
 |---|---|
 | Passband state discarded after the first window | `record_boundaries_do_not_change_filtered_output` **failed** at `FDSN:XF_CHN01_00_H_H_E` sample 100 — exactly the first record boundary of the `[100,100,100]` plan. Difference `2.83230018969100399e2` against `2.83049345583394313e2`. |
 | Resampler grid state discarded after the first window | `record_boundaries_do_not_change_canonical_three_component_output` **failed** at canonical vector 100 axis `z_up` — exactly the `[200,200]` boundary after 2:1 decimation. Difference `6.64148391935878557e0` against `4.93968178338930874e-3`. |
+| Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 
-Both failures localized to the boundary sample rather than to the end of the
-series, which is the behavior expected of a genuine state-continuity check.
+Both packetization failures localized to the boundary sample rather than to the
+end of the series, which is the behavior expected of a genuine state-continuity
+check.
+
+`output_after_a_gap_matches_a_fresh_stream` additionally carries a permanent
+control rather than relying only on injection. It runs a contiguous stream
+ending on the same two spans and asserts that its tail **differs** from the
+fresh stream, because state legitimately carries across a continuous boundary.
+Without that control the gap comparison could hold for a trivial reason — a
+stateless chain, or output determined by the tail data alone — and would
+demonstrate nothing about the reset. The equality after a gap is therefore
+attributable to the reset rather than to the data.
+
+`a_gap_in_one_station_does_not_disturb_another` and
+`a_gap_does_not_latch_or_poison_later_windows` were not proven by direct fault
+injection; contaminating one station's state from another, or latching a reset,
+cannot be induced from the test boundary. They rest on their premise assertions
+— the undisturbed station never resets on its own, and the post-gap window is
+observed as `Reset` before the following window is asserted `Continuous` — plus
+the demonstrated sensitivity of the shared comparator. This is weaker evidence
+than the other four and is recorded as such.
 
 ## Result
 
@@ -93,11 +128,11 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        416/416, 0 skipped
+cargo nextest run --workspace --all-features                        420/420, 0 skipped
 ```
 
-Baseline before this change was 412 tests; the four added tests account for the
-difference.
+Baseline before this work package was 412 tests; the eight added tests account
+for the difference.
 
 ## What remains for Gate A
 
@@ -106,17 +141,23 @@ requires, per `planning/10` §11.1:
 
 - validated time grid, delay, units, response state, and reset policy for every
   representation used for real-data tuning;
-- reset and failure-atomicity tests **for the composed path** — module-level
-  coverage exists but was not composed here;
+- **failure atomicity for the composed path** — module-level coverage exists but
+  was not composed here;
 - inspection of a small real-record set from `planning/09`, which requires
   Southern California data under ADR-0030 and has not been obtained;
 - confirmation that no defect known to invalidate a development pick remains
   unbounded.
 
-Untested composition properties that a later Gate A pass should cover: gap and
-overlap locality across the chain, metadata-epoch transition mid-stream, session
-change and restart equivalence, component loss and return, and scale/polarity
-metamorphic relations.
+Composed gap reset and gap locality are now covered. Untested composition
+properties that a later Gate A pass should still cover:
+
+- **overlap** locality — only gaps were exercised, not overlapping records;
+- metadata-epoch transition mid-stream;
+- session change and restart equivalence;
+- component loss and return;
+- scale and polarity metamorphic relations;
+- direct fault injection for cross-station contamination and reset latching,
+  which would require a test seam the current API does not expose.
 
 The real-record set is the binding item and is externally dependent. The
 remaining composition properties are ordinary software work.
