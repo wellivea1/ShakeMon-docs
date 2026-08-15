@@ -1,6 +1,60 @@
-# Technical Review Notes
+# Planning Review Notes
 
-_Review completed: 2026-08-12._
+## 2026-08-14 — Detection-transition planning review
+
+### Findings
+
+1. **The regional corpus plan contradicted ADR-0030.** Earlier detection and
+   corpus text still treated France as the primary scientific population even
+   after Southern California had been accepted for primary model selection.
+   The current documents now use Southern California for primary evidence,
+   Japan for large-event transfer, and France for low-seismicity/provider
+   transfer.
+2. **DSP gate semantics were inconsistent.** Some files blocked all detector
+   development before a whole-chain review, while others blocked only protected
+   comparison. The revised plan defines Gate A before real-data tuning and Gate
+   B before protected selection. Bounded detector code and synthetic state tests
+   may proceed in parallel.
+3. **The scientific transition was unnecessarily sequential.** Corpus work,
+   DSP assurance, and baseline engineering are now parallel lanes that converge
+   before protected evaluation.
+4. **Transfer data had become a hidden prerequisite.** Japan and France remain
+   important, but missing transfer evidence no longer blocks the primary
+   Southern California selection. It blocks only the claims those populations
+   are intended to support.
+5. **Planning ownership was unclear.** Document 08 now owns detector/picker
+   methods and promotion; 09 owns data and splits; 10 owns DSP assurance; 11
+   owns protected-comparison power, unmatched review, and latency. Document 02
+   remains authoritative for metric and clock definitions, and 03 for execution
+   order.
+6. **The completion matrix and status lagged product-reachable code.** The
+   station/provider aggregation and declared dependency model at `bdcb784` are
+   now reflected as partial capability. Scientific processing remains absent.
+7. **Record production was still too automatic.** Routine engineering now uses
+   tests and commits as evidence. Dedicated reports are reserved for material
+   gate verdicts, protected comparisons, external boundaries, claims, and
+   incidents.
+
+### Streamlining result
+
+- Added `00-planning-map.md` as the authority and minimum-reading map.
+- Replaced the long status and hardcoded goal prompt with current-state,
+  path-independent execution records.
+- Reduced the implementation plan to dependency and exit-gate content.
+- Split DSP assurance into development and protected-selection gates.
+- Removed a model candidate from the corpus prerequisite list; model selection
+  belongs in document 08.
+- Replaced the completion matrix's long milestone narrative with a concise
+  current conclusion.
+- Kept document 11 active and narrowly scoped rather than treating it as both
+  historical and normative.
+
+The review intentionally adds no new ADR and no module-level evidence-report
+requirement.
+
+---
+
+## 2026-08-12 — Foundational architecture review
 
 ## 1. Scope
 

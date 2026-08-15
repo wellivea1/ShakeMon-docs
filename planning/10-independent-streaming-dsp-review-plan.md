@@ -4,461 +4,385 @@ _Last substantive review: 2026-08-14._
 
 ## 1. Purpose
 
-The causal waveform-conditioning implementation grew rapidly before an
-independent whole-chain review. Module-level unit tests and SciPy comparisons
-show that several mathematical kernels agree with references. They do not prove
-that the complete streaming state machines preserve samples, timestamps,
-continuity, metadata epochs, resets, validity, or causal timing correctly.
+The waveform chain has grown from isolated parsers and filters into a stateful
+streaming system. Agreement with SciPy, analytical fixtures, and libmseed is
+valuable but does not prove that the complete chain handles packet boundaries,
+metadata epochs, group delay, component alignment, reset, restart, and station
+interleaving correctly on real records.
 
-This review is required before the detector/picker selection gate.
+This plan defines staged, risk-based review. It permits baseline implementation
+in parallel while preventing real-data tuning or protected selection from
+outrunning assurance.
 
-It addresses these currently implemented areas:
+## 2. Review boundary
 
-- miniSEED admission and exact sample preservation;
-- StationXML epoch and response-model resolution;
-- scalar calibration and unit derivation;
-- causal filtering;
-- bounded response correction;
-- causal resampling and group-delay accounting;
-- component assembly and canonical orientation;
-- per-channel health, component coherence, and station/provider aggregation;
-- replay, packetization, resets, rollback, and bounded-state behavior.
-
-The review should produce one consolidated technical report and one
-machine-readable differential result set. Do not create a separate formal gate
-record for each module unless a distinct claim or irreversible boundary needs
-one.
-
-## 2. What existing evidence establishes
-
-Existing deterministic tests can establish properties such as:
-
-- a filter kernel matches the expected transfer function for selected inputs;
-- a resampler produces expected samples for a registered rate pair;
-- a response-correction subset matches a reference implementation;
-- an orientation matrix produces the expected basis transform;
-- bounded state rejects malformed input;
-- rollback and no-clobber rules work for tested failures.
-
-They do not establish:
-
-- that record boundaries do not create phase or amplitude discontinuities;
-- that a gap/reset occurs at the correct sample and not one sample early/late;
-- that timestamp and group-delay transformations remain correct across the
-  entire chain;
-- that component windows represent the same physical interval;
-- that metadata changes cannot contaminate later state;
-- that scheduling and station interleaving cannot alter results;
-- that the selected causal passband preserves useful P/S onset evidence;
-- that station-health state does not suppress valid low-SNR arrivals;
-- that a real provider stream behaves like synthetic fixtures.
-
-## 3. Review principles
-
-### 3.1 Whole chain before individual optimization
-
-Test the complete path:
+The chain under review is:
 
 ```text
-raw miniSEED bytes
-→ decoded counts and timing
-→ StationXML epoch/response resolution
-→ typed physical representation
-→ causal filter or response-corrected representation
-→ causal resampling
-→ component assembly
-→ canonical orientation
-→ health/coherence/aggregation
-→ exact detector-ready frame
+raw miniSEED and receipt timing
+→ decoded digital samples and sample times
+→ exact StationXML epoch and response
+→ typed physical or explicit unavailable representation
+→ causal filter and supported response correction
+→ causal resampling and reported delay
+→ component assembly and continuity
+→ metadata-derived canonical orientation
+→ station-health and eligibility observations
+→ detector-ready frames
 ```
 
-A module can be locally correct while the chain is wrong.
+Every output retains enough lineage to reconstruct its input record, metadata
+epoch, transformation, state reset, validity interval, and timing shift.
 
-### 3.2 Preserve independent implementations
+## 3. What existing component evidence does and does not establish
 
-Use at least two independent references where feasible:
+It may establish:
 
-- analytical signals and closed-form expectations;
-- SciPy signal-processing functions;
-- ObsPy waveform, StationXML, response, rotation, and resampling tools;
-- EarthScope `evalresp` or equivalent response evaluation;
-- USGS `gmprocess` processing logic and selected outputs;
-- EPOS-France timeseries processing for operations whose definitions match;
-- EIDA WFCatalog and EarthScope MUSTANG metric definitions for quality context.
+- parser bounds and selected miniSEED differential cases;
+- exact synthetic filter/resampler coefficients and outputs;
+- selected response-transform mathematics;
+- analytical orientation and correlation cases;
+- bounded state, atomic failure, and serialization behavior.
 
-No one reference is authoritative for every real-time convention. Differences
-must be classified as:
+It does not yet establish:
 
-- project defect;
-- reference defect;
-- different but valid convention;
-- insufficient evidence.
+- whole-chain behavior on representative natural records;
+- correct state across arbitrary record boundaries;
+- correct reset and recovery around real gaps, overlaps, and epoch changes;
+- absence of cross-station or scheduling leakage;
+- scientifically appropriate passbands and validity windows;
+- correct end-to-end onset timestamps after all delays;
+- representative station-health behavior;
+- detector suitability or phase-pick accuracy.
 
-### 3.3 Real data plus controlled signals
+## 4. Staged review gates
 
-Use both:
+### 4.1 Gate A — development readiness
 
-- synthetic impulses, steps, sinusoids, sweeps, noise, clipped signals, and
-  known vector rotations;
-- real FR/RA event and continuous records with exact StationXML;
-- reviewed RESIF RAP/RLBP ground-motion records;
-- selected glitch, gap, overlap, and metadata-transition intervals.
+Gate A must pass before detector thresholds, features, or architecture are tuned
+on real data or a real-data development benchmark is interpreted scientifically.
+It does **not** block implementation of record types, bounded state machines, or
+synthetic invariants.
 
-Synthetic data isolate mathematics. Real records expose state and metadata
-assumptions.
+Gate A covers only the representation consumed by the first detector/picker:
 
-## 4. Reference harness
+- decoded values and exact time grid;
+- admitted units, sensitivity, and any response path actually used;
+- configured causal passband;
+- resampler grid, validity, and delay;
+- component continuity and reset behavior;
+- orientation when the candidate uses canonical three-component evidence;
+- categorical eligibility and unavailable states;
+- packetization, station interleaving, restart, and prefix invariants;
+- a small representative natural-record review set from document 09.
 
-Create a research-only, locked Python environment when implementation begins,
-for example under:
+Gate A may exclude unsupported stream classes explicitly. It does not require
+finalized ground-motion processing, OBS/DAS support, all response families, or
+calibrated numeric health weights.
 
-```text
-research/dsp_reference/
-```
+### 4.2 Gate B — protected-comparison readiness
 
-Use:
+Gate B must pass before protected detector/picker evaluation or model selection.
+It extends Gate A with:
 
-- `uv` and a committed lockfile;
-- ObsPy;
-- SciPy;
-- NumPy;
-- project-authored comparison scripts;
-- optional `gmprocess` in a separately pinned environment if dependency
-  conflicts require isolation.
+- a risk-selected primary-region real-record set covering quiet/noisy,
+  impulsive/emergent, broadband/strong-motion, and continuity edge cases;
+- complete end-to-end timestamp and validity reconciliation;
+- all consumed state-machine and failure-atomicity invariants;
+- independent reference comparison under frozen conventions and tolerances;
+- targeted review of high-risk stateful modules;
+- fixed or explicitly excluded defects that could alter picks;
+- one consolidated report of scope, exclusions, failures, and residual risk.
 
-The Python harness is non-authoritative and must not enter the production
-low-latency path.
+Gate B establishes readiness to compare detectors. It does not establish that a
+detector is accurate.
 
-Each comparison record should contain:
+### 4.3 Later ground-motion and sensor-expansion review
 
-- raw input and metadata hashes;
-- Rust and reference commit/environment versions;
-- processing parameters;
-- exact output time grid;
-- units and coordinate frame;
-- valid/warmup intervals;
-- numerical tolerance and reason;
-- difference statistics;
-- plots for designated human-review cases;
-- pass, fail, or insufficient-evidence verdict.
+Before PGA, PGV, spectral acceleration, intensity, or new sensor-class claims,
+extend review to the additional processing actually consumed:
 
-## 5. Differential test matrix
+- strong-motion-grade physical units and clipping;
+- broader response families;
+- finalized versus causal processing differences;
+- site and borehole handling;
+- OBS orientation, coupling, and pressure channels;
+- DAS strain/strain-rate geometry and common-mode dependencies;
+- calibrated station/provider weights.
 
-### 5.1 miniSEED and sample timing
+Do not block detection on this later scope.
 
-Test:
+## 5. Independent reference stack
 
-- miniSEED 2 and 3 admitted encodings;
-- exact first/last sample time;
+Use more than one reference because no implementation is authoritative for the
+whole chain.
+
+| Boundary | Independent references |
+|---|---|
+| miniSEED values and timing | EarthScope libmseed plus project fixtures |
+| StationXML response | EarthScope evalresp and ObsPy where conventions match |
+| Filters and resampling | analytical signals and SciPy/NumPy offline reference |
+| Strong-motion processing | USGS gmprocess for the later ground-motion gate |
+| Station quality | MUSTANG/ISPAQ and provider quality products as taxonomies, not exact causal oracles |
+| Real records | primary Southern California corpus plus selected transfer records when available |
+
+The production implementation remains independent. Reference tools are offline
+comparators, never runtime fallbacks.
+
+Do not require exact sample equality when valid methods use different published
+conventions. Freeze the convention, tolerance, and interpretation before the
+comparison.
+
+## 6. Reference harness
+
+Build one reproducible harness that can:
+
+1. select exact waveform and StationXML inputs by checksum;
+2. run the production chain in original-time, accelerated, step, and arbitrary-
+   chunk modes;
+3. run independent offline references;
+4. align outputs using explicit physical time and reported delay;
+5. compare values, validity, resets, health states, and provenance;
+6. emit compact machine-readable results and diagnostic plots;
+7. retain no provider data in Git.
+
+Reuse production readers and exact capture verification. Do not create a
+simplified parallel waveform pipeline merely for tests.
+
+## 7. Differential test matrix
+
+### 7.1 miniSEED and timing
+
+Test the encodings and timing cases used by the selected corpus, including:
+
+- start, end, and next-sample time;
 - sample count and rate;
-- timing correction and quality fields;
-- record sequence, gaps, overlaps, and duplicates;
-- records ending exactly on metadata/rate/session boundaries;
-- leap-second and high-precision timestamp handling where representable;
-- concatenated records versus one continuous reference array.
-
-Reference against pinned `libmseed` and ObsPy where both support the case.
-
-### 5.2 StationXML and units
-
-Test:
-
-- exact metadata epoch selection at boundaries;
-- channel/source identity;
-- sensor orientation;
-- total sensitivity versus stage gains;
-- input/output unit continuity;
-- missing, conflicting, or unsupported stages;
-- accelerometer sensitivity-only cases;
-- seismometer cases requiring full response correction;
-- coefficient, FIR, poles/zeros, and decimation metadata;
-- no reuse of response state across an epoch change.
-
-The USGS `gmprocess` instrument-response decision flow is a useful independent
-policy reference: it checks total/stage sensitivity and units and may apply
-full deconvolution, sensitivity-only correction, or reject the record depending
-on instrument type and metadata consistency.
-
-### 5.3 Causal filters
-
-For every admitted configuration, test:
-
-- impulse and step response;
-- sinusoidal steady-state gain and phase;
-- frequency sweep response;
-- DC and Nyquist-near behavior;
-- numerical stability over long streams;
-- warmup and reset behavior;
-- one-shot array versus arbitrary chunking;
-- state rollback after a failed input window;
-- timestamp preservation and declared phase delay.
-
-Compare transfer-function behavior to SciPy, but test the Rust streaming state
-independently.
-
-### 5.4 Response correction
-
-Test the exact admitted subset and explicit rejection of everything else:
-
-- supported poles/zeros and gain cases;
-- stable and near-boundary poles;
-- sensitivity anchoring;
-- unit conversion;
-- high-pass stabilization;
-- amplitude and phase across the registered passband;
-- long-duration drift;
-- clipping and saturation interaction;
-- metadata-epoch reset;
-- no false `response_removed = true` state for unsupported inputs.
-
-Compare frequency-domain response and selected time series against ObsPy,
-`evalresp`, and analytical transfer functions. A different causal realization
-may not match zero-phase post-event deconvolution sample-for-sample; compare
-against the declared causal transfer function, not an incompatible convention.
-
-### 5.5 Resampling
-
-Test:
-
-- identity rates;
-- every supported integer ratio;
-- grid anchoring to UTC;
-- group-delay value and timestamp compensation policy;
-- impulse and sinusoidal amplitude/phase;
-- alias rejection;
-- whole array versus random chunking;
-- rate changes and reset;
-- missing samples and discontinuities;
-- very long run without grid drift;
-- first and last valid output sample.
+- timing corrections and quality fields;
+- record fragmentation, concatenation, gaps, overlaps, duplicates, and late
+  delivery;
+- malformed and resource-limit cases.
 
-### 5.6 Component assembly
+Compare admitted samples and the time grid with libmseed. Unsupported fields
+produce typed unavailability, not guessed values.
 
-Test:
+### 7.2 StationXML, units, and response
 
-- exact Z/N/E families;
-- `1/2` rotated horizontal channels;
-- unequal start/end samples;
-- small and large timing offsets;
-- unequal sample rates;
-- missing component deadlines;
-- late and duplicate records;
-- metadata and session mismatch;
-- one component dropping and returning;
-- bounded pending/group/recent-ID state;
-- deterministic behavior under station interleaving.
+Test exact metadata epochs around:
 
-The assembled frame must represent one exact physical interval. Do not fill a
-missing component silently or slide one component to make the arrays align.
+- channel start/end boundaries;
+- response, sensitivity, unit, orientation, and location changes;
+- missing, duplicated, overlapping, and unsupported stages;
+- poles/zeros, coefficient, FIR, gain-only, and decimation cases used by selected
+  stations.
 
-### 5.7 Orientation and coordinate transforms
+Compare response amplitude and phase over the admitted band with evalresp or
+ObsPy under the same convention. Preserve original digital samples regardless
+of physical-admission outcome.
 
-Use synthetic vectors with known azimuth/dip bases. Test:
+### 7.3 Causal filters
 
-- identity Z/N/E;
-- rotated `1/2` horizontals;
-- positive-up versus positive-down conventions;
-- handedness and determinant;
-- near-singular geometry;
-- metadata rounding;
-- polarity inversion;
-- orthogonality and energy preservation where expected;
-- validity-mask intersection;
-- no transformation when uncertainty or geometry is unsupported.
+For every consumed filter compare:
 
-Compare with ObsPy rotation functions where conventions align and retain a
-project-authored analytical oracle for exact basis cases.
+- coefficients and transfer response;
+- impulse, step, constant, multi-tone, and near-Nyquist signals;
+- split-state versus contiguous execution;
+- warmup and valid-from semantics;
+- reset after gap, epoch, rate, or explicit reset;
+- finite and overflow behavior;
+- reported phase or group delay.
 
-### 5.8 Health and coherence
+### 7.4 Response correction
 
-Test the characteristic function and state transitions rather than expecting
-exact equality with an external QA service.
+For each supported subset verify:
 
-Use controlled signals for:
+- exact stage and unit admission;
+- stable causal coefficients;
+- amplitude anchor and passband response;
+- unsupported-chain rejection;
+- zero-lookahead state and warmup;
+- no fallback that claims response removal;
+- provenance and coefficient hashes.
 
-- integer rail contact;
-- repeated/stuck values;
-- isolated and adjacent spikes;
-- baseline steps;
-- flatline and low dynamic range;
-- increasing noise;
-- component dropout;
-- incoherent local disturbance;
-- coherent P and S waveforms;
-- clipping during a real event;
-- clock/timing anomalies;
-- common provider or cable outage.
+Inspect representative natural records for plausible amplitude and phase.
+Synthetic transfer-function agreement alone is insufficient.
 
-Compare definitions and long-window context with:
+### 7.5 Resampling
 
-- EPOS-France EIDA WFCatalog;
-- EarthScope MUSTANG gaps, overlaps, spikes, timing, availability, and latency
-  metrics;
-- project live observations.
+Verify:
 
-Do not demand equality when window length or metric definitions differ. Use the
-external metric as a consistency and failure-discovery source.
+- anti-alias design and DC gain;
+- exact target grid;
+- identity-rate equality;
+- group delay and validity;
+- arbitrary chunking;
+- restart, gap, and epoch handling;
+- no hidden timestamp shift;
+- rejection of unsupported ratios.
 
-## 6. Metamorphic and state-machine tests
+### 7.6 Component assembly and orientation
 
-These tests are essential because they do not require an exact external output.
+Verify:
 
-### 6.1 Packetization invariance
+- full identity grouping;
+- deterministic component ordering;
+- deadline, missing, duplicate, and late behavior;
+- interval, rate, unit, and response compatibility;
+- FDSN azimuth/dip convention;
+- identity, rotated, oblique, sign, handedness, and near-singular geometry;
+- no channel-suffix inference or unrotated fallback;
+- intersected validity and exact input lineage.
 
-The same continuous samples and metadata, split into different valid records or
-transport frames, must yield equivalent detector-ready output.
+### 7.7 Health, eligibility, and aggregation
 
-### 6.2 Replay-mode invariance
+Verify:
 
-Original-time, accelerated, and step replay must produce the same canonical
-scientific observations. Only wall-clock scheduling metrics may differ.
+- clipping/rail, stuck, spike, timing, gap, and metadata observations;
+- warmup, reset, stale, never-observed, and recovery;
+- numerical degeneracy in correlation/coherence observations;
+- aggregation over explicit identities and declared dependencies;
+- missing and excluded exposure retained in denominators;
+- no common-mode cause inferred from similarity alone;
+- no calibrated numeric weight from synthetic evidence;
+- atomic overload and rollback.
 
-### 6.3 Station-order invariance
+## 8. Streaming and state-machine invariants
 
-Adding or interleaving unrelated stations must not change a station's output.
+### 8.1 Packetization invariance
 
-### 6.4 Restart equivalence
+Equivalent samples delivered through different record, frame, or replay chunk
+boundaries produce equivalent outputs within frozen tolerances.
 
-A persisted or intentionally cold restart at a registered boundary must produce
-its documented warmup/reset behavior. State must not silently resume when it
-was not preserved.
+### 8.2 Replay-mode invariance
 
-### 6.5 Gap and overlap locality
+Original-time, accelerated, and step replay produce the same canonical
+scientific outputs. Wall-clock metrics may differ; decision content may not.
 
-A gap, overlap, corrupt record, or metadata transition should invalidate only
-the documented affected interval and state. It must not poison unrelated
-stations or all later data.
+### 8.3 Station-order and scheduling invariance
 
-### 6.6 Scale and polarity properties
+Unrelated station ordering, worker scheduling, and provider interleaving cannot
+change a single-station output. Declared multi-station algorithms receive their
+own permutation and missing-neighbor tests.
 
-Within the non-clipped supported range:
+### 8.4 Prefix invariance
 
-- multiplying input counts and sensitivity consistently should preserve the
-  physical output;
-- polarity inversion should invert vector values while preserving health and
-  timing semantics where appropriate;
-- component permutation plus matching metadata should preserve canonical
-  orientation.
+Appending samples beyond declared causal context cannot change an already
+emitted output. Later refinement creates a new revision.
 
-### 6.7 Prefix invariance
+### 8.5 Restart equivalence
 
-The detector-ready output up to time `t` must not change when later samples are
-appended, except for fields explicitly declared provisional with a bounded
-revision interval.
+A restart from a valid checkpoint or explicit reset produces the same post-
+warmup result as a fresh run with the same declared history.
 
-### 6.8 Failure atomicity
+### 8.6 Gap and overlap locality
 
-Malformed or unsupported input must not partially update hidden state. Retry or
-subsequent valid input must behave according to the documented rollback/reset
-contract.
+A continuity fault affects only the declared stream/group and period. It cannot
+reset unrelated stations or silently bridge invalid history.
 
-## 7. Real-record review corpus
+### 8.7 Scale, sign, and basis properties
 
-Use a small but diverse whole-chain corpus before attempting detector tuning.
-It should contain:
+Where physically valid, test scaling, polarity, component permutation,
+rotation, and unit conversion. Do not impose invariants the transformation
+should violate.
 
-- several reviewed local earthquakes with manual P and S phases;
-- several quarry blasts;
-- broadband/high-gain and accelerometer records;
-- high and low SNR;
-- impulsive and emergent onsets;
-- different sample rates and response epochs;
-- one or more gap/overlap intervals;
-- one clipped or near-clipped record if available;
-- continuous quiet/cultural-noise intervals;
-- a metadata transition or channel replacement;
-- stations from different geographic/noise classes.
+### 8.8 Failure atomicity
 
-The RESIF RAP/RLBP dataset supplies high-quality event records. EPOS-France
-archive and live captures supply realistic continuity and metadata cases.
+Invalid input, capacity, storage, or numeric failure cannot partially mutate
+retained state. A later valid input recovers according to documented policy.
 
-## 8. Human code and waveform review
+## 9. Real-record review sets
 
-Automated checks are not a substitute for reading the stateful implementation.
+Document 09 owns acquisition, rights, splits, and manifests. This plan owns only
+selection criteria for DSP review.
 
-### 8.1 Module ownership map
+### Gate A set
 
-For each major DSP module, record:
+Use a small development-only set sufficient to expose the complete path:
 
-- responsible reviewer;
-- public API and invariants;
-- retained state;
-- reset triggers;
-- atomicity/rollback behavior;
-- timing transformations;
-- unsupported cases;
-- main tests and evidence.
+- at least one quiet and one noisy primary-region station;
+- impulsive and emergent local arrivals;
+- one broadband and one strong-motion path when both are consumed;
+- one gap, overlap, or metadata-transition case.
 
-### 8.2 Review priority
+### Gate B set
 
-Review stateful boundary code before pure mathematical kernels:
+Expand by risk, not trace count:
 
-1. replay and arrival-time propagation;
-2. metadata epoch and response selection;
-3. normalization and continuity state;
-4. filter/response/resampler reset and timing;
-5. component assembly deadlines and identity;
-6. orientation validity and handedness;
-7. health/coherence aggregation and suppression policy.
+- additional station and instrument classes used by the candidate;
+- one dense sequence or coda-overlap case;
+- representative low-SNR and network-edge records;
+- one transfer-region record family when available;
+- high-amplitude/clipped records only when the candidate admits them.
 
-### 8.3 Visual inspection
+For each record inspect aligned raw counts, physical state, filter/correction,
+resampled output and delay, orientation, health/eligibility, and analyst onset
+intervals where available. Plots are review artifacts, not product UI.
 
-Generate standard plots for a frozen set of cases:
+## 10. Human review strategy
 
-- raw counts;
-- calibrated and corrected representations;
-- filter/resampler outputs;
-- validity and warmup masks;
-- component-aligned traces;
-- health/coherence state;
-- manual phase labels.
+Do not claim that passing tests substitutes for reading stateful code. Do not
+also require one reviewer to read every generated line indiscriminately.
 
-A reviewer should be able to identify one-sample shifts, ringing, drift,
-component mismatch, and reset artifacts that summary statistics can hide.
+Maintain a compact risk map identifying mutable state, resets, time/grid
+transforms, cross-stream keys, capacity/rollback paths, external boundaries,
+provenance serialization, and product reachability.
 
-### 8.4 Targeted mutation testing
+Review highest-risk paths first:
 
-Use mutation testing or deliberate fault seeding for critical state branches,
-not as a vanity percentage. Prioritize:
+1. continuity and reset state;
+2. sample timestamps and group delay;
+3. response and unit admission;
+4. component grouping and orientation;
+5. cross-station/provider keying;
+6. overload and rollback;
+7. health-state recovery.
 
-- omitted reset;
-- off-by-one valid interval;
-- wrong metadata epoch comparison;
-- ignored group delay;
-- cross-station key collision;
-- partial-state update after error;
-- missing component treated as zero;
-- health exclusion not released after recovery.
+Use targeted mutation or fault tests for omitted resets, wrong delay, stale
+metadata, key collision, partial mutation, and silent fallback. Record unresolved
+questions in one consolidated review report, not one report per source file.
 
-## 9. Acceptance before detector selection
+## 11. Acceptance
 
-Iteration 3 may remain implemented at the component level, but protected
-detector/picker selection should not proceed until:
+### 11.1 Gate A passes when
 
-- the whole causal chain runs on real FR/RA records;
-- packetization, replay-mode, station-order, and prefix invariance pass;
-- exact time-grid and group-delay accounting are verified;
-- real response/metadata cases agree with independent references within
-  registered tolerances or have documented convention differences;
-- gap, overlap, epoch, session, and restart transitions are reviewed;
-- no unexplained amplitude or timing discontinuity remains;
-- component assembly and orientation have analytical and real-data checks;
-- health/coherence state does not silently delete exposure;
-- at least one independent reviewer has read the stateful paths;
-- all unresolved assumptions are recorded as risks or explicit unsupported
-  cases;
-- one consolidated report identifies pass, fail, and insufficient-evidence
-  results without converting module test success into picker evidence.
+- every representation used for real-data tuning has a validated time grid,
+  delay, units, response state, and reset policy;
+- packetization, station-order, prefix, reset, and failure-atomicity tests pass
+  for the consumed path;
+- the small real-record set was inspected;
+- unsupported cases remain explicit;
+- no defect known to invalidate a development pick remains unbounded.
 
-## 10. Primary references
+### 11.2 Gate B passes when
 
-- [ObsPy](https://docs.obspy.org/)
-- [SciPy signal processing](https://docs.scipy.org/doc/scipy/reference/signal.html)
+- Gate A remains valid on the frozen candidate input representation;
+- the risk-selected primary real-record set and relevant transfer checks pass;
+- all consumed invariants and differential comparisons pass under frozen
+  tolerances;
+- high-risk stateful paths receive documented review;
+- timestamp and delay accounting is reconciled end to end;
+- defects capable of altering protected picks are fixed or affected streams are
+  excluded before freeze;
+- one consolidated report records scope, exclusions, failures, and residual
+  risk.
+
+The result establishes readiness to evaluate a detector. It does not establish
+picking accuracy or warning capability.
+
+## 12. Ongoing review
+
+Rerun only the relevant subset when a consumed processing algorithm changes, a
+new response/sample-rate/station class is admitted, a timing/reset defect is
+fixed, the picker changes its input representation, or a later ground-motion
+product requires stronger physical accuracy.
+
+Do not rerun unrelated review work for documentation-only or isolated changes.
+
+## 13. Primary references
+
+- [EarthScope libmseed](https://github.com/EarthScope/libmseed)
 - [EarthScope evalresp](https://ds.iris.edu/ds/nodes/dmc/software/downloads/evalresp/)
+- [ObsPy response processing](https://docs.obspy.org/tutorial/code_snippets/seismometer_correction_simulation.html)
 - [USGS gmprocess](https://ghsc.code-pages.usgs.gov/esi/groundmotion-processing/)
-- [gmprocess instrument-response decisions](https://ghsc.code-pages.usgs.gov/esi/groundmotion-processing/contents/manual/instrument_response.html)
-- [Automated near-real-time processing at USGS](https://doi.org/10.1785/0220240021)
-- [EPOS-France metadata and EIDA quality services](https://seismology.epos-france.fr/metadata/)
-- [EPOS-France WFCatalog](https://seismology.resif.fr/wfcatalogue/)
-- [EarthScope MUSTANG metrics](https://service.earthscope.org/mustang/metrics/1/)
-- [RESIF RAP/RLBP ground-motion dataset](https://doi.org/10.1785/0220190367)
+- [EarthScope MUSTANG](https://service.earthscope.org/mustang/)
+- [SCEDC](https://scedc.caltech.edu/)
+- [EPOS-France metadata and quality](https://seismology.epos-france.fr/metadata/)

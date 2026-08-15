@@ -154,10 +154,10 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 | SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Exact commit `c13ac35a298db305156ef63579d607c003417255` joins a verified admitted record to exactly one complete StationXML epoch, preserves counts, and types supported scalar-sensitivity SI values without claiming response removal. Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` assembles exact snapshot/provider-bound channel families, retains each component and epoch unchanged, validates Z/N/E and rotated 1/2 geometry, and emits explicit eligibility. Exact commit `2d260ab96b220991319dee2633cee871e62e61a1` adds bounded causal digital channel-health summaries without transforming samples. Exact commit `e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98` adds a product-reachable, explicitly configured, zero-lookahead Butterworth passband over typed sensitivity samples with exact coefficient/epoch/response provenance, visible warmup/reset/unavailability, value-free output, atomic bounds, and a pinned SciPy 1.18.0 differential fixture; every output says response removal is false. Exact commit `ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b` retains the bounded project-owned response-stage chain, deterministic full-model/stage lineage, and fixed-size value-free product observations while preserving unsupported states. Exact commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c` adds a separately typed, sensitivity-anchored, passband-limited correction for one registered analog two-origin-zero/two-stable-pole subset, with explicit warmup/reset/unavailability, atomic bounds, value-free lineage, and pinned SciPy coefficient/output/state/frequency comparison. Exact commit `02058bac2c52173b7f1946801bd906fe0613b33c` adds stable causal identity and exact-integer downsampling of supported corrected values, with exact rate/grid/delay/validity/reset semantics, atomic bounds, value-free lineage, and a pinned SciPy FIR/output/frequency fixture. Exact commit `bbcd6783a4b8378bf5324fde9d084a2e227cecc9` adds a product-reachable, separately typed canonical `Z(up), N, E` transform derived only from exact StationXML azimuth/dip, with source-sorted direction rows, a bounded closed-form inverse, explicit determinant/conditioning/handedness/uncertainty, exact validity intersection and lineage, no label inference or fallback, atomic bounds, and analytical identity/horizontal/oblique comparisons. Exact commit `28acf652f32e2b0b168904df485197f7568185c9` adds a product-reachable, separately typed causal rolling centered zero-lag correlation observation over valid canonical vectors, with exact pair order, basis/grid/segment/value lineage, numerical-degeneracy guards, visible reset/unavailability, atomic bounds, analytical comparison, and no automatic weighting. Broader response families, representative natural records, regional passband selection, and calibrated downstream use remain unimplemented. |
 | SC-WN-02 | Separate causal and finalized processing | partial | Exact commit `e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98` emits a separately identified causal passband representation with zero lookahead, frequency-dependent phase, explicit validity/warmup, exact derived coefficients, and unchanged original samples. Exact commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c` adds an independently identified causal corrected representation while preserving counts, scalar-sensitivity values, and passband-only values. Exact commit `02058bac2c52173b7f1946801bd906fe0613b33c` adds an independently identified zero-lookahead causal resampled representation with explicit linear-phase group delay while preserving every prior representation. No finalized/noncausal processing counterpart, comparison, or product exists. |
 | SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | partial | Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` deterministically reports per-channel gaps/overlaps, sample-rate and transport-session changes, metadata epoch/snapshot changes, duplicates, late records, geometry faults, and missing components under bounded deadline/overload behavior. Exact commit `2d260ab96b220991319dee2633cee871e62e61a1` adds exact miniSEED 2 datalogger quality flags, explicit miniSEED 3 unavailability, integer encoding-rail contact/repetition, exact-value stuck runs, a causal trailing spike state, and a bounded prior-record digital standard-deviation baseline with visible reset/recovery. Exact commit `28acf652f32e2b0b168904df485197f7568185c9` adds bounded causal centered zero-lag canonical-component correlation observations with explicit warmup, constant-axis, upstream-unavailable, reset, capacity, rollback, and no-inference states. Configured physical instrument rails, complete datalogger support knowledge, feed-staleness timers, representative natural records, independent scientific comparison, causal common-mode diagnosis, and calibrated thresholds remain incomplete. |
-| SC-WN-04 | Station health affects downstream weighting | partial | Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` emits stable eligible/degraded/ineligible states and structured component reasons. Exact commit `2d260ab96b220991319dee2633cee871e62e61a1` refines these with causal per-channel/station health states and separate categorical `no_restriction`, `downweight`, or `exclude` recommendations for detection and amplitude use. No calibrated numeric weights or downstream detector, associator, source, ground-motion, or policy consumer exists, so no scientific weighting is yet applied. |
+| SC-WN-04 | Station health affects downstream weighting | partial | Exact commits `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` and `2d260ab96b220991319dee2633cee871e62e61a1` emit structured eligible/degraded/ineligible states and categorical `no_restriction`, `downweight`, or `exclude` recommendations. Exact commit `bdcb784466590ba315a1c3eebb38030040bd076c` makes bounded station/provider aggregation product-reachable while preserving current/stale/never-observed exposure and reasons over exact station-instrument paths and declared dependencies. No calibrated numeric weight or detector/associator/source/ground-motion/policy consumer exists, so scientific weighting remains incomplete. |
 | SC-WN-05 | Unknown units/calibration cannot become physical measurements | implemented | Exact commit `c13ac35a298db305156ef63579d607c003417255` emits physical values only for admitted finite positive scalar sensitivities mapping `COUNTS` to typed `M/S**2`, `M/S`, or `M`; unknown/missing/unsupported units, response, sensitivity, or non-finite conversion preserve original digital samples in a structured non-physical state. Registered class-5/6 tests and the product CLI prove no silent unit fallback. |
 | SC-WN-06 | Specialized OBS/DAS metadata and dependency models | not_implemented | Region-dependent later tracks. |
-| SC-WN-07 | Common-mode cable/clock/provider/power/landing/interrogator dependencies | not_implemented | Dependency identity model required. |
+| SC-WN-07 | Common-mode cable/clock/provider/power/landing/interrogator dependencies | partial | Exact commit `bdcb784466590ba315a1c3eebb38030040bd076c` adds caller-declared bounded transport-path, clock, power, cable, landing, and interrogator identities plus provider/endpoint/network aggregation. It never infers a dependency or cause from waveform correlation and emits no numeric weight. Live dependency registries, daemon integration, representative outage evidence, causal-attribution limits, and downstream use remain incomplete. |
 
 ## Scientific processing
 
@@ -166,8 +166,8 @@ would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | not_implemented | Iteration 3 after acquisition, normalization, ledger, and corpus. |
-| SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iterations 3-4 with registered experiment and locked artifacts. |
+| SC-SP-01 | Transparent classical causal detector | not_implemented | Iteration 4. Record contracts, bounded state, and synthetic invariants may be implemented in parallel; real-data tuning requires DSP Gate A and the primary development corpus. |
+| SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
 | SC-SP-05 | Multiple simultaneous probabilistic event hypotheses | not_implemented | Iteration 5. |
@@ -248,192 +248,20 @@ and synthetic tooling without provider data. External blockers currently are:
 
 ## Current conclusion
 
-The repository is **groundwork-complete for its synthetic capture slice**, but it
-is not software-complete and not operationally qualified. The charter, initial
-R0/R1 threat/privacy model, current-scope provenance inventory, synthetic R0
-workload/deployment envelope, provisional gate registry/metric-freeze procedure,
-and GPL-3.0-only project-license decision are complete. The raw-capture
-feasibility plan fixes legal, data, clock, format, storage, backpressure,
-security, recovery, and provenance no-go conditions without authorizing live
-capture. The bounded audit, FDSN station channel-text, HTTP/1.1 response, and
-both existing format-1 reader boundaries have deterministic and local sanitizer
-evidence. ADR-0013 records the station-text standards mismatch exposed by the
-consumed version-3 observation, and exact implementation commit
-`897ac518fe345b3320d876f6897fe5b6604deca4` now passes the standards-derived
-fixture, unit/property tests, 14,181-case stable fuzz gate, clean 138-test
-aggregate, and a 100,000-run local AddressSanitizer campaign. This does not
-reinterpret the discarded response or qualify a provider.
+The repository has product-reachable acquisition, exact capture, replay,
+normalization, causal DSP, and station/provider health groundwork. It is not
+software-complete and has no detector, phase picker, event/source model,
+ground-motion product, alert policy, distribution system, or UI.
 
-Version 2 ran once: GeoNet returned HTTP 400, the append-only result records
-`fail` and `insufficient_evidence`, and GEOFON was not attempted under the
-frozen stop policy. ADR-0009's version-3 executor, synthetic fixture, source
-review, and clean pre-execution gate then passed. Its one execution isolated the
-candidate failures: GeoNet again returned HTTP 400; GEOFON returned HTTP 200 but
-its first channel row failed the registered RFC 3339 timestamp invariant. Both
-authorizations are consumed, neither request was retried, no raw response body
-was retained, and no region/provider qualification follows.
+The critical path is no longer additional synthetic health categories. It is:
 
-Production acquisition/exact capture, public-history and release-notice review,
-a fuzz triage owner, and longer scheduled campaigns remain separate gates.
-Hosted run `31762918019` now passes all configured supported-OS, coverage,
-dependency, lint, and five sanitizer jobs. ADR-0014's registered version-aware
-shared executor, strict reader, exact implementation-evidence boundary, and canonical
-suffix-free version-4 synthetic fixture are implemented at clean commit
-`6540e43684063d1c96c32ba5c6de45ca2c7bf2c2`; its 141-test aggregate passes.
-Registration
-`339107fd8256c7bc1d73f07a12cb049ebd633d3f778713fd830a6631e3d61b4b`
-still is not live eligibility by itself. Clean evidence checkpoint
-`fa913222f5ad1b3d100981e3b07cb75c00d390c6` passes the aggregate; the absent-
-review preflight stopped before resolver construction; and the fresh ten-source
-review found no material documentation change while retaining no page body.
-The single version-4 execution is now consumed: GeoNet returned HTTP 400;
-GEOFON completed with 138 `BH?`/`HH?` rows and 204 for `BN?`/`HN?`; zero
-requests were retried; and comparison remains insufficient. Exact result commit
-`6f2566488cf868758517f99d7262ea5ec6c842e4` passes every local gate.
-ADR-0015 now retires the current GeoNet audit endpoint, retains GEOFON/CX only
-as an unselected degraded metadata benchmark, and requires a strict
-documentation-only screen of at least three serious replacement candidates.
-Version 1 registered 29 official pages across France, Switzerland, and southern
-California and passed its exact clean gate. Its first Epos-France documentation
-page returned HTTP 200 plus a language-preference `Set-Cookie`; the registered
-global stop left 28 pages untouched. No provider data endpoint was contacted,
-no cookie value or body was retained, and the screen remains insufficient.
-Exact result commit `7dba0f59da386cd5492071620dcd4fa314e7e86f` passes all
-local gates. ADR-0016 now permits a separately versioned successor to ignore an
-unsolicited response cookie only on a directly available exact public HTTP 200
-page with no redirect, challenge, access denial, required state, consent action,
-or unavailable content. Cookies remain unsent, unpersisted, and unreused; every
-ambiguous access-control signal is a global stop. The next dependency-ordered
-work is a registration containing only the 28 unattempted pages plus the
-immutable carried-forward source evidence. That v2 registration is now frozen:
-15,842 bytes, SHA-256
-`9a8cf0052fb835070dc5bdf4fea074d7b7c56d51d1dd6d5c837b452c47f51452`,
-with exact source-set/order validation, no provider service-query URL, and all
-qualification fields false. Its exact clean registration gate and one-shot
-documentation execution then passed: all 28 exact URLs returned HTTP 200 with
-zero redirect, retry, credentials, cookie use, or provider-data access. The
-48,230-byte strict result has SHA-256
-`ef37818e0489f26cc967f1e42a6fb3b0734b14bf272832adddffd9cf337e5eb9`,
-selects metropolitan France only as the priority for a later exact registration,
-and leaves every qualification field false. Exact clean result commit
-`9e39e42414220bf4da6a262b91e398a93b885677` passes `cargo xtask ci` with
-141/141 tests and every local repository gate. Switzerland remains incomplete on
-current CH-to-ORFEUS mapping and seismic rights; southern California remains
-incomplete on current CI mapping and stream rights. The exact France
-SeedLink endpoint/selector, live inventory, latency, continuity, and
-capture-specific rights are still unobserved. The consumed page may not be
-retried. ADR-0017 and its 8,676-byte registration now freeze exactly one new
-human-facing Epos-France SeedLink documentation page, SHA-256
-`c0d6bfb4e68b3d430b57030c8ad1daae7ec3b8b5eaf0fb78cb70e15f7f58984f`.
-The registration authorizes no provider endpoint or follow-up link and keeps
-every qualification field false. Exact clean registration commit
-`6eec5095578643aca213004ddb3560fbcd8b80af` passes all local gates. The one-shot
-request is now consumed: the exact page returned HTTP 200 headers, but a
-diagnosed Windows PowerShell empty-native-argument shift prevented the
-registered address pin and body review. The 6,450-byte failure result has
-SHA-256 `daf99254eeac10f9adfcbd83cc6567afd67595a0e5c8da016a572e7f24eac5e1`,
-zero provider endpoint requests, insufficient evidence, and all qualification
-fields false. Exact clean result commit
-`fa6cbe1249d9aaba9be9bbac0c09ad0c47c4c305` passes all local gates with
-141/141 tests. ADR-0018's tested version-2 transport now passes at exact clean
-commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5`, including a strict
-documentation fixture and 154-test aggregate. Exact clean registration commit
-`eb5943a7ee0356d4f1849716874b3c23904f1038` then passes 156/156 tests. Its one
-official-page GET completed under the direct transport, documented
-`rtserve.resif.fr:18000`, eleven permanent network codes, metadata-only client
-commands, and temporary-campaign exclusion, contacted no provider endpoint,
-deleted 64,478 temporary bytes, and leaves every qualification field false. A
-clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` passes all
-local gates with 156/156 tests. ADR-0019 now requires a `HELLO`-only identity
-observation before any version-specific station-list parser or command. Exact
-implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes its
-deterministic fixture, strict failure reader, greeting parser/fuzz seeds, and
-clean 172-test gate. The one-use registration then passed its clean 174-test
-integration gate and was consumed exactly once: one HELLO exchange observed
-SeedLink 3.1, with zero INFO/data command, retry, provider payload, or waveform
-retention. ADR-0020 records that no formal legacy specification exists and
-accepts only a strict de facto 520-byte outer-frame profile. Exact offline
-implementation commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes the
-clean 180-test gate and a 100,000-run local sanitizer campaign. ADR-0021 accepts
-and exact commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` implements the
-RingServer `v2020.075` 56/456 inner-record profile from the official FDSN manual
-and exact tagged source, while incompatible producer and test-fixture variants
-are explicit. Its clean 187-test gate and separate 100,000-run sanitizer
-campaign pass. ADR-0022 accepts and exact commit
-`6974633c81f896ae1e14255981cd01837ead382f` implements an offline
-producer-specific XML profile through a no-feature `quick-xml` 0.41.0 pull
-reader. Its clean 204-test gate, deterministic corpus, coverage diagnostic, and
-100,000-run local sanitizer campaign pass. ADR-0023 now freezes and exact
-commit `c6340df67e0e92ac969430edba3e0c570e901e1f` implements the same-session
-`HELLO`/`INFO STREAMS` bytes, single-connection/no-retry deadlines, strict
-parser composition, temporary/promoted schemas, retention exclusions, and
-failure stops. Its deterministic fixture, 15 focused implementation tests,
-clean 219-test aggregate, local sanitizer parser campaign, and coverage
-diagnostic pass. A separate 5,464-byte expiring registration (SHA-256
-`0fc430e01965a582b7ac5bb8317025d83329dfda2885553be563ebbfae7b9626`)
-binds that lineage and adds a sixteenth focused integration test. Exact clean
-commit `435be8805db7c785b1d633917827feb0830ed267` passes the 220-test gate.
-The one-use attempt is consumed: the exact greeting matched and INFO write
-completed, but 512 complete frames contained no registered final marker, so the
-executor stopped with `missing_final_frame`, retained no parser/inventory
-summary or raw provider content, retried nothing, and verified cleanup. The
-result remains insufficient for provider, inventory, region, or capture
-qualification. ADR-0024's offline exact-source review now classifies the 512
-valid continued frames as an insufficient registered project ceiling for
-RingServer's unpaginated full listing. It rejects retry and a guessed 10 MiB
-ceiling escalation, deletes all source-review clones, and selects only a future
-offline contract review of the documented HTTPS FDSN station service.
-ADR-0025 completes that offline review and freezes four serial `FR/BH?`,
-`FR/HH?`, `FR/HN?`, and `RA/HN?` requests with exact hashes, one 45-second
-monotonic budget, strict shared transport/parser/retention policy, and empty
-initial live constants. Exact implementation commit `e596d419...` and evidence
-checkpoint `2b85051...` add the caller, deterministic fixture, strict reader,
-injected transport/storage failures, and local sanitizer evidence. No request
-was made through that profile and no provider, inventory, region, capture, or
-scientific qualification follows from the implementation.
+1. categorical station eligibility;
+2. staged whole-chain DSP assurance on representative real records;
+3. the Southern California development and protected corpus;
+4. a transparent continuous causal detector/picker baseline;
+5. one protected baseline-versus-challenger comparison;
+6. association and the remaining scientific chain.
 
-ADR-0026 and its adjacent Phase B machine/human reports now select metropolitan
-France and direct EPOS-France SeedLink for the initial production-development
-path. Current serial FDSN observations identified complete `FR/BH?`, `FR/HH?`,
-and `FR/HN?` three-component groups plus substantial `RA/HN?` inventory. A
-bounded direct continuous selection returned all nine requested `FR/HH?`
-sources; an authenticated EarthScope SeedLink 4 `CI/HN?` selection also
-succeeded and remains the cross-provider conformance path. No raw waveform byte
-was retained, the samples are non-simultaneous component diagnostics, no
-same-region secondary is confirmed, and no general latency, continuity,
-provider, capture, scientific, or operational qualification follows from those
-earlier diagnostics. Phase C now has class-6 bounded SeedLink/miniSEED and
-StationXML admission boundaries plus a configured production
-acquisition-to-capture path at exact commit
-`d59479b00ed7cb3ed97a72bcc61f9ae4aa4744b8`. One private, explicitly
-enabled EPOS-France v3 proof captured and independently re-verified one exact
-520-byte frame with full receipt/session/source/sequence provenance before
-miniSEED admission. This is a component-only seam proof: metadata retrieval/
-refresh and waveform-epoch joining, multi-station profiles, restart-persistent
-resume, long-run continuity, public corpus rights, and operational
-qualification remain absent. Exact commit
-`b18db73d0391b492fa0ef9048537a0a721ee7ec8` now adds product-reachable
-deterministic captured replay, canonical input-ledger version 1, registered
-fault injection, and capture-regenerating verification. The archive-derived
-historical adapter remains absent. The official-libmseed differential corpus is
-complete at exact commit `d9093e8aabdf15d1550bc8cd5e6b8f3d6eab4bfe` with
-12 equivalent acceptances, three mutual rejections, six explicit
-project-stricter outcomes, and one retained reference-process crash. Exact
-commit `c13ac35a298db305156ef63579d607c003417255` now supplies the first exact
-waveform-to-StationXML epoch join and typed scalar-sensitivity unit/calibration
-boundary. Exact commits `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9`,
-`2d260ab96b220991319dee2633cee871e62e61a1`,
-`e0bb82b55a1b2cdc82cc05f16aa8589f48eb4a98`,
-`ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b`, and
-`5faf60669584d40b37f36527d18ce6fd6ebf9f5c`, and
-`02058bac2c52173b7f1946801bd906fe0613b33c`, and
-`bbcd6783a4b8378bf5324fde9d084a2e227cecc9`, and
-`28acf652f32e2b0b168904df485197f7568185c9` then add bounded component
-assembly/continuity, causal digital health, a separately identified causal
-passband, project-owned response-stage retention, and a separate causal
-correction for one registered analog subset, followed by stable causal
-identity/exact-integer resampling, metadata-derived canonical orientation, and
-a causal observation-only canonical-component correlation boundary. Provider/
-station aggregation, common-mode dependencies, and calibrated weights are the
-next dependencies.
-No scientific stage may be inferred from this matrix.
+Synthetic, component, and provider-seam evidence cannot satisfy scientific or
+warning gates. The machine-readable completion command must remain nonzero until
+all required rows are implemented and reachable from product binaries.
