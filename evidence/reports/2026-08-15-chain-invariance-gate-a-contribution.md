@@ -4,20 +4,21 @@ Date: 2026-08-15
 Evidence class: 6 — component tests and analytical reasoning
 Scope: `planning/10` Gate A criterion 2 only. **This does not close Gate A.**
 
-Covers two increments of the same work package, combined into one report under
-the record-volume rule: composed metamorphic invariance, and composed reset and
-discontinuity-locality semantics for both gaps and overlaps.
+Covers three increments of the same work package, combined into one report under
+the record-volume rule: composed metamorphic invariance; composed reset and
+locality semantics for gaps and overlaps; and metadata-epoch transition,
+including whether the correct instrument model is applied after the boundary.
 
 ## What was done
 
-Added two test modules holding eleven tests that compare one execution of the
+Added two test modules holding thirteen tests that compare one execution of the
 composed causal chain against another, rather than against an expected value:
 
 - `crates/eew-core/src/chain_invariance_tests.rs` — packetization, cross-station
   isolation, and prefix invariance;
-- `crates/eew-core/src/chain_reset_tests.rs` — composed gap and overlap reset,
-  post-discontinuity state discard, locality across stations for both classes,
-  and reset recovery.
+- `crates/eew-core/src/chain_reset_tests.rs` — composed gap, overlap, and
+  metadata-epoch reset; post-discontinuity state discard; locality across
+  stations; and reset recovery.
 
 Document 10 §3.1 states the gap these address directly: a module can be locally
 correct while the composed chain is wrong. Before this change every invariance
@@ -49,6 +50,8 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` | Composed overlap reset and recovery | A 500 ms overlap; all three stage continuities inspected, plus the following window |
 | `output_after_an_overlap_matches_a_fresh_stream` | Post-overlap state discard | Overlapped run's tail against a fresh stream, with its own contiguous control |
 | `an_overlap_in_one_station_does_not_disturb_another` | Overlap locality across stations | An overlapped station interleaved with a contiguous one |
+| `a_metadata_epoch_change_resets_every_composed_stage` | Composed epoch reset, asserted on the specific reason | Two channel epochs differing in sensitivity, records contiguous in time |
+| `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` | Correct instrument model applied after the boundary | Crossing run tail against both a new-sensitivity and a stale-sensitivity reference |
 
 The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
 two contiguous windows, a one-second discontinuity, then two more.
@@ -58,6 +61,25 @@ span starts at sample 150 while the second ended at sample 200, so its start
 precedes the previous end by 500 ms. Gap and overlap are distinct conditions —
 one loses time, the other repeats it — and the assembler classifies them by
 comparing incoming start against previous end.
+
+The epoch tests use contiguous spans `[(0,100), (100,100), (200,100), (300,100)]`
+against a StationXML document carrying two channel epochs: total sensitivity
+2000 until 01:02:05, 4000 thereafter, with stage gains kept consistent. Sample
+index 200 is exactly 01:02:05, so the third window is the first in the second
+epoch. Because the records are contiguous in time, any reset there is
+attributable to metadata rather than to a gap or overlap, and the test asserts
+the specific `MetadataEpochChanged` reason rather than merely that some reset
+occurred.
+
+A metadata epoch change is not a discontinuity in time — it keeps the sample
+grid intact and replaces the instrument model. Its failure mode is accordingly
+worse: a missed gap leaves a visible discontinuity, while a missed epoch change
+yields samples that are finite, ordinary-looking, and wrong by the sensitivity
+ratio. `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` therefore
+tests values rather than continuity, comparing the post-boundary tail against
+both a new-sensitivity reference (must match) and a stale-sensitivity reference
+(must not), after first asserting that the two sensitivities produce
+distinguishable output at all.
 
 Warmup is set to the configuration floor of 1 ms — a tenth of one sample at
 100 Hz. A longer warmup would let a warmup difference mask or mimic the
@@ -84,6 +106,7 @@ observed, and reverted:
 | Resampler grid state discarded after the first window | `record_boundaries_do_not_change_canonical_three_component_output` **failed** at canonical vector 100 axis `z_up` — exactly the `[200,200]` boundary after 2:1 decimation. Difference `6.64148391935878557e0` against `4.93968178338930874e-3`. |
 | Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 | Overlap removed, all three overlap span sets made consistently contiguous | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the overlap: Continuous`, and `output_after_an_overlap_matches_a_fresh_stream` **failed** at post-overlap sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The four gap tests continued to pass under this mutation, confirming the two discontinuity classes are tested independently. |
+| Epoch transition removed — the crossing stream given a single epoch at the first sensitivity, simulating the change going unnoticed | `a_metadata_epoch_change_resets_every_composed_stage` **failed** with `response correction did not reset with MetadataEpochChanged: Continuous`, and `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` **failed** at post-boundary sample 0 — `1.21246176219359691e0` against the new epoch's `4.90069703933960615e-5`. All seven gap and overlap tests continued to pass. |
 
 Both packetization failures localized to the boundary sample rather than to the
 end of the series, which is the behavior expected of a genuine state-continuity
@@ -107,11 +130,11 @@ cannot be induced from the test boundary. They rest on their premise assertions
 — the undisturbed station never resets on its own, and the post-discontinuity
 window is observed as `Reset` before the following window is asserted
 `Continuous` — plus the demonstrated sensitivity of the shared comparator. This
-is weaker evidence than the other eight and is recorded as such.
+is weaker evidence than the other ten and is recorded as such.
 
 ## Result
 
-All eleven tests pass on the current tree. No defect was found in the chain
+All thirteen tests pass on the current tree. No defect was found in the chain
 under these properties.
 
 That is a negative result and is reported as such: it raises confidence in
@@ -141,11 +164,11 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        423/423, 0 skipped
+cargo nextest run --workspace --all-features                        425/425, 0 skipped
 ```
 
-Baseline before this work package was 412 tests; the eleven added tests account
-for the difference.
+Baseline before this work package was 412 tests; the thirteen added tests
+account for the difference.
 
 ## What remains for Gate A
 
@@ -164,7 +187,6 @@ requires, per `planning/10` §11.1:
 Composed gap and overlap reset, and locality for both, are now covered. Untested composition
 properties that a later Gate A pass should still cover:
 
-- metadata-epoch transition mid-stream;
 - session change and restart equivalence;
 - component loss and return;
 - scale and polarity metamorphic relations;
