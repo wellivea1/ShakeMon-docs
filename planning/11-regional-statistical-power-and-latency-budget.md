@@ -57,6 +57,17 @@ on the selected stations.
 
 ### 2.3 Required response
 
+**Superseded in part by ADR-0030.** The France large-event gap is no longer a
+permanent boundary for the project, because
+[`ADR-0030`](../decisions/0030-scientific-corpus-regions.md) moves the primary
+scientific corpus to Southern California and adopts Japan as an offline
+large-event corpus. The gap remains permanent **for France specifically**, which
+ADR-0030 retains as a live transport target and low-seismicity stress case.
+
+Everything below therefore still applies to any France-derived result, and the
+required separation of evidence classes applies unchanged across all three
+regions.
+
 Do not treat this as a corpus-sizing problem to be solved by collecting more
 data. Treat it as a permanent evidence boundary and state it explicitly.
 

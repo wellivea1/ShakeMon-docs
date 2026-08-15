@@ -35,3 +35,4 @@ Accepted decisions:
 - [`0027-production-seismic-standards-boundary.md`](0027-production-seismic-standards-boundary.md)
 - [`0028-canonical-capture-replay-and-ledger-v1.md`](0028-canonical-capture-replay-and-ledger-v1.md)
 - [`0029-analysis-before-interface-ordering.md`](0029-analysis-before-interface-ordering.md)
+- [`0030-scientific-corpus-regions.md`](0030-scientific-corpus-regions.md)

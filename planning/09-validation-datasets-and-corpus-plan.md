@@ -20,7 +20,20 @@ data and does not claim that every listed dataset is already downloaded or
 legally admitted. Each exact dataset/version must receive a provenance and
 terms review before use.
 
-## 1.1 Open decision — the corpus region is not yet chosen
+## 1.1 Corpus region — settled by ADR-0030
+
+**This decision is now made.**
+[`ADR-0030`](../decisions/0030-scientific-corpus-regions.md) selects Southern
+California through authenticated EarthScope SeedLink 4 as the primary scientific
+corpus region, adopts Japan (NIED/JMA) as an offline large-event and
+operational-EEW comparison corpus, retains metropolitan France as a live
+transport target and deliberate low-seismicity stress case, and makes
+cross-region transfer a first-class reported result. Italy is the recorded
+fallback if EarthScope terms or credentials prove unavailable.
+
+The analysis that produced that decision is retained below.
+
+### Background — why the inherited assumption failed
 
 ADR-0026 selected metropolitan France and direct EPOS-France as the initial
 **transport and acquisition** development path. Its decision drivers were stream
@@ -103,8 +116,13 @@ Separate the two roles explicitly:
    teleseismic. Multi-region evaluation therefore serves the stated goal
    directly.
 
-This requires a new ADR. It does not supersede ADR-0026, which decided a
-transport path and remains valid.
+This structure was adopted as ADR-0030. It does not supersede ADR-0026, which
+decided a transport path and remains valid.
+
+The preconditions in ADR-0030 §Validation must be satisfied before the corpus is
+frozen: EarthScope terms review, NIED registration, SCEDC/SeisBench version
+pinning, registered per-stratum expected yield, and confirmation that ShakeAlert
+reference data carries usable timing resolution.
 
 ## 2. Corpus layers
 
