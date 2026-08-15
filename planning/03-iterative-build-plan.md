@@ -234,6 +234,10 @@ Create the versioned evidence base used by every scientific choice.
 - captured-latency versus modeled-latency classification;
 - capture/replay equivalence report.
 
+Use [`09-validation-datasets-and-corpus-plan.md`](09-validation-datasets-and-corpus-plan.md)
+for the France primary corpus, external benchmark roles, leakage controls,
+continuous-exposure accounting, label uncertainty, and data-rights boundary.
+
 ### Storage rule
 
 At 5,000 stations × 3 components × 100 samples/s × 4 bytes, sample values alone are about 189 TB/year uncompressed. Define hot, warm, and cold tiers; retain high-value event/noise/failure intervals longer; and never promise indefinite byte-exact retention without a funded budget and provider permission.
@@ -299,6 +303,12 @@ Produce trustworthy real-time physical observations and explicit quality states.
 - provider and station health;
 - station eligibility/weight interface.
 
+Before the protected detector/picker comparison, complete the whole-chain
+review in
+[`10-independent-streaming-dsp-review-plan.md`](10-independent-streaming-dsp-review-plan.md).
+Module-level SciPy or analytical agreement does not by itself validate the
+streaming state, continuity, timing, component assembly, or reset behavior.
+
 ### Goal prompt
 
 ```text
@@ -324,6 +334,14 @@ Establish a transparent baseline and select a learned challenger only if it impr
 3. optional second learned candidate only when the first comparison leaves a material unresolved question.
 
 Mandating several learned models before establishing the baseline wastes effort and increases leakage risk.
+
+Follow
+[`08-detection-and-phase-picking-evidence-plan.md`](08-detection-and-phase-picking-evidence-plan.md)
+for task separation, classical and learned challenger policy, continuous-stream
+metrics, causal invariants, label uncertainty, required slices, and promotion
+conditions. The protected comparison also depends on the corpus and split
+contract in
+[`09-validation-datasets-and-corpus-plan.md`](09-validation-datasets-and-corpus-plan.md).
 
 ### Goal prompt
 

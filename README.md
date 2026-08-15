@@ -23,6 +23,10 @@ publication does not weaken their engineering, evidence, or claim-control rules.
 - [`planning/05-licensing-and-governance.md`](planning/05-licensing-and-governance.md)
 - [`planning/06-risks-and-open-questions.md`](planning/06-risks-and-open-questions.md)
 - [`planning/07-experimental-ideas.md`](planning/07-experimental-ideas.md)
+- [`planning/08-detection-and-phase-picking-evidence-plan.md`](planning/08-detection-and-phase-picking-evidence-plan.md)
+- [`planning/09-validation-datasets-and-corpus-plan.md`](planning/09-validation-datasets-and-corpus-plan.md)
+- [`planning/10-independent-streaming-dsp-review-plan.md`](planning/10-independent-streaming-dsp-review-plan.md)
+- [`planning/11-regional-statistical-power-and-latency-budget.md`](planning/11-regional-statistical-power-and-latency-budget.md)
 - [`planning/REVIEW_NOTES.md`](planning/REVIEW_NOTES.md)
 
 The split planning files are canonical. There is no generated consolidated plan.

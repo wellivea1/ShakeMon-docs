@@ -4,6 +4,12 @@ _Last reference review: 2026-08-12._
 
 This is a reading, benchmarking, and interoperability list. Inclusion does **not** imply that code, model weights, data, or scientific coefficients may be copied into this project. Record exact version, commit, license, provider terms, and review date before reuse.
 
+Focused implementation and evidence guidance is maintained separately in:
+
+- [`08-detection-and-phase-picking-evidence-plan.md`](08-detection-and-phase-picking-evidence-plan.md);
+- [`09-validation-datasets-and-corpus-plan.md`](09-validation-datasets-and-corpus-plan.md);
+- [`10-independent-streaming-dsp-review-plan.md`](10-independent-streaming-dsp-review-plan.md).
+
 ## 1. How to use this list
 
 Classify each reference as one or more of:
