@@ -6,19 +6,20 @@ Scope: `planning/10` Gate A criterion 2 only. **This does not close Gate A.**
 
 Covers three increments of the same work package, combined into one report under
 the record-volume rule: composed metamorphic invariance; composed reset and
-locality semantics for gaps and overlaps; and metadata-epoch transition,
-including whether the correct instrument model is applied after the boundary.
+locality semantics for gaps and overlaps; metadata-epoch transition, including
+whether the correct instrument model is applied after the boundary; and
+transport-session change.
 
 ## What was done
 
-Added two test modules holding thirteen tests that compare one execution of the
+Added two test modules holding fifteen tests that compare one execution of the
 composed causal chain against another, rather than against an expected value:
 
 - `crates/eew-core/src/chain_invariance_tests.rs` — packetization, cross-station
   isolation, and prefix invariance;
-- `crates/eew-core/src/chain_reset_tests.rs` — composed gap, overlap, and
-  metadata-epoch reset; post-discontinuity state discard; locality across
-  stations; and reset recovery.
+- `crates/eew-core/src/chain_reset_tests.rs` — composed gap, overlap,
+  metadata-epoch, and transport-session reset; post-discontinuity state
+  discard; locality across stations; and reset recovery.
 
 Document 10 §3.1 states the gap these address directly: a module can be locally
 correct while the composed chain is wrong. Before this change every invariance
@@ -52,6 +53,8 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `an_overlap_in_one_station_does_not_disturb_another` | Overlap locality across stations | An overlapped station interleaved with a contiguous one |
 | `a_metadata_epoch_change_resets_every_composed_stage` | Composed epoch reset, asserted on the specific reason | Two channel epochs differing in sensitivity, records contiguous in time |
 | `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` | Correct instrument model applied after the boundary | Crossing run tail against both a new-sensitivity and a stale-sensitivity reference |
+| `a_session_change_resets_on_provenance_alone_with_the_time_grid_intact` | Session reset carries the transport reason and no timing reason | Contiguous spans split across two transport sessions |
+| `output_after_a_session_change_matches_a_fresh_stream` | Post-session state discard | Crossing tail against a fresh stream, with a single-session control |
 
 The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
 two contiguous windows, a one-second discontinuity, then two more.
@@ -81,6 +84,29 @@ both a new-sensitivity reference (must match) and a stale-sensitivity reference
 (must not), after first asserting that the two sensitivities produce
 distinguishable output at all.
 
+The session tests split contiguous spans `[(0,100), (100,100)]` and
+`[(200,100), (300,100)]` across two transport session identities. This is what a
+reconnect-and-resume produces: the stream continues exactly where the previous
+connection stopped, under a new session. A session change alters neither the
+time grid nor the instrument model — only provenance — so the test asserts both
+that `TransportSessionChanged` appears and that **no** timing reason does. A
+spurious gap or overlap there would mean the session change had corrupted time
+accounting rather than only provenance.
+
+### Observation for detector tuning
+
+The project resets on a session change even when the resumed stream is
+perfectly contiguous. This is a defensible fail-safe: a new connection carries
+no guarantee that nothing was lost or duplicated at the boundary, and the
+alternative is splicing filter state across an unverified seam.
+
+The cost is that every reconnect produces a warmup transient in the detector's
+input, and reconnects are routine in live operation rather than rare. This is
+not a defect and no change is proposed, but it is a property of the consumed
+representation that should be known before detection thresholds are tuned, and
+it belongs in the reconnect behavior a later false-pick-rate measurement has to
+account for.
+
 Warmup is set to the configuration floor of 1 ms — a tenth of one sample at
 100 Hz. A longer warmup would let a warmup difference mask or mimic the
 state-continuity defect these tests exist to detect. Warmup behavior itself has
@@ -107,6 +133,7 @@ observed, and reverted:
 | Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 | Overlap removed, all three overlap span sets made consistently contiguous | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the overlap: Continuous`, and `output_after_an_overlap_matches_a_fresh_stream` **failed** at post-overlap sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The four gap tests continued to pass under this mutation, confirming the two discontinuity classes are tested independently. |
 | Epoch transition removed — the crossing stream given a single epoch at the first sensitivity, simulating the change going unnoticed | `a_metadata_epoch_change_resets_every_composed_stage` **failed** with `response correction did not reset with MetadataEpochChanged: Continuous`, and `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` **failed** at post-boundary sample 0 — `1.21246176219359691e0` against the new epoch's `4.90069703933960615e-5`. All seven gap and overlap tests continued to pass. |
+| Session change removed — both halves delivered under one session identity | `a_session_change_resets_on_provenance_alone_with_the_time_grid_intact` **failed** with `response correction did not reset with TransportSessionChanged: Continuous`, and `output_after_a_session_change_matches_a_fresh_stream` **failed** at post-session sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The nine gap, overlap, and epoch tests continued to pass. |
 
 Both packetization failures localized to the boundary sample rather than to the
 end of the series, which is the behavior expected of a genuine state-continuity
@@ -130,11 +157,11 @@ cannot be induced from the test boundary. They rest on their premise assertions
 — the undisturbed station never resets on its own, and the post-discontinuity
 window is observed as `Reset` before the following window is asserted
 `Continuous` — plus the demonstrated sensitivity of the shared comparator. This
-is weaker evidence than the other ten and is recorded as such.
+is weaker evidence than the other twelve and is recorded as such.
 
 ## Result
 
-All thirteen tests pass on the current tree. No defect was found in the chain
+All fifteen tests pass on the current tree. No defect was found in the chain
 under these properties.
 
 That is a negative result and is reported as such: it raises confidence in
@@ -164,10 +191,10 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        425/425, 0 skipped
+cargo nextest run --workspace --all-features                        427/427, 0 skipped
 ```
 
-Baseline before this work package was 412 tests; the thirteen added tests
+Baseline before this work package was 412 tests; the fifteen added tests
 account for the difference.
 
 ## What remains for Gate A
@@ -187,7 +214,7 @@ requires, per `planning/10` §11.1:
 Composed gap and overlap reset, and locality for both, are now covered. Untested composition
 properties that a later Gate A pass should still cover:
 
-- session change and restart equivalence;
+- restart equivalence;
 - component loss and return;
 - scale and polarity metamorphic relations;
 - direct fault injection for cross-station contamination and reset latching,
