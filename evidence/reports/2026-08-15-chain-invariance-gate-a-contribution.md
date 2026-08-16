@@ -4,22 +4,44 @@ Date: 2026-08-15
 Evidence class: 6 — component tests and analytical reasoning
 Scope: `planning/10` Gate A criterion 2 only. **This does not close Gate A.**
 
-Covers three increments of the same work package, combined into one report under
-the record-volume rule: composed metamorphic invariance; composed reset and
-locality semantics for gaps and overlaps; metadata-epoch transition, including
-whether the correct instrument model is applied after the boundary; and
-transport-session change.
+Covers the whole work package, combined into one report under the record-volume
+rule: composed metamorphic invariance; composed reset and locality semantics for
+gaps and overlaps; metadata-epoch transition, including whether the correct
+instrument model is applied after the boundary; transport-session change; and
+composed failure atomicity.
+
+**Gate A criterion 2 is now satisfied.** Document 10 section 11.1 requires that
+"packetization, station-order, prefix, reset, and failure-atomicity tests pass
+for the consumed path". All five now do, across both the hand-composed chain and
+the product-owned `DetectorInputPipeline`. Gate A itself remains open on
+criterion 3.
 
 ## What was done
 
-Added two test modules holding fifteen tests that compare one execution of the
-composed causal chain against another, rather than against an expected value:
+Added seventeen tests that compare one execution of the composed causal chain
+against another, rather than against an expected value:
 
 - `crates/eew-core/src/chain_invariance_tests.rs` — packetization, cross-station
   isolation, and prefix invariance;
 - `crates/eew-core/src/chain_reset_tests.rs` — composed gap, overlap,
   metadata-epoch, and transport-session reset; post-discontinuity state
-  discard; locality across stations; and reset recovery.
+  discard; locality across stations; and reset recovery;
+- `crates/eew-core/src/detector_input_product_tests.rs` — composed failure
+  atomicity for the two soft-rejection dispositions, added to the product-path
+  suite merged through PR #9.
+
+The atomicity pair covers `ComponentInputDisposition::Duplicate` and
+`Late`. These are rejections the assembler reports as a disposition rather than
+as an error, so a test inspecting only `Result` would never see them. Document
+10 section 6.8 requires that malformed or unsupported input not partially update
+hidden state; the property tested is therefore that the composed output is
+byte-identical to the run in which the rejected record never arrived.
+
+Producing a genuine `Late` required care: re-delivering an already-seen record
+is classified `Duplicate`, not `Late`. The test instead leaves one span
+outstanding, pushes the deadline past the reorder window to finalize the rest,
+and then delivers the outstanding span — an unseen interval whose window has
+already closed.
 
 Document 10 §3.1 states the gap these address directly: a module can be locally
 correct while the composed chain is wrong. Before this change every invariance
@@ -55,6 +77,8 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` | Correct instrument model applied after the boundary | Crossing run tail against both a new-sensitivity and a stale-sensitivity reference |
 | `a_session_change_resets_on_provenance_alone_with_the_time_grid_intact` | Session reset carries the transport reason and no timing reason | Contiguous spans split across two transport sessions |
 | `output_after_a_session_change_matches_a_fresh_stream` | Post-session state discard | Crossing tail against a fresh stream, with a single-session control |
+| `a_duplicate_record_leaves_no_trace_on_composed_output` | Failure atomicity for a soft rejection | A re-delivered record injected mid-stream, against the clean run |
+| `a_late_record_leaves_no_trace_on_composed_output` | Failure atomicity after finalization | An outstanding span delivered after its window finalized |
 
 The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
 two contiguous windows, a one-second discontinuity, then two more.
@@ -133,6 +157,7 @@ observed, and reverted:
 | Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 | Overlap removed, all three overlap span sets made consistently contiguous | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the overlap: Continuous`, and `output_after_an_overlap_matches_a_fresh_stream` **failed** at post-overlap sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The four gap tests continued to pass under this mutation, confirming the two discontinuity classes are tested independently. |
 | Epoch transition removed — the crossing stream given a single epoch at the first sensitivity, simulating the change going unnoticed | `a_metadata_epoch_change_resets_every_composed_stage` **failed** with `response correction did not reset with MetadataEpochChanged: Continuous`, and `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` **failed** at post-boundary sample 0 — `1.21246176219359691e0` against the new epoch's `4.90069703933960615e-5`. All seven gap and overlap tests continued to pass. |
+| Rejected record replaced with an accepted one, and the premise guard bypassed | `a_duplicate_record_leaves_no_trace_on_composed_output` **failed** with `canonical vector count differs`. With the guard restored it fails earlier, at `premise vacuous: no record was rejected as a duplicate`. The test therefore has two independent guards: the rejection must occur, and the composed output must be unchanged. |
 | Session change removed — both halves delivered under one session identity | `a_session_change_resets_on_provenance_alone_with_the_time_grid_intact` **failed** with `response correction did not reset with TransportSessionChanged: Continuous`, and `output_after_a_session_change_matches_a_fresh_stream` **failed** at post-session sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The nine gap, overlap, and epoch tests continued to pass. |
 
 Both packetization failures localized to the boundary sample rather than to the
@@ -161,7 +186,7 @@ is weaker evidence than the other twelve and is recorded as such.
 
 ## Result
 
-All fifteen tests pass on the current tree. No defect was found in the chain
+All seventeen tests pass on the current tree. No defect was found in the chain
 under these properties.
 
 That is a negative result and is reported as such: it raises confidence in
@@ -191,11 +216,12 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        427/427, 0 skipped
+cargo nextest run --workspace --all-features                        441/441, 0 skipped
 ```
 
-Baseline before this work package was 412 tests; the fifteen added tests
-account for the difference.
+Baseline before this work package was 412 tests. The difference is fifteen
+whole-chain tests, two composed failure-atomicity tests, and the product-path
+and timing tests merged through PRs #8 and #9.
 
 ## What remains for Gate A
 
@@ -204,8 +230,6 @@ requires, per `planning/10` §11.1:
 
 - validated time grid, delay, units, response state, and reset policy for every
   representation used for real-data tuning;
-- **failure atomicity for the composed path** — module-level coverage exists but
-  was not composed here;
 - inspection of a small real-record set from `planning/09`, which requires
   Southern California data under ADR-0030 and has not been obtained;
 - confirmation that no defect known to invalidate a development pick remains
