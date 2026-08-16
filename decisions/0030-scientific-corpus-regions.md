@@ -15,8 +15,10 @@ ADR-0026 selected metropolitan France and direct EPOS-France as the initial
 transport and acquisition development path. Its decision drivers were stream
 availability, record-end age, licensing, and transport security. It explicitly
 required "one provider-generic adapter... rather than a region-specific
-scientific fork," and it retained Southern California `CI` through authenticated
-EarthScope SeedLink 4 as a supported cross-provider conformance path.
+scientific fork," and it retained Southern California `CI` through EarthScope
+SeedLink 4 as a supported cross-provider conformance path. ADR-0026 described
+that path as "authenticated"; in the underlying Phase B record that word refers
+to TLS server-certificate verification, not to user authentication.
 
 ADR-0026 did not decide which region supplies the **scientific validation
 corpus**. Planning documents 08 and 09 subsequently assumed France in that role
@@ -54,8 +56,9 @@ acquisition, labeling, and review effort that follows.
   chain.
 - **Licensing/data/patent/FTO:** redistribution terms differ sharply between
   candidates and propagate into derived corpora and trained model weights.
-- **Security/privacy:** authenticated provider access introduces credential
-  handling that plaintext access does not.
+- **Security/privacy:** TLS server verification is preferable to the plaintext
+  primary. No credential handling is introduced, because no credentialed access
+  is used or implemented.
 - **Operational cost and staffing:** a corpus already packaged in SeisBench
   costs materially less to build than one assembled from a catalog and an
   archive.
@@ -98,7 +101,7 @@ operational national EEW system to compare against; transport not yet proven by
 this project.
 
 Not selected, but it is the strongest fallback and the natural choice if
-EarthScope terms or credentials become unavailable. Retained as such.
+EarthScope terms prove unacceptable. Retained as such.
 
 ### Option D — Japan primary
 
@@ -123,7 +126,7 @@ region are explicitly decoupled.
 
 ### 1. Primary scientific corpus region — Southern California
 
-Southern California `CI` through authenticated EarthScope SeedLink 4 becomes the
+Southern California `CI` through EarthScope SeedLink 4 over TLS becomes the
 primary region for detection and phase-picking development, evaluation, and the
 protected selection gate.
 
@@ -138,9 +141,17 @@ Basis:
   published through USGS/NEIC and waveforms archived at SCEDC, supplying an
   operational latency and lead-time reference;
 - **transport already proven by this project.** The Phase B observations
-  recorded EarthScope `SeedLink v4.0 (RingServer/4.5.5)` over authenticated TLS
-  and successfully sampled `CI` `BH?`, `HH?`, and `HN?` selections. This
-  decision imports no unvalidated acquisition risk.
+  recorded EarthScope `SeedLink v4.0 (RingServer/4.5.5)` over TLS and
+  successfully sampled `CI` `BH?`, `HH?`, and `HN?` selections. This decision
+  imports no unvalidated acquisition risk.
+
+  **"Authenticated TLS" in that record means server-certificate verification,
+  not user authentication.** The same record states that only public
+  unauthenticated endpoints were used and that no credential was used. The `CI`
+  observations were public. This project's SeedLink transport has no `AUTH`
+  command, token field, or any other credential mechanism: `TransportSecurityState`
+  distinguishes only TLS server verification from explicit plaintext. Nothing in
+  this decision depends on credentialed access, and none exists.
 
 ### 2. Large-event and operational-EEW comparison corpus — Japan
 
@@ -211,9 +222,11 @@ France is the natural first transfer target given existing transport.
 
 - Southern California source, path, and site conditions differ from Europe, so a
   future European deployment requires measured transfer rather than assumption.
-- Authenticated EarthScope access introduces credential handling that the France
-  plaintext path did not, and the earlier observation already required an
-  explicit CA bundle for the local `libslink` build.
+- EarthScope requires TLS where the France primary is plaintext, and the earlier
+  observation already required an explicit CA bundle for the local `libslink`
+  build. No credential handling is introduced; if bulk archive retrieval later
+  requires it, the transport has no credential mechanism today and would need
+  one built.
 - Japanese data cannot be redistributed, constraining any future public corpus
   and complicating model-weight provenance.
 - Three corpus regions is more provenance, terms, and storage management than
@@ -248,8 +261,9 @@ France is the natural first transfer target given existing transport.
 - **Success criterion:** the protected Southern California holdout populates
   every mandatory slice in document 08 §9 at or above its registered expected
   count, or names the shortfall explicitly.
-- **Failure/rollback trigger:** if EarthScope terms or credentials prove
-  unavailable, fall back to Option C (Italy, INGV/ORFEUS, INSTANCE) rather than
+- **Failure/rollback trigger:** if EarthScope terms prove unacceptable, or if
+  bulk archive retrieval turns out to require credentialed access the project
+  cannot obtain or does not yet implement, fall back to Option C (Italy, INGV/ORFEUS, INSTANCE) rather than
   reverting to France. If NIED registration is refused, large-event evidence
   falls back to ESM/ESM25 and INSTANCE with the reduced magnitude range recorded
   as a limitation.
@@ -263,8 +277,9 @@ Event-rate figures, access terms, and dataset descriptions are drawn from the
 sources recorded in `planning/09` §1.1, §3.6a, and §3.6b and `planning/11` §2 and
 §8. The EarthScope transport observation is the Phase B record in
 `evidence/reports/2026-08-13-current-region-provider-selection.md`, which
-documented `SeedLink v4.0 (RingServer/4.5.5)` over authenticated TLS with
-successful `CI` `BH?`, `HH?`, and `HN?` selections.
+documented `SeedLink v4.0 (RingServer/4.5.5)` over TLS with successful `CI`
+`BH?`, `HH?`, and `HN?` selections, against public unauthenticated endpoints and
+with no credential used.
 
 NIED K-NET/KiK-net data require user registration, mandate citation of DOI
 10.17598/NIED.0004, request copies of resulting publications, and state that
