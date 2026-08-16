@@ -1,24 +1,31 @@
 # Project Status
 
-Last updated: 2026-08-14
+Last updated: 2026-08-15
 
 Terminal status: **Checkpoint — continuation required**
 
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `HEAD`: `bdcb784466590ba315a1c3eebb38030040bd076c`
-  (`Add bounded station health aggregation`).
-- Current stage: **Iteration 3 — causal DSP and station health**, entering the
-  detector-development transition.
+- Observed public-code `HEAD`: `b1a058edd8a2c930a2901bcebdc0c9b9995064f2`
+  (`Add composed transport-session change tests`).
+- Internal record repository: private `wellivea1/seismic-code-internal`.
+- Observed internal-record `HEAD`: `10f73d88d45d9897207a07e8d532c949a94c5680`
+  (`Extend Gate A evidence with transport-session change`).
+- Current stage: **Iteration 3 — causal DSP and station health**, moving from
+  manually composed whole-chain assurance to one product-owned detector-input
+  boundary.
 - Release stage: **R0 experimental/offline research**.
 - License: **GPL-3.0-only** for project-authored code.
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-This documentation review did not rerun Cargo, hosted CI, fuzzing, sanitizer, or
-scientific benchmarks. Prior committed evidence remains prior evidence, not a
-newly observed result.
+The most recent public-code package reports a passing local `cargo xtask ci`
+run with 427 tests. Hosted GitHub Actions did not execute any job steps for the
+observed HEAD because the account reported a billing or spending-limit problem.
+That infrastructure failure is not a code failure, but it means the current
+commit lacks independent hosted Linux, Windows, macOS, coverage, dependency,
+and fuzz confirmation.
 
 ## 2. Current capability boundary
 
@@ -41,6 +48,22 @@ Product-reachable implementation includes:
   dependencies, with current/stale/never-observed states and no inferred common-
   mode cause or numeric weight.
 
+Class-5 synthetic whole-chain tests now cover:
+
+- record-boundary invariance;
+- unrelated-station interleaving;
+- causal prefix invariance;
+- explicit gap and overlap reset behavior;
+- station-local reset behavior;
+- metadata-epoch transitions and new-sensitivity use;
+- transport-session transitions without a false timing discontinuity;
+- post-reset equivalence to a fresh downstream state.
+
+Those tests manually compose the processing stages. There is not yet one
+product-owned detector-input pipeline shared by runtime, replay, diagnostics,
+and tests. The fixtures also cover a narrow synthetic response/rate/orientation
+family and do not close DSP Gate A.
+
 The system still has no station-level earthquake detector, P/S phase picker,
 event associator, source or magnitude estimator, ground-motion/intensity model,
 alert policy, external alert message, background alert service, or desktop UI.
@@ -50,7 +73,7 @@ No component evidence supports an earthquake-warning claim.
 ## 3. Completion state
 
 The completion matrix contains 97 rows and remains incomplete. The latest
-recorded summary is:
+recorded state is:
 
 - 20 implemented;
 - 20 partial;
@@ -63,56 +86,79 @@ The matrix is a requirement map, not an automatic audit of product reachability.
 Source, product binaries, tests, and matrix state must agree before a capability
 is claimed.
 
-## 4. Current scientific transition
+## 4. Immediate milestone
 
-Three work lanes are unblocked and should proceed in parallel.
+### Product-owned detector-input pipeline
 
-### A. Eligibility and DSP assurance
+Create one bounded production composition that owns the current causal stage
+order:
 
-- expose a product-reachable categorical station-eligibility interface with
-  explicit reasons and lineage;
-- build the whole-chain reference harness;
-- close DSP Gate A on analytical inputs and a small representative real-record
-  set;
-- continue the risk-based review toward Gate B.
+```text
+normalized record
+→ component assembly
+→ waveform health
+→ causal response correction and passband
+→ causal resampling
+→ canonical Z/N/E orientation
+→ component-coherence observation
+→ typed detector-input frame
+```
 
-Do not invent calibrated numeric weights from synthetic evidence.
+The frame must preserve or expose:
 
-### B. Primary corpus
+- canonical samples when available;
+- exact UTC output grid, sample rate, delay, and validity interval;
+- physical unit and canonical basis;
+- source, provider, endpoint, transport-session, capture, metadata-epoch, and
+  response lineage;
+- component and station eligibility/health reasons;
+- all upstream reset and unavailable states;
+- monotonic processing observation;
+- final value-free summaries and hashes.
 
-- pin the Southern California development catalog, phase, waveform, and
-  StationXML sources;
-- assemble the 4–8 station development pilot and continuous blocks;
-- verify joins, metadata coverage, rights, split identities, and exposure;
-- defer protected block sizing until actual yield and false-pick objectives are
-  measurable.
+The implementation must fail closed on hard lineage or bounds errors. A hard
+mid-chain error must not permit the same pipeline instance to continue with
+partially advanced downstream state.
 
-Japan and France transfer lanes may progress concurrently. They do not block the
-primary selection; missing evidence blocks only their intended claims.
+Refactor the existing whole-chain tests to exercise this production path rather
+than an alternate test-owned composition. Add only the focused tests needed for
+this boundary; do not attempt to close Gate A with more synthetic volume.
 
-### C. Baseline engineering
+## 5. Parallel work after the composition boundary
 
-- implement detector/pick record contracts and one transparent causal baseline;
-- test bounded state, chunking, reset, timing, and overload on synthetic and
-  development-only fixtures;
-- do not tune on real data before DSP Gate A;
-- do not inspect protected outcomes before DSP Gate B and registration freeze.
+### A. Finish engineering readiness for DSP Gate A
 
-## 5. Convergence path
+- compare complete frame semantics, not only concatenated values;
+- assert reset reasons for every component;
+- add asynchronous per-component packetization and bounded interleaving;
+- add online emission-time and observation-wait checks;
+- add component loss/return, process restart, scale, and polarity invariants;
+- retain the conservative transport-session reset until real reconnect evidence
+  supports a registered alternative.
 
-After Gate A and the minimum development corpus:
+### B. Build the minimum real-data corpus
 
-1. run the continuous development baseline;
-2. fix state, timing, matching, and corpus defects;
-3. close DSP Gate B;
-4. freeze one primary protected comparison under document 11;
-5. run the protected classical baseline;
-6. evaluate one production-equivalent learned challenger;
-7. select a path or record `insufficient evidence`;
-8. continue directly into association.
+Regional roles remain:
 
-No product UI work begins before detection through shaking/intensity products
-exist and are scored. Offline diagnostic plots remain permitted.
+- Southern California: primary detector/picker scientific selection;
+- France: live provider/acquisition engineering and low-seismicity transfer;
+- Japan: large-event and transfer evaluation.
+
+For the primary pilot, select 4–8 stable Southern California stations and
+acquire continuous miniSEED, exact StationXML epochs, reviewed events, and
+reviewed/manual phase references. Preserve unmatched exposure rather than
+labeling every catalog-unmatched interval as noise.
+
+### C. Independent whole-chain review
+
+Run original bytes through the product pipeline and compare with independent
+references for decoding, response semantics, filtering, resampling, timing,
+orientation, and health. Freeze plots and enumerate deviations; do not reduce
+this to a blanket pass/fail statement.
+
+After development-readiness Gate A and the minimum development corpus, implement
+one transparent classical causal detector/picker baseline. Protected comparison
+and a learned challenger remain gated by documents 08-11.
 
 ## 6. Current risks
 
@@ -128,13 +174,19 @@ exist and are scored. Offline diagnostic plots remain permitted.
 
 ### Engineering risks
 
+- the current whole-chain tests manually reproduce production wiring and can
+  drift from the future runtime path;
+- synthetic coverage is narrow in waveform family, rate, response, orientation,
+  and component timing;
 - response correction supports only a narrow registered family;
 - metadata refresh and long-running epoch selection remain incomplete;
 - station/provider aggregation has no representative continuous-data
   calibration or downstream scientific consumer;
-- source-code volume has outpaced focused review in high-state paths;
+- every transport reconnect currently causes a downstream warmup transient;
+- test support contains substantial duplicated fixture and chain setup;
 - public README and internal state can become stale because code and private
-  records have separate histories.
+  records have separate histories;
+- hosted CI is currently blocked by an account billing/spending-limit condition.
 
 ### External and qualification risks
 
@@ -147,11 +199,22 @@ exist and are scored. Offline diagnostic plots remain permitted.
 
 None prevents the next software work.
 
-## 7. Material references
+## 7. Repository operations
 
-Read only when needed:
+Before relying on hosted checks:
 
-- `internal/decisions/0026-initial-region-and-provider.md`
+1. resolve the GitHub Actions billing or spending-limit condition;
+2. rerun the complete workflow for the current public-code HEAD;
+3. enable branch protection after required checks can execute;
+4. normalize Markdown and JSON line endings in the internal repository;
+5. keep engineering evidence consolidated by logical work package rather than
+   creating one internal record commit for every code commit.
+
+## 8. Material references
+
+Start with `internal/planning/00-planning-map.md`; read only the task-specific
+set. For the immediate milestone, the material references are:
+
 - `internal/decisions/0027-production-seismic-standards-boundary.md`
 - `internal/decisions/0028-canonical-capture-replay-and-ledger-v1.md`
 - `internal/decisions/0030-scientific-corpus-regions.md`
