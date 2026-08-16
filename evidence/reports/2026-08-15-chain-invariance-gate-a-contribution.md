@@ -84,6 +84,8 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `a_returning_component_restores_canonical_output` | Component return | Availability across all four windows after the component resumes |
 | `consistent_count_and_sensitivity_scaling_preserves_physical_output` | Scale invariance through the sensitivity path | Counts and total sensitivity both doubled |
 | `polarity_inversion_negates_canonical_output_and_preserves_the_grid` | Sign linearity, with grid and units held fixed | Every input count negated |
+| `canonical_orientation_follows_metadata_geometry_not_the_channel_code` | Orientation solves from azimuth and dip, not channel naming | Geometry and component series permuted together |
+| `a_cold_restart_resumes_from_zero_state_and_does_not_silently_continue` | Restart equivalence | A second cold pipeline instance mid-stream |
 
 The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
 two contiguous windows, a one-second discontinuity, then two more.
@@ -133,18 +135,37 @@ asserted: output start, end, unit, target rate, and group delay are asserted
 sign property and health need not be symmetric in it. First-motion polarity is a
 real downstream consumer of this sign.
 
-**Component permutation — blocked by a fixture limitation.** Every existing
-fixture gives all three components the *identical* sample slice: both
-`records_for_plan` and `records_at_spans` pass one `slice` to all of `CHANNELS`.
-With `Z == N == E` on input, a test that permutes components against matching
-metadata cannot demonstrate that the orientation solve reads azimuth and dip
-rather than trusting channel names, because the permuted and unpermuted inputs
-are largely indistinguishable.
+**Component permutation — now covered.** The shared fixtures give all three
+components the identical sample slice and derive geometry from the channel code,
+which made permutation untestable: with `Z == N == E` on input and geometry
+implied by the name, a permuted and unpermuted stream are indistinguishable.
 
-This is a limitation of the synthetic corpus rather than a defect, but it bounds
-what the orientation coverage can claim, and it should be lifted by giving each
-component a distinct waveform before the permutation and rotation properties in
-section 8.7 are attempted.
+Two dedicated builders lift that. `snapshot_with_geometry` supplies azimuth and
+dip per channel independently of the code, and `records_per_component` gives each
+component its own series. The test then permutes the `Z` and `N` codes' geometry
+**and** the series they carry, leaving the physical ground motion unchanged and
+moving only the labelling. Canonical output must be identical.
+
+Permuting the metadata alone, without moving the data, changes `z_up` by roughly
+400-fold. The solve therefore consumes azimuth and dip rather than assuming the
+code ending in `Z` is vertical — which is the specific defect this property
+exists to exclude.
+
+The older shared fixtures remain symmetric. That still bounds what the *other*
+orientation assertions can claim, and rotation beyond this permutation case is
+not attempted.
+
+### Restart equivalence
+
+No state persistence exists, so a restart is a cold start by construction. The
+test runs the first half of a stream through one pipeline instance, drops it,
+and continues on a second. Output after the restart must equal a stream that
+began at that point.
+
+It carries the same control the discontinuity tests use: an uninterrupted run
+over the whole stream must produce a *different* tail, since state legitimately
+carries across a continuous boundary. Without it the equality would not
+distinguish a genuine cold start from a chain that never carries state at all.
 
 ### Component loss and return
 
@@ -213,6 +234,7 @@ observed, and reverted:
 | Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 | Overlap removed, all three overlap span sets made consistently contiguous | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the overlap: Continuous`, and `output_after_an_overlap_matches_a_fresh_stream` **failed** at post-overlap sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The four gap tests continued to pass under this mutation, confirming the two discontinuity classes are tested independently. |
 | Epoch transition removed — the crossing stream given a single epoch at the first sensitivity, simulating the change going unnoticed | `a_metadata_epoch_change_resets_every_composed_stage` **failed** with `response correction did not reset with MetadataEpochChanged: Continuous`, and `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` **failed** at post-boundary sample 0 — `1.21246176219359691e0` against the new epoch's `4.90069703933960615e-5`. All seven gap and overlap tests continued to pass. |
+| Metadata geometry permuted while the component series were left conventional | `canonical_orientation_follows_metadata_geometry_not_the_channel_code` **failed** at `vector 0 axis z_up differs: 1.54596121114814077e-7 versus 6.18899804862972451e-5`, roughly a 400-fold change. Permuting the metadata alone moves the output, so the solve genuinely consumes azimuth and dip. |
 | Sensitivity left unscaled while counts were doubled | `consistent_count_and_sensitivity_scaling_preserves_physical_output` **failed** at `vector 0 axis z_up differs: 1.54596121114814077e-7 versus 3.09192242229628155e-7` — exactly twice the baseline, confirming the sensitivity path is what cancels the scale. |
 | Polarity left uninverted | `polarity_inversion_negates_canonical_output_and_preserves_the_grid` **failed** at `vector 0 axis z_up is not the exact negation`. |
 | Component dropped from the final span, so it never returns | `a_returning_component_restores_canonical_output` **failed** with `canonical output did not recover after the component returned: [true, true, true, false]`. |
@@ -246,7 +268,7 @@ is weaker evidence than the other twelve and is recorded as such.
 
 ## Result
 
-All twenty-two tests pass on the current tree. No defect was found in the chain
+All twenty-four tests pass on the current tree. No defect was found in the chain
 under these properties.
 
 That is a negative result and is reported as such: it raises confidence in
@@ -276,7 +298,7 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        446/446, 0 skipped
+cargo nextest run --workspace --all-features                        448/448, 0 skipped
 ```
 
 Baseline before this work package was 412 tests. The difference is fifteen
@@ -298,7 +320,6 @@ requires, per `planning/10` §11.1:
 Composed gap and overlap reset, and locality for both, are now covered. Untested composition
 properties that a later Gate A pass should still cover:
 
-- restart equivalence;
 - direct fault injection for cross-station contamination and reset latching,
   which would require a test seam the current API does not expose.
 
