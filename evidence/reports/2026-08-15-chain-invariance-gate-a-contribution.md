@@ -79,6 +79,9 @@ miniSEED bytes -> admitted record -> StationXML epoch join -> typed physical
 | `output_after_a_session_change_matches_a_fresh_stream` | Post-session state discard | Crossing tail against a fresh stream, with a single-session control |
 | `a_duplicate_record_leaves_no_trace_on_composed_output` | Failure atomicity for a soft rejection | A re-delivered record injected mid-stream, against the clean run |
 | `a_late_record_leaves_no_trace_on_composed_output` | Failure atomicity after finalization | An outstanding span delivered after its window finalized |
+| `losing_one_component_withholds_canonical_output_without_fabricating_an_axis` | Component loss withholds rather than substitutes | One horizontal dropped for a single span |
+| `component_loss_does_not_disturb_the_surviving_windows` | Loss containment | Windows preceding the loss compared against the complete run |
+| `a_returning_component_restores_canonical_output` | Component return | Availability across all four windows after the component resumes |
 
 The gap tests use spans `[(0,100), (100,100), (300,100), (400,100)]` at 100 Hz:
 two contiguous windows, a one-second discontinuity, then two more.
@@ -107,6 +110,24 @@ tests values rather than continuity, comparing the post-boundary tail against
 both a new-sensitivity reference (must match) and a stale-sensitivity reference
 (must not), after first asserting that the two sensitivities produce
 distinguishable output at all.
+
+### Component loss and return
+
+Dropping one horizontal for a single span makes the affected window **withhold
+canonical output entirely** — `canonical()` returns `None` with an explicit
+`CanonicalOrientationAvailability::Unavailable` reason — rather than emitting a
+three-axis vector with a substituted value.
+
+Withholding is the property that matters. Document 10 section 8.4 names
+"missing component treated as zero" as a mutation-testing priority precisely
+because a fabricated axis still produces a well-formed vector: a detector
+consuming it could not distinguish a real horizontal from a synthetic one, and
+the resulting particle motion would be wrong in a way no downstream check would
+catch. Withholding makes the condition unmissable instead.
+
+The other two tests confirm the loss is contained — windows preceding it are
+bit-identical to the complete run — and that availability recovers on the
+following window rather than latching off.
 
 The session tests split contiguous spans `[(0,100), (100,100)]` and
 `[(200,100), (300,100)]` across two transport session identities. This is what a
@@ -157,6 +178,8 @@ observed, and reverted:
 | Gap removed from the span plan | `a_gap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the gap: Continuous`, and `output_after_a_gap_matches_a_fresh_stream` **failed** at post-gap sample 0 — `1.21246176219359691e0` against a fresh stream's `7.21448565202465527e-5`. |
 | Overlap removed, all three overlap span sets made consistently contiguous | `an_overlap_resets_every_composed_stage_with_an_explicit_reason` **failed** with `health did not reset after the overlap: Continuous`, and `output_after_an_overlap_matches_a_fresh_stream` **failed** at post-overlap sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The four gap tests continued to pass under this mutation, confirming the two discontinuity classes are tested independently. |
 | Epoch transition removed — the crossing stream given a single epoch at the first sensitivity, simulating the change going unnoticed | `a_metadata_epoch_change_resets_every_composed_stage` **failed** with `response correction did not reset with MetadataEpochChanged: Continuous`, and `a_changed_epoch_applies_the_new_sensitivity_and_not_the_old` **failed** at post-boundary sample 0 — `1.21246176219359691e0` against the new epoch's `4.90069703933960615e-5`. All seven gap and overlap tests continued to pass. |
+| Component dropped from the final span, so it never returns | `a_returning_component_restores_canonical_output` **failed** with `canonical output did not recover after the component returned: [true, true, true, false]`. |
+| Component dropped from two spans instead of one, with the premise guard relaxed to match | `losing_one_component_withholds_canonical_output_without_fabricating_an_axis` **failed** with `expected exactly one window to withhold canonical output`. With the guard at its real value it fails earlier on the dropped-record count, so both the setup and the outcome are checked. |
 | Rejected record replaced with an accepted one, and the premise guard bypassed | `a_duplicate_record_leaves_no_trace_on_composed_output` **failed** with `canonical vector count differs`. With the guard restored it fails earlier, at `premise vacuous: no record was rejected as a duplicate`. The test therefore has two independent guards: the rejection must occur, and the composed output must be unchanged. |
 | Session change removed — both halves delivered under one session identity | `a_session_change_resets_on_provenance_alone_with_the_time_grid_intact` **failed** with `response correction did not reset with TransportSessionChanged: Continuous`, and `output_after_a_session_change_matches_a_fresh_stream` **failed** at post-session sample 0 — `1.21246176219359691e0` against a fresh stream's `9.80139407867921229e-5`. The nine gap, overlap, and epoch tests continued to pass. |
 
@@ -186,7 +209,7 @@ is weaker evidence than the other twelve and is recorded as such.
 
 ## Result
 
-All seventeen tests pass on the current tree. No defect was found in the chain
+All twenty tests pass on the current tree. No defect was found in the chain
 under these properties.
 
 That is a negative result and is reported as such: it raises confidence in
@@ -216,7 +239,7 @@ Windows x86-64, pinned Rust 1.97.0, current working tree:
 cargo fmt --all -- --check                                          pass
 cargo clippy --workspace --all-targets --all-features -- -D warnings  pass
 cargo xtask ci                                                      exit 0
-cargo nextest run --workspace --all-features                        441/441, 0 skipped
+cargo nextest run --workspace --all-features                        444/444, 0 skipped
 ```
 
 Baseline before this work package was 412 tests. The difference is fifteen
@@ -239,7 +262,6 @@ Composed gap and overlap reset, and locality for both, are now covered. Untested
 properties that a later Gate A pass should still cover:
 
 - restart equivalence;
-- component loss and return;
 - scale and polarity metamorphic relations;
 - direct fault injection for cross-station contamination and reset latching,
   which would require a test seam the current API does not expose.
