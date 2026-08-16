@@ -94,6 +94,21 @@ that verification added:
 - object counts bind before bytes. Three-component `HH?` over 240 station-days is
   roughly 8.3 GiB against a 40 GiB cap, so size against the 720-object limit.
 
+All four remaining product key layouts were verified on 2026-08-16; see
+`evidence/reports/2026-08-16-scedc-s3-product-key-layouts.md`. The continuous,
+StationXML, and catalog builders already in the manifest are confirmed correct
+against real objects. Two findings change the shape of the acquisition path:
+
+- **event waveforms and phases are keyed by SCEDC event ID**, not by station, so
+  their keys are not constructible offline. They need a catalog-first resolution
+  stage, which means the transfer-ready manifest is two passes rather than one
+  if it is to cover event products while keeping `network_access_performed`
+  meaningful;
+- **event objects cannot be network-filtered by key.** One object bundles every
+  station that recorded the event, and the network appears nowhere in the name,
+  so ADR-0031 §1 attribution for event products is determinable only from record
+  headers after retrieval. The manifest schema needs somewhere to record that.
+
 Before waveform transfer, select 4–8 stable `CI` stations and record:
 
 - exact station, location, and three-component family;
