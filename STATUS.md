@@ -7,8 +7,10 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `HEAD`: `1cf90abf721ad2247348e4b14bea675b8eeffcb0`
-  (`Add restart equivalence and metadata-driven orientation tests`).
+- Observed public-code `main`: `59f1e05`
+  (`Fix a clippy finding and a wrong assertion in the manifest tests`).
+- Unmerged branch `availability-snapshot` at `5feb371`
+  (`Add bounded metadata-only SCEDC availability snapshot`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Current governing corpus decision: ADR-0031.
 - Current stage: **Iteration 3 — causal DSP and station health**, entering the
@@ -19,11 +21,13 @@ Terminal status: **Checkpoint — continuation required**
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-The current public head reports a passing local `cargo xtask ci` run with 448
-nextest tests and warning-denied Clippy and formatting. Hosted GitHub Actions
-still cannot start jobs because of the account billing or spending-limit
-condition. That is an infrastructure blocker for hosted cross-platform evidence,
-not a blocker to local scientific development.
+The current branch head reports a passing local `cargo xtask ci` run with 471
+nextest tests and warning-denied Clippy and formatting. Rust 1.97.0 became
+available locally on 2026-08-16, so work from that point is compiler- and
+Clippy-validated; the three merges immediately preceding it were not. Hosted
+GitHub Actions still cannot start jobs because of the account billing or
+spending-limit condition. That is an infrastructure blocker for hosted
+cross-platform evidence, not a blocker to local scientific development.
 
 ## 2. Current capability boundary
 
@@ -108,6 +112,26 @@ against real objects. Two findings change the shape of the acquisition path:
   station that recorded the event, and the network appears nowhere in the name,
   so ADR-0031 §1 attribution for event products is determinable only from record
   headers after retrieval. The manifest schema needs somewhere to record that.
+
+The availability-first path required by ADR-0031 §4 was implemented on
+2026-08-16; see `evidence/reports/2026-08-16-scedc-availability-snapshot.md`.
+`plan_listings`, `parse_listing_page`, and `reconcile` turn projected sizes into
+measured ones, and `network_access_performed` is now derived rather than
+hardcoded `false`. Three results carry forward:
+
+- **the smoke station selection was wrong and the snapshot caught it.** `PASC`
+  publishes locations `00` and `10`, not the `01` the plan requested, so 6 of 15
+  planned objects did not exist. Correcting the location needed no re-listing,
+  because the location code follows the channel in the object name and the
+  station-day prefix is location-independent;
+- the corrected smoke plan measures **138,178,793 bytes** against a 2 GiB cap,
+  of which StationXML is 13.7%. `CI_GSC.xml` alone is 15.1 MB, larger than any
+  waveform channel-day in the plan, so StationXML is not rounding error;
+- at the full Gate A cap the plan needs **978 of 1,000** permitted remote
+  operations once listings are counted alongside objects.
+
+Still outstanding for §4.1: a bounded in-tree HTTPS client, so listings are
+captured by the project rather than by an external tool.
 
 Before waveform transfer, select 4–8 stable `CI` stations and record:
 
