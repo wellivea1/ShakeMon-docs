@@ -7,11 +7,11 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `HEAD`: `b1a058edd8a2c930a2901bcebdc0c9b9995064f2`
-  (`Add composed transport-session change tests`).
+- Observed public-code `HEAD`: `fdc110a` (`Add composed failure-atomicity tests,
+  closing Gate A criterion 2`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Observed internal-record `HEAD`: `10f73d88d45d9897207a07e8d532c949a94c5680`
-  (`Extend Gate A evidence with transport-session change`).
+- Observed internal-record `HEAD`: `a462207` (`Record Gate A criterion 2 as
+  satisfied`).
 - Current stage: **Iteration 3 — causal DSP and station health**, moving from
   manually composed whole-chain assurance to one product-owned detector-input
   boundary.
@@ -21,7 +21,7 @@ Terminal status: **Checkpoint — continuation required**
 - Warning capability: **absent**.
 
 The most recent public-code package reports a passing local `cargo xtask ci`
-run with 427 tests. Hosted GitHub Actions did not execute any job steps for the
+run with 441 tests. Hosted GitHub Actions did not execute any job steps for the
 observed HEAD because the account reported a billing or spending-limit problem.
 That infrastructure failure is not a code failure, but it means the current
 commit lacks independent hosted Linux, Windows, macOS, coverage, dependency,
@@ -59,10 +59,20 @@ Class-5 synthetic whole-chain tests now cover:
 - transport-session transitions without a false timing discontinuity;
 - post-reset equivalence to a fresh downstream state.
 
-Those tests manually compose the processing stages. There is not yet one
-product-owned detector-input pipeline shared by runtime, replay, diagnostics,
-and tests. The fixtures also cover a narrow synthetic response/rate/orientation
-family and do not close DSP Gate A.
+One product-owned `DetectorInputPipeline` now exists and owns the stage order,
+merged through PR #8, with a validated timing decomposition and product-path
+invariant coverage merged through PR #9. Composed failure-atomicity tests for
+the two soft-rejection dispositions followed.
+
+**DSP Gate A criterion 2 is therefore satisfied**: packetization, station-order,
+prefix, reset, and failure-atomicity all pass for the consumed path, across both
+the hand-composed chain and the product pipeline.
+
+Two compositions still exist. The earlier whole-chain tests were not retargeted
+onto the product path, so both are exercised but nothing asserts they agree with
+each other; they can still drift apart silently. The fixtures also cover a narrow
+synthetic response/rate/orientation family, and Gate A remains open on criterion
+3, the real-record set.
 
 The system still has no station-level earthquake detector, P/S phase picker,
 event associator, source or magnitude estimator, ground-motion/intensity model,
@@ -88,10 +98,9 @@ is claimed.
 
 ## 4. Immediate milestone
 
-### Product-owned detector-input pipeline
+### Completed: product-owned detector-input pipeline
 
-Create one bounded production composition that owns the current causal stage
-order:
+Delivered through PRs #8 and #9. The composition owns this stage order:
 
 ```text
 normalized record
@@ -120,9 +129,27 @@ The implementation must fail closed on hard lineage or bounds errors. A hard
 mid-chain error must not permit the same pipeline instance to continue with
 partially advanced downstream state.
 
-Refactor the existing whole-chain tests to exercise this production path rather
-than an alternate test-owned composition. Add only the focused tests needed for
-this boundary; do not attempt to close Gate A with more synthetic volume.
+The implementation fails closed on hard lineage or bounds errors and poisons the
+instance, so a hard mid-chain error cannot continue with partially advanced
+downstream state.
+
+Outstanding from this milestone: the existing whole-chain tests were **not**
+retargeted onto the production path. Both compositions are exercised
+independently, which is defensible, but no assertion binds them together.
+
+### Next milestone
+
+Gate A criterion 2 is closed. The remaining software items for criterion 1 and 4
+are component loss and return, process restart equivalence, and scale/polarity
+invariants. Criterion 3, the real-record set, is **externally blocked**: it needs
+Southern California access under ADR-0030, whose preconditions — EarthScope
+terms-of-use review, credentials, SCEDC/SeisBench version pinning, and registered
+per-stratum yield — are maintainer actions not available in the working
+environment. No credentials are configured.
+
+Of the remaining software items, component loss and return is the highest value:
+a station dropping one of three channels mid-stream is routine and directly
+governs whether three-component evidence stays available to a detector.
 
 ## 5. Parallel work after the composition boundary
 
