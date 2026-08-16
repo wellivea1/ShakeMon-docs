@@ -1,254 +1,190 @@
 # Project Status
 
-Last updated: 2026-08-15
+Last updated: 2026-08-16
 
 Terminal status: **Checkpoint — continuation required**
 
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `HEAD`: `fdc110a` (`Add composed failure-atomicity tests,
-  closing Gate A criterion 2`).
+- Observed public-code `HEAD`: `1cf90abf721ad2247348e4b14bea675b8eeffcb0`
+  (`Add restart equivalence and metadata-driven orientation tests`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Observed internal-record `HEAD`: `a462207` (`Record Gate A criterion 2 as
-  satisfied`).
-- Current stage: **Iteration 3 — causal DSP and station health**, moving from
-  manually composed whole-chain assurance to one product-owned detector-input
-  boundary.
+- Current governing corpus decision: ADR-0031.
+- Current stage: **Iteration 3 — causal DSP and station health**, entering the
+  representative-real-record portion of DSP Gate A.
 - Release stage: **R0 experimental/offline research**.
-- License: **GPL-3.0-only** for project-authored code.
+- Project-authored code license: **GPL-3.0-only**.
+- Software complete: **false**.
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-The most recent public-code package reports a passing local `cargo xtask ci`
-run with 441 tests. Hosted GitHub Actions did not execute any job steps for the
-observed HEAD because the account reported a billing or spending-limit problem.
-That infrastructure failure is not a code failure, but it means the current
-commit lacks independent hosted Linux, Windows, macOS, coverage, dependency,
-and fuzz confirmation.
+The current public head reports a passing local `cargo xtask ci` run with 448
+nextest tests and warning-denied Clippy and formatting. Hosted GitHub Actions
+still cannot start jobs because of the account billing or spending-limit
+condition. That is an infrastructure blocker for hosted cross-platform evidence,
+not a blocker to local scientific development.
 
 ## 2. Current capability boundary
 
 Product-reachable implementation includes:
 
 - bounded SeedLink 3/4 transport and exact immutable capture;
-- miniSEED 2/3 bounded admission with differential corpus evidence;
+- miniSEED 2/3 bounded admission;
 - exact StationXML epoch and response-stage retention;
 - deterministic original-time, accelerated, and step replay;
-- canonical input ledger referencing capture hashes without payload copies;
+- a canonical input ledger referencing immutable raw segments;
 - typed digital and admitted physical waveform normalization;
 - bounded component assembly and continuity state;
-- causal digital-health observations;
-- optional causal passband filtering;
-- one narrow typed causal response-correction subset;
-- stable causal exact-integer downsampling with explicit delay and grid;
+- causal waveform-health observations;
+- causal passband and a narrow supported response-correction subset;
+- exact-integer causal resampling with explicit grid and delay;
 - metadata-derived canonical `Z(up), N, E` orientation;
-- bounded rolling canonical-component correlation observations;
-- bounded station/provider health aggregation over exact identities and declared
-  dependencies, with current/stale/never-observed states and no inferred common-
-  mode cause or numeric weight.
+- bounded component-coherence and station/provider health observations;
+- one product-owned `DetectorInputPipeline` with typed timing and provenance.
 
-Class-5 synthetic whole-chain tests now cover:
-
-- record-boundary invariance;
-- unrelated-station interleaving;
-- causal prefix invariance;
-- explicit gap and overlap reset behavior;
-- station-local reset behavior;
-- metadata-epoch transitions and new-sensitivity use;
-- transport-session transitions without a false timing discontinuity;
-- post-reset equivalence to a fresh downstream state.
-
-One product-owned `DetectorInputPipeline` now exists and owns the stage order,
-merged through PR #8, with a validated timing decomposition and product-path
-invariant coverage merged through PR #9. Composed failure-atomicity tests for
-the two soft-rejection dispositions followed.
-
-**DSP Gate A criterion 2 is therefore satisfied**: packetization, station-order,
-prefix, reset, and failure-atomicity all pass for the consumed path, across both
-the hand-composed chain and the product pipeline.
-
-Two compositions still exist. The earlier whole-chain tests were not retargeted
-onto the product path, so both are exercised but nothing asserts they agree with
-each other; they can still drift apart silently. The fixtures also cover a narrow
-synthetic response/rate/orientation family, and Gate A remains open on criterion
-3, the real-record set.
+Synthetic product-path evidence now covers packetization, station isolation,
+prefix causality, gaps, overlaps, metadata epochs, transport-session changes,
+soft-rejection atomicity, component loss and return, scale, polarity, cold
+restart equivalence, and metadata-driven component permutation.
 
 The system still has no station-level earthquake detector, P/S phase picker,
 event associator, source or magnitude estimator, ground-motion/intensity model,
 alert policy, external alert message, background alert service, or desktop UI.
+No existing evidence supports an earthquake-warning claim.
 
-No component evidence supports an earthquake-warning claim.
+## 3. DSP Gate A state
 
-## 3. Completion state
+The controlled synthetic/software properties required for the current consumed
+representation are substantially complete. The remaining Gate A requirement is
+the representative real-record review and resolution of any defects it exposes.
 
-The completion matrix contains 97 rows and remains incomplete. The latest
-recorded state is:
+That work is **no longer externally blocked**.
 
-- 20 implemented;
-- 20 partial;
-- 56 not implemented;
-- 1 superseded;
-- `software_complete = false`;
-- `operationally_qualified = false`.
+ADR-0031 resolves the two maintainer questions left by the prior terms review:
 
-The matrix is a requirement map, not an automatic audit of product reachability.
-Source, product binaries, tests, and matrix state must agree before a capability
-is claimed.
+- the project does not claim that every `CI` data copy is CC BY 4.0;
+- archived development uses the direct SCEDC AWS source terms and a conservative
+  private/public artifact boundary;
+- a smoke, pilot, and staged cumulative retrieval budget is accepted;
+- SCEDC S3 is the preferred archive path, with tightly bounded FDSN fallback;
+- no additional maintainer approval is required within the accepted caps;
+- California and Japanese payloads and derived artifacts remain physically and
+  legally separable.
 
-## 4. Immediate milestone
+Protected model selection remains gated by the corpus freeze, measured yield,
+DSP Gate B, and the registered comparison plan. Those gates do not block the
+Gate A development corpus.
 
-### Completed: product-owned detector-input pipeline
+## 4. Immediate milestone — minimum Southern California real-record corpus
 
-Delivered through PRs #8 and #9. The composition owns this stage order:
+Implement an availability-first SCEDC corpus path under ADR-0031.
 
-```text
-normalized record
-→ component assembly
-→ waveform health
-→ causal response correction and passband
-→ causal resampling
-→ canonical Z/N/E orientation
-→ component-coherence observation
-→ typed detector-input frame
-```
+### 4.1 Acquire-only manifest
 
-The frame must preserve or expose:
+Before waveform transfer, select 4–8 stable `CI` stations and record:
 
-- canonical samples when available;
-- exact UTC output grid, sample rate, delay, and validity interval;
-- physical unit and canonical basis;
-- source, provider, endpoint, transport-session, capture, metadata-epoch, and
-  response lineage;
-- component and station eligibility/health reasons;
-- all upstream reset and unavailable states;
-- monotonic processing observation;
-- final value-free summaries and hashes.
+- exact station, location, and three-component family;
+- exact UTC days;
+- SCEDC S3 object keys and expected sizes where available;
+- StationXML, event catalog, and phase references;
+- source-terms identifier and required citations;
+- split role and reason for inclusion;
+- projected object, byte, and station-day totals.
 
-The implementation must fail closed on hard lineage or bounds errors. A hard
-mid-chain error must not permit the same pipeline instance to continue with
-partially advanced downstream state.
+The manifest must enforce the ADR-0031 budgets before any payload is requested.
 
-The implementation fails closed on hard lineage or bounds errors and poisons the
-instance, so a hard mid-chain error cannot continue with partially advanced
-downstream state.
+### 4.2 Smoke retrieval
 
-Outstanding from this milestone: the existing whole-chain tests were **not**
-retargeted onto the production path. Both compositions are exercised
-independently, which is defensible, but no assertion binds them together.
+Retrieve at most 2 stations × 2 UTC days first. Verify:
 
-### Next milestone
+- exact object identity and content hashes;
+- miniSEED and StationXML admission;
+- metadata-epoch and waveform joins;
+- catalog/phase-reference joins where applicable;
+- source terms and citation emission;
+- end-to-end execution through `DetectorInputPipeline`;
+- exact requested, received, excluded, and lost exposure.
 
-Gate A criterion 2 is closed. The remaining software items for criterion 1 and 4
-are component loss and return, process restart equivalence, and scale/polarity
-invariants. Criterion 3, the real-record set, is **externally blocked**: it needs
-Southern California access under ADR-0030, whose preconditions — EarthScope
-terms-of-use review, credentials, SCEDC/SeisBench version pinning, and registered
-per-stratum yield — are maintainer actions not available in the working
-environment. No credentials are configured.
+### 4.3 Gate A pilot
 
-Of the remaining software items, component loss and return is the highest value:
-a station dropping one of three channels mid-stream is routine and directly
-governs whether three-component evidence stays available to a detector.
+Only after the smoke path succeeds, expand within the accepted cap of 8 stations,
+30 days per station, 240 station-days, 720 waveform channel-day objects, 1,000
+total remote objects/requests, and 40 GiB transferred.
 
-## 5. Parallel work after the composition boundary
+Use SCEDC S3 by default. FDSN dataselect is a bounded fallback and must never be
+polled for near-real-time continuity.
 
-### A. Finish engineering readiness for DSP Gate A
+### 4.4 Independent DSP review
 
-- compare complete frame semantics, not only concatenated values;
-- assert reset reasons for every component;
-- add asynchronous per-component packetization and bounded interleaving;
-- add online emission-time and observation-wait checks;
-- add component loss/return, process restart, scale, and polarity invariants;
-- retain the conservative transport-session reset until real reconnect evidence
-  supports a registered alternative.
+Run the original bytes through the product path and compare detector-ready
+outputs against independent references for:
 
-### B. Build the minimum real-data corpus
+- decoded values and sample times;
+- response and unit semantics;
+- filter and resampler values, grid, validity, and delay;
+- component assembly and orientation;
+- continuity, reset, health, and unavailable states;
+- first-observation, pre-processing-wait, compute, and output timing.
 
-Regional roles remain:
+Freeze compact machine-readable comparisons and diagnostic plots. Report every
+material deviation and its consequence; do not reduce the review to one blanket
+pass/fail result.
 
-- Southern California: primary detector/picker scientific selection;
-- France: live provider/acquisition engineering and low-seismicity transfer;
-- Japan: large-event and transfer evaluation.
+## 5. After Gate A
 
-For the primary pilot, select 4–8 stable Southern California stations and
-acquire continuous miniSEED, exact StationXML epochs, reviewed events, and
-reviewed/manual phase references. Preserve unmatched exposure rather than
-labeling every catalog-unmatched interval as noise.
+When the representative real-record review passes or affected streams are
+explicitly excluded:
 
-### C. Independent whole-chain review
+1. define versioned `DetectionObservation` and `PhasePick` records;
+2. implement one transparent classical causal detector/picker baseline;
+3. evaluate it on continuous development exposure, including unmatched
+   candidates and hard negatives;
+4. close DSP Gate B and freeze the protected comparison;
+5. evaluate one production-equivalent learned challenger;
+6. continue into multi-hypothesis association.
 
-Run original bytes through the product pipeline and compare with independent
-references for decoding, response semantics, filtering, resampling, timing,
-orientation, and health. Freeze plots and enumerate deviations; do not reduce
-this to a blanket pass/fail statement.
+No protected threshold or architecture tuning may use the protected outcomes.
 
-After development-readiness Gate A and the minimum development corpus, implement
-one transparent classical causal detector/picker baseline. Protected comparison
-and a learned challenger remain gated by documents 08-11.
+## 6. Current risks and blocks
 
-## 6. Current risks
+### Active scientific risks
 
-### Critical scientific risks
-
-- the stateful DSP chain lacks a complete independent whole-chain review on
-  representative natural records;
-- detector/picker validation requires continuous labeled and unmatched exposure,
-  not event-window fixtures;
-- observation wait may consume the useful warning budget;
-- analyst picks and catalogs have uncertainty and incomplete coverage;
-- transfer and large-event behavior remain unmeasured.
+- the DSP chain has not yet been independently reviewed on representative natural
+  records;
+- analyst picks and catalogs are uncertain and incomplete;
+- catalog-unmatched exposure is not synonymous with noise;
+- observation accumulation and processing delay may consume useful warning time;
+- large-event and cross-region behavior remain transfer evidence.
 
 ### Engineering risks
 
-- the current whole-chain tests manually reproduce production wiring and can
-  drift from the future runtime path;
-- synthetic coverage is narrow in waveform family, rate, response, orientation,
-  and component timing;
-- response correction supports only a narrow registered family;
+- response correction admits only a narrow registered response family;
 - metadata refresh and long-running epoch selection remain incomplete;
-- station/provider aggregation has no representative continuous-data
-  calibration or downstream scientific consumer;
-- every transport reconnect currently causes a downstream warmup transient;
-- test support contains substantial duplicated fixture and chain setup;
-- public README and internal state can become stale because code and private
-  records have separate histories;
-- hosted CI is currently blocked by an account billing/spending-limit condition.
+- transport reconnects currently force a detector-input warmup transient;
+- test-support duplication remains high;
+- provider/corpus tooling must enforce source-specific terms and aggregate caps,
+  not rely on operator discipline.
 
-### External and qualification risks
+### External infrastructure block
 
-- provider and data rights require review per exact asset;
-- Japanese data and trained-weight redistribution require explicit analysis;
-- no public operator, liability structure, signing-key ownership, or deployment
-  account exists;
-- prospective exposure and independent scientific/security review cannot be
-  simulated.
+- hosted GitHub Actions cannot execute until the account billing or spending-limit
+  issue is resolved.
 
-None prevents the next software work.
+This does not prevent local corpus construction, DSP review, or baseline
+implementation.
 
-## 7. Repository operations
+## 7. Material references
 
-Before relying on hosted checks:
+Read the planning map first and then the task-specific set:
 
-1. resolve the GitHub Actions billing or spending-limit condition;
-2. rerun the complete workflow for the current public-code HEAD;
-3. enable branch protection after required checks can execute;
-4. normalize Markdown and JSON line endings in the internal repository;
-5. keep engineering evidence consolidated by logical work package rather than
-   creating one internal record commit for every code commit.
+- `decisions/0030-scientific-corpus-regions.md`
+- `decisions/0031-ci-corpus-source-and-retrieval-budget.md`
+- `planning/08-detection-and-phase-picking-evidence-plan.md`
+- `planning/09-validation-datasets-and-corpus-plan.md`
+- `planning/10-independent-streaming-dsp-review-plan.md`
+- `planning/11-regional-statistical-power-and-latency-budget.md`
+- `evidence/reports/2026-08-16-earthscope-scedc-terms-review.md`
 
-## 8. Material references
-
-Start with `internal/planning/00-planning-map.md`; read only the task-specific
-set. For the immediate milestone, the material references are:
-
-- `internal/decisions/0027-production-seismic-standards-boundary.md`
-- `internal/decisions/0028-canonical-capture-replay-and-ledger-v1.md`
-- `internal/decisions/0030-scientific-corpus-regions.md`
-- `internal/planning/08-detection-and-phase-picking-evidence-plan.md`
-- `internal/planning/09-validation-datasets-and-corpus-plan.md`
-- `internal/planning/10-independent-streaming-dsp-review-plan.md`
-- `internal/planning/11-regional-statistical-power-and-latency-budget.md`
-
-Git history and existing reports preserve completed milestones; they are not
-repeated here.
+Git history and evidence reports preserve completed milestones; `STATUS.md` is a
+current execution cursor, not a changelog.
