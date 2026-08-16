@@ -7,27 +7,24 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `main`: `59f1e05`
-  (`Fix a clippy finding and a wrong assertion in the manifest tests`).
-- Unmerged branch `availability-snapshot` at `5feb371`
-  (`Add bounded metadata-only SCEDC availability snapshot`).
+- Observed public-code `main`: `eddba61c699726d0b6be8a225adca51ae5cefd96`
+  (`Add bounded in-tree HTTPS client for SCEDC listings`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Current governing corpus decision: ADR-0031.
-- Current stage: **Iteration 3 — causal DSP and station health**, entering the
-  representative-real-record portion of DSP Gate A.
+- Observed internal-record `main` before this update: `328f9e0bbd240eb3521aa00b53580dad726f5207`
+  (`Record the bounded SCEDC availability snapshot`).
+- Governing corpus and retrieval decision: ADR-0031.
+- Current stage: **Iteration 3 — representative-real-record portion of DSP Gate A**.
 - Release stage: **R0 experimental/offline research**.
 - Project-authored code license: **GPL-3.0-only**.
 - Software complete: **false**.
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-The current branch head reports a passing local `cargo xtask ci` run with 471
-nextest tests and warning-denied Clippy and formatting. Rust 1.97.0 became
-available locally on 2026-08-16, so work from that point is compiler- and
-Clippy-validated; the three merges immediately preceding it were not. Hosted
-GitHub Actions still cannot start jobs because of the account billing or
-spending-limit condition. That is an infrastructure blocker for hosted
-cross-platform evidence, not a blocker to local scientific development.
+The merged HTTPS phase was locally validated on Rust 1.97.0 with
+`cargo xtask ci`; 487 tests passed with warning-denied Clippy and formatting.
+Hosted GitHub Actions remains unable to start jobs because of the account billing
+or spending-limit condition. The current evidence is therefore local and
+Windows-only, not hosted cross-platform evidence.
 
 ## 2. Current capability boundary
 
@@ -45,10 +42,22 @@ Product-reachable implementation includes:
 - exact-integer causal resampling with explicit grid and delay;
 - metadata-derived canonical `Z(up), N, E` orientation;
 - bounded component-coherence and station/provider health observations;
-- one product-owned `DetectorInputPipeline` with typed timing and provenance.
+- one product-owned `DetectorInputPipeline` with typed timing and provenance;
+- deterministic SCEDC corpus manifests under source-specific terms and ADR-0031
+  caps;
+- bounded `ListObjectsV2` planning, parsing, reconciliation, and measured transfer
+  budgeting;
+- a reusable product-owned one-shot HTTPS client with platform-trust TLS 1.2/1.3,
+  strict HTTP/1.1 framing, monotonic deadlines, byte and header limits, exact
+  URL/host/target binding, phase evidence, and no retry, redirect, proxy,
+  authentication, compression, connection reuse, early data, or plaintext
+  fallback;
+- `eew-scedc-manifest fetch-listings`, which obtains only listing XML metadata,
+  binds every response to an exact planned prefix, and promotes a complete output
+  directory through a sibling staging-directory rename.
 
-Synthetic product-path evidence now covers packetization, station isolation,
-prefix causality, gaps, overlaps, metadata epochs, transport-session changes,
+Synthetic product-path evidence covers packetization, station isolation, prefix
+causality, gaps, overlaps, metadata epochs, transport-session changes,
 soft-rejection atomicity, component loss and return, scale, polarity, cold
 restart equivalence, and metadata-driven component permutation.
 
@@ -57,151 +66,137 @@ event associator, source or magnitude estimator, ground-motion/intensity model,
 alert policy, external alert message, background alert service, or desktop UI.
 No existing evidence supports an earthquake-warning claim.
 
-## 3. DSP Gate A state
+## 3. HTTPS listing phase — completed
+
+The merged phase closes the external-listing-client gap in the acquire-only
+manifest path.
+
+A local metadata-only smoke execution against `scedc-pds` reported:
+
+- 7 planned and 7 actual HTTPS requests;
+- 22 of 25 smoke-stage remote operations after counting future object GETs;
+- zero SCEDC object payload requests;
+- zero redirects and retries;
+- no proxy or plaintext fallback;
+- TLS 1.3 with per-request leaf-certificate SHA-256 evidence;
+- exact response-prefix binding;
+- 138,178,793 measured bytes;
+- `transfer_ready: true`;
+- deterministic manifest verification with `status: ok`;
+- no retained listing response bodies in the default run;
+- no staging directory left after promotion.
+
+The in-tree observation matched the earlier external-client listing results for
+prefixes, object counts, response sizes, and the resolved transfer total.
+
+This evidence establishes the bounded metadata path only. It does not establish
+SCEDC object-body integrity, miniSEED or StationXML admission, DSP correctness,
+detector accuracy, provider qualification, or warning capability.
+
+## 4. DSP Gate A state
 
 The controlled synthetic/software properties required for the current consumed
 representation are substantially complete. The remaining Gate A requirement is
 the representative real-record review and resolution of any defects it exposes.
 
-That work is **no longer externally blocked**.
+That work is not externally blocked by licensing, retrieval volume, credentials,
+or listing transport:
 
-ADR-0031 resolves the two maintainer questions left by the prior terms review:
+- SCEDC AWS is the preferred archive route;
+- no credentials are required for the accepted public path;
+- source-specific terms and a conservative private/public artifact boundary are
+  recorded in ADR-0031;
+- the corrected smoke plan selects `CI.GSC` and `CI.PASC.00` for two UTC days;
+- object existence and sizes are measured;
+- the smoke-stage byte and operation budgets pass.
 
-- the project does not claim that every `CI` data copy is CC BY 4.0;
-- archived development uses the direct SCEDC AWS source terms and a conservative
-  private/public artifact boundary;
-- a smoke, pilot, and staged cumulative retrieval budget is accepted;
-- SCEDC S3 is the preferred archive path, with tightly bounded FDSN fallback;
-- no additional maintainer approval is required within the accepted caps;
-- California and Japanese payloads and derived artifacts remain physically and
-  legally separable.
+Protected detector or picker selection remains gated by the corpus freeze,
+measured yield, DSP Gate B, and a registered comparison. Those later gates do
+not block the Gate A development smoke.
 
-Protected model selection remains gated by the corpus freeze, measured yield,
-DSP Gate B, and the registered comparison plan. Those gates do not block the
-Gate A development corpus.
+## 5. Immediate next slice — streaming exact-object acquisition primitive
 
-## 4. Immediate milestone — minimum Southern California real-record corpus
+Do **not** implement the smoke downloader by increasing the current in-memory
+HTTPS body limit. The next bounded code slice is a reusable streaming response
+sink, followed by one exact-object acquisition primitive.
 
-Implement an availability-first SCEDC corpus path under ADR-0031.
+### 5.1 Required transport behavior
 
-### 4.1 Acquire-only manifest
+Extend the product-owned HTTPS boundary so a successful response body can be
+streamed incrementally to a caller-owned sink while preserving the existing
+one-shot security and evidence contract.
 
-The S3 route was verified on 2026-08-16 against the live bucket; see
-`evidence/reports/2026-08-16-scedc-s3-route-verification.md`. It is reachable
-anonymously, needs no AWS SDK, and the key layout is confirmed. Two constraints
-that verification added:
+Required properties:
 
-- the bucket is **multi-network** — an unfiltered day-prefix listing returns `AZ`
-  before `CI`. Filter by network at the S3 prefix and validate the network of
-  every acquired object, or the manifest silently takes on another operator's
-  attribution obligation;
-- object counts bind before bytes. Three-component `HH?` over 240 station-days is
-  roughly 8.3 GiB against a 40 GiB cap, so size against the 720-object limit.
+- the buffered metadata API remains available and behaviorally unchanged;
+- content-length, chunked, and connection-close framing remain strictly bounded;
+- the sink receives only decoded HTTP body bytes, never response-header or chunk
+  framing bytes;
+- the caller supplies an exact maximum and, when known, an expected body size;
+- bytes written, SHA-256, declared content length, HTTP phase timing, and final
+  status are returned without retaining the whole payload in memory;
+- a sink error, timeout, truncation, size mismatch, framing error, TLS failure, or
+  evidence failure leaves no promoted object;
+- no retry, redirect, proxy, credential, decompression, connection reuse, or
+  plaintext fallback is introduced;
+- no blocking transport work runs directly on a Tokio executor thread.
 
-All four remaining product key layouts were verified on 2026-08-16; see
-`evidence/reports/2026-08-16-scedc-s3-product-key-layouts.md`. The continuous,
-StationXML, and catalog builders already in the manifest are confirmed correct
-against real objects. Two findings change the shape of the acquisition path:
+### 5.2 Local storage behavior
 
-- **event waveforms and phases are keyed by SCEDC event ID**, not by station, so
-  their keys are not constructible offline. They need a catalog-first resolution
-  stage, which means the transfer-ready manifest is two passes rather than one
-  if it is to cover event products while keeping `network_access_performed`
-  meaningful;
-- **event objects cannot be network-filtered by key.** One object bundles every
-  station that recorded the event, and the network appears nowhere in the name,
-  so ADR-0031 §1 attribution for event products is determinable only from record
-  headers after retrieval. The manifest schema needs somewhere to record that.
+The first filesystem sink must:
 
-The availability-first path required by ADR-0031 §4 was implemented on
-2026-08-16; see `evidence/reports/2026-08-16-scedc-availability-snapshot.md`.
-`plan_listings`, `parse_listing_page`, and `reconcile` turn projected sizes into
-measured ones, and `network_access_performed` is now derived rather than
-hardcoded `false`. Three results carry forward:
+1. create a same-directory temporary file with create-new semantics;
+2. stream and hash bytes once;
+3. verify exact received size against the resolved manifest;
+4. record the provider ETag as an identifier but not assume it is an MD5 digest;
+5. flush and `sync_all` the temporary file;
+6. promote without replacing an existing object;
+7. sync the containing directory where the platform permits it;
+8. remove or clearly quarantine an incomplete temporary file after ordinary
+   failures;
+9. preserve an explicit Windows directory-durability limitation rather than
+   claiming identical power-loss semantics on all filesystems.
 
-- **the smoke station selection was wrong and the snapshot caught it.** `PASC`
-  publishes locations `00` and `10`, not the `01` the plan requested, so 6 of 15
-  planned objects did not exist. Correcting the location needed no re-listing,
-  because the location code follows the channel in the object name and the
-  station-day prefix is location-independent;
-- the corrected smoke plan measures **138,178,793 bytes** against a 2 GiB cap,
-  of which StationXML is 13.7%. `CI_GSC.xml` alone is 15.1 MB, larger than any
-  waveform channel-day in the plan, so StationXML is not rounding error;
-- at the full Gate A cap the plan needs **978 of 1,000** permitted remote
-  operations once listings are counted alongside objects.
+### 5.3 First execution scope
 
-Still outstanding for §4.1: a bounded in-tree HTTPS client, so listings are
-captured by the project rather than by an external tool.
+After local gates pass, execute **one object only** before building the complete
+15-object smoke downloader:
 
-Before waveform transfer, select 4–8 stable `CI` stations and record:
+- consume the resolved smoke manifest, not a hand-written URL;
+- select one exact continuous-waveform object;
+- issue one anonymous direct HTTPS GET;
+- require HTTP 200 and no forbidden response properties;
+- require received size to equal the manifest's measured size;
+- persist exact source key, size, ETag, SHA-256, TLS evidence, timing, terms ID,
+  evidence population, and private storage namespace;
+- run bounded miniSEED admission on the completed file;
+- do not yet run the full `DetectorInputPipeline` or claim representative-record
+  review completion.
 
-- exact station, location, and three-component family;
-- exact UTC days;
-- SCEDC S3 object keys and expected sizes where available;
-- StationXML, event catalog, and phase references;
-- source-terms identifier and required citations;
-- split role and reason for inclusion;
-- projected object, byte, and station-day totals.
+A separate local TLS test must cover a multi-read body, sink failure after partial
+write, truncation, overrun, exact-size success, and no-clobber promotion. The
+existing live listing observation is not a substitute for this test.
 
-The manifest must enforce the ADR-0031 budgets before any payload is requested.
+### 5.4 Exit condition
 
-### 4.2 Smoke retrieval
+This slice is complete only when:
 
-Retrieve at most 2 stations × 2 UTC days first. Verify:
+- `cargo fmt --all` and `cargo xtask ci` pass;
+- the streaming path and failure cases pass on a Rust-capable machine;
+- one bounded live continuous-waveform object is retrieved under the smoke
+  manifest and admitted as miniSEED;
+- the downloaded payload remains private and outside Git;
+- the report says exactly what was and was not established;
+- no full-corpus, DSP, detector, or warning claim is made.
 
-- exact object identity and content hashes;
-- miniSEED and StationXML admission;
-- metadata-epoch and waveform joins;
-- catalog/phase-reference joins where applicable;
-- source terms and citation emission;
-- end-to-end execution through `DetectorInputPipeline`;
-- exact requested, received, excluded, and lost exposure.
-
-### 4.3 Gate A pilot
-
-Only after the smoke path succeeds, expand within the accepted cap of 8 stations,
-30 days per station, 240 station-days, 720 waveform channel-day objects, 1,000
-total remote objects/requests, and 40 GiB transferred.
-
-Use SCEDC S3 by default. FDSN dataselect is a bounded fallback and must never be
-polled for near-real-time continuity.
-
-### 4.4 Independent DSP review
-
-Run the original bytes through the product path and compare detector-ready
-outputs against independent references for:
-
-- decoded values and sample times;
-- response and unit semantics;
-- filter and resampler values, grid, validity, and delay;
-- component assembly and orientation;
-- continuity, reset, health, and unavailable states;
-- first-observation, pre-processing-wait, compute, and output timing.
-
-Freeze compact machine-readable comparisons and diagnostic plots. Report every
-material deviation and its consequence; do not reduce the review to one blanket
-pass/fail result.
-
-## 5. After Gate A
-
-When the representative real-record review passes or affected streams are
-explicitly excluded:
-
-1. define versioned `DetectionObservation` and `PhasePick` records;
-2. implement one transparent classical causal detector/picker baseline;
-3. evaluate it on continuous development exposure, including unmatched
-   candidates and hard negatives;
-4. close DSP Gate B and freeze the protected comparison;
-5. evaluate one production-equivalent learned challenger;
-6. continue into multi-hypothesis association.
-
-No protected threshold or architecture tuning may use the protected outcomes.
+Then proceed to the complete 2-station × 2-day smoke acquisition, StationXML
+admission and epoch joins, catalog parsing, and product-pipeline review.
 
 ## 6. Current risks and blocks
 
 ### Active scientific risks
 
-- the DSP chain has not yet been independently reviewed on representative natural
+- the DSP chain has not been independently reviewed on representative natural
   records;
 - analyst picks and catalogs are uncertain and incomplete;
 - catalog-unmatched exposure is not synonymous with noise;
@@ -210,20 +205,24 @@ No protected threshold or architecture tuning may use the protected outcomes.
 
 ### Engineering risks
 
+- the new HTTPS body-buffering API is appropriate for listing metadata, not large
+  archive objects;
 - response correction admits only a narrow registered response family;
 - metadata refresh and long-running epoch selection remain incomplete;
 - transport reconnects currently force a detector-input warmup transient;
-- test-support duplication remains high;
-- provider/corpus tooling must enforce source-specific terms and aggregate caps,
-  not rely on operator discipline.
+- provider/corpus tooling must keep source-specific terms and aggregate caps
+  mechanically enforced;
+- output staging uses process-ID-derived names and fails closed on a stale-name
+  collision; it does not silently delete an unexplained pre-existing staging
+  directory.
 
 ### External infrastructure block
 
 - hosted GitHub Actions cannot execute until the account billing or spending-limit
   issue is resolved.
 
-This does not prevent local corpus construction, DSP review, or baseline
-implementation.
+This does not prevent local object acquisition, miniSEED admission, DSP review,
+or baseline development on the Rust-capable machine.
 
 ## 7. Material references
 
@@ -231,10 +230,10 @@ Read the planning map first and then the task-specific set:
 
 - `decisions/0030-scientific-corpus-regions.md`
 - `decisions/0031-ci-corpus-source-and-retrieval-budget.md`
-- `planning/08-detection-and-phase-picking-evidence-plan.md`
 - `planning/09-validation-datasets-and-corpus-plan.md`
 - `planning/10-independent-streaming-dsp-review-plan.md`
 - `planning/11-regional-statistical-power-and-latency-budget.md`
+- `evidence/reports/2026-08-16-scedc-availability-snapshot.md`
 - `evidence/reports/2026-08-16-earthscope-scedc-terms-review.md`
 
 Git history and evidence reports preserve completed milestones; `STATUS.md` is a
