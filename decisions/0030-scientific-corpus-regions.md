@@ -252,7 +252,15 @@ France is the natural first transfer target given existing transport.
   measured claim.
 - **Preconditions before corpus freeze:**
   1. EarthScope terms-of-use review covering archived retrieval volume,
-     credential handling, and publication of derived results;
+     credential handling, and publication of derived results — **reviewed
+     2026-08-16**, see
+     `evidence/reports/2026-08-16-earthscope-scedc-terms-review.md`.
+     Satisfied for the live `CI` SeedLink path: CC BY 4.0 by facility default,
+     no credentials required, and the streaming architecture already matches the
+     sanctioned mechanism. Two items remain the maintainer's: confirm the `CI`
+     licence in the FDSN network registry, since CC BY 4.0 is the default only
+     where the network owner has not declared otherwise, and decide the bulk
+     archive retrieval volume;
   2. NIED registration obtained and its exact terms recorded;
   3. SCEDC dataset version and SeisBench release pinned with checksums;
   4. expected event and arrival yield per stratum registered per document 11 §2,
