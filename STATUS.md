@@ -82,6 +82,18 @@ Implement an availability-first SCEDC corpus path under ADR-0031.
 
 ### 4.1 Acquire-only manifest
 
+The S3 route was verified on 2026-08-16 against the live bucket; see
+`evidence/reports/2026-08-16-scedc-s3-route-verification.md`. It is reachable
+anonymously, needs no AWS SDK, and the key layout is confirmed. Two constraints
+that verification added:
+
+- the bucket is **multi-network** — an unfiltered day-prefix listing returns `AZ`
+  before `CI`. Filter by network at the S3 prefix and validate the network of
+  every acquired object, or the manifest silently takes on another operator's
+  attribution obligation;
+- object counts bind before bytes. Three-component `HH?` over 240 station-days is
+  roughly 8.3 GiB against a 40 GiB cap, so size against the 720-object limit.
+
 Before waveform transfer, select 4–8 stable `CI` stations and record:
 
 - exact station, location, and three-component family;
