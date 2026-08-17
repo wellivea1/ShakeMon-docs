@@ -1,27 +1,28 @@
 # Project Status
 
-Last updated: 2026-08-16
+Last updated: 2026-08-17
 
 Terminal status: **Checkpoint — continuation required**
 
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `main`: `eddba61c699726d0b6be8a225adca51ae5cefd96`
-  (`Add bounded in-tree HTTPS client for SCEDC listings`).
+- Observed public-code `main`: `2330f59`
+  (`Treat sub-sample timing quantization as contiguous`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Observed internal-record `main` before this update: `328f9e0bbd240eb3521aa00b53580dad726f5207`
-  (`Record the bounded SCEDC availability snapshot`).
+- Observed internal-record `main` before this update: `a43f6180aebd247e480d4d032e72fdfa5f9c10e5`
+  (`Record merged HTTPS phase and next acquisition slice`).
 - Governing corpus and retrieval decision: ADR-0031.
-- Current stage: **Iteration 3 — representative-real-record portion of DSP Gate A**.
+- Current stage: **Iteration 3 — representative-real-record portion of DSP Gate A**,
+  with a private smoke corpus acquired and record admission complete.
 - Release stage: **R0 experimental/offline research**.
 - Project-authored code license: **GPL-3.0-only**.
 - Software complete: **false**.
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-The merged HTTPS phase was locally validated on Rust 1.97.0 with
-`cargo xtask ci`; 487 tests passed with warning-denied Clippy and formatting.
+The current head was locally validated on Rust 1.97.0 with `cargo xtask ci`;
+507 tests passed with warning-denied Clippy and formatting.
 Hosted GitHub Actions remains unable to start jobs because of the account billing
 or spending-limit condition. The current evidence is therefore local and
 Windows-only, not hosted cross-platform evidence.
@@ -114,83 +115,40 @@ Protected detector or picker selection remains gated by the corpus freeze,
 measured yield, DSP Gate B, and a registered comparison. Those later gates do
 not block the Gate A development smoke.
 
-## 5. Immediate next slice — streaming exact-object acquisition primitive
+## 5. Immediate next slice — StationXML join and product-path execution
 
-Do **not** implement the smoke downloader by increasing the current in-memory
-HTTPS body limit. The next bounded code slice is a reusable streaming response
-sink, followed by one exact-object acquisition primitive.
+The streaming acquisition primitive, the 15-object smoke corpus, and
+record-level miniSEED admission are complete; see
+`evidence/reports/2026-08-17-real-record-acquisition-and-first-gate-a-defect.md`.
 
-### 5.1 Required transport behavior
+Established so far:
 
-Extend the product-owned HTTPS boundary so a successful response body can be
-streamed incrementally to a caller-owned sink while preserving the existing
-one-shot security and evidence contract.
+- 138,178,793 bytes acquired, exactly matching the measured manifest total,
+  every identity taken from the manifest;
+- 230,417 records admitted through the production path with **zero rejections**;
+- one Gate A defect found and fixed: exact-equality continuity classified
+  sub-sample timing quantization as 50,629 discontinuities, 24,182 of them on
+  channel-days with exactly complete coverage.
 
-Required properties:
+The corpus lives outside the repository at a private path and is not
+redistributable.
 
-- the buffered metadata API remains available and behaviorally unchanged;
-- content-length, chunked, and connection-close framing remain strictly bounded;
-- the sink receives only decoded HTTP body bytes, never response-header or chunk
-  framing bytes;
-- the caller supplies an exact maximum and, when known, an expected body size;
-- bytes written, SHA-256, declared content length, HTTP phase timing, and final
-  status are returned without retaining the whole payload in memory;
-- a sink error, timeout, truncation, size mismatch, framing error, TLS failure, or
-  evidence failure leaves no promoted object;
-- no retry, redirect, proxy, credential, decompression, connection reuse, or
-  plaintext fallback is introduced;
-- no blocking transport work runs directly on a Tokio executor thread.
+Remaining before a Gate A verdict:
 
-### 5.2 Local storage behavior
+1. admit both StationXML objects through the production path and verify that
+   every selected waveform record has exactly one applicable metadata epoch;
+   reject ambiguity rather than choosing arbitrarily;
+2. parse the 2017 catalog with a bounded versioned parser and identify events
+   intersecting the selected station-day windows;
+3. execute at least one complete real three-component station-day through
+   `DetectorInputPipeline`, retaining input and output hashes, grid, delay,
+   units, validity, component basis, lineage, health, and timing;
+4. run the independent Python comparison from `planning/10` and issue an honest
+   per-stream verdict.
 
-The first filesystem sink must:
-
-1. create a same-directory temporary file with create-new semantics;
-2. stream and hash bytes once;
-3. verify exact received size against the resolved manifest;
-4. record the provider ETag as an identifier but not assume it is an MD5 digest;
-5. flush and `sync_all` the temporary file;
-6. promote without replacing an existing object;
-7. sync the containing directory where the platform permits it;
-8. remove or clearly quarantine an incomplete temporary file after ordinary
-   failures;
-9. preserve an explicit Windows directory-durability limitation rather than
-   claiming identical power-loss semantics on all filesystems.
-
-### 5.3 First execution scope
-
-After local gates pass, execute **one object only** before building the complete
-15-object smoke downloader:
-
-- consume the resolved smoke manifest, not a hand-written URL;
-- select one exact continuous-waveform object;
-- issue one anonymous direct HTTPS GET;
-- require HTTP 200 and no forbidden response properties;
-- require received size to equal the manifest's measured size;
-- persist exact source key, size, ETag, SHA-256, TLS evidence, timing, terms ID,
-  evidence population, and private storage namespace;
-- run bounded miniSEED admission on the completed file;
-- do not yet run the full `DetectorInputPipeline` or claim representative-record
-  review completion.
-
-A separate local TLS test must cover a multi-read body, sink failure after partial
-write, truncation, overrun, exact-size success, and no-clobber promotion. The
-existing live listing observation is not a substitute for this test.
-
-### 5.4 Exit condition
-
-This slice is complete only when:
-
-- `cargo fmt --all` and `cargo xtask ci` pass;
-- the streaming path and failure cases pass on a Rust-capable machine;
-- one bounded live continuous-waveform object is retrieved under the smoke
-  manifest and admitted as miniSEED;
-- the downloaded payload remains private and outside Git;
-- the report says exactly what was and was not established;
-- no full-corpus, DSP, detector, or warning claim is made.
-
-Then proceed to the complete 2-station × 2-day smoke acquisition, StationXML
-admission and epoch joins, catalog parsing, and product-pipeline review.
+`CI.GSC` 2017-011 is the better first candidate for step 3: all three components
+report exactly complete coverage on that day, so a first product-path execution
+is not simultaneously exercising the 400–500 s `PASC` outages.
 
 ## 6. Current risks and blocks
 

@@ -1,0 +1,166 @@
+# Real-record acquisition and the first DSP Gate A defect
+
+Date: 2026-08-17
+Evidence class: 6 — direct observation of retrieved archive payloads and
+locally validated implementation
+Authorization: ADR-0031 standing authorization for the smoke corpus.
+
+Purpose: record the campaign step from bounded metadata access to a private
+real-record corpus, the first execution of real SCEDC bytes through the
+production admission path, and the defect that execution exposed.
+
+## 1. What was implemented
+
+Public code, merged to `main`:
+
+| Commit | Content |
+|---|---|
+| `c8ff423` | Streaming object acquisition, durable sink, acquisition executor, record inventory |
+| `2330f59` | Sub-sample continuity tolerance |
+
+The buffered HTTPS API was correct for listing metadata and wrong for archive
+objects; raising `maximum_body_bytes` to fit a channel-day would have buffered
+the payload in memory, 720 times over at Gate A scale. `execute_streaming` hands
+decoded body bytes to a caller-owned sink while hashing and counting them. Both
+APIs now share one body reader, so framing, bounds, and truncation handling
+exist once rather than in two copies.
+
+Three properties are worth preserving:
+
+- the sink receives only decoded bytes, never header, chunk-size, CRLF, or
+  trailer bytes;
+- the sink is never told the transfer finished — the caller decides that from
+  the returned result, which makes promoting a truncated transfer structurally
+  impossible rather than merely avoided;
+- chunked bodies are now read in bounded pieces. The previous reader resized a
+  buffer to each declared chunk size, so a declared size forced an allocation of
+  its own size.
+
+`ImmutableObjectWriter` extends the existing capture durability contract rather
+than introducing a second persistence framework.
+
+## 2. Acquisition results
+
+The complete accepted smoke plan was retrieved: `CI.GSC` and `CI.PASC.00`, two
+UTC days, 12 continuous channel-day objects, 2 StationXML objects, 1 annual
+catalog.
+
+| Measure | Value |
+|---|---|
+| Objects requested | 15 |
+| Retrieved | 14 |
+| Already present and re-verified | 1 |
+| Failed / skipped | 0 / 0 |
+| Bytes on disk | **138,178,793** |
+| Manifest measured total | 138,178,793 — exact match |
+| HTTP object requests | 14 |
+| Stop conditions | none |
+
+Every identity came from the resolved manifest; none was constructed by hand.
+An independent `sha256sum` of the first object matched the digest computed
+during streaming. A second acquisition run reported `already_present` with
+**zero HTTP requests**, rehashing from disk to the same value, which is the
+required verify-rather-than-refetch behaviour.
+
+Payloads live outside the repository and are not redistributable. Nothing raw
+entered Git.
+
+## 3. Admission results — a clean positive
+
+Every waveform object was walked record by record through the production
+`admit_miniseed` path.
+
+**230,417 records admitted. Zero rejections.**
+
+| Property | Observed |
+|---|---|
+| Channels | `CI.GSC..HN[ZNE]`, `CI.PASC.00.HH[ZNE]` |
+| Sample rate | 100 Hz, uniform |
+| Encoding | Steim2, big-endian, miniSEED v2 |
+| Samples | 103,534,069 |
+
+This is a real result in the production path's favour. It is also the limit of
+what it establishes: record admission and identity, not metadata joins, DSP
+correctness, or detector accuracy.
+
+`admit_miniseed` requires a slice holding exactly one record and rejects
+trailing bytes, so walking a day file required a new `declared_record_length`
+that reads only the header fields carrying the length.
+
+## 4. Finding — exact-equality continuity fails on real records
+
+`compare_sample_times` required exact nanosecond equality to call two records
+contiguous. miniSEED 2 stores the start-time fraction in units of 100
+microseconds, so consecutive record start times are quantized: a run of exactly
+contiguous records still reports alternating sub-microsecond gaps and overlaps.
+Each one pushed a `PassbandResetReason`, resetting the causal filter.
+
+| Measure | Value |
+|---|---|
+| Apparent discontinuities, whole corpus | **50,629** |
+| ...on channel-days with exactly complete coverage | **24,182** |
+| Mean artifact | 1,443 ns = **0.014% of one 10 ms sample** |
+| Implied reset interval | one per **29 s** of continuous recording |
+| Day invalidated at 1 s / 2 s / 5 s warmup | 3.4% / 6.8% / 17% |
+
+All six channel-days on 2017-011 report coverage of exactly `1.000000` — zero
+missing samples — and still produce 24,182 discontinuities between them.
+
+Genuine outages in the same corpus:
+
+| Channel | Day | Largest real gap |
+|---|---|---|
+| `CI.GSC..HNZ` | 2017-010 | 1.79 s |
+| `CI.GSC..HNE` | 2017-010 | 2.30 s |
+| `CI.GSC..HNN` | 2017-010 | 3.05 s |
+| `CI.PASC.00.HHN` | 2017-010 | 404.29 s |
+| `CI.PASC.00.HHZ` | 2017-010 | 446.06 s |
+| `CI.PASC.00.HHE` | 2017-010 | 502.00 s |
+
+Real outages are four to eight orders of magnitude above the artifact scale, so
+the two separate cleanly.
+
+**Fix:** records are contiguous when their timing differs by at most half a
+sample interval — the point at which samples would land on a different position
+of the sample grid. The tolerance follows the sample rate rather than being a
+fixed constant.
+
+**Why the synthetic suite could not find it.** Every synthetic gap and overlap
+was at least one whole sample. The failure exists only in the sub-sample regime
+that real quantized timestamps occupy. All 504 pre-existing tests still pass
+after the fix, which is itself the evidence that the tolerance does not weaken
+any property already established — it reclassifies only deltas no existing test
+asserted on.
+
+This is the first defect found by the representative-real-record requirement,
+and it is the reason that requirement exists.
+
+## 5. Second observation — station record geometry differs sharply
+
+`PASC` produces roughly twice the records of `GSC` for the same 8,640,000
+samples per channel-day: ~25,000 records of ~336 samples against ~12,700 of
+~685. Record length is a station/datalogger property, not a corpus constant.
+
+The consequence is that per-record overheads — continuity evaluation, component
+assembly bookkeeping, health observation — scale with the station's packetization
+rather than with its data volume. Any latency budget derived from one station
+will misestimate another by about a factor of two.
+
+## 6. What remains unverified
+
+No StationXML epoch join, no catalog parse, no `DetectorInputPipeline`
+execution on real records, and no independent DSP comparison have been performed.
+DSP Gate A remains **open**. Detector, picker, associator, magnitude, intensity,
+alert policy, and UI remain absent. Software complete is **false**, operationally
+qualified is **false**, warning capability is **absent**.
+
+Hosted GitHub Actions still cannot start jobs, so all evidence here is local and
+Windows-only, not hosted cross-platform evidence.
+
+## 7. Caveats
+
+The corpus is two stations and two UTC days in 2017. The continuity artifact was
+measured on 100 Hz Steim2 miniSEED 2 records from one network; the tolerance is
+derived from sample rate and should hold generally, but has been observed only
+on this material. The 502 s, 446 s, and 404 s `PASC` outages on 2017-010 are
+recorded as observed and have not been checked against an operator log.
