@@ -7,8 +7,8 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `main`: `2330f59`
-  (`Treat sub-sample timing quantization as contiguous`).
+- Observed public-code `main`: `24c7fc9`
+  (`Admit StationXML 1.1 and add real metadata epoch resolution`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Observed internal-record `main` before this update: `a43f6180aebd247e480d4d032e72fdfa5f9c10e5`
   (`Record merged HTTPS phase and next acquisition slice`).
@@ -133,11 +133,18 @@ Established so far:
 The corpus lives outside the repository at a private path and is not
 redistributable.
 
+**Blocked:** real StationXML cannot be admitted. The pinned `stationxml-rs`
+0.2.4 rejects SCEDC documents with `duplicate field Type`; FDSN allows
+`Channel/Type` unbounded and SCEDC uses it (1,743 elements across 580 channels
+in `CI_GSC.xml`). 0.2.4 is the latest published version. This needs a
+maintainer decision on dependency posture: fork, vendor a patch, or replace the
+decoder. Until then there is no metadata epoch join, no real
+`DetectorInputPipeline` execution, and no Gate A verdict.
+
 Remaining before a Gate A verdict:
 
-1. admit both StationXML objects through the production path and verify that
-   every selected waveform record has exactly one applicable metadata epoch;
-   reject ambiguity rather than choosing arbitrarily;
+1. resolve the StationXML decoder blocker, then verify that every selected
+   waveform record has exactly one applicable metadata epoch;
 2. parse the 2017 catalog with a bounded versioned parser and identify events
    intersecting the selected station-day windows;
 3. execute at least one complete real three-component station-day through

@@ -146,7 +146,47 @@ assembly bookkeeping, health observation — scale with the station's packetizat
 rather than with its data volume. Any latency budget derived from one station
 will misestimate another by about a factor of two.
 
-## 6. What remains unverified
+## 6. Metadata admission — two further defects, one of them blocking
+
+Running the acquired StationXML through the production path found two more
+problems, in sequence.
+
+**Defect 2 — the admitted schema version was too narrow.** `validate_root`
+required `schemaVersion` to be exactly `1.2`. Every SCEDC
+`FDSNstationXML/CI` document declares **`1.1`**. 1.2 is the current FDSN
+schema; 1.1 is what operators publish. Admitting only 1.2 rejected the
+metadata for every station in the corpus, so the entire metadata path was
+untested against real data because it failed at the first check. Both versions
+are now admitted and the snapshot records the version observed rather than a
+constant. Fixed at `24c7fc9`.
+
+**Blocker — the pinned decoder cannot read real SCEDC StationXML.** With the
+version check passed, admission fails inside the reviewed decoder:
+
+```text
+reviewed StationXML decoder rejected the preflighted snapshot:
+XML parsing error: duplicate field `Type`
+```
+
+FDSN StationXML defines `Channel/Type` with `maxOccurs="unbounded"`, and SCEDC
+uses it — `<Type>CONTINUOUS</Type><Type>HEALTH</Type>`. `CI_GSC.xml` contains
+**1,743 `Type` elements across 580 channels**, so this is the norm rather than
+an edge case. The pinned `stationxml-rs` `=0.2.4` models `Type` as a single
+field, and 0.2.4 is the latest published version.
+
+This was not worked around. Pre-processing the document would mutate the bytes
+the snapshot hashes, defeating the provenance the admission path exists to
+establish.
+
+**Exact input required from the maintainer:** a decision on dependency posture —
+fork `stationxml-rs`, vendor a patched copy, or replace the decoder. Until one
+is chosen, no real metadata epoch join is possible, and therefore no
+`DetectorInputPipeline` execution on real records and no Gate A verdict.
+
+Parallel work that remains unblocked: the annual catalog parse, which needs no
+StationXML.
+
+## 7. What remains unverified
 
 No StationXML epoch join, no catalog parse, no `DetectorInputPipeline`
 execution on real records, and no independent DSP comparison have been performed.
@@ -157,7 +197,7 @@ qualified is **false**, warning capability is **absent**.
 Hosted GitHub Actions still cannot start jobs, so all evidence here is local and
 Windows-only, not hosted cross-platform evidence.
 
-## 7. Caveats
+## 8. Caveats
 
 The corpus is two stations and two UTC days in 2017. The continuity artifact was
 measured on 100 Hz Steim2 miniSEED 2 records from one network; the tolerance is
