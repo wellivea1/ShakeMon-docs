@@ -7,7 +7,7 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `main`: `ba7dbbe`
+- Observed public-code `main`: `f7cb5ad`
   (`Add bounded SCEDC catalog parsing and station-window screening`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Observed internal-record `main` before this update: `a43f6180aebd247e480d4d032e72fdfa5f9c10e5`

@@ -215,7 +215,7 @@ result would be uninterpretable.
 **Consequence for planning.** The Gate A pilot corpus must be selected against
 the catalog for event content, not only for metadata completeness and coverage
 as `planning/09` currently frames it. The `catalog` screening command added at
-`ba7dbbe` is the tool for that selection and should be run before the pilot
+`f7cb5ad` is the tool for that selection and should be run before the pilot
 station-days are fixed.
 
 Arrival times in that screen are constant-velocity plausibility bounds, not
