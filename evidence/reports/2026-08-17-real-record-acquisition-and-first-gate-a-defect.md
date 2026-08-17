@@ -186,7 +186,43 @@ is chosen, no real metadata epoch join is possible, and therefore no
 Parallel work that remains unblocked: the annual catalog parse, which needs no
 StationXML.
 
-## 7. What remains unverified
+## 7. Catalog screening — the corpus has no detection target
+
+The annual catalog path needs no StationXML, so it was completed while the
+decoder blocker stands. `2017.catalog` parsed to **16,344 events with zero
+rejections**.
+
+Screened against the smoke window 2017-01-10 to 2017-01-12, within 200 km of
+`CI.GSC` and `CI.PASC`:
+
+| Measure | Value |
+|---|---|
+| Events with origin in window | 69 |
+| Events with a plausible arrival at a corpus station | 57 |
+| **Largest magnitude** | **M1.92** |
+| **Nearest epicentre** | **68 km** |
+
+**The smoke corpus contains no usable detection target.** M1.92 at 127 km is
+not a signal a station-level detector should be expected to find, and nothing
+larger or nearer occurs in the window.
+
+This does not invalidate the corpus. It was selected for DSP validation and is
+doing that job, having already exposed two real defects. But it means Phase F
+cannot use it: a detector benchmark on this material would report near-zero
+recall for reasons of corpus selection rather than detector quality, and the
+result would be uninterpretable.
+
+**Consequence for planning.** The Gate A pilot corpus must be selected against
+the catalog for event content, not only for metadata completeness and coverage
+as `planning/09` currently frames it. The `catalog` screening command added at
+`ba7dbbe` is the tool for that selection and should be run before the pilot
+station-days are fixed.
+
+Arrival times in that screen are constant-velocity plausibility bounds, not
+picks, and the catalog is incomplete below its completeness magnitude. A
+catalog-unmatched interval in this corpus is not established as noise.
+
+## 8. What remains unverified
 
 No StationXML epoch join, no catalog parse, no `DetectorInputPipeline`
 execution on real records, and no independent DSP comparison have been performed.
@@ -197,7 +233,7 @@ qualified is **false**, warning capability is **absent**.
 Hosted GitHub Actions still cannot start jobs, so all evidence here is local and
 Windows-only, not hosted cross-platform evidence.
 
-## 8. Caveats
+## 9. Caveats
 
 The corpus is two stations and two UTC days in 2017. The continuity artifact was
 measured on 100 Hz Steim2 miniSEED 2 records from one network; the tolerance is

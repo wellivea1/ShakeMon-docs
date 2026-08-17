@@ -7,8 +7,8 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Observed public-code `main`: `24c7fc9`
-  (`Admit StationXML 1.1 and add real metadata epoch resolution`).
+- Observed public-code `main`: `ba7dbbe`
+  (`Add bounded SCEDC catalog parsing and station-window screening`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Observed internal-record `main` before this update: `a43f6180aebd247e480d4d032e72fdfa5f9c10e5`
   (`Record merged HTTPS phase and next acquisition slice`).
@@ -145,8 +145,10 @@ Remaining before a Gate A verdict:
 
 1. resolve the StationXML decoder blocker, then verify that every selected
    waveform record has exactly one applicable metadata epoch;
-2. parse the 2017 catalog with a bounded versioned parser and identify events
-   intersecting the selected station-day windows;
+2. *(done)* the 2017 catalog is parsed and screened. It shows the smoke corpus
+   has **no usable detection target**: largest M1.92, nearest 68 km. Phase F
+   must select pilot station-days against the catalog for event content, not
+   only for coverage;
 3. execute at least one complete real three-component station-day through
    `DetectorInputPipeline`, retaining input and output hashes, grid, delay,
    units, validity, component basis, lineage, health, and timing;
