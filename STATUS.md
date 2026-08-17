@@ -136,9 +136,16 @@ redistributable.
 **Blocked:** real StationXML cannot be admitted. The pinned `stationxml-rs`
 0.2.4 rejects SCEDC documents with `duplicate field Type`; FDSN allows
 `Channel/Type` unbounded and SCEDC uses it (1,743 elements across 580 channels
-in `CI_GSC.xml`). 0.2.4 is the latest published version. This needs a
-maintainer decision on dependency posture: fork, vendor a patch, or replace the
-decoder. Until then there is no metadata epoch join, no real
+in `CI_GSC.xml`). 0.2.4 is the latest published version.
+
+This is a difficult bug, not an external blocker, and needs no maintainer
+input. The next action is to replace the `stationxml-rs` decode with a bounded
+in-tree reader over `quick-xml`, which is already pinned and already used for
+the document preflight. The retained field set is narrow — channel epochs,
+response stages, units, sensitivity, orientation, sample rate, epoch bounds — so
+this does not mean reimplementing StationXML.
+
+Until that lands there is no metadata epoch join, no real
 `DetectorInputPipeline` execution, and no Gate A verdict.
 
 Remaining before a Gate A verdict:

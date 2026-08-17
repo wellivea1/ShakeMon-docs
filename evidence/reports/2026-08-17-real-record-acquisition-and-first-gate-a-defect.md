@@ -178,13 +178,26 @@ This was not worked around. Pre-processing the document would mutate the bytes
 the snapshot hashes, defeating the provenance the admission path exists to
 establish.
 
-**Exact input required from the maintainer:** a decision on dependency posture —
-fork `stationxml-rs`, vendor a patched copy, or replace the decoder. Until one
-is chosen, no real metadata epoch join is possible, and therefore no
-`DetectorInputPipeline` execution on real records and no Gate A verdict.
+**Classification: a difficult bug, not an external blocker.** An earlier
+revision of this report called it externally blocked and asked the maintainer
+for a dependency decision. That was wrong. The campaign rules list genuine
+external blockers as credentials, provider prohibitions, hardware, legal
+decisions, unavailable labels, and account limits, and state that a difficult
+bug is not a valid stopping reason. Dependency evaluation is ordinary in-scope
+work. No maintainer input is required.
 
-Parallel work that remains unblocked: the annual catalog parse, which needs no
-StationXML.
+**The correct next action** is to remove the dependency on `stationxml-rs` for
+decoding. The project already preflights the whole document with `quick-xml`, a
+pinned dependency, and retains only a narrow field set: channel epochs, response
+stages, units, sensitivity, orientation, sample rate, and epoch bounds. A
+bounded in-tree reader over `quick-xml` covers that set without adding a
+framework for a narrow function, which is what the dependency guidance asks
+for.
+
+Rejected alternative: normalizing the document before handing it to the third
+party. The snapshot would still hash the original bytes, so provenance would
+survive, but the decoder would then be reading something the archive never
+published, and the next schema variation would fail the same way.
 
 ## 7. Catalog screening — the corpus has no detection target
 
