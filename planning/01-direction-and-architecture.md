@@ -19,7 +19,7 @@ Build a clean-room system with these default choices:
 - **Initial deployment shape:** a modular monolith for the scientific critical path, plus narrowly scoped sidecars where isolation is intrinsically useful, such as raw-feed capture and external distribution.
 - **Research, training, and offline evaluation:** Python.
 - **Production model execution:** a versioned inference interface; ONNX Runtime is the first candidate, not an irrevocable dependency. TensorRT or another provider enters only through a benchmarked ADR.
-- **Desktop application:** an independent Rust background alert service with a lightweight interface; Tauri 2 with TypeScript/Svelte is the provisional UI choice.
+- **Desktop application:** an independent Rust background alert service with a Rust-native console UI (egui/eframe per ADR-0032; design authority `planning/14`). The earlier Tauri 2 + TypeScript/Svelte provisional choice is superseded.
 - **Evidence storage:** append-only transport capture plus a canonical decision ledger that references raw segments by hash and offset.
 - **Scientific design:** independently scoreable point-source, direct observed-motion, finite-source, and geodetic tracks.
 - **External interoperability:** SeedLink, miniSEED, StationXML, FDSN source identifiers, Earthworm where needed, QuakeML/QuakeML-RT adapters, CAP, MQTT, webhooks, and a future licensed-authority adapter where legally available.
@@ -336,7 +336,7 @@ Rust background service
 ├─ automation interface, disabled by default
 └─ UI IPC
 
-Tauri desktop UI
+Native desktop console (ADR-0032)
 ├─ alert overlay
 ├─ map and wavefront rendering
 ├─ uncertainty and disagreement display

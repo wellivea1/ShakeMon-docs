@@ -54,6 +54,7 @@ that owner rather than restating detailed rules.
 | `11-regional-statistical-power-and-latency-budget.md` | protected-comparison power, unmatched-exposure review, regional claim roles, and observation/latency budget |
 | `12-live-wavefront-intensity-visualization-contract.md` | rupture, arrival-field, ground-motion, intensity-grid, uncertainty, revision, and live-map semantics |
 | `13-reference-models-and-test-vectors.md` | offline reference implementations, fault injection, cross-language vectors, and synthetic visualization fixtures |
+| `14-native-console-ui-design-specification.md` | native console layout, color tokens, wavefront/intensity rendering rules, interaction, accessibility, performance budgets, and reporting/export design (stack: ADR-0032) |
 
 Do not redefine metric equations from document 02 in documents 08–13. Do not
 put model-selection policy in the corpus document. Do not put dataset acquisition
