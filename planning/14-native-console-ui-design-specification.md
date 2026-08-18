@@ -1,6 +1,7 @@
 # Native Console UI Design Specification and UX Guidelines
 
-_Last reviewed: 2026-08-18. Owning stack decision: ADR-0032._
+_Last reviewed: 2026-08-18. Owning stack decision: ADR-0032. Corrected twice by
+running the console on a display; see §14.1 for what that found._
 
 ## 1. Purpose and authority
 
@@ -50,26 +51,47 @@ everywhere.
 ### 3.1 Regions
 
 ```text
-┌──────────────────────────────────────────────────────────────┐
-│ disclaimer strip (22 px, always visible, non-interactive)    │
-├──────────────────────────────────────────────────────────────┤
-│ app bar (36 px): event id · clock readouts · global status   │
-├────────────┬────────────────────────────────┬────────────────┤
-│ status     │                                │ inspector      │
-│ rail       │            map                 │ (336 px,       │
-│ (264 px,   │        (fills remainder,       │  min 280,      │
-│  min 220,  │         min 640×480)           │  collapsible)  │
-│  collapses │                                │                │
-│  to 44 px  │  [layer toolbar]   [legend]    │                │
-│  icon rail)│                                │                │
-├────────────┴────────────────────────────────┴────────────────┤
-│ timeline / transport bar (96 px)                             │
-└──────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│ disclaimer strip (22 px, always visible, non-interactive)        │
+├──────────────────────────────────────────────────────────────────┤
+│ app bar (36 px): identity · clock · status chips · Keys          │
+├────┬───────────┬──────────────────────────┬──────────────────────┤
+│ nav│ status    │                          │ Layers │ Legend      │
+│rail│ rail      │       body view          │ (tab pane, 320 px    │
+│(62 │ (264 px,  │  (fills remainder,       │  default, draggable) │
+│ px)│  min 220) │   min 640×480)           ├──────────────────────┤
+│    │           │                          │ inspector            │
+│Map │           │  Map: identity chip,     │ (336 px, min 280)    │
+│Prod│           │  graticule labels,       │                      │
+│Stns│           │  scale bar, watermark    │ target · arrivals ·  │
+│Line│           │                          │ products · station · │
+│    │           │                          │ provenance           │
+├────┴───────────┴──────────────────────────┴──────────────────────┤
+│ timeline / transport bar (96 px)                                 │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
-Decision banners (§8.4) insert between app bar and the three-column region
-when active; they push content down once and reserve one row — they do not
-overlay the map and are never modal.
+**Navigation rail** (62 px, far left): the body region's destinations —
+**Map** (the replay), **Products** (whole surfaces compared across product
+kinds), **Stations** (every observation as a table), **Lineage** (product
+identities, models, revisions, and what the run is not). Glyphs are *drawn as
+geometry*, not typed: the bundled faces are text faces, and a glyph that
+renders as a replacement box on one machine is worse than no glyph at all. The
+active destination carries both a `surface-2` fill and a 2 px `accent` left
+bar, so it is legible without relying on the fill difference alone.
+
+Only destinations that exist are listed. Each of the four is built from the
+bundled products; none is a placeholder.
+
+**The right column is split, and the divider is draggable.** Layer control and
+legend share a tab pane on top; the inspector holds the remainder and stays
+visible while the reader changes layers — behind a tab, hovering the map would
+show nothing. Neither list fits one fixed height (the layer control is nine
+rows, the full legend is longer), so the reader sizes the split.
+
+Decision banners (§8.4) insert between app bar and the body region when
+active; they push content down once and reserve one row — they do not overlay
+the map and are never modal.
 
 ### 3.2 Separation system (the fix for "no visual separation")
 
@@ -117,6 +139,24 @@ Bundled faces (OFL-1.1, license texts shipped):
 - **JetBrains Mono** — every numeric readout, identifier, hash, coordinate,
   and table column of numbers. Tabular figures are mandatory; numeric columns
   are right-aligned.
+
+**Neither face is an icon font, and the console owns no third.** A caption
+reaching for a pictographic codepoint renders as a replacement box: the
+transport bar shipped `U+23EE`/`U+23ED` for its jump controls and displayed
+`? Reset` and `? End`. Any glyph the interface prints must resolve in one of
+the two bundled faces.
+
+This is enforced rather than remembered. `glyphs::tests` scans the console
+crate's own source for every non-ASCII character *and* every `\u{…}` escape in
+it, adds the strings other crates generate (the disclaimer, the keymap, layer
+labels, a fully generated legend), and resolves each against the embedded font
+files. Where a mark is wanted and no face has one, the mark is drawn as
+geometry (§3.1's rail glyphs, §6.3's station notch).
+
+**No value may overflow its column.** A value wider than its reserved width
+truncates with its full text on hover; it does not push the row wider, because
+it cannot — it draws over the label beside it, which is how
+`synthetic_reference_attenuation_v1` came to sit on top of the word "Model".
 
 Scale (px): 11 section-label caps · 12 dense body · 13 body · 15 subtitle ·
 18 panel title · 22 hero numeric (clock, magnitude). Line height 1.4.
@@ -187,20 +227,68 @@ Each hue has exactly one meaning on the map:
 | Hue | Hex | Meaning | Nothing else may use it on the map |
 | --- | --- | --- | --- |
 | Cyan | `#41C6F2` | P phase (front, band, labels) | ✔ |
-| Amber | `#FFB454` | S phase | ✔ |
+| Violet | `#B287FF` | S phase | ✔ |
 | Red | `#F0454F` | rupture (fault patches) | ✔ |
 | White | `#FFFFFF` | hypocenter marker; pin brackets | ✔ |
 | Inferno ramp | §5.4 | field magnitude only | ✔ |
 
-The chrome `warn` amber and the S-phase amber are different tokens on
-different planes; the rule that keeps them unambiguous is planar: semantic
-colors never paint the map, phase colors never appear in chrome.
+**The ramp is in the budget.** The budget originally listed only the four mark
+hues, and the ramp was treated as a separate plane. It is not: it covers most
+of the map, and a mark the same color as the surface beneath it identifies
+nothing. Measured against the ramp:
+
+| Hue | Closest ramp ΔE | At t |
+| --- | --- | --- |
+| Cyan (P) | 77.1 | 0.05 |
+| Violet (S) | 46.9 | — |
+| Red (rupture) | 13.0 | 0.60 |
+| White (marker) | 63.2 | 0.90 |
+
+Two floors, because two classes of mark are at stake:
+
+- **Stroked marks** (fronts, marker, pin) must clear the ramp *and* the
+  stepped MMI classes by **≥ 25 ΔE**. A stroke is 2 px wide and its identity
+  *is* its color.
+- **Cased area marks** (rupture patches) must clear by **≥ 10 ΔE**. Such a
+  mark carries a dark boundary on every side and is placed by geometry the
+  ramp never produces, so geometry carries its identity and color need only
+  avoid being the same.
+
+Enforced by `tokens::tests::budgeted_hues_clear_the_field_ramp` and
+`…_clear_the_intensity_classes`.
+
+**S was amber, and that was a defect.** `#FFB454` measured **3.05 ΔE** from
+the ramp at t = 0.88 — below any noticeable difference. An S front crossing a
+strongly shaken region kept its dash but ceased to be identifiable as a color,
+and the casing was the only thing keeping it visible at all. Violet replaces
+it. The choice is structural rather than a fresh coincidence: the ramp is a
+*warm* monotonic-L* family by construction (§5.4), so a cool hue cannot
+collide with it at any future anchor adjustment. Violet also sits on the
+blue-violet axis, which protanopia and deuteranopia preserve.
+
+Red for rupture remains at 13.0 ΔE, inside the area floor and outside the
+stroke floor. This is a deliberate, stated position: a rupture patch's fill
+can approach the field color beneath it, and its legibility rests on its
+casing and on being small squares on a fault trace rather than on hue.
+
+The chrome `warn` amber and the map hues are different tokens on different
+planes; the rule that keeps them unambiguous is planar: semantic colors never
+paint the map, phase colors never appear in chrome.
 
 **Casing invariant.** Every phase-front stroke is drawn in two passes: a 4 px
 `canvas` under-stroke beneath a 2 px hue stroke. This guarantees local edge
-contrast against *any* field color beneath, which is what licenses the ramp
-and the S amber to coexist. Front legibility must never depend on what the
-field happens to be.
+contrast against *any* field color beneath. Front legibility must never depend
+on what the field happens to be.
+
+**Casing is drawn per layer, not per mark.** All casings for a layer are
+emitted before any of that layer's colored strokes. Interleaving them —
+casing, stroke, casing, stroke — lets one mark's 4 px under-stroke overdraw its
+neighbour's 2 px color wherever the two meet, and marching-squares segments
+meet at every cell edge. That defect made the *solid* P front render broken,
+which silently removed the solid-versus-dashed discriminator §6.1 depends on;
+it also made rupture patches on a dipping fault erase each other so that no
+rupture appeared painted at all in the first second. Both are guarded by tests
+that assert the block order and by raster measurements of run length.
 
 ### 5.4 Field magnitude ramp (continuous, physical measures)
 
@@ -324,27 +412,76 @@ default, and is labeled *cosmetic* — planning/12 §9.3.
   directly. If the dominant surface is a different measure, fills fall back to
   `surface-3` and the value renders as text — cross-measure false comparison
   is structurally prevented.
-- Ring encodes health: 2 px `text-primary` = reporting · hollow
-  `text-tertiary` = stale/silent (+ age text) · `fail` red + notch = clipped.
+- Ring encodes health, and health is a property of the *record*, not of the
+  ground — which is why it is carried by the ring and never by the fill:
+  2 px `text-primary` = reporting · hollow (canvas fill) `text-tertiary` =
+  stale/silent · `text-primary` **+ notch** = clipped. A stale marker withholds
+  its fill entirely rather than offering a colour to be read off the scale.
+- **Clipped is geometry, not a hue.** This section previously specified a
+  `fail`-red ring. `status::fail` (`#EF6270`) sits a few ΔE from
+  `map::rupture` (`#F0454F`), so a red ring on the data plane would have been
+  confusable with rupture and would have broken §5.3's one-hue-one-meaning
+  rule. A gap in the ring is unambiguous and costs no hue at all.
 - Labels: 10 px mono, right-offset 9 px, collision-culled by priority
   (pinned > clipped > highest value > rest).
 - Station symbols always render above modeled fields (planning/12 §9.1).
 
 ### 6.4 Map chrome
 
+**Projection: one scale, both axes.** The grid is fitted into the viewport at a
+single kilometres-per-pixel, and the leftover width or height is left blank.
+
+This began as an independent stretch of the degree extent onto each axis, which
+put roughly 4.6 px/km east-west against 2.6 px/km north-south on a wide window.
+Every wavefront rendered as an ellipse of about 1.8 : 1, the scale bar was true
+only horizontally, and how far away a front looked depended on which direction
+the reader happened to check. **A map with two scales has no scale.** East-west
+distance is measured along the grid's centre parallel; away from it a linear
+longitude mapping compresses under a percent over a region this size, which is
+the accepted cost of a rectilinear grid.
+
+Map furniture that marks where the data stops — corner ticks, scale bar,
+graticule labels — is placed against the *fitted content*, not the viewport
+edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
+`a_circular_wavefront_renders_circular`.
+
 - **Product identity chip** (top-right, persistent): kind + measure +
   qualification, e.g. `OBSERVATION-UPDATED · PGA · DEV-UNQUALIFIED`. The
-  dominant surface is never ambiguous.
-- **Layer toolbar** (top-left, inside map): icon+label toggle buttons —
-  P front, S front, uncertainty bands, rupture, stations, extrapolation,
-  support veil, age fade. Grouped in a `surface-2` strip.
-- **Legend** (bottom-left, collapsible, default open): ramp bar with domain
-  endpoints and units, MMI steps when MMI is dominant, hatch swatches with
-  names, phase line samples, station ring key. The legend is generated from
-  the same tokens that paint the map — it cannot drift.
-- **Scale bar + graticule** bottom-right; graticule `grid-line` at 0.5°.
-- Corner watermark `EXPERIMENTAL` 10 px `text-tertiary` — persistent even in
-  screenshots.
+  dominant surface is never ambiguous. A fixed width at the top right is kept
+  clear of graticule labels, which are skipped rather than drawn behind it.
+- **Layer control** (inspector column, `Layers` tab — *not* a toolbar inside
+  the map): one row per layer, each carrying the layer's **evidential basis**
+  as a subtitle — `Model estimated`, `Measured at stations`,
+  `Model revised by observations`, `Display aid` — plus its budgeted hue as a
+  leading mark and its shortcut key.
+
+  Moved out of the map deliberately. An in-map toolbar occludes the data it
+  controls, and has no room for the subtitle. The subtitle is the point: a
+  control reading only "P-wave field" invites the reader to treat a modelled
+  curve and a measured value as the same class of claim, and they are not. The
+  field layer reports the *dominant product's* basis rather than a fixed one,
+  so switching from a prediction to an assimilated grid changes what the
+  control says.
+- **Legend** (inspector column, `Legend` tab): generated from the same
+  constants that paint the map — ramp stops from `ramp::field_colour`, phase
+  strokes from `map::phase_colour`/`phase_dash`, hatch pitches and opacities
+  from the `map` constants, intensity steps from `ramp::mmi_legend`. It cannot
+  drift, because there is nowhere else those values are written down.
+
+  Only enabled layers contribute a section. A continuous ramp is drawn at
+  **full panel width** with its domain endpoints beneath it, not as a swatch
+  chip: at chip width its thirty-two stops were one pixel each and read as a
+  smear. Every surface names the **unpainted** state explicitly
+  (`No value — unpainted, not zero`), since that is the state a reader is
+  most likely to misread as a measurement of zero.
+- **Scale bar** bottom-right of the content, drawn cased in the scene with its
+  length label added by the windowing layer; length chosen from a round set
+  (1, 2, 5 × 10ⁿ km). Graticule `hairline` at 0.5°, drawn **over** the field
+  rather than under it — under an opaque field it was invisible, which is a
+  reference frame that references nothing.
+- Corner watermark `EXPERIMENTAL` 10 px, on a translucent `canvas` backing.
+  Bare `text-tertiary` over a hot field falls under every contrast floor in
+  §5.1, and a claim boundary that cannot be read is not a claim boundary.
 
 ## 7. Timeline and transport (bottom bar)
 
@@ -380,9 +517,22 @@ Sections, in the reading order of §2.8:
 2. **Arrivals** — P and S state lines with interval and controlling patch:
    `P in 3.2 ±0.4 s · patch p003-014` / `S arrived`.
 3. **Products table** — the pinned cell across *all* kinds: value, σln,
-   support, age, flags (columns fixed; kinds as rows; the dominant kind's row
-   subtly `selection-bg`). This is the comparison mechanism — planning/12
+   support, age, flags (kinds as rows; the dominant kind's row `selection-bg`
+   with an `on map` chip). This is the comparison mechanism — planning/12
    §9.1's persistent distinctions without dual dominant maps.
+
+   **Every kind is a row, including the kinds that produced nothing.** An
+   absent row would hide the fact that no observation-updated grid exists; the
+   empty row, reading `not produced`, is the evidence. A cell a product covers
+   but declines to report renders as `—` with the reason (`no value at this
+   cell`, `outside the model's supported region`) — never as a number. The type
+   carries no number to print: `CellValue::Withheld` has no value field, so no
+   formatting path can turn a missing cell into a zero.
+
+   Whole-surface comparison across kinds lives in the **Products** destination
+   (§3.1) rather than here. The two questions have different answers: a
+   prediction and an assimilated grid can agree at the one cell a reader
+   happens to pin while disagreeing everywhere else.
 4. **Station** (when a station is pinned) — channels, health, last values.
 5. **Provenance** — product ids, source revision chain, model id, hashes
    (truncated, expandable), qualification chip.
@@ -421,23 +571,39 @@ and the About dialog.
 Full keyboard operability. Focus ring: 2 px `accent`, 2 px offset, always
 visible on keyboard focus.
 
+The map is declared once, in `keymap::BINDINGS`. The dispatcher matches on that
+table and the F1 overlay renders the same table, so **a key that is shown works
+and a key that works is shown**. A binding the console cannot yet honour is
+absent rather than listed as inert; an overlay advertising an export that does
+not exist is the same failure as a map painting a value it does not have.
+`keymap::tests::every_action_has_a_binding` closes the loop in one direction and
+`no_action_is_bound_twice` in the other.
+
+Bound today:
+
 | Key | Action |
 | --- | --- |
 | Space | play/pause |
 | ← / → | step ±0.1 s |
 | Shift+← / → | step ±1 s |
-| Ctrl+← / → | previous / next timeline mark |
-| Home / End | start / end |
-| 1–6 | speed presets ×0.25…×8 |
-| P / S / R / U | toggle P front / S front / rupture / uncertainty |
-| G | cycle dominant product kind |
-| L | legend toggle |
-| I | inspector collapse toggle |
+| Home / End | start / end of replay |
+| P / S / R / U / O | toggle P front / S front / rupture / uncertainty / observations |
+| M | switch measure (PGA ⇄ PGV) |
+| L | switch Layers ⇄ Legend tab |
+| I | inspector show/hide |
 | Esc | clear pin |
-| F | fit map to grid |
 | F1 | shortcut overlay |
-| Ctrl+E | export event report |
-| Ctrl+D | export diagnostic bundle |
+
+Deferred until the feature exists, and therefore not shown in the overlay:
+`Ctrl+←/→` (timeline marks — the timeline has no marks yet), `1–6` (speed
+presets — playback has one speed), `G` (cycle dominant kind — one kind is
+produced), `F` (fit — the projection always fits), `Ctrl+E` / `Ctrl+D`
+(exports — §12 is not built).
+
+Layer shortcuts are declared on the layer *and* in the keymap, because the
+layer owns its key and the keymap owns the dispatch. They are checked against
+each other by `keymap::tests::layer_shortcuts_agree_with_the_keymap` rather
+than trusted to stay aligned.
 
 Mouse: hover=transient inspect, click=pin, drag=pan, wheel=zoom (map zoom is
 display-only; cell geometry is authoritative), double-click=fit.
@@ -536,6 +702,41 @@ All of these are gates, not intentions:
    of a negative countdown and the `—`/state rendering of unavailable.
 5. **§21 early-viewer acceptance** (campaign prompt) demonstrated on the
    native console, at which point `apps/eew-viewer` is deleted (ADR-0032).
+
+### 14.1 What running it on a display has found
+
+Two passes so far. Both found defects that the unit suite had passed, which is
+why step 0 exists.
+
+**First pass** (704 tests green): no wgpu backend declared, so the console did
+not start; `default_fonts` off with no replacement, so every label rendered
+blank; hatch pitches taken from this document filled their cells instead of
+qualifying them; arrival fronts drew as disconnected stubs because the
+isochrone joined cell centres rather than interpolating along edges.
+
+**Second pass** (this one, 160 tests green in `eew-viz` before it began):
+
+| Found by looking | Class |
+| --- | --- |
+| Wavefronts rendered as 1.8 : 1 ellipses; the scale bar was true in one direction only | projection had two scales (§6.4) |
+| The *solid* P front rendered broken, removing the solid-vs-dashed discriminator | casing interleaved per mark (§5.3) |
+| The S dash vanished at small scale | dash phase reset at every isochrone segment (§6.4) |
+| No rupture appeared painted in the first second | overlapping patches' casings erased each other (§5.3) |
+| The S front was indistinguishable from the field it crossed | S amber measured 3.05 ΔE from the ramp (§5.3) |
+| Stations were unreadable dark rings | the §6.3 health ring was never implemented |
+| `? Reset` and `? End` in the transport bar | glyphs absent from both bundled faces (§4) |
+| A model identifier drawn on top of its own label | no truncation in the value column (§4) |
+| The graticule was invisible | drawn under an opaque field (§6.4) |
+| The scale bar ran through the watermark | both placed bottom-left (§6.4) |
+| A regular lattice of unpainted squares reading as a rendering fault | coverage gap modelled with `index % 5` rather than as a region |
+| A 32-stop ramp legend one pixel per stop | ramp drawn at swatch width (§6.4) |
+| Product cards' rows flowing sideways | child ui inherited the parent's horizontal layout |
+
+Every one is now covered by a test that fails against the defect. Where a test
+existed and passed anyway, the test was rewritten rather than left: the
+grayscale-distinctness test compared total painted pixels, which stayed valid
+while the front was visibly broken because casing pixels count as painted, and
+now measures the run-length structure a reader without colour actually uses.
 
 ## 15. Explicitly deferred
 

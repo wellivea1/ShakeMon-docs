@@ -7,10 +7,10 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `fbb300e` (`Add golden frames rendered from the frozen
-  reference vector`).
+- Public `main`: `7b56aa2` (`Add the inspector, layer control, and generated
+  legend; fix the projection`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **713 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **767 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -44,7 +44,7 @@ is now specified (planning/14 §12) rather than implicit.
 | Detection / picking | Absent | Lane F not started |
 | Association / location / magnitude | Absent | Lane F not started |
 | GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
-| Visualization | Native console runs and is gated | PRs #27-#32: license gate, `eew-viz` laws, scene and rasterizer, map renderer, egui painter, operable transport, and nine golden frames from the frozen vector. Verified on a real 1920x1080 display |
+| Visualization | Native console runs, is inspectable, and is gated | PRs #27-#33: license gate, `eew-viz` laws, scene and rasterizer, map renderer, egui painter, operable transport, nine golden frames, and now the inspector / layer control / generated legend / keyboard map. Projection corrected to one scale (ADR-0033). Verified twice on a real 1920x1080 display; see planning/14 §14.1 for the thirteen defects that found |
 | Reporting | Absent (newly first-class) | planning/14 §12 |
 | Service / IPC / packaging | Absent | Lane H not started |
 
@@ -68,23 +68,23 @@ re-earned on the native console.
 
 ## 5. Execution order
 
-1. **Inspector and layer controls** — the product table across all kinds, the
-   layer toolbar, and the generated legend, so provenance and the honesty
-   encodings are inspectable rather than only rendered. Exact next file:
-   `apps/eew-console/src/main.rs`; acceptance item: campaign section 21,
-   "inspect intensity-layer provenance".
-2. **Keyboard map and accessibility** — planning/14 section 9 shortcuts and
-   AccessKit coverage for the chrome, with the inspector as the textual
-   equivalent of everything the map shows.
-3. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
+1. **AccessKit coverage and the §21 acceptance pass** — the keyboard map and
+   the inspector-as-textual-equivalent are in place (PR #33), but AccessKit
+   node coverage for the chrome is not asserted, and the campaign §21
+   early-viewer checks have not been walked end to end. Then delete
+   `apps/eew-viewer`. Exact next file: `apps/eew-console/src/panels.rs`;
+   acceptance item: campaign section 21, "inspect intensity-layer provenance"
+   (now believed satisfiable — the inspector reports product id, model,
+   revision, evidence class, support and qualification per cell).
+2. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
    ETag binding (needs the bounded HTTPS parser to retain the ETag header).
    Blocks material corpus expansion.
-4. **Lane E** — real three-component intervals through the production
+3. **Lane E** — real three-component intervals through the production
    `DetectorInputPipeline`; independent DSP comparison; per-stream Gate A
    verdicts. Then the Ridgecrest block via the accepted manifest path.
-5. **Lane F** — detector / P-picker / association / point source, per the
+4. **Lane F** — detector / P-picker / association / point source, per the
    campaign prompt, feeding real products to the console.
-6. **Lane H** — background service + IPC + diagnostics + packaging (now
+5. **Lane H** — background service + IPC + diagnostics + packaging (now
    targeting the native console; unblocks the remaining §43 items).
 
 ## 6. Known gaps and risks
