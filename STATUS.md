@@ -7,10 +7,9 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `340b980` (`Add a typed scene and deterministic software
-  rasterizer`).
+- Public `main`: `04d4cfd` (`Render the bundled scenario in the console`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **685 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **704 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -44,7 +43,7 @@ is now specified (planning/14 §12) rather than implicit.
 | Detection / picking | Absent | Lane F not started |
 | Association / location / magnitude | Absent | Lane F not started |
 | GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
-| Visualization | Native foundation + rasterizer | PRs #27, #28: license gate, `eew-viz` laws, console frame, typed scene and deterministic rasterizer. Map renderer and reference frames outstanding |
+| Visualization | Native console draws the scenario | PRs #27-#30: license gate, `eew-viz` laws, scene and rasterizer, product-to-scene map renderer, egui painter backend, operable transport. Reference frames outstanding |
 | Reporting | Absent (newly first-class) | planning/14 §12 |
 | Service / IPC / packaging | Absent | Lane H not started |
 
@@ -68,31 +67,34 @@ re-earned on the native console.
 
 ## 5. Execution order
 
-1. **Map renderer** — build `Scene` values from `eew-products` types in
-   `crates/eew-viz`: field cells through the fixed-domain ramp, cased P and S
-   isochrones from arrival fields, rupture patches, station markers, and the
-   honesty overlays. The scene and rasterizer landed in PR #28, so reference
-   frames can be committed as soon as scenes exist. Exact next file:
-   `crates/eew-viz/src/map.rs`; acceptance item: campaign section 21, "map
-   distinguishes rupture, P, S, prediction, observation, update/fusion, and
-   final reference".
-2. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
+1. **Reference frames** — render the bundled scenario headlessly at the five
+   replay times from planning/14 section 14, commit the frames, and gate on
+   mean CIE76 within 1.0 and maximum per-channel delta within 3. The scene,
+   rasterizer, map renderer, and painter all landed in PRs #28 to #30, so this
+   is now assembly rather than new machinery. Exact next file:
+   `crates/eew-viz/tests/golden_frames.rs`; acceptance item: campaign section
+   21, deterministic replay of the bundled scenario.
+2. **Inspector and layer controls** — the product table across all kinds, the
+   layer toolbar, and the generated legend, so provenance and the honesty
+   encodings are inspectable rather than only rendered.
+3. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
    ETag binding (needs the bounded HTTPS parser to retain the ETag header).
    Blocks material corpus expansion.
-3. **Lane E** — real three-component intervals through the production
+4. **Lane E** — real three-component intervals through the production
    `DetectorInputPipeline`; independent DSP comparison; per-stream Gate A
    verdicts. Then the Ridgecrest block via the accepted manifest path.
-4. **Lane F** — detector / P-picker / association / point source, per the
+5. **Lane F** — detector / P-picker / association / point source, per the
    campaign prompt, feeding real products to the console.
-5. **Lane H** — background service + IPC + diagnostics + packaging (now
+6. **Lane H** — background service + IPC + diagnostics + packaging (now
    targeting the native console; unblocks the remaining §43 items).
 
 ## 6. Known gaps and risks
 
-- The console frame exists and the rasterizer can verify pixels headlessly,
-  but nothing builds a scene from products yet, so no map is rendered and no
-  reference frames are committed. The casing invariant is verified in pixels;
-  the rest of the visual contract is not yet exercised.
+- The console renders the bundled scenario, but its **on-screen appearance is
+  still unobserved** in this environment, which has no display. The scene it
+  paints carries 102 headless tests, and the painter is a mechanical
+  translation of that same scene, but no reference frame is committed yet and
+  the egui output itself has not been seen.
 - The dependency policy now admits BSL-1.0 and Zlib, and CC0-1.0 scoped to
   `hexf-parse`; `RUSTSEC-2026-0192` (`ttf-parser` unmaintained, informational)
   is ignored with a revisit trigger on every egui upgrade. Both were
