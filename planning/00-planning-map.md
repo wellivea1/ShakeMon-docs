@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-14._
+_Last reviewed: 2026-08-18._
 
 ## 1. Purpose
 
@@ -52,11 +52,15 @@ that owner rather than restating detailed rules.
 | `09-validation-datasets-and-corpus-plan.md` | data sources, corpus layers, splits, labels, rights, and reproducibility |
 | `10-independent-streaming-dsp-review-plan.md` | independent assurance of the waveform-processing path consumed by science |
 | `11-regional-statistical-power-and-latency-budget.md` | protected-comparison power, unmatched-exposure review, regional claim roles, and observation/latency budget |
+| `12-live-wavefront-intensity-visualization-contract.md` | rupture, arrival-field, ground-motion, intensity-grid, uncertainty, revision, and live-map semantics |
+| `13-reference-models-and-test-vectors.md` | offline reference implementations, fault injection, cross-language vectors, and synthetic visualization fixtures |
 
-Do not redefine metric equations from document 02 in documents 08–11. Do not
+Do not redefine metric equations from document 02 in documents 08–13. Do not
 put model-selection policy in the corpus document. Do not put dataset acquisition
 requirements in the DSP document. Do not turn document 11 into a second corpus
-plan.
+plan. Document 12 defines product and display semantics; it does not select a
+regional scientific model. Document 13 supplies reference tooling, not production
+authority.
 
 ## 4. Document classes
 
@@ -77,20 +81,24 @@ boundary.
 
 ### 4.3 Stage-specific normative planning
 
-- documents 08, 09, 10, and 11 as assigned above.
+- documents 08, 09, 10, 11, and 12 as assigned above.
 
 These are mandatory only when work touches the stated stage. Document 11 is an
-active protected-comparison contract, not historical background.
+active protected-comparison contract, not historical background. Document 12 is
+mandatory for source, wavefront, ground-motion, intensity, map, or replay-client
+work.
 
 ### 4.4 Reference and optional material
 
 - `04-technical-references.md` — curated implementation and research references.
 - `07-experimental-ideas.md` — optional challengers and later research.
+- `13-reference-models-and-test-vectors.md` — executable offline references and
+  synthetic cross-language/UI fixtures.
 - `REVIEW_NOTES.md` — historical review rationale, not a current contract.
 - `internal/user sources/` — discovery material only.
 
-A reference link is not an adopted dependency, model, coefficient, dataset, or
-license decision.
+A reference link or reference implementation is not an adopted dependency,
+model, coefficient, dataset, license, or production decision.
 
 ## 5. Minimum reading by task
 
@@ -101,8 +109,10 @@ license decision.
 | Waveform DSP or station health | document 10; relevant parts of 02; Iteration 3 in 03 |
 | Corpus acquisition or labels | document 09; rights sections of 05; document 11 only when sizing protected evidence |
 | Detection or phase picking | documents 08 and 10; relevant corpus sections in 09; protected registration in 11; metric definitions in 02 |
-| Association, location, magnitude, or ground motion | corresponding stage in 03; relevant metrics in 02; product contracts in 01 |
-| Alert policy, distribution, or client | corresponding stages in 03; lifecycle contracts in 01; claim gates in 02 |
+| Association, location, or magnitude | corresponding stage in 03; relevant metrics in 02; product contracts in 01; document 13 only for synthetic reference vectors |
+| Fault, wavefront, ground-motion, or intensity product | documents 12 and 13; corresponding stage in 03; metrics in 02; product boundaries in 01 |
+| Replay map, visualization, or desktop client | document 12; corresponding client stage in 03; lifecycle contracts in 01; claim gates in 02 |
+| Alert policy or external distribution | corresponding stages in 03; lifecycle contracts in 01; claim gates in 02 |
 | New dependency, license, provider, or public behavior | documents 05 and 06; relevant ADRs and provenance records |
 | Experimental challenger | relevant production contract plus 07; one experiment registration, not a new planning hierarchy |
 
@@ -142,13 +152,17 @@ A gate controls when evidence may be used or a candidate may be promoted. It
 should not unnecessarily prohibit implementation that cannot contaminate the
 protected result.
 
-For the transition into detection:
+For the transition into detection and user-visible products:
 
 - DSP Gate A blocks real-data tuning and scientific benchmarking, not creation
   of a bounded detector skeleton or synthetic state tests.
 - DSP Gate B blocks protected model selection.
-- Corpus development, DSP assurance, and baseline engineering should proceed in
-  parallel and converge before protected evaluation.
+- Corpus development, DSP assurance, baseline engineering, reference-vector
+  generation, and UI contract work may proceed in parallel when protected
+  evidence cannot be contaminated.
+- The UI may consume frozen synthetic products before natural-event source and
+  ground-motion models exist, but it must not invent a separate scientific state
+  model or imply natural-event accuracy.
 - Transfer datasets may remain `insufficient evidence` without blocking a
   primary-region selection; they block only the claims they were intended to
   support.
