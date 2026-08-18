@@ -7,11 +7,12 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `6009b710617cf0eb5b66b8da8c48d9e22fbc4305`
-  (`Repair StationXML at the model boundary and admit real provider metadata`).
+- Public `main`: `ba582f0bb722c008db820d6edc657f490205ddab`
+  (`Use typed provider stop conditions instead of matching error text`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Governing corpus and retrieval decision: ADR-0031.
-- Current stage: **visual-alpha campaign, Lanes A–C landed, issue #20 closed**.
+- Current stage: **visual-alpha campaign, Lanes A–D landed; issues #18 and #20
+  closed; #19 partially addressed**. Alpha acceptance contract: 19 of 34 items.
 - Release stage: **R0 experimental/offline research**.
 - Project-authored code license: **GPL-3.0-only**.
 - Software complete: **false**.
@@ -19,7 +20,7 @@ Terminal status: **Checkpoint — continuation required**
 - Warning capability: **absent**.
 
 Public `main` is locally validated on Rust 1.97.0: `cargo xtask ci` exits 0 with
-**588 tests passed, 0 skipped**. Hosted GitHub Actions remains unable to start
+**602 tests passed, 0 skipped**. Hosted GitHub Actions remains unable to start
 because of the account billing or spending-limit condition, so hosted Linux,
 macOS, and additional-Windows confirmation remains **unobserved**, not failed.
 
@@ -133,6 +134,48 @@ to assert the corrected semantics rather than removed. One of them no longer
 produced a duplicate at all once poles and zeros were numbered apart, so its
 fixture now repeats a pole number to test what it claims to test.
 
+### PR #24 — precision-aware continuity (closes issue #18)
+
+The allowance is now the sum of each record's miniSEED timestamp quantum plus
+end-time rounding: 100 us for a v2 fixed header, 1 us with Blockette 1001, 1 ns
+for v3. It is never a fraction of the sample interval, because a fraction scales
+with rate and would permit 5 ms at 100 Hz and 500 ms at 1 Hz.
+
+Corpus rerun, 12 objects, 230,417 records, all miniSEED 2 at 100 Hz: **25,312
+overlaps averaging 1,399.1 ns** — the 1.4 microsecond artifact that motivated
+the work — now fall inside the allowance, while 25,317 gaps averaging 57.6 ms
+sit roughly 280 times above the coarsest allowance and are untouched.
+
+`ContiguousWithinPrecision` retains the raw signed residual, the allowance, and
+both records' precision basis.
+
+Known follow-up: the `inventory` command performs its own boundary comparison
+and still reports the strict interim view.
+
+### PR #25 — deterministic replay and map client (Lane D)
+
+`apps/eew-viewer`, Svelte 5 and TypeScript. The client holds no scientific model
+of its own. Negative countdowns are not representable, cancelled and past-expiry
+revisions cannot drive the display, and the four ground-motion product kinds
+stay named rather than blended.
+
+**The preview surface in this environment does not execute module scripts.** The
+served HTML is correct and `readyState` reaches complete, but neither the Vite
+client nor the entry module is ever fetched, while `curl` returns 200 for every
+module. Behaviour is therefore verified under jsdom, including that the
+component mounts and renders. Visual appearance remains unconfirmed.
+
+### PR #26 — typed provider stop conditions (partial issue #19)
+
+Acquisition decided whether a provider had objected by testing the formatted
+error message for `HTTP 403`, `429`, or `503`. The status is now typed and
+recovered by downcast, so an unrelated failure mentioning one of those numbers
+no longer halts an authorized run.
+
+Issue #19 remains **open**: trusted acquisition receipts and listing-to-GET ETag
+comparison are not implemented. The ETag needs the bounded HTTPS response parser
+to retain the header, which it does not. Material corpus expansion stays gated.
+
 ## 3. Canonical vector lineage
 
 The historical planning record lists canonical scenario hash
@@ -169,11 +212,8 @@ a manifest recording both hashes.
   script reads exists, every DOM id it touches is present, each layer option has
   a matching grid, and the document carries no external references. Runtime
   behavior is unverified and is recorded as such in `VALIDATION.md` §4.
-- **Node.js is not installed on this machine.** Lane D (Tauri 2, TypeScript,
-  Svelte) cannot start until it is. This is a tooling gap, not a scientific one,
-  and installing it is a machine change worth stating rather than performing
-  silently.
-- Timing-continuity precision remains unresolved pending issue #18.
+- **Node.js is now installed** (v24.19.0, npm 11.17.0), which unblocked Lane D.
+- **The replay client's visual appearance is unverified.** See PR #25 above.
 - Acquisition identity remains unhardened pending issue #19.
 - The real `DetectorInputPipeline` and independent DSP review remain incomplete.
 - The quiet January 2017 smoke corpus is not an adequate detector-recall corpus.
@@ -183,17 +223,15 @@ a manifest recording both hashes.
 
 ## 6. Immediate execution order
 
-1. **Lane E first slice** — real metadata now admits, so join the acquired
+1. **Issue #19 remainder** — trusted acquisition receipts and ETag binding,
+   before any material corpus expansion.
+2. **Lane E first slice** — real metadata now admits, so join the acquired
    waveform objects to epochs and run real three-component intervals through
    the production `DetectorInputPipeline`. Exact next command:
    `cargo run -p eewctl --bin eew-scedc-manifest -- metadata --stationxml <private>/CI_GSC.xml --waveform <private>/<object> --output <private>/join.json`.
-2. **Lane D** — install Node, then build the map/replay client against the
-   frozen vector, then the same contracts over local IPC.
-3. **Issue #18** — format-precision-aware continuity, never a fraction of the
-   sample interval.
-4. **Issue #19** — trusted acquisition receipts, ETag binding, typed stop
-   conditions, before any material corpus expansion.
-5. **Lane E** — real eligible frames through the production
+3. **Lane H** — background service and IPC, which unblocks the three remaining
+   visualization items and all five packaging items.
+4. **Lane E** — real eligible frames through the production
    `DetectorInputPipeline` with per-stream verdicts.
 
 ## 7. Material references
