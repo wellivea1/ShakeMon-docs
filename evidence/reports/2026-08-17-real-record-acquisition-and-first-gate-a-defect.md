@@ -194,6 +194,47 @@ bounded in-tree reader over `quick-xml` covers that set without adding a
 framework for a narrow function, which is what the dependency guidance asks
 for.
 
+**Root cause located — it is one field.** `stationxml-rs-0.2.4`
+`src/fdsn/types.rs:186`:
+
+```rust
+#[serde(rename = "Type", default, skip_serializing_if = "Option::is_none")]
+pub channel_type: Option<String>,
+```
+
+FDSN defines `Channel/Type` with `maxOccurs="unbounded"`; the field should be
+`Vec<String>`. Nothing else in the crate is implicated. The neighbouring
+`FdsnEquipment::equipment_type` at line 204 has the same shape but is not
+affected, because SCEDC publishes a single `DataLogger/Type`.
+
+The project never reads `channel_type`. Its consumed surface is `code`,
+`location_code`, `start_date`, `end_date`, `latitude`, `longitude`,
+`elevation`, `depth`, `azimuth`, `dip`, `sample_rate`, and `response`. So
+widening the field to `Vec<String>` changes no call site here.
+
+**Licensing:** the crate is Apache-2.0, which is one-way compatible with this
+project's GPL-3.0-only licence, so vendoring or forking is permitted. The crate
+is 5,568 lines.
+
+**The remaining choice is a licensing and dependency-posture decision**, which
+is the category the campaign rules reserve for an ADR:
+
+1. vendor the crate into the tree under `[patch.crates-io]` and carry the
+   one-field change — self-contained, but adds 5,568 lines of third-party code
+   to a GPL-3.0-only repository and makes this project responsible for it;
+2. fork upstream, patch, and depend by git revision — smaller in-tree
+   footprint, but adds a network dependency on a personal fork and needs a
+   GitHub account decision;
+3. send the one-line fix upstream and pin the released version — cleanest, but
+   the timeline is not ours to set;
+4. replace the decode with a bounded in-tree `quick-xml` reader over the
+   consumed surface above — no third-party decode at all, at the cost of owning
+   a StationXML reader.
+
+Options 1 and 2 are mechanical from here. Option 4 is the largest and was the
+action `STATUS.md` previously named; the one-field root cause found since makes
+it harder to justify as the first move.
+
 Rejected alternative: normalizing the document before handing it to the third
 party. The snapshot would still hash the original bytes, so provenance would
 survive, but the decoder would then be reading something the archive never
@@ -253,3 +294,54 @@ measured on 100 Hz Steim2 miniSEED 2 records from one network; the tolerance is
 derived from sample rate and should hold generally, but has been observed only
 on this material. The 502 s, 446 s, and 404 s `PASC` outages on 2017-010 are
 recorded as observed and have not been checked against an operator log.
+
+
+## 10. Addendum, 2026-08-17 — review outcome and a second decoder mismatch
+
+The campaign review recorded at internal `d30b37b` raised three findings against
+this work. Two are accepted without reservation.
+
+**The half-sample continuity tolerance was wrong.** It is a fraction of the
+sample interval, so it scales with rate: 5 ms at 100 Hz but 500 ms at 1 Hz,
+against a measured artifact of about 1.4 microseconds. The justification given
+in section 4 — that half a sample is the point at which samples land on a
+different grid position — is a resampling argument applied to a data-loss
+question, and the two need different bounds. The correct successor is a
+format-precision-aware bound derived from the miniSEED timestamp quantum,
+Blockette 1001 correction precision, and sample-duration rounding, retaining the
+measured residual in evidence rather than discarding it. Public draft PR #17
+restores exact comparison in the interim, which is noisy on this corpus but
+fails closed.
+
+**Private-destination enforcement was incomplete.** The acquisition check
+rejected only paths beneath `<cwd>/.git` and not ordinary directories elsewhere
+inside a Git worktree.
+
+**The third finding's remedy does not work.** PR #17 answers the StationXML
+decoder mismatch with a deterministic projection that omits repeated
+`Channel/Type` elements. Validated on Rust 1.97.0, it passes `Type` and then
+fails on the next field:
+
+```text
+XML parsing error: missing field `Azimuth`
+```
+
+`stationxml-rs-0.2.4` `src/fdsn/types.rs:182` models `Azimuth` as required;
+FDSN declares it `minOccurs="0"`. **135 of the 580 channels in `CI_GSC.xml`
+omit it** — state-of-health channels such as `ABT`, typed `CONTINUOUS`/`HEALTH`.
+
+This is structural, not incremental. The projection works by omitting elements
+the decoder mishandles, and that cannot repair a field the decoder wrongly
+requires and the document legitimately lacks. Two mismatches of the same kind —
+the crate's model stricter than the schema — were found in two attempts, so more
+should be expected.
+
+The remaining options are the two that fix the model rather than the document:
+vendor or fork the Apache-2.0 crate and correct the field types, or write a
+bounded in-tree reader over the consumed surface. The vendor route now looks
+better: the defects are small, local, and upstream-reportable, whereas the
+in-tree route means owning a StationXML reader to work around two type errors.
+
+Gate results for PR #17 as reviewed: compiles, Clippy clean under warning-denied,
+517 tests pass, and `cargo fmt --all` reported four files dirty, which was
+corrected on the branch.
