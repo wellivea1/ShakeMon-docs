@@ -10,7 +10,7 @@ Terminal status: **Checkpoint — continuation required**
 - Public `main`: `7b56aa2` (`Add the inspector, layer control, and generated
   legend; fix the projection`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **767 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **775 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -27,8 +27,11 @@ separation and flow. Recorded as **ADR-0032**; the full UI/UX authority is
 tokens, wavefront and intensity rendering rules, interaction, accessibility,
 performance budgets, golden-frame verification).
 
-`apps/eew-viewer` (browser, PR #25) is deprecated and frozen; it is deleted
-when the native console passes the §21 early-viewer checks. The reframed goal
+`apps/eew-viewer` (browser, PR #25) is **deleted**. Its only unique asset, a
+`scenario.json`, was byte-identical to the frozen reference vector already under
+`tests/fixtures/eew-reference-vector/v1/`. The §21 walk that gated the deletion
+is recorded at `evidence/reports/2026-08-18-early-viewer-acceptance-walk.md`.
+The reframed goal
 is a complete seismic **analysis and reporting** system — report/export design
 is now specified (planning/14 §12) rather than implicit.
 
@@ -44,7 +47,7 @@ is now specified (planning/14 §12) rather than implicit.
 | Detection / picking | Absent | Lane F not started |
 | Association / location / magnitude | Absent | Lane F not started |
 | GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
-| Visualization | Native console runs, is inspectable, and is gated | PRs #27-#33: license gate, `eew-viz` laws, scene and rasterizer, map renderer, egui painter, operable transport, nine golden frames, and now the inspector / layer control / generated legend / keyboard map. Projection corrected to one scale (ADR-0033). Verified twice on a real 1920x1080 display; see planning/14 §14.1 for the thirteen defects that found |
+| Visualization | Native console runs, is inspectable, is accessible, and is gated | PRs #27-#34: license gate, `eew-viz` laws, scene and rasterizer, map renderer, egui painter, operable transport, nine golden frames, inspector / layer control / generated legend / keyboard map, and asserted AccessKit coverage. Projection corrected to one scale (ADR-0033). Verified three times on a real 1920x1080 display; planning/14 §14.1 tabulates what that found. §21 walk: five of eight satisfied, one structural, two assigned to Lane G |
 | Reporting | Absent (newly first-class) | planning/14 §12 |
 | Service / IPC / packaging | Absent | Lane H not started |
 
@@ -68,22 +71,25 @@ re-earned on the native console.
 
 ## 5. Execution order
 
-1. **AccessKit coverage and the §21 acceptance pass** — the keyboard map and
-   the inspector-as-textual-equivalent are in place (PR #33), but AccessKit
-   node coverage for the chrome is not asserted, and the campaign §21
-   early-viewer checks have not been walked end to end. Then delete
-   `apps/eew-viewer`. Exact next file: `apps/eew-console/src/panels.rs`;
-   acceptance item: campaign section 21, "inspect intensity-layer provenance"
-   (now believed satisfiable — the inspector reports product id, model,
-   revision, evidence class, support and qualification per cell).
-2. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
+Lane D-native is **closed**. The §21 walk is recorded, the browser client is
+deleted, and the two §21 items that remain open are not display work — they are
+assigned below to the lanes that own the missing producers.
+
+1. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
    ETag binding (needs the bounded HTTPS parser to retain the ETag header).
    Blocks material corpus expansion.
-3. **Lane E** — real three-component intervals through the production
+2. **Lane E** — real three-component intervals through the production
    `DetectorInputPipeline`; independent DSP comparison; per-stream Gate A
    verdicts. Then the Ridgecrest block via the accepted manifest path.
-4. **Lane F** — detector / P-picker / association / point source, per the
+3. **Lane F** — detector / P-picker / association / point source, per the
    campaign prompt, feeding real products to the console.
+4. **Lane G** — ground-motion, intensity, and fault products. Now carries two
+   named §21 items that display work cannot close: an **intensity grid product**
+   with declared basis, model id and qualification (the console's MMI rendering
+   path is built and tested but unreachable, and the display must not convert
+   PGA to MMI itself — that is the UI inventing science), and a **decision
+   record** with an issue/update/cancel/expire lifecycle so cancellation and
+   expiry can be observed rather than demonstrated by a fixture.
 5. **Lane H** — background service + IPC + diagnostics + packaging (now
    targeting the native console; unblocks the remaining §43 items).
 
