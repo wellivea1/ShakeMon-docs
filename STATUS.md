@@ -1,265 +1,166 @@
 # Project Status
 
-Last updated: 2026-08-17
+Last updated: 2026-08-18
 
 Terminal status: **Checkpoint — continuation required**
 
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `f7cb5ad1897bb0df388493878633d268720bcf22`
-  (`Add bounded SCEDC catalog parsing and station-window screening`).
-- Draft public hardening PR: #17, branch
-  `agent/review-real-data-hardening`, observed head
-  `0cc1ee6cd1b6a0b87f5aaf37e6b035ee0e5b30f2`.
+- Public `main`: `8293f04d7c978c9898f6f4224e0418c7bff11f67`
+  (`Add versioned Rust product contracts and cross-language vector tests`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Internal `main` before this update:
-  `6f392c6750abab9f1bdc8ca2ca89d7e4339db892`.
 - Governing corpus and retrieval decision: ADR-0031.
-- Current stage: **Iteration 3 — representative-real-record portion of DSP Gate A**.
+- Current stage: **visual-alpha campaign, Lanes A–C landed**.
 - Release stage: **R0 experimental/offline research**.
 - Project-authored code license: **GPL-3.0-only**.
 - Software complete: **false**.
 - Operationally qualified: **false**.
 - Warning capability: **absent**.
 
-Claude validated an earlier PR #17 head on Rust 1.97.0: compilation and
-warning-denied Clippy passed, 517 tests passed, and four formatting differences
-were fixed. The present head removes the failed StationXML projection and has
-not yet been rerun. It remains draft pending:
+Public `main` is locally validated on Rust 1.97.0: `cargo xtask ci` exits 0 with
+**586 tests passed, 0 skipped**. Hosted GitHub Actions remains unable to start
+because of the account billing or spending-limit condition, so hosted Linux,
+macOS, and additional-Windows confirmation remains **unobserved**, not failed.
+
+## 2. Merged this phase
+
+### PR #17 — real-data admission hardening
+
+Validated at head `0cc1ee6` and merged. Restores exact fail-closed timing
+continuity, returns StationXML admission to exact provider bytes, enforces
+private-payload rejection anywhere inside a Git worktree, makes malformed
+miniSEED joins fail explicitly, and retains the hardened catalog parser and the
+Ridgecrest development plan.
+
+The first run of the gate was piped to `tail`, which masks the pipeline exit
+status. It was rerun under `set -o pipefail` before the merge, so the recorded
+exit code genuinely belongs to `cargo xtask ci`.
+
+### PR #21 — offline reference package
+
+`research/eew-reference/`, 25 files. The branch that claimed this package was
+byte-identical to `main` and contained no `research/` directory, and no handoff
+artifact existed on this machine, so the package was **reconstructed** from the
+accepted contracts in `planning/12` and `planning/13` rather than ported.
+
+The preparation environment could not reach PyPI and therefore could not lock.
+**PyPI is reachable on this machine**, so the package is locked (`uv.lock`),
+type-checked under `mypy --strict`, and tested (135 tests).
+
+Independent numerical validation — written against independent formulations, so
+it could not pass by agreeing with the implementation — found two real defects:
+
+1. **Butterworth poles were paired positionally.** Above order two, adjacent
+   prototype poles are not conjugates, so each section carried complex
+   coefficients whose imaginary parts were silently discarded by the real cast.
+   A measured order-4 lowpass reached **-38 dB at its own cutoff instead of
+   -3 dB**. Order 2 passed only because its two poles happen to be conjugates.
+2. **Velocity integration linearly detrended the acceleration.** A linear trend
+   in acceleration integrates to a quadratic drift in velocity that a linear
+   velocity detrend cannot remove; measured PGV was **1.65x the analytic
+   value**.
+
+Both are fixed and covered by tests. The Worden (2012) coefficients were
+confirmed against published ShakeMap anchors rather than assumed: PGV at MMI 6.0
+gives 9.642 cm/s against a published ~9.6, and PGA gives 11.55 %g against a
+published ~11-12 %g.
+
+### PR #22 — Rust product contracts
+
+`crates/eew-products`. Three contract rules the Python reference checks at run
+time are unrepresentable here: an unavailable magnitude has no value field, a
+finite-fault revision carries its geometry inside the variant that names it, and
+no ground-motion grid or intensity value exists without naming its product kind
+or scale. The claim flags are guarded by a `const` assertion, so relaxing one
+fails the build rather than a test.
+
+Display safety sits in the contract rather than at each call site:
+`may_drive_display_at` combines lifecycle with expiry, `seconds_until` returns
+absence rather than a negative countdown, and `CellQuality` keeps missing and
+unsupported cells distinguishable from low intensity.
+
+Cross-language tests compare against the frozen vector from the Python package.
+Largest observed deviation across patch onsets, arrival surfaces, and intensity
+conversions is **5.04e-10**, exactly the reference encoder's nine-decimal
+rounding limit — the two implementations agree to full double precision before
+rounding. Two fault injections confirm the tests bite: a 0.0001 change to a
+Worden coefficient fails the intensity comparison, and flipping the grid row
+order fails three tests, which is the silently mirrored map the ordering check
+exists to catch.
+
+## 3. Canonical vector lineage
+
+The historical planning record lists canonical scenario hash
+`629a50e8a0dd2bdb28eb787c3c3e5b3572e8adeda3fd6c5a4d569027968224de`. That value
+is **not** retained, for two stated reasons: this is a reconstruction rather
+than a port, and the scenario legitimately changed — the frozen elapsed time
+moved from 12.0 s to 7.5 s because at 12.0 s every patch of the 40 km fault had
+already ruptured, leaving the UI nothing partial to display.
+
+Current canonical hash:
 
 ```text
-cargo fmt --all -- --check
-cargo xtask ci
+9faaecccc71eae7a4ed06fb97a20c3e2563fd53a3cabc155f40880b15adb8b66
 ```
 
-Hosted GitHub Actions still cannot start because of the account billing or
-spending-limit condition. Hosted Linux, macOS, and additional-Windows evidence
-therefore remains absent.
+Regeneration is byte-identical, confirmed two independent ways: the tool's own
+canonical hash and `sha256sum` over the written file bytes. The vector is
+installed as a public fixture at `tests/fixtures/eew-reference-vector/v1/` with
+a manifest recording both hashes.
 
-## 2. Material progress from the real-data campaign
+## 4. Deliberate deviations from the planning documents
 
-The campaign moved the project beyond synthetic-only groundwork:
+- **Python floor is 3.12, not 3.11.** NumPy 2.5 type stubs use `type` statements
+  that `mypy` accepts only from 3.12. Declaring 3.11 would assert support that
+  could not be type-checked here.
+- **PGA is in cm/s^2, not `g`** as `planning/13` §5.1 states. This matches the
+  published Worden coefficient units and removes a unit-conversion trap.
 
-- complete private SCEDC smoke-corpus acquisition through manifest-derived,
-  bounded HTTPS requests;
-- 15 payloads and 138,178,793 bytes acquired under the resolved manifest;
-- 230,417 miniSEED records reportedly admitted with zero record rejection;
-- object identities, sizes, ETags, SHA-256 values, terms, and transport evidence;
-- strict private-payload storage outside Git;
-- bounded annual-catalog parsing and station-window screening;
-- real-data exposure that revealed continuity and StationXML decoder defects;
-- an event-rich Ridgecrest development-plan example.
+## 5. Known gaps and unverified items
 
-The private payloads remain outside Git and are not authorized for public
-redistribution.
+- **The reference viewer has not been executed in a browser.** The available
+  preview surface renders local files as static snapshots without running
+  scripts. Only structural validation was performed: every scenario field the
+  script reads exists, every DOM id it touches is present, each layer option has
+  a matching grid, and the document carries no external references. Runtime
+  behavior is unverified and is recorded as such in `VALIDATION.md` §4.
+- **Node.js is not installed on this machine.** Lane D (Tauri 2, TypeScript,
+  Svelte) cannot start until it is. This is a tooling gap, not a scientific one,
+  and installing it is a machine change worth stating rather than performing
+  silently.
+- Real metadata epoch joins remain unobserved pending issue #20.
+- Timing-continuity precision remains unresolved pending issue #18.
+- Acquisition identity remains unhardened pending issue #19.
+- The real `DetectorInputPipeline` and independent DSP review remain incomplete.
+- The quiet January 2017 smoke corpus is not an adequate detector-recall corpus.
+- No detector, picker, associator, location, magnitude, ground-motion model,
+  alert policy, alert distribution, background service, or desktop UI exists.
+  No current evidence supports an earthquake-warning claim.
 
-The system still has no qualified station detector, phase picker, event
-associator, source or magnitude estimator, ground-motion/intensity model, alert
-policy, external warning service, or user-facing desktop application. No
-current evidence supports an earthquake-warning claim.
+## 6. Immediate execution order
 
-## 3. Review dispositions
-
-### 3.1 Half-sample continuity tolerance rejected
-
-The half-sample rule admitted residuals up to 5 ms at 100 Hz and 500 ms at 1 Hz,
-although the observed SCEDC artifact was approximately 1.4 microseconds. That
-rule was a resampling-grid argument applied incorrectly to data-loss detection.
-
-PR #17 restores exact comparison as a fail-closed interim behavior. Issue #18
-specifies the successor: a miniSEED-format-precision-aware residual bound that
-uses version, fixed-header quantum, Blockette 1001, applied corrections, and
-duration-rounding uncertainty. It must preserve the raw signed residual and
-must not use a fraction of the sample interval.
-
-### 3.2 StationXML source projection rejected
-
-SCEDC uses repeated direct `Channel/Type` elements allowed by FDSN StationXML.
-The pinned `stationxml-rs 0.2.4` models only one. The first attempted compatibility
-projection omitted those elements, but the real document then failed because
-the dependency also wrongly requires `Azimuth`; FDSN makes `Azimuth`, `Dip`, and
-the sample-rate group optional. In `CI_GSC.xml`, 135 of 580 channels reportedly
-lack azimuth and are primarily state-of-health channels.
-
-A projection that removes surplus fields cannot represent legitimately absent
-fields. Synthesizing orientation or rate would corrupt metadata and could make a
-health channel appear detector-eligible.
-
-PR #17 therefore removes the projection completely. The metadata command again
-passes exact provider bytes to the ordinary bounded decoder and records
-`source_document_rewritten: false`. It fails explicitly until the decoder model
-is repaired.
-
-Issue #20 defines the preferred remedy:
-
-- narrow pinned vendor/fork patch to `stationxml-rs 0.2.4`, retaining Apache-2.0
-  provenance and notices;
-- repeated direct Channel Type represented as a bounded vector;
-- optional orientation and sample-rate fields represented as optional, never
-  fabricated;
-- complete document counts retained;
-- underspecified health channels excluded from the detector-input epoch catalog
-  with structured reasons;
-- fully specified waveform channels admitted from exact source bytes;
-- fallback to a bounded in-tree reader only if a coherent narrow vendor patch is
-  not feasible.
-
-### 3.3 Private payload boundary accepted
-
-PR #17 canonicalizes the destination and rejects every path inside a Git
-worktree, including a symlink resolving into one. Enforcement is at the
-acquisition module boundary, not only the CLI.
-
-### 3.4 Metadata provenance and joining hardened
-
-PR #17:
-
-- removes a fabricated fixed timestamp;
-- labels the local file-modification time as not being a provider receipt;
-- verifies the exact source-document hash;
-- records the actual parser identity and that no source rewrite occurred;
-- rejects unreadable, malformed, truncated, over-cap, or multi-source waveform
-  objects rather than silently reducing the joined population;
-- keeps exact zero/one/multiple epoch-match accounting.
-
-### 3.5 Catalog screening hardened
-
-PR #17:
-
-- validates civil dates and leap years;
-- fails rather than silently truncating after the row cap;
-- requires the documented 13 fields;
-- retains geographic type and trace count;
-- rejects non-finite scientific values;
-- uses checked arrival arithmetic;
-- states that no nearby or large catalog candidate does not prove no detectable
-  waveform exists.
-
-## 4. Event-rich development candidate
-
-PR #17 adds:
-
-```text
-config/scedc-gate-a-ridgecrest-plan.example.json
-```
-
-It selects:
-
-- `CI.GSC..HNE/HNN/HNZ`;
-- `CI.PASC.00.HHE/HHN/HHZ`;
-- ordinal days `2019-185` and `2019-187`;
-- the Ridgecrest M6.4 and M7.1 development exposure.
-
-This is development evidence, not a protected model-selection block. It must
-pass bounded listing, object-existence, measured-byte, operation-budget,
-metadata-epoch, and rights checks before use.
-
-## 5. Immediate execution order
-
-### 5.1 Finish PR #17
-
-On the Rust-capable machine:
-
-```text
-cargo fmt --all -- --check
-cargo xtask ci
-```
-
-Review the final diff and confirm no raw payload, private local path, or deleted
-projection reference remains. Merge only after the current head passes. Real
-SCEDC metadata admission is not an acceptance condition for PR #17 because the
-known model repair is tracked separately in issue #20; the command must fail
-honestly in the meantime.
-
-### 5.2 Repair the StationXML model — issue #20
-
-Implement and validate the model-level repeated/optional-field repair. Then run
-exact provider documents through the production admission path and require:
-
-- exact original SHA-256 identity;
-- bounded retained Channel Type values;
-- structured exclusion of health/underspecified channels;
-- no fabricated geometry or rate;
-- one eligible epoch for every selected waveform record;
-- independent verification of response stages, units, sensitivity, rate,
-  azimuth, dip, and epoch bounds.
-
-### 5.3 Implement precision-aware continuity — issue #18
-
-Measure residual distributions by stream, miniSEED version, Blockette 1001, and
-timing metadata. Implement only a format-derived representational bound; retain
-the raw residual and rerun all reset/invariance tests plus the private corpus.
-
-### 5.4 Harden acquisition resume and object identity — issue #19
-
-Require a trusted prior receipt before reusing an existing payload, bind the
-local hash to manifest/key/size/path/source terms, compare listing and GET ETags
-as opaque values, and replace diagnostic-text stop policies with typed status
-and transport categories.
-
-Complete this before expanding the private corpus materially.
-
-### 5.5 Acquire and inspect the Ridgecrest block
-
-Use the bounded listing and manifest path. Do not hand-construct URLs or bypass
-ADR-0031. Inventory every object, join exact metadata, preserve unmatched
-exposure, and use a bounded second-pass event/phase plan where required.
-
-### 5.6 Complete real product-path and independent DSP review
-
-Run eligible three-component intervals through the actual
-`DetectorInputPipeline`. Compare against locked independent references for:
-
-- decoded values and timestamps;
-- response and unit semantics;
-- filtering and resampling;
-- output grid and group delay;
-- canonical orientation;
-- continuity, reset, health, and unavailable states;
-- observation wait and compute time.
-
-Issue per-stream `pass`, `fail`, `insufficient evidence`, or `excluded with
-reason`. One blanket Gate A verdict is not adequate.
-
-### 5.7 Build the first user-testable experimental vertical slice
-
-After the consumed representation passes the applicable development checks,
-implement a transparent classical detector/P-picker and a local replay-driven
-application that a non-developer can launch, inspect, and report on. It must be
-offline-first, clearly experimental, and incapable of public warning or
-automated protective action by default.
-
-The next goal prompt should define this alpha as a complete vertical slice:
-replay fixture, detector observations, phase picks, event hypotheses, revisioned
-experimental alert lifecycle, station/data health, latency/provenance display,
-local diagnostics export, and a documented one-command launch path.
-
-## 6. Remaining acquisition and scientific risks
-
-- trusted resume and listing/GET ETag binding are absent;
-- continuity precision is unresolved;
-- real metadata epoch joins are blocked on issue #20;
-- response correction supports only a narrow registered family;
-- real `DetectorInputPipeline` review is incomplete;
-- the January 2017 smoke corpus is not a useful detector-recall corpus;
-- analyst picks and catalogs are incomplete and uncertain;
-- observation accumulation may consume useful warning time;
-- protected model selection and prospective qualification remain future gates.
+1. **Issue #20** — vendor or narrowly fork `stationxml-rs 0.2.4` under its
+   Apache-2.0 licence, correcting repeated `Channel/Type` and optional
+   `Azimuth`, `Dip`, and the sample-rate group. Add structured eligibility
+   reasons. Validate against the exact private `CI_GSC.xml` and `CI_PASC.xml`.
+2. **Lane D** — install Node, then build the map/replay client against the
+   frozen vector, then the same contracts over local IPC.
+3. **Issue #18** — format-precision-aware continuity, never a fraction of the
+   sample interval.
+4. **Issue #19** — trusted acquisition receipts, ETag binding, typed stop
+   conditions, before any material corpus expansion.
+5. **Lane E** — real eligible frames through the production
+   `DetectorInputPipeline` with per-stream verdicts.
 
 ## 7. Material references
 
-Read the planning map, then the task-specific set:
-
 - `decisions/0030-scientific-corpus-regions.md`;
 - `decisions/0031-ci-corpus-source-and-retrieval-budget.md`;
-- `planning/08-detection-and-phase-picking-evidence-plan.md`;
-- `planning/09-validation-datasets-and-corpus-plan.md`;
-- `planning/10-independent-streaming-dsp-review-plan.md`;
-- `planning/11-regional-statistical-power-and-latency-budget.md`;
-- `evidence/reports/2026-08-17-real-record-acquisition-and-first-gate-a-defect.md`;
-- public PR #17;
-- public issues #18, #19, and #20.
+- `planning/12-live-wavefront-intensity-visualization-contract.md`;
+- `planning/13-reference-models-and-test-vectors.md`;
+- `research/eew-reference/VALIDATION.md` (public);
+- public PRs #17, #21, #22; issues #18, #19, #20.
 
 Git history and consolidated reports preserve completed work. `STATUS.md` is the
 current execution cursor, not a changelog.
