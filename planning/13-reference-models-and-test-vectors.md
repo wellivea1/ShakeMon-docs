@@ -1,0 +1,216 @@
+# Offline Reference Models, Fault Injection, and Visualization Test Vectors
+
+_Last reviewed: 2026-08-18._
+
+## 1. Purpose
+
+This document defines the preparation work that can proceed independently of the
+private SCEDC corpus, the StationXML dependency repair, and the production Rust
+scientific path.
+
+The accompanying `research/eew-reference` package is an offline comparison and
+contract tool. It is not authoritative production code.
+
+## 2. Implemented preparation package
+
+The reference package includes:
+
+- spherical regional geometry helpers;
+- rectangular finite-fault discretization and rupture-onset timing;
+- point-source and finite-fault earliest P/S arrival fields;
+- point-wavefront GeoJSON fallback geometry;
+- Worden et al. (2012) California PGA/PGV-to-MMI conversion;
+- finalized frequency-domain JMA instrumental intensity;
+- transparent Gaussian residual updating of a log-ground-motion prior;
+- a local observed-motion nowcast explicitly labeled PLUM-inspired, not JMA
+  PLUM;
+- deterministic packet/sensor fault injection;
+- versioned rupture, wavefront, and intensity-grid reference contracts;
+- a deterministic finite-fault visualization scenario and canonical hash;
+- a self-contained dependency-free browser viewer for the scenario.
+
+## 3. What these models are for
+
+Use them to:
+
+- generate redistributable UI fixtures;
+- compare independent Rust implementations;
+- pin units, coordinate conventions, row order, timing, and revision semantics;
+- test point-source versus finite-fault arrival behavior;
+- test uncertainty and stale/extrapolated display states;
+- validate MMI/JMA conversion plumbing;
+- exercise map and service behavior before natural-event products exist;
+- produce deterministic failure scenarios.
+
+Do not use them to claim:
+
+- a calibrated Southern California GMPE;
+- a reproduction of USGS ShakeMap;
+- an implementation of JMA PLUM;
+- natural-event detector or location accuracy;
+- public-warning suitability.
+
+## 4. Fault geometry reference
+
+The rectangular-fault model uses a plane centered at a declared latitude,
+longitude, and depth with strike, dip, length, width, hypocenter fractions, and
+rupture velocity.
+
+Patch rupture time is:
+
+```text
+fault-plane distance from hypocenter / rupture velocity
+```
+
+Earliest phase arrival at a site is:
+
+```text
+min over patches:
+    patch rupture time + 3-D patch-to-site distance / phase velocity
+```
+
+This gives the UI and later Rust code a deterministic reference for a growing
+rupture and avoids equating the hypocentral point with the nearest ruptured fault
+segment.
+
+The current geometry uses a spherical Earth and local plane offsets. A production
+regional model may use more exact geodesy and 1-D/3-D travel times while retaining
+the same contract.
+
+## 5. Intensity reference
+
+### 5.1 MMI
+
+The package implements the Worden et al. (2012) piecewise PGA and PGV conversion
+with optional magnitude/distance residuals and published conversion sigma.
+
+PGA input is in `g`; PGV input is in `cm/s`. The output is clipped to MMI 1–10,
+matching the reference implementation.
+
+### 5.2 JMA
+
+The package implements the finalized three-component frequency-domain reference:
+
+- period-effect filter;
+- official high-cut filter;
+- official low-cut filter;
+- inverse transform;
+- three-component vector magnitude;
+- acceleration exceeded for a cumulative 0.3 seconds;
+- `I = 2 log10(a0) + 0.94`;
+- ten-degree class mapping.
+
+It is not a causal live approximation. The production UI and schema must preserve
+that distinction.
+
+### 5.3 Spatial fields
+
+The Gaussian updater is a transparent baseline:
+
+- source prior in log ground motion;
+- station residuals;
+- exponential spatial covariance;
+- observation uncertainty;
+- posterior mean and variance;
+- support and nearest-observation distance.
+
+It is intended for cross-checks and UI development, not as the adopted regional
+mapping model.
+
+## 6. Fault-injection model
+
+The deterministic packet model supports:
+
+```text
+drop
+duplicate
+delay
+clock shift
+clip
+zero
+```
+
+A later extension should add bounded reorder windows, component-level dropout,
+provider-wide outage, metadata epoch error, wrong orientation, and response
+mismatch. The production Rust fault planner remains authoritative once those
+operations exist there.
+
+## 7. Visualization vector
+
+The generated scenario contains:
+
+- a finite rectangular rupture;
+- ruptured patch state at a frozen elapsed time;
+- P and S arrival grids;
+- wavefront fallback geometry and uncertainty envelope;
+- six station observations;
+- synthetic source-based PGA prior;
+- uncertainty-weighted updated MMI field;
+- direct observed-motion layer;
+- per-cell uncertainty, support, data age, and extrapolation;
+- stable provenance and canonical SHA-256;
+- point, line, and finite-fault source-revision transitions for display testing.
+
+The source attenuation relation is deliberately synthetic. The vector is a UI
+and contract fixture, not a scientific benchmark.
+
+## 8. Required integration path
+
+### 8.1 Rust
+
+Implement equivalent production types only after reviewing the reference
+contracts. Compare Rust output with frozen vectors for:
+
+- geometry and row order;
+- arrival fields;
+- rupture times;
+- MMI conversion;
+- JMA finalized reference;
+- posterior update on the small deterministic case;
+- JSON/schema semantics.
+
+Do not call Python from the real-time path.
+
+### 8.2 UI
+
+The Tauri/Svelte client should first consume the frozen JSON vector, then the same
+versioned contract over local IPC. UI fixture mode must not create a second
+scientific state model.
+
+### 8.3 Natural data
+
+After issue #20 and DSP Gate A work, replace synthetic input with real product
+frames while retaining the same visual distinctions. The frozen vector remains a
+regression and demo fixture.
+
+## 9. Quality state
+
+In the preparation environment:
+
+- Python source compilation passed;
+- eight deterministic tests passed;
+- Node parsed the embedded viewer JavaScript successfully;
+- the scenario was regenerated twice identically;
+- canonical scenario SHA-256:
+
+```text
+629a50e8a0dd2bdb28eb787c3c3e5b3572e8adeda3fd6c5a4d569027968224de
+```
+
+The environment could not reach PyPI to create the project `uv.lock` or install
+Ruff/mypy. Therefore the public-code change must remain draft until a connected
+reviewer runs the repository-required locked Python gates and the complete Rust
+repository gate.
+
+## 10. Next implementation sequence
+
+1. Validate and merge PR #17.
+2. Repair StationXML cardinality/optionality under issue #20.
+3. Land the reference package after `uv lock`, Ruff, mypy, pytest, and
+   `cargo xtask ci` pass.
+4. Add Rust contract types and cross-language vector tests.
+5. Build the deterministic map/replay UI against the frozen vector.
+6. Complete precision-aware miniSEED continuity and acquisition integrity.
+7. Run real eligible frames through `DetectorInputPipeline`.
+8. Add real source, wavefront, and intensity products only after their scientific
+   gates.
