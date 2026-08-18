@@ -173,7 +173,8 @@ Do not call Python from the real-time path.
 
 ### 8.2 UI
 
-The Tauri/Svelte client should first consume the frozen JSON vector, then the same
+The client (Rust-native per ADR-0032, superseding the earlier Tauri/Svelte
+provisional choice) should first consume the frozen vector, then the same
 versioned contract over local IPC. UI fixture mode must not create a second
 scientific state model.
 
