@@ -7,11 +7,11 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `8293f04d7c978c9898f6f4224e0418c7bff11f67`
-  (`Add versioned Rust product contracts and cross-language vector tests`).
+- Public `main`: `6009b710617cf0eb5b66b8da8c48d9e22fbc4305`
+  (`Repair StationXML at the model boundary and admit real provider metadata`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Governing corpus and retrieval decision: ADR-0031.
-- Current stage: **visual-alpha campaign, Lanes A–C landed**.
+- Current stage: **visual-alpha campaign, Lanes A–C landed, issue #20 closed**.
 - Release stage: **R0 experimental/offline research**.
 - Project-authored code license: **GPL-3.0-only**.
 - Software complete: **false**.
@@ -19,7 +19,7 @@ Terminal status: **Checkpoint — continuation required**
 - Warning capability: **absent**.
 
 Public `main` is locally validated on Rust 1.97.0: `cargo xtask ci` exits 0 with
-**586 tests passed, 0 skipped**. Hosted GitHub Actions remains unable to start
+**588 tests passed, 0 skipped**. Hosted GitHub Actions remains unable to start
 because of the account billing or spending-limit condition, so hosted Linux,
 macOS, and additional-Windows confirmation remains **unobserved**, not failed.
 
@@ -89,6 +89,50 @@ Worden coefficient fails the intensity comparison, and flipping the grid row
 order fails three tests, which is the silently mirrored map the ordering check
 exists to catch.
 
+### PR #23 — StationXML model repair (closes issue #20)
+
+`stationxml-rs 0.2.4` is vendored under `vendor/stationxml-rs` with the
+Apache-2.0 licence retained verbatim and provenance, source digest, and patch
+identity recorded in `PATCHES.md`. The patch is confined to schema correctness:
+FDSN declares `Channel/Type` repeatable and `Azimuth`, `Dip`, and the
+sample-rate group optional. **135 of 580 channels in the real `CI_GSC.xml` omit
+`Azimuth`**, so this was never an edge case.
+
+Real data then exposed three further defects, all of them **ours**, none of
+which the synthetic fixtures ever reached:
+
+1. Metadata epochs were validated against a 1970 floor. The CI network declares
+   `startDate="1926-01-01"` and station GSC declares `1961-11-07`. Instrument
+   history predates the Unix epoch. Metadata epochs now use a 1900 floor
+   through a separate constructor; sample times and the `Created` document
+   timestamp keep the modern bound, because a pre-1970 sample time is a
+   decoding fault rather than history.
+2. A declared sample rate of zero was rejected outright. It is valid FDSN for a
+   state-of-health channel, so it now excludes the channel rather than
+   rejecting the provider document.
+3. Pole and zero identifiers were pooled into one uniqueness set. FDSN numbers
+   the two sequences independently, so a stage with zeros 0..2 and poles 0..4
+   is valid and common.
+
+Structured eligibility reasons keep an excluded channel in the document counts
+and inspectable rather than silently shrinking the catalog.
+
+Validated against the exact private documents:
+
+```text
+CI_GSC.xml   430 epochs, 51 sources, 15126315 bytes
+CI_PASC.xml  305 epochs, 78 sources
+```
+
+Both report `source_document_rewritten: false`, and both recorded SHA-256 values
+match an independent `sha256sum` of the file on disk, so the provider bytes are
+demonstrably unmodified. All 430 GSC epochs carry an instrument response.
+
+Three existing tests asserted the behaviour real data disproved and were updated
+to assert the corrected semantics rather than removed. One of them no longer
+produced a duplicate at all once poles and zeros were numbered apart, so its
+fixture now repeats a pole number to test what it claims to test.
+
 ## 3. Canonical vector lineage
 
 The historical planning record lists canonical scenario hash
@@ -129,7 +173,6 @@ a manifest recording both hashes.
   Svelte) cannot start until it is. This is a tooling gap, not a scientific one,
   and installing it is a machine change worth stating rather than performing
   silently.
-- Real metadata epoch joins remain unobserved pending issue #20.
 - Timing-continuity precision remains unresolved pending issue #18.
 - Acquisition identity remains unhardened pending issue #19.
 - The real `DetectorInputPipeline` and independent DSP review remain incomplete.
@@ -140,10 +183,10 @@ a manifest recording both hashes.
 
 ## 6. Immediate execution order
 
-1. **Issue #20** — vendor or narrowly fork `stationxml-rs 0.2.4` under its
-   Apache-2.0 licence, correcting repeated `Channel/Type` and optional
-   `Azimuth`, `Dip`, and the sample-rate group. Add structured eligibility
-   reasons. Validate against the exact private `CI_GSC.xml` and `CI_PASC.xml`.
+1. **Lane E first slice** — real metadata now admits, so join the acquired
+   waveform objects to epochs and run real three-component intervals through
+   the production `DetectorInputPipeline`. Exact next command:
+   `cargo run -p eewctl --bin eew-scedc-manifest -- metadata --stationxml <private>/CI_GSC.xml --waveform <private>/<object> --output <private>/join.json`.
 2. **Lane D** — install Node, then build the map/replay client against the
    frozen vector, then the same contracts over local IPC.
 3. **Issue #18** — format-precision-aware continuity, never a fraction of the
