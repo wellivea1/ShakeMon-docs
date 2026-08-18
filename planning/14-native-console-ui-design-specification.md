@@ -255,15 +255,25 @@ for community familiarity; the two are never mixed on one surface.
 | State | Encoding |
 | --- | --- |
 | Missing / unsupported cell | **unpainted** (`canvas` shows) + 1 px dotted `border-strong` cell outline |
-| Extrapolated | painted + hatch H1: 45° lines, 1 px, 6 px pitch, `canvas` @ 45% |
-| Stale (age > threshold) | chroma −70% + hatch H2: 135° lines, 1 px, 5 px pitch, `canvas` @ 50% |
-| Aging (mid threshold) | chroma −45%, no hatch |
+| Extrapolated | painted + hatch H1: 45° lines, 1 px, **10 px** pitch, `canvas` @ **30%** |
+| Stale (age > threshold) | chroma **−55%** + hatch H2: 135° lines, 1 px, **9 px** pitch, `canvas` @ **32%** |
+| Aging (mid threshold) | chroma **−30%**, no hatch |
 | Zero support (layer on) | 45% `canvas` veil |
 | Above/below scale | clamped + legend flag |
 
 Age thresholds (defaults, configurable): fresh < 3 s · aging 3–10 s · stale
 > 10 s. Distinct hatch angles keep combinations (stale **and** extrapolated)
 readable.
+
+**Corrected after rendering.** The original values in this table (6 px and 5 px
+pitch, 45% and 50% opacity, −70% chroma) were written on paper. On screen a
+cell that was both extrapolated and stale carried two crossing families roughly
+four pixels apart, which filled the cell, destroyed the field colour underneath,
+and read as noise rather than as a qualified measurement. The pitches are now
+wider, unequal so the two families beat rather than aligning into a denser
+grid, and the opacities and chroma reduction are lower. Hatching must say "this
+cell is qualified", not obliterate the value it qualifies. Any future change to
+these numbers is reviewed on a rendered frame, not in this table alone.
 
 Cell rendering is exact by default: the grid is the product; nearest-neighbor
 texture sampling, no smoothing. A "smooth display" toggle exists, is off by
@@ -505,6 +515,14 @@ labels accompany icons in toolbars until an icon is proven unambiguous.
 
 All of these are gates, not intentions:
 
+0. **Run it and look.** Every visual change is inspected on a real display
+   before it is called done. Three defects reached a passing test suite and
+   were only caught this way: the console started with no fonts at all and
+   every label rendered blank; the hatching values above filled their cells;
+   and arrival fronts were drawn as disconnected axis-aligned stubs because
+   crossings joined cell centres instead of being interpolated along the edge
+   between them. Headless tests remain necessary and are listed below, but they
+   are not sufficient.
 1. **Golden frames.** `eew-viz` renders the frozen vector offscreen
    (1280×800) at T ∈ {1.0, 3.0, 5.0, 7.5, 20.0} across four layer
    configurations, plus one desaturated variant. Committed references;
