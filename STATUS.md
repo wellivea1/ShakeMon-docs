@@ -7,10 +7,10 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `ba582f0bb722c008db820d6edc657f490205ddab`
-  (`Use typed provider stop conditions instead of matching error text`).
+- Public `main`: `d64697f` (`Add the native console foundation: license gate,
+  eew-viz, console shell`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **602 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **668 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -44,7 +44,7 @@ is now specified (planning/14 §12) rather than implicit.
 | Detection / picking | Absent | Lane F not started |
 | Association / location / magnitude | Absent | Lane F not started |
 | GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
-| Visualization | Restarting native | ADR-0032; planning/14; browser prototype frozen |
+| Visualization | Native foundation landed | PR #27: license gate passed, `eew-viz` laws (66 tests), console frame. Map renderer and golden frames outstanding |
 | Reporting | Absent (newly first-class) | planning/14 §12 |
 | Service / IPC / packaging | Absent | Lane H not started |
 
@@ -68,9 +68,11 @@ re-earned on the native console.
 
 ## 5. Execution order
 
-1. **Native console foundation** — `cargo deny` review of egui/eframe/wgpu,
-   then `crates/eew-viz` (ramps, formatting, projection + law tests), then
-   golden-frame harness, then `apps/eew-console` shell per planning/14.
+1. **Native console, remaining steps** — the golden-frame harness
+   (planning/14 section 14) and the map renderer. The license gate,
+   `eew-viz` laws, and the application frame landed in PR #27. Until goldens
+   run, the console's rendered appearance is unverified, which is the gap
+   ADR-0032 exists to close.
 2. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
    ETag binding (needs the bounded HTTPS parser to retain the ETag header).
    Blocks material corpus expansion.
@@ -84,10 +86,12 @@ re-earned on the native console.
 
 ## 6. Known gaps and risks
 
-- The native console does not exist yet; until its golden tests run, no
-  rendered visualization is verified in this environment (the preview surface
-  cannot execute browser module scripts, and the browser prototype was
-  verified only under jsdom).
+- The console frame exists but nothing renders a map yet, and no golden
+  frames run, so no rendered visualization is verified in this environment.
+- The dependency policy now admits BSL-1.0 and Zlib, and CC0-1.0 scoped to
+  `hexf-parse`; `RUSTSEC-2026-0192` (`ttf-parser` unmaintained, informational)
+  is ignored with a revisit trigger on every egui upgrade. Both were
+  maintainer-authorized under ADR-0032 and are recorded in `deny.toml`.
 - The `inventory` command still uses the strict exact-boundary comparison
   (noted in PR #24) — not yet migrated to the precision-aware classifier.
 - Detector-recall work needs the event-rich Ridgecrest corpus, which waits on
