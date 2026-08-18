@@ -7,10 +7,10 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `7b56aa2` (`Add the inspector, layer control, and generated
-  legend; fix the projection`).
+- Public `main`: `97d1a49` (`Bind acquisition resume and GET responses to
+  receipt and entity-tag evidence`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **775 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **807 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -39,7 +39,7 @@ is now specified (planning/14 §12) rather than implicit.
 
 | Capability | State | Evidence / gap |
 | --- | --- | --- |
-| Bounded acquisition (SCEDC) | Working, gated | 15-object corpus; issue #19 partially done — receipts + ETag binding outstanding; **corpus expansion stays gated on it** |
+| Bounded acquisition (SCEDC) | Working, identity-bound | 15-object corpus; issue #19 **closed** (PR #35): resume requires a prior receipt binding ten fields plus an exact rehash, entity tags are compared opaquely with absence represented explicitly, and transport failures are typed so repeated path failures stop a run. **Corpus expansion is no longer gated.** See `evidence/reports/2026-08-18-acquisition-identity-hardening.md` |
 | miniSEED admission | Working on real data | 230,417 records, zero rejections |
 | StationXML admission | Working on real data | CI_GSC 430 epochs, CI_PASC 305, exact bytes (PR #23) |
 | Timing continuity | Precision-aware, landed | PR #24; 1.4 µs jitter classified, 57.6 ms gaps untouched |
@@ -71,26 +71,23 @@ re-earned on the native console.
 
 ## 5. Execution order
 
-Lane D-native is **closed**. The §21 walk is recorded, the browser client is
-deleted, and the two §21 items that remain open are not display work — they are
-assigned below to the lanes that own the missing producers.
+Lane D-native is **closed** (§21 walk recorded, browser client deleted; the two
+open §21 items are assigned below to the lanes owning the missing producers).
+Lane A is **closed**: issue #19 was the last of its three defects.
 
-1. **Issue #19 remainder** — trusted acquisition receipts and listing-to-GET
-   ETag binding (needs the bounded HTTPS parser to retain the ETag header).
-   Blocks material corpus expansion.
-2. **Lane E** — real three-component intervals through the production
+1. **Lane E** — real three-component intervals through the production
    `DetectorInputPipeline`; independent DSP comparison; per-stream Gate A
    verdicts. Then the Ridgecrest block via the accepted manifest path.
-3. **Lane F** — detector / P-picker / association / point source, per the
+2. **Lane F** — detector / P-picker / association / point source, per the
    campaign prompt, feeding real products to the console.
-4. **Lane G** — ground-motion, intensity, and fault products. Now carries two
+3. **Lane G** — ground-motion, intensity, and fault products. Now carries two
    named §21 items that display work cannot close: an **intensity grid product**
    with declared basis, model id and qualification (the console's MMI rendering
    path is built and tested but unreachable, and the display must not convert
    PGA to MMI itself — that is the UI inventing science), and a **decision
    record** with an issue/update/cancel/expire lifecycle so cancellation and
    expiry can be observed rather than demonstrated by a fixture.
-5. **Lane H** — background service + IPC + diagnostics + packaging (now
+4. **Lane H** — background service + IPC + diagnostics + packaging (now
    targeting the native console; unblocks the remaining §43 items).
 
 ## 6. Known gaps and risks
