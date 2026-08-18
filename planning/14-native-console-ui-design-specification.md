@@ -624,6 +624,45 @@ display-only; cell geometry is authoritative), double-click=fit.
   the inspector is its complete textual equivalent, and any map-only
   information is a spec bug.
 
+**Coverage is asserted, not assumed.** `a11y.rs` runs the real panel code in a
+headless `egui::Context` with AccessKit enabled and reads the tree that comes
+out. Building `eframe` with the `accesskit` feature is necessary and nowhere
+near sufficient: three parts of this console emitted nothing while looking
+entirely correct on screen.
+
+| Defect | Why it happened |
+| --- | --- |
+| The navigation rail produced **no accessible nodes at all** — four destinations invisible | drawn with the painter, which emits no node |
+| All nine layer rows announced as anonymous checkboxes | the name was drawn *beside* an unlabelled box |
+| **Every state chip** was unreachable — `DEVELOPMENT UNQUALIFIED`, `NO WARNING CAPABILITY`, `not produced`, `review only`, `extrapolated`, `clipped` | chips are painted galleys, not widgets |
+
+The third is the one that mattered most: the chips carry the console's entire
+set of qualifications, so the states a reader must not miss were exactly the
+states a screen reader could not reach.
+
+Rules that follow:
+
+1. **Any painted control declares its own node.** A `Response` from
+   `allocate_exact_size` carries no name until `widget_info` gives it one.
+2. **A control's name is its `label`; static text is its `value`.** egui puts a
+   label's content in the node's value, so a test reading only `label` will miss
+   every non-interactive readout — and did.
+3. **A chip's accessible name includes its tone word** (`warning: development
+   unqualified`). The tone is carried by colour, and colour alone is not an
+   encoding (§2.4) — this is the same rule that makes the S front dashed.
+4. **A widget's accessible name is not sourced from a visible caption added for
+   the purpose.** The scrubber briefly used `Slider::text`, which named the node
+   by *drawing* a caption that then overflowed the transport bar. Name the node.
+
+Known limitation, recorded rather than fixed: section headers are displayed in
+caps and reach the tree in caps, and some screen readers spell out runs of
+capitals. The information is present. The alternative is a second copy of every
+heading maintained only for the tree, which would drift.
+
+UI scale ×1.0 / ×1.25 / ×1.5 is checked by counting named controls at each
+scale: the reserved-space rule means a scale that overflowed would drop a
+widget and lose its node.
+
 ## 11. Performance and determinism budgets
 
 | Budget | Value |
@@ -731,6 +770,14 @@ isochrone joined cell centres rather than interpolating along edges.
 | A regular lattice of unpainted squares reading as a rendering fault | coverage gap modelled with `index % 5` rather than as a region |
 | A 32-stop ramp legend one pixel per stop | ramp drawn at swatch width (§6.4) |
 | Product cards' rows flowing sideways | child ui inherited the parent's horizontal layout |
+
+**Third pass**, driving the accessibility tree rather than the pixels: the
+navigation rail, the nine layer rows, and every state chip reached assistive
+technology with no name or no node at all (§10). The station health states of
+§6.3 were implemented and no fixture exercised them, so campaign §21's
+"observe packet/station faults" could not be checked by looking — a drawn state
+no fixture reaches is a state nobody has seen. The bundled scenario now carries
+a clipped station and a silent one.
 
 Every one is now covered by a test that fails against the defect. Where a test
 existed and passed anyway, the test was rewritten rather than left: the
