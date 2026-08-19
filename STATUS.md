@@ -7,10 +7,11 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `566cd38` (`Pin the root cause of empty three-component
-  assembly`).
+- Public `main`: `cde5cce` (`Add the deterministic sample grid ADR-0034 windows
+  are defined on`). C0 in progress; draft PR #40 carries the assembler
+  switchover, deliberately unmerged while red.
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **816 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **829 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -75,7 +76,23 @@ Lane D-native is **closed** (§21 walk recorded, browser client deleted; the two
 open §21 items are assigned below to the lanes owning the missing producers).
 Lane A is **closed**: issue #19 was the last of its three defects.
 
-1. **Lane E — implement ADR-0034.** The chain is reachable from real archive
+1. **C0 — finish ADR-0034 (campaign Package A).** The sample grid is merged
+   (PR #39) and the assembler switchover is preserved unmerged in draft PR #40,
+   where 21 tests fail by design. Two kinds of remaining work, both consequences
+   of the design rather than incidental breakage: **(a)** most assembler
+   fixtures use four-sample records that cover 4 of a window's 100 samples, and
+   partial coverage is not coverage, so the fixtures must become window-sized;
+   **(b)** `causal_filter`, `response_correction`, `causal_resampling`,
+   `orientation_transform` and `component_coherence` each still process a whole
+   record per window, so a record spanning seven windows would be processed
+   seven times — they must iterate `slices()` and read the named sample range.
+   `assemble_window` must also compute eligibility from coverage completeness
+   rather than from record count. Then the §8 invariant tests, then the §9
+   real-data proof on `CI.GSC..HN[ZNE]` and `CI.PASC.00.HH[ZNE]`.
+   **Superseded framing —** what follows was the pre-C0 statement of the same
+   work:
+
+   **Lane E — implement ADR-0034.** The chain is reachable from real archive
    records, and the root cause of its empty output is established: `WindowKey`
    is `(start, end, group)`, so components group only when their packetization
    is byte-for-byte synchronized, which real records never are. Measured over

@@ -1,6 +1,6 @@
 # ADR-0034: Component windows follow coverage, not record boundaries
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-08-18
 - Supersedes: nothing. Corrects `ComponentAssembler` as built.
 - Owning specification: `planning/08` (detector input), `planning/12` §9.1.
@@ -65,6 +65,74 @@ whatever the record's own boundaries are. Three components assemble when all
 three cover the same interval, which is the physical condition the rest of the
 chain actually requires: canonical orientation rotates three simultaneous
 samples, and simultaneity is a property of sample times, not of packet framing.
+
+## The bounded implementation decisions
+
+Settled before implementation, and deliberately not chosen to improve any count.
+
+| # | Decision | Value | Why |
+| --- | --- | --- | --- |
+| 1 | Window grid | fixed, UTC-aligned | replay must not depend on record order, and equivalent legal packetizations must produce equivalent windows |
+| 2 | Window duration | **1.000 s** | divides evenly at every legal rate; a natural detector cadence; short enough that it does not dominate latency, long enough that per-window overhead is small |
+| 3 | Grid anchor | the **instrument's own sample phase**, not UTC midnight — see the correction below | measured: real samples do not land on a UTC-aligned grid, and forcing them there would require resampling before the validated resampling stage |
+| 4 | Legal sample rates | integer hertz that divide the window into a whole number of samples | a rate that does not divide the window has no exact sample grid, and the existing resampling config is already integer-hertz |
+| 5 | Sample identity | sample `j` of window `n` starts at exactly `phase + n × 10⁹ + j × 10⁹ / rate` ns, computed in integers | float sample times would make grid identity approximate, and two packetizations would land on different grids by rounding |
+| 6 | Record slicing | a slice is `(record, first_sample_index, count)` | the record stays immutable evidence; a slice is a semantic reference into it and never a rewritten record |
+| 7 | Partial coverage | a component that does not supply **every** sample of a window does not cover it | a frame assembled from a partly covered component would silently mix an interval with a shorter one |
+| 8 | Late coverage | unchanged: `finalized_through` per group, arriving records classified `Late` | the existing rule is correct and is not what this ADR changes |
+| 9 | Overlap ownership | the first record to supply a sample index owns it; a later record supplying the same index is retained as an overlap observation and does not replace it | replacing would make output depend on arrival order |
+| 10 | Continuity and reset | a reset inside a window marks the window; a record boundary that is continuous does not | the two are different facts and the current code cannot distinguish them because it never looks inside a record |
+| 11 | Bounds | windows per record and retained windows both capped by configuration | a record fanning out across a grid must not be able to allocate without limit |
+| 12 | Deadline and latency | unchanged meaning: how long to wait for late records before finalizing | it was never the cause and must not be adjusted in response to this finding |
+
+## Correction: the grid is anchored to the instrument, not to UTC
+
+The first draft of decision 3 anchored windows to UTC midnight, following the
+handover's stated preference. That was written before it was checked against
+real records, and it is wrong.
+
+Sub-second start offsets across 1,200 real `CI.GSC..HN[ZNE]` records:
+
+| Offset past the UTC second | Records |
+| --- | --- |
+| 8,300,000 ns | 3 |
+| 8,391,000 ns | 22 |
+| **8,393,000 ns** | **1,119** |
+| 8,394,000 ns | 56 |
+
+The sample period at 100 Hz is 10,000,000 ns. **Not one of those offsets is a
+multiple of it.** A UTC-anchored grid would reject every real record in the
+corpus, because a digitizer free-runs at an arbitrary phase relative to UTC and
+has no reason to start a second on a sample.
+
+The ±1 µs spread is not phase drift. It is the miniSEED 100-microsecond start-
+time quantization, the same representation limit that produced the 2026-08-17
+continuity defect.
+
+What makes a grid possible at all is that the three components share the phase,
+because one digitizer clock samples all three:
+
+| Channel | Modal phase | Records |
+| --- | --- | --- |
+| `CI.GSC..HNE` | 8,393,000 ns | 373 |
+| `CI.GSC..HNN` | 8,393,000 ns | 378 |
+| `CI.GSC..HNZ` | 8,393,000 ns | 368 |
+
+So the grid is anchored to the instrument's sample phase. The four properties
+the handover asks a fixed grid to provide all hold at the scope where sample
+alignment is physically meaningful — one instrument:
+
+- replay stays independent of record order;
+- equivalent legal packetizations produce equivalent windows;
+- runs remain comparable for the same instrument, because the phase is declared
+  and carried with the grid identity rather than inferred per run;
+- downstream products get a stable time identity.
+
+Cross-*station* sample alignment is not available at this stage and must not be
+manufactured here. Two digitizers have independent clocks, so putting their
+samples on one grid requires resampling — which is the existing validated
+resampling stage's job, and which the handover explicitly warns against doing
+before it.
 
 ## Consequences
 
