@@ -1,132 +1,317 @@
 # Project Status
 
-Last updated: 2026-08-18
+Last updated: 2026-08-19
 
 Terminal status: **Checkpoint — continuation required**
 
-## 1. Repository state
+## 1. Repository and claim state
 
 - Public code repository: private `wellivea1/seismic-code`.
 - Public `main`: `566cd38` (`Pin the root cause of empty three-component
   assembly`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **816 tests passed,
-  0 skipped**. Hosted GitHub Actions remains blocked by the account
-  billing/spending condition — hosted results are **unobserved**, not failed.
-- Release stage: R0 experimental/offline research. License: GPL-3.0-only.
-- Software complete: **false**. Operationally qualified: **false**.
-  Warning capability: **absent**.
+- Latest reported local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
+  **816 tests passed, 0 skipped**.
+- Hosted GitHub Actions remains blocked by the account billing/spending
+  condition. Hosted results are **unobserved**, not code failures.
+- Release stage: R0 experimental/offline research.
+- License: GPL-3.0-only.
+- Software complete: **false**.
+- Operationally qualified: **false**.
+- Warning capability: **absent**.
 
-## 2. Direction (2026-08-18): Rust-native visualization
+The completion matrix predates much of the recent real-data, product-contract,
+reference-model, acquisition-hardening, and native-console work. Reconcile it by
+product reachability during the next implementation packages; do not use its old
+row counts as a current progress percentage.
 
-Maintainer direction supersedes the provisional Tauri/Svelte stack:
-visualizations are **Rust-native** (egui + eframe over wgpu), and the design
-must read as serious technical software — the browser prototype lacked visual
-separation and flow. Recorded as **ADR-0032**; the full UI/UX authority is
-**`planning/14-native-console-ui-design-specification.md`** (layout, color
-tokens, wavefront and intensity rendering rules, interaction, accessibility,
-performance budgets, golden-frame verification).
+## 2. Current capability by plane
 
-`apps/eew-viewer` (browser, PR #25) is **deleted**. Its only unique asset, a
-`scenario.json`, was byte-identical to the frozen reference vector already under
-`tests/fixtures/eew-reference-vector/v1/`. The §21 walk that gated the deletion
-is recorded at `evidence/reports/2026-08-18-early-viewer-acceptance-walk.md`.
-The reframed goal
-is a complete seismic **analysis and reporting** system — report/export design
-is now specified (planning/14 §12) rather than implicit.
+### Data plane — substantial
 
-## 3. Capability matrix (broad re-evaluation)
+Product-reachable and real-data-evidenced work includes:
 
-| Capability | State | Evidence / gap |
-| --- | --- | --- |
-| Bounded acquisition (SCEDC) | Working, identity-bound | 15-object corpus; issue #19 **closed** (PR #35): resume requires a prior receipt binding ten fields plus an exact rehash, entity tags are compared opaquely with absence represented explicitly, and transport failures are typed so repeated path failures stop a run. **Corpus expansion is no longer gated.** See `evidence/reports/2026-08-18-acquisition-identity-hardening.md` |
-| miniSEED admission | Working on real data | 230,417 records, zero rejections |
-| StationXML admission | Working on real data | CI_GSC 430 epochs, CI_PASC 305, exact bytes (PR #23) |
-| Timing continuity | Precision-aware, landed | PR #24; 1.4 µs jitter classified, 57.6 ms gaps untouched |
-| Normalization / DSP path | Built, **reachable from real archive records, and emitting nothing usable** | PR #36 opened the archive path: 200/200 records normalize against real StationXML and 1,200 three-component records drive the whole pipeline on two instrument classes with zero errors — but **every frame is unavailable**, no complete three-component window is ever formed, and the result is insensitive to the reorder window across its whole legal range. **Root cause established (PR #37): `WindowKey` requires both record boundaries to be exactly equal, so components group only when packetization is synchronized — which real Steim2 records never are.** Fix proposed in ADR-0034, not yet implemented. Blocks §24 verdicts |
-| Detection / picking | Absent | Lane F not started |
-| Association / location / magnitude | Absent | Lane F not started |
-| GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
-| Visualization | Native console runs, is inspectable, is accessible, and is gated | PRs #27-#34: license gate, `eew-viz` laws, scene and rasterizer, map renderer, egui painter, operable transport, nine golden frames, inspector / layer control / generated legend / keyboard map, and asserted AccessKit coverage. Projection corrected to one scale (ADR-0033). Verified three times on a real 1920x1080 display; planning/14 §14.1 tabulates what that found. §21 walk: five of eight satisfied, one structural, two assigned to Lane G |
-| Reporting | Absent (newly first-class) | planning/14 §12 |
-| Service / IPC / packaging | Absent | Lane H not started |
+- bounded SeedLink and HTTPS acquisition;
+- immutable capture and deterministic replay;
+- manifest-derived SCEDC acquisition;
+- receipt-bound trusted resume;
+- opaque listing/GET entity-tag comparison;
+- typed provider/transport stop conditions;
+- miniSEED 2/3 admission;
+- representation-precision continuity;
+- exact-source StationXML admission after the narrow vendored model repair;
+- structured exclusion of underspecified channels;
+- private corpus integrity and rights boundaries.
 
-Reading: the **data plane is solid and evidenced on real records**; the
-**science plane is contracts-only** past DSP; the **presentation plane is
-restarting on the native stack with a real specification**; reporting is
-greenfield. The alpha acceptance contract stood at 19 of 34, but the three
-visualization items previously credited to the browser prototype will be
-re-earned on the native console.
+### Scientific processing plane — built but blocked before usable real frames
 
-## 4. Standing constraints
+Real archive input reaches normalization and the composed DSP pipeline with no
+hard pipeline failure, but every real frame is unavailable because
+`ComponentAssembler` groups records only when their exact start and end
+boundaries match.
 
-- Raw SCEDC payloads never enter Git, releases, or fixtures; all payloads stay
-  in the private directory outside the repository.
-- `internal/` is never re-added to the public repository.
-- The synthetic attenuation relation is never presented as a calibrated
-  regional model; MMI and JMA are never interchangeable; missing is never
-  rendered as low.
-- Canonical vector `9faaeccc…` (lineage from historical `629a50e8…` recorded
-  in `research/eew-reference/VALIDATION.md`).
+Real Steim2 components are packetized independently. On the measured 1,200-record
+GSC slice, exact `(start, end)` pairs were shared by:
 
-## 5. Execution order
+| Components sharing a pair | Count |
+|---|---:|
+| 1 | 1,104 |
+| 2 | 48 |
+| 3 | **0** |
 
-Lane D-native is **closed** (§21 walk recorded, browser client deleted; the two
-open §21 items are assigned below to the lanes owning the missing producers).
-Lane A is **closed**: issue #19 was the last of its three defects.
+The pipeline reproduces that distribution exactly. The reorder deadline is not
+the cause and must not be increased to mask it.
 
-1. **Lane E — implement ADR-0034.** The chain is reachable from real archive
-   records, and the root cause of its empty output is established: `WindowKey`
-   is `(start, end, group)`, so components group only when their packetization
-   is byte-for-byte synchronized, which real records never are. Measured over
-   1,200 records, exact boundary pairs are shared by three records **never**.
-   The fix is windows defined by a time interval and coverage of it. The
-   largest part is that records must then be **sliced**, because a record
-   covering three windows contributes samples to each — that changes what every
-   downstream stage receives. ADR-0034 records the five open questions,
-   including that the reorder window keeps its present meaning and must not be
-   adjusted in response to this finding. Only then the §24 differential
-   comparison and per-stream verdicts, then the Ridgecrest block (§23).
-2. **Lane F** — detector / P-picker / association / point source, per the
-   campaign prompt, feeding real products to the console.
-3. **Lane G** — ground-motion, intensity, and fault products. Now carries two
-   named §21 items that display work cannot close: an **intensity grid product**
-   with declared basis, model id and qualification (the console's MMI rendering
-   path is built and tested but unreachable, and the display must not convert
-   PGA to MMI itself — that is the UI inventing science), and a **decision
-   record** with an issue/update/cancel/expire lifecycle so cancellation and
-   expiry can be observed rather than demonstrated by a fixture.
-4. **Lane H** — background service + IPC + diagnostics + packaging (now
-   targeting the native console; unblocks the remaining §43 items).
+ADR-0034 proposes deterministic time windows populated by sample coverage and
+record slicing. Until it is implemented:
 
-## 6. Known gaps and risks
+- real detector-ready Z/N/E frames do not exist;
+- the independent whole-chain DSP comparison cannot finish;
+- DSP Gate A cannot close;
+- real detector tuning is blocked.
 
-- The console has now been run on a real display and inspected. Doing so found
-  four defects that had passed the whole test suite: it crashed at startup with
-  no wgpu backend enabled, then rendered no text at all because `default_fonts`
-  was disabled and no replacement was bundled, then filled its cells with
-  hatching, then drew arrival fronts as disconnected stubs. All four are fixed,
-  and `planning/14` section 14 now opens with running the application and
-  looking at it.
-- Golden frames gate the rendering, but the console's **chrome** is still a
-  frame: the inspector, layer toolbar, and legend do not exist yet, so
-  provenance and the honesty encodings can be seen but not interrogated.
-- The dependency policy now admits BSL-1.0 and Zlib, and CC0-1.0 scoped to
-  `hexf-parse`; `RUSTSEC-2026-0192` (`ttf-parser` unmaintained, informational)
-  is ignored with a revisit trigger on every egui upgrade. Both were
-  maintainer-authorized under ADR-0032 and are recorded in `deny.toml`.
-- The `inventory` command still uses the strict exact-boundary comparison
-  (noted in PR #24) — not yet migrated to the precision-aware classifier.
-- Detector-recall work needs the event-rich Ridgecrest corpus, which waits on
-  issue #19.
-- Hosted CI remains externally blocked; all gate evidence is local.
+### Product-contract and reference plane — substantial
 
-## 7. Material references
+The repository has:
 
-ADR-0030/0031/0032 · planning/00 (map) · planning/12 (product semantics) ·
-planning/13 (offline reference) · **planning/14 (native console UI/UX)** ·
-`research/eew-reference/VALIDATION.md` · public PRs #17, #21–#26 · issues #19
-(open), #18/#20 (closed).
+- versioned Rust source, rupture, arrival, ground-motion, intensity, and grid
+  contracts;
+- cross-language deterministic vectors;
+- offline DSP, fault, arrival, intensity, and fault-injection references;
+- explicit separation of predicted, observed, updated, fused, and finalized
+  products.
 
-Git history and consolidated reports preserve completed work; this file is
-the execution cursor, not a changelog.
+These are contracts and references, not production estimators.
+
+### Presentation plane — substantial but fixture-owned
+
+The Rust-native console and `eew-viz` provide:
+
+- deterministic map and software-rasterizer paths;
+- replay controls;
+- Map, Products, Stations, and Lineage views;
+- layer control, generated legends, inspection, graticule, scale, and provenance;
+- finite-fault rupture and noncircular P/S front rendering;
+- uncertainty, missing, stale, extrapolated, and clipped states;
+- golden frames;
+- bundled fonts and explicit graphics backends;
+- keyboard and AccessKit coverage;
+- verification on a physical 1920×1080 display.
+
+The console still owns `scenario::Bundled`, replay time, and its current product
+projection. It is a high-quality deterministic scientific replay application,
+not yet the client of an authoritative backend.
+
+### Backend and application integration — absent
+
+`eewd` owns acquisition/capture only. There is no headless authority for:
+
+- scientific product revisions;
+- event identity and lifecycle;
+- replay/live clock shared with clients;
+- current-product store and revision journal;
+- local snapshot/delta protocol;
+- reconnect and catch-up;
+- decision cancellation/expiry;
+- redacted diagnostic export;
+- console state recovery.
+
+## 3. Current program direction
+
+The current normative integration plan is:
+
+```text
+planning/15-live-scientific-backend-console-integration-plan.md
+```
+
+The project will not continue choosing between “finish every scientific stage
+before client work” and “keep polishing a fixture console.” The sequence is:
+
+```text
+fix real detector-input assembly
++ build the authoritative backend contract against the bundled scenario
+→ close real DSP readiness
+→ cut the console over to backend snapshots and deltas
+→ add detector/picker/association/source products
+→ add ground-motion/intensity/decision products
+→ run archive replay and live shadow through the same client path
+```
+
+Broad fixture-only console feature expansion is paused. Console work remains
+appropriate for correctness, accessibility, backend-client abstraction,
+snapshot/delta projection, and integration behavior.
+
+## 4. Readiness gates
+
+### C0 — real detector-input readiness
+
+- ADR-0034 implemented;
+- deterministic sample-time windows;
+- record slicing and complete coverage semantics;
+- packetization invariance;
+- available real GSC and PASC three-component frames;
+- true gaps, overlaps, resets, and partial coverage retained;
+- bounded memory and latency.
+
+### C1 — real scientific observation readiness
+
+- per-stream DSP Gate A verdicts;
+- real station health and eligibility;
+- real detector-ready frames with complete timing, units, response, validity,
+  and reset lineage;
+- causal station ground-motion observations where supported.
+
+### C2 — event-product readiness
+
+- detections and picks;
+- bounded multi-hypothesis lifecycle;
+- point-source origin/location and uncertainty;
+- explicit magnitude state;
+- P/S arrival-field revisions.
+
+### C3 — shaking and decision readiness
+
+- station observations;
+- source prediction;
+- direct observed nowcast;
+- observation update;
+- explicit fusion only under a named policy;
+- intensity with method and uncertainty;
+- local experimental issue/update/cancel/expire lifecycle.
+
+### B0 — backend contract readiness
+
+- headless backend owns fixture clock, product store, revision journal, health,
+  snapshots, deltas, commands, cancellation, expiry, and diagnostics;
+- deterministic final state;
+- test adapter plus separate-process local IPC acceptance path.
+
+### B1/B2 — archive and live readiness
+
+- B1: verified archive replay through the same backend contract;
+- B2: bounded live shadow with visible data age, reconnect, provider loss, and
+  no public alerts.
+
+### U0/U1 — console cutover
+
+- U0: console consumes backend fixture snapshots/deltas and no longer owns the
+  authoritative scenario clock or scientific state;
+- U1: real station and scientific product groups enter through the same contract
+  without mode-specific or UI-scientific shortcuts.
+
+## 5. Immediate implementation packages
+
+### Package A — implement ADR-0034
+
+1. resolve the fixed window grid and sample-slicing contract;
+2. make coverage, not record framing, determine component membership;
+3. migrate synchronized-packet tests to coverage properties;
+4. preserve true gap/overlap/reset behavior;
+5. rerun GSC and PASC real archive input;
+6. close C0.
+
+### Package B — backend B0 in parallel
+
+1. define versioned capability, snapshot, delta, command, and error schemas;
+2. implement the current-product store and bounded revision journal;
+3. run the bundled scenario through that authority;
+4. implement a headless backend executable;
+5. implement deterministic snapshot/delta and reconnect tests;
+6. add local IPC and redacted diagnostics;
+7. close B0.
+
+### Package C — real DSP and science
+
+1. run the independent whole-chain comparison on available real frames;
+2. issue per-stream Gate A verdicts and close C1 where supported;
+3. implement transparent causal detection and P picking;
+4. run continuous development exposure;
+5. implement multi-hypothesis association and point-source location;
+6. publish source and arrival revisions; close C2.
+
+### Package D — console cutover
+
+1. introduce a console client projection updated only by snapshots and deltas;
+2. move the bundled scenario and replay clock behind the backend;
+3. preserve golden frames and accessibility expectations;
+4. add disconnected, catching-up, stale, and incompatible-service states;
+5. verify UI close/reopen catch-up; close U0.
+
+### Package E — shaking, decisions, and live shadow
+
+1. publish causal station ground-motion observations;
+2. select a development source-prediction baseline through evidence;
+3. implement direct nowcast and observation update separately;
+4. publish intensity without renderer-side conversion;
+5. implement local experimental decision lifecycle; close C3;
+6. attach archive replay and live shadow; close B1/B2 and U1;
+7. add packaging and user-test flows.
+
+## 6. Architecture constraints
+
+- One authoritative scientific/event/lifecycle implementation.
+- The backend remains runnable without the console.
+- The console remains presentation-only after U0.
+- No direct console-to-scientific-crate live shortcut.
+- No renderer-side source, MMI, arrival, fusion, or decision computation.
+- Bounded queues, protocol messages, waveform viewport requests, and revision
+  history.
+- Slow or disconnected clients cannot stall the scientific critical path.
+- Sequence gaps force catch-up or resnapshot; they are never ignored.
+- Event lifecycle and local decision actions remain separate.
+- Direct observed motion remains independent of source association.
+- Public warning and protective action remain disabled.
+
+## 7. Integration and failure tests
+
+Required before the integrated alpha:
+
+- snapshot plus deltas equals a fresh final snapshot;
+- duplicate deltas are harmless;
+- missing or out-of-order deltas trigger recovery;
+- UI restart obtains coherent current state;
+- backend restart has explicit stream-epoch behavior;
+- client slowness and queue saturation do not block science;
+- stale, disconnected, catching-up, and incompatible states are visible;
+- golden frames are reproduced from backend-delivered fixture products;
+- replay original-time, accelerated, and step modes converge to equivalent
+  final state;
+- no private waveform, metadata, token, username, or local path enters diagnostic
+  export or packages.
+
+## 8. Current risks
+
+- ADR-0034 is still proposed rather than implemented.
+- Record slicing changes the inputs seen by every downstream DSP stage and needs
+  careful continuity/reset tests.
+- Detector, picker, association, location, magnitude, real arrival, ground-motion,
+  intensity, and decision producers are absent.
+- A fixture-backed backend can become another demo shell if it is not connected
+  promptly to archive replay and real scientific products.
+- The native console is sophisticated enough that additional polish has lower
+  value than integration.
+- The completion matrix is stale.
+- Hosted cross-platform CI remains unobserved.
+
+None of these is an external blocker to the next software work.
+
+## 9. Exact next action
+
+Begin two work packages from current `main`:
+
+```text
+A. implement ADR-0034 coverage-based component windows and real-frame proof
+B. implement backend B0 schemas, product store, revision journal, and bundled-
+   scenario headless service
+```
+
+Merge each only on current local gates. Then close real DSP readiness and cut the
+console over through U0.
+
+Persistent user-facing boundary:
+
+```text
+EXPERIMENTAL REPLAY / RESEARCH SOFTWARE
+NOT AN OFFICIAL EARTHQUAKE WARNING SOURCE
+DO NOT USE FOR PROTECTIVE ACTION
+```
