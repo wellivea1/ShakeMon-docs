@@ -129,7 +129,30 @@ PASC's cadence fits inside the five-second ceiling with room to spare and still
 yields zero complete windows, which is the second reason the deadline is not the
 explanation.
 
-### What is established and what is not
+### Root cause, established in PR #37
+
+`WindowKey` is `(start_utc, end_exclusive_utc, group)`. Two records share a
+window only when **both** boundaries are exactly equal, and the key is the sole
+determinant of grouping — the reorder window decides when a window closes, never
+which records are in it. That is the whole explanation for the deadline sweep
+above: waiting longer cannot make two boundary pairs equal.
+
+Counting exact `(start, end)` pairs across the same 1,200 records:
+
+| Records sharing a pair | Distinct pairs |
+| --- | --- |
+| 1 | 1,104 |
+| 2 | 48 |
+| **3** | **0** |
+
+That distribution is the pipeline's output, one for one.
+`real_packetization_defeats_exact_boundary_windows` pins the mechanism, and its
+control makes the claim specific: identical packetization assembles into one
+window immediately, so the end boundary is the only variable.
+
+ADR-0034 proposes the fix.
+
+### What was established before the root cause was found
 
 Established: the group key is identical across the three channels of a station
 (provider, endpoint, network, station, location, channel family, metadata
