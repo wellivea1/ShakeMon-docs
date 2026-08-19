@@ -7,10 +7,10 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `ed2ca71` (`Reach the detector-input chain from acquired
-  archive objects`).
+- Public `main`: `566cd38` (`Pin the root cause of empty three-component
+  assembly`).
 - Internal record repository: private `wellivea1/seismic-code-internal`.
-- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **815 tests passed,
+- Local gates on Rust 1.97.0: `cargo xtask ci` exit 0, **816 tests passed,
   0 skipped**. Hosted GitHub Actions remains blocked by the account
   billing/spending condition — hosted results are **unobserved**, not failed.
 - Release stage: R0 experimental/offline research. License: GPL-3.0-only.
@@ -43,7 +43,7 @@ is now specified (planning/14 §12) rather than implicit.
 | miniSEED admission | Working on real data | 230,417 records, zero rejections |
 | StationXML admission | Working on real data | CI_GSC 430 epochs, CI_PASC 305, exact bytes (PR #23) |
 | Timing continuity | Precision-aware, landed | PR #24; 1.4 µs jitter classified, 57.6 ms gaps untouched |
-| Normalization / DSP path | Built, **reachable from real archive records, and emitting nothing usable** | PR #36 opened the archive path: 200/200 records normalize against real StationXML and 1,200 three-component records drive the whole pipeline on two instrument classes with zero errors — but **every frame is unavailable**, no complete three-component window is ever formed, and the result is insensitive to the reorder window across its whole legal range. Root cause open. See `evidence/reports/2026-08-18-archive-chain-reachability-and-component-assembly-finding.md`. Blocks §24 verdicts |
+| Normalization / DSP path | Built, **reachable from real archive records, and emitting nothing usable** | PR #36 opened the archive path: 200/200 records normalize against real StationXML and 1,200 three-component records drive the whole pipeline on two instrument classes with zero errors — but **every frame is unavailable**, no complete three-component window is ever formed, and the result is insensitive to the reorder window across its whole legal range. **Root cause established (PR #37): `WindowKey` requires both record boundaries to be exactly equal, so components group only when packetization is synchronized — which real Steim2 records never are.** Fix proposed in ADR-0034, not yet implemented. Blocks §24 verdicts |
 | Detection / picking | Absent | Lane F not started |
 | Association / location / magnitude | Absent | Lane F not started |
 | GM / intensity production | Contracts + offline reference only | `eew-products` + `research/eew-reference`; no production estimators |
@@ -75,15 +75,18 @@ Lane D-native is **closed** (§21 walk recorded, browser client deleted; the two
 open §21 items are assigned below to the lanes owning the missing producers).
 Lane A is **closed**: issue #19 was the last of its three defects.
 
-1. **Lane E** — the chain is now reachable from real archive records and the
-   next step is forced by what that revealed: **component assembly never forms a
-   complete three-component window on real record geometry**, so there is no
-   canonical orientation product, no detector-ready frame, and nothing for an
-   independent reference to compare against. Read `components.rs` window
-   formation against the measured geometry (per-channel record cadence 2.9–6.9 s,
-   boundaries unaligned across components) before touching any constant. Only
-   then the §24 differential comparison and per-stream verdicts, then the
-   Ridgecrest block (§23), which issue #19 unblocked.
+1. **Lane E — implement ADR-0034.** The chain is reachable from real archive
+   records, and the root cause of its empty output is established: `WindowKey`
+   is `(start, end, group)`, so components group only when their packetization
+   is byte-for-byte synchronized, which real records never are. Measured over
+   1,200 records, exact boundary pairs are shared by three records **never**.
+   The fix is windows defined by a time interval and coverage of it. The
+   largest part is that records must then be **sliced**, because a record
+   covering three windows contributes samples to each — that changes what every
+   downstream stage receives. ADR-0034 records the five open questions,
+   including that the reorder window keeps its present meaning and must not be
+   adjusted in response to this finding. Only then the §24 differential
+   comparison and per-stream verdicts, then the Ridgecrest block (§23).
 2. **Lane F** — detector / P-picker / association / point source, per the
    campaign prompt, feeding real products to the console.
 3. **Lane G** — ground-motion, intensity, and fault products. Now carries two
