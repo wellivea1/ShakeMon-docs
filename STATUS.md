@@ -7,11 +7,12 @@ Terminal status: **Checkpoint — continuation required**
 ## 1. Repository and claim state
 
 - Public code repository: private `wellivea1/seismic-code`.
-- Public `main`: `566cd38` (`Pin the root cause of empty three-component
-  assembly`).
+- Public `main`: `cde5cce` (`Add the deterministic sample grid ADR-0034 windows
+  are defined on`). C0 in progress; draft PR #40 carries the assembler
+  switchover, deliberately unmerged while red.
 - Internal record repository: private `wellivea1/seismic-code-internal`.
 - Latest reported local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
-  **816 tests passed, 0 skipped**.
+  **829 tests passed, 0 skipped**.
 - Hosted GitHub Actions remains blocked by the account billing/spending
   condition. Hosted results are **unobserved**, not code failures.
 - Release stage: R0 experimental/offline research.
@@ -62,8 +63,34 @@ GSC slice, exact `(start, end)` pairs were shared by:
 The pipeline reproduces that distribution exactly. The reorder deadline is not
 the cause and must not be increased to mask it.
 
-ADR-0034 proposes deterministic time windows populated by sample coverage and
-record slicing. Until it is implemented:
+ADR-0034 is **accepted** and its twelve bounded implementation decisions are
+settled. Implementation is under way:
+
+- the deterministic sample grid is **merged** (public PR #39). It is anchored to
+  the instrument's own sample phase rather than to UTC midnight, because real
+  records measured 8.300/8.391/8.393/8.394 ms past the second against a 10 ms
+  sample period and a UTC-anchored grid would have rejected every one of them;
+- the assembler switchover to grid windows and sample slices is preserved
+  **unmerged** in draft public PR #40, where 21 tests fail by design.
+
+Two kinds of work remain, both consequences of the design rather than incidental
+breakage:
+
+1. **Fixtures below window scale.** Most assembler tests use four-sample records
+   that cover 4 of a window's 100 samples. Partial coverage is not coverage
+   (decision 7), so those windows are correctly no longer eligible and the
+   fixtures must become window-sized.
+2. **Five downstream modules still process a whole record per window.**
+   `causal_filter`, `response_correction`, `causal_resampling`,
+   `orientation_transform` and `component_coherence` each iterate `records()`,
+   so a record spanning seven windows would be processed seven times. They must
+   iterate `slices()` and read the named sample range.
+
+`assemble_window` must also compute eligibility from coverage completeness
+rather than from record count. Then the campaign §8 invariant tests, then the §9
+real-data proof on `CI.GSC..HN[ZNE]` and `CI.PASC.00.HH[ZNE]`.
+
+Until that lands:
 
 - real detector-ready Z/N/E frames do not exist;
 - the independent whole-chain DSP comparison cannot finish;
