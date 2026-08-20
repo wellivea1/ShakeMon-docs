@@ -9,12 +9,13 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `5f6f8e963fdf259dc5b3f1863a93ab024e6dceed`.
+- Public `main`: `5ed9294`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
-  #45 open-and-draw wiring, #46 waveform surface.
-- Latest complete local gate: `cargo xtask ci` exit 0, **942/942 tests passed**.
+  #45 open-and-draw wiring, #46 waveform surface, #47 the four remaining
+  acceptance items, #48 layout and caption fixes plus a session generator.
+- Latest complete local gate: `cargo xtask ci` exit 0, **945/945 tests passed**.
 
 **B0 passed.** The logical contract is at `schemas/local-client/v1/`, implemented
 by `crates/eew-protocol`, with the published conformance vectors run as tests.
@@ -24,28 +25,33 @@ clock-drive decisions.
 **U0 passed.** The console owns no scientific state. `scenario.rs` is deleted
 rather than kept behind a compatibility path.
 
-**B1/H1 is partly done.** What works end to end, verified with real miniSEED
-records: a session descriptor is verified before anything is read, its objects
-are walked and admitted, and bounded viewports are published as products and
-drawn as stacked traces with gaps, units, and a cursor.
+**B1/H1 passed**, against section 8.7, verified by running the application:
 
-Four H1 acceptance items from §8.7 are **not** met, and none is blocked:
+| Criterion | Evidence |
+|---|---|
+| A real archive opens through the backend | `crates/eew-backend/tests/historical_replay.rs`, real miniSEED built at test time |
+| Station/channel products and viewports reach the console | verified on a display; 11 products including the session and its reference |
+| Original-time, accelerated, step, seek deterministic | command-driven clock, ADR-0036 |
+| Map/table/waveform selection synchronized | one `selected_channel`, set from any surface |
+| External-reference distinction unmistakable | `ExternalReviewedSource` geometry; both required lines shown |
+| Unsupported science explicitly unavailable | every unimplemented stage reads "not implemented" |
+| UI close/reopen and reconnect work | reconnect loop; daemon outlives the console |
+| Diagnostics redacted | `crates/eew-backend/src/diagnostics.rs`, redaction by construction |
+| One-command launch | `cargo xtask alpha`, verified end to end |
+| Physical user testing can begin | script at `evidence/reports/2026-08-20-h1-user-testing-script.md`; `make_demo_session` gives a tester something to open |
 
-1. Waveform-lane selection does not synchronize with the map and table. The
-   lanes draw; they do not accept a click. Next: a hit test in
-   `apps/eew-console/src/waveform_view.rs` against `lane_top`, feeding the same
-   `pinned` state the map sets.
-2. The external reviewed source is carried by the session descriptor
-   (`ExternalReference`) but the backend does not publish it as a
-   `source_revision` with `ExternalReviewedSource` geometry, so the console
-   cannot yet show the "external historical reference / system detection
-   unavailable" distinction §8.6 requires. Next:
-   `crates/eew-backend/src/scenario.rs`, beside `session_envelope`.
-3. `export_diagnostics` is still refused with `command_rejected`. Next:
-   `crates/eew-backend/src/service.rs`, the `SelectSite | ExportDiagnostics`
-   arm.
-4. Launch is two commands, not one, and nothing is packaged. Next: an xtask
-   subcommand that starts the daemon and the console together.
+Three defects were found by running the alpha rather than by testing it: the
+external-reference header overlapped itself in the narrow rail, the transport
+caption described the bundled demo while a real session was open, and the event
+identifier truncated. All three are fixed in #48.
+
+What H1 does **not** establish, and no artifact here claims: detector accuracy,
+live latency, warning time, alert reliability, or equivalence to an official
+system. The waveform path draws raw counts labelled as counts; response-corrected
+representations remain gated behind the DSP work ADR-0035 measured.
+
+Next: Package 5 — live-ready UI states and the alert-delivery seam, which is
+fixture-tested state rather than live input.
 
 ## 1. Repository and claim state
 
