@@ -9,14 +9,14 @@ operationally qualified.
 - Public repository: private `wellivea1/seismic-code`.
 - Public development branch: `c0-coverage-windows-wip`, draft PR #40.
 - Current local public head:
-  `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` (`Make component timing
-  basis explicit and fail closed`), two commits ahead of the remote branch at
-  this status update.
+  `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` (`Bind digital-chain
+  evidence to exact metadata epochs`), three commits ahead of the remote branch
+  at this status update.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
-  `main`; the pre-update head is `31e6455` and was three commits ahead of its
+  `main`; the pre-update head is `6518ff8` and was four commits ahead of its
   remote.
 - Latest complete local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
-  **856/856 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
+  **863/863 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
   warning-denied Clippy, fuzz-crate checks, doctests, Rust documentation, the
   22-case official-libmseed differential verifier, both dependency-policy
   graphs, 23,417 deterministic fuzz-smoke executions, spelling, Actions lint,
@@ -42,29 +42,32 @@ ADR-0034 and the independent streaming-DSP review plan.
 
 Most recently completed bounded milestone:
 
-- public commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` selects a
-  complete-evidence window timing basis independent of registered arrival
-  permutation and finalizes by window ordinal;
-- every retained slice now exposes its observed grid, phase, timestamp quantum,
-  raw signed residual, allowance, and alignment verdict;
-- every record boundary inside a channel window exposes sample, metadata
-  snapshot/epoch, response hash, rate, transport session, and encoding
-  continuity;
-- rejected timing, gaps, or processing-basis transitions withhold continuous
-  digital/physical materialization while preserving raw slices;
-- waveform health, scalar filtering, and response correction clear causal state
-  and emit typed unavailable outcomes instead of poisoning the detector-input
-  pipeline;
-- registered cases cover arrival permutation, the reconstructed measured SCEDC
-  phases, over-precision and half-period ambiguity, ordinal late protection,
-  epoch/response/rate/session/encoding/snapshot transitions, overlap ownership,
-  and non-poisoning propagation;
+- public commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` requires an
+  exact canonical source, waveform observation time, sample rate, and detector
+  band, then selects exactly one half-open covering StationXML epoch;
+- every assessment retains acquisition provenance plus snapshot, epoch, decoded
+  response, retained response-model, decoded-stage, evaluated-coefficient, and
+  chain-lineage hashes;
+- nonempty coefficient stages are dispatched only through their declared
+  family; FIR symmetry is expanded, analog coefficient and digital pole-zero
+  conventions remain typed refusals, and declared rates must compose backwards
+  from the actual waveform rate;
+- passband measurement now uses a 16,385-point fine grid, trapezoidal RMS/mean,
+  a nested 4,097-point convergence check, honest sampled-extrema semantics, and
+  conservative resolution deltas;
+- finite/range/Nyquist/resource/tolerance checks fail closed, per-stage delay
+  checks prevent cancellation, and nonnegative `i64` nanosecond tolerances no
+  longer saturate at approximately 2.147 seconds;
+- all six exact 2017 GSC HN/PASC HH targets bind to their expected epochs and
+  deterministically reject the shared FIR on phase dispersion and its stage-4
+  delay declaration;
 - evidence:
-  `evidence/reports/2026-08-20-component-window-timing-and-processing-basis.md` and
-  `.json`;
-- verdict: **pass for the registered ADR-0036 engineering invariants, evidence
-  classes 5 and 6**. No physical clock accuracy, natural-data coverage,
-  latency, throughput, reliability, or scientific improvement is claimed.
+  `evidence/reports/2026-08-20-epoch-bound-digital-chain-measurement.md` and
+  `.json`; ADR-0037;
+- verdict: **pass for the registered ADR-0037 engineering contract, evidence
+  classes 5 and 6; fail for the exact-target ADR-0035 scientific profile,
+  evidence class 4**. No continuous-extremum, natural-event, latency,
+  throughput, reliability, or scientific-improvement claim is made.
 
 This milestone does **not** close C0.
 
@@ -117,20 +120,22 @@ not be presented as a live completion rate.
 
 ### 3.3 Exact target response metadata
 
-The current exact 2017 GSC HN and PASC HH target epochs both contain the same
-65-tap digital FIR stage. Direct measurement over the registered passband gives:
+The exact 2017 GSC HN and PASC HH waveform targets all bind to one explicit
+covering epoch and contain the same 65-tap digital FIR stage. The version-2
+measurement over the registered passband gives:
 
 | Metric | ADR-0035 tolerance | Exact target estimate | Verdict |
 |---|---:|---:|---|
-| maximum magnitude deviation | 2% | 1.5570% | pass |
-| RMS magnitude deviation | 1% | 0.9098% | pass |
-| group-delay spread | 0.5 ms | 7.0279 ms | fail |
-| declared-delay residual | 1 ms | -0.7619 ms | pass |
+| maximum magnitude deviation | 2% | 1.557065% | pass |
+| RMS magnitude deviation | 1% | 0.910406% | pass |
+| group-delay spread | 0.5 ms | 7.027870 ms | fail |
+| residual after declared correction | 1 ms | -0.765896 ms | pass |
+| stage-4 derived minus declared delay | absolute 0.5 ms | -0.965896 ms | fail |
 
-The existing 2026-08-19 digital-chain report selected the first historical
-response sharing a source/rate label rather than the explicit waveform epoch.
-Its GSC/PASC comparison is therefore not authoritative for the exact 2017
-target records and must be superseded after the report tool is made epoch-aware.
+The 2026-08-19 source/rate-first digital-chain report is retained but explicitly
+superseded for exact-target use. The 2026-08-20 machine report holds all six
+waveform, snapshot, epoch, response, stage, and coefficient hashes and the
+nested-grid deltas.
 
 The exact target FIR has 64 roots: 57 inside and 7 outside the unit circle, with
 none on it. An exact causal stable inverse is therefore unavailable. Any later
@@ -141,15 +146,16 @@ or approximate phase equalization; a naive inverse is not permitted.
 
 | Gate or invariant | Verdict | Evidence and claim limit |
 |---|---|---|
-| Local repository engineering gate | pass | `cargo xtask ci`, 856/856; local Windows only |
+| Local repository engineering gate | pass | `cargo xtask ci`, 863/863; local Windows only |
 | ADR-0034 decision-11 resource bounds | pass | 2026-08-20 resource-invariants report; class 5/6 only |
 | Multi-window admission atomicity | pass for registered faults | later-full-window and total-capacity tests |
 | Unique pending-record accounting | pass for registered case | two windows with different deadlines; in-process only |
 | ADR-0036 timing and processing-basis contract | pass for registered cases | 2026-08-20 timing-and-processing-basis report; class 5/6 only |
 | Downstream basis rejection | pass for registered case | typed unavailable frame; 0 hard failures; pipeline not poisoned |
+| ADR-0037 exact epoch/family/numerical contract | pass for registered cases | six exact targets plus class-5/6 join, family, rate, delay, resource, and numerical faults |
 | Hosted cross-platform CI | insufficient evidence | jobs never started because of GitHub billing/spend limit |
-| C0 real detector-input readiness | insufficient evidence | historical waveform/response epoch join and broader response families remain open |
-| ADR-0035 exact target digital chain | fail | group-delay spread 7.0279 ms exceeds 0.5 ms |
+| C0 real detector-input readiness | insufficient evidence | broader analog response families and nonminimum-phase correction remain open |
+| ADR-0035 exact target digital chain | fail | group-delay spread 7.027870 ms exceeds 0.5 ms; stage-4 delay disagreement is 0.965896 ms against 0.5 ms |
 | Natural-event scientific performance | insufficient evidence | no registered paired natural-data benchmark |
 | Prospective or public-candidate qualification | insufficient evidence | no frozen prospective exposure or independent review |
 
@@ -157,35 +163,27 @@ No R or S result is presented as a C qualification.
 
 ## 5. Open C0 correctness blockers
 
-1. **Digital-chain measurement is not epoch-safe.** The report example dedupes
-   by source/rate label, not explicit metadata instant and response hash.
-   Nonempty coefficient stages also need transfer-function-family validation;
-   analog coefficient conventions must not be evaluated as a digital
-   z-transform. Exported measurement must validate finite passband/anchor and
-   Nyquist, avoid low-resolution extrema claims, enforce per-stage delay
-   agreement rather than allowing cancellation, and remove the permissive
-   2.147-second tolerance saturation.
-
-2. **Exact target response families remain unsupported.** GSC uses an analog
+1. **Exact target response families remain unsupported.** GSC uses an analog
    zero/pole stage with 0 zeros and 4 poles; PASC uses 4 zeros and 6 poles. The
    production corrector supports only the earlier narrow registered family.
-   Broader correction begins only after blocker 1 passes and the nonminimum-
-   phase design is decided by ADR.
+   The shared FIR is nonminimum phase, so broader correction requires a bounded
+   regularized or approximate causal design chosen by ADR; a naive inverse is
+   not permitted.
 
 ## 6. Standing-lane health
 
 - Raw transport capture: no live provider request or capture was performed in
   this milestone. Existing private corpus bytes remain outside both repositories.
-- Integrity/replay tooling: healthy locally; complete registered gate passes.
+- Integrity/replay tooling: healthy locally; complete registered gate passes
+  with 863/863 tests.
 - CI: local gate healthy; hosted cross-platform observation blocked by GitHub
   account billing/spending state.
 - Security/dependencies: no dependency, credential, signing, privacy, network,
   provider-terms, license, patent/FTO, model, or coefficient boundary changed.
-- Documentation/evidence: this status and the 2026-08-20 resource-invariants
-  and timing-and-processing-basis reports supersede the stale claim that PR #40
-  intentionally has 21 failing tests. The 2026-08-19 digital-chain result
-  remains retained as historical evidence but is explicitly non-authoritative
-  for exact target epochs.
+- Documentation/evidence: ADR-0037 and the 2026-08-20 epoch-bound report now
+  supersede the 2026-08-19 digital-chain result for exact target epochs. The old
+  report remains retained as historical evidence. The resource-invariants and
+  timing-and-processing-basis reports remain current for their own contracts.
 
 ## 7. Current risks and claim limits
 
@@ -203,19 +201,16 @@ No R or S result is presented as a C qualification.
 
 ## 8. Next bounded action
 
-Correct the C0 digital-chain measurement so every waveform target is joined to
-the StationXML channel epoch that explicitly covers its record time:
+Write the broader response-correction ADR before changing production DSP:
 
-1. require an exact waveform observation time and canonical channel identity;
-2. select exactly one covering metadata epoch and retain snapshot, epoch, and
-   response hashes in the machine report;
-3. reject missing, ambiguous, non-covering, or source/rate-mismatched joins;
-4. dispatch coefficient stages only through their declared transfer-function
-   family and fail closed on unsupported analog/digital conventions;
-5. validate finite passband/anchor and Nyquist, per-stage delay agreement, and
-   extrema resolution without permissive tolerance saturation;
-6. rerun the exact GSC/PASC target comparison, preserve the 2026-08-19 result as
-   superseded evidence, execute the full gate, and record the new verdict.
-
-Only after that evidence join and measurement contract pass should broader
-response-correction support or a nonminimum-phase design ADR begin.
+1. retain the exact GSC 0-zero/4-pole and PASC 4-zero/6-pole analog response
+   structures, normalization, units, sensitivity anchor, and epoch lineage;
+2. define the requested physical output and the causal regularization band,
+   edge taper, gain/noise amplification cap, transient validity, and delay;
+3. decide whether the nonminimum-phase FIR is left in place with an explicit
+   failed profile, approximated by a bounded causal equalizer, or handled by a
+   separately scored alternative; do not use an unstable exact inverse;
+4. register analytical and SciPy reference vectors, failure/overload/reset/
+   rollback behavior, and exact-target comparisons before implementation;
+5. implement only the selected bounded family, run the full gate, and rerun the
+   six exact targets without changing ADR-0035 after seeing outcomes.

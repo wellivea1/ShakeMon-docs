@@ -1,5 +1,11 @@
 # SCEDC digital-chain passband equivalence: measurement and verdict
 
+> **Superseded for exact-target use.** This diagnostic selected the first
+> historical response sharing a source/rate label. The epoch-bound rerun in
+> [`2026-08-20-epoch-bound-digital-chain-measurement.md`](2026-08-20-epoch-bound-digital-chain-measurement.md)
+> is authoritative for the exact 2017 C0 targets. This report is retained
+> unchanged below as historical evidence.
+
 - Date: 2026-08-19
 - Decision applied: ADR-0035
 - Tool: `cargo run -p eew-core --example digital_chain_report -- <stationxml> 0.5 20`

@@ -42,3 +42,4 @@ Accepted decisions:
 - [`0034-component-windows-follow-coverage-not-record-boundaries.md`](0034-component-windows-follow-coverage-not-record-boundaries.md)
 - [`0035-digital-filter-chains-are-admitted-by-measured-passband-equivalence.md`](0035-digital-filter-chains-are-admitted-by-measured-passband-equivalence.md)
 - [`0036-component-window-timing-and-processing-basis.md`](0036-component-window-timing-and-processing-basis.md)
+- [`0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md`](0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md)

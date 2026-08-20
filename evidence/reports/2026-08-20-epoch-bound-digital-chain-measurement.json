@@ -1,0 +1,254 @@
+{
+  "schema": "eew.epoch-bound-digital-chain-evidence/1",
+  "date": "2026-08-20",
+  "public_commit": "177f2cf98d1c6bb7306ea1a70376ff3161dee4a8",
+  "public_branch": "c0-coverage-windows-wip",
+  "decision": "ADR-0037",
+  "extends_decision": "ADR-0035",
+  "evidence_classes": {
+    "exact_target_comparison": "historical_scientific_replay_without_latency_claim",
+    "registered_faults": "synthetic_fault_injection",
+    "implementation_checks": "component_tests_and_analytical_reasoning"
+  },
+  "candidate": {
+    "report_envelope_schema": "eew.digital-chain-report-envelope/1",
+    "assessment_schema": "eew.epoch-bound-digital-chain-assessment/1",
+    "profile_identity": "eew.digital-chain-passband-equivalence/2",
+    "evaluation_identity": "eew.digital-chain-dense-uniform-trapezoid-with-nested-resolution-check/1",
+    "extrema_semantics": "dense_uniform_sampled_estimate_with_nested_grid_delta_added_to_gate_no_exact_continuous_extremum_claim",
+    "response_correction_identity": "eew-core/causal-sensitivity-anchored-pz-correction/2",
+    "response_correction_channel_schema": "eew.causal-response-correction-channel.summary/2",
+    "response_correction_window_schema": "eew.causal-response-correction-component-window.summary/2",
+    "resampling_window_schema": "eew.causal-resampling-component-window.summary/2",
+    "orientation_window_schema": "eew.canonical-orientation-component-window.summary/2",
+    "coherence_window_schema": "eew.component-coherence-window.summary/2",
+    "detector_input_frame_schema": "eew.detector-input-frame.summary/2",
+    "cli_output_schema": "eewctl.waveform.assemble/10"
+  },
+  "configuration": {
+    "observation_time_unix_nanos": 1484006400008300000,
+    "waveform_sample_rate_hz": 100.0,
+    "passband_low_hz": 0.5,
+    "passband_high_hz": 20.0,
+    "anchor_frequency_hz": 1.0,
+    "evaluation_points": 16385,
+    "evaluation_frequency_step_hz": 0.001190185546875,
+    "resolution_check_points": 4097,
+    "resolution_check_frequency_step_hz": 0.0047607421875,
+    "maximum_resolution_magnitude_delta": 0.000001,
+    "maximum_resolution_delay_delta_seconds": 0.000001,
+    "resource_bounds": {
+      "maximum_response_stages": 64,
+      "maximum_expanded_coefficients_per_stage": 4096,
+      "maximum_evaluated_chain_coefficients": 16384
+    },
+    "frozen_tolerances": {
+      "maximum_magnitude_deviation": 0.02,
+      "rms_magnitude_deviation": 0.01,
+      "residual_delay_seconds": 0.001,
+      "group_delay_variation_seconds": 0.0005
+    }
+  },
+  "metadata_acquisition": [
+    {
+      "station": "CI.GSC",
+      "provider": "scedc-pds",
+      "endpoint": "ARCHIVE:stationxml",
+      "transport_session": "ci-gate-a-smoke-2017-010-011-v1",
+      "retrieved_at_unix_nanos": 1786965218000000000,
+      "source_url": "https://scedc-pds.s3.us-west-2.amazonaws.com/FDSNstationXML/CI/CI_GSC.xml",
+      "stationxml_snapshot_sha256": "6c07b86f8a9a6f53119b19703eedbcd58b0a54859c36a9c5a3e9ca22024cfbf2"
+    },
+    {
+      "station": "CI.PASC",
+      "provider": "scedc-pds",
+      "endpoint": "ARCHIVE:stationxml",
+      "transport_session": "ci-gate-a-smoke-2017-010-011-v1",
+      "retrieved_at_unix_nanos": 1786965219000000000,
+      "source_url": "https://scedc-pds.s3.us-west-2.amazonaws.com/FDSNstationXML/CI/CI_PASC.xml",
+      "stationxml_snapshot_sha256": "8323527c06fb92f082b5fa08f567b09cb6fcc33efb9ec3377008116ae513d158"
+    }
+  ],
+  "shared_digital_measurement": {
+    "digital_stage_number": 4,
+    "digital_stage_kind": "fir",
+    "fir_symmetry": "none",
+    "declared_numerator_coefficient_count": 65,
+    "evaluated_numerator_coefficient_count": 65,
+    "denominator_coefficient_count": 0,
+    "digital_stage_decoded_sha256": "ca34d01b549075cfeb57fcd34dd5fdd444e017b3a43561e79ba4a595063a10b4",
+    "evaluated_coefficient_sha256": "b86be7b0baa1bdc8e828324685ecd31f2bb458a166d1ab6c7f7767ee226f7070",
+    "cumulative_coefficient_sha256": "9012b9d1ddbaa5ad63cc7eb062e6a2e9eef5ebc24ef7461d353ab0d7cd56e0e7",
+    "maximum_magnitude_deviation": 0.015570650388383456,
+    "rms_magnitude_deviation": 0.009104064706425418,
+    "intrinsic_delay_seconds": 0.040641104275567635,
+    "group_delay_variation_seconds": 0.007027870014341971,
+    "declared_delay_seconds": 0.041607,
+    "declared_correction_seconds": 0.041407,
+    "residual_delay_seconds": -0.0007658957244323639,
+    "stage_declared_delay_residual_seconds": -0.0009658957244323627,
+    "resolution_deltas": {
+      "maximum_magnitude_deviation": 3.683413574151473e-10,
+      "rms_magnitude_deviation": 3.444708129851648e-10,
+      "intrinsic_delay_seconds": 6.535335467239278e-11,
+      "group_delay_variation_seconds": 0.0
+    },
+    "rejections": [
+      "group_delay_variation_exceeded",
+      "declared_delay_disagrees"
+    ],
+    "verdict": "rejected"
+  },
+  "targets": [
+    {
+      "display_source": "CI.GSC..HNE",
+      "canonical_source": "FDSN:CI_GSC__H_N_E",
+      "waveform_content_sha256": "0a8e9088e4a759f7b7fca892b185f55744ec903fce0d86c48e4138816543a772",
+      "metadata_epoch_start_unix_nanos": 1449595800000000000,
+      "metadata_epoch_end_unix_nanos": 1506616200000000000,
+      "metadata_epoch_sha256": "db88c56ec68c140caadae7e5f6ec9edb92d22c721c8d91ceab4ef5856cdea511",
+      "decoded_response_sha256": "8c436c4aec8ab00b6e11fc76f813ca02c72a148254a3c9878689100a391e0d8d",
+      "retained_response_model_sha256": "fd91099985f0589c327f05fe2991bc9535ba0bb71b369bb45d8ce0fcc9a31d1d",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "a3042697bafa3f036e9260aac4a2ff9032b1f7a915f8d8d28ace135bb4ddda2d",
+      "verdict": "rejected"
+    },
+    {
+      "display_source": "CI.GSC..HNN",
+      "canonical_source": "FDSN:CI_GSC__H_N_N",
+      "waveform_content_sha256": "e3a105ab9dba0f5f35571a11bed9d24b16da270cff8a2badfab92de34910544e",
+      "metadata_epoch_start_unix_nanos": 1449595800000000000,
+      "metadata_epoch_end_unix_nanos": 1506616200000000000,
+      "metadata_epoch_sha256": "4dd4089bb6d50957b80e5df05ef4bbfd7ca32bd57d8a172d36cdb7986a478be8",
+      "decoded_response_sha256": "63969ffb1b86ae10f09282be6766a47296124fe7632d031723c4cbe8e7711aea",
+      "retained_response_model_sha256": "09eaac98de552847d518c6077b36a4d247a2198630cc66057acf960c199f59d5",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "a3042697bafa3f036e9260aac4a2ff9032b1f7a915f8d8d28ace135bb4ddda2d",
+      "verdict": "rejected"
+    },
+    {
+      "display_source": "CI.GSC..HNZ",
+      "canonical_source": "FDSN:CI_GSC__H_N_Z",
+      "waveform_content_sha256": "7dbd6826eedb840ac63a0a8b2682e14663e8b8c3e8cb251c7a6a9217b91dd787",
+      "metadata_epoch_start_unix_nanos": 1449595800000000000,
+      "metadata_epoch_end_unix_nanos": 1506616200000000000,
+      "metadata_epoch_sha256": "a767e09b3f813cf14f9171e1e410639c17363e9306dbbba8076458e25c2dc9d9",
+      "decoded_response_sha256": "011562058c23fbd3be03d8b992c2827122739618c839feaf079b820117ea4780",
+      "retained_response_model_sha256": "beeff7d3450f20ebc880531a14c613cfa1a8b810361ebfcca0f918f63fcd1d71",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "a3042697bafa3f036e9260aac4a2ff9032b1f7a915f8d8d28ace135bb4ddda2d",
+      "verdict": "rejected"
+    },
+    {
+      "display_source": "CI.PASC.00.HHE",
+      "canonical_source": "FDSN:CI_PASC_00_H_H_E",
+      "waveform_content_sha256": "eea9a13aad992e16f0dbc3f70dcf82bab38a70d1463ac7698189eb1067e57728",
+      "metadata_epoch_start_unix_nanos": 1435104000000000000,
+      "metadata_epoch_end_unix_nanos": 1691173800000000000,
+      "metadata_epoch_sha256": "39786f43866b9eedbefad2c780a9764303807f3cf376aeb9578f96785045f7f5",
+      "decoded_response_sha256": "49a9d0c56f99defd7b84ffaa7df528c7e9a86b19ddf76026a243d1cc05949793",
+      "retained_response_model_sha256": "fecf5364d0f1bd00feae3069f94b9312bfffc029f93a9ecf8602979206327b76",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "d5f65922edfdbf3848fb2c22d4898778a29f0f64a51c4f87a4f34ad42e7164c7",
+      "verdict": "rejected"
+    },
+    {
+      "display_source": "CI.PASC.00.HHN",
+      "canonical_source": "FDSN:CI_PASC_00_H_H_N",
+      "waveform_content_sha256": "988375d1b736649b18a29fae03517cea0c46d93130db986a0f42441b1ee541cc",
+      "metadata_epoch_start_unix_nanos": 1435104000000000000,
+      "metadata_epoch_end_unix_nanos": 1691173800000000000,
+      "metadata_epoch_sha256": "9e48b809d37060fa9c0901e923f57225a29b6851ffdc3e375c89939e60b2d737",
+      "decoded_response_sha256": "389d8cc307127a9e505bb004470a1bd3f6c37daf9d0ced4bd9ae07093b6db19e",
+      "retained_response_model_sha256": "2c837a3ab1251dafd5eb4973f973bc8935f052971dff317ff2a3db2588d00622",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "d5f65922edfdbf3848fb2c22d4898778a29f0f64a51c4f87a4f34ad42e7164c7",
+      "verdict": "rejected"
+    },
+    {
+      "display_source": "CI.PASC.00.HHZ",
+      "canonical_source": "FDSN:CI_PASC_00_H_H_Z",
+      "waveform_content_sha256": "c0d089c46f020c47c8b476afd07b5f02e6c612b7541f332665f860e9601d8f48",
+      "metadata_epoch_start_unix_nanos": 1435104000000000000,
+      "metadata_epoch_end_unix_nanos": 1691173800000000000,
+      "metadata_epoch_sha256": "6f6d8d665a8c6b7be5cb84d4b71b103dcb420ef756456584202042ccecec5718",
+      "decoded_response_sha256": "792c7bf2749deb1f9d63fd16249db0489d5eb3404a31c710a401135e795a4499",
+      "retained_response_model_sha256": "a9fb6b24e76fdd1e18045456083a1bff91c56ca72ad42cc53898d29b13910270",
+      "shaped_stage_number": 1,
+      "chain_stage_lineage_sha256": "d5f65922edfdbf3848fb2c22d4898778a29f0f64a51c4f87a4f34ad42e7164c7",
+      "verdict": "rejected"
+    }
+  ],
+  "verdicts": [
+    {
+      "gate": "ADR-0037-exact-target-and-evaluation-contract",
+      "verdict": "pass_for_registered_cases",
+      "claim_limit": "six exact historical targets plus registered synthetic joins, family, rate, tolerance, numerical, and delay faults"
+    },
+    {
+      "gate": "ADR-0035-exact-target-digital-chain",
+      "verdict": "fail",
+      "reason": "7.027870014341971 ms sampled group-delay spread exceeds 0.5 ms and the stage delay differs from its declaration by 0.9658957244323627 ms plus resolution delta"
+    },
+    {
+      "gate": "C0-real-detector-input-readiness",
+      "verdict": "insufficient_evidence",
+      "reason": "the exact analog response families and a bounded nonminimum-phase correction design remain unsupported"
+    }
+  ],
+  "tests": {
+    "focused_digital_chain": {
+      "passed": 12,
+      "failed": 0
+    },
+    "eew_core_all_targets": {
+      "passed": 213,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 863,
+      "failed": 0,
+      "skipped": 0
+    },
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_ci_exit_code": 0
+  },
+  "registered_faults": [
+    "exact_half_open_epoch_boundary",
+    "identical_target_has_identical_serialized_assessment",
+    "source_absent",
+    "source_present_without_covering_epoch",
+    "ambiguous_covering_snapshots",
+    "waveform_metadata_sample_rate_mismatch",
+    "analog_coefficients_not_evaluated_as_digital",
+    "fir_odd_symmetry_expansion",
+    "fir_even_symmetry_expansion",
+    "invalid_floating_tolerance",
+    "negative_nanosecond_tolerance",
+    "i64_max_nanosecond_tolerance_without_saturation",
+    "passband_and_anchor_nyquist_validation",
+    "nonfinite_measurement_input",
+    "opposite_per_stage_delay_errors_do_not_cancel",
+    "nested_evaluation_resolution_convergence"
+  ],
+  "supersedes_for_exact_target_use": "evidence/reports/2026-08-19-scedc-digital-chain-passband-equivalence-measurement.md",
+  "claims_not_made": [
+    "C0_completion",
+    "exact_continuous_domain_extrema",
+    "full_instrument_response_removal",
+    "natural_event_accuracy",
+    "latency",
+    "warning_time",
+    "throughput",
+    "long_run_reliability",
+    "operational_qualification"
+  ],
+  "network_access_during_measurement": false,
+  "raw_provider_payload_in_report": false,
+  "provider_derived_metadata_and_hashes_in_internal_report": true,
+  "provider_data_redistribution_authorized": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
