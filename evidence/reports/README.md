@@ -211,3 +211,13 @@ Current Iteration 3 station-local resampling evidence:
   local-gate, and private reachability result; it promotes only the version-2
   station-local integer resampler and leaves the causal replay clock, DSP Gate
   A, C0, latency, natural-waveform, and operational claims open
+
+Current Iteration 3 causal archive evidence:
+
+- [`2026-08-20-causal-archive-availability.md`](2026-08-20-causal-archive-availability.md)
+- [`2026-08-20-causal-archive-availability.json`](2026-08-20-causal-archive-availability.json),
+  the pre-registered ADR-0040/EXP-0004 complete-record-end schedule, exact
+  end-offset clock, unchanged 250 ms deadline, final-flush, permutation,
+  station-isolation, private value-free execution, and complete local-gate
+  result; it promotes only the bounded archive execution boundary and records
+  EXP-0002, DSP Gate A, and C0 as insufficient evidence

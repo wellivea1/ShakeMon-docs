@@ -9,28 +9,30 @@ operationally qualified.
 - Public repository: private `wellivea1/seismic-code`.
 - Public development branch: `c0-coverage-windows-wip`, draft PR #40.
 - Current public and remote branch head:
-  `d8fa9c8804fea0728016de34ebb9475e71ed796b` (`Test station-local
-  orientation grid identity`), published to the existing draft PR #40 after
-  the complete local gate passed.
+  `6aece2df7fb7d18bfc162f05f785b5862ae98483` (`Reject duplicate archive
+  replay identities`), published to the existing draft PR #40 after the
+  complete local gate passed.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
-  `main`; published phase-preserving result head
-  `e3a20a60f8da897ce6360577be89736491312829` is the parent of the current
-  ADR-0040/EXP-0004 registration.
+  `main`; published ADR-0040/EXP-0004 registration head
+  `96dd69a6c170337f375be8d4c7492f946f167617` is the parent of the current
+  result record.
 - Latest complete local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
-  **876/876 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
+  **882/882 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
   warning-denied Clippy, fuzz-crate checks, doctests, Rust documentation, the
   22-case official-libmseed differential verifier, both dependency-policy
   graphs, 23,417 deterministic fuzz-smoke executions, spelling, Actions lint,
   and TOML formatting passed.
-- Hosted GitHub Actions run `32370659126` for the exact current head did not
-  start any of its 12 jobs. Every job was
+- Hosted GitHub Actions run `32376997570` for the exact current head did not
+  start any of its 12 jobs; all 12 job records contain zero steps. Every job was
   rejected by GitHub because recent account payments failed or the Actions
   spending limit must be increased. This is not test evidence and is not a code
   failure. PR #40 remains draft and unmerged because hosted evidence is
   insufficient.
-- `cargo xtask completion-status --json` remains nonzero: 96 required rows,
+- `cargo xtask completion-status --json` remains nonzero: 97 total rows, 96
+  required rows,
   20 implemented, 20 partial, 56 not implemented, 0 externally blocked, and 1
-  superseded. Software completion and operational qualification are false.
+  superseded, with 0 invalid or stale rows. Software completion and operational
+  qualification are false.
 
 Do not publish `internal/`, private waveform bytes, StationXML snapshots, or
 provider-derived products through the public source repository.
@@ -72,7 +74,7 @@ Previously completed production milestone:
   classes 4–6**. No exact continuous-extremum, generic evalresp, natural-event,
   latency, throughput, reliability, or scientific-improvement claim is made.
 
-Most recently completed production milestone:
+Previous production milestone:
 
 - public commit `38aa05b157ed3aba6c61e3644aa9cf70d0b0a570`
   implements ADR-0039 and promotes
@@ -101,6 +103,32 @@ Most recently completed production milestone:
   availability, natural-waveform suitability, and scientific performance are
   not claimed.
 
+Most recently completed production milestone:
+
+- public implementation commit
+  `a6ca449f30fcde636e640973aa93d9c4ab3b8ebd` adds the ADR-0040 bounded
+  complete-record archive schedule and product-owned detector-input runner;
+- validation/hardening commit
+  `6aece2df7fb7d18bfc162f05f785b5862ae98483` rejects repeated immutable
+  record identities and proves a nontrivial fixed-shuffle permutation;
+- the runner accepts historical scientific replay only, schedules no record
+  before decoded end-exclusive time, maps exact end offsets to a fresh
+  monotonic clock, retains the unchanged 250 ms component deadline, and
+  performs one final flush without advancing the clock;
+- value-free schedule, global-output, and station-local scientific hashes plus
+  bounded counts/statistics are stable across isolated/combined station runs
+  and reversed station arguments;
+- exact private execution produced 0/2,742 available GSC frames and 22/1,217
+  available PASC frames, with zero hard failures, no poison, and one final
+  flush per run; these are archive-packetization counts, not live completion or
+  latency estimates;
+- evidence:
+  `evidence/reports/2026-08-20-causal-archive-availability.md` and `.json`,
+  ADR-0040, completed EXP-0004, and EXP-0002 attempt 2;
+- verdict: **pass for the registered causal archive execution boundary,
+  evidence classes 4–6**. EXP-0002, DSP Gate A, C0, latency, natural-waveform,
+  detector, warning, and operational claims remain insufficient or unevaluated.
+
 This milestone does **not** close C0.
 
 EXP-0001 is now completed and promotes only this bounded component. DSP Gate A
@@ -116,12 +144,13 @@ windows nevertheless exposed a separate deterministic contradiction: the
 version-1 integer resampler rejects the admitted instrument phase by requiring
 a Unix-zero grid.
 
-ADR-0039 and EXP-0003 are complete. ADR-0040 and EXP-0004 are now registered
-before implementation or private successor output. The current bounded
-milestone is their causal archive-availability runner: complete-record-end
-ordering, exact monotonic end offsets, unchanged 250 ms deadline, bounded
-value-free summaries, and one explicit final flush. ObsPy/natural-waveform
-results remain unopened.
+ADR-0039/EXP-0003 and ADR-0040/EXP-0004 are complete for their bounded
+component scopes. EXP-0002 attempt 2 is causally valid but cannot reach its
+frozen minimum of 30,000 matched valid 50 Hz samples per station: the
+pre-exclusion upper bounds are zero for GSC and 1,100 for PASC. ObsPy was not
+run because it cannot repair missing exposure. The current bounded milestone is
+the pre-registration of a causal recordization/reorder successor; the 250 ms
+deadline cannot be changed after observing this result.
 
 ## 3. Current C0 evidence
 
@@ -153,6 +182,22 @@ processing.
 
 ### 3.2 Historical archive reachability
 
+The completed ADR-0040/EXP-0004 execution now supplies the valid causal archive
+result at the unchanged 250 ms deadline:
+
+| Slice | Records | Emitted | Available | Unavailable | Late | Final-flush frames | Hard failures |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GSC isolated | 1,200 | 2,742 | 0 | 2,742 | 21 | 1 | 0 |
+| PASC isolated | 1,200 | 1,217 | 22 | 1,195 | 190 | 3 | 0 |
+| Combined, either station argument order | 2,400 | 3,959 | 22 | 3,937 | 211 | 1 | 0 |
+
+No run poisoned the pipeline. Reversing combined station arguments preserves
+the exact schedule, global-output, pipeline-statistics, and station-local
+scientific hashes; each station hash also equals its isolated result. These are
+class-4 historical archive-packetization counts, not captured/modeled latency,
+live completion probability, or warning-time evidence. The 30,000 matched-valid
+sample floor for EXP-0002 cannot be met, so no ObsPy comparison was run.
+
 The retained pre-ADR-0038 private continuous SCEDC archive replay reached
 component assembly without a hard pipeline failure:
 
@@ -182,16 +227,18 @@ unavailable. One complete window per station carried an explicit correction
 basis reset; every other complete window reached the resampler and was refused
 because its exact 8.300–8.394 ms phase is not divisible by the synthetic-only
 Unix-zero input/target grid. ADR-0039/EXP-0003 own that bounded repair. The
-causal archive clock and recordization/deadline contract remain a separate open
-Gate A issue.
+causal clock and final-flush defects were subsequently resolved by
+ADR-0040/EXP-0004; the recordization/deadline suitability question remains an
+open Gate A issue because the valid execution exposes too few complete triads.
 
 After ADR-0039, the same explicitly noncausal five-second diagnostic emits
 2,735 GSC frames with 1,819 available and 1,211 PASC frames with 1,156
 available. Both runs have zero hard failures and no poisoned pipeline. No frame
 is refused solely for Unix-zero alignment. Remaining typed unavailability
 includes incomplete component sets, correction-basis resets, and partial window
-spans. This confirms station-local phase reachability only; the clock and flush
-defects still prohibit completion-rate or latency interpretation.
+spans. This confirms station-local phase reachability only and is superseded for
+causal availability by the 250 ms result above; it still cannot support a
+completion-rate or latency interpretation.
 
 ### 3.3 Exact target response metadata
 
@@ -234,7 +281,7 @@ natural-event performance.
 
 | Gate or invariant | Verdict | Evidence and claim limit |
 |---|---|---|
-| Local repository engineering gate | pass | exact head `d8fa9c8804fea0728016de34ebb9475e71ed796b`; `cargo xtask ci`, 876/876; local Windows only |
+| Local repository engineering gate | pass | exact head `6aece2df7fb7d18bfc162f05f785b5862ae98483`; `cargo xtask ci`, 882/882; local Windows only |
 | ADR-0034 decision-11 resource bounds | pass | 2026-08-20 resource-invariants report; class 5/6 only |
 | Multi-window admission atomicity | pass for registered faults | later-full-window and total-capacity tests |
 | Unique pending-record accounting | pass for registered case | two windows with different deadlines; in-process only |
@@ -244,12 +291,13 @@ natural-event performance.
 | ADR-0038 bounded full-response correction | pass for registered cases | six exact open-development targets, synthetic 0/4–4/6 families, independent SciPy oracle, and typed numerical/state faults |
 | EXP-0001 component promotion | pass | bounded correction component only; no Gate A, detector, latency, or operational claim |
 | EXP-0002 attempt 1 | invalidated | record-start clock exposed future samples and final flush was absent; retained only as defect evidence |
+| EXP-0002 attempt 2 | insufficient evidence | causal 250 ms execution is valid, but GSC/PASC pre-exclusion upper bounds of 0/1,100 samples cannot satisfy 30,000 matched valid samples per station; ObsPy not run |
 | ADR-0039 / EXP-0003 phase-preserving resampling | pass for registered component scope | v2 SciPy/phase/jitter/reset/fault cases plus exact private reachability; no latency, natural-waveform, or cross-station alignment claim |
-| ADR-0040 / EXP-0004 causal archive execution | registered; insufficient evidence | criteria frozen before implementation/private successor output; exact record-end availability, end-offset clock, 250 ms deadline, and final flush pending |
+| ADR-0040 / EXP-0004 causal archive execution | pass for registered boundary | complete-record-end availability, exact end-offset clock, unchanged 250 ms deadline, final flush, permutations, isolation, bounds, and private value-free runs pass; no latency or Gate A promotion |
 | Hosted cross-platform CI | insufficient evidence | jobs never started because of GitHub billing/spend limit |
-| C0 real detector-input readiness | insufficient evidence | causal replay/deadline evidence, corrected natural records, and DSP Gate A remain open |
+| C0 real detector-input readiness | insufficient evidence | archive execution is causal, but representative corrected exposure, the recordization successor, independent comparison, and DSP Gate A remain open |
 | ADR-0035 exact target digital chain | fail | group-delay spread 7.027870 ms exceeds 0.5 ms; stage-4 delay disagreement is 0.965896 ms against 0.5 ms |
-| DSP Gate A | insufficient evidence | attempt 1 invalidated; causal recordization/deadline execution, representative records, and ObsPy/evalresp remain open |
+| DSP Gate A | insufficient evidence | attempt 2 has insufficient complete-triad exposure; representative records and a future eligible ObsPy/evalresp comparison remain open |
 | Natural-event scientific performance | insufficient evidence | no registered paired natural-data benchmark |
 | Prospective or public-candidate qualification | insufficient evidence | no frozen prospective exposure or independent review |
 
@@ -257,26 +305,27 @@ No R or S result is presented as a C qualification.
 
 ## 5. Open C0 correctness blockers
 
-1. **Causal archive availability and component deadline remain unresolved.**
-   The old harness exposed complete records at their start time, while a valid
-   replay must order/clock them no earlier than record end. The frozen 250 ms
-   component wait and the observed multi-second recordization must be evaluated
-   without substituting the five-second diagnostic.
-2. **Corrected representative waveform evidence remains absent.** The
-   phase-preserving path is reachable, but the invalid replay clock cannot
-   establish the 30-second startup, valid-value, reset-exposure, or onset
-   morphology evidence.
+1. **Causal recordization/reorder semantics remain unresolved.** ADR-0040 fixes
+   the archive clock and final flush, but complete records have observed median
+   durations near 3–7 seconds and cannot supply sufficient three-component
+   exposure at 250 ms. A successor must be pre-registered before considering
+   per-channel watermarks, supported-stream treatment, partial records,
+   transport capture, modeled latency, or a different deadline.
+2. **Corrected representative waveform evidence remains insufficient.** The
+   exact causal run produced zero available GSC frames and only 22 PASC frames.
+   That cannot establish the 30-second startup, valid-value, reset-exposure, or
+   onset-morphology evidence required by DSP Gate A.
 3. **Independent scientific response comparison remains absent.** The pinned
-   SciPy fixture verifies implementation numerics on a project-authored response;
-   an independently configured ObsPy/evalresp comparison of the exact complete
-   responses and representative records is still required by DSP Gate A.
+   SciPy fixture verifies implementation numerics on a project-authored response.
+   The current corpus cannot satisfy EXP-0002's 30,000-sample-per-station floor,
+   so running ObsPy now would produce an ineligible result rather than evidence.
 
 ## 6. Standing-lane health
 
 - Raw transport capture: no live provider request or capture was performed in
   this milestone. Existing private corpus bytes remain outside both repositories.
 - Integrity/replay tooling: healthy locally; complete registered gate passes
-  with 876/876 tests.
+  with 882/882 tests.
 - CI: local gate healthy; hosted cross-platform observation blocked by GitHub
   account billing/spending state.
 - Security/dependencies: no dependency, credential, signing, privacy, network,
@@ -286,7 +335,9 @@ No R or S result is presented as a C qualification.
   full-response reports record the promoted component and exact claim limits.
   EXP-0002 attempt 1 is explicitly invalidated while retaining the phase-grid
   finding. ADR-0039, completed EXP-0003, and the paired phase-preserving reports
-  record the bounded repair. The 2026-08-19 report remains historical.
+  record the bounded repair. ADR-0040, completed EXP-0004, EXP-0002 attempt 2,
+  and the paired causal archive reports record the valid execution boundary and
+  negative exposure result. The 2026-08-19 report remains historical.
   Resource-invariant and timing-basis reports remain current for their own
   contracts.
 
@@ -306,21 +357,22 @@ No R or S result is presented as a C qualification.
 
 ## 8. Next bounded action
 
-Implement ADR-0040 under frozen EXP-0004 without changing the production DSP
-candidate or viewing ObsPy/natural-waveform results:
+Pre-register the causal recordization/reorder successor before implementation,
+new private output, or ObsPy execution:
 
-1. add a bounded public Rust plan/runner that validates historical archive
-   semantics, sorts by complete-record end and immutable identity, maps exact
-   end offsets to a fresh monotonic clock, and owns a fresh detector pipeline;
-2. retain the frozen 250 ms component deadline, deliver no record early, call
-   `finish` once at the last availability instant, and emit versioned value-free
-   schedule/output hashes and pipeline statistics;
-3. prove permutations/equal times, 240 ms versus exact-250 ms expiry, prefix
-   invariance, incomplete tail, flush, invalid provenance/time, bounds,
-   overload, discard-on-failure, and no payload leakage;
-4. migrate `gate_a_spike` to the runner and support isolated/combined station
-   permutations without a simplified waveform path; and
-5. run focused and complete local gates, commit/publicly publish the bounded
-   implementation, then execute the four exact private summaries and record an
-   honest pass/fail/insufficient-evidence verdict. Detector tuning, protected
-   outcomes, and deadline changes remain prohibited.
+1. write an ADR that records the contradiction between multi-second complete
+   archive records and the unchanged 250 ms three-component deadline;
+2. compare explicit alternatives—per-channel watermarks, supported-stream
+   exclusion/degradation, a bounded partial-record interface, legally permitted
+   transport capture, and a separately fitted modeled-latency replay—without
+   silently changing evidence class;
+3. freeze a successor experiment's causal information budget, ordering,
+   deadline treatments, late/unavailable denominators, limits, baselines,
+   protected-access rule, and rollback before implementation or private output;
+4. retain complete-record ADR-0040 replay as the simple baseline and prohibit
+   post-result weakening of 250 ms; and
+5. implement only the selected bounded seam after the registration is published.
+
+Detector or picker work remains blocked behind DSP Gate A. New provider capture,
+partial-record redistribution, or latency modeling requires its existing legal,
+provenance, and evidence-class review.

@@ -1,6 +1,7 @@
 # EXP-0004 — Causal archive availability, deadline, and final-flush execution
 
-- Status: registered — no implementation or private execution run
+- Status: completed — registered execution boundary passed; Gate A remains
+  insufficient evidence
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0040,
@@ -199,10 +200,57 @@ unavailability, or relabeling as captured/modeled latency evidence.
 
 ## Results
 
-Pending. No ADR-0040 implementation, private successor execution, ObsPy output,
-or natural-waveform result was inspected before this registration.
+Public implementation commit
+`a6ca449f30fcde636e640973aa93d9c4ab3b8ebd` and duplicate-identity/
+permutation hardening commit
+`6aece2df7fb7d18bfc162f05f785b5862ae98483` implement the registered
+runner and version-3 private wrapper. The exact final public tree passes
+`cargo xtask ci`: 882/882 nextest tests, zero skipped, the 22-case official-
+libmseed comparison, both dependency-policy graphs, 23,417 deterministic
+fuzz-smoke executions, and every configured formatting, compile, lint,
+doctest, Rustdoc, spelling, Actions, and TOML check.
+
+The four registered private executions completed at the unchanged
+250,000,000 ns deadline. GSC isolated admitted 1,200 records and emitted 2,742
+frames: zero available, 2,742 unavailable, 2,741 before the final flush and
+one from it. PASC isolated admitted 1,200 records and emitted 1,217 frames: 22
+available, 1,195 unavailable, 1,214 before the final flush and three from it.
+Both had zero hard failures and an unpoisoned pipeline. GSC recorded 21 late
+records; PASC recorded 190. These are historical archive-packetization results,
+not live completion probabilities.
+
+The two combined executions each admitted 2,400 records, emitted 3,959 frames
+(22 available and 3,937 unavailable), performed one final flush, and had zero
+hard failures and no poison. Reversing the station argument order preserved the
+exact canonical schedule hash, global frame-summary hash, pipeline statistics,
+and both station-local scientific hashes. Each station-local scientific hash
+also exactly matched its isolated execution. Registered reverse/fixed-shuffle,
+equal-time, 240 ms versus exact-250 ms, incomplete-tail, prefix, provenance,
+duplicate, count/span/output-cap, and no-clobber/private-output cases pass.
+
+The earlier version-2 private wrapper executions are retained outside Git as
+`metric_incomplete_not_promoted`: they established no per-instrument scientific
+identity and are not substituted for the four version-3 results.
+
+The frozen EXP-0002 natural comparison requires at least 30,000 matched valid
+50 Hz samples per station. Even the impossible best-case upper bound from this
+execution is zero for GSC and 1,100 for PASC (22 one-second frames times 50
+samples), before validity and edge exclusions. Running ObsPy cannot satisfy the
+registered exposure floor, so no ObsPy or natural-waveform comparison was run.
+The paired human/machine report is
+`../reports/2026-08-20-causal-archive-availability.md` and `.json`.
 
 ## Decision
 
-Pending. Do not change the frozen availability, ordering, clock, 250 ms
-deadline, slices, bounds, or promote/continue/kill criteria after execution.
+Promote ADR-0040's bounded causal archive execution boundary for the registered
+class-4/5/6 scope. Do not promote the observed availability counts, EXP-0002,
+DSP Gate A, C0, latency, detector accuracy, or operational readiness. The
+record-end schedule, end-offset clock, 250 ms deadline, limits, and final-flush
+contract remain unchanged.
+
+The negative exposure result invalidates the planning assumption that these
+complete archive records can provide enough three-component 250 ms exposure
+for EXP-0002. Before changing recordization, supported-stream treatment, or the
+deadline, register a successor decision/experiment comparing causal semantics
+such as per-channel watermarks or legally permitted partial-record/transport
+capture. Do not weaken 250 ms after observing this result.

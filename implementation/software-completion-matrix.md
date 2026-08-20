@@ -239,22 +239,64 @@ would violate the canonical build order.
 | SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
 | SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the agent-authored Python document validator; internal records are excluded from public export and reviewed directly. |
 | SC-QG-03 | Maintained Python locked/linted/typed/tested | partial | Three maintained offline synthetic reference generators have exact NumPy/SciPy requirements, type annotations, deterministic generation, and byte-identical `--check` verification. No automated Python lint or type-check gate exists. No generator enters the production runtime. |
-| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32370659126` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `d8fa9c8804fea0728016de34ebb9475e71ed796b` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32376997570` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `6aece2df7fb7d18bfc162f05f785b5862ae98483` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
 | SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | ADR-0006, 73-row strict inventory, deterministic validator, and registration/result/access JSON Schemas exist; zero gates are frozen or executed and future instance validation remains required. |
 
 ### Current-lineage supplement — phase-preserving resampling
 
 Public commit `38aa05b157ed3aba6c61e3644aa9cf70d0b0a570` adds the
-implementation and validation commit
+implementation, while validation commit
 `d8fa9c8804fea0728016de34ebb9475e71ed796b` adds the final orientation-grid
 fault proof, without changing any row state:
 
-| Criteria | Current-lineage evidence |
-|---|---|
-| SC-RA-07, SC-RA-08 | Resampling preserves semantic window index, station-local input/output phase, timing precision/quantum, timing-basis identity, and declared grid semantics. State follows upstream continuity and consecutive semantic indices; no cross-station sample grid or physical-clock accuracy is claimed. |
-| SC-WN-01, SC-WN-02 | Version-2 zero-lookahead integer resampling selects semantic sample indices on the admitted phase, retains the unchanged 16-target-sample signal delay, and reaches canonical orientation on exact GSC/PASC phase-valued windows. No finalized counterpart or causal natural-record result exists. |
-| SC-RS-01, SC-RS-09 | Migrated summaries expose fixed-size phase/window/precision and observed-versus-nominal coherence-span evidence. Wrong spans, upstream unavailability, skipped/repeated windows, unsupported ratios, and capacity faults remain typed and cannot relabel samples, silently continue state, or fall back. |
-| SC-QG-01 | Exact clean head `d8fa9c8804fea0728016de34ebb9475e71ed796b` passes every configured local gate with 876/876 nextest tests, zero skipped, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Hosted current-head evidence remains separate under SC-QG-04. |
+- **SC-RA-07, SC-RA-08:** resampling preserves semantic window index,
+  station-local input/output phase, timing precision/quantum, timing-basis
+  identity, and declared grid semantics. State follows upstream continuity and
+  consecutive semantic indices; no cross-station sample grid or physical-clock
+  accuracy is claimed.
+- **SC-WN-01, SC-WN-02:** version-2 zero-lookahead integer resampling selects
+  semantic sample indices on the admitted phase, retains the unchanged
+  16-target-sample signal delay, and reaches canonical orientation on exact
+  GSC/PASC phase-valued windows. No finalized counterpart or causal natural-
+  record result exists.
+- **SC-RS-01, SC-RS-09:** migrated summaries expose fixed-size phase/window/
+  precision and observed-versus-nominal coherence-span evidence. Wrong spans,
+  upstream unavailability, skipped/repeated windows, unsupported ratios, and
+  capacity faults remain typed and cannot relabel samples, silently continue
+  state, or fall back.
+- **SC-QG-01:** exact clean head
+  `d8fa9c8804fea0728016de34ebb9475e71ed796b` passes every configured local
+  gate with 876/876 nextest tests, zero skipped, the 22-case official-libmseed
+  verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions.
+  Hosted current-head evidence remains separate under SC-QG-04.
+
+### Current-lineage supplement — causal archive availability
+
+Public implementation commit `a6ca449f30fcde636e640973aa93d9c4ab3b8ebd`
+and exact validation/hardening head
+`6aece2df7fb7d18bfc162f05f785b5862ae98483` add the following evidence
+without changing any row state:
+
+- **SC-RA-07, SC-CR-04:** historical archive plans accept only the fixed
+  evidence/arrival contract, sort complete-record end plus immutable identity,
+  map exact UTC end offsets to a fresh monotonic clock, and produce identical
+  schedules and outputs under registered permutations. This is class-4
+  historical scientific replay, never captured- or modeled-latency evidence.
+- **SC-WN-01, SC-WN-02:** a fresh product-owned detector-input pipeline receives
+  no complete record before its end, retains the unchanged 250 ms deadline, and
+  flushes once at EOF. The exact private result is negative for broad readiness:
+  GSC produced zero available frames and PASC 22, so no natural-record or Gate A
+  promotion follows.
+- **SC-RS-01, SC-RS-09:** fixed-size schedule, global-output, and per-instrument
+  scientific hashes plus limits, pre-flush/flush counts, typed unavailability,
+  late records, hard failures, poison state, and pipeline statistics are
+  retained. Wrong evidence/arrival clocks, duplicates, over-limit input/span/
+  output, deadline-edge, incomplete-tail, and future-prefix faults are tested.
+- **SC-QG-01:** exact clean head
+  `6aece2df7fb7d18bfc162f05f785b5862ae98483` passes every configured local
+  gate with 882/882 nextest tests, zero skipped, the 22-case official-libmseed
+  verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions.
+  Hosted current-head evidence remains separate under SC-QG-04.
 
 ## External blockers versus unimplemented software
 

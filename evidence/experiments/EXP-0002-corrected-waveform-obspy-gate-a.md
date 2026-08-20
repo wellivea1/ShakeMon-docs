@@ -1,6 +1,7 @@
 # EXP-0002 — Corrected real-waveform and ObsPy Gate A comparison
 
-- Status: continued — attempt 1 invalidated; ADR-0040/EXP-0004 successor registered
+- Status: continued — attempt 1 invalidated; attempt 2 causally valid but
+  insufficient for the frozen natural-record exposure floor
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0031,
@@ -31,6 +32,12 @@ sample, the exact covering StationXML epoch, previously retained state for the
 same stream segment, and the frozen pipeline configuration. It has zero future
 sample access. The processing clock advances to record start time only; it is a
 deterministic replay clock and supports no receipt-latency claim.
+
+The record-start clock sentence above is retained as the attempt-1 registration
+defect. ADR-0040/EXP-0004 supersede only the execution seam: complete archive
+records become visible at decoded end-exclusive time and use the exact offset
+from the earliest end as their fresh monotonic clock. The corpus, 250 ms
+deadline, comparison thresholds, and claim boundary are unchanged.
 
 The ObsPy reference is explicitly offline and noncausal. It may use the complete
 bounded comparison segment, a time-domain taper, and an FFT response inversion.
@@ -350,12 +357,40 @@ noncausal five-second diagnostic now reaches 1,819 available GSC frames and
 Those counts are retained only as EXP-0003 reachability confirmation. They do
 not repair or supersede this experiment's invalid attempt 1.
 
+### Attempt 2 — causal archive execution; insufficient comparison exposure
+
+ADR-0040/EXP-0004 executed the same frozen first 400 records per component no
+earlier than each complete record's decoded end-exclusive time, at the unchanged
+250 ms deadline, with one explicit final flush. Public implementation commit
+`a6ca449f30fcde636e640973aa93d9c4ab3b8ebd` plus validation hardening commit
+`6aece2df7fb7d18bfc162f05f785b5862ae98483` pass the complete local gate with
+882/882 nextest tests and zero skipped.
+
+GSC emitted 2,742 frames, zero available and 2,742 unavailable. PASC emitted
+1,217 frames, 22 available and 1,195 unavailable. Both executions had zero hard
+failures, no poisoned pipeline, and exactly one final flush. Combined and
+reversed-station executions preserved exact global and station-local scientific
+hashes. This is a valid class-4 causal archive-packetization result without a
+transport-latency claim; it does not estimate a live completion rate.
+
+The frozen independent comparison requires at least 30,000 matched valid 50 Hz
+samples per station. Before validity and edge exclusions, the maximum possible
+exposure is zero samples for GSC and 1,100 for PASC (22 one-second frames times
+50 samples). The registered minimum therefore cannot be met. No ObsPy output or
+natural-waveform disagreement was inspected, and the attempt verdict is
+**insufficient evidence**, not fail or pass. Exact value-free hashes, counts,
+fault results, and claim limits are recorded in
+`../reports/2026-08-20-causal-archive-availability.md` and `.json`.
+
 ## Decision
 
-Continue. Do not promote attempt 1 or rewrite its frozen criteria. ADR-0039 and
-EXP-0003 are complete. ADR-0040 and EXP-0004 now freeze exact complete-record
-availability ordering, monotonic end-offset execution, the unchanged 250 ms
-deadline, and one final flush before implementation or private successor
-output. Only after that bounded successor passes may this experiment resume the
-ObsPy and natural-record comparisons. DSP Gate A and C0 remain
-`insufficient evidence`.
+Continue, but do not run ObsPy on exposure that cannot satisfy its frozen
+minimum and do not weaken the 250 ms deadline after seeing the counts. Promote
+only ADR-0040/EXP-0004's execution boundary. Attempt 1 remains invalidated;
+attempt 2 remains insufficient for EXP-0002, DSP Gate A, and C0.
+
+The next attempt requires a pre-registered causal recordization/reorder
+successor or new legally permitted evidence source. It must preserve all
+unavailable and late exposure and separately justify any per-channel watermark,
+supported-stream exclusion, partial-record interface, transport capture, or
+modeled-latency boundary.
