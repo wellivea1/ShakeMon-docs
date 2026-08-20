@@ -4,6 +4,49 @@ This is the canonical handoff for the current implementation lineage. The
 system remains experimental, has no warning capability, and is not
 operationally qualified.
 
+## 0. UI/backend campaign — current position
+
+The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
+separate scientific review surface and was not touched.
+
+- Public `main`: `5f6f8e963fdf259dc5b3f1863a93ab024e6dceed`.
+- Internal `main`: this commit.
+- Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
+  local IPC, #43 console cutover, #44 session boundary and viewport service,
+  #45 open-and-draw wiring, #46 waveform surface.
+- Latest complete local gate: `cargo xtask ci` exit 0, **942/942 tests passed**.
+
+**B0 passed.** The logical contract is at `schemas/local-client/v1/`, implemented
+by `crates/eew-protocol`, with the published conformance vectors run as tests.
+`eewd --serve` is the one authority; ADR-0036 records the transport and the
+clock-drive decisions.
+
+**U0 passed.** The console owns no scientific state. `scenario.rs` is deleted
+rather than kept behind a compatibility path.
+
+**B1/H1 is partly done.** What works end to end, verified with real miniSEED
+records: a session descriptor is verified before anything is read, its objects
+are walked and admitted, and bounded viewports are published as products and
+drawn as stacked traces with gaps, units, and a cursor.
+
+Four H1 acceptance items from §8.7 are **not** met, and none is blocked:
+
+1. Waveform-lane selection does not synchronize with the map and table. The
+   lanes draw; they do not accept a click. Next: a hit test in
+   `apps/eew-console/src/waveform_view.rs` against `lane_top`, feeding the same
+   `pinned` state the map sets.
+2. The external reviewed source is carried by the session descriptor
+   (`ExternalReference`) but the backend does not publish it as a
+   `source_revision` with `ExternalReviewedSource` geometry, so the console
+   cannot yet show the "external historical reference / system detection
+   unavailable" distinction §8.6 requires. Next:
+   `crates/eew-backend/src/scenario.rs`, beside `session_envelope`.
+3. `export_diagnostics` is still refused with `command_rejected`. Next:
+   `crates/eew-backend/src/service.rs`, the `SelectSite | ExportDiagnostics`
+   arm.
+4. Launch is two commands, not one, and nothing is packaged. Next: an xtask
+   subcommand that starts the daemon and the console together.
+
 ## 1. Repository and claim state
 
 - Public repository: private `wellivea1/seismic-code`.
