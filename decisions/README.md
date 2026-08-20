@@ -45,3 +45,4 @@ Accepted decisions:
 - [`0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md`](0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md)
 - [`0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md`](0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md)
 - [`0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md`](0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md)
+- [`0040-causal-archive-replay-uses-complete-record-availability.md`](0040-causal-archive-replay-uses-complete-record-availability.md)

@@ -1,10 +1,10 @@
 # EXP-0002 — Corrected real-waveform and ObsPy Gate A comparison
 
-- Status: continued — attempt 1 invalidated; ADR-0039/EXP-0003 registered
+- Status: continued — attempt 1 invalidated; ADR-0040/EXP-0004 successor registered
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0031,
-  ADR-0034, ADR-0036, ADR-0037, ADR-0038, SC-WN-01, SC-WN-02,
+  ADR-0034, ADR-0036, ADR-0037, ADR-0038, ADR-0040, SC-WN-01, SC-WN-02,
   SC-WN-03, SC-RS-01, SC-RS-09
 - Evidence class: historical scientific replay without a latency claim, plus
   component/analytical comparison; no protected or prospective evidence
@@ -353,7 +353,9 @@ not repair or supersede this experiment's invalid attempt 1.
 ## Decision
 
 Continue. Do not promote attempt 1 or rewrite its frozen criteria. ADR-0039 and
-EXP-0003 are complete; next replace the invalid harness clock with exact
-record-availability ordering and a final flush under a separately frozen
-successor execution. Only then resume the ObsPy and natural-record comparisons.
-DSP Gate A and C0 remain `insufficient evidence`.
+EXP-0003 are complete. ADR-0040 and EXP-0004 now freeze exact complete-record
+availability ordering, monotonic end-offset execution, the unchanged 250 ms
+deadline, and one final flush before implementation or private successor
+output. Only after that bounded successor passes may this experiment resume the
+ObsPy and natural-record comparisons. DSP Gate A and C0 remain
+`insufficient evidence`.

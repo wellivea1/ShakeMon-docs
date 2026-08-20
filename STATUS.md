@@ -13,8 +13,9 @@ operationally qualified.
   orientation grid identity`), published to the existing draft PR #40 after
   the complete local gate passed.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
-  `main`; the parent before this result update is
-  `b8faab2be8eeb620e7b6c27d01fdb0e49bf52705`.
+  `main`; published phase-preserving result head
+  `e3a20a60f8da897ce6360577be89736491312829` is the parent of the current
+  ADR-0040/EXP-0004 registration.
 - Latest complete local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
   **876/876 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
   warning-denied Clippy, fuzz-crate checks, doctests, Rust documentation, the
@@ -115,10 +116,12 @@ windows nevertheless exposed a separate deterministic contradiction: the
 version-1 integer resampler rejects the admitted instrument phase by requiring
 a Unix-zero grid.
 
-ADR-0039 and EXP-0003 are complete. The current bounded milestone is to
-pre-register the causal archive-availability clock and final-flush successor to
-EXP-0002 before changing the replay harness or viewing ObsPy/natural-waveform
-results.
+ADR-0039 and EXP-0003 are complete. ADR-0040 and EXP-0004 are now registered
+before implementation or private successor output. The current bounded
+milestone is their causal archive-availability runner: complete-record-end
+ordering, exact monotonic end offsets, unchanged 250 ms deadline, bounded
+value-free summaries, and one explicit final flush. ObsPy/natural-waveform
+results remain unopened.
 
 ## 3. Current C0 evidence
 
@@ -242,6 +245,7 @@ natural-event performance.
 | EXP-0001 component promotion | pass | bounded correction component only; no Gate A, detector, latency, or operational claim |
 | EXP-0002 attempt 1 | invalidated | record-start clock exposed future samples and final flush was absent; retained only as defect evidence |
 | ADR-0039 / EXP-0003 phase-preserving resampling | pass for registered component scope | v2 SciPy/phase/jitter/reset/fault cases plus exact private reachability; no latency, natural-waveform, or cross-station alignment claim |
+| ADR-0040 / EXP-0004 causal archive execution | registered; insufficient evidence | criteria frozen before implementation/private successor output; exact record-end availability, end-offset clock, 250 ms deadline, and final flush pending |
 | Hosted cross-platform CI | insufficient evidence | jobs never started because of GitHub billing/spend limit |
 | C0 real detector-input readiness | insufficient evidence | causal replay/deadline evidence, corrected natural records, and DSP Gate A remain open |
 | ADR-0035 exact target digital chain | fail | group-delay spread 7.027870 ms exceeds 0.5 ms; stage-4 delay disagreement is 0.965896 ms against 0.5 ms |
@@ -302,18 +306,21 @@ No R or S result is presented as a C qualification.
 
 ## 8. Next bounded action
 
-Pre-register the corrected causal archive replay boundary before implementation
-or further private output:
+Implement ADR-0040 under frozen EXP-0004 without changing the production DSP
+candidate or viewing ObsPy/natural-waveform results:
 
-1. define complete-record availability as no earlier than the admitted record
-   end and sort equal availability instants by deterministic source/ordinal;
-2. define monotonic processing-clock mapping, component deadline expiry, and an
-   explicit final flush without exposing future samples;
-3. preserve the frozen EXP-0002 250 ms condition and report the observed
-   multi-second recordization effect honestly rather than substituting the
-   five-second reachability diagnostic;
-4. register exact availability, flush, permutation, incomplete-tail, reset,
-   failure, and causality tests plus a private-result schema; and
-5. only after registration, implement and execute the successor, then resume
-   the independently configured ObsPy/evalresp and representative natural-record
-   comparison. Detector tuning and protected outcomes remain prohibited.
+1. add a bounded public Rust plan/runner that validates historical archive
+   semantics, sorts by complete-record end and immutable identity, maps exact
+   end offsets to a fresh monotonic clock, and owns a fresh detector pipeline;
+2. retain the frozen 250 ms component deadline, deliver no record early, call
+   `finish` once at the last availability instant, and emit versioned value-free
+   schedule/output hashes and pipeline statistics;
+3. prove permutations/equal times, 240 ms versus exact-250 ms expiry, prefix
+   invariance, incomplete tail, flush, invalid provenance/time, bounds,
+   overload, discard-on-failure, and no payload leakage;
+4. migrate `gate_a_spike` to the runner and support isolated/combined station
+   permutations without a simplified waveform path; and
+5. run focused and complete local gates, commit/publicly publish the bounded
+   implementation, then execute the four exact private summaries and record an
+   honest pass/fail/insufficient-evidence verdict. Detector tuning, protected
+   outcomes, and deadline changes remain prohibited.
