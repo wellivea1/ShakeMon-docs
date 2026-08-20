@@ -75,6 +75,12 @@ EXP-0001 is now completed and promotes only this bounded component. DSP Gate A
 still requires corrected representative natural records plus an independently
 configured ObsPy/evalresp comparison. C0 remains open.
 
+The current bounded milestone is pre-registered as
+`evidence/experiments/EXP-0002-corrected-waveform-obspy-gate-a.md`. It fixes the
+exact private record ordinals, input hashes, production configuration, ObsPy
+time-correction convention, edge exclusions, comparison metrics, and Gate A
+claim boundary before any corrected private-waveform or ObsPy result is viewed.
+
 ## 3. Current C0 evidence
 
 ### 3.1 Coverage-window migration
