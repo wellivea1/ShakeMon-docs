@@ -1,6 +1,6 @@
 # EXP-0001 — Bounded causal full-response correction
 
-- Status: proposed
+- Status: completed — bounded component promoted; DSP Gate A remains open
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0035,
@@ -192,11 +192,46 @@ tuning.
 
 ## Results
 
-Pending production implementation and the registered run. Preliminary open-
-development feasibility observations informed ADR-0038 and are not a result of
-this frozen experiment.
+Public commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` implements the
+registered production design, exact-key reuse, streaming/reset/timing semantics,
+typed refusal paths, schema migration, the caller-supplied metadata report tool,
+and the project-authored NumPy 2.5.2/SciPy 1.18.0 oracle.
+
+All six exact open-development profiles selected a 33-tap residual. GSC HNE,
+HNN, and HNZ selected ridge `2^-24` with four SOS. PASC HHE and HHZ selected
+`2^-22` with five SOS; PASC HHN selected `2^-22` with four. Across all six, the
+worst sampled maximum magnitude error was `0.0004890380641912051`, worst RMS
+error was `0.00006397127179605347`, worst mean-delay error was
+`8.654099054872244e-7 s`, and worst delay spread plus observed resolution delta
+was `0.00010339379703767916 s`. Worst residual-FIR gain was
+`1.0009399742506973`, worst L1 norm was `2.3752742229404387`, and worst impulse
+tail fraction after startup was `1.6922731015173848e-11`. Every frozen primary
+limit passed without changing the registry.
+
+The project-authored synthetic `0/4`, `2/4`, and `4/6` families pass finite
+step/constant/tone and prefix-causality checks. The independent `4/6` SciPy
+fixture selects the same 17-tap, `2^-22` candidate and agrees within the frozen
+tap, transfer, dense-metric, and split-streaming tolerances. Registered invalid
+roots, singular/tiny pivots, unresolved grids, transient horizon/tail faults,
+and a non-equalizable pure-delay chain fail with typed reasons and no fallback.
+Gap/reset state, deterministic serialization, exact design reuse, and downstream
+residual-delay agreement pass their registered cases.
+
+The final local gate passed 873/873 tests with zero skipped. Construction time,
+throughput, and measured memory were not instrumented; only structural resource
+bounds are reported. Exact results, hashes, test coverage, and claim limits are
+in:
+
+- `evidence/reports/2026-08-20-bounded-full-response-correction.md`; and
+- `evidence/reports/2026-08-20-bounded-full-response-correction.json`.
 
 ## Decision
 
-Pending. A passing component result still requires representative natural-record
-inspection and independent evalresp/ObsPy comparison before DSP Gate A can pass.
+Promote the bounded full-response correction component under the exact
+component-only claim boundary. This does not close DSP Gate A or C0. The next
+run must replay the exact private GSC/PASC waveform corpus through the corrected
+detector-input path, account for the 30-second startup and every unavailable
+interval, and compare complete response plus representative records against an
+independently configured ObsPy/evalresp reference. Natural-event accuracy,
+latency, warning time, reliability, and operational qualification remain
+insufficient evidence.
