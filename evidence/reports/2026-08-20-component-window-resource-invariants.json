@@ -1,0 +1,94 @@
+{
+  "schema": "eew.component-window-resource-invariants-evidence/1",
+  "date": "2026-08-20",
+  "public_commit": "beb5ae110219ce4be267309183dfcff1e68db1b1",
+  "public_branch": "c0-coverage-windows-wip",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "assembler": "eew-core/component-assembler/1",
+    "statistics_schema": "eew.component-assembly.statistics/1",
+    "default_reorder_window_nanos": 250000000,
+    "maximum_reorder_window_nanos": 5000000000,
+    "default_maximum_pending_records": 4096,
+    "default_maximum_pending_windows": 4096,
+    "default_maximum_windows_per_record": 64,
+    "default_maximum_tracked_groups": 1024,
+    "default_maximum_tracked_streams": 3072,
+    "default_maximum_recent_record_ids": 8192
+  },
+  "verdicts": [
+    {
+      "gate": "ADR-0034-decision-11-record-fanout-bound",
+      "verdict": "pass_for_registered_component_boundary",
+      "claim_limit": "structural cardinality bound; no measured memory or throughput"
+    },
+    {
+      "gate": "ADR-0034-decision-11-retained-window-bound",
+      "verdict": "pass_for_registered_component_boundary",
+      "claim_limit": "structural cardinality bound; no long-run stability evidence"
+    },
+    {
+      "gate": "component-admission-atomicity",
+      "verdict": "pass_for_registered_faults",
+      "claim_limit": "preflights all target-window cardinalities before record insertion"
+    },
+    {
+      "gate": "unique-pending-record-accounting",
+      "verdict": "pass_for_registered_multi-deadline-case",
+      "claim_limit": "in-process state only; restart persistence is not claimed"
+    },
+    {
+      "gate": "C0-real-detector-input-readiness",
+      "verdict": "insufficient_evidence",
+      "claim_limit": "timing-grid residual and within-window processing-basis transitions remain open"
+    }
+  ],
+  "tests": {
+    "focused_component": {
+      "passed": 29,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 847,
+      "failed": 0,
+      "skipped": 0
+    },
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_ci_exit_code": 0
+  },
+  "registered_slices": [
+    "record_window_fanout_overflow_atomic",
+    "pending_window_capacity_overflow_atomic",
+    "later_full_window_rejects_whole_fanout",
+    "multi_deadline_record_reference_count",
+    "reset_refuses_last_pending_reference",
+    "existing_component_suite_regression"
+  ],
+  "hard_failures": [
+    "record_window_capacity_exceeded",
+    "pending_window_capacity_exceeded",
+    "window_capacity_exceeded",
+    "pending_state_invariant",
+    "reset_with_pending_records"
+  ],
+  "claims_not_made": [
+    "C0_completion",
+    "measured_memory_improvement",
+    "measured_cpu_improvement",
+    "latency",
+    "throughput",
+    "long_run_reliability",
+    "scientific_performance",
+    "natural_event_performance",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}
