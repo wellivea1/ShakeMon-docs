@@ -343,10 +343,17 @@ experiment's primary limits.
 No ObsPy environment was installed and no ObsPy/evalresp response or waveform
 result was inspected in attempt 1.
 
+ADR-0039/EXP-0003 subsequently removed the independent phase-grid blocker in
+public commit `38aa05b157ed3aba6c61e3644aa9cf70d0b0a570`. The same explicitly
+noncausal five-second diagnostic now reaches 1,819 available GSC frames and
+1,156 available PASC frames with zero hard failures and no poisoned pipeline.
+Those counts are retained only as EXP-0003 reachability confirmation. They do
+not repair or supersede this experiment's invalid attempt 1.
+
 ## Decision
 
-Continue. Do not promote attempt 1 or rewrite its frozen criteria. Complete
-ADR-0039/EXP-0003 first, then replace the invalid harness clock with exact
-record-availability ordering under a separately frozen successor execution.
-Only then resume the ObsPy and natural-record comparisons. DSP Gate A and C0
-remain `insufficient evidence`.
+Continue. Do not promote attempt 1 or rewrite its frozen criteria. ADR-0039 and
+EXP-0003 are complete; next replace the invalid harness clock with exact
+record-availability ordering and a final flush under a separately frozen
+successor execution. Only then resume the ObsPy and natural-record comparisons.
+DSP Gate A and C0 remain `insufficient evidence`.

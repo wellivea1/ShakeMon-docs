@@ -1,0 +1,141 @@
+{
+  "schema": "eew.phase-preserving-integer-resampling-evidence/1",
+  "date": "2026-08-20",
+  "public_commit": "d8fa9c8804fea0728016de34ebb9475e71ed796b",
+  "implementation_commit": "38aa05b157ed3aba6c61e3644aa9cf70d0b0a570",
+  "public_branch": "c0-coverage-windows-wip",
+  "decision": "ADR-0039",
+  "experiment": "EXP-0003-phase-preserving-integer-resampling",
+  "verdict": "pass_for_registered_component_scope",
+  "evidence_classes": {
+    "private_reachability_confirmation": "historical_scientific_replay_without_latency_claim",
+    "registered_synthetic_and_faults": "synthetic_fault_injection",
+    "implementation_checks": "component_tests_and_analytical_reasoning"
+  },
+  "candidate": {
+    "resampling_identity": "eew-core/causal-hamming-integer-decimator/2",
+    "independent_reference_identity": "scipy.signal.firwin+lfilter+freqz/1.18.0",
+    "output_grid_anchor": "selected_component_window_timing_basis_phase",
+    "output_timestamp_semantics": "selected_component_window_phase_at_causal_computation_with_reported_signal_group_delay",
+    "decimation_phase_semantics": "semantic_window_sample_zero_then_exact_integer_factor",
+    "cross_station_sample_alignment": "unsupported",
+    "resampling_design_schema": "eew.causal-resampling.design/2",
+    "resampling_channel_schema": "eew.causal-resampling-channel.summary/2",
+    "resampling_window_schema": "eew.causal-resampling-component-window.summary/4",
+    "resampling_statistics_schema": "eew.causal-resampling.statistics/2",
+    "orientation_window_schema": "eew.canonical-orientation-component-window.summary/4",
+    "coherence_basis_schema": "eew.component-coherence-basis-identity/2",
+    "coherence_window_schema": "eew.component-coherence-window.summary/4",
+    "detector_input_frame_schema": "eew.detector-input-frame.summary/4",
+    "cli_output_schema": "eewctl.waveform.assemble/12"
+  },
+  "configuration": {
+    "input_sample_rate_hz": 100,
+    "target_sample_rate_hz": 50,
+    "decimation_factor": 2,
+    "filter_tap_count": 65,
+    "cutoff_fraction_of_target_nyquist": 0.8,
+    "lookahead_samples": 0,
+    "signal_group_delay_target_samples": 16,
+    "signal_group_delay_nanos": 320000000,
+    "registered_phases_nanos": [0, 8300000, 8391000, 8393000, 8394000],
+    "private_records_per_channel": 400,
+    "private_diagnostic_component_deadline_nanos": 5000000000
+  },
+  "frozen_numeric_limits": {
+    "fir_coefficient_maximum_absolute_error": 5e-14,
+    "filtered_input_rate_maximum_absolute_error": 2e-12,
+    "selected_output_maximum_absolute_error": 2e-12,
+    "frequency_response_magnitude_maximum_absolute_error": 3e-12,
+    "frequency_response_phase_maximum_absolute_error_radians": 5e-11
+  },
+  "independent_fixture": {
+    "schema": "eew.scipy-causal-resampling-reference/2",
+    "generator_identity": "generate_reference.py/2",
+    "generator_sha256": "7e377405da85fcba136650384c29cc9f418dc488547f8433b940c1d820ed4c53",
+    "reference_sha256": "f6b04a5f9423c58dd343e5e8ad0c1df3e49e93870a9b86acc5e1a1abd6b50c26",
+    "requirements_sha256": "cf4d1dc9a101f290fca565d8a6fb4f3ca3f1ada0912c93a81bf37f3fcdf20973",
+    "numpy_version": "2.5.2",
+    "scipy_version": "1.18.0",
+    "regeneration_check": "pass",
+    "phase_zero_value_bits_equal_version_1": true,
+    "registered_phase_cases": 5,
+    "selected_outputs_per_complete_one_second_window": 50
+  },
+  "synthetic_results": {
+    "numeric_limits": "pass",
+    "phase_zero_value_bits": "pass",
+    "registered_phase_timestamp_and_value_invariance": "pass",
+    "orientation_phase_and_precision_mismatch_identity": "pass",
+    "blockette_1001_one_microsecond_phase_jitter_without_reset": "pass",
+    "skipped_semantic_window_reset": "pass",
+    "repeated_semantic_window_reset": "pass",
+    "arbitrary_legal_phase_and_invalid_span": "pass",
+    "identity_rate_bit_exact_copy": "pass",
+    "upstream_unavailable_and_gap_reset": "pass",
+    "overload_atomicity": "pass",
+    "pre_1970_timestamp_case": "typed_unrepresentable_by_domain_contract"
+  },
+  "private_diagnostics": [
+    {
+      "station": "CI.GSC",
+      "channel_family": "HN[ZNE]",
+      "records": 1200,
+      "emitted_frames": 2735,
+      "available_frames": 1819,
+      "unavailable_frames": 916,
+      "hard_failures": 0,
+      "pipeline_poisoned": false,
+      "record_start_off_input_grid": 0,
+      "prior_candidate_available_frames": 0,
+      "claim_limit": "invalid_record_start_clock_and_no_final_flush; reachability_only"
+    },
+    {
+      "station": "CI.PASC",
+      "channel_family": "HH[ZNE]",
+      "records": 1200,
+      "emitted_frames": 1211,
+      "available_frames": 1156,
+      "unavailable_frames": 55,
+      "hard_failures": 0,
+      "pipeline_poisoned": false,
+      "record_start_off_input_grid": 0,
+      "prior_candidate_available_frames": 0,
+      "claim_limit": "invalid_record_start_clock_and_no_final_flush; reachability_only"
+    }
+  ],
+  "toolchain": {
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "python": "3.14.7",
+    "os": "local x64 Windows 10.0.26200",
+    "compute": "CPU only"
+  },
+  "local_gate": {
+    "command": "cargo xtask ci",
+    "exit_code": 0,
+    "nextest_tests_passed": 876,
+    "nextest_tests_skipped": 0,
+    "official_libmseed_cases": 22,
+    "deterministic_fuzz_smoke_executions": 23417,
+    "deterministic_fuzz_corpus_files": 95,
+    "all_configured_checks_passed": true
+  },
+  "hosted_gate": {
+    "run_id": 32370659126,
+    "head_commit": "d8fa9c8804fea0728016de34ebb9475e71ed796b",
+    "jobs_declared": 12,
+    "jobs_started": 0,
+    "verdict": "insufficient_evidence",
+    "external_blocker": "GitHub reported failed account payments or an Actions spending limit for every job"
+  },
+  "claim_limits": {
+    "exp_0002_closed": false,
+    "dsp_gate_a": "insufficient_evidence",
+    "c0": "insufficient_evidence",
+    "latency_measured": false,
+    "natural_waveform_suitability_measured": false,
+    "scientific_accuracy_measured": false,
+    "operational_qualification": false
+  }
+}

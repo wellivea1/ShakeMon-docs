@@ -1,6 +1,6 @@
 # EXP-0003 — Phase-preserving causal integer resampling
 
-- Status: registered — implementation and private confirmation not run
+- Status: completed — candidate promoted for the registered component scope
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0034,
@@ -170,9 +170,55 @@ silent reset/fallback, or weakening an upstream timing rejection.
 
 ## Results
 
-Pending. No version-2 implementation or private confirmation was run before
-this registration.
+Public commit `38aa05b157ed3aba6c61e3644aa9cf70d0b0a570` implements
+`eew-core/causal-hamming-integer-decimator/2`. It selects semantic sample
+indices rather than Unix-zero modulo positions, retains the selected window
+index, input/output phase, timing precision/quantum and basis identity, and
+advances every embedding schema named by ADR-0039. Orientation requires all
+three inputs to agree on the declared station-local grid; coherence continuity
+now follows semantic window indices while retaining observed and nominal span.
+
+The pinned NumPy 2.5.2/SciPy 1.18.0 version-2 fixture passes every frozen
+numeric limit. Phase-zero output value bits equal the immutable version-1
+output. Each registered nonzero phase produces the phase-zero numeric sequence
+with exact shifted timestamps. Two miniSEED 2 Blockette 1001 windows whose
+reported phases change from 8.393 to 8.394 ms retain continuous correction and
+resampling state with zero resampler resets. Skipped and repeated semantic
+indices, wrong span, upstream unavailability/gap, unsupported configuration,
+and overload remain explicit and isolated.
+
+Validation commit `d8fa9c8804fea0728016de34ebb9475e71ed796b` adds the
+registered orientation-boundary fault proof that phase and timing-precision
+mismatches remain distinct typed grid identities rather than being silently
+combined.
+
+The exact five-second private reachability diagnostic produced 1,819 available
+of 2,735 GSC frames and 1,156 available of 1,211 PASC frames, versus zero for
+both under version 1. Both runs had zero hard failures and did not poison the
+pipeline. No frame was refused through `RecordStartOffInputGrid`; remaining
+typed unavailability includes incomplete component sets, correction-basis
+resets, and partial window spans.
+
+Those private counts are historical reachability only. The unchanged legacy
+harness still exposes a whole record at record start and omits the registered
+final flush, so they are not completion rates, causal latency, or a valid
+EXP-0002 result. No natural waveform, detector, or warning improvement is
+claimed.
+
+The final Rust 1.97.0 local gate passed at exact head
+`d8fa9c8804fea0728016de34ebb9475e71ed796b` with 876/876 tests and zero
+skipped plus
+formatting, warning-denied Clippy, fuzz-crate checks, doctests, Rustdoc, the
+22-case official-libmseed verifier, both dependency-policy graphs, 23,417
+deterministic fuzz-smoke executions, spelling, Actions lint, and TOML format.
+Exact commands, hashes, slices, and limitations are in
+`../reports/2026-08-20-phase-preserving-integer-resampling.md` and `.json`.
 
 ## Decision
 
-Pending. Do not change the phase registry or numeric limits after execution.
+Promote version 2 for the registered station-local integer-resampling component
+scope. The kill criteria did not trigger. This promotion closes only ADR-0039
+and EXP-0003; it does not close EXP-0002, DSP Gate A, or C0.
+
+Register the causal archive-availability clock/final-flush successor before
+rerunning EXP-0002 at 250 ms or viewing any ObsPy/natural-record comparison.

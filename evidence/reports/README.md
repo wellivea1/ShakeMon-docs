@@ -202,3 +202,12 @@ Current Iteration 0 frozen inventory-comparison executor evidence:
   `FR/BH?`, `FR/HH?`, `FR/HN?`, and `RA/HN?` FDSN station-text requests are
   frozen for a live-disabled implementation; no provider or official page was
   contacted and no live authority, inventory, capture, or qualification exists
+
+Current Iteration 3 station-local resampling evidence:
+
+- [`2026-08-20-phase-preserving-integer-resampling.md`](2026-08-20-phase-preserving-integer-resampling.md)
+- [`2026-08-20-phase-preserving-integer-resampling.json`](2026-08-20-phase-preserving-integer-resampling.json),
+  the ADR-0039/EXP-0003 registered synthetic, fault, independent SciPy, complete
+  local-gate, and private reachability result; it promotes only the version-2
+  station-local integer resampler and leaves the causal replay clock, DSP Gate
+  A, C0, latency, natural-waveform, and operational claims open
