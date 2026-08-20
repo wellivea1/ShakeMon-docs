@@ -46,3 +46,4 @@ Accepted decisions:
 - [`0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md`](0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md)
 - [`0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md`](0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md)
 - [`0040-causal-archive-replay-uses-complete-record-availability.md`](0040-causal-archive-replay-uses-complete-record-availability.md)
+- [`0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md`](0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md)
