@@ -1,6 +1,6 @@
 # EXP-0002 — Corrected real-waveform and ObsPy Gate A comparison
 
-- Status: registered — no corrected private-waveform or ObsPy result inspected
+- Status: continued — attempt 1 invalidated; ADR-0039/EXP-0003 registered
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0031,
@@ -303,9 +303,50 @@ unbounded state/artifact size, or suppressed invalid/unavailable exposure.
 
 ## Results
 
-Pending. No corrected private-waveform or ObsPy outcome was inspected before
-this registration.
+### Attempt 1 — invalid causal harness, retained defect observations
+
+The pre-existing `gate_a_spike` example was run after this registration at the
+frozen 250 ms deadline. GSC emitted 2,741 frames: 1,860 one-component, 879
+two-component, and two complete. PASC emitted 1,214 frames: 946 one-component,
+230 two-component, and 38 complete. Both stations reported zero available,
+zero hard failures, and no poisoned pipeline. Every complete window shown by
+the diagnostic reached a typed resampling refusal on its nonzero instrument
+phase.
+
+The attempt is **not a valid EXP-0002 result** for three reasons:
+
+1. it handed an entire record to the pipeline while advancing the replay clock
+   only to that record's start, exposing samples later than the declared clock;
+2. it sorted records by start rather than their earliest complete-record
+   availability/end time; and
+3. it did not call the registered final flush.
+
+The incomplete-window counts therefore cannot be interpreted as causal
+availability or latency. They are retained so the invalid attempt is not
+silently erased.
+
+A secondary five-second diagnostic, which is not substituted for the frozen
+250 ms condition, emitted 2,735 GSC frames with 130 incomplete and 2,605
+complete, and 1,211 PASC frames with 51 incomplete and 1,160 complete. One
+complete window per station was correction-unavailable because of an internal
+processing-basis reset. The remaining complete windows still could not produce
+a detector-ready frame because the version-1 resampler requires Unix-zero input
+and output grids while the admitted exact phases are 8.300–8.394 ms.
+
+That resampling finding is independent of the invalid replay clock: inspection
+of the typed predicate proves any complete window at the retained phase is
+refused. ADR-0039 and the pre-registered EXP-0003 now own the bounded repair.
+The causal archive-clock and component-recordization/deadline question remains
+open and will require a successor EXP-0002 attempt without changing this
+experiment's primary limits.
+
+No ObsPy environment was installed and no ObsPy/evalresp response or waveform
+result was inspected in attempt 1.
 
 ## Decision
 
-Pending. Do not rewrite these criteria after observing the result.
+Continue. Do not promote attempt 1 or rewrite its frozen criteria. Complete
+ADR-0039/EXP-0003 first, then replace the invalid harness clock with exact
+record-availability ordering under a separately frozen successor execution.
+Only then resume the ObsPy and natural-record comparisons. DSP Gate A and C0
+remain `insufficient evidence`.

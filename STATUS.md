@@ -13,8 +13,9 @@ operationally qualified.
   full-response correction`), four commits ahead of the remote branch at this
   status update.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
-  `main`; the pre-result head is `376e7da3aea816e6a3bfb46ac2d33c1a7a993c4d`
-  and was six commits ahead of its remote.
+  `main`; the pre-ADR-0039 head is
+  `d65c6fb7e9b2086da0658a977ca6adf6f996328a` and was eight commits ahead of
+  its remote.
 - Latest complete local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
   **873/873 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
   warning-denied Clippy, fuzz-crate checks, doctests, Rust documentation, the
@@ -75,11 +76,19 @@ EXP-0001 is now completed and promotes only this bounded component. DSP Gate A
 still requires corrected representative natural records plus an independently
 configured ObsPy/evalresp comparison. C0 remains open.
 
-The current bounded milestone is pre-registered as
-`evidence/experiments/EXP-0002-corrected-waveform-obspy-gate-a.md`. It fixes the
-exact private record ordinals, input hashes, production configuration, ObsPy
-time-correction convention, edge exclusions, comparison metrics, and Gate A
-claim boundary before any corrected private-waveform or ObsPy result is viewed.
+EXP-0002 froze the exact private record ordinals, input hashes, production
+configuration, ObsPy time-correction convention, edge exclusions, comparison
+metrics, and Gate A claim boundary before corrected private output. Its first
+attempt was invalidated because the legacy harness exposed a whole record at
+record-start time and omitted the required final flush. The retained complete
+windows nevertheless exposed a separate deterministic contradiction: the
+version-1 integer resampler rejects the admitted instrument phase by requiring
+a Unix-zero grid.
+
+The current bounded milestone is ADR-0039 under the pre-registered
+`evidence/experiments/EXP-0003-phase-preserving-integer-resampling.md`. It keeps
+station-local integer downsampling on the admitted component-window phase and
+does not add fractional interpolation or claim cross-station sample alignment.
 
 ## 3. Current C0 evidence
 
@@ -129,6 +138,19 @@ These runs use record event time as the example processing clock. They are
 **historical scientific replay only** and do not measure live arrival latency,
 deadline completion, or warning time. The high incomplete-window counts must
 not be presented as a live completion rate.
+
+The first post-ADR-0038 EXP-0002 attempt at the frozen 250 ms deadline emitted
+2,741 GSC and 1,214 PASC frames, again with zero available and zero hard
+failures. It is not a valid causal/exposure result: the old diagnostic ordered
+and clocked complete records at record start and did not flush. A five-second
+diagnostic separated assembly wait from downstream reachability: 2,605 GSC and
+1,160 PASC windows were complete, but all detector-ready outputs remained
+unavailable. One complete window per station carried an explicit correction
+basis reset; every other complete window reached the resampler and was refused
+because its exact 8.300–8.394 ms phase is not divisible by the synthetic-only
+Unix-zero input/target grid. ADR-0039/EXP-0003 own that bounded repair. The
+causal archive clock and recordization/deadline contract remain a separate open
+Gate A issue.
 
 ### 3.3 Exact target response metadata
 
@@ -180,10 +202,12 @@ natural-event performance.
 | ADR-0037 exact epoch/family/numerical contract | pass for registered cases | six exact targets plus class-5/6 join, family, rate, delay, resource, and numerical faults |
 | ADR-0038 bounded full-response correction | pass for registered cases | six exact open-development targets, synthetic 0/4–4/6 families, independent SciPy oracle, and typed numerical/state faults |
 | EXP-0001 component promotion | pass | bounded correction component only; no Gate A, detector, latency, or operational claim |
+| EXP-0002 attempt 1 | invalidated | record-start clock exposed future samples and final flush was absent; retained only as defect evidence |
+| ADR-0039 / EXP-0003 phase-preserving resampling | pending | registered before implementation/private confirmation; no capability claim yet |
 | Hosted cross-platform CI | insufficient evidence | jobs never started because of GitHub billing/spend limit |
-| C0 real detector-input readiness | insufficient evidence | corrected private waveform replay and DSP Gate A remain open |
+| C0 real detector-input readiness | insufficient evidence | real phase-valued resampling, causal replay/deadline evidence, corrected natural records, and DSP Gate A remain open |
 | ADR-0035 exact target digital chain | fail | group-delay spread 7.027870 ms exceeds 0.5 ms; stage-4 delay disagreement is 0.965896 ms against 0.5 ms |
-| DSP Gate A | insufficient evidence | representative corrected natural records and independent ObsPy/evalresp comparison remain unexecuted |
+| DSP Gate A | insufficient evidence | attempt 1 invalidated; phase-valued resampling, causal recordization/deadline execution, representative records, and ObsPy/evalresp remain open |
 | Natural-event scientific performance | insufficient evidence | no registered paired natural-data benchmark |
 | Prospective or public-candidate qualification | insufficient evidence | no frozen prospective exposure or independent review |
 
@@ -191,13 +215,19 @@ No R or S result is presented as a C qualification.
 
 ## 5. Open C0 correctness blockers
 
-1. **Corrected representative waveform evidence remains absent.** Production
-   now supports the exact GSC `0/4` and PASC `2/4`/`4/6` development families,
-   but the private continuous corpus has not been rerun through the new
-   30-second-startup correction and complete detector-input path. Availability,
-   value behavior, reset exposure, and representative onset morphology remain
-   unknown.
-2. **Independent scientific response comparison remains absent.** The pinned
+1. **The integer resampler rejects every observed real instrument phase.** Its
+   Unix-zero assumption came from a phase-zero synthetic fixture and conflicts
+   with ADR-0034/0036. ADR-0039 and frozen EXP-0003 select station-local phase
+   preservation; implementation and evidence are pending.
+2. **Causal archive availability and component deadline remain unresolved.**
+   The old harness exposed complete records at their start time, while a valid
+   replay must order/clock them no earlier than record end. The frozen 250 ms
+   component wait and the observed multi-second recordization must be evaluated
+   without substituting the five-second diagnostic.
+3. **Corrected representative waveform evidence remains absent.** Complete
+   private windows cannot yet pass resampling, so the 30-second startup, valid
+   values, reset exposure, and onset morphology remain unmeasured.
+4. **Independent scientific response comparison remains absent.** The pinned
    SciPy fixture verifies implementation numerics on a project-authored response;
    an independently configured ObsPy/evalresp comparison of the exact complete
    responses and representative records is still required by DSP Gate A.
@@ -215,8 +245,10 @@ No R or S result is presented as a C qualification.
 - Documentation/evidence: ADR-0037 and its epoch-bound report retain the failed
   pass-through baseline. ADR-0038, completed EXP-0001, and the paired bounded
   full-response reports record the promoted component and exact claim limits.
-  The 2026-08-19 report remains historical. Resource-invariant and timing-basis
-  reports remain current for their own contracts.
+  EXP-0002 attempt 1 is explicitly invalidated while retaining the phase-grid
+  finding. ADR-0039 and frozen EXP-0003 own the next repair. The 2026-08-19
+  report remains historical. Resource-invariant and timing-basis reports remain
+  current for their own contracts.
 
 ## 7. Current risks and claim limits
 
@@ -234,21 +266,20 @@ No R or S result is presented as a C qualification.
 
 ## 8. Next bounded action
 
-Run the next DSP Gate A contribution without changing the promoted EXP-0001
-candidate:
+Implement ADR-0039 under frozen EXP-0003 without changing the promoted EXP-0001
+correction candidate:
 
-1. rerun the exact private GSC/PASC continuous corpus through public commit
-   `e2f062815b7392f7f45d637e310b3ee9ae28f025` and the complete detector-input
-   path;
-2. retain per-channel/window counts for design selection, unavailable reasons,
-   reset causes, the 30-second startup interval, valid corrected samples, and
-   downstream frame availability without treating downtime as quiet success;
-3. independently evaluate the exact complete response and a bounded set of
-   representative records with pinned ObsPy/evalresp, preserving every
-   convention, unit, taper/water-level choice, edge exclusion, and hash;
-4. compare production causal output with scalar/passband and independent offline
-   references without claiming the noncausal reference is production-equivalent;
-   and
-5. issue an honest DSP Gate A `pass`, `fail`, or `insufficient evidence` report.
-   Detector tuning and protected outcomes remain prohibited until the applicable
-   gates pass.
+1. migrate integer resampling from Unix-zero modulo selection to the selected
+   component-window phase and semantic one-second window index;
+2. retain input/output phase, timing precision/quantum, window index, exact
+   delay, validity, design/value hashes, and typed semantic discontinuities;
+3. prove phase-zero compatibility, all registered real phases, accepted
+   precision jitter, reset/overload/rollback, orientation agreement, and the
+   pinned SciPy numeric limits;
+4. confirm privately that complete GSC/PASC windows no longer fail solely on
+   `RecordStartOffInputGrid`, without treating the five-second diagnostic as the
+   frozen component-wait result; and
+5. run the complete local gate, record the bounded verdict, then register the
+   corrected causal archive clock/recordization-deadline successor before
+   resuming EXP-0002 and ObsPy. Detector tuning and protected outcomes remain
+   prohibited.

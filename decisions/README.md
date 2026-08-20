@@ -44,3 +44,4 @@ Accepted decisions:
 - [`0036-component-window-timing-and-processing-basis.md`](0036-component-window-timing-and-processing-basis.md)
 - [`0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md`](0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md)
 - [`0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md`](0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md)
+- [`0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md`](0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md)
