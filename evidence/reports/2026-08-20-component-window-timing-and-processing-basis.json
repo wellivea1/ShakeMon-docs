@@ -1,0 +1,98 @@
+{
+  "schema": "eew.component-window-timing-and-processing-basis-evidence/1",
+  "date": "2026-08-20",
+  "public_commit": "3a4397f971b20e14efd96875cf9d9c30b68f2f1a",
+  "public_branch": "c0-coverage-windows-wip",
+  "evidence_classes": [
+    "synthetic_fault_injection",
+    "component_only"
+  ],
+  "candidate": {
+    "assembler": "eew-core/component-assembler/2",
+    "component_summary_schema": "eew.component-window.summary/2",
+    "health_analyzer": "eew-core/causal-waveform-health/2",
+    "health_summary_schema": "eew.health-assessed-component-window.summary/2",
+    "cli_output_schema": "eewctl.waveform.assemble/9",
+    "timing_basis_selection": "per_channel_first_record_modal_rate_then_finest_precision_then_earliest_window_start_then_capture_id_v1"
+  },
+  "verdicts": [
+    {
+      "gate": "ADR-0036-deterministic-timing-basis",
+      "verdict": "pass_for_registered_permutations",
+      "claim_limit": "two arrival permutations of one synthetic three-channel window"
+    },
+    {
+      "gate": "ADR-0036-representational-residual-retention",
+      "verdict": "pass_for_registered_precision_cases",
+      "claim_limit": "miniSEED 2 fixed-header, Blockette 1001, and miniSEED 3 synthetic classifications"
+    },
+    {
+      "gate": "ADR-0036-finalized-window-identity",
+      "verdict": "pass_for_registered_phase_shift",
+      "claim_limit": "one 1 ns shifted late-input case"
+    },
+    {
+      "gate": "ADR-0036-within-window-processing-basis",
+      "verdict": "pass_for_registered_transition_families",
+      "claim_limit": "epoch, response, rate, session, encoding, gap, overlap, and snapshot synthetic cases"
+    },
+    {
+      "gate": "ADR-0036-downstream-fail-closed",
+      "verdict": "pass_for_registered_pipeline_case",
+      "claim_limit": "one synthetic three-channel epoch/response transition; typed unavailable, no poisoning"
+    },
+    {
+      "gate": "C0-real-detector-input-readiness",
+      "verdict": "insufficient_evidence",
+      "claim_limit": "the historical waveform-to-StationXML epoch join and broader response removal remain open"
+    }
+  ],
+  "tests": {
+    "focused_component": {
+      "passed": 38,
+      "failed": 0
+    },
+    "full_nextest": {
+      "passed": 856,
+      "failed": 0,
+      "skipped": 0
+    },
+    "official_libmseed_cases_verified_offline": 22,
+    "fuzz_smoke_executions": 23417,
+    "fuzz_smoke_corpus_files": 95,
+    "full_ci_exit_code": 0
+  },
+  "registered_slices": [
+    "arrival_permutation_summary_bytes",
+    "measured_scedc_phase_precision_reconstruction",
+    "over_precision_residual_withholds_materialization",
+    "half_period_sample_index_ambiguity",
+    "finalized_ordinal_phase_shift",
+    "within_window_metadata_epoch_transition",
+    "within_window_response_transition",
+    "within_window_sample_rate_transition",
+    "within_window_transport_session_transition",
+    "within_window_encoding_transition",
+    "metadata_snapshot_group_isolation",
+    "overlap_first_owner_without_reset",
+    "typed_downstream_unavailability_without_pipeline_poisoning",
+    "existing_workspace_regression"
+  ],
+  "claims_not_made": [
+    "C0_completion",
+    "station_clock_accuracy",
+    "all_station_or_epoch_coverage",
+    "full_instrument_response_removal",
+    "latency",
+    "throughput",
+    "resource_improvement",
+    "long_run_reliability",
+    "scientific_performance",
+    "natural_event_performance",
+    "operational_qualification"
+  ],
+  "network_access": false,
+  "provider_derived_data_in_report": false,
+  "warning_capability": false,
+  "operationally_qualified": false
+}

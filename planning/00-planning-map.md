@@ -108,7 +108,7 @@ coefficient, dataset, license, or production decision.
 |---|---|
 | Routine refactor or focused test | relevant architecture section and accepted ADR only |
 | Capture, replay, ingestion, metadata | 01; relevant clocks in 02; current stage in 03; relevant standards ADRs |
-| Component assembly, waveform DSP, or station health | 10; relevant metrics in 02; Iteration 3 in 03; ADR-0034 when assembly is touched |
+| Component assembly, waveform DSP, or station health | 10; relevant metrics in 02; Iteration 3 in 03; ADR-0034 and ADR-0036 when assembly or continuous processing basis is touched |
 | Corpus acquisition or labels | 09; rights in 05; 11 only when sizing protected evidence |
 | Detection or phase picking | 08 and 10; relevant corpus sections in 09; protected contract in 11; metrics in 02 |
 | Association, location, or magnitude | corresponding stage in 03; metrics in 02; product boundaries in 01; 15 when products enter the backend |

@@ -5,6 +5,9 @@
 - Supersedes: nothing. Corrects `ComponentAssembler` as built.
 - Owning specification: `planning/08` (detector input), `planning/12` §9.1.
 - Evidence: `evidence/reports/2026-08-18-archive-chain-reachability-and-component-assembly-finding.md`
+- Superseded in part: ADR-0036 replaces the claim that current inputs already
+  declare one unique instrument phase and tightens internal-boundary/reset and
+  deterministic overlap semantics.
 
 ## Context
 
