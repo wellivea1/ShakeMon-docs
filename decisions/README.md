@@ -43,3 +43,4 @@ Accepted decisions:
 - [`0035-digital-filter-chains-are-admitted-by-measured-passband-equivalence.md`](0035-digital-filter-chains-are-admitted-by-measured-passband-equivalence.md)
 - [`0036-component-window-timing-and-processing-basis.md`](0036-component-window-timing-and-processing-basis.md)
 - [`0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md`](0037-digital-chain-evidence-is-epoch-bound-and-numerically-bounded.md)
+- [`0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md`](0038-bounded-full-response-correction-uses-a-validated-causal-equalizer.md)

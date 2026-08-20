@@ -13,7 +13,7 @@ operationally qualified.
   evidence to exact metadata epochs`), three commits ahead of the remote branch
   at this status update.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
-  `main`; the pre-update head is `6518ff8` and was four commits ahead of its
+  `main`; the pre-ADR head is `d650cf5` and was five commits ahead of its
   remote.
 - Latest complete local gate on Rust 1.97.0: `cargo xtask ci` exit 0,
   **863/863 tests passed, 0 skipped**. Formatting, all-target/all-feature check,
@@ -40,7 +40,7 @@ health**.
 Current readiness package: **C0 — real detector-input readiness** under
 ADR-0034 and the independent streaming-DSP review plan.
 
-Most recently completed bounded milestone:
+Most recently completed production milestone:
 
 - public commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` requires an
   exact canonical source, waveform observation time, sample rate, and detector
@@ -70,6 +70,15 @@ Most recently completed bounded milestone:
   throughput, reliability, or scientific-improvement claim is made.
 
 This milestone does **not** close C0.
+
+The current bounded design milestone accepted ADR-0038 and froze
+`EXP-0001-bounded-full-response-correction` before production changes. It
+selects a native-unit fourth-order Butterworth high-pass/fourth-order
+Butterworth low-pass target, a stable rational initializer, and a registered
+real-FIR residual search validated against the directly evaluated complete
+response. The exact profiles are open development evidence, not protected
+confirmation. No correction capability or gate verdict follows until the
+registered implementation and comparison pass.
 
 ## 3. Current C0 evidence
 
@@ -163,12 +172,12 @@ No R or S result is presented as a C qualification.
 
 ## 5. Open C0 correctness blockers
 
-1. **Exact target response families remain unsupported.** GSC uses an analog
-   zero/pole stage with 0 zeros and 4 poles; PASC uses 4 zeros and 6 poles. The
-   production corrector supports only the earlier narrow registered family.
-   The shared FIR is nonminimum phase, so broader correction requires a bounded
-   regularized or approximate causal design chosen by ADR; a naive inverse is
-   not permitted.
+1. **Exact target response families remain unsupported in production.** GSC
+   HNE/HNN/HNZ use `0/4` native-acceleration stages; PASC HHE and HHZ use `4/6`
+   native-velocity stages; PASC HHN uses a `2/4` native-velocity stage. The
+   shared FIR is nonminimum phase. ADR-0038 now selects a bounded approximate
+   causal design, but it is not implemented or validated yet; a naive inverse
+   remains prohibited.
 
 ## 6. Standing-lane health
 
@@ -182,8 +191,10 @@ No R or S result is presented as a C qualification.
   provider-terms, license, patent/FTO, model, or coefficient boundary changed.
 - Documentation/evidence: ADR-0037 and the 2026-08-20 epoch-bound report now
   supersede the 2026-08-19 digital-chain result for exact target epochs. The old
-  report remains retained as historical evidence. The resource-invariants and
-  timing-and-processing-basis reports remain current for their own contracts.
+  report remains retained as historical evidence. ADR-0038 and EXP-0001 freeze
+  the next correction design and criteria; they do not record a passing result.
+  The resource-invariants and timing-and-processing-basis reports remain current
+  for their own contracts.
 
 ## 7. Current risks and claim limits
 
@@ -201,16 +212,19 @@ No R or S result is presented as a C qualification.
 
 ## 8. Next bounded action
 
-Write the broader response-correction ADR before changing production DSP:
+Implement ADR-0038 under the frozen EXP-0001 registry:
 
-1. retain the exact GSC 0-zero/4-pole and PASC 4-zero/6-pole analog response
-   structures, normalization, units, sensitivity anchor, and epoch lineage;
-2. define the requested physical output and the causal regularization band,
-   edge taper, gain/noise amplification cap, transient validity, and delay;
-3. decide whether the nonminimum-phase FIR is left in place with an explicit
-   failed profile, approximated by a bounded causal equalizer, or handled by a
-   separately scored alternative; do not use an unstable exact inverse;
-4. register analytical and SciPy reference vectors, failure/overload/reset/
-   rollback behavior, and exact-target comparisons before implementation;
-5. implement only the selected bounded family, run the full gate, and rerun the
-   six exact targets without changing ADR-0035 after seeing outcomes.
+1. generalize the corrector only to the registered `0/4`, `2/4`, and `4/6`
+   Laplace-radians families while retaining native units and exact epoch,
+   response, stage, sensitivity, coefficient, and timing lineage;
+2. implement deterministic root validation/cancellation, the bounded SOS base,
+   registered real-FIR fit and dense validation, gain/L1/transient checks, and
+   exact-key design reuse without embedding provider-derived coefficients;
+3. propagate the seven-sample equalization delay, declared timestamp correction,
+   signed known residual, startup validity, and reset semantics downstream;
+4. add project-authored analytical/SciPy vectors and the registered failure,
+   overload, packetization, prefix, interleaving, and rollback tests; and
+5. run the exact six-target development comparison and full local gate without
+   changing ADR-0035 or EXP-0001 after seeing implementation results. Passing
+   this component still leaves the natural-record and independent-reference
+   parts of DSP Gate A open.

@@ -173,3 +173,12 @@ The next bounded action is a separate response-correction ADR. It must cover
 the exact GSC 0-zero/4-pole and PASC 4-zero/6-pole analog families and decide a
 bounded causal treatment for the nonminimum-phase FIR before any implementation
 can admit these records to detector input.
+
+### Erratum — 2026-08-20 analog-family shorthand
+
+The preceding `PASC 4-zero/6-pole` phrase compressed three component-specific
+responses too far. The exact covering epochs contain PASC HHE and HHZ `4/6`
+families, while PASC HHN is `2/4`; all three remain native velocity responses.
+GSC HNE/HNN/HNZ are each `0/4` native acceleration responses. This correction
+changes no target join, digital-chain coefficient, metric, or verdict in this
+report.
