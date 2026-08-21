@@ -1,6 +1,6 @@
 # Live Wavefront, Rupture, Ground-Motion, and Intensity Product Contract
 
-_Last reviewed: 2026-08-18._
+_Last reviewed: 2026-08-21._
 
 ## 1. Purpose and authority
 
@@ -248,10 +248,14 @@ effective/generated/expiry times
 Missing, rejected, unsupported, and not-yet-observed cells must be distinguishable
 from low intensity.
 
-For the first alpha, a bounded regular EPSG:4326 grid is sufficient. The UI may
-upload scalar arrays to a WebGL texture and derive visual contours, but the
-scientific value and revision remain the grid product. Later tile or mesh formats
-must preserve the same semantics.
+For the first alpha, a bounded regular EPSG:4326 grid is sufficient. A renderer
+may upload scalar arrays to a GPU texture or rasterize them in software and may
+derive display contours from the accepted grid. The scientific values, geometry,
+and revision remain the authoritative grid product; render buffers, contours,
+tiles, and other display artifacts do not become scientific products. Later tile
+or mesh formats must preserve the same semantics. `planning/16` owns the display
+camera and cartographic-context integration and may not rewrite this grid merely
+to match a basemap.
 
 ## 9. Visual grammar
 
