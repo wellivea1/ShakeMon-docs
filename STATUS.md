@@ -196,18 +196,70 @@ experiment registrations or changes to frozen EXP-0005 criteria.
 
 ## 4. Current execution cursor
 
-### Now — correctness prerequisites
+### Done — correctness prerequisites 0A and 0B
 
-Complete two small reviewable public packages:
+Public head `3c283303`. `cargo xtask ci` exit 0, **1,206 tests**, all fourteen
+stages, on the same one Windows machine as everything else in this file.
 
-```text
-0A. shared immutable record ownership + honest record API
-0B. station-local incomplete-window barrier + composed fresh-state proof
-```
+**0A, shared immutable record ownership** (`36977c9`). A component slice is now
+a reference to an immutable record rather than a copy of one — which is what
+ADR-0034 always said it was. The parallel per-window record vector is gone. The
+public API was separately wrong: `records()` promised every contributor and
+returned one representative per channel, so a channel reached through two
+records reported one; it now returns every unique contributor once, and
+`representative_records()` answers the other question under its own name. The
+three downstream stages that iterate it key their rollback by
+provider/endpoint/canonical-source, and every contributor to a channel shares
+that key, so the behaviour is unchanged rather than merely tested to be.
+Retained unique records, slice references, samples and estimated sample bytes
+are now reported; the gap between the first two is the amplification.
 
-The storage repair should land first because ADR-0041 retains records across
-more undecided windows. The barrier test may be developed in parallel but must
-pass before the successor consumes the shared downstream chain.
+**0B, incomplete-window barrier** (`7965091`). The composed test was written
+first and **two of its five cases failed**, so the defect is confirmed rather
+than assumed. A channel supplying sixty of a window's hundred samples has no
+discontinuity any existing rule can see, and its samples reached every stateful
+stage regardless. The barrier fires on missing *coverage* rather than on
+unusability — a window whose geometry is oblique has all its samples and its
+history is intact — after the incomplete window's stages have run and before
+the next window's do, so the diagnostic frame survives and the state does not.
+Station-local: a neighbour's output is byte-identical across a fault. Proven on
+the coverage-watermark path too (`189b5bb`), because "it uses the same pipeline"
+is a reason to expect the barrier, not evidence that it happens.
+
+### Also done, ahead of its place in this order — the detector seam
+
+**The P path** (`e4e1373`) mirrors the S path with the answers inverted where
+the physics inverts, plus one requirement the S path has no analogue for: a P is
+the first arrival since the last reset, and a later one is declined because this
+evidence cannot separate a second event from a converted or later phase. The
+test that mattered is the one neither path could carry alone — a sweep over the
+whole horizontality and growth-ratio plane asserting **no arrival is ever
+declared both P and S**, with a companion test reaching both declarations so the
+sweep cannot pass vacuously.
+
+**The adapter** (`3c28330`), as `crates/eew-station`. `eew-core` produced a
+frame nothing consumed; `eew-detect` consumed samples nothing produced. They
+meet in a crate permitted to depend on both, so neither acquires the other.
+Source, epoch, unit, the rate the detector actually ran at, reset lineage and
+the decomposed latency all cross the seam; what the adapter did not measure is
+`None` rather than a plausible default.
+
+Two defects the end-to-end test found rather than confirmed. A candidate's
+first-sample time is the origin of the detector's *state*, usually many frames
+before the frame a crossing lands in; deriving it from the current frame put the
+crossing outside the range the record claimed, and the contract's own
+`validate()` caught it. And the detector must be built per station at the rate
+that station's frames actually arrive at, because a rate fixed in advance runs
+windows of the wrong length the moment a stream resamples.
+
+It is synthetic throughout, and establishes engineering behaviour only.
+
+### Next — the ADR-0041 properties, re-proven against the repaired chain
+
+The registered contract is unchanged. The twenty invariants still pass at this
+head, so nothing regressed; what has not been done is re-reading them *as
+evidence* against the repaired storage and barrier semantics rather than
+treating a green suite as that reading.
 
 ### Already implemented, out of order — ADR-0041 steps 1 to 4
 

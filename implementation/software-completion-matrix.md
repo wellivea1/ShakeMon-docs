@@ -179,7 +179,7 @@ Iteration 0 exits would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | partial | The parallel-permitted part only. `crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` record contracts from planning 08 sections 3.1 and 3.2, and one interpretable method (recursive STA/LTA) with bounded state and the six properties section 5.1 requires: eligibility-gated noise update, exposed bands/thresholds/debounce/reset, retained first crossing, bounded state and per-sample work, determinism under equivalent chunking, and candidates that declare no event. Twenty-eight synthetic invariant and record tests; nothing reads a waveform. **The baseline is not selected.** Section 5.1 requires that choice to come from a narrow development-only comparison among interpretable methods, which needs DSP Gate A and the primary development corpus; ADR-0044 records that implementing one method is not selecting it, and the shipped thresholds carry `ThresholdBasis::Unselected` so no result computed with them can be reported as tuned. A second interpretable method, `baer-kradolfer-recursive`, is implemented behind the same `CandidateDetector` trait, so the shared invariant suite runs every behavioural property against both and a third method inherits the checks by implementing the trait. It differs from the first in both halves of the problem: the characteristic function combines the signal with its derivative rather than comparing recent with background energy, and the threshold is standardized against the stream's own running noise statistics rather than being a fixed ratio. It deviates from the published algorithm by using recursive statistics instead of a preset-length variance buffer, which is why its detector name is `baer-kradolfer-recursive` and why its results are not comparable with published Baer-Kradolfer results. Onset refinement is implemented as bounded AIC (Maeda) over a fixed-size window, with post-onset samples reported as observation wait per section 5.1, and with refusals as first-class outcomes because the criterion has a minimum on stationary noise too. The S path combines all four kinds of evidence section 5.1 names -- amplitude evolution, three-component polarization, onset refinement, and an explicit rejection path -- and requires two independent statements to agree before declaring S: the motion points horizontally *and* the horizontals grew preferentially. Planar horizontal motion has an analytic rectilinearity of exactly one half, so the rectilinearity threshold is validated to exceed one half; that is what makes "a horizontal-energy peak alone is insufficient" a checked rule rather than an intention. An arrival the evidence does not name returns `Indeterminate`, which section 3.2 requires the contract to allow. Real-data tuning remains unimplemented, and **the comparison itself has not been run**: no test asserts that either method is better, earlier, or more sensitive than the other. |
+| SC-SP-01 | Transparent classical causal detector | partial | The parallel-permitted part only. `crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` record contracts from planning 08 sections 3.1 and 3.2, and one interpretable method (recursive STA/LTA) with bounded state and the six properties section 5.1 requires: eligibility-gated noise update, exposed bands/thresholds/debounce/reset, retained first crossing, bounded state and per-sample work, determinism under equivalent chunking, and candidates that declare no event. Twenty-eight synthetic invariant and record tests; nothing reads a waveform. **The baseline is not selected.** Section 5.1 requires that choice to come from a narrow development-only comparison among interpretable methods, which needs DSP Gate A and the primary development corpus; ADR-0044 records that implementing one method is not selecting it, and the shipped thresholds carry `ThresholdBasis::Unselected` so no result computed with them can be reported as tuned. A second interpretable method, `baer-kradolfer-recursive`, is implemented behind the same `CandidateDetector` trait, so the shared invariant suite runs every behavioural property against both and a third method inherits the checks by implementing the trait. It differs from the first in both halves of the problem: the characteristic function combines the signal with its derivative rather than comparing recent with background energy, and the threshold is standardized against the stream's own running noise statistics rather than being a fixed ratio. It deviates from the published algorithm by using recursive statistics instead of a preset-length variance buffer, which is why its detector name is `baer-kradolfer-recursive` and why its results are not comparable with published Baer-Kradolfer results. Onset refinement is implemented as bounded AIC (Maeda) over a fixed-size window, with post-onset samples reported as observation wait per section 5.1, and with refusals as first-class outcomes because the criterion has a minimum on stationary noise too. The S path combines all four kinds of evidence section 5.1 names -- amplitude evolution, three-component polarization, onset refinement, and an explicit rejection path -- and requires two independent statements to agree before declaring S: the motion points horizontally *and* the horizontals grew preferentially. Planar horizontal motion has an analytic rectilinearity of exactly one half, so the rectilinearity threshold is validated to exceed one half; that is what makes "a horizontal-energy peak alone is insufficient" a checked rule rather than an intention. An arrival the evidence does not name returns `Indeterminate`, which section 3.2 requires the contract to allow. Real-data tuning remains unimplemented, and **the comparison itself has not been run**: no test asserts that either method is better, earlier, or more sensitive than the other. A P path mirrors the S path with the answers inverted where the physics inverts -- linear motion pointing steeply rather than horizontally, growing on every component rather than preferentially on the horizontals -- plus one requirement the S path has no analogue for: a P is the first arrival since the last reset, and a later arrival is declined because this evidence cannot separate a second event from a converted or later phase. First-motion polarity is reported only when the first motion stands clear of the background, and `Undetermined` says the method looked and could not tell. A sweep over the whole horizontality and growth-ratio plane asserts that **no arrival is ever declared both P and S**, which neither path's own tests can see, with a companion test reaching both declarations so the sweep cannot pass vacuously. `crates/eew-station` connects `DetectorInputFrame` to the detector at a layer permitted to depend on both, so `eew-detect` does not acquire the waveform stack as a dependency; the end-to-end test runs real miniSEED bytes through admission, assembly, health, correction, resampling, orientation, coherence, the detector, refinement and the P path, and checks that source, epoch, unit, the rate the detector actually ran at, reset lineage and the decomposed latency all cross the seam with their meaning intact. Real-data tuning remains unimplemented and no result from any of it is a scientific claim. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
@@ -360,6 +360,52 @@ engineering evidence under planning document 13.
   with 1,162/1,162 nextest tests, zero skipped, both dependency-policy graphs,
   and 23,417 fuzz-smoke executions. Hosted CI has still not executed; the claim
   limits of ADR-0045 apply unchanged.
+
+### Current-lineage supplement — correctness prerequisites and the detector seam
+
+Public head `3c283303`, commits `36977c9`, `7965091`, `189b5bb`, `e4e1373`
+and `3c28330`. These implement packages 0A and 0B of the post-merge cursor and
+the detector-frame adapter, and add the following evidence. Only SC-SP-01's
+narrative changes; **no row changes state**.
+
+- **SC-RA-05, SC-WN-01 (package 0A):** a component slice is now a reference to
+  an immutable record rather than a copy of one. ADR-0034 always described it
+  that way; the implementation held the record by value, so a record covering
+  eight one-second windows existed eight times including its decoded and
+  physical sample buffers, and channel grouping and representative selection
+  copied it again. Configured caps bounded the total, so nothing failed. The
+  parallel per-window record vector is gone, and retained unique records, slice
+  references, samples and estimated sample bytes are now reported — the gap
+  between the first two is the amplification, and reporting it is what
+  distinguishes "bounded" from "small". Eight tests check the property by
+  pointer identity rather than by measuring memory.
+- **SC-RA-08:** `AssembledComponentWindow::records()` promised every
+  contributing record and returned one representative per channel, so a channel
+  reached through two records reported one. It now returns every unique
+  contributor once, ordered by canonical source then capture record id;
+  `representative_records()` answers the other question under its own name.
+  The three downstream stages that iterate it build a rollback snapshot keyed
+  by provider/endpoint/canonical-source, and every contributor to a channel
+  shares that key, so the behaviour is unchanged rather than merely tested.
+- **SC-RS-09, SC-WN-01 (package 0B):** partial samples no longer train hidden
+  history. A channel supplying sixty of a window's hundred samples has no
+  discontinuity any existing rule can see, and its samples reached every
+  stateful stage regardless, leaving filter memory advanced across a hole it
+  never saw. A station-local barrier now fires on missing *coverage* — not on
+  unusability, because a window whose geometry is oblique has all its samples
+  and its history is intact — after the incomplete window's stages have run and
+  before the next window's do, so the diagnostic frame survives and the state
+  does not. Health, correction and resampling take a set of canonical sources;
+  coherence keys by group. Orientation is deliberately excluded because it is
+  stateless. The composed test was written first and two of its five cases
+  failed on the existing code.
+- **SC-SP-01:** the P path and the `eew-station` adapter, as recorded in the row
+  itself. The adapter is where `eew-core` and `eew-detect` meet; neither crate
+  gains a dependency on the other.
+- **SC-QG-01:** exact clean head `3c283303` passes every configured local gate
+  with 1,206/1,206 nextest tests, zero skipped, both dependency-policy graphs,
+  and 23,417 fuzz-smoke executions. Hosted CI has still not executed; ADR-0045's
+  claim limits apply unchanged.
 
 ## Current conclusion
 
