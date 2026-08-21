@@ -9,15 +9,16 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `304cbad`.
+- Public `main`: `6414c74`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
   #45 open-and-draw wiring, #46 waveform surface, #47 the four remaining
   acceptance items, #48 layout and caption fixes plus a session generator,
   #49 the implementation audit and its corrections, #51 the product ledger,
-  #52 the input-link product, #53 the local alert seam.
-- Latest complete local gate: `cargo xtask ci` exit 0, **1001/1001 tests passed**.
+  #52 the input-link product, #53 the local alert seam, #54 the performance
+  and boundedness measurement.
+- Latest complete local gate: `cargo xtask ci` exit 0, **1004/1004 tests passed**.
   Hosted CI has not executed for this lineage; that is account billing state,
   not test evidence, and is recorded as unobserved rather than as a pass.
 
@@ -134,11 +135,40 @@ is closed with no configuration that opens it. Product population remains gated
 by C1–C3; attaching a provider remains gated by B2 and the live scientific
 profile.
 
-Next: the campaign's five packages are complete. The remaining named work in the
-goal prompt is section 11's performance measurement — frame-time distribution,
-command round-trip, snapshot size and construction, delta throughput, viewport
-latency, memory per session, reconnect time, and CPU while paused — none of
-which has been measured.
+### Section 11 — performance and boundedness
+
+Measured, not claimed: `cargo xtask perf` for the backend and
+`eew-console --frame-report N` for the renderer, both reporting p50/p95/max.
+Full result: `evidence/reports/2026-08-20-ui-backend-performance-and-boundedness.md`.
+
+Every document 14 budget is met, most by two orders of magnitude — frame time
+1.25 ms against 8 ms, cold start 383 ms against 1.5 s, RSS 301 MB against
+400 MB, new revision on-screen 0.2 ms against 250 ms — except one, which was
+not.
+
+**Paused repaint burned 3.9 % of one core doing nothing**, against a budget of
+"no idle burn". The console repainted every frame while merely connected, and
+the connection worker polled its request channel on a 10 ms timer. Both ran
+forever, paused, with nothing arriving. Every test passed and the console drew
+correctly; the cost was a laptop battery. Both halves are event-driven now, and
+the measurement after the fix is 0.00 %.
+
+**Acknowledgements were unbounded** — retained per alert and cleared only on a
+backend restart. Pruned to the presented set, which also fixed a second-order
+bug where a re-issued decision identity would have stayed silent.
+
+Not measured, and stated rather than estimated: field texture upload frequency,
+frame time at sizes other than 1280×800, delta throughput at a realistic product
+rate (nothing produces products at a rate), and anything on other hardware or
+under a live provider.
+
+Merged as #54. Local gate: `cargo xtask ci` exit 0, **1004 tests**.
+
+Next: every package and section the campaign prompt names is now delivered. The
+work that remains is not UI work — it is the science the UI is waiting for, and
+it stays gated where it was: C1–C3 for product population, B2 and the live
+scientific profile for a provider, L1 and C3 for alert delivery, and DSP Gate A
+for response-corrected representations.
 
 ## 1. Repository and claim state
 
