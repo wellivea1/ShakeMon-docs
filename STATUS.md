@@ -9,7 +9,7 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `ecbdfd5`.
+- Public `main`: `ae197cc`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
@@ -18,7 +18,7 @@ separate scientific review surface and was not touched.
   #49 the implementation audit and its corrections, #51 the product ledger,
   #52 the input-link product, #53 the local alert seam, #54 the performance
   and boundedness measurement.
-- Latest complete local gate: `cargo xtask ci` exit 0, **1032/1032 tests passed**.
+- Latest complete local gate: `cargo xtask ci` exit 0, **1036/1036 tests passed**.
   Hosted CI has not executed for this lineage; that is account billing state,
   not test evidence, and is recorded as unobserved rather than as a pass.
 
@@ -200,10 +200,41 @@ new and every signal in them synthetic. Nothing reads a waveform: lane C item 3
 forbids tuning on real development data before Gate A, and measuring against
 recorded ground motion would be tuning whether or not anything were adjusted.
 
-Next, without needing another decision: a second and third interpretable method
-so the comparison has something to compare, onset refinement, and the S-picking
-path section 5.1 describes. Not without one: any threshold moved on the basis of
-real data, or any detection count reported as a result.
+**The second method is in.** `baer-kradolfer-recursive`, behind a shared
+`CandidateDetector` trait introduced now with two implementors rather than
+retrofitted later with four. The trait is deliberately narrow — no configuration
+type, no tuning surface, and nothing that could be read as a score, because a
+trait with `score()` on it would invite the comparison this project may not run
+yet. It carries the threshold basis so a driver cannot look past whether a
+method's thresholds came from data.
+
+It differs from the first in both halves of the problem: its characteristic
+function combines the signal with its derivative rather than comparing recent
+with background energy, and its threshold is standardized against the stream's
+own running noise statistics rather than being a fixed ratio. Two energy-ratio
+methods would have been near-duplicates, and a comparison between near-duplicates
+answers nothing.
+
+It is not the published algorithm — Baer and Kradolfer estimate variance from a
+preset-length buffer, which is unbounded state in the sense property 4 cares
+about, so the statistics here are recursive. The detector name says so, and its
+results are not comparable with published ones.
+
+Every behavioural property now runs against every method. A property that held
+only for the implementation it was written beside was never a property of the
+interface. A liveness guard was added at the same time, because several
+properties are trivially satisfied by a detector that never decides anything.
+
+**The comparison has still not been run.** Nothing asserts either method is
+better, earlier, or more sensitive. Both ship `ThresholdBasis::Unselected`.
+
+Merged as #56. Local gate: `cargo xtask ci` exit 0, **1036 tests**.
+
+Next, without needing another decision: onset refinement, and the S-picking path
+section 5.1 describes — three-component evidence, amplitude evolution,
+polarization, and an explicit rejection path. Not without one: any threshold
+moved on the basis of real data, or any detection count, pick, or relative
+result reported from either method.
 
 Everything else stays gated where it was: C1–C3 for product population, B2 and
 the live scientific profile for a provider, L1 and C3 for alert delivery, and
