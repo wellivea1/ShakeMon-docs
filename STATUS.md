@@ -198,7 +198,7 @@ experiment registrations or changes to frozen EXP-0005 criteria.
 
 ### Done — correctness prerequisites 0A and 0B
 
-Public head `912eb41`. `cargo xtask ci` exit 0, **1,207 tests**, all fourteen
+Public head `a86d621`. `cargo xtask ci` exit 0, **1,209 tests**, all fourteen
 stages, on the same one Windows machine as everything else in this file.
 
 **0A, shared immutable record ownership** (`36977c9`). A component slice is now
@@ -260,7 +260,33 @@ one reason and never as a second opinion. An arrival neither can name produces
 no pick. The test asserts the *routing*, not the classification — whether a
 synthetic second arrival looks like an S is a property of the fixture.
 
+**Section 8.2 and 8.3 gaps, closed** (`a86d621`). A re-read of the goal prompt
+against what had been built found four fields the adapter was not carrying and
+two properties it was not proving. Clipping and saturation now come from the
+health stage's own assessments rather than being left `false`; every stage
+identity travels, not just the composed pipeline's; and the adapter measures its
+own compute on the clock the waveform chain already used, so the frame's
+preprocessing time and this compute time are comparable. Queue time stays absent
+because nothing queues frames on the way in. Packetization invariance and
+station isolation are now proven **at the seam** — the chain proves the frames
+are invariant, these prove the adapter's own sample counter, refinement ring and
+polarization covariance are driven by the frames rather than by how many records
+built them.
+
+Both properties needed harness repairs first, and both were the harness being
+wrong: advancing the clock by a half-window record's duration expires the 250 ms
+deadline before the window's second half arrives, and two packetizations of one
+signal are different payloads at the same capture ordinal.
+
 It is synthetic throughout, and establishes engineering behaviour only.
+
+### Not done in package 3
+
+Section 8.1's chain ends `→ backend product envelope → existing console product
+ledger`, and section 8.3 permits "deterministic fixture delivery into the backend
+and console ledger". **Neither is built.** The adapter produces candidates and
+picks and nothing consumes them, which is the same shape of gap the frame itself
+had before this package. It is the next unblocked product-reachable slice.
 
 ### Next — the ADR-0041 properties, re-proven against the repaired chain
 
