@@ -198,7 +198,7 @@ experiment registrations or changes to frozen EXP-0005 criteria.
 
 ### Done — correctness prerequisites 0A and 0B
 
-Public head `3c283303`. `cargo xtask ci` exit 0, **1,206 tests**, all fourteen
+Public head `912eb41`. `cargo xtask ci` exit 0, **1,207 tests**, all fourteen
 stages, on the same one Windows machine as everything else in this file.
 
 **0A, shared immutable record ownership** (`36977c9`). A component slice is now
@@ -251,6 +251,14 @@ crossing outside the range the record claimed, and the contract's own
 `validate()` caught it. And the detector must be built per station at the rate
 that station's frames actually arrive at, because a rate fixed in advance runs
 windows of the wrong length the moment a stream resamples.
+
+**The S path on the same contract** (`912eb41`) completes the package. The two
+paths are not alternatives tried until one says yes: the P path declines a later
+arrival because a P is the first arrival, and a later arrival is exactly where
+an S can be, so the S path is asked precisely when the P path declined for that
+one reason and never as a second opinion. An arrival neither can name produces
+no pick. The test asserts the *routing*, not the classification — whether a
+synthetic second arrival looks like an S is a property of the fixture.
 
 It is synthetic throughout, and establishes engineering behaviour only.
 
