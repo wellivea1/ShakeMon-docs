@@ -198,7 +198,7 @@ experiment registrations or changes to frozen EXP-0005 criteria.
 
 ### Done — correctness prerequisites 0A and 0B
 
-Public head `3f283a6`. `cargo xtask ci` exit 0, **1,213 tests**, all fourteen
+Public head `21b8931`. `cargo xtask ci` exit 0, **1,217 tests**, all fourteen
 stages, on the same one Windows machine as everything else in this file.
 
 **0A, shared immutable record ownership** (`36977c9`). A component slice is now
@@ -298,14 +298,42 @@ imply an event lifecycle that does not exist.
 The tests corrected one thing: I had invented an envelope schema constant the
 protocol already owns, and the protocol's own `validate()` refused it.
 
-### Not done in package 3
+**The backend publishes them** (`21b8931`). The session's own StationXML is
+admitted, its records normalized against it, the ADR-0040 archive runner
+produces frames, and the station processor turns those into candidates and
+picks. Each is scheduled at its own instant, so seeking through a replay
+releases a detection where it happened rather than all of them at open.
 
-The backend does not yet publish these envelopes, and the console does not yet
-draw them. The envelope and store round-trip are proven; the service wiring —
-a `StationProcessor` inside the backend, fed by the replay path, publishing
-through `publish()` — is not built. That is the next unblocked
-product-reachable slice, and until it exists the detection path is reachable
-from a test rather than from a product binary.
+Four decisions in that wiring:
+
+- **Normalization does not re-capture.** A provider record has no provenance and
+  capturing it creates some; a session record verified against a declared hash
+  before a byte was read already has provenance, and it *is* the verification.
+  The receipt names the record's own payload hash and leaves chunk and manifest
+  empty, because neither exists.
+- **The descriptor declares its metadata source URL.** Not synthesized from the
+  file path: a path is where a copy sits on one machine, not where the document
+  came from. A session that does not declare it gets viewports and no
+  detections, with the reason stated.
+- **Metadata that will not admit is counted, not fatal.** The first version
+  refused the session, which turns "no detections" into "no session" — a much
+  larger claim, and the wrong one.
+- **The run summary reports frames emitted and frames available.** On a real
+  slice those are frequently 2,742 and zero, and a console showing nothing
+  without saying that looks like a detector that found nothing.
+
+### Not done
+
+The **console does not draw them**. The products are in the store and reach a
+client through snapshots and deltas; no panel renders `DetectionObservation` or
+`PhasePick` yet.
+
+The archive path still uses the **ADR-0040 deadline runner**, which is the one
+that produced zero available frames on the real development slice. Switching to
+ADR-0041's coverage-watermark runner needs the descriptor to declare each
+stream's component role: deriving it from the channel suffix is what decision 3
+forbids. That is a descriptor change, and it is the change that would make the
+detector path produce anything on real data.
 
 ### Next — the ADR-0041 properties, re-proven against the repaired chain
 
