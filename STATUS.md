@@ -18,49 +18,52 @@ before anyone here did.
 The sections below are kept as the record of how each area got where it is.
 None of them names the next action any more. This does.
 
-### Now: land the pipeline reconciliation
+### Now: ADR-0041 under EXP-0005
 
-The two lines of work forked at `cde5cce`. The coverage-window migration
-(ADR-0034) went to `c0-coverage-windows-wip` and PR #40 for scientific review;
-protocol, backend, console, and detect went to `main`. Seventeen commits one
-way, twenty-one the other.
+Section 8 is the specification. It is the registered, frozen work and the reason
+the coverage-window branch went to review in the first place.
 
-That fork is the single largest risk in the repository, and not for the reason
-it looks like. Everything on `main` has been building on the record-boundary
-assembler — the one that produced **zero available detector frames** on the real
-development slice at every legal configuration. The console works because it
-draws raw counts through the archive viewport service and never touches the
-detector path. So the user-visible half is fine and the scientific half it will
-eventually consume is stranded.
+### Done: the pipeline reconciliation
 
-Branch `reconcile-c0-onto-main` (`85f4341`) is the merge, done and verified:
+The fork at `cde5cce` is closed. `main` is at `95dbb1b`, a merge commit carrying
+the twenty-one commits of the coverage-window migration alongside the seventeen
+of protocol, backend, console, and detect.
 
-- the two sides touch **disjoint file sets** — the branch owns `eew-core` and
-  `eew-ingest`, `main` owns `eew-protocol`, `eew-backend`, `eew-console`,
-  `eew-detect`, and `eewd` — so there are no textual conflicts;
-- the merged tree builds with no API breakage, including the backend's use of
-  `eew-core`;
-- `cargo xtask ci` passes all fourteen stages at **1122 tests**;
-- no pinned hash needed regenerating, because the branch does not touch the
-  bundled scenario the determinism test is pinned against.
+It landed on **local evidence**, by explicit maintainer decision, because hosted
+GitHub Actions has produced twelve zero-step jobs on the account spending limit
+for weeks and is not expected back for roughly two more. PR #40 wrote its own
+merge gate allowing exactly that substitution, provided the decision was
+documented; ADR-0045 is that document, and it records what did *not* stand in —
+no cross-platform run, no sanitizer, no coverage, no independent reproduction,
+each unobserved rather than passed.
 
-**What remains is a decision, not work.** PR #40 records its own merge gate:
-external review with no unresolved required changes, and either hosted CI
-executing for the reviewed head *or* an explicit documented maintainer decision
-about the runner blocker. Hosted CI has still not executed. That gate is this
-project's own, written when the evidence was fresher than it is now, and it is
-not this session's to waive.
+Three properties made the merge unusually safe to judge locally: the two sides
+touched disjoint file sets so there was no conflict resolution to get wrong, no
+API broke, and no pinned hash moved — so there was no opportunity to paper over
+a real change by regenerating a constant.
+
+It was a merge commit rather than a squash, deliberately. Eight commits cited by
+exact SHA in the completion matrix existed only on that branch; squashing would
+have left those citations unreachable from `main` and quietly broken the
+evidence lineage the matrix depends on. All eight are reachable now, PR #40
+closed as merged rather than abandoned, and the branch is retained.
+
+**Landing made no scientific claim.** The negative result stands unchanged: on
+the exact private development slice at the 250 ms component deadline, GSC
+produced 0 available frames of 2,742 and PASC 22 of 1,217. What changed is that
+the detector path and the assembler that feeds it are now in the same tree.
+
+Local gate on merged `main`: `cargo xtask ci` exit 0, **1122 tests**, all
+fourteen stages.
 
 ### Then, in dependency order
 
-1. **ADR-0041 under EXP-0005**, per section 8, which is the registered and
-   frozen work and the reason PR #40 went to review in the first place.
-2. **Wire `eew-detect` to the merged detector-input frame.** `eew-core` produces
+1. **Wire `eew-detect` to the merged detector-input frame.** `eew-core` produces
    that frame today and nothing consumes it; the detector consumes samples and
-   nothing produces them for it. The two halves have never met, and until the
-   reconciliation lands they would meet through the assembler that yields no
-   frames.
-3. A P-pick path using the refinement that already exists.
+   nothing produces them for it. The two halves have never met, and now that the
+   reconciliation has landed they can meet through the coverage-window assembler
+   rather than the record-boundary one.
+2. A P-pick path using the refinement that already exists.
 
 ### What is not queued, and why
 
@@ -349,11 +352,14 @@ DSP Gate A for response-corrected representations.
 ## 1. Repository and claim state
 
 - Public repository: private `wellivea1/seismic-code`.
-- Public development branch: `c0-coverage-windows-wip`, draft PR #40.
-- Current public and remote branch head:
-  `6aece2df7fb7d18bfc162f05f785b5862ae98483` (`Reject duplicate archive
-  replay identities`), published to the existing draft PR #40 after the
-  complete local gate passed.
+- Public development branch: `main`. The fork is closed; there is no separate
+  scientific branch any more.
+- Current public head: `95dbb1b`, the merge commit that reunited the
+  coverage-window migration with the protocol, backend, console, and detect
+  work (PR #58, ADR-0045). PR #40 closed as merged, and
+  `c0-coverage-windows-wip` is retained at
+  `6aece2df7fb7d18bfc162f05f785b5862ae98483` because eight commits cited by
+  exact SHA in the completion matrix live on it.
 - Internal record repository: private `wellivea1/seismic-code-internal`, branch
   `main`; published causal archive result head
   `0c66a0163b4475a3b5ab2c7d7bfcdf26c8d9b554` is the parent of the current
