@@ -47,3 +47,5 @@ Accepted decisions:
 - [`0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md`](0039-station-local-integer-resampling-preserves-the-admitted-instrument-phase.md)
 - [`0040-causal-archive-replay-uses-complete-record-availability.md`](0040-causal-archive-replay-uses-complete-record-availability.md)
 - [`0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md`](0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md)
+- [`0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md`](0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md)
+- [`0043-local-console-transport-and-clock-drive.md`](0043-local-console-transport-and-clock-drive.md)

@@ -9,46 +9,81 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `5ed9294`.
+- Public `main`: `607f7eb`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
   #45 open-and-draw wiring, #46 waveform surface, #47 the four remaining
-  acceptance items, #48 layout and caption fixes plus a session generator.
-- Latest complete local gate: `cargo xtask ci` exit 0, **945/945 tests passed**.
+  acceptance items, #48 layout and caption fixes plus a session generator,
+  #49 the implementation audit and its corrections.
+- Latest complete local gate: `cargo xtask ci` exit 0, **971/971 tests passed**.
+  Hosted CI has not executed for this lineage; that is account billing state,
+  not test evidence, and is recorded as unobserved rather than as a pass.
 
-**B0 passed.** The logical contract is at `schemas/local-client/v1/`, implemented
-by `crates/eew-protocol`, with the published conformance vectors run as tests.
-`eewd --serve` is the one authority; ADR-0036 records the transport and the
-clock-drive decisions.
+### An earlier verdict here was wrong
 
-**U0 passed.** The console owns no scientific state. `scenario.rs` is deleted
+This section previously recorded **B1/H1 passed** on the strength of the suite
+and a set of runtime checks. A line-by-line audit of the merged implementation
+found defects that invalidated three of the ten section 8.7 criteria as they had
+been verified, and one B0 claim that was not true. Both are corrected now, but
+the earlier verdict should not have been recorded.
+
+Full findings and disposition:
+`evidence/reports/2026-08-20-b0-u0-h1-implementation-audit.md`. The short form:
+
+- **The published schema was not the contract the implementation spoke.** Six
+  disagreements between `schemas/local-client/v1/` and what `eew-protocol`
+  serializes. The vectors were written against the schema, so nothing compared
+  the schema with Rust. A second implementation written from the published
+  contract would not have interoperated.
+- **Play did not play.** It published no clock update, so the console was never
+  told to animate. Once told, it advanced exactly one frame, because `step`
+  paused and the console's animation is a step.
+- **The tester-facing generator wrote sessions that could not be opened**, and
+  reported success.
+- **The external-reference distinction was demonstrated against a fabricated
+  catalogue value** — magnitude 5.4 Mw at Ridgecrest coordinates under a
+  "synthetic" authority — in an artifact handed to users. That is prohibited
+  without qualification. The fixture is withdrawn.
+- **Provenance surfaces described the bundled demo while real records were
+  loaded**, including the Lineage panel, whose only purpose is to say where
+  numbers came from.
+
+### Position now
+
+**B0 passes.** The contract is enforced rather than asserted: every published
+vector must agree with the JSON Schema and the Rust validator, every command
+shape Rust can build must serialize inside the schema, and every logical message
+must validate against the tagged union. ADR-0043 records transport and clock
+drive; ADR-0042 records the stream-epoch and schema-enforcement decisions.
+
+**U0 passes.** The console owns no scientific state. `scenario.rs` is deleted
 rather than kept behind a compatibility path.
 
-**B1/H1 passed**, against section 8.7, verified by running the application:
+**B1/H1 passes** against section 8.7, three criteria for the first time:
 
 | Criterion | Evidence |
 |---|---|
-| A real archive opens through the backend | `crates/eew-backend/tests/historical_replay.rs`, real miniSEED built at test time |
-| Station/channel products and viewports reach the console | verified on a display; 11 products including the session and its reference |
-| Original-time, accelerated, step, seek deterministic | command-driven clock, ADR-0036 |
+| A real archive opens through the backend | **real SCEDC material**: `scedc.ci.gsc.2017010`, CI.GSC HNZ/HNN/HNE, 120 s, 55 records admitted, 0 refused, evidence class `historical_scientific_replay` |
+| Station/channel products and viewports reach the console | viewports and channel identities do; no station-state product exists because nothing computes one, and the console says so |
+| Original-time, accelerated, step, seek deterministic | verified by running: `T+00.00` → `T+20.00`, pausing at the session's own end; `step` no longer pauses |
 | Map/table/waveform selection synchronized | one `selected_channel`, set from any surface |
-| External-reference distinction unmistakable | `ExternalReviewedSource` geometry; both required lines shown |
-| Unsupported science explicitly unavailable | every unimplemented stage reads "not implemented" |
-| UI close/reopen and reconnect work | reconnect loop; daemon outlives the console |
-| Diagnostics redacted | `crates/eew-backend/src/diagnostics.rs`, redaction by construction |
+| External-reference distinction unmistakable | `an_external_reviewed_source_is_told_apart_by_its_geometry`; the geometry variant carries it, not a naming convention |
+| Unsupported science explicitly unavailable | every unimplemented stage reads "not implemented"; unsupported representations now fail rather than being served as counts |
+| UI close/reopen and reconnect work | bounded reconnect loop; the daemon outlives the console |
+| Diagnostics redacted | redaction by construction; digests, identifiers, endpoints, and refusal text removed |
 | One-command launch | `cargo xtask alpha`, verified end to end |
-| Physical user testing can begin | script at `evidence/reports/2026-08-20-h1-user-testing-script.md`; `make_demo_session` gives a tester something to open |
+| Physical user testing can begin | script at `evidence/reports/2026-08-20-h1-user-testing-script.md`; `demo_session` gives a tester something to open, and the suite opens what it writes |
 
-Three defects were found by running the alpha rather than by testing it: the
-external-reference header overlapped itself in the narrow rail, the transport
-caption described the bundled demo while a real session was open, and the event
-identifier truncated. All three are fixed in #48.
+**Not established, and not claimed anywhere:** detector accuracy, live latency,
+warning time, alert reliability, or equivalence to an official system. The
+waveform path draws raw counts labelled as counts. Response-corrected
+representations remain gated behind the DSP work ADR-0035 measured and refused.
 
-What H1 does **not** establish, and no artifact here claims: detector accuracy,
-live latency, warning time, alert reliability, or equivalence to an official
-system. The waveform path draws raw counts labelled as counts; response-corrected
-representations remain gated behind the DSP work ADR-0035 measured.
+**Caveat carried forward:** the bundled fixture no longer exercises the
+external-reference card, because the reference it used should not have been
+fabricated. A tester sees that card only by opening a descriptor naming a real
+reviewed source.
 
 Next: Package 5 — live-ready UI states and the alert-delivery seam, which is
 fixture-tested state rather than live input.
