@@ -198,7 +198,7 @@ experiment registrations or changes to frozen EXP-0005 criteria.
 
 ### Done — correctness prerequisites 0A and 0B
 
-Public head `a86d621`. `cargo xtask ci` exit 0, **1,209 tests**, all fourteen
+Public head `3f283a6`. `cargo xtask ci` exit 0, **1,213 tests**, all fourteen
 stages, on the same one Windows machine as everything else in this file.
 
 **0A, shared immutable record ownership** (`36977c9`). A component slice is now
@@ -280,13 +280,32 @@ signal are different payloads at the same capture ordinal.
 
 It is synthetic throughout, and establishes engineering behaviour only.
 
+**The product envelope** (`3f283a6`). A candidate becomes a
+`DetectionObservation` and a pick a `PhasePick`, through the same envelope,
+store and delta path every other product uses. Both kinds were already in the
+protocol and nothing produced them. Built in `eew-station` rather than the
+backend, so the backend does not learn the shape of a detection record — the
+protocol already calls the payload "the scientific product, opaque here".
+
+Product identity comes from the record's own identity rather than a counter, so
+the same crossing observed twice is one product at two revisions; a counter
+would leave the console drawing the same detection several times. A pick names
+its candidate in *lineage*, not only inside its payload, so the product graph
+can be walked without opening an opaque payload. Lifecycle is always `Active`:
+nothing here can retire a detection, and a lifecycle set from nowhere would
+imply an event lifecycle that does not exist.
+
+The tests corrected one thing: I had invented an envelope schema constant the
+protocol already owns, and the protocol's own `validate()` refused it.
+
 ### Not done in package 3
 
-Section 8.1's chain ends `→ backend product envelope → existing console product
-ledger`, and section 8.3 permits "deterministic fixture delivery into the backend
-and console ledger". **Neither is built.** The adapter produces candidates and
-picks and nothing consumes them, which is the same shape of gap the frame itself
-had before this package. It is the next unblocked product-reachable slice.
+The backend does not yet publish these envelopes, and the console does not yet
+draw them. The envelope and store round-trip are proven; the service wiring —
+a `StationProcessor` inside the backend, fed by the replay path, publishing
+through `publish()` — is not built. That is the next unblocked
+product-reachable slice, and until it exists the detection path is reachable
+from a test rather than from a product binary.
 
 ### Next — the ADR-0041 properties, re-proven against the repaired chain
 
