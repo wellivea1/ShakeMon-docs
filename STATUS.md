@@ -4,6 +4,89 @@ This is the canonical handoff for the current implementation lineage. The
 system remains experimental, has no warning capability, and is not
 operationally qualified.
 
+## The cursor
+
+**One next action, and everything else is queued behind it.**
+
+This section exists because this file previously carried two. Section 0b ended
+by naming the detector-to-frame wiring as next; section 8 ended by naming the
+ADR-0041/EXP-0005 implementation as next. Both were written truthfully at
+different times, and a reader arriving at either one had no way to tell it was
+reading the older cursor. An external progress review found the contradiction
+before anyone here did.
+
+The sections below are kept as the record of how each area got where it is.
+None of them names the next action any more. This does.
+
+### Now: land the pipeline reconciliation
+
+The two lines of work forked at `cde5cce`. The coverage-window migration
+(ADR-0034) went to `c0-coverage-windows-wip` and PR #40 for scientific review;
+protocol, backend, console, and detect went to `main`. Seventeen commits one
+way, twenty-one the other.
+
+That fork is the single largest risk in the repository, and not for the reason
+it looks like. Everything on `main` has been building on the record-boundary
+assembler — the one that produced **zero available detector frames** on the real
+development slice at every legal configuration. The console works because it
+draws raw counts through the archive viewport service and never touches the
+detector path. So the user-visible half is fine and the scientific half it will
+eventually consume is stranded.
+
+Branch `reconcile-c0-onto-main` (`85f4341`) is the merge, done and verified:
+
+- the two sides touch **disjoint file sets** — the branch owns `eew-core` and
+  `eew-ingest`, `main` owns `eew-protocol`, `eew-backend`, `eew-console`,
+  `eew-detect`, and `eewd` — so there are no textual conflicts;
+- the merged tree builds with no API breakage, including the backend's use of
+  `eew-core`;
+- `cargo xtask ci` passes all fourteen stages at **1122 tests**;
+- no pinned hash needed regenerating, because the branch does not touch the
+  bundled scenario the determinism test is pinned against.
+
+**What remains is a decision, not work.** PR #40 records its own merge gate:
+external review with no unresolved required changes, and either hosted CI
+executing for the reviewed head *or* an explicit documented maintainer decision
+about the runner blocker. Hosted CI has still not executed. That gate is this
+project's own, written when the evidence was fresher than it is now, and it is
+not this session's to waive.
+
+### Then, in dependency order
+
+1. **ADR-0041 under EXP-0005**, per section 8, which is the registered and
+   frozen work and the reason PR #40 went to review in the first place.
+2. **Wire `eew-detect` to the merged detector-input frame.** `eew-core` produces
+   that frame today and nothing consumes it; the detector consumes samples and
+   nothing produces them for it. The two halves have never met, and until the
+   reconciliation lands they would meet through the assembler that yields no
+   frames.
+3. A P-pick path using the refinement that already exists.
+
+### What is not queued, and why
+
+- Any threshold moved on the basis of real data, before DSP Gate A.
+- The baseline selection among interpretable methods, which needs Gate A and the
+  primary development corpus (ADR-0044).
+- Any detection count, pick, rate, or relative result reported as an outcome.
+- Live input, which needs B2 and the live scientific profile.
+- Local protective alerting, which needs L1 and the applicable C3 profile.
+
+## Standing limits on every claim below
+
+- Hosted CI has not executed for weeks. Every green gate in this file is **one
+  Windows machine**, on `x86_64-pc-windows-msvc`, at Rust 1.97.0. There is no
+  cross-platform run, no sanitizer-in-CI, and no second-environment
+  confirmation. That is infrastructure state rather than test evidence, and it
+  is recorded as unobserved rather than as a pass.
+- `cargo xtask completion-status` remains nonzero: 97 total rows, 96 required,
+  **20 implemented, 21 partial, 55 not implemented**, 0 externally blocked, 1
+  superseded, 0 invalid or stale.
+- Scientific processing is **1 of 19 rows even partial**. Association, location,
+  magnitude, ground motion, intensity, event lifecycle, and alert policy are all
+  `not implemented`. Nothing downstream of detection has inputs, so the program
+  is pre-warning in every sense of the word.
+
+
 ## 0. UI/backend campaign — current position
 
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
@@ -253,11 +336,11 @@ rule rather than an intention.
 
 Merged as #57. Local gate: `cargo xtask ci` exit 0, **1069 tests**.
 
-Next, without needing another decision: wiring the detector to the existing
-detector-input frame, so the two halves of the pipeline meet; and a P-pick path
-using the same refinement. Not without one: any threshold moved on the basis of
-real data, or any detection count, pick, or relative result reported from either
-method.
+This section is the record of how detection got here. It no longer names the
+next action; see **The cursor** at the top of this file. The detector-to-frame
+wiring named here is queued behind the pipeline reconciliation, because until
+that lands the frame it would wire to is produced by the assembler that yields
+no available frames.
 
 Everything else stays gated where it was: C1–C3 for product population, B2 and
 the live scientific profile for a provider, L1 and C3 for alert delivery, and
@@ -289,7 +372,7 @@ DSP Gate A for response-corrected representations.
   insufficient.
 - `cargo xtask completion-status --json` remains nonzero: 97 total rows, 96
   required rows,
-  20 implemented, 20 partial, 56 not implemented, 0 externally blocked, and 1
+  20 implemented, 21 partial, 55 not implemented, 0 externally blocked, and 1
   superseded, with 0 invalid or stale rows. Software completion and operational
   qualification are false.
 
@@ -619,7 +702,10 @@ No R or S result is presented as a C qualification.
 - Private SCEDC data and metadata may be used only within their recorded rights
   and redistribution limits.
 
-## 8. Next bounded action after external review
+## 8. The registered ADR-0041/EXP-0005 work
+
+This section is the specification of that work, not the cursor. It is queued
+second, behind the pipeline reconciliation; see **The cursor** at the top.
 
 The accepted ADR-0041 and frozen EXP-0005 registration are the deliberate
 external-review checkpoint. No successor implementation, new private output,
