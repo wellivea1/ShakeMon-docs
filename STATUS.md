@@ -9,7 +9,7 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `ae197cc`.
+- Public `main`: `2dbf4ab`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
@@ -18,7 +18,7 @@ separate scientific review surface and was not touched.
   #49 the implementation audit and its corrections, #51 the product ledger,
   #52 the input-link product, #53 the local alert seam, #54 the performance
   and boundedness measurement.
-- Latest complete local gate: `cargo xtask ci` exit 0, **1036/1036 tests passed**.
+- Latest complete local gate: `cargo xtask ci` exit 0, **1069/1069 tests passed**.
   Hosted CI has not executed for this lineage; that is account billing state,
   not test evidence, and is recorded as unobserved rather than as a pass.
 
@@ -230,11 +230,34 @@ better, earlier, or more sensitive. Both ship `ThresholdBasis::Unselected`.
 
 Merged as #56. Local gate: `cargo xtask ci` exit 0, **1036 tests**.
 
-Next, without needing another decision: onset refinement, and the S-picking path
-section 5.1 describes — three-component evidence, amplitude evolution,
-polarization, and an explicit rejection path. Not without one: any threshold
-moved on the basis of real data, or any detection count, pick, or relative
-result reported from either method.
+**Onset refinement and the S path are in.** Refinement is bounded AIC over a
+fixed window, with post-onset samples reported as observation wait. The S path
+combines all four kinds of evidence section 5.1 names and requires two
+independent statements to agree before declaring S — the motion points
+horizontally *and* the horizontals grew preferentially — because either alone
+has an innocent explanation.
+
+Two things were learned by testing rather than assumed.
+
+Unconstrained AIC found an onset in stationary noise with a variance ratio of
+nearly nine hundred: its minimum landed wherever two adjacent samples happened
+to be close together. A variance estimated from two samples is not a variance,
+so splits leaving either side shorter than a margin are no longer scored.
+
+Planar motion has an analytic rectilinearity of exactly one half, not something
+near zero — the two in-plane eigenvalues are equal and the third is zero. The
+eigensolver was right and the expectation was wrong. That fact is now
+load-bearing: the rectilinearity threshold is validated to exceed one half,
+which is what makes "a horizontal-energy peak alone is insufficient" a checked
+rule rather than an intention.
+
+Merged as #57. Local gate: `cargo xtask ci` exit 0, **1069 tests**.
+
+Next, without needing another decision: wiring the detector to the existing
+detector-input frame, so the two halves of the pipeline meet; and a P-pick path
+using the same refinement. Not without one: any threshold moved on the basis of
+real data, or any detection count, pick, or relative result reported from either
+method.
 
 Everything else stays gated where it was: C1–C3 for product population, B2 and
 the live scientific profile for a provider, L1 and C3 for alert delivery, and
