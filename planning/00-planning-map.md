@@ -1,12 +1,12 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-20._
+_Last reviewed: 2026-08-21._
 
 ## 1. Purpose
 
 This file is the entry point for project planning. It defines which document
-owns each decision class, which minimum set an implementation agent must read,
-and how to prevent planning and evidence work from outgrowing the application.
+owns each decision class, the minimum reading set for each task, and how to keep
+planning and evidence work proportional to implementation.
 
 Do not read every planning record, ADR, and report before routine work. Read the
 execution-control set and the smallest task-specific normative set below.
@@ -20,22 +20,21 @@ When records conflict, use this order:
 3. source, tests, schemas, and observed commands for implemented behavior;
 4. `implementation/software-completion-matrix.md` for declared requirement state;
 5. `STATUS.md` for the current execution cursor and risks;
-6. `AGENTS.md` and `GOAL_PROMPT.md` for working method;
+6. public `AGENTS.md` and internal `GOAL_PROMPT.md` for working method;
 7. the normative planning owner for the task;
 8. reference material and historical review notes.
 
 Source behavior, product reachability, current status, and completion rows must
-agree before a capability is claimed. When code advances, update stale current
-records; do not edit frozen historical reports to make them look current.
+agree before a capability is claimed. Update stale current records when code
+advances; do not edit frozen historical reports to make them look current.
 
-A later accepted ADR or maintainer instruction may supersede an older planning
-statement. Preserve the old record as history, but do not follow two competing
-instructions.
+A later accepted ADR or maintainer instruction may supersede older planning.
+Preserve superseded records as history, but do not follow competing instructions.
 
 ## 3. Planning ownership
 
-Each requirement has one primary owner. Other documents should point to that
-owner instead of restating the full contract.
+Each requirement has one primary owner. Other documents point to that owner
+instead of restating the complete contract.
 
 | Document | Owns |
 |---|---|
@@ -51,17 +50,17 @@ owner instead of restating the full contract.
 | `12-live-wavefront-intensity-visualization-contract.md` | rupture, arrival, ground-motion, intensity, uncertainty, revision, and map semantics |
 | `13-reference-models-and-test-vectors.md` | offline scientific references, fault injection, cross-language vectors, and synthetic fixtures |
 | `14-native-console-ui-design-specification.md` | native console layout, rendering, interaction, accessibility, performance, and report/export UX |
-| `15-live-scientific-backend-console-integration-plan.md` | current scientific-core readiness, authoritative backend, local protocol, console cutover, and live-shadow integration order |
+| `15-live-scientific-backend-console-integration-plan.md` | post-H1 scientific readiness, backend delivery, historical system detection, live shadow, and local alerting integration order |
 
 Document 15 is the current convergence owner. It supersedes older late-only
-client sequencing where necessary, but not scientific evidence gates or the
-durable process boundaries in document 01.
+client sequencing, but not scientific evidence gates or durable architecture in
+document 01.
 
 Do not redefine metric equations from document 02 in stage documents. Do not put
 model selection in the corpus plan, acquisition requirements in the DSP plan, or
 regional coefficients in the visualization contract. Document 13 supplies
 references and fixtures, not production authority. Document 14 owns presentation,
-not scientific values. Document 15 owns how those systems are connected.
+not scientific values. Document 15 owns how systems become one application.
 
 ## 4. Document classes
 
@@ -71,15 +70,15 @@ Read at the start of implementation work:
 
 - public `README.md`;
 - public `AGENTS.md`;
-- `GOAL_PROMPT.md`;
-- `STATUS.md`;
+- internal `GOAL_PROMPT.md`;
+- internal `STATUS.md`;
 - `implementation/software-completion-matrix.md`.
 
 ### 4.2 Core normative planning
 
 - documents 01, 02, 03, 05, and 06.
 
-Read only relevant sections unless the change alters a cross-cutting boundary.
+Read only relevant sections unless a change alters a cross-cutting boundary.
 
 ### 4.3 Stage-specific normative planning
 
@@ -88,8 +87,8 @@ Read only relevant sections unless the change alters a cross-cutting boundary.
 These are mandatory only when work touches their stage. Document 11 is an active
 protected-comparison contract. Document 12 is mandatory for source, wavefront,
 ground-motion, intensity, map, or client-product work. Document 15 is mandatory
-for backend service, local protocol, UI cutover, archive/live product delivery,
-or client recovery work.
+for backend delivery, historical system products, live shadow, alerting, local
+protocol, or client recovery.
 
 ### 4.4 Reference and optional material
 
@@ -99,8 +98,8 @@ or client recovery work.
 - `REVIEW_NOTES.md` — historical rationale;
 - `user sources/` — discovery material only.
 
-A reference link or implementation is not an adopted dependency, model,
-coefficient, dataset, license, or production decision.
+A reference is not an adopted dependency, model, coefficient, dataset, license,
+or production decision.
 
 ## 5. Minimum reading by task
 
@@ -108,14 +107,15 @@ coefficient, dataset, license, or production decision.
 |---|---|
 | Routine refactor or focused test | relevant architecture section and accepted ADR only |
 | Capture, replay, ingestion, metadata | 01; relevant clocks in 02; current stage in 03; relevant standards ADRs |
-| Component assembly, waveform DSP, or station health | 10; relevant metrics in 02; Iteration 3 in 03; ADR-0034 and ADR-0036 when assembly or continuous processing basis is touched; ADR-0035 and ADR-0037 when digital response chains are measured or admitted; ADR-0038 when full response correction, its delay, or its transient validity is touched |
+| Shared component-record ownership or slice API | ADR-0034 and ADR-0036; relevant resource/failure sections of 10; current cursor in 15 |
+| Component assembly, waveform DSP, or station health | 10; relevant metrics in 02; Iteration 3 in 03; ADR-0034/0036; ADR-0035/0037 for digital-chain admission; ADR-0038 for equalization; ADR-0041 and EXP-0005 for coverage-watermark replay |
 | Corpus acquisition or labels | 09; rights in 05; 11 only when sizing protected evidence |
-| Detection or phase picking | 08 and 10; relevant corpus sections in 09; protected contract in 11; metrics in 02 |
-| Association, location, or magnitude | corresponding stage in 03; metrics in 02; product boundaries in 01; 15 when products enter the backend |
+| Detection or phase picking | 08 and 10; relevant corpus sections in 09; protected contract in 11; metrics in 02; ADR-0044 |
+| Association, location, or magnitude | corresponding stage in 03; metrics in 02; product boundaries in 01; 15 for backend delivery |
 | Fault, wavefront, ground motion, or intensity | 12 and 13; corresponding stage in 03; metrics in 02; product boundaries in 01; 15 for delivery |
-| Native console rendering or interaction | 12 and 14; 15 when state comes from the backend |
-| Background service, local IPC, reconnect, or UI cutover | 01, 02, 12, 14, and 15; relevant scientific plan for each carried product |
-| Alert policy or external distribution | corresponding stages in 03; lifecycle contracts in 01; claim gates in 02 |
+| Native console rendering or interaction | 12 and 14; 15 for backend and live-product semantics |
+| Background service, local IPC, reconnect, or UI recovery | 01, 02, 12, 14, and 15; relevant scientific plan for each carried product |
+| Alert policy or external distribution | corresponding stages in 03; lifecycle contracts in 01; claim gates in 02; 15 for local delivery sequence |
 | New dependency, provider, license, public behavior, or security boundary | 05 and 06; relevant ADRs and provenance |
 | Experimental challenger | production contract plus 07; one experiment registration, not a new planning hierarchy |
 
@@ -135,7 +135,7 @@ Use the lightest durable record that supports the claim:
 - incident or qualification: dedicated incident or scorecard.
 
 Do not create an ADR, registration, source review, report, and status-only commit
-for one parser, request, fixture, or refactor.
+for one parser, refactor, test, or storage repair.
 
 A report is warranted when at least one changes:
 
@@ -150,51 +150,59 @@ Otherwise, keep evidence in tests and commit history.
 
 ## 7. Gate semantics and parallel work
 
-A gate controls when evidence may be used or a candidate promoted. It should not
+A gate controls when evidence may be used or a candidate promoted. It does not
 block unrelated implementation.
 
 Current rules:
 
-- DSP Gate A blocks real-data tuning and scientific benchmarking, not bounded
-  detector code or synthetic state tests;
+- B0, U0, B1, and H1 are delivered; historical user testing proceeds now;
+- DSP Gate A/C1 blocks real-data tuning and scientific benchmarking, not bounded
+  detector adapters or synthetic state tests;
 - DSP Gate B blocks protected comparison and model selection;
-- corpus, DSP assurance, detector engineering, backend contract work, reference
-  vectors, and UI adapter work may proceed in parallel when evidence cannot be
+- shared-record ownership and incomplete-window barrier correctness are
+  prerequisites to ADR-0041, not new scientific experiments;
+- ADR-0041 supports class-4 historical DSP suitability and cannot establish live
+  C0, provider packetization, or warning latency;
+- corpus work, DSP assurance, detector engineering, H1 user testing, and live-
+  state UI fault testing may proceed in parallel when evidence cannot be
   contaminated;
-- the native console may consume frozen synthetic products before natural-event
-  models exist, but it must not own a separate scientific state model;
-- the backend may be built against the bundled scenario before real detector
-  products exist;
-- console cutover waits for the coherent backend contract in document 15;
-- real products enter the console only after their scientific and backend gates;
+- real scientific products enter the existing backend and console only after
+  their scientific gates;
 - transfer datasets may remain `insufficient evidence` without blocking the
   primary-region path; they block only the claims they support.
 
 ## 8. Current integration principle
 
-The project should not choose between “finish all science before any client
-work” and “keep polishing a fixture UI while science is absent.” The correct
-sequence is:
+The backend and historical UI boundary no longer needs to be built; it is the
+platform on which science now lands.
+
+The current sequence is:
 
 ```text
-fix the real detector-input path
-+ build the authoritative backend contract against the fixture
-→ validate real scientific products
-→ cut the console over to backend snapshots and deltas
-→ add real product groups progressively
-→ run live shadow through the same path
+H1 physical user testing continues
++
+shared immutable record ownership
+→ station-local incomplete-window barrier
+→ ADR-0041 / EXP-0005 historical scientific replay
+→ per-stream C1 DSP verdicts
+→ DetectorInputFrame-to-detector adapter and P picks
+→ historical system detection and source products through the existing backend
+→ measured live stream profile
+→ live shadow
+→ qualified opt-in local experimental alerting
 ```
 
-Document 15 owns the detailed readiness and cutover gates.
+Historical replay is not live evidence. Live alerting is not replaced by replay.
+Document 15 owns the detailed readiness and integration gates.
 
 ## 9. Status and history hygiene
 
-`STATUS.md` is a current-state cursor, not a changelog. Keep:
+`STATUS.md` is a current-state cursor, not a changelog. Keep only:
 
-- current stage and active work;
+- current heads and evidence limitations;
 - latest product-reachable capability;
 - current completion summary;
-- open risks and external blockers;
+- active correctness debt and risks;
 - the next dependency-ordered and parallel actions;
 - links to decisive current evidence.
 
