@@ -315,6 +315,52 @@ and synthetic tooling without provider data. External blockers currently are:
 | Reference and physical target hardware/facilities | Measured CPU/RSS/throughput budgets and real device/audio/sleep/GPU/protective-action qualification | Select reference hardware after provider workload evidence; for R5, add representative hardware and site-specific commissioning. |
 | Prospective exposure, independent review, and safety approval | Operational qualification | Elapsed evidence, reviewers, and governance approval; cannot be simulated into existence. |
 
+### Current-lineage supplement — coverage-watermark scientific replay
+
+Public implementation commits `81c951d5d554437964dd2872de7b4461027ae41f`
+and `df1e196f74a52ccb93ddd2c2353c666f0b41f7c8`, at exact clean head
+`85139ea1cf0f68d8c978d7fcc1c2ea529d59d69a`, implement ADR-0041 under
+EXP-0005 and add the following evidence **without changing any row state**.
+No private slice has been run through it; every property below is synthetic
+engineering evidence under planning document 13.
+
+- **SC-RA-07:** the coverage-decided path carries no deadline at all rather
+  than an unenforced one. The pending and emitted deadline became optional, so
+  a coverage-decided window reports `null` where a deadline-finalized window
+  reports the instant its bounded wait expired; `Some(t)` and `t` serialize
+  identically, so every ADR-0040 output is byte-for-byte unchanged. Each
+  decision separately retains its decision watermark, release availability, and
+  `release_availability - window_end` recordization wait.
+- **SC-RA-08:** an explicit bounded expected-stream registry declares FDSN
+  identity, component role, metadata snapshot and epoch, rate, phase, and
+  timing basis before execution. Runtime arrival order and channel suffix
+  cannot create or remove a dependency; a record disagreeing with its
+  declaration raises a typed barrier rather than adopting the record's basis;
+  an observation naming an undeclared stream gains no frontier and is counted.
+- **SC-WN-01:** both release rules feed one shared
+  health/correction/resampling/orientation/coherence implementation — the same
+  `DetectorInputPipeline`, not a parallel chain. Where both rules decide the
+  same interval from the same records, the canonical samples, basis, validity,
+  unit, timing grid, and residual instrument delay are equal and only the
+  window identity differs. The 250 ms deadline is neither raised nor declared
+  passed, and the negative ADR-0040 result stands unchanged.
+- **SC-RS-01:** per-stream `observed_through` and
+  `contiguous_coverage_through` frontiers, proven-gap, barrier and late-record
+  counts, per-group decision watermark and limiting stream, per-group decided/
+  coverage-ready/unavailable counts, maximum recordization wait, maximum
+  component availability spread, and a packetization-independent station-local
+  scientific hash are all retained value-free.
+- **SC-RS-09:** typed refusal covers frontier regression, empty coverage spans,
+  a release before the watermark that decided it, deciding one window twice,
+  mixing the two release rules in one pipeline, a group whose declared streams
+  disagree about the grid, and exceeding the decision bound. None truncates
+  silently.
+- **SC-QG-01:** exact clean head
+  `85139ea1cf0f68d8c978d7fcc1c2ea529d59d69a` passes every configured local gate
+  with 1,162/1,162 nextest tests, zero skipped, both dependency-policy graphs,
+  and 23,417 fuzz-smoke executions. Hosted CI has still not executed; the claim
+  limits of ADR-0045 apply unchanged.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,

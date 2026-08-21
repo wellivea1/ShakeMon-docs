@@ -18,10 +18,70 @@ before anyone here did.
 The sections below are kept as the record of how each area got where it is.
 None of them names the next action any more. This does.
 
-### Now: ADR-0041 under EXP-0005
+### Now: wire `eew-detect` to the coverage-decided frame
 
-Section 8 is the specification. It is the registered, frozen work and the reason
-the coverage-window branch went to review in the first place.
+`eew-core` produces a detector-input frame and nothing consumes it; the detector
+consumes samples and nothing produces them for it. The two halves have never
+met. They can now meet through the coverage-watermark assembler, which is the
+one that actually yields frames.
+
+Then a P-pick path using the refinement that already exists.
+
+### Done: ADR-0041 under EXP-0005 — implementation, steps 1 to 4
+
+Public head `85139ea`, on `main`, implementing the successor section 8 specified.
+Local gate: `cargo xtask ci` exit 0, **1,162 tests**, all fourteen stages.
+
+- **The registry and the two frontiers** (`81c951d`). Expected streams are
+  declared before execution, so runtime arrival order and channel suffix cannot
+  create or remove a dependency — the difference between "this station has two
+  components" and "the third component has not arrived yet", which a stager that
+  learns its streams by watching them cannot tell apart. Each stream then holds
+  `observed_through`, which advances on coverage *and* on typed barriers because
+  a proven gap is knowledge, and `contiguous_coverage_through`, which advances
+  only on coverage that abuts what came before. One frontier cannot answer both
+  questions: stopping at a gap stalls forever, advancing through one declares
+  the missing samples present.
+- **The stager** (`df1e196`). Each station's one-second windows are decided
+  exactly once, in event-time order, at the minimum observation watermark of its
+  declared streams. Every decision retains its watermark, its release
+  availability, the earliest and latest contributing record availability, the
+  component availability spread, and `release_availability - window_end`.
+- **The shared downstream** turned out to be one seam rather than a new chain.
+  Component assembly has been coverage-based *inside* the window since ADR-0034;
+  only the release rule was a deadline. So `ComponentReleasePolicy` chooses the
+  rule and both paths run the same `DetectorInputPipeline`. A test drives both
+  rules over the same records and compares the canonical samples, basis,
+  validity, unit and timing — equal — and the window identity, which is not.
+- **Twenty invariants**, named for the property rather than the method:
+  no-early-release checked on every decision; packetization invariance with the
+  availability difference required to stay visible; input-order and station
+  permutation; causal prefix; gap, overlap, missing component, declaration
+  mismatch, unregistered station, end-of-input flushed exactly once; the
+  decision bound as a refusal rather than a truncation; the two rules refused in
+  one pipeline; and no sample value anywhere in the output.
+
+Two things the tests changed rather than confirmed. The pending deadline is now
+optional rather than a number nothing enforces — under coverage release there is
+no deadline, and a recorded one gets subtracted eventually; `Some(t)` and `t`
+serialize identically, so every ADR-0040 output is byte-for-byte what it was.
+And station-local scientific identity here excludes record lineage, unlike the
+ADR-0040 group hash: two legal packetizations of the same samples must agree,
+and lineage is exactly what legitimately differs between them.
+
+**This makes no scientific claim.** It is synthetic engineering evidence,
+evidence class 4 by construction, and no private slice has been run through it.
+The ADR-0040 negative result stands unchanged: 0 available GSC frames of 2,742,
+22 PASC of 1,217, at the 250 ms deadline, which is neither raised nor declared
+passed.
+
+### Queued behind the detector wiring: step 5's private half
+
+Section 8 step 5 also calls for the four registered value-free Stage-1 private
+summaries. That step reads the private SCEDC corpus and produces evidence
+output, which is a different class of action from the implementation above, and
+it is deliberately not taken as part of it. ObsPy remains prohibited unless both
+stations first satisfy the frozen 30,000-sample floor.
 
 ### Done: the pipeline reconciliation
 
@@ -56,15 +116,6 @@ the detector path and the assembler that feeds it are now in the same tree.
 Local gate on merged `main`: `cargo xtask ci` exit 0, **1122 tests**, all
 fourteen stages.
 
-### Then, in dependency order
-
-1. **Wire `eew-detect` to the merged detector-input frame.** `eew-core` produces
-   that frame today and nothing consumes it; the detector consumes samples and
-   nothing produces them for it. The two halves have never met, and now that the
-   reconciliation has landed they can meet through the coverage-window assembler
-   rather than the record-boundary one.
-2. A P-pick path using the refinement that already exists.
-
 ### What is not queued, and why
 
 - Any threshold moved on the basis of real data, before DSP Gate A.
@@ -83,7 +134,9 @@ fourteen stages.
   is recorded as unobserved rather than as a pass.
 - `cargo xtask completion-status` remains nonzero: 97 total rows, 96 required,
   **20 implemented, 21 partial, 55 not implemented**, 0 externally blocked, 1
-  superseded, 0 invalid or stale.
+  superseded, 0 invalid or stale. The coverage-watermark implementation changed
+  no row state, deliberately: it is registered evidence under existing rows, not
+  a new capability claim.
 - Scientific processing is **1 of 19 rows even partial**. Association, location,
   magnitude, ground motion, intensity, event lifecycle, and alert policy are all
   `not implemented`. Nothing downstream of detection has inputs, so the program
@@ -710,8 +763,10 @@ No R or S result is presented as a C qualification.
 
 ## 8. The registered ADR-0041/EXP-0005 work
 
-This section is the specification of that work, not the cursor. It is queued
-second, behind the pipeline reconciliation; see **The cursor** at the top.
+This section is the specification of that work, not the cursor. Steps 1 to 4 are
+implemented at public head `85139ea`; see **The cursor** at the top for what the
+implementation established and what it did not. Step 5's private half is
+deliberately not taken.
 
 The accepted ADR-0041 and frozen EXP-0005 registration are the deliberate
 external-review checkpoint. No successor implementation, new private output,
