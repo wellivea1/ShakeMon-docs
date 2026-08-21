@@ -1,17 +1,15 @@
-# `/goal` — Repair the merged detector-input path, establish real DSP suitability, and deliver system detections through the existing application
+# `/goal` — Establish real DSP suitability, render existing detections, and add GIS/location awareness without duplicating science
 
 You are the principal implementation agent for this experimental earthquake
 early-warning repository.
 
-Do not trust chat history, remembered paths, test counts, or this prompt over the
-actual repositories. Inspect first and preserve newer validated work.
+Inspect the actual repositories before acting. Preserve newer validated work. A
+bounded milestone is a reviewable implementation unit, not a stopping rule;
+after one validated merge, continue to the next unblocked dependency.
 
-A bounded milestone is a reviewable implementation unit, not a stopping rule.
-After one validated merge, continue immediately to the next unblocked dependency.
+## 1. Orient
 
-## 1. Orient before changing code
-
-Inspect both repositories separately:
+Inspect public and internal repositories separately:
 
 ```text
 git status --short --branch
@@ -27,331 +25,191 @@ Expected state when this prompt was written:
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         95dbb1b722629188bd31073ff0af6baea08eb156
+Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-Read the minimum execution set:
+Read the minimum set:
 
-1. public `README.md`;
-2. public `AGENTS.md`;
-3. internal `STATUS.md`;
-4. internal `planning/00-planning-map.md`;
-5. internal `planning/10-independent-streaming-dsp-review-plan.md`;
-6. internal `planning/15-live-scientific-backend-console-integration-plan.md`;
-7. ADR-0034, ADR-0036, ADR-0040, ADR-0041, ADR-0044, and ADR-0045;
-8. EXP-0005 before implementing or executing the coverage-watermark successor;
-9. the current source and tests for component assembly, detector input,
-   waveform health, response correction, resampling, archive replay,
-   `eew-detect`, `eew-backend`, and the console product projection.
+1. public `README.md` and `AGENTS.md`;
+2. internal `STATUS.md`;
+3. internal `planning/00-planning-map.md`;
+4. internal `planning/10-independent-streaming-dsp-review-plan.md`;
+5. internal `planning/12-live-wavefront-intensity-visualization-contract.md`;
+6. internal `planning/14-native-console-ui-design-specification.md`;
+7. internal `planning/15-live-scientific-backend-console-integration-plan.md`;
+8. internal `planning/16-gis-mapping-location-awareness-integration-plan.md`;
+9. ADR-0040, ADR-0041, ADR-0044, and ADR-0045;
+10. frozen EXP-0005 before private coverage-watermark execution;
+11. current source/tests for archive sessions, coverage-watermark replay,
+    `eew-station`, `eew-detect`, backend product publication, console projection,
+    waveform view, `eew-products`, and `eew-viz::map`.
 
-Use the planning map for any additional task-specific reading. Do not reread the
+Use the planning map for any further task-specific reading. Do not reread the
 entire historical record library.
 
-Reconcile source, tests, current product reachability, `STATUS.md`, and the
-completion matrix before claiming a capability. Do not rewrite frozen historical
-reports to make old results look current.
+Reconcile source, tests, product reachability, status, and the completion matrix
+before claiming a capability. Do not rewrite frozen reports to make old results
+look current.
 
-## 2. Current application state
+## 2. Current implemented boundary
 
-Do not rebuild foundations that already exist.
+Do not rebuild work already delivered:
 
-The merged public tree contains:
+- B0 authoritative backend and protocol;
+- U0 console authority cutover;
+- B1/H1 verified historical playback;
+- sample-coverage component windows;
+- shared immutable record ownership and honest contributor APIs;
+- station-local incomplete-window barriers;
+- ADR-0041 expected-stream frontiers, watermarks, and coverage release;
+- one downstream DetectorInputPipeline for deadline and coverage release;
+- bounded detector/pick contracts, two candidate detectors, AIC refinement, and
+  P/S assessment paths with unselected thresholds;
+- `eew-station` frame adapter and product envelopes;
+- backend scheduling of detection and pick products in verified historical
+  sessions;
+- live-feed and local-notification presentation seams, still inert.
 
-- bounded acquisition, immutable capture, real miniSEED and StationXML admission;
-- coverage-based component assembly and extensive causal DSP components;
-- authoritative backend, local protocol, product store, journal, snapshot/delta
-  reducer, and platform-local IPC;
-- backend-owned deterministic and verified historical replay;
-- a native console consuming backend products rather than owning science;
-- B0, U0, B1, and H1 historical-playback behavior;
-- bounded detection/pick records, two interpretable candidate detectors, AIC
-  refinement, and an S-assessment path with unselected thresholds;
-- live-state and local-notification presentation seams that remain inert.
+The public head reported `cargo xtask ci` passing 1,217 tests on one Windows
+machine. Hosted CI remains unobserved under ADR-0045.
 
-The remaining imbalance is scientific:
+## 3. Current gaps
 
-```text
-historical UI/backend: product-reachable and user-testable
-scientific frame suitability: not established
-real detector selection/tuning: not authorized
-event association/location/shaking/decision production: absent
-live stream profile and alerting: absent
-```
+1. Historical session descriptors do not yet declare the complete expected-
+   stream/component-role registry required to use ADR-0041 in the backend. The
+   session scientific path therefore remains on ADR-0040, which produced zero
+   available GSC frames and 22 PASC frames on the registered private slice.
+2. ADR-0041 private Stage-1 summaries and the per-stream C1 comparison have not
+   run.
+3. Thresholds remain `Unselected`; real-data detector comparison, tuning, and
+   baseline selection remain prohibited before C1.
+4. Detection and pick products reach the client but have no dedicated console
+   rendering.
+5. Association, source location, magnitude, arrival fields, shaking/intensity,
+   and scientific decision products remain absent.
+6. The native map has strong scientific rendering but no GIS context source,
+   map-camera/CRS layer, monitored-site privacy contract, or site-impact product.
 
-The unchanged 250 ms complete-record historical archive execution remains:
+## 4. Mission and parallel dependency order
 
-```text
-CI.GSC:  0 available frames of 2,742 emitted
-CI.PASC: 22 available frames of 1,217 emitted
-```
+Run four lanes without contaminating evidence:
 
-That is an archive-recordization result, not live SeedLink latency evidence.
-Landing the coverage branch made no C0, C1, warning-time, or detector claim.
-
-## 3. Mission and dependency order
-
-Advance through this sequence:
-
-```text
-0A. shared immutable record ownership and honest contributor API
-0B. station-local incomplete-window barrier and fresh-state proof
-1.  ADR-0041 coverage-watermark historical scientific replay under EXP-0005
-2.  per-stream independent DSP comparison and C1 verdicts
-3.  DetectorInputFrame → eew-detect adapter and P-pick path
-4.  continuous historical detector evaluation and baseline selection
-5.  association and point-source location
-6.  historical system-generated event products through backend and console
-7.  measured live stream profile and live shadow
-8.  scientifically qualified local experimental decision and alert delivery
-```
-
-Historical playback remains available for user testing throughout. It is the
-first UI mode, not the final product.
-
-Do not skip packages 0A and 0B merely because their state is bounded or current
-tests pass. ADR-0041 retains records longer and reuses the downstream stateful
-chain; it would amplify both defects.
-
-## 4. Package 0A — shared immutable record ownership
-
-### 4.1 Confirm the current defect
-
-The current implementation clones a full `NormalizedWaveformRecord` into each
-`ComponentSampleSlice`, separately retains records on pending windows, clones
-slices during channel grouping, and clones representative records again.
-
-`NormalizedWaveformRecord` contains owned decoded and physical sample buffers.
-Configured caps bound the total, but the representation is not the semantic
-reference required by ADR-0034.
-
-### 4.2 Required representation
-
-Use one deep immutable record allocation per admitted record, normally:
-
-```rust
-Arc<NormalizedWaveformRecord>
-```
-
-or an equivalently narrow arena handle.
-
-Requirements:
-
-- a slice retains shared record identity, source index range, window index range,
-  timing/grid evidence, and verdicts;
-- cloning a slice clones only the shared handle and small metadata;
-- remove the redundant pending deep-record vector;
-- avoid clone-based slice regrouping where references or moved ownership suffice;
-- preserve immutable original evidence;
-- deterministic contributor order remains stable;
-- serialized public summaries remain unchanged unless an additive schema
-  correction is genuinely necessary;
-- numerical output, timing, hashes, reset semantics, and product identities stay
-  exact.
-
-### 4.3 Correct the public record API
-
-The current `AssembledComponentWindow::records()` documentation promises every
-contributing record, while the assembled value retains only representatives.
-
-Prefer:
+### Lane A — real scientific suitability
 
 ```text
-records() → every unique contributing shared record in deterministic order
+A1. session descriptor declares expected stream/component roles
+A2. backend historical scientific path uses ADR-0041
+A3. re-prove frozen EXP-0005 properties on the product path
+A4. run complete local gate
+A5. execute only registered value-free Stage-1 private summaries
+A6. run independent per-stream comparison only if both stations meet the floor
+A7. issue C1 verdicts
 ```
 
-If a representative-only view is needed, expose it under an honest separate
-name. Do not leave a method whose documentation and behavior disagree.
-
-### 4.4 Tests and measurements
-
-Add tests proving:
-
-- one input record spanning many windows has one backing allocation;
-- several records covering one window have one backing allocation each;
-- flat slices, channel slices, and contributor views share those allocations;
-- all unique contributors are returned exactly once and in deterministic order;
-- the backing record is released when the final dependent window and handle are
-  dropped;
-- maximum legal fan-out does not multiply decoded or physical sample buffers;
-- retained unique-record, reference, sample, window, and estimated-byte counts
-  remain within explicit caps;
-- old scientific outputs and hashes are unchanged.
-
-This is routine engineering. Do not create an ADR or experiment registration.
-
-Land it as one focused public PR.
-
-## 5. Package 0B — incomplete-window state barrier
-
-### 5.1 Correct semantic target
-
-Do not use the incorrect rule "an incomplete window causes no state mutation."
-A missing interval must not be silently bridged by filter, health, resampling, or
-detector history.
-
-The required invariant is:
-
-> Partial samples do not train or advance hidden history that influences a later
-> detector-ready frame. An incomplete station window produces explicit
-> unavailability and a station-local barrier/reset. The next usable output equals
-> an equivalent fresh or explicitly reset stream.
-
-A reset is an intentional state mutation. Partial-sample learning is prohibited.
-
-### 5.2 Write the composed test first
-
-Test:
+### Lane B — render products that already exist
 
 ```text
-complete window A
-→ incomplete window B
-→ complete window C
+B1. decode DetectionObservation and PhasePick in ConsoleClientState
+B2. add Products/Stations/Waveform rendering
+B3. add map marks only where station geometry is authoritative
+B4. preserve unselected threshold, no-event, no-warning, and external-reference distinctions
+B5. golden/accessibility/physical-display review
 ```
 
-Compare C with a fresh pipeline beginning at C or a pipeline receiving the same
-explicit reset. Include an uninterrupted A→C control whose C differs from fresh
-where state carryover is nontrivial, preventing a vacuous pass.
-
-Cover the full product-owned path:
-
-- component continuity and eligibility;
-- waveform-health history;
-- response correction and passband state;
-- resampling;
-- orientation and coherence;
-- detector-input frame values, grid, units, delay, and validity;
-- counters and reset reasons;
-- no pipeline poison;
-- unrelated-station output remains unchanged.
-
-Test component loss, partial component span, within-window gap, incompatible
-metadata/rate/response barrier, and component return.
-
-### 5.3 Implement only what the test requires
-
-If current behavior fails, add a station-group-local barrier/reset API shared by
-all stateful stages. Do not globally reset unrelated stations and do not create a
-second simplified DSP path.
-
-Package 0B must merge before ADR-0041 feeds coverage-decided windows through the
-shared downstream chain.
-
-Do not add this scope to frozen EXP-0005. It is a correctness prerequisite.
-
-## 6. Package 1 — ADR-0041 under frozen EXP-0005
-
-Implement the class-4 historical scientific-replay successor exactly as
-registered.
-
-### 6.1 Required state
-
-- bounded expected-stream registry supplied before execution;
-- per-stream `observed_through` frontier;
-- per-stream `contiguous_coverage_through` frontier;
-- station decision watermark as the minimum `observed_through` among expected
-  streams;
-- explicit coverage, gap, overlap, metadata/response/rate/grid barrier, missing
-  component, duplicate conflict, and EOF states;
-- every one-second station-local window decided exactly once in event-time order;
-- complete compatible coverage or typed unavailability;
-- no runtime-arrival or suffix inference of required streams.
-
-### 6.2 Availability and latency evidence
-
-Retain separately:
+### Lane C — GIS and location-awareness foundation
 
 ```text
-window end
-first contributing complete-record availability
-last contributing complete-record availability
-component availability spread
-release availability
-recordization wait = release availability - window end
+C1. split stable map responsibilities without visual change
+C2. MapCameraState + display-transform interface
+C3. deterministic offline Natural Earth-derived context and attribution
+C4. monitored-site/privacy contracts and backend site registry
+C5. site-impact products when source/arrival/shaking producers exist
+C6. one detailed local map-package spike
 ```
 
-Do not relabel recordization wait as processing time, live latency, or warning
-time.
+### Lane D — H1 user testing
 
-No record may become visible before its complete ADR-0040 end-exclusive
-availability. No future sample may influence an earlier released window.
+Continue physical historical-playback testing and small high-impact fixes.
 
-### 6.3 Shared downstream implementation
+Lane C does not block scientific C1. Lane A does not block a deterministic GIS
+context layer. Do not add a basemap as a prerequisite for science.
 
-Refactor only as needed so deadline-finalized and coverage-watermark-decided
-component windows feed one authoritative downstream implementation:
+## 5. Lane A — coverage-watermark historical science
+
+### 5.1 Descriptor contract
+
+Extend the verified historical-session descriptor with an explicit bounded
+registry for every required station stream:
 
 ```text
-health
-→ response correction/passband
-→ resampling
-→ orientation
-→ coherence
-→ DetectorInputFrame
+provider/session-independent FDSN stream identity
+component group and declared role
+metadata snapshot and epoch
+sample rate and phase
+timing basis
+required/optional status
 ```
 
-Requirements:
+Do not infer dependencies from channel suffix or arrival order. Validate that
+records agree with the declaration; disagreement creates a typed barrier.
 
-- old deadline path remains exact;
-- lineage identifies deadline versus coverage-watermark assembly;
-- barrier semantics from Package 0B apply identically;
-- no Python or simplified offline production path;
-- no payload or reconstructive sample output in public evidence;
-- bounded finite-plan state and deterministic EOF flush.
+Descriptor changes require versioning, compatibility tests, deterministic
+serialization, private-path redaction, and a migration path for existing H1
+sessions.
 
-### 6.4 Required properties
+### 5.2 Backend integration
 
-Prove:
+Use the existing ADR-0041 coverage-watermark runner for the scientific path while
+retaining the existing raw-count waveform viewport service.
 
-- no early release;
-- expected-stream dependency is explicit;
-- input permutation and station permutation invariance;
-- legal sample-packetization scientific invariance while availability differences
-  remain visible;
-- prefix causality;
-- gap, reset, missing, overlap, late, duplicate-conflict, and EOF behavior;
-- station isolation;
-- resource bounds and rollback;
-- shared-downstream equivalence;
-- compatibility with old readers and identities;
-- no private payload or local-path leakage.
+Publish value-free run state including:
 
-### 6.5 Execution gate
+```text
+records admitted/refused
+windows decided
+complete/unavailable decisions
+frames emitted/available
+barrier reasons
+recordization wait and component spread
+runner/configuration/registry hashes
+```
 
-Run the complete local gate, then execute only the four registered value-free
-Stage-1 private summaries.
+A session with invalid or missing registry may still support admitted raw
+waveforms, but it publishes no scientific detections and states why.
 
-Run ObsPy/evalresp only when both registered stations meet the frozen minimum:
+### 5.3 Frozen execution boundary
+
+Run the complete local gate, then only the four registered Stage-1 private
+summaries from EXP-0005.
+
+Run ObsPy/evalresp only if both registered stations meet:
 
 ```text
 30,000 matched valid 50 Hz samples per station
 ```
 
-Below the floor means `insufficient evidence`. Do not increase the frozen 250 ms
-deadline, reduce the sample floor, fit archive packetization as live latency, or
-inspect prohibited Stage-2 results.
+Below the floor is `insufficient_evidence`. Do not increase the frozen deadline,
+reduce the floor, fit archive recordization as live latency, or inspect prohibited
+Stage-2 output.
 
-ADR-0041 can support C1 historical scientific suitability. It cannot establish
-live C0, provider packetization, warning time, or operational latency.
+ADR-0041 may support C1 historical DSP suitability. It cannot establish live
+provider readiness, warning time, or operational latency.
 
-## 7. Package 2 — C1 independent DSP comparison
+### 5.4 C1
 
-When the exposure floor is met, compare the exact detector-consumed product path
-against independent references for each supported stream class:
+If the floor is met, compare per supported stream class:
 
-- decoded counts and sample times;
+- decoded values and timestamps;
 - StationXML epoch and response;
 - physical units;
-- response correction and passband;
-- resampled values, grid, and group delay;
-- orientation;
-- validity and reset behavior;
+- response correction/passband;
+- resampling values, grid, and delay;
+- orientation, validity, reset, and barrier behavior;
 - complete detector-input frame semantics;
 - observation accumulation and processing time.
 
-Use registered tolerances. Do not relax them after seeing results.
-
-Issue per-stream verdicts:
+Use frozen tolerances and issue per-stream:
 
 ```text
 pass
@@ -360,216 +218,250 @@ insufficient_evidence
 excluded_with_reason
 ```
 
-Do not issue one blanket Gate A result.
+Only C1-passing classes may support real detector tuning or performance claims.
 
-If exposure remains insufficient, expand the development corpus within ADR-0031
-rather than claiming live readiness or changing the registered floor.
+## 6. Lane B — detection and pick UI
 
-Only C1-passing stream classes may support real detector tuning or scientific
-performance claims.
+The backend already publishes these products. Make them inspectable without
+calling a station candidate an earthquake event.
 
-## 8. Package 3 — connect detector frames to `eew-detect`
+### 6.1 Product decoding and client state
 
-### 8.1 Dependency boundary
+- use the existing versioned payload schemas;
+- retain producer, revision, lifecycle, source/epoch, threshold basis, eligibility,
+  reset lineage, and latency decomposition;
+- reject unknown schema versions rather than partially decoding;
+- preserve products in the existing ledger whether or not a view exists;
+- no console-to-`eew-core` or console-to-`eew-detect` shortcut.
 
-`eew-detect` should remain a narrow scientific component rather than depending
-on the entire waveform stack.
+### 6.2 Views
 
-Implement the adapter in a layer allowed to depend on both systems, normally
-`eew-core` or the scientific backend:
+Products view:
+
+- candidate/pick identity, station/channel, phase, state, revision;
+- first/latest evidence and replay time;
+- detector/refiner identity and `ThresholdBasis`;
+- eligibility, clipping/saturation, reset, uncertainty, and reason;
+- persistent `station observation — no event association` and
+  `development thresholds — no warning capability` labels.
+
+Stations view:
+
+- recent candidate/pick history by station;
+- no synthetic station coordinates or geometry.
+
+Waveform view:
+
+- markers aligned to the authoritative viewport time axis;
+- preliminary/refined/retracted/expired distinctions;
+- no marker on a representation whose time basis is incompatible.
+
+Map:
+
+- a station-local mark may appear only when station geometry is authoritative;
+- it cannot use event-source, rupture, intensity, or alert symbology;
+- multiple station candidates are not clustered into an event in the UI.
+
+### 6.3 Tests
+
+- snapshot/delta/reconnect/revision/cancel/expire;
+- unknown payload schema;
+- station and waveform synchronization;
+- unselected threshold and no-event labels always present;
+- golden frames, grayscale, AccessKit, keyboard navigation;
+- physical-display review;
+- renderer never computes a pick or detection value.
+
+This work may use deterministic synthetic fixture products before C1. Do not run
+real detector comparisons or report performance.
+
+## 7. Lane C — GIS and mapping
+
+Follow planning 16. Do not turn `eew-viz/src/map.rs` into a tile engine.
+
+### 7.1 GIS-0
+
+First PR:
+
+- split projection, contours, raster field, station/source marks, labels, and
+  scene construction into stable modules without behavior change;
+- introduce renderer-independent `MapCameraState` and forward/inverse display
+  transform;
+- preserve every existing no-basemap golden frame and scientific hash;
+- retain the current regional one-scale projection as a fallback;
+- add tests for camera target preservation across resize/DPI;
+- correct any active stale S-wave color reference to violet `#B287FF`.
+
+No new GIS dependency is required merely to split modules.
+
+### 7.2 GIS-1 offline context
+
+Build a small deterministic context artifact from a pinned Natural Earth
+version:
+
+- land, water, coastline, major boundaries, and a bounded place-label set;
+- source/style manifest with hashes, bounds, data vintage, transformations,
+  public-domain status, and attribution text;
+- admitted through bounded parsing and resource limits;
+- rendered below science with muted non-scientific colors;
+- context on/off goldens and a no-basemap fallback;
+- persistent source identity/attribution;
+- no network dependency.
+
+Do not bundle OSM-derived data until ODbL, attribution, extract, produced-work,
+and update policy are reviewed.
+
+### 7.3 Location awareness
+
+Manual coordinate entry and map click first. No automatic OS location or
+geocoding.
+
+Add bounded private local contracts for:
 
 ```text
-DetectorInputFrame
-→ per-stream detector samples and reset/eligibility control
-→ candidate detector
-→ AIC refinement
-→ preliminary/refined P pick
-→ backend product envelope
-→ existing console product ledger
+LocationInput
+MonitoredSite
+MonitoredSiteState
+SiteImpactEstimate
 ```
 
-### 8.2 Preserve lineage
+The backend owns the monitored-site registry and publishes derived site products.
+The console owns labels, selection, and presentation preferences.
 
-Carry:
+Exact location is excluded from default diagnostics, telemetry, and issue
+reports. Do not use a stable coordinate hash as redaction.
 
-- provider/station/location/channel and metadata epoch;
-- frame and source-record lineage;
-- units and sample grid;
-- response/filter/resampling/orientation identities;
-- eligibility, health, clipping, warmup, and reset reasons;
-- first evidence, latest required evidence, observation accumulation, compute
-  duration, and product commit time;
-- detector, threshold, and refiner versions;
-- `ThresholdBasis::Unselected` until a registered comparison selects otherwise;
-- experimental and no-warning-capability flags.
+The UI never samples a rendered field to infer site intensity or arrival. The
+backend evaluates the authoritative scientific product at the site.
 
-### 8.3 Evidence boundary
+### 7.4 Detailed map package spike
 
-Before C1, permit only:
+After GIS-1, compare one immutable local vector package format:
 
-- adapter compilation;
-- bounded state-machine and synthetic engineering tests;
-- packetization/reset/station-isolation properties;
-- deterministic fixture delivery into the backend and console ledger.
+- preferred first candidate: PMTiles v3;
+- alternate for editable/interchange features: GeoPackage;
+- evaluate parser security, deterministic reads, package size, cache, cold open,
+  pan/zoom latency, licensing, attribution, and Windows packaging;
+- adopt through one narrow ADR only when alternatives/consequences are material.
 
-Before C1, prohibit:
+Do not embed MapLibre Native by default; its current Rust path is an experimental
+bridge into a second C++/CMake renderer.
 
-- running candidates on real development waveforms;
-- threshold tuning;
-- comparing methods;
-- reporting detection or pick rates;
-- selecting a baseline.
+### 7.5 GIS constraints
 
-After C1, run the registered continuous-development comparison from planning 08.
-Do not tune on protected evidence.
+- scientific products retain their declared CRS and are not rewritten for the
+  basemap;
+- vector context may be transformed into the display projection;
+- the application works offline and with context unavailable;
+- tile/context failure cannot block backend science;
+- context colors cannot consume scientific phase/intensity/status meanings;
+- attribution and source/license identity are always visible where required;
+- remote tiles/geocoding are disabled by default;
+- all queues, caches, geometry counts, decompression, and I/O are bounded.
 
-Connect the stable P path first. Connect the S path through the same frame and
-barrier contract afterward.
+## 8. H1 user testing
 
-## 9. Scientific continuation after detection
+Continue the existing physical-user script. Focus on:
 
-Continue in dependency order:
+- opening/refusing sessions;
+- map/table/waveform synchronization;
+- units, metadata, gaps, and provenance;
+- replay, seek, speed, reconnect, and stale states;
+- detection/pick scope comprehension as Lane B lands;
+- map context on/off comprehension as GIS-1 lands;
+- monitored-site privacy and deletion as the location path lands;
+- diagnostics, accessibility, scaling, and performance.
+
+User feedback is UX evidence, not scientific validation.
+
+## 9. Scientific continuation after C1
 
 ```text
 continuous historical detector/picker evaluation
-→ baseline selection and calibration
+→ interpretable baseline selection and calibration
 → bounded multi-hypothesis association
 → point-source origin/location and explicit magnitude state
 → P/S arrival fields
-→ historical system-detection replay through backend and console
+→ historical system-detection replay through backend/console/GIS map
 → station ground-motion observations
 → source prediction and direct observed-motion nowcast
 → observation update and explicit fusion comparison
-→ intensity and experimental decision products
+→ intensity and site-impact products
+→ experimental decision products
+→ measured live provider profile
+→ B2/L1 live shadow
+→ qualified opt-in A1 local experimental alerting
 ```
 
-Keep predicted, directly observed, observation-updated, fused, and finalized
-products distinct. The renderer creates none of them.
+Keep external reviewed source, system source, basemap context, mapped faults,
+monitored sites, and scientific observations distinct.
 
-Do not adopt synthetic reference coefficients as calibrated California models.
+## 10. Live and alert boundary
 
-## 10. Historical user testing proceeds in parallel
+Historical playback is not the terminal architecture.
 
-B0, U0, B1, and H1 are already delivered. Do not pause user testing while C1 is
-open.
+Live work requires captured provider receipts and a registered supported stream
+profile. Archive recordization is not live timing evidence.
 
-Run the existing H1 physical-user script and collect actionable engineering/UX
-findings about:
+During L1:
 
-- session opening and refusal messages;
-- map/table/waveform selection;
-- units, metadata, and provenance comprehension;
-- gaps and unavailable spans;
-- replay, seek, and rate controls;
-- disconnect, restart, and stale-state behavior;
-- diagnostics and accessibility.
+- use the same backend, protocol, product store, client state, GIS map, and site
+  registry;
+- expose provider/data/processing/product ages and clock quality separately;
+- retain stale, reconnect, cancel, expire, and supersede behavior;
+- no protective notification.
 
-Do not turn user preference or comprehension observations into scientific
-validation.
+A1 local notification delivery requires applicable C3 decision evidence. The
+existing router is presentation only; it may not issue or cancel a scientific
+decision.
 
-Fix high-impact H1 defects in small UI/backend PRs. Do not add broad fixture-only
-features or duplicate scientific logic in the console.
+## 11. Quality and review gates
 
-Close issue #38 after verifying its delivered B0/U0 acceptance items. Keep B2,
-live science, and alerting under separate work.
-
-## 11. Live detection and alerting remain explicit goals
-
-Historical replay is not the terminal architecture.
-
-After C1 and historical system-detection evidence:
-
-1. acquire captured live provider receipts and exact packetization/timing evidence;
-2. register the supported live stream profile and idle/stall deadlines;
-3. run the same scientific backend in live shadow;
-4. expose data age, clock quality, latency decomposition, provider loss,
-   degradation, stale state, and product revisions through the existing protocol;
-5. produce no protective notification during L1 live shadow;
-6. activate opt-in local experimental notification delivery only after an
-   applicable C3 decision profile passes;
-7. preserve issue, update, downgrade, cancel, expiry, feed-stale, and restart
-   semantics;
-8. keep public distribution and automated protective action absent.
-
-The existing notification router is a presentation seam, not a decision producer.
-
-## 12. Churn and record discipline
-
-Use the smallest durable artifact that supports the claim:
-
-- routine engineering: code, tests, and one focused PR;
-- durable architecture decision: one ADR only when alternatives and consequences
-  are material;
-- scientific comparison: one frozen registration and one consolidated report;
-- current state: one concise status update per material package.
-
-Do not create a new ADR or evidence report for Packages 0A and 0B.
-
-Do not append unrelated work to an in-review PR. Default review packages:
-
-```text
-PR 1 — shared record ownership and contributor API
-PR 2 — incomplete-window station-local barrier
-PR 3 — ADR-0041 implementation
-PR 4 — C1 comparison fixes, if needed
-PR 5 — detector-frame adapter and P path
-```
-
-Keep generated fixtures separate and hash-verified. Avoid further growth of
-mega-modules; split stable responsibilities when touching already concentrated
-files, but do not turn the repair into a framework refactor.
-
-`STATUS.md` remains a current cursor, not a changelog.
-
-## 13. Quality gates
-
-Run focused tests while iterating.
-
-Before each public merge candidate, normally run:
+For every Rust merge candidate:
 
 ```text
 cargo fmt --all -- --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo nextest run --workspace --all-features
-```
-
-Before closing a material package:
-
-```text
 cargo xtask ci
 cargo xtask completion-status --json
 ```
 
-Also run applicable:
+Also run boundary-specific:
 
-- property and replay-equivalence tests;
-- differential reference comparisons;
-- fuzzing and sanitizers;
-- real private-corpus checks;
-- protocol, backend, golden-frame, AccessKit, performance, packaging, or physical-
-  display tests when those boundaries change.
+- property, replay, and private registered scientific tests;
+- schema/protocol compatibility;
+- golden-frame and AccessKit tests;
+- parser/fuzz/resource tests for GIS packages;
+- deterministic map/context/source hashes;
+- physical-display review for visual changes;
+- performance measurements for map camera, context loading, labels, and cache.
 
-Do not report a command as passing unless it ran.
+Do not report a gate as passing unless it ran. Hosted CI remains unobserved until
+it actually executes.
 
-Hosted GitHub Actions is currently unobserved. When account access returns, run
-the full matrix on current `main`, preserve failures, and restore hosted checks
-as a requirement for the next large scientific merge. GitHub CLI is optional;
-ordinary Git/Cargo and the connected API or web interface are sufficient.
+## 12. Churn and record discipline
 
-## 14. Architecture and claim limits
+- one primary failure domain per PR;
+- normally stay below about 2,500 changed non-generated source lines;
+- split large map/UI/scientific modules before adding another major concern;
+- generated context data is a versioned artifact with build script and manifest,
+  not hand-reviewed source lines;
+- routine engineering uses code and tests;
+- one ADR only for a durable alternative/consequence decision;
+- one frozen registration and one consolidated report per scientific comparison;
+- one concise status update per material package;
+- do not create one internal record commit per public code commit.
 
-- Rust production scientific core; `GPL-3.0-only`.
-- Modular monolith on the scientific critical path.
-- One authoritative background service and one client projection.
-- No direct console-to-scientific shortcut.
-- Python remains independent research/offline reference work.
-- No LLM in scientific or decision production.
-- Bounded queues, histories, windows, messages, retries, and memory.
-- No silent unit, identity, timing, response, state, or stale-feed fallback.
-- Raw capture remains separate from semantic products.
-- Direct observed motion remains independent of source association.
-- Event lifecycle remains separate from local presentation/notification actions.
-- Public alerts and protective automation remain absent.
+## 13. Claim limits
+
+Throughout:
+
+```text
+Software complete:          false
+Operationally qualified:    false
+Warning capability:         absent
+Public alert distribution:  absent
+Protective automation:      absent
+```
 
 Every user-visible surface retains:
 
@@ -579,62 +471,43 @@ NOT AN OFFICIAL EARTHQUAKE WARNING SOURCE
 DO NOT USE FOR PROTECTIVE ACTION
 ```
 
-Current claims remain:
+A basemap does not improve scientific accuracy. A detector candidate is not an
+earthquake event. A historical result is not live latency. A location pin is not
+a sensor. A fixture-tested alert seam is not warning capability.
 
-```text
-Software complete:       false
-Operationally qualified: false
-Warning capability:      absent
-```
-
-## 15. Continuous execution and terminal conditions
+## 14. Continuous execution loop
 
 Repeat:
 
 ```text
 inspect actual state
-select highest-priority unblocked dependency
-implement one reviewable product-reachable slice
-add failure and resource tests
+select highest-priority unblocked work in Lanes A–D
+implement one product-reachable slice
+add bounds, tests, observability, and failure behavior
 run applicable gates
-fix findings
-merge coherent work
-update only current records that changed
+fix failures
+commit and merge a coherent review unit
+update only current records whose content changed
 continue immediately
 ```
 
-Do not stop because a PR merged, a result failed, evidence was insufficient, the
-worktree is clean, GitHub CLI is absent, or operational qualification requires
-elapsed time.
+Do not stop because one PR, issue, gate, experiment, UI panel, or GIS layer
+completed; a result failed; evidence was insufficient; or the worktree is clean.
 
-A final response may begin with only:
+## 15. Current minimum campaign endpoint
 
 ```text
-Software-complete — operational qualification pending
-Externally blocked — not complete
-Checkpoint — continuation required
+historical descriptor drives ADR-0041
++ registered Stage-1 result and honest C1 disposition
++ existing detection/pick products visible and correctly scoped in console
++ GIS-0 camera/transform foundation
++ one deterministic offline geographic context package
++ H1 user testing continued
 ```
 
-Use `Software-complete` only when the executable completion contract passes and
-every required capability is product-reachable and packaged. Operational
-qualification remains separate.
+Then continue into association/source/arrival/site-impact and live shadow as
+execution capacity permits.
 
-Use `Externally blocked` only after all independent work is complete and the
-exact unavailable permission, credential, hardware, legal decision, provider
-access, independent review, or prospective evidence is recorded.
-
-Use `Checkpoint` only for a hard execution/context limit. Leave coherent tested
-work and an exact next action.
-
-## 16. Begin now
-
-Start with Package 0A: replace deep per-slice/per-window record clones with
-shared immutable ownership and correct the contributing-record API without
-changing scientific output.
-
-Develop the Package 0B composed test in parallel. Merge both correctness repairs
-before implementing ADR-0041.
-
-Continue through ADR-0041, C1, and the detector-frame P path. Keep H1 user testing
-active and preserve live detection and opt-in local experimental alerting as the
-explicit successors.
+Begin with the descriptor/ADR-0041 integration and the detection/pick UI. Start
+GIS-0 in parallel. Do not block science on the basemap and do not let the map
+invent science.

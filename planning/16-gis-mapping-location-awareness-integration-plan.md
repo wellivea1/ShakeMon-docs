@@ -1,0 +1,520 @@
+# GIS, Mapping, and Location-Awareness Integration Plan
+
+_Last reviewed: 2026-08-21._
+
+## 1. Purpose and authority
+
+This document owns the GIS boundary for the native console and backend:
+
+- cartographic context and basemap sources;
+- map camera, display projection, pan/zoom/fit/follow behavior;
+- CRS transformation of accepted scientific geometry into screen space;
+- spatial indexing and feature selection;
+- private saved/transient user locations;
+- backend site-impact products;
+- geocoding, attribution, caching, offline behavior, and location privacy.
+
+It does not own scientific source, rupture, arrival, shaking, intensity, or
+decision values; `planning/12` does. It does not own general visual design;
+`planning/14` does. It does not own backend/product sequencing; `planning/15`
+does.
+
+This document corrects only GIS-specific stale assumptions:
+
+- `planning/12 §8` names WebGL, but the scientific contract is renderer-neutral
+  and the application is Rust-native `eew-viz`/egui/wgpu;
+- `planning/14 §6.4` remains the bounded product-grid fallback, not a complete
+  GIS camera architecture;
+- the active S-wave hue is violet `#B287FF`, not the retired amber still named in
+  `planning/14 §6.1`.
+
+A basemap, mapped fault, place name, or user location is context or local input,
+not scientific evidence.
+
+## 2. Current state and gap
+
+The current map already has strong scientific behavior:
+
+- explicit EPSG:4326 grid bounds and row/column order;
+- one-scale regional projection;
+- deterministic source, rupture, arrival, ground-motion, uncertainty, missing,
+  extrapolated, stale, and station rendering;
+- golden-frame, accessibility, and physical-display review;
+- backend/client authority separation.
+
+It is not yet a GIS subsystem:
+
+- projection is derived from one product grid instead of an independent camera;
+- no admitted basemap/context source, source manifest, attribution, or cache;
+- no dedicated CRS/spatial-index layer;
+- no monitored-site or location privacy contract;
+- no backend site-impact product;
+- `eew-viz/src/map.rs` is already too large to absorb tile I/O, CRS databases,
+  caching, geocoding, and user-location state.
+
+GIS work should provide geographic comprehension without altering scientific
+products or blocking the scientific thread.
+
+## 3. Required separation
+
+### Scientific plane
+
+Owned by `eew-products` and backend producers:
+
+```text
+station geometry
+source and rupture revisions
+P/S arrival fields
+ground-motion and intensity grids
+direct station observations
+site-impact estimates
+decision products
+```
+
+### Cartographic plane
+
+Owned by a bounded GIS layer:
+
+```text
+land/water/coastlines
+administrative boundaries
+roads and populated places
+optional terrain and mapped-fault context
+```
+
+Every source carries date, license, attribution, and quality. Context features
+never become observations.
+
+### User-location plane
+
+Private local input plus backend-derived products:
+
+```text
+manual/imported/optional OS or geocoded locations
+saved monitored sites
+site-specific arrival/shaking/decision estimates
+```
+
+A user location is not a station.
+
+### Presentation plane
+
+Client-local state:
+
+```text
+camera and viewport
+selected layers
+hover/pin state
+labels and follow mode
+cosmetic interpolation
+```
+
+It never authors science.
+
+## 4. Target code boundary
+
+```text
+scientific products                 GIS sources
+        │                                │
+        ▼                                ▼
+ authoritative backend          bounded loader/cache/index
+ ├─ site registry                      │
+ ├─ site-impact engine                 │
+ └─ product store/journal              │
+        │                              │
+        ▼                              ▼
+ ConsoleClientState ─────────→ display projection
+                                │
+                                ▼
+                           eew-viz scene
+                                ▼
+                           egui/wgpu map
+```
+
+Recommended ownership:
+
+- `eew-products`: scientific spatial and site-impact contracts;
+- new `eew-gis` crate or equivalently narrow modules: camera, display
+  transformations, source manifests, tile addressing/decoding, spatial index,
+  and cache;
+- `eew-backend`: monitored-site registry and derived site products;
+- `eew-protocol`: site commands and product envelopes, not basemap tile streams;
+- `eew-viz`: accepted GIS/scientific data to drawing primitives;
+- `eew-console`: interaction, preferences, attribution, and no science.
+
+The application remains usable with no basemap. Context failure leaves the
+scientific map and graticule available with a typed context-unavailable state.
+
+## 5. CRS and display projection
+
+### 5.1 Scientific geometry remains authoritative
+
+Initial scientific grids remain bounded regular EPSG:4326 products. GIS work
+must not rewrite or resample them merely to fit a basemap.
+
+Any later CRS declares identifier, axis order, datum/reference frame, bounds,
+antimeridian behavior, and transformation identity/accuracy.
+
+### 5.2 Display profiles
+
+1. **Regional fitted fallback** — retain the existing one-scale projection for
+   deterministic no-basemap scenes.
+2. **Regional GIS camera** — independent center/zoom with forward/inverse
+   transforms and a locally correct scale bar.
+3. **World overview** — later profile with explicit antimeridian and high-
+   latitude limits.
+
+A narrow spike should compare a verified in-tree regional projection with the
+Rust `geo` ecosystem and PROJ. PROJ is mature but adds a native library, datum
+database, and packaging surface. No general CRS dependency is needed until a
+real nontrivial CRS requires it.
+
+### 5.3 Tiles do not dictate science
+
+Web-Mercator-indexed vector tiles may be addressed in their tile matrix, decoded
+to geographic geometry, and transformed into the selected display projection.
+Scientific cells, contours, stations, sources, and sites use the same display
+transform from their authoritative geometry.
+
+Do not raster-warp a scientific field to match a basemap image in the UI.
+
+Before global support, define longitude unwrapping, ±180° crossings, world
+copies, Web Mercator latitude limits, and explicit unsupported/alternate polar
+states.
+
+## 6. Camera and interaction
+
+Create a client-local `MapCameraState` containing:
+
+```text
+center latitude/longitude
+zoom or kilometres per pixel
+viewport and DPI scale
+display projection profile
+follow mode
+last user interaction
+```
+
+First GIS alpha:
+
+- north-up, zero pitch;
+- bounded pan and zoom;
+- fit session, network, selected source, station, monitored site, or product;
+- explicit follow modes: none, active event, station, site, all products;
+- manual interaction suspends follow until resumed;
+- scale bar computed at view center;
+- camera changes never alter product hashes or the scientific journal.
+
+## 7. Map-source contract
+
+Every context package or endpoint is admitted through a manifest containing:
+
+```text
+source/style IDs
+format/version and local path or configured endpoint
+hash, ETag, or immutable package identity
+bounds, zooms, tile matrix/CRS
+layers and attributes
+data vintage/build provenance
+license and attribution
+redistribution/cache permissions
+network, byte, request, and storage limits
+```
+
+Required attribution is persistent on the browsable map and in exports.
+
+### Bundled offline context
+
+Use a small project-built Natural Earth-derived package for land, water,
+coastlines, major boundaries, and a bounded place-label set. Natural Earth data
+is public domain, making it suitable for a deterministic redistributable
+baseline. Pin source version, filters, transformations, and hashes.
+
+### Optional detailed context
+
+OSM-derived data is ODbL and requires attribution/license handling. Do not point
+the application at the public OSM tile service by default and do not bundle an
+OSM extract until the produced-work/share-alike/update policy is reviewed.
+
+Preferred immutable local vector-package spike: PMTiles v3. It is a single-file
+format with bounded header/directory metadata and local/range access. Treat this
+as a candidate, not an adopted dependency; fuzz offsets, sizes, compression,
+directories, and geometry.
+
+GeoPackage remains an alternative for editable/imported local features. Do not
+use two formats for the same first-alpha role.
+
+Do not replace the current renderer with MapLibre Native by default. Its Rust
+integration is an experimental bridge into a second C++/CMake renderer and would
+substantially enlarge packaging and GPU ownership.
+
+## 8. Layer stack and visual rules
+
+Bottom to top:
+
+```text
+canvas / land / water
+boundaries, roads, places, optional terrain
+seismic reference context
+scientific scalar field
+uncertainty/support/stale overlays
+rupture/source geometry
+P/S wavefronts
+observed stations and station-local detections/picks
+monitored sites
+selection, labels, map chrome
+```
+
+Rules:
+
+- context colors remain muted and do not use scientific phase, rupture,
+  intensity, or status colors;
+- context labels yield to sites, stations, sources, and active decisions;
+- mapped fault traces remain reference context unless adopted by a source
+  product;
+- context source/style changes do not revise scientific products;
+- missing context never stops replay, detection, or alert state;
+- deterministic labels for identical source, camera, DPI, and product stream.
+
+## 9. Location awareness and site products
+
+### 9.1 Location input
+
+Record:
+
+```text
+local ID and label
+latitude/longitude and optional elevation
+horizontal uncertainty radius
+source: manual / imported / OS / geocoder / demo
+acquired time and provider identity
+persistence/privacy policy
+```
+
+Manual coordinates and map click are first. No automatic OS-location or network
+request.
+
+### 9.2 Monitored sites
+
+The backend owns a bounded registry:
+
+```text
+stable site ID and label
+coordinate and uncertainty
+optional site-condition metadata with provenance
+active state and applicable local decision profile
+created/updated time
+```
+
+Multiple sites are supported; one may be the active focus site. The console owns
+presentation preferences, not site science.
+
+### 9.3 Site-impact estimate
+
+For applicable source/arrival/shaking revisions, the backend may publish:
+
+```text
+site/source/product IDs
+distance metric
+P/S earliest/nominal/latest states
+available predicted/observed/updated motion or intensity
+uncertainty, support, age, stale state
+model/configuration/input lineage
+revision and expiry
+```
+
+The UI never samples a rendered texture to estimate site shaking.
+
+### 9.4 Privacy
+
+- no automatic external transmission;
+- exact coordinates excluded from default diagnostics, telemetry, screenshots,
+  and issue reports;
+- redaction uses omission/coarse region/per-bundle random ID, not a stable
+  coordinate hash;
+- OS location requires explicit consent;
+- deletion removes local configuration and future derived products;
+- exports state whether exact coordinates are included;
+- live local alerting does not require a cloud account.
+
+### 9.5 Geocoding
+
+Geocoding is optional and user initiated. The public OSMF Nominatim service is
+not a generic embedded backend: its policy limits requests, requires application
+identification/attribution/caching, prohibits client autocomplete, and warns
+against personal/confidential queries. The first alpha therefore ships without
+network geocoding. Later use requires an explicitly configured provider or a
+project-operated/self-hosted service.
+
+## 10. Spatial indexing and bounded I/O
+
+Index static context, stations, source/fault geometry, sites, and product bounds
+separately. A candidate is `rstar` through the Rust geospatial ecosystem after a
+small benchmark.
+
+Hit tests return typed source/layer/feature/product/site/station IDs plus screen
+and geographic coordinates. The inspector opens authoritative data by ID.
+
+Resource requirements:
+
+- bounded visible tiles plus small prefetch margin;
+- bounded requests, decompressed bytes, features, points, and label candidates;
+- cancellation during pan/zoom;
+- separate memory and disk-cache caps;
+- no blocking I/O on UI or scientific threads;
+- atomic context updates with new source/style identity;
+- remote context disabled by default;
+- diagnostics retain IDs/hashes, not private paths.
+
+## 11. Integration by mode
+
+### Demo
+
+Bundled offline context, project-authored site, deterministic camera/goldens, no
+network.
+
+### H1 historical playback
+
+Initial fit from session/station extent; real waveforms usable without system
+detections; optional external reviewed source remains distinct; private site may
+be added.
+
+### H2 historical system detection
+
+Station detections/picks, association/source revisions, arrivals, and site impact
+enter through the same backend and map; external reference remains separately
+selectable.
+
+### L1 live shadow
+
+Follow active source with manual override; provider/product/location ages remain
+distinct; context failure cannot interrupt science; no protective notification.
+
+### A1 local experimental alerting
+
+Decision products name affected site IDs. Editing/deleting a site cannot silently
+rewrite an active decision; the backend emits explicit supersession,
+cancellation, or unavailable state.
+
+## 12. Implementation packages
+
+### GIS-0 — module and camera foundation
+
+- split projection, contours, fields, marks, labels, and scene construction out
+  of the large `eew-viz::map` surface;
+- add source/style manifests and `MapCameraState`;
+- preserve all current no-basemap goldens exactly;
+- add forward/inverse, fit, resize, and DPI tests;
+- correct stale active S-wave color text.
+
+### GIS-1 — deterministic offline context
+
+- generate a small Natural Earth-derived package and manifest;
+- draw context below science with attribution;
+- implement pan/zoom/fit/follow suspension and deterministic labels;
+- retain no-basemap fallback;
+- add context on/off goldens and physical-display review.
+
+### GIS-2 — monitored-site/privacy path
+
+- backend site registry and bounded protocol commands;
+- manual/map-click input;
+- site-state and site-impact unavailable/available products;
+- pins and site inspector;
+- persistence, deletion, reconnect, and diagnostic-redaction tests.
+
+### GIS-3 — detailed package spike
+
+Compare PMTiles and GeoPackage against actual requirements; measure parser
+security, cold open, tile lookup, memory, package size, pan/zoom latency,
+licensing, attribution, and Windows packaging. Adopt one only if needed.
+
+### GIS-4/5 — science and live integration
+
+Render detections/picks now; attach association/source/arrival/shaking/site
+products as C2/C3 advance; use the same map in live shadow and local alerting.
+
+GIS-0 and a bounded GIS-1 spike may proceed while C1 is open. They may not invent
+missing C2/C3 products.
+
+## 13. Acceptance
+
+### Geometry and camera
+
+- forward/inverse round trip;
+- one scale in both axes for regional profile;
+- locally correct scale bar;
+- grid/station/source/site alignment;
+- antimeridian and high-latitude states;
+- resize/DPI preserve geographic target;
+- camera changes do not alter science.
+
+### Context
+
+- manifest/hash/license/attribution required;
+- malformed or oversized input fails closed;
+- bounded cache and cancellation;
+- context unavailable leaves science visible;
+- deterministic local rendering;
+- no unapproved network request.
+
+### Location
+
+- manual input, map click, edit, delete, restart;
+- uncertainty and source retained;
+- backend/UI site identity agrees;
+- site impact names exact scientific revisions;
+- exact location absent from default diagnostics;
+- OS/geocoder requires explicit consent/configuration.
+
+### UI
+
+- keyboard pan/zoom/fit;
+- textual accessibility equivalent for map/site/source/station state;
+- basemap does not consume scientific hues;
+- science understandable with context off and in grayscale;
+- performance and physical-display review.
+
+## 14. Churn controls
+
+- do not add tile I/O, cache, CRS databases, and geocoding to `map.rs`;
+- split behavior-preserving responsibilities first;
+- one PR per package/failure domain, normally below about 2,500 changed non-
+  generated source lines;
+- generated context is an artifact with build script and manifest;
+- one format/dependency ADR only after a real comparison;
+- do not put context features in the scientific ledger to reuse protocol code;
+- keep `STATUS.md` concise.
+
+## 15. Initial dependency disposition
+
+| Need | Candidate | Initial disposition |
+| --- | --- | --- |
+| Geometry/geodesy/index | Rust `geo`/`rstar` | Evaluate through a narrow spike |
+| General CRS/datum transforms | PROJ | Defer until needed; review native packaging |
+| Immutable local vector tiles | PMTiles v3 | Preferred detailed-package spike |
+| Editable/imported features | GeoPackage | Secondary candidate |
+| Full external map engine | MapLibre Native | Not default; duplicate renderer and experimental Rust bridge |
+| Bundled low-detail context | Natural Earth-derived artifact | Preferred GIS-1 source |
+| Detailed world context | OSM-derived artifact | Optional after ODbL review |
+| Geocoding | Manual first | Configured/self-hosted provider later |
+
+## 16. Primary references
+
+- [PROJ](https://proj.org/en/stable/)
+- [Rust `geo`](https://docs.rs/geo/)
+- [PMTiles v3](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)
+- [OGC GeoPackage](https://www.ogc.org/standards/geopackage/)
+- [OGC API — Tiles](https://www.ogc.org/standards/ogcapi-tiles/)
+- [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
+- [OpenStreetMap license](https://www.openstreetmap.org/copyright)
+- [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
+- [MapLibre Native Rust status](https://maplibre.org/maplibre-native/docs/book/rust.html)
+
+## 17. Immediate action
+
+Do not block C1 or detection work on a basemap.
+
+Begin GIS-0 as a behavior-preserving review package. In parallel, define the
+monitored-site and site-impact contracts. Then build one tiny Natural Earth-
+derived context artifact and render it below the unchanged scientific scene.
