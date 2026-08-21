@@ -50,3 +50,4 @@ Accepted decisions:
 - [`0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md`](0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md)
 - [`0043-local-console-transport-and-clock-drive.md`](0043-local-console-transport-and-clock-drive.md)
 - [`0044-a-detector-implementation-is-not-a-baseline-selection.md`](0044-a-detector-implementation-is-not-a-baseline-selection.md)
+- [`0045-landing-c0-on-local-evidence-while-hosted-ci-is-unavailable.md`](0045-landing-c0-on-local-evidence-while-hosted-ci-is-unavailable.md)
