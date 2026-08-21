@@ -19,14 +19,10 @@ decision values; `planning/12` does. It does not own general visual design;
 `planning/14` does. It does not own backend/product sequencing; `planning/15`
 does.
 
-This document corrects only GIS-specific stale assumptions:
-
-- `planning/12 §8` names WebGL, but the scientific contract is renderer-neutral
-  and the application is Rust-native `eew-viz`/egui/wgpu;
-- `planning/14 §6.4` remains the bounded product-grid fallback, not a complete
-  GIS camera architecture;
-- the active S-wave hue is violet `#B287FF`, not the retired amber still named in
-  `planning/14 §6.1`.
+This document refines those owners rather than silently overriding them. Stale
+text discovered in an owning document is corrected in that document. The active
+implementation is Rust-native `eew-viz`/egui/wgpu, and the active S-wave hue is
+violet `#B287FF`.
 
 A basemap, mapped fault, place name, or user location is context or local input,
 not scientific evidence.
@@ -49,8 +45,8 @@ It is not yet a GIS subsystem:
 - no dedicated CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
 - no backend site-impact product;
-- `eew-viz/src/map.rs` is already too large to absorb tile I/O, CRS databases,
-  caching, geocoding, and user-location state.
+- `eew-viz/src/map.rs` is already too large to absorb camera state, tile I/O,
+  CRS databases, caching, geocoding, and user-location state.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
@@ -73,7 +69,7 @@ decision products
 
 ### Cartographic plane
 
-Owned by a bounded GIS layer:
+Owned by bounded GIS components:
 
 ```text
 land/water/coastlines
@@ -114,33 +110,42 @@ It never authors science.
 ## 4. Target code boundary
 
 ```text
-scientific products                 GIS sources
+scientific products                 context packages
         │                                │
         ▼                                ▼
- authoritative backend          bounded loader/cache/index
+ authoritative backend          admitted loader/cache/index
  ├─ site registry                      │
  ├─ site-impact engine                 │
  └─ product store/journal              │
         │                              │
-        ▼                              ▼
- ConsoleClientState ─────────→ display projection
-                                │
-                                ▼
-                           eew-viz scene
-                                ▼
-                           egui/wgpu map
+        └──────────────┬───────────────┘
+                       ▼
+             pure camera/display transform
+                       │
+                       ▼
+                  eew-viz scene
+                       ▼
+                  egui/wgpu map
 ```
 
 Recommended ownership:
 
 - `eew-products`: scientific spatial and site-impact contracts;
-- new `eew-gis` crate or equivalently narrow modules: camera, display
-  transformations, source manifests, tile addressing/decoding, spatial index,
-  and cache;
+- a pure `eew-map`/`eew-gis-core` boundary: camera state, display transforms,
+  CRS and feature identities, fit calculations, and spatial-index interfaces;
+  no file/network I/O, cache, package decoder, or platform location API;
+- a later `eew-map-context` boundary or equivalently narrow modules: source
+  manifests, package/tile decoding, attribution, bounded cache, and optional
+  configured remote access;
 - `eew-backend`: monitored-site registry and derived site products;
 - `eew-protocol`: site commands and product envelopes, not basemap tile streams;
-- `eew-viz`: accepted GIS/scientific data to drawing primitives;
-- `eew-console`: interaction, preferences, attribution, and no science.
+- `eew-viz`: accepted GIS/scientific geometry to drawing primitives;
+- `eew-console`: interaction, presentation preferences, and attribution; no
+  scientific calculation.
+
+Keeping pure display geometry separate from untrusted map-package I/O makes the
+camera deterministic, testable, and reusable by the no-basemap path. It also
+prevents a tile/cache dependency from entering every scientific-rendering test.
 
 The application remains usable with no basemap. Context failure leaves the
 scientific map and graticule available with a typed context-unavailable state.
@@ -165,9 +170,9 @@ antimeridian behavior, and transformation identity/accuracy.
    latitude limits.
 
 A narrow spike should compare a verified in-tree regional projection with the
-Rust `geo` ecosystem and PROJ. PROJ is mature but adds a native library, datum
-database, and packaging surface. No general CRS dependency is needed until a
-real nontrivial CRS requires it.
+Rust `geo` ecosystem. PROJ is mature but adds a native library, datum database,
+and packaging surface. No general CRS dependency is needed until a real
+nontrivial CRS requires it.
 
 ### 5.3 Tiles do not dictate science
 
@@ -204,6 +209,10 @@ First GIS alpha:
 - manual interaction suspends follow until resumed;
 - scale bar computed at view center;
 - camera changes never alter product hashes or the scientific journal.
+
+A map click initially creates a transient, unsaved location. The backend site
+registry changes only after an explicit save command. Panning, pinning, and
+inspection must never create or alter a monitored site as a side effect.
 
 ## 7. Map-source contract
 
@@ -318,12 +327,15 @@ site/source/product IDs
 distance metric
 P/S earliest/nominal/latest states
 available predicted/observed/updated motion or intensity
+site-coordinate uncertainty contribution or explicit exclusion basis
 uncertainty, support, age, stale state
 model/configuration/input lineage
 revision and expiry
 ```
 
-The UI never samples a rendered texture to estimate site shaking.
+A site-impact producer must propagate location uncertainty when it is material,
+or state why the location term was excluded. The UI never samples a rendered
+texture to estimate site shaking.
 
 ### 9.4 Privacy
 
@@ -398,17 +410,20 @@ cancellation, or unavailable state.
 
 ## 12. Implementation packages
 
-### GIS-0 — module and camera foundation
+### GIS-0 — pure module and camera foundation
 
 - split projection, contours, fields, marks, labels, and scene construction out
   of the large `eew-viz::map` surface;
-- add source/style manifests and `MapCameraState`;
+- introduce the pure camera/display-transform boundary and `MapCameraState`;
 - preserve all current no-basemap goldens exactly;
-- add forward/inverse, fit, resize, and DPI tests;
-- correct stale active S-wave color text.
+- add forward/inverse, fit, resize, DPI, one-scale, alignment, antimeridian, and
+  unsupported-high-latitude tests;
+- add no map package, cache, network, tile decoder, CRS database, geocoder, or
+  new context dependency.
 
 ### GIS-1 — deterministic offline context
 
+- define source/style manifests and bounded admission;
 - generate a small Natural Earth-derived package and manifest;
 - draw context below science with attribution;
 - implement pan/zoom/fit/follow suspension and deterministic labels;
@@ -418,10 +433,10 @@ cancellation, or unavailable state.
 ### GIS-2 — monitored-site/privacy path
 
 - backend site registry and bounded protocol commands;
-- manual/map-click input;
+- transient manual/map-click input followed by explicit save;
 - site-state and site-impact unavailable/available products;
 - pins and site inspector;
-- persistence, deletion, reconnect, and diagnostic-redaction tests.
+- persistence, deletion, reconnect, uncertainty, and diagnostic-redaction tests.
 
 ### GIS-3 — detailed package spike
 
@@ -460,10 +475,11 @@ missing C2/C3 products.
 
 ### Location
 
-- manual input, map click, edit, delete, restart;
+- transient inspection differs from explicit site creation;
+- manual input, map click, save, edit, delete, and restart;
 - uncertainty and source retained;
 - backend/UI site identity agrees;
-- site impact names exact scientific revisions;
+- site impact names exact scientific revisions and location-uncertainty handling;
 - exact location absent from default diagnostics;
 - OS/geocoder requires explicit consent/configuration.
 
@@ -478,6 +494,7 @@ missing C2/C3 products.
 ## 14. Churn controls
 
 - do not add tile I/O, cache, CRS databases, and geocoding to `map.rs`;
+- do not add those I/O concerns to the pure camera/transform boundary;
 - split behavior-preserving responsibilities first;
 - one PR per package/failure domain, normally below about 2,500 changed non-
   generated source lines;
@@ -490,6 +507,7 @@ missing C2/C3 products.
 
 | Need | Candidate | Initial disposition |
 | --- | --- | --- |
+| Regional camera/display transform | Small in-tree pure implementation | Preferred GIS-0 boundary |
 | Geometry/geodesy/index | Rust `geo`/`rstar` | Evaluate through a narrow spike |
 | General CRS/datum transforms | PROJ | Defer until needed; review native packaging |
 | Immutable local vector tiles | PMTiles v3 | Preferred detailed-package spike |
@@ -515,6 +533,7 @@ missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Begin GIS-0 as a behavior-preserving review package. In parallel, define the
-monitored-site and site-impact contracts. Then build one tiny Natural Earth-
-derived context artifact and render it below the unchanged scientific scene.
+Begin GIS-0 as a pure, behavior-preserving map/camera package. In parallel,
+define monitored-site and site-impact contracts. Only after GIS-0 preserves all
+no-basemap behavior should GIS-1 admit and render a tiny Natural Earth-derived
+context artifact.
