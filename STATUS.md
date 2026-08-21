@@ -9,14 +9,15 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `607f7eb`.
+- Public `main`: `304cbad`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
   #45 open-and-draw wiring, #46 waveform surface, #47 the four remaining
   acceptance items, #48 layout and caption fixes plus a session generator,
-  #49 the implementation audit and its corrections.
-- Latest complete local gate: `cargo xtask ci` exit 0, **971/971 tests passed**.
+  #49 the implementation audit and its corrections, #51 the product ledger,
+  #52 the input-link product, #53 the local alert seam.
+- Latest complete local gate: `cargo xtask ci` exit 0, **1001/1001 tests passed**.
   Hosted CI has not executed for this lineage; that is account billing state,
   not test evidence, and is recorded as unobserved rather than as a pass.
 
@@ -85,8 +86,59 @@ external-reference card, because the reference it used should not have been
 fabricated. A tester sees that card only by opening a descriptor naming a real
 reviewed source.
 
-Next: Package 5 — live-ready UI states and the alert-delivery seam, which is
-fixture-tested state rather than live input.
+### Package 5 — live-ready UI states and the alert-delivery seam
+
+Delivered in three parts, all fixture-tested and none of it live input.
+
+**9.1 — the client accepts the whole product set.** The projection dropped what
+it could not draw: kinds with no typed view fell through a catch-all, and
+withdrawn products were skipped before they were looked at. From a reader's
+side those are one failure — a product that exists, is not on the screen, and
+has nothing said about it — and the first real detection would have arrived to
+silence. Every envelope is now recorded with its kind, revision, lifecycle,
+producer, payload schema, and status reason, and marked drawn or not. No payload
+is retained for a kind the console cannot interpret. Disagreement between two
+producers is shown, never resolved.
+
+**9.2 — the input link is a product.** The backend publishes feed health: link
+state, data age, product age, clock quality, latency decomposition, and channel
+census. What it says today is that nothing is attached — the bundled fixture
+reports `no live provider`, not `connected`. Every latency component is absent
+under a `not measured` basis, because telemetry latency is one of the values
+this project must never fabricate and a zero would read as "no latency". Ages
+are computed against the backend's clock, never the host's.
+
+**9.3 — the alert seam.** A local notification router consuming decision
+products. It owns presentation — notification, sound, volume, mute, snooze,
+acknowledgement — and nothing about whether an alert exists. Delivery is inert
+behind a gate the code checks, closed until L1 and the applicable C3 decision
+profile pass, and the panel states that before anything else. Sixteen fixture
+tests cover issue, update, downgrade, cancel, expire, duplicate and reordered
+delivery, stale feed during an active alert, backend and console restart,
+notification replacement, bounded audio, the non-audio equivalent, and
+persistent experimental-source labelling.
+
+Merged as #51, #52, #53. Local gate: `cargo xtask ci` exit 0, **1001 tests**.
+
+Two defects were again found by running the application rather than testing it.
+The feed-health product was applied only in `reset_stream`, which the
+constructor does not call, so a fresh daemon published no feed at all — caught
+because the pinned determinism hashes did not change when they should have. And
+a replay cursor starts before all of its material, so the newest sample is
+routinely ahead of the clock: the panel read `-125.4 s`, an age arithmetically
+right and semantically wrong.
+
+**Nothing in Package 5 produces a scientific product.** No live input is
+enabled, no protective action is activated, and the gate that would permit one
+is closed with no configuration that opens it. Product population remains gated
+by C1–C3; attaching a provider remains gated by B2 and the live scientific
+profile.
+
+Next: the campaign's five packages are complete. The remaining named work in the
+goal prompt is section 11's performance measurement — frame-time distribution,
+command round-trip, snapshot size and construction, delta throughput, viewport
+latency, memory per session, reconnect time, and CPU while paused — none of
+which has been measured.
 
 ## 1. Repository and claim state
 
