@@ -172,12 +172,14 @@ stream class. The older audit-only SeedLink INFO probe remains separate.
 
 ## Scientific processing
 
-All rows below are `not implemented`. Starting them before Iteration 0 exits
-would violate the canonical build order.
+All rows below are `not implemented` except SC-SP-01, which is `partial` for
+the record contracts, bounded state, and synthetic invariants its own
+destination note permits in parallel with DSP Gate A. Starting the rest before
+Iteration 0 exits would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | not_implemented | Iteration 4. Record contracts, bounded state, and synthetic invariants may be implemented in parallel; real-data tuning requires DSP Gate A and the primary development corpus. |
+| SC-SP-01 | Transparent classical causal detector | partial | The parallel-permitted part only. `crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` record contracts from planning 08 sections 3.1 and 3.2, and one interpretable method (recursive STA/LTA) with bounded state and the six properties section 5.1 requires: eligibility-gated noise update, exposed bands/thresholds/debounce/reset, retained first crossing, bounded state and per-sample work, determinism under equivalent chunking, and candidates that declare no event. Twenty-eight synthetic invariant and record tests; nothing reads a waveform. **The baseline is not selected.** Section 5.1 requires that choice to come from a narrow development-only comparison among interpretable methods, which needs DSP Gate A and the primary development corpus; ADR-0044 records that implementing one method is not selecting it, and the shipped thresholds carry `ThresholdBasis::Unselected` so no result computed with them can be reported as tuned. Onset refinement, the S-picking path, a second interpretable method for the comparison, and any real-data tuning remain unimplemented. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |

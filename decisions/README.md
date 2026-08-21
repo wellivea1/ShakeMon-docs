@@ -49,3 +49,4 @@ Accepted decisions:
 - [`0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md`](0041-coverage-watermark-replay-separates-scientific-completeness-from-recordization-latency.md)
 - [`0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md`](0042-a-session-change-is-a-new-stream-and-the-canonical-schema-is-enforced.md)
 - [`0043-local-console-transport-and-clock-drive.md`](0043-local-console-transport-and-clock-drive.md)
+- [`0044-a-detector-implementation-is-not-a-baseline-selection.md`](0044-a-detector-implementation-is-not-a-baseline-selection.md)

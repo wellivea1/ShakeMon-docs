@@ -9,7 +9,7 @@ operationally qualified.
 The B0/U0/H1 campaign runs from public `main`, not from PR #40. PR #40 is a
 separate scientific review surface and was not touched.
 
-- Public `main`: `6414c74`.
+- Public `main`: `ecbdfd5`.
 - Internal `main`: this commit.
 - Merged, in order: #41 protocol/store/journal/reducer, #42 headless backend and
   local IPC, #43 console cutover, #44 session boundary and viewport service,
@@ -18,7 +18,7 @@ separate scientific review surface and was not touched.
   #49 the implementation audit and its corrections, #51 the product ledger,
   #52 the input-link product, #53 the local alert seam, #54 the performance
   and boundedness measurement.
-- Latest complete local gate: `cargo xtask ci` exit 0, **1004/1004 tests passed**.
+- Latest complete local gate: `cargo xtask ci` exit 0, **1032/1032 tests passed**.
   Hosted CI has not executed for this lineage; that is account billing state,
   not test evidence, and is recorded as unobserved rather than as a pass.
 
@@ -164,11 +164,50 @@ under a live provider.
 
 Merged as #54. Local gate: `cargo xtask ci` exit 0, **1004 tests**.
 
-Next: every package and section the campaign prompt names is now delivered. The
-work that remains is not UI work — it is the science the UI is waiting for, and
-it stays gated where it was: C1–C3 for product population, B2 and the live
-scientific profile for a provider, L1 and C3 for alert delivery, and DSP Gate A
-for response-corrected representations.
+## 0b. Detection — first movement on scientific processing
+
+The UI campaign is closed. The next phase is the science it was waiting for,
+taken in the build plan's own dependency order rather than by preference.
+
+`Scientific processing` had been 0 of 19 implemented for the whole project.
+SC-SP-01 is now **partial**, for the part its own destination note permits in
+parallel with DSP Gate A: record contracts, bounded state, and synthetic
+invariants.
+
+`crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` contracts
+from planning 08 sections 3.1 and 3.2, and one interpretable method — recursive
+STA/LTA — with the six properties section 5.1 requires of a candidate detector.
+
+**The baseline is not selected**, and ADR-0044 exists so that gap does not close
+itself quietly. Section 5.1 requires the choice to come from a narrow
+development-only comparison among interpretable methods, which needs Gate A and
+a corpus that does not exist. The shipped thresholds carry
+`ThresholdBasis::Unselected`, no test measures detection performance, and a
+comparison needs a second implementation.
+
+Two rules live on the records rather than only in the producer, because a record
+outlives the run that made it: a candidate claiming an event or a warning
+capability does not validate, and an S pick asserting only a horizontal peak
+does not validate. `PhaseFamily::Indeterminate` is a complete answer rather than
+a failure, because section 3.2 requires the contract to allow one.
+
+Writing the invariants found an ordering bug: learning was decided before the
+phase transition, so the sample that opened a trigger taught the background it
+was about to be measured against.
+
+Merged as #55. Local gate: `cargo xtask ci` exit 0, **1032 tests**, 28 of them
+new and every signal in them synthetic. Nothing reads a waveform: lane C item 3
+forbids tuning on real development data before Gate A, and measuring against
+recorded ground motion would be tuning whether or not anything were adjusted.
+
+Next, without needing another decision: a second and third interpretable method
+so the comparison has something to compare, onset refinement, and the S-picking
+path section 5.1 describes. Not without one: any threshold moved on the basis of
+real data, or any detection count reported as a result.
+
+Everything else stays gated where it was: C1–C3 for product population, B2 and
+the live scientific profile for a provider, L1 and C3 for alert delivery, and
+DSP Gate A for response-corrected representations.
 
 ## 1. Repository and claim state
 
