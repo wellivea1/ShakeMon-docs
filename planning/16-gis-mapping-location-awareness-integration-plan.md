@@ -184,6 +184,45 @@ conformance evidence. It is not source-data validation, rendered-context,
 scientific, latency, warning-time, hosted, cross-platform, independent-review,
 or operational evidence.
 
+### 2.5 GIS-1 Natural Earth source-provenance evidence
+
+Public implementation commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd`,
+with final exact stacked PR #69 head
+`333db17aa96675fe943691bf3534ebd11090bb64`, completes the next bounded GIS-1
+slice without changing a completion-row state:
+
+- the official Natural Earth Vector `v5.1.2` release is pinned at immutable
+  commit `f1890d9f152c896d250a77557a5751a93d494776` with exact release and
+  retrieval timestamps;
+- the source inventory pins the upstream terms plus land, lakes, coastline,
+  administrative boundary lines, and populated-place GeoJSON: six artifacts,
+  825,432 bytes, exact per-file SHA-256/Git-blob identities, and framed snapshot
+  SHA-256 `5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee`;
+- public-domain disposition, voluntary `Made with Natural Earth.` citation,
+  political-boundary caveats, the land theme-version discrepancy, selected
+  attributes, coordinate encoding, layer order, and generator/format/style
+  identities are explicit and bound by the exact inventory JSON hash;
+- pure schema-1 admission has hard and caller limits, deny-unknown-field parsing,
+  exact source/build identity, and per-artifact/framed snapshot verification;
+- the offline CLI verifier performs no download or fallback, rejects path
+  escape/non-files/missing/wrong-size/wrong-hash inputs, caps each opened-file
+  read at the declaration plus one byte, and emits a path-free receipt;
+- one uninterrupted local `cargo xtask ci` passes 1,302/1,302 tests, the full
+  format/check/strict-Clippy/doctest/Rustdoc/dependency-policy/libmseed/lint
+  chain, and fuzz smoke schema 7 with eight targets, 115 reviewed files, and
+  27,021 cases. The source target contributes 11 synthetic files and 1,517
+  cases; it has no sanitizer campaign yet;
+- hosted run `32602083396` started zero steps in all twelve jobs because GitHub
+  reported failed account payments or an Actions spending limit. It supplies no
+  hosted or cross-platform evidence.
+
+The public repository contains source metadata, verifier code, and synthetic
+tests only; it contains no Natural Earth source payload or derived package. The
+curated dataset record and complete limitations are preserved in
+`evidence/reports/2026-08-22-natural-earth-source-provenance.md`. This remains
+class-5/6 engineering evidence, not rendered-context, scientific, latency,
+warning-time, independent-review, or operational evidence.
+
 ## 3. Required separation
 
 ### Scientific plane
@@ -565,6 +604,9 @@ cancellation, or unavailable state.
 - complete at `e573659`: define versioned source/style/package manifests,
   bounded caller/hard admission, explicit rights/provenance, safe bundled paths,
   and exact package-size/hash verification without file/network I/O or decoding;
+- complete at `bf5f9c5`: pin the exact Natural Earth `v5.1.2` source/rights/build
+  inventory and verify separately supplied source bytes through a bounded,
+  no-download offline command; no payload or derived package is tracked;
 - generate a small Natural Earth-derived package and manifest;
 - draw context below science with attribution;
 - implement pan/zoom/fit/follow suspension and deterministic labels;
@@ -665,6 +707,7 @@ invent missing C2/C3 products.
 - [PMTiles v3](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)
 - [OGC GeoPackage](https://www.ogc.org/standards/geopackage/)
 - [OGC API — Tiles](https://www.ogc.org/standards/ogcapi-tiles/)
+- [Natural Earth Vector v5.1.2](https://github.com/nvkelso/natural-earth-vector/releases/tag/v5.1.2)
 - [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
 - [OpenStreetMap license](https://www.openstreetmap.org/copyright)
 - [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
@@ -674,9 +717,10 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Verify and pin the authoritative Natural Earth release, exact component files,
-terms/citation, source hashes, and project generator/filter/style parameters.
-Then generate and admit the smallest deterministic local package under the
-completed manifest boundary, retaining the exact no-basemap fallback. In
+Generate the smallest deterministic local package from the exact verified
+Natural Earth inputs under the completed source and manifest boundaries. Prove
+byte determinism, retained boundary/place semantics, and declared feature,
+point, label, and resource counts before admitting the output; retain the exact
+no-basemap fallback and do not add renderer work to the generator milestone. In
 parallel, monitored-site and site-impact contracts may proceed without
 inventing missing products.
