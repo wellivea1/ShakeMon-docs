@@ -1,7 +1,7 @@
 # EXP-0005 — Coverage-watermark scientific replay and natural-record eligibility
 
-- Status: registered — no implementation, private successor output, or ObsPy
-  output inspected
+- Status: running — two invalid Stage-1 harness attempts retained; version-2
+  successor registered but not executed; no ObsPy or Stage-2 output inspected
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0034,
@@ -268,11 +268,38 @@ Git, or latency/operational relabeling.
 
 ## Results
 
-Pending. No ADR-0041 implementation, coverage-watermark private output, ObsPy
-output, or new natural-waveform result was inspected before this registration.
+The pre-registration statement remains historical: no implementation or private
+successor output was inspected before this record was frozen.
+
+Two later Stage-1 attempts are retained in
+`../reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`:
+
+1. public `7981750` failed atomically before output because the wrapper did not
+   use the canonical empty-location label;
+2. public `c99f2e9` wrote all four bounded value-free files, but is invalid
+   because it inferred the declared grid phase from the first record and used a
+   global EOF that changed the shorter station's denominator in the combined
+   slice.
+
+Neither attempt supplies a Stage-1 sample-floor verdict. The reported zero
+candidate-valid counts are invalid-harness artifacts and cannot be called pass,
+fail, or insufficient evidence. No waveform value, StationXML body, local path,
+ObsPy output, or Stage-2 metric was inspected.
+
+Before any successor output, public `9efeed1` freezes result schema `/2`, runner
+identity `/2`, replay summary `/4`, an explicit 8,393,000 ns station-local phase
+for each exact registered station, station-local EOF, and a separate partial-EOF
+denominator. The phase is anchored to accepted ADR-0034/ADR-0039 evidence rather
+than selected from EXP-0005 performance. Corpus, expected stream identities,
+frontier/window rules, 250 ms baseline, limits, floor, edge/reference convention,
+metrics, slices, and claim boundary are unchanged.
 
 ## Decision
 
-Pending. Do not change the expected streams, frontier/window/release rules,
-250 ms baseline, finite limits, sample floor, edge/reference convention,
-metrics, slices, or promote/continue/kill criteria after execution.
+Pending. Both recorded attempts are invalid harness and remain outside the
+promotion denominator. Execute the four version-2 Stage-1 slices once into new
+no-clobber files only after the attempt ledger is committed and published. Do
+not change the expected streams, frontier/window/release rules, 250 ms baseline,
+finite limits, sample floor, edge/reference convention, metrics, slices, or
+promote/continue/kill criteria. Do not run Stage 2 unless both corrected station
+summaries meet the frozen floor.

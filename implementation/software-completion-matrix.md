@@ -460,6 +460,38 @@ warning-time, or operational qualification.
   and repository lints. Hosted and independent evidence remains absent under
   ADR-0045.
 
+### Current-lineage supplement — EXP-0005 invalid attempts and version-2 successor
+
+Public commit `9efeed1ab640112e382328aee6d02cfe7911691e`, published in
+stacked PR #62, and
+`evidence/reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`
+add the following evidence **without changing any row state**:
+
+- public `7981750` failed atomically before private result serialization on a
+  value-free empty-location label mismatch;
+- public `c99f2e9` produced four bounded value-free files, but they are retained
+  as invalid harness because first-record phase inference contradicted the
+  explicit expected-grid boundary and global EOF changed the shorter station's
+  combined denominator;
+- the invalid candidate counts are not a C1 or sample-floor verdict, and no
+  Stage 2, ObsPy, waveform value, protected slice, or detector threshold was
+  inspected;
+- public `9efeed1` advances the runner and result identities, requires an
+  explicit station-local phase, closes EOF at each group's own last registered
+  availability, counts partial EOF frames without exposing them as science, and
+  adds isolated/combined partial-window station-isolation proofs;
+- the successor phase/configuration and unchanged EXP-0005 criteria are frozen
+  in the attempt ledger before successor execution;
+- exact public `9efeed1` passed one uninterrupted local `cargo xtask ci` run on
+  Windows/Rust 1.97.0: 1,231/1,231 nextest tests, zero skipped, formatting,
+  workspace/fuzz checks, strict Clippy, doctests, rustdoc, the 22-case EarthScope
+  verifier, both dependency-policy graphs, 23,417 deterministic fuzz-smoke
+  cases, and repository lints.
+
+This remains class-4 eligibility work plus class-5/6 engineering evidence. It
+does not satisfy SC-QG-01's hosted/independent evidence, C1, any detector/picker
+scientific target, latency, warning time, or operational qualification.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -473,8 +505,9 @@ automation.
 
 The critical path is no longer additional synthetic health categories. It is:
 
-1. run the four authorized value-free Stage-1 summaries on the now-integrated
-   schema-2 product path and issue honest per-stream C1 verdicts;
+1. run the four authorized version-2 value-free Stage-1 summaries on the
+   now-integrated schema-2 product path, then issue honest per-stream C1
+   dispositions only if the frozen floor authorizes comparison;
 2. render already-published historical detection/pick products without
    inventing event identity or selected thresholds;
 3. run the registered continuous development comparison only after C1;

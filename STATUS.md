@@ -16,7 +16,7 @@ Protective automation:      absent
 ```text
 Public repository:   wellivea1/seismic-code
 Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
-Public milestone:    5f51e80580b43e854b653a27ae7ac3c12a6ae1ab (PR #61)
+Public milestone:    9efeed1ab640112e382328aee6d02cfe7911691e (PR #62)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
@@ -24,15 +24,15 @@ The public milestone head was reproduced locally in this environment:
 
 ```text
 cargo xtask ci
-1,228 tests, zero skipped
+1,231 tests, zero skipped
 23,417 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-This is one maintainer environment, not independent review. Public PRs #60 and
-#61 remain open, mergeable, and unreviewed. Hosted GitHub Actions still
+This is one maintainer environment, not independent review. Public PRs #60,
+#61, and #62 remain open and unreviewed. Hosted GitHub Actions still
 terminates every job before steps execute because of the account
 billing/spending state. ADR-0045 records the temporary maintainer policy and the
 evidence still unobserved: hosted Linux/macOS/additional-Windows execution,
@@ -40,9 +40,9 @@ hosted sanitizers, coverage, and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 gate boundary
-Bounded milestone:     EXP-0005 registered private Stage-1 summaries
-Engineering gate:      pass at 5f51e80580b43e854b653a27ae7ac3c12a6ae1ab
-Scientific gate C1:    open — no private Stage-1 result yet
+Bounded milestone:     EXP-0005 invalid attempts retained; successor registered
+Engineering gate:      pass at 9efeed1ab640112e382328aee6d02cfe7911691e
+Scientific gate C1:    open — no valid private Stage-1 result yet
 ```
 
 ## 2. Product-reachable application
@@ -122,7 +122,7 @@ CI.PASC: 22 available frames of 1,217 emitted
 Those counts describe archive recordization under the frozen deadline. They do
 not describe the new runner and are not live SeedLink latency evidence.
 
-### 3.2 ADR-0041 private evidence has not run
+### 3.2 ADR-0041 private evidence has no valid verdict
 
 The synthetic properties and product-path proofs are implemented and green,
 including no-early-release, packetization/input/station permutation, gaps,
@@ -130,9 +130,20 @@ overlaps, missing streams, EOF, bounds, station isolation, shared-downstream
 equivalence, exact-epoch barriers, descriptor permutation, optional raw-only
 streams, role/metadata geometry refusal, and the incomplete-window barrier.
 
-The registered private Stage-1 summaries have not been executed. C1/DSP Gate A
-remains open. ObsPy/evalresp remains prohibited unless both registered stations
-meet the frozen minimum of 30,000 matched valid 50 Hz samples.
+Two Stage-1 attempts ran and are retained in
+`evidence/reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`.
+Attempt 1 failed atomically before output on a value-free empty-location label
+mismatch. Attempt 2 wrote all four bounded value-free files but is invalid: its
+wrapper inferred the declared phase from the first record, and global EOF made
+the shorter station's denominator depend on the longer station. Its candidate
+counts are not a scientific verdict.
+
+Public `9efeed1` makes phase explicit, closes EOF station-locally, counts partial
+EOF frames without exposing them as science, advances the affected identities,
+and passes the complete local gate. The corrected four-run successor is frozen
+but unexecuted. C1/DSP Gate A remains open. ObsPy/evalresp remains prohibited
+unless both corrected registered stations meet the frozen minimum of 30,000
+matched valid 50 Hz samples.
 
 ### 3.3 Real detector selection remains prohibited
 
@@ -174,8 +185,9 @@ lane.
 A1 descriptor registry                         complete at 5f51e805
 → A2 backend ADR-0041 product path             complete at 5f51e805
 → A3 frozen product-path property proofs       complete at 5f51e805
-→ A4 complete local gate                       pass at 5f51e805
-→ A5 execute only registered value-free Stage-1 summaries
+→ A4 complete corrected local gate             pass at 9efeed1
+→ A5 invalid Stage-1 attempts                  retained before successor run
+→ A6 execute only registered version-2 Stage-1 summaries
 → run per-stream independent comparison if the exposure floor is met
 → issue C1 verdicts
 ```
@@ -256,6 +268,8 @@ Historical playback remains the first UI mode, not the terminal architecture.
 ## 8. Current risks
 
 - ADR-0041 may still fail the frozen exposure floor.
+- The corrected explicit phase may still expose legitimate barriers or
+  insufficient coverage; invalid attempts cannot be reused as a verdict.
 - A private descriptor or stream may fail the new exact registry/epoch/geometry
   contract; that is an explicit exclusion or insufficient-evidence result, not
   permission to weaken the contract.
@@ -285,10 +299,11 @@ Standing-lane status at this milestone:
   records are committed; private waveform values and local paths remain outside
   Git.
 
-Exact next bounded action: execute only the four frozen EXP-0005 Stage-1
-summaries against the registered private inputs at public hash
-`5f51e80580b43e854b653a27ae7ac3c12a6ae1ab`, retain raw private outputs outside
-Git, and record only the authorized value-free summaries.
+Exact next bounded action: after publishing the attempt ledger, execute only the
+four frozen EXP-0005 version-2 Stage-1 summaries against the registered private
+inputs at public hash `9efeed1ab640112e382328aee6d02cfe7911691e`, with the
+predeclared 8,393,000 ns station-local phase, retain raw private outputs outside
+Git in new no-clobber files, and record only authorized value-free summaries.
 
 After that bounded action:
 

@@ -134,8 +134,9 @@ Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
 
 Current application gaps include:
 
-- registered private Stage-1 ADR-0041 summaries and C1 comparison are not
-  complete; the product path is ready but supplies no private verdict by itself;
+- two private Stage-1 ADR-0041 attempts are retained as invalid harness; the
+  corrected version-2 summaries and C1 comparison are not complete, and the
+  product path supplies no private verdict by itself;
 - the console receives detection/pick products but does not render them;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
@@ -147,7 +148,7 @@ Current application gaps include:
 ### Scientific lane
 
 ```text
-registered Stage-1 summaries
+registered version-2 Stage-1 summaries
 → C1 per-stream DSP comparison
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

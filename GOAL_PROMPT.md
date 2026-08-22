@@ -75,16 +75,16 @@ Do not rebuild work already delivered:
   epochs, causal creation times, and value-free run summaries;
 - live-feed and local-notification presentation seams, still inert.
 
-Public milestone `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` passed one
-uninterrupted local `cargo xtask ci` run: 1,228 tests with zero skipped, 23,417
+Public milestone `9efeed1ab640112e382328aee6d02cfe7911691e` passed one
+uninterrupted local `cargo xtask ci` run: 1,231 tests with zero skipped, 23,417
 offline fuzz-smoke cases, both dependency-policy graphs, the 22-case libmseed
 verifier, rustdoc, and repository lints on Windows/Rust 1.97.0. Hosted and
 independent evidence remains unobserved under ADR-0045.
 
 ## 3. Current gaps
 
-1. ADR-0041 private Stage-1 summaries and the per-stream C1 comparison have not
-   run.
+1. Two ADR-0041 Stage-1 attempts are retained as invalid harness; the corrected
+   version-2 four-run successor and per-stream C1 comparison have not run.
 2. Thresholds remain `Unselected`; real-data detector comparison, tuning, and
    baseline selection remain prohibited before C1.
 3. Detection and pick products reach the client but have no dedicated console
@@ -104,10 +104,11 @@ Run four lanes without contaminating evidence:
 A1. complete — session descriptor declares expected stream/component roles
 A2. complete — backend historical scientific path uses ADR-0041
 A3. complete — frozen product-path properties are re-proved
-A4. pass — complete local gate at 5f51e805
-A5. current — execute only registered value-free Stage-1 private summaries
-A6. run independent per-stream comparison only if both stations meet the floor
-A7. issue C1 verdicts
+A4. pass — complete corrected local gate at 9efeed1
+A5. complete — retain invalid Stage-1 attempts before successor execution
+A6. current — execute only registered version-2 value-free Stage-1 summaries
+A7. run independent per-stream comparison only if both stations meet the floor
+A8. issue C1 verdicts
 ```
 
 ### Lane B — render products that already exist
@@ -160,7 +161,9 @@ geometry disagreement disables science while preserving raw playback.
 
 Schema 1 remains readable for H1 raw playback but cannot authorize science.
 Compatibility, deterministic registry hashing, descriptor/file permutation,
-optional-stream, and private-path-redaction tests are present at `5f51e805`.
+optional-stream, and private-path-redaction tests are present at `5f51e805`;
+explicit-phase, station-local EOF, and partial-EOF denominator proofs are green
+at `9efeed1`.
 
 ### 5.2 Backend integration
 
@@ -184,8 +187,10 @@ waveforms, but it publishes no scientific detections and states why.
 
 ### 5.3 Frozen execution boundary
 
-The complete local gate passed at `5f51e805`. Execute only the four registered
-Stage-1 private summaries from EXP-0005 next.
+The corrected complete local gate passed at `9efeed1`. Two invalid attempts are
+retained in the EXP-0005 ledger and supply no floor verdict. Execute only the
+four registered version-2 Stage-1 private summaries next, with the predeclared
+8,393,000 ns station-local phase and new no-clobber outputs.
 
 Run ObsPy/evalresp only if both registered stations meet:
 
