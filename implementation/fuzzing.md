@@ -222,10 +222,40 @@ GitHub Actions runs a five-target Linux matrix with the pinned commands and
 uploads target-specific failure artifacts. The remote matrix has not been
 observed, so this repository does not claim that Linux sanitizer gate passed.
 
+### GIS context admission and package decoder
+
+Later GIS-1 milestones extend the deterministic smoke boundary without silently
+claiming sanitizer coverage. `context_manifest`, `context_source_inventory`,
+and `context_package` call the production admission/verification/decoder APIs.
+The package target rehashes arbitrary bytes into a bounded synthetic manifest
+so the decoder can see untrusted input only through the same exact-byte gate as
+production. Compact reviewed directives expand to the exact bundled package or
+registered count, index, coordinate, ring, tuple, field, and schema corruptions;
+the corpus does not duplicate upstream GeoJSON.
+
+Fuzz smoke schema 8 now reports:
+
+| Target | Reviewed files | Encoded bytes | Cases | Corpus SHA-256 |
+|---|---:|---:|---:|---|
+| `context_manifest` | 9 | 12,011 | 2,087 | `8f68127f72d68f8e1cc88720602d13065e378033594246e87df6f8508a639f6c` |
+| `context_source_inventory` | 11 | 2,276 | 1,517 | `2a6de54bf5e5eab72f3a52a487e70af0adda4e0f0e6f25eb7f22b2646d8d7ea7` |
+| `context_package` | 10 | 117 | 1,086 | `c06afc7b7d98c046e76e8a923dd12e76ede4d0b8b331b03237572564e40b5eda` |
+
+Across all nine targets the exact aggregate is 125 files, 47,940 encoded bytes,
+28,107 cases, and corpus-set SHA-256
+`f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8`.
+The report marks `external_context_data: true` because the package target uses
+the bundled Natural Earth-derived artifact. It also marks
+`sanitizer_instrumented: false`; none of these three context targets has a
+registered sanitizer campaign yet. Hosted run `32605352758` executed zero
+steps because of the GitHub billing/spending-limit failure and adds no remote
+evidence.
+
 ## Remaining SEC-001 scope
 
-All five current reader sub-scopes have local deterministic and sanitizer
-evidence, but global SEC-001 remains open. Before externally
+The original five reader sub-scopes have local deterministic and sanitizer
+evidence. The StationXML and three GIS context targets have finite deterministic
+smoke only, and global SEC-001 remains open. Before externally
 supplied capture or a production adapter is accepted, it still requires:
 
 1. observed pinned Linux sanitizer campaigns and supported-platform parser

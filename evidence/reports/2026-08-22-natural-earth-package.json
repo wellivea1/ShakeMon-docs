@@ -1,0 +1,250 @@
+{
+  "schema_version": "eew.gis-context-package-evidence/1",
+  "report_id": "gis1-natural-earth-context-package-v1",
+  "generated_at_utc": "2026-08-22T23:33:00Z",
+  "evidence_class": [
+    "5_registered_synthetic_and_fault_injection",
+    "6_component_conformance_and_analytical"
+  ],
+  "verdict": {
+    "gate_class": "E",
+    "status": "pass",
+    "scope": "deterministic offline generation, exact-byte admission, bounded schema-1 decoding, retained context semantics, and publication-boundary review",
+    "completion_row_state_changed": false
+  },
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "implementation_commit": "07f92e696b547306aa4ece1c1d9045c31406429e",
+    "implementation_tree": "14c78d1edc594c8874685bc3253e08b90ddbab93",
+    "implementation_pr": 70,
+    "implementation_merge_commit": "1e0b8ee61b47fe62fea6e917a6f1e30cea5ec9eb",
+    "final_tested_commit": "9a552bc1858e2b05c755bfb1377817f5dabc7b2d",
+    "final_tested_tree": "64cefca47e1d2a608abb147d5942e30ea8855819",
+    "provenance_correction_pr": 71,
+    "public_main": "a1af0cff4b8a1f2c4646503ed524d1bae8164e2a"
+  },
+  "source": {
+    "inventory_id": "natural-earth-110m-v5.1.2",
+    "upstream_release": "v5.1.2",
+    "upstream_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+    "inventory_sha256": "85fbf5ab8e96ddb2f49c9acce1dad8d35b7c9b1a59a52709ae22ce8042b67cf0",
+    "framed_source_snapshot_sha256": "5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee",
+    "verified_artifacts": 6,
+    "verified_source_bytes": 825432,
+    "license_expression": "LicenseRef-Natural-Earth-Public-Domain",
+    "citation": "Made with Natural Earth.",
+    "upstream_payload_tracked": false
+  },
+  "build_inputs": {
+    "recipe": {
+      "path": "assets/map-context/natural-earth-v5.1.2/build-recipe-v1.json",
+      "bytes": 4469,
+      "sha256": "82ae8a25b5dcbbbbda5bb6b73e16378fc1c81ec68e9a7bc83fcbe0931862c6c5"
+    },
+    "style": {
+      "path": "assets/map-context/natural-earth-v5.1.2/style-v1.json",
+      "bytes": 2511,
+      "sha256": "d4abec7a09b4772b4eac7b683b19efe296415eed3e4c6c06b0230b606f28baab"
+    },
+    "generator_id": "eew.context.natural-earth-110m",
+    "generator_version": 1,
+    "coordinate_encoding": "signed_microdegrees",
+    "coordinate_scale_per_degree": 1000000,
+    "quantization": "nearest_integer_halves_away_from_zero",
+    "network_access": false,
+    "fallback_source": false,
+    "in_memory_rebuilds_compared": 2,
+    "exact_bytes_equal": true
+  },
+  "outputs": {
+    "manifest": {
+      "path": "assets/map-context/natural-earth-v5.1.2/manifest-v1.json",
+      "schema_version": "eew.map-context.manifest/1",
+      "bytes": 5067,
+      "sha256": "726bbfd54c0d94b637ed8050ad4db024a9b8ac901dc5ddf679290190949d7ba2"
+    },
+    "package": {
+      "path": "assets/map-context/natural-earth-v5.1.2/context-v1.json",
+      "schema_version": "eew.context.quantized-json/1",
+      "bytes": 417285,
+      "sha256": "245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7",
+      "compression": "none",
+      "network_access": false
+    },
+    "counts": {
+      "features": 859,
+      "points": 14087,
+      "label_candidates": 243
+    },
+    "bounds_microdegrees": {
+      "west_longitude": -180000000,
+      "south_latitude": -90000000,
+      "east_longitude": 180000000,
+      "north_latitude": 83645130
+    },
+    "layers": [
+      {
+        "id": "land",
+        "kind": "land",
+        "features": 127,
+        "points": 5143,
+        "label_candidates": 0
+      },
+      {
+        "id": "lakes",
+        "kind": "water",
+        "features": 24,
+        "points": 465,
+        "label_candidates": 0
+      },
+      {
+        "id": "coastline",
+        "kind": "coastline",
+        "features": 134,
+        "points": 5128,
+        "label_candidates": 0
+      },
+      {
+        "id": "admin-boundaries",
+        "kind": "administrative_boundary",
+        "features": 331,
+        "points": 3108,
+        "label_candidates": 0
+      },
+      {
+        "id": "places",
+        "kind": "place",
+        "features": 243,
+        "points": 243,
+        "label_candidates": 243
+      }
+    ],
+    "resource_limits_equal_exact_output": {
+      "package_bytes": 417285,
+      "decompressed_bytes": 417285,
+      "features": 859,
+      "points": 14087,
+      "label_candidates": 243,
+      "storage_bytes": 417285,
+      "network_requests": 0,
+      "network_bytes": 0
+    }
+  },
+  "retained_semantics": {
+    "administrative_boundary_class_counts": {
+      "International boundary (verify)": 300,
+      "Claim boundary": 1,
+      "Disputed (please verify)": 17,
+      "Indefinite (please verify)": 5,
+      "Indeterminant frontier": 1,
+      "Line of control (please verify)": 7
+    },
+    "unknown_boundary_class_policy": "refuse",
+    "place_label_candidate_rule": "nonempty_name",
+    "labels_yield_to_scientific_and_site_marks": true,
+    "official_boundary_endorsement": false
+  },
+  "decoder_and_failure_evidence": {
+    "format_specific_preparse_limit_bytes": 16777216,
+    "style_verification_limit_bytes": 65536,
+    "file_io_in_library": false,
+    "network_io_in_library": false,
+    "rejections": [
+      "future_or_unknown_schema_fields",
+      "style_substitution",
+      "package_size_or_hash_mismatch",
+      "manifest_style_source_or_build_identity_drift",
+      "feature_count_point_count_or_label_count_drift",
+      "noncontiguous_source_feature_index",
+      "attribute_set_drift_or_unsupported_attribute_value",
+      "unsupported_layer_geometry_pair",
+      "third_coordinate",
+      "coordinate_outside_epsg4326",
+      "empty_or_degenerate_line",
+      "open_or_degenerate_polygon_ring",
+      "decoded_extent_mismatch",
+      "declared_or_hard_resource_overrun",
+      "source_path_escape_missing_file_wrong_size_wrong_hash_or_wrong_snapshot",
+      "existing_generator_output"
+    ],
+    "silent_fetch_or_fallback": false,
+    "renderer_added": false,
+    "no_basemap_path_modified": false
+  },
+  "local_gate": {
+    "command": "cargo xtask ci",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust": "1.97.0",
+    "commit": "9a552bc1858e2b05c755bfb1377817f5dabc7b2d",
+    "tree": "64cefca47e1d2a608abb147d5942e30ea8855819",
+    "status": "pass",
+    "nextest": {
+      "passed": 1311,
+      "failed": 0,
+      "skipped": 0
+    },
+    "fuzz_smoke": {
+      "schema_version": "eew.fuzz-smoke/8",
+      "targets": 9,
+      "reviewed_files": 125,
+      "encoded_bytes": 47940,
+      "cases": 28107,
+      "corpus_set_sha256": "f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8",
+      "context_package_cases": 1086,
+      "context_package_corpus_sha256": "c06afc7b7d98c046e76e8a923dd12e76ede4d0b8b331b03237572564e40b5eda",
+      "sanitizer_instrumented": false,
+      "external_context_data": true
+    },
+    "other_passed": [
+      "workspace_and_fuzz_format",
+      "workspace_and_fuzz_check",
+      "workspace_and_fuzz_clippy_deny_warnings",
+      "doctests",
+      "rustdoc_deny_warnings",
+      "root_and_fuzz_dependency_policy",
+      "earthscope_libmseed_22_case_differential",
+      "exact_bundled_context_verification",
+      "typos",
+      "actionlint",
+      "taplo"
+    ]
+  },
+  "hosted_runs": [
+    {
+      "run_id": 32604826740,
+      "pr": 70,
+      "head": "07f92e696b547306aa4ece1c1d9045c31406429e",
+      "jobs": 12,
+      "steps_executed": 0,
+      "status": "infrastructure_failure",
+      "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+    },
+    {
+      "run_id": 32605352758,
+      "pr": 71,
+      "head": "9a552bc1858e2b05c755bfb1377817f5dabc7b2d",
+      "jobs": 12,
+      "steps_executed": 0,
+      "status": "infrastructure_failure",
+      "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+    }
+  ],
+  "publication_review": {
+    "policy_path": "internal/policies/PUBLISHING.md",
+    "derived_package_admitted_to_public_boundary": true,
+    "upstream_geojson_admitted": false,
+    "root_notice_updated": true,
+    "complete_release_sbom_or_legal_approval": false
+  },
+  "claims_not_made": [
+    "cartographic_accuracy",
+    "official_or_settled_boundary_authority",
+    "scientific_accuracy",
+    "warning_time_or_latency_improvement",
+    "renderer_or_physical_display_acceptance",
+    "supported_platform equivalence",
+    "independent_review",
+    "operational_qualification"
+  ],
+  "next_bounded_action": "Decode the already admitted package through a client-owned, cancellable local loader and render land, water, coastlines, boundary-class patterns, and deterministic bounded place labels below all scientific layers with persistent attribution; add context-on/off exact goldens and retain byte-exact no-basemap fallback before physical review."
+}

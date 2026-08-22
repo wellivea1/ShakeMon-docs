@@ -69,9 +69,10 @@ Remaining integration gaps:
   but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
-- the map still has no admitted external GIS package, context decoder/rendering,
-  general CRS/spatial-index layer, monitored-site registry, or site-impact
-  product.
+- the map now has one exact admitted Natural Earth-derived package and a strict
+  bounded decoder, but still has no client loader/rendered context, persistent
+  attribution display, general CRS/spatial-index layer, monitored-site registry,
+  or site-impact product.
 
 ## 3. Target runtime
 
@@ -344,9 +345,12 @@ The renderer creates none of these values.
 - complete at public `bf5f9c5`: pin Natural Earth Vector `v5.1.2` at immutable
   commit `f1890d9f152c896d250a77557a5751a93d494776`, exact inventory and six-file
   snapshot hashes, public-domain terms/citation, retained attributes, build
-  profile, resource ceilings, and a bounded no-download offline verifier; no
-  upstream payload or derived package is committed;
-- build one small Natural Earth-derived package and manifest;
+  profile, resource ceilings, and a bounded no-download offline verifier; at
+  that source-provenance cursor no upstream payload or derived package was
+  committed;
+- complete at public `07f92e6`, with the final claim correction at `9a552bc`:
+  build, admit, and strictly decode one exact Natural Earth-derived package and
+  manifest under exact resource ceilings without runtime file/network I/O;
 - render land/water/boundaries/place labels below science;
 - display attribution and source/style identity;
 - keep context optional/offline;
