@@ -179,7 +179,7 @@ Iteration 0 exits would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | partial | The parallel-permitted part only. `crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` record contracts from planning 08 sections 3.1 and 3.2, and one interpretable method (recursive STA/LTA) with bounded state and the six properties section 5.1 requires: eligibility-gated noise update, exposed bands/thresholds/debounce/reset, retained first crossing, bounded state and per-sample work, determinism under equivalent chunking, and candidates that declare no event. Twenty-eight synthetic invariant and record tests; nothing reads a waveform. **The baseline is not selected.** Section 5.1 requires that choice to come from a narrow development-only comparison among interpretable methods, which needs DSP Gate A and the primary development corpus; ADR-0044 records that implementing one method is not selecting it, and the shipped thresholds carry `ThresholdBasis::Unselected` so no result computed with them can be reported as tuned. A second interpretable method, `baer-kradolfer-recursive`, is implemented behind the same `CandidateDetector` trait, so the shared invariant suite runs every behavioural property against both and a third method inherits the checks by implementing the trait. It differs from the first in both halves of the problem: the characteristic function combines the signal with its derivative rather than comparing recent with background energy, and the threshold is standardized against the stream's own running noise statistics rather than being a fixed ratio. It deviates from the published algorithm by using recursive statistics instead of a preset-length variance buffer, which is why its detector name is `baer-kradolfer-recursive` and why its results are not comparable with published Baer-Kradolfer results. Onset refinement is implemented as bounded AIC (Maeda) over a fixed-size window, with post-onset samples reported as observation wait per section 5.1, and with refusals as first-class outcomes because the criterion has a minimum on stationary noise too. The S path combines all four kinds of evidence section 5.1 names -- amplitude evolution, three-component polarization, onset refinement, and an explicit rejection path -- and requires two independent statements to agree before declaring S: the motion points horizontally *and* the horizontals grew preferentially. Planar horizontal motion has an analytic rectilinearity of exactly one half, so the rectilinearity threshold is validated to exceed one half; that is what makes "a horizontal-energy peak alone is insufficient" a checked rule rather than an intention. An arrival the evidence does not name returns `Indeterminate`, which section 3.2 requires the contract to allow. Real-data tuning remains unimplemented, and **the comparison itself has not been run**: no test asserts that either method is better, earlier, or more sensitive than the other. A P path mirrors the S path with the answers inverted where the physics inverts -- linear motion pointing steeply rather than horizontally, growing on every component rather than preferentially on the horizontals -- plus one requirement the S path has no analogue for: a P is the first arrival since the last reset, and a later arrival is declined because this evidence cannot separate a second event from a converted or later phase. First-motion polarity is reported only when the first motion stands clear of the background, and `Undetermined` says the method looked and could not tell. A sweep over the whole horizontality and growth-ratio plane asserts that **no arrival is ever declared both P and S**, which neither path's own tests can see, with a companion test reaching both declarations so the sweep cannot pass vacuously. `crates/eew-station` connects `DetectorInputFrame` to the detector at a layer permitted to depend on both, so `eew-detect` does not acquire the waveform stack as a dependency; the end-to-end test runs real miniSEED bytes through admission, assembly, health, correction, resampling, orientation, coherence, the detector, refinement and the P path, and checks that source, epoch, unit, the rate the detector actually ran at, reset lineage and the decomposed latency all cross the seam with their meaning intact. Real-data tuning remains unimplemented and no result from any of it is a scientific claim. |
+| SC-SP-01 | Transparent classical causal detector | partial | `eew-detect` defines bounded `DetectionCandidate` and `PhasePick` contracts, recursive STA/LTA and explicitly named `baer-kradolfer-recursive` candidate methods under one invariant suite, bounded AIC onset refinement, and distinct P/S assessment paths. Every shipped threshold carries `ThresholdBasis::Unselected`; no test or report selects a method or claims accuracy, sensitivity, or warning time. `eew-station` connects production `DetectorInputFrame` values to the narrow detector layer while retaining source, metadata epoch, units, sample grid, eligibility, clipping/saturation, reset lineage, stage identities, observation wait, and measured adapter compute time. Synthetic miniSEED integration proves packetization invariance, station isolation, mutually exclusive P/S declarations, stable product identity, candidate-to-pick lineage, and publication as `DetectionObservation` and `PhasePick` envelopes through the authoritative backend ledger. No natural-waveform comparison, real-data tuning, calibrated threshold, protected evaluation, baseline selection, association, or event claim exists. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
@@ -213,7 +213,7 @@ Iteration 0 exits would violate the canonical build order.
 | SC-DP-03 | Signing, replay protection, reconnect, and state recovery | not_implemented | Iterations 11 and 13; keys/operator externally blocked for activation. |
 | SC-DP-04 | Appropriate external adapters without dictating internal model | not_implemented | Iteration 11, consumer-driven. |
 | SC-DP-05 | Distribution latency separate from scientific latency | not_implemented | Iteration 11. |
-| SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is a background process, but no alert engine or UI exists. |
+| SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is an authoritative background process and `eew-console` is a separate native client projection with tested disconnect/reconnect and stale-state behavior. The notification presentation seam is closed by default and no scientific alert engine, operating-system delivery service, restart-persistent decision router, or qualified UI-independent alert path exists. |
 | SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | not_implemented | Iteration 12 with privacy controls. |
 | SC-UI-03 | Distinguish product/source types and expose P/S arrivals | not_implemented | Iteration 12. |
 | SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
@@ -363,10 +363,11 @@ engineering evidence under planning document 13.
 
 ### Current-lineage supplement — correctness prerequisites and the detector seam
 
-Public head `3c283303`, commits `36977c9`, `7965091`, `189b5bb`, `e4e1373`
-and `3c28330`. These implement packages 0A and 0B of the post-merge cursor and
-the detector-frame adapter, and add the following evidence. Only SC-SP-01's
-narrative changes; **no row changes state**.
+Public head `21b89319`, commits `36977c9`, `7965091`, `189b5bb`, `e4e1373`,
+`3c28330`, `912eb41`, `a86d621`, `3f283a6`, and `21b8931`. These implement
+packages 0A and 0B, the detector-frame adapter, distinct P/S routing, complete
+adapter lineage, detection/pick envelopes, and verified-session backend
+publication. Only SC-SP-01's narrative changes; **no row changes state**.
 
 - **SC-RA-05, SC-WN-01 (package 0A):** a component slice is now a reference to
   an immutable record rather than a copy of one. ADR-0034 always described it
@@ -399,29 +400,43 @@ narrative changes; **no row changes state**.
   coherence keys by group. Orientation is deliberately excluded because it is
   stateless. The composed test was written first and two of its five cases
   failed on the existing code.
-- **SC-SP-01:** the P path and the `eew-station` adapter, as recorded in the row
-  itself. The adapter is where `eew-core` and `eew-detect` meet; neither crate
-  gains a dependency on the other.
-- **SC-QG-01:** exact clean head `3c283303` passes every configured local gate
-  with 1,206/1,206 nextest tests, zero skipped, both dependency-policy graphs,
-  and 23,417 fuzz-smoke executions. Hosted CI has still not executed; ADR-0045's
-  claim limits apply unchanged.
+- **SC-SP-01:** `eew-station` is where `eew-core` and `eew-detect` meet; neither
+  crate gains a dependency on the other. The P path owns first-arrival and
+  polarity semantics, the S path is reached only when the P path declines a
+  later arrival for the registered reason, and a full-plane property proves no
+  arrival can satisfy both paths. Clipping/saturation, stage identities,
+  adapter compute time, packetization invariance, and station isolation cross
+  the seam. Detection and pick records become protocol envelopes with stable
+  identity and lineage, and a verified synthetic session schedules them into
+  the backend ledger at their evidence instants. Thresholds remain unselected;
+  nothing here is a real-data comparison, selection, event, or warning claim.
+- **SC-QG-01:** exact clean head `21b89319` passes every configured local gate
+  with 1,217 tests, all fourteen stages, on one Windows environment. GitHub
+  Actions run `32512874784` contains zero steps in every job, so hosted results
+  remain unobserved under ADR-0045.
 
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
-normalization, causal DSP, and station/provider health groundwork. It is not
-software-complete and has no detector, phase picker, event/source model,
-ground-motion product, alert policy, distribution system, or UI.
+normalization, causal DSP, station/provider health, a native historical console,
+and synthetic engineering paths for candidate detection, P/S picking, protocol
+envelopes, and backend publication. It is not software-complete. The detector
+baseline is unselected, the console does not render detection/pick products,
+and there is no association, location, magnitude, ground-motion/intensity
+producer, scientific alert policy, public distribution system, or protective
+automation.
 
 The critical path is no longer additional synthetic health categories. It is:
 
-1. categorical station eligibility;
-2. staged whole-chain DSP assurance on representative real records;
-3. the Southern California development and protected corpus;
-4. a transparent continuous causal detector/picker baseline;
-5. one protected baseline-versus-challenger comparison;
-6. association and the remaining scientific chain.
+1. re-prove ADR-0041/EXP-0005 on the repaired shared-record and station-barrier
+   chain;
+2. run the four authorized value-free Stage-1 summaries and issue honest C1
+   per-stream verdicts;
+3. render already-published historical detection/pick products without
+   inventing event identity or selected thresholds;
+4. run the registered continuous development comparison only after C1;
+5. select or retain insufficient evidence for the transparent baseline;
+6. implement association and the remaining scientific chain.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
