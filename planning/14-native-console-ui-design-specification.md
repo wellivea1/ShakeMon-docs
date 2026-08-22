@@ -376,7 +376,7 @@ default, and is labeled *cosmetic* — planning/12 §9.3.
   fixed field revision. Rendering at 60 fps evaluates the same fixed field at
   a continuously interpolated clock — clock interpolation is exact, not
   scientific invention.
-- P: 2 px solid `#41C6F2`, cased. S: 2 px dashed 7–4 `#FFB454`, cased. The
+- P: 2 px solid `#41C6F2`, cased. S: 2 px dashed 7–4 `#B287FF`, cased. The
   dash is the CVD-independent discriminator; the casing invariant (§5.3)
   guarantees legibility over any field.
 - **Uncertainty band**: the region `earliest_s ≤ t ≤ latest_s` fills at 15%
@@ -443,7 +443,7 @@ the accepted cost of a rectilinear grid.
 Map furniture that marks where the data stops — corner ticks, scale bar,
 graticule labels — is placed against the *fitted content*, not the viewport
 edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
-`a_circular_wavefront_renders_circular`.
+`contours::tests::a_circular_wavefront_renders_circular`.
 
 - **Product identity chip** (top-right, persistent): kind + measure +
   qualification, e.g. `OBSERVATION-UPDATED · PGA · DEV-UNQUALIFIED`. The
@@ -464,8 +464,9 @@ edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
   control says.
 - **Legend** (inspector column, `Legend` tab): generated from the same
   constants that paint the map — ramp stops from `ramp::field_colour`, phase
-  strokes from `map::phase_colour`/`phase_dash`, hatch pitches and opacities
-  from the `map` constants, intensity steps from `ramp::mmi_legend`. It cannot
+  strokes from `contours::phase_colour`/`phase_dash`, hatch pitches and
+  opacities from the `fields` constants, rupture/station geometry from the
+  `marks` constants, and intensity steps from `ramp::mmi_legend`. It cannot
   drift, because there is nowhere else those values are written down.
 
   Only enabled layers contribute a section. A continuous ramp is drawn at

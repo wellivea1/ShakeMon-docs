@@ -1,6 +1,6 @@
 # Scientific Backend, Historical UI, GIS, Live Detection, and Alert Integration Plan
 
-_Last reviewed: 2026-08-21._
+_Last reviewed: 2026-08-22._
 
 ## 1. Purpose and authority
 
@@ -53,7 +53,15 @@ The merged scientific tree also contains:
   causal product creation, typed barriers, and raw-only legacy fallback;
 - Products and Stations inspection of validated station products plus exact
   waveform-lane markers gated by product creation time, with no inferred
-  channel, station, event, geometry, or warning.
+  channel, station, event, geometry, or warning;
+- the complete GIS-0 responsibility boundary: a retained client-local
+  `MapCameraState`, pure renderer-independent regional display transform,
+  typed unsupported states, accessible camera status, and separate field,
+  contour, mark, and map-chrome rendering modules with unchanged no-basemap
+  golden output;
+- the first GIS-1 boundary: pure, versioned, fail-closed admission of one
+  allowlisted local source/style/package profile with explicit rights,
+  provenance, CRS/bounds, resource ceilings, and exact package-byte identity.
 
 Remaining integration gaps:
 
@@ -61,8 +69,9 @@ Remaining integration gaps:
   but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
-- the map has no GIS context, camera/CRS layer, monitored-site registry, or
-  site-impact product.
+- the map still has no admitted external GIS package, context decoder/rendering,
+  general CRS/spatial-index layer, monitored-site registry, or site-impact
+  product.
 
 ## 3. Target runtime
 
@@ -311,14 +320,32 @@ The renderer creates none of these values.
 
 ### GIS-0 — map module and camera foundation
 
-- split `eew-viz::map` by stable responsibility;
-- add renderer-independent camera/display transform;
-- preserve all current no-basemap goldens;
-- retain the one-scale regional fallback;
-- add resize/DPI/fit tests.
+- complete at public `1b50480`: split projection/camera geometry into a pure
+  renderer-independent display transform and retained client-local camera;
+- complete at public `1b50480`: preserve every current no-basemap golden,
+  retain the one-scale regional fallback, and add fit/round-trip/resize/DPI/
+  alignment/unsupported-state tests;
+- complete at public `b5f0983`: split scalar-field painting and arrival-front/
+  uncertainty-contour extraction into focused `eew-viz` modules, move direct
+  consumers to those modules, and retain the former `eew-viz::map` API as a
+  compatibility facade without changing output;
+- complete at public `758f67b`: split rupture/station/pin marks and graticule/
+  frame-tick/scale chrome into focused `eew-viz` modules; keep scene assembly
+  and graticule/scale label placement in the console while moving them to the
+  owning module APIs; retain the former `eew-viz::map` API as a compatibility
+  facade without changing output.
 
 ### GIS-1 — deterministic offline context
 
+- complete at public `e573659`: define schema-1 source/style/package manifests,
+  local-only allowlist admission, explicit redistribution/cache permission,
+  hard resource ceilings, and exact package-size/hash verification in pure
+  `eew-map-context`, with no file/network I/O or decoder;
+- complete at public `bf5f9c5`: pin Natural Earth Vector `v5.1.2` at immutable
+  commit `f1890d9f152c896d250a77557a5751a93d494776`, exact inventory and six-file
+  snapshot hashes, public-domain terms/citation, retained attributes, build
+  profile, resource ceilings, and a bounded no-download offline verifier; no
+  upstream payload or derived package is committed;
 - build one small Natural Earth-derived package and manifest;
 - render land/water/boundaries/place labels below science;
 - display attribution and source/style identity;
@@ -424,7 +451,7 @@ Archive timing cannot substitute for live measurements.
 ```text
 A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
 B. detection/pick console rendering and exact waveform alignment — complete
-C. GIS-0 map/camera foundation → GIS-1 offline context — next
+C. GIS-1 manifest/admission and source provenance complete; package — next
 D. H1 physical user testing and focused fixes
 ```
 
