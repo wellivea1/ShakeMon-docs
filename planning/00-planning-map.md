@@ -137,7 +137,6 @@ Current application gaps include:
 - two private Stage-1 ADR-0041 attempts are retained as invalid harness; the
   corrected version-2 summaries are valid, but PASC is below the frozen sample
   floor, so Stage 2 was prohibited and C1 is insufficient evidence;
-- the console receives detection/pick products but does not render them;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has scientific product rendering but no GIS context or monitored-site
@@ -160,7 +159,7 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 ### UI/product lane
 
 ```text
-render existing detection and pick products
+Products/Stations rendering and exact waveform-marker alignment complete
 → add hypothesis/source/arrival views as products exist
 → preserve external-reference versus system-product distinction
 → run H1 physical user testing continuously
@@ -169,9 +168,13 @@ render existing detection and pick products
 ### GIS/location lane
 
 ```text
-split map responsibilities without visual change
-→ camera/display-transform contract
-→ deterministic offline geographic context
+camera/display-transform contract complete
+→ scalar-field and arrival-contour modules complete without visual change
+→ mark, label, and map-chrome ownership complete without visual change
+→ GIS-1 source/style manifests and bounded admission complete
+→ Natural Earth source/rights/build lineage pinned at exact bytes
+→ generate and admit deterministic offline context
+→ render context below science with attribution and exact fallback
 → monitored-site/privacy path
 → site-impact products
 → optional detailed local map package
