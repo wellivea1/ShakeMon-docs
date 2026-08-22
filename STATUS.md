@@ -16,34 +16,43 @@ Protective automation:      absent
 ```text
 Public repository:   wellivea1/seismic-code
 Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
-Public milestone:    9efeed1ab640112e382328aee6d02cfe7911691e (PR #62)
+Public milestone:    333db17aa96675fe943691bf3534ebd11090bb64 (PR #69)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The public milestone head was reproduced locally in this environment:
+The exact public milestone head completed one uninterrupted local aggregate
+gate in this environment:
 
 ```text
-cargo xtask ci
-1,231 tests, zero skipped
-23,417 deterministic offline fuzz-smoke cases
+cargo xtask ci: pass
+1,302 tests, zero failed or skipped
+27,021 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-This is one maintainer environment, not independent review. Public PRs #60,
-#61, and #62 remain open and unreviewed. Hosted GitHub Actions still
-terminates every job before steps execute because of the account
-billing/spending state. ADR-0045 records the temporary maintainer policy and the
-evidence still unobserved: hosted Linux/macOS/additional-Windows execution,
-hosted sanitizers, coverage, and a second independent environment.
+This is one maintainer environment, not independent review. The published PR
+series through #69 has no independent reviewer approval at this cursor; merge
+status cannot substitute for review. Hosted run `32602083396` for PR #69
+terminated all 12 jobs before any step executed. The recorded GitHub annotation
+states that recent account payments failed or the spending limit must be
+increased. ADR-0045 records the temporary maintainer policy and the evidence
+still unobserved: hosted Linux/macOS/additional-Windows execution, hosted
+sanitizers, coverage, and a second independent environment.
 
 ```text
-Current iteration:     Iteration 3/4 gate boundary
-Bounded milestone:     EXP-0005 invalid attempts retained; successor registered
-Engineering gate:      pass at 9efeed1ab640112e382328aee6d02cfe7911691e
-Scientific gate C1:    open — no valid private Stage-1 result yet
+Current iteration:     Iteration 3/4 product-reachability boundary
+Bounded milestone:     GIS-1 Natural Earth source provenance complete
+Engineering gate:      pass at 333db17aa96675fe943691bf3534ebd11090bb64
+Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
+Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
+
+Canonical evidence is the exact public code/tests at PR #69, the curated
+dataset record, and `evidence/reports/2026-08-22-natural-earth-source-provenance.md`.
+Planning 15 classifies this as routine engineering; the evidence note records
+the source/rights boundary without creating a gate-changing benchmark stack.
 
 ## 2. Product-reachable application
 
@@ -58,6 +67,35 @@ The integrated tree contains:
 - real archive waveforms and metadata in the native console;
 - bounded waveform viewports, replay/seek/step, diagnostics, accessibility, and
   one-command launch;
+- validated detection-candidate and phase-pick readers in neutral
+  `eew-products`, with released schema-1 compatibility and strict schema-2
+  provenance requirements;
+- dedicated Products and Stations rendering for station detection/pick
+  lifecycle, phase, uncertainty, threshold, input, reset, latency, and
+  detector/picker/refiner provenance;
+- explicit candidate-to-pick joins with no inferred station, event, source, or
+  warning, plus payload-refusal and accessibility coverage;
+- exact detection/pick markers on schema-2 contributing waveform lanes, with
+  observation time separate from causal product-creation availability;
+- deterministic lifecycle/uncertainty geometry, visible focus, complete
+  per-lane AccessKit equivalents, and explicit unplaced/orphan/ambiguous
+  notices;
+- a retained client-local `MapCameraState` and pure renderer-independent display
+  transform with typed CRS/viewport/DPI/antimeridian/high-latitude refusal;
+- one-scale no-basemap fitting, scale-bar ownership, multi-grid alignment, and a
+  complete camera-state textual equivalent in AccessKit;
+- focused `eew-viz::fields` and `eew-viz::contours` modules for scalar-field
+  honesty and deterministic arrival fronts/bands, with direct console/legend/
+  golden consumers and a source-compatible `eew-viz::map` facade;
+- focused `eew-viz::marks` and `eew-viz::chrome` modules for rupture/station/
+  pin geometry and graticule/frame-tick/scale furniture; console scene/label
+  placement consumes them directly and `eew-viz::map` is compatibility-only;
+- a pure `eew-map-context` boundary for versioned local source/style/package
+  manifests, explicit rights/provenance, safe relative paths, hard resource
+  ceilings, and exact package-size/hash verification before any future decoder;
+- an exact Natural Earth Vector `v5.1.2` source inventory and pure admission/
+  snapshot-verification contract for five 1:110m GeoJSON layers plus terms,
+  with a bounded offline CLI verifier and no bundled geographic payload;
 - live-feed and local-notification presentation seams that remain inert.
 
 Recorded gates:
@@ -67,6 +105,8 @@ B0 — pass
 U0 — pass
 B1 — pass
 H1 — pass for historical UI/engineering use
+Lane-B station/product slice — pass at public 8dd04c0
+Lane-B exact waveform-marker slice — pass at public e01cd6f
 ```
 
 H1 physical user testing may continue. It is not detector or warning evidence.
@@ -86,6 +126,10 @@ Implemented:
 - P and S assessment/refinement paths;
 - `eew-station` adapter from DetectorInputFrame to detection/pick records;
 - detection/pick product envelopes through the backend store and journal;
+- schema-2 records explicitly retain threshold basis, exact contributing
+  sources, and onset-refiner provenance while schema-1 readers remain usable;
+- candidate identity is bound to provider, metadata epoch, component state,
+  and the complete contributing-source representation;
 - historical-session schema 2 declares an exact expected-stream registry while
   schema 1 remains raw-playback compatible;
 - verified schema-2 sessions drive ADR-0041 coverage-watermark release and
@@ -97,7 +141,7 @@ been selected or validated.
 
 ## 3. Current scientific blockers
 
-### 3.1 ADR-0041 is product-reachable but has no private verdict
+### 3.1 ADR-0041 is product-reachable and engineering-valid
 
 Public commit `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` closes the
 descriptor/backend integration prerequisite. The schema-2 registry binds full
@@ -122,7 +166,7 @@ CI.PASC: 22 available frames of 1,217 emitted
 Those counts describe archive recordization under the frozen deadline. They do
 not describe the new runner and are not live SeedLink latency evidence.
 
-### 3.2 ADR-0041 private evidence has no valid verdict
+### 3.2 EXP-0005 closes with insufficient evidence
 
 The synthetic properties and product-path proofs are implemented and green,
 including no-early-release, packetization/input/station permutation, gaps,
@@ -130,7 +174,7 @@ overlaps, missing streams, EOF, bounds, station isolation, shared-downstream
 equivalence, exact-epoch barriers, descriptor permutation, optional raw-only
 streams, role/metadata geometry refusal, and the incomplete-window barrier.
 
-Two Stage-1 attempts ran and are retained in
+Two invalid Stage-1 attempts remain retained in
 `evidence/reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`.
 Attempt 1 failed atomically before output on a value-free empty-location label
 mismatch. Attempt 2 wrote all four bounded value-free files but is invalid: its
@@ -140,10 +184,17 @@ counts are not a scientific verdict.
 
 Public `9efeed1` makes phase explicit, closes EOF station-locally, counts partial
 EOF frames without exposing them as science, advances the affected identities,
-and passes the complete local gate. The corrected four-run successor is frozen
-but unexecuted. C1/DSP Gate A remains open. ObsPy/evalresp remains prohibited
-unless both corrected registered stations meet the frozen minimum of 30,000
-matched valid 50 Hz samples.
+and passes the complete local gate. The corrected four-run successor is valid;
+its exact value-free result is in
+`evidence/reports/2026-08-22-coverage-watermark-stage-1.{md,json}`. Both combined
+station orders and every isolated/combined station summary match exactly, with
+zero hard failure, poison, overload, pending state, or private-content match.
+
+GSC retains 83,700 candidate-valid 50 Hz samples and passes the frozen 30,000-
+sample Stage-1 floor. PASC retains 14,300 and is insufficient evidence. Because
+both stations must meet the floor, Stage 2 and ObsPy/evalresp were not run. The
+ADR-0041 staging/shared-downstream engineering invariants pass; scientific C1
+is `insufficient evidence`, with no detector or picker performance verdict.
 
 ### 3.3 Real detector selection remains prohibited
 
@@ -156,23 +207,35 @@ Threshold provenance remains `Unselected`. Before per-stream C1:
 
 ## 4. Current UI gaps
 
-The backend publishes `DetectionObservation` and `PhasePick` products, and they
-reach clients through snapshots/deltas. The console product ledger can retain
-all product kinds, but no dedicated detection/pick map, station, waveform, or
-product rendering exists yet.
+The backend publishes `DetectionObservation` and `PhasePick` products through
+snapshots/deltas. The console validates and renders them in dedicated Products
+cards, candidate-linked Stations history, and exact waveform lanes. A
+schema-2 detection reaches only its declared `contributing_sources`; a pick
+reaches lanes only through exactly one current candidate identity. Schema-1
+detections, orphan picks, and ambiguous joins remain explicit but unplaced.
+
+Detection x position uses `first_crossing_utc`, pick x position uses
+`onset_utc`, and replay visibility waits for envelope `created_utc`. Markers are
+omitted outside the viewport rather than edge-pinned. Lifecycle, numeric onset
+uncertainty, exact count, unselected threshold basis, no-event scope, and
+no-warning scope have geometry and complete textual equivalents. Map event
+marks remain intentionally absent because station products provide no
+authoritative event/source geometry.
 
 Association, event hypotheses, source location, magnitude, arrival fields,
 shaking/intensity, and scientific decision products remain absent.
 
-The native map is a strong deterministic scientific-product renderer, but it is
-not yet a GIS subsystem:
+The native map is a strong deterministic scientific-product renderer. GIS-0 is
+complete: camera/display-transform, scalar-field, arrival-contour, mark, map-
+chrome, scene, and label responsibilities have stable owners. It is still not a
+GIS subsystem:
 
 - no admitted basemap/context source or attribution manifest;
-- no independent map-camera/display-projection abstraction;
-- no dedicated CRS transformation or spatial-index layer;
+- only the regional fitted EPSG:4326 profile exists; antimeridian and high-
+  latitude extents are typed unsupported states rather than silently wrapped;
+- no general CRS transformation or spatial-index layer;
 - no monitored-site/location privacy contract;
-- no site-impact product;
-- map responsibilities remain concentrated in a large `eew-viz::map` module.
+- no site-impact product.
 
 `planning/16-gis-mapping-location-awareness-integration-plan.md` now owns that
 lane.
@@ -187,9 +250,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A3 frozen product-path property proofs       complete at 5f51e805
 → A4 complete corrected local gate             pass at 9efeed1
 → A5 invalid Stage-1 attempts                  retained before successor run
-→ A6 execute only registered version-2 Stage-1 summaries
-→ run per-stream independent comparison if the exposure floor is met
-→ issue C1 verdicts
+→ A6 registered version-2 Stage-1 summaries    complete and valid
+→ A7 independent response comparison           prohibited: paired floor not met
+→ A8 C1 disposition                            insufficient evidence
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -198,10 +261,11 @@ change the frozen deadline or floor.
 ### Lane B — existing scientific products in the UI
 
 ```text
-render detections and picks from backend envelopes
-→ show station/time/phase/quality/threshold/reset lineage
-→ align markers with waveform viewports and replay clock
-→ preserve external-reference versus system-product distinction
+decode and validate detections/picks from backend envelopes       complete 8dd04c0
+→ show station/product lifecycle, phase, quality, threshold,
+  input, reset, refiner, and latency lineage                     complete 8dd04c0
+→ align markers with exact waveform viewports and replay clock   complete e01cd6f
+→ preserve external-reference versus system-product distinction ongoing
 ```
 
 Do not wait for association to make existing products inspectable. Do not imply
@@ -210,9 +274,13 @@ that a station candidate is an earthquake event.
 ### Lane C — GIS and location awareness
 
 ```text
-split stable map responsibilities without changing current output
-→ add MapCameraState and renderer-independent display transform
-→ add deterministic offline Natural Earth-derived context and attribution
+extract MapCameraState and renderer-independent display transform complete 1b50480
+→ split scalar-field and arrival-contour responsibilities          complete b5f0983
+→ split marks/labels/map-chrome responsibilities                    complete 758f67b
+→ define GIS-1 source/style manifests and bounded admission        complete e573659
+→ pin Natural Earth source/rights/build lineage                    complete bf5f9c5
+→ generate and admit the deterministic local context package       next
+→ render deterministic offline context below science with attribution
 → add monitored-site/privacy contracts and backend site registry
 → add site-impact products when source/arrival/shaking products exist
 → evaluate one detailed local map package format
@@ -234,7 +302,7 @@ Continue the H1 script and collect engineering/UX findings about:
 
 User observations are not scientific validation.
 
-## 6. Dependency order after C1
+## 6. Dependency order after a future C1 pass
 
 ```text
 continuous historical detector/picker evaluation
@@ -267,22 +335,36 @@ Historical playback remains the first UI mode, not the terminal architecture.
 
 ## 8. Current risks
 
-- ADR-0041 may still fail the frozen exposure floor.
-- The corrected explicit phase may still expose legitimate barriers or
-  insufficient coverage; invalid attempts cannot be reused as a verdict.
-- A private descriptor or stream may fail the new exact registry/epoch/geometry
-  contract; that is an explicit exclusion or insufficient-evidence result, not
-  permission to weaken the contract.
+- EXP-0005 is closed at `insufficient evidence`; its invalid attempts cannot be
+  reused, its frozen floor cannot be weakened, and Stage 2 remains prohibited.
+- A future natural-corpus lineage may still expose legitimate barriers or
+  insufficient coverage; that requires a new registration, not reopening the
+  protected EXP-0005 outcome.
 - Archive packetization cannot establish live provider timing.
-- Unselected detector outputs may be misread as earthquake detections unless the
-  UI labels their scope explicitly.
+- Product, station, and waveform views now label unselected station
+  observations explicitly; the same scope must survive later association and
+  source-product slices.
+- Current waveform placement uses only schema-2 exact `contributing_sources`;
+  any future schema or aggregation must preserve that no-inference invariant.
 - No event association or source authority exists.
-- GIS work could create a second rendering authority or duplicate science if not
-  kept behind the plan-16 boundary.
-- `eew-viz::map`, console `main.rs`, `panels.rs`, and `client.rs` are already
-  large review surfaces.
+- The pure camera, manifest, and source-admission boundaries cannot revise
+  products. The new offline source-directory verifier is bounded and
+  hash-closed, but later generation/decoding/rendering/site work could still
+  create a second authority or duplicate science if it escapes plan 16.
+- GIS-0 rendering code now has stable camera, field, contour, mark, chrome,
+  scene, and label owners; console `main.rs`, `panels.rs`, and `client.rs`
+  remain large review surfaces.
 - Hosted cross-platform evidence remains absent.
-- H1 physical-user findings have not yet been consolidated.
+- H1 has targeted 1440×900 Windows checks for station cards, exact waveform
+  markers, and the fitted map camera before/after maximize. The camera retained
+  its center, refitted from 0.4472 to 0.3902 km/logical pixel, and exposed the
+  profile/scale/DPI/no-basemap/presentation-only text through AccessKit. At
+  `b5f0983`, a replay-end T+40 check retained the scalar field, P/S fronts and
+  uncertainty, rupture, stations, graticule, scale bar, and the same complete
+  camera text. At `758f67b`, the same check additionally confirmed qualification
+  hatches, station rings/notch geometry, graticule labels, and pin placement
+  after their ownership split. No independent assistive-technology, supported-
+  platform, device, or representative-user review exists.
 
 ## 9. Standing-lane health and exact next actions
 
@@ -291,28 +373,36 @@ Standing-lane status at this milestone:
 - capture/integrity: no capture format, provider, permission, or retained raw
   material changed; immutable readers and the differential verifier remain
   green;
-- CI/replay/corpus: the complete local gate is green at the exact public hash;
-  hosted and independent evidence remains absent under ADR-0045;
+- CI/replay/corpus: all complete-local-gate constituents are green at exact
+  public `333db17`, including one uninterrupted `cargo xtask ci` with 1,302
+  tests and 27,021 fuzz-smoke cases; hosted run `32602083396` started zero jobs,
+  and independent evidence remains absent under
+  ADR-0045;
 - security/dependencies: both root and fuzz advisory, ban, license, and source
-  policies pass; no credential or signing boundary changed;
-- publication/privacy: only public code/tests/README and value-free internal
-  records are committed; private waveform values and local paths remain outside
-  Git.
+  policies pass; no third-party dependency, credential, signing, or network
+  boundary changed. One new offline CLI file-read boundary canonicalizes paths,
+  refuses escape/non-files, checks opened-file size, bounds reads, and verifies
+  exact hashes before use. The fresh machine inventory reports 15 workspace
+  components and 527 provenance records: 504 locked Cargo packages, 17 curated
+  records, and 6 internal references;
+- publication/privacy: public PR #69 contains code, tests, the exact upstream
+  source inventory, a project-authored synthetic corpus, root README, and root
+  NOTICE. It contains no Natural Earth payload or derived package, provider
+  payload, waveform value, private object name, local path, credential, user
+  location, or signing material. The four raw Stage-1 files remain outside Git.
 
-Exact next bounded action: after publishing the attempt ledger, execute only the
-four frozen EXP-0005 version-2 Stage-1 summaries against the registered private
-inputs at public hash `9efeed1ab640112e382328aee6d02cfe7911691e`, with the
-predeclared 8,393,000 ns station-local phase, retain raw private outputs outside
-Git in new no-clobber files, and record only authorized value-free summaries.
+Exact next bounded action: implement the deterministic generator over the six
+verified Natural Earth inputs, emit and admit the smallest schema-1 local
+package and manifest, and prove exact bytes plus declared feature/point/label/
+resource bounds while retaining the exact no-basemap fallback. Do not add the
+renderer in the generator milestone.
 
 After that bounded action:
 
-1. Run the independent per-stream comparison only if both stations meet the
-   frozen exposure floor, then issue honest C1 dispositions.
-2. In a separate UI PR, render existing detection and pick products without
-   calling them event hypotheses or warnings.
-3. Begin GIS-0: split projection/contour/marks/scene responsibilities, introduce
-   `MapCameraState`, and preserve every current no-basemap golden frame exactly.
-4. Continue H1 physical user testing.
+1. Decode and render the admitted context below science with persistent
+   attribution, deterministic labels, and context-on/off goldens.
+2. Continue H1 physical user testing.
+3. Register any broader natural corpus as a separate scientific lineage before
+   inspecting it; do not run Stage 2 for EXP-0005.
 
 Do not activate live provider input or local protective notifications.

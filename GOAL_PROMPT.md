@@ -84,9 +84,10 @@ independent evidence remains unobserved under ADR-0045.
 ## 3. Current gaps
 
 1. Two ADR-0041 Stage-1 attempts are retained as invalid harness; the corrected
-   version-2 four-run successor and per-stream C1 comparison have not run.
+   version-2 successor is valid, but PASC is below the frozen sample floor, so
+   Stage 2 was prohibited and C1 is insufficient evidence.
 2. Thresholds remain `Unselected`; real-data detector comparison, tuning, and
-   baseline selection remain prohibited before C1.
+   baseline selection remain prohibited without a C1-passing stream class.
 3. Detection and pick products reach the client but have no dedicated console
    rendering.
 4. Association, source location, magnitude, arrival fields, shaking/intensity,
@@ -106,9 +107,9 @@ A2. complete — backend historical scientific path uses ADR-0041
 A3. complete — frozen product-path properties are re-proved
 A4. pass — complete corrected local gate at 9efeed1
 A5. complete — retain invalid Stage-1 attempts before successor execution
-A6. current — execute only registered version-2 value-free Stage-1 summaries
-A7. run independent per-stream comparison only if both stations meet the floor
-A8. issue C1 verdicts
+A6. complete — registered version-2 Stage-1 summaries are valid
+A7. not run — independent comparison prohibited because paired floor was not met
+A8. complete — C1 insufficient evidence; no stream class promoted
 ```
 
 ### Lane B — render products that already exist
@@ -188,19 +189,23 @@ waveforms, but it publishes no scientific detections and states why.
 ### 5.3 Frozen execution boundary
 
 The corrected complete local gate passed at `9efeed1`. Two invalid attempts are
-retained in the EXP-0005 ledger and supply no floor verdict. Execute only the
-four registered version-2 Stage-1 private summaries next, with the predeclared
-8,393,000 ns station-local phase and new no-clobber outputs.
+retained in the EXP-0005 ledger and supply no floor verdict. The four registered
+version-2 private summaries then completed once with the predeclared 8,393,000
+ns station-local phase and new no-clobber outputs. Station isolation and both
+combined orders match exactly; GSC retains 83,700 candidate-valid 50 Hz samples,
+while PASC retains 14,300.
 
-Run ObsPy/evalresp only if both registered stations meet:
+The frozen ObsPy/evalresp authorization required both registered stations to
+meet:
 
 ```text
 30,000 matched valid 50 Hz samples per station
 ```
 
-Below the floor is `insufficient_evidence`. Do not increase the frozen deadline,
-reduce the floor, fit archive recordization as live latency, or inspect prohibited
-Stage-2 output.
+PASC is below that floor, so Stage 2 was not run and C1 is
+`insufficient_evidence`. Do not increase the frozen deadline, reduce the floor,
+fit archive recordization as live latency, or inspect prohibited Stage-2 output.
+Any broader natural corpus requires a separately registered lineage.
 
 ADR-0041 may support C1 historical DSP suitability. It cannot establish live
 provider readiness, warning time, or operational latency.
@@ -281,8 +286,8 @@ Map:
 - physical-display review;
 - renderer never computes a pick or detection value.
 
-This work may use deterministic synthetic fixture products before C1. Do not run
-real detector comparisons or report performance.
+This work may use deterministic synthetic fixture products without a C1 pass.
+Do not run real detector comparisons or report performance.
 
 ## 7. Lane C — GIS and mapping
 
@@ -383,7 +388,7 @@ Continue the existing physical-user script. Focus on:
 
 User feedback is UX evidence, not scientific validation.
 
-## 9. Scientific continuation after C1
+## 9. Scientific continuation after a future C1 pass
 
 ```text
 continuous historical detector/picker evaluation
@@ -507,7 +512,7 @@ completed; a result failed; evidence was insufficient; or the worktree is clean.
 
 ```text
 historical descriptor drives ADR-0041
-+ registered Stage-1 result and honest C1 disposition
++ registered Stage-1 result and honest C1 disposition (complete: insufficient evidence)
 + existing detection/pick products visible and correctly scoped in console
 + GIS-0 camera/transform foundation
 + one deterministic offline geographic context package
@@ -517,6 +522,6 @@ historical descriptor drives ADR-0041
 Then continue into association/source/arrival/site-impact and live shadow as
 execution capacity permits.
 
-Begin with the descriptor/ADR-0041 integration and the detection/pick UI. Start
-GIS-0 in parallel. Do not block science on the basemap and do not let the map
-invent science.
+Begin with the detection/pick UI and start GIS-0 independently. Preserve the
+closed EXP-0005 insufficient-evidence verdict; do not block product inspection
+on a new corpus or basemap, and do not let the UI or map invent science.
