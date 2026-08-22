@@ -47,9 +47,9 @@ backend state.
 
 It is still not a complete GIS subsystem:
 
-- bounded local-only source/style/package manifest admission exists, but no
-  external source is pinned or admitted and no package decoder, rendered
-  context, persistent attribution, or cache exists;
+- one exact Natural Earth source/style/package profile is pinned, admitted, and
+  strictly decoded under bounded local-only contracts, but no client loader,
+  rendered context, persistent attribution display, or cache exists;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
@@ -216,12 +216,62 @@ slice without changing a completion-row state:
   reported failed account payments or an Actions spending limit. It supplies no
   hosted or cross-platform evidence.
 
-The public repository contains source metadata, verifier code, and synthetic
-tests only; it contains no Natural Earth source payload or derived package. The
+At that source-provenance cursor, the public repository contained source
+metadata, verifier code, and synthetic tests only; it contained no Natural
+Earth source payload or derived package. The
 curated dataset record and complete limitations are preserved in
 `evidence/reports/2026-08-22-natural-earth-source-provenance.md`. This remains
 class-5/6 engineering evidence, not rendered-context, scientific, latency,
 warning-time, independent-review, or operational evidence.
+
+### 2.6 GIS-1 deterministic package and decoder evidence
+
+Public implementation commit `07f92e696b547306aa4ece1c1d9045c31406429e`
+(PR #70), followed by the exact claim correction at
+`9a552bc1858e2b05c755bfb1377817f5dabc7b2d` (PR #71), completes the generator
+milestone without changing a completion-row state:
+
+- recipe SHA-256
+  `82ae8a25b5dcbbbbda5bb6b73e16378fc1c81ec68e9a7bc83fcbe0931862c6c5`
+  fixes source/style identities, filtering, ordering, signed-microdegree
+  quantization, serialization, timestamp, refusal policy, and exact expected
+  counts; the offline generator accepts only the verified six-artifact snapshot,
+  performs no fetch/fallback, refuses existing outputs, and compares two exact
+  in-memory rebuilds before writing;
+- the 417,285-byte package has SHA-256
+  `245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7`
+  and contains 859 features, 14,087 coordinate tuples, and 243 label candidates
+  across land, lakes, coastline, administrative-boundary, and place layers;
+- manifest resource ceilings equal the exact package/decompressed/storage bytes
+  and decoded feature/point/label counts, while network request/byte ceilings are
+  zero; exact decoded bounds are −180/−90 to 180/83.645130 degrees;
+- the style and package byte gates, strict quantized-JSON decoder, conformance
+  tests, and rehashed semantic-corruption tests refuse substitution, unknown
+  schemas/fields, count or identity drift, unsupported layer geometry, skipped
+  source indices, third/out-of-range coordinates, malformed rings, and resource
+  overruns without library file/network I/O;
+- all six observed boundary classes and retained place attributes survive the
+  transformation; unknown boundary classes are refused. This preserves context
+  disagreement and does not endorse any political claim;
+- exact final tree `64cefca47e1d2a608abb147d5942e30ea8855819`
+  passes one uninterrupted local `cargo xtask ci`: 1,311/1,311 tests, zero
+  skipped, the full format/check/strict-Clippy/doctest/Rustdoc/dependency-policy/
+  libmseed/lint chain, and fuzz smoke schema 8 with nine targets, 125 files, and
+  28,107 cases. The new package lane contributes 1,086 finite smoke cases and
+  has no sanitizer campaign yet;
+- hosted runs `32604826740` and `32605352758` each executed zero steps in all 12
+  jobs because GitHub reported failed payments or an Actions spending limit;
+  they contribute no hosted, cross-platform, sanitizer, or coverage evidence;
+- root `NOTICE`, the curated source/generated-artifact records, the public
+  provenance assertion, and `policies/PUBLISHING.md` now explicitly admit the
+  exact public-domain derived package while excluding upstream GeoJSON and all
+  other unreviewed external datasets.
+
+No renderer, cache, context toggle, attribution display, UI package loader,
+context-on/off golden, physical review, scientific product, or protocol change
+enters this slice. The exact no-basemap rendering path is unchanged. Full
+evidence and limitations are in
+`evidence/reports/2026-08-22-natural-earth-package.{md,json}`.
 
 ## 3. Required separation
 
@@ -306,9 +356,10 @@ Recommended ownership:
 - a pure `eew-map`/`eew-gis-core` boundary: camera state, display transforms,
   CRS and feature identities, fit calculations, and spatial-index interfaces;
   no file/network I/O, cache, package decoder, or platform location API;
-- a later `eew-map-context` boundary or equivalently narrow modules: source
-  manifests, package/tile decoding, attribution, bounded cache, and optional
-  configured remote access;
+- `eew-map-context`: current source/style/package manifests, exact-byte
+  admission, and strict bounded package decoding; later narrow extensions may
+  own attribution metadata, a bounded cache, and optional configured remote
+  access;
 - `eew-backend`: monitored-site registry and derived site products;
 - `eew-protocol`: site commands and product envelopes, not basemap tile streams;
 - `eew-viz`: accepted GIS/scientific geometry to drawing primitives;
@@ -606,8 +657,12 @@ cancellation, or unavailable state.
   and exact package-size/hash verification without file/network I/O or decoding;
 - complete at `bf5f9c5`: pin the exact Natural Earth `v5.1.2` source/rights/build
   inventory and verify separately supplied source bytes through a bounded,
-  no-download offline command; no payload or derived package is tracked;
-- generate a small Natural Earth-derived package and manifest;
+  no-download offline command; at that cursor no payload or derived package was
+  tracked;
+- complete at `07f92e6`: generate the exact Natural Earth-derived package and
+  manifest from verified source bytes, bind the semantic style and recipe,
+  admit/decode under exact resource limits, and register deterministic failure
+  and fuzz evidence without adding renderer behavior;
 - draw context below science with attribution;
 - implement pan/zoom/fit/follow suspension and deterministic labels;
 - retain no-basemap fallback;
@@ -717,10 +772,10 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Generate the smallest deterministic local package from the exact verified
-Natural Earth inputs under the completed source and manifest boundaries. Prove
-byte determinism, retained boundary/place semantics, and declared feature,
-point, label, and resource counts before admitting the output; retain the exact
-no-basemap fallback and do not add renderer work to the generator milestone. In
-parallel, monitored-site and site-impact contracts may proceed without
-inventing missing products.
+Load the already admitted package through a client-owned, bounded, cancellable
+local loader and render land, water, coastline, boundary-class patterns, and a
+deterministic bounded place-label set below every scientific layer. Keep
+persistent attribution visible, keep context failure isolated from science,
+add context-on/off exact goldens, and retain the byte-exact no-basemap fallback
+before physical-display review. In parallel, monitored-site and site-impact
+contracts may proceed without inventing missing products.
