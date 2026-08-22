@@ -168,8 +168,9 @@ Products/Stations rendering and exact waveform-marker alignment complete
 ### GIS/location lane
 
 ```text
-split map responsibilities without visual change
-→ camera/display-transform contract
+camera/display-transform contract complete
+→ scalar-field and arrival-contour modules complete without visual change
+→ separate remaining marks, labels, and map chrome
 → deterministic offline geographic context
 → monitored-site/privacy path
 → site-impact products

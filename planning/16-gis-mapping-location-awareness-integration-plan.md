@@ -38,10 +38,11 @@ The current map already has strong scientific behavior:
 - golden-frame, accessibility, and physical-display review;
 - backend/client authority separation.
 
-The first GIS-0 slice now provides a retained client-local camera and pure
-display transform. The current camera is initially fitted to accepted product
-geometry, but it owns center, scale, viewport, DPI, profile, follow state, and
-interaction order independently of scientific products and backend state.
+The first two GIS-0 slices now provide a retained client-local camera and pure
+display transform plus focused scalar-field and arrival-contour rendering
+modules. The current camera is initially fitted to accepted product geometry,
+but it owns center, scale, viewport, DPI, profile, follow state, and interaction
+order independently of scientific products and backend state.
 
 It is still not a complete GIS subsystem:
 
@@ -50,8 +51,9 @@ It is still not a complete GIS subsystem:
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
 - no backend site-impact product;
-- projection/camera geometry is separate, but contours, fields, marks, labels,
-  and scene construction remain concentrated in `eew-viz/src/map.rs`.
+- projection/camera geometry, scalar fields, and arrival contours are separate,
+  while rupture/station/pin marks plus labels, graticule, and scale chrome remain
+  in the `eew-viz::map` compatibility facade.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
@@ -81,6 +83,36 @@ Public commit `1b50480f55871a508932927d8b6aa65933c4c26b`, stacked as PR
 This is class-6 component/conformance evidence plus class-7 physical visual and
 accessibility inspection. It is not scientific, latency, warning-time,
 cross-platform, independent-review, or operational evidence.
+
+### 2.2 GIS-0 scalar-field/arrival-contour evidence
+
+Public commit `b5f0983d962544462225f055e18aecf52ae64bd4`, stacked as PR
+#66, implements the next bounded GIS-0 slice:
+
+- `eew-viz::fields` owns `AgeThresholds`, `FieldOptions`, field-honesty
+  constants, and ground-motion grid painting, including explicit unpainted,
+  unsupported, extrapolated, aging, and stale states;
+- `eew-viz::contours` owns arrival fronts and uncertainty bands, phase styles,
+  marching-squares extraction, interpolation, and deterministic segment
+  chaining;
+- the console scene, legend, and golden harness consume the focused modules
+  directly, while `eew-viz::map` re-exports the former public symbols so the
+  released source API remains compatible;
+- all committed no-basemap golden images remain byte-unchanged; focused tests
+  pass 167 `eew-viz` unit tests, 82 console tests, and 6 golden-frame tests;
+- one uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, 23,417 deterministic fuzz-smoke cases, and
+  repository lints on Windows/Rust 1.97.0;
+- a physical Windows replay-end inspection at T+40 retained the scalar field,
+  P/S fronts and uncertainty, rupture, stations, graticule, scale bar, and the
+  complete no-basemap camera text in the accessibility tree.
+
+No product, schema, journal, capture, provider, scientific, security, context-
+source, package, cache, network, CRS-database, geocoder, or dependency boundary
+changed. This is class-6 component/conformance evidence plus class-7 physical
+visual and accessibility inspection, not scientific, latency, warning-time,
+hosted, cross-platform, independent-review, or operational evidence.
 
 ## 3. Required separation
 
@@ -451,8 +483,11 @@ cancellation, or unavailable state.
   tests exist;
 - complete at `1b50480`: no map package, cache, network, tile decoder, CRS
   database, geocoder, or new context dependency was added;
-- remaining: split contours, fields, marks, labels, and scene construction out
-  of the large `eew-viz::map` surface without changing output.
+- complete at `b5f0983`: scalar-field painting and arrival-front/uncertainty-
+  contour extraction are focused modules, direct consumers use those modules,
+  and `eew-viz::map` preserves the former source API as a compatibility facade;
+- remaining: split rupture/station/pin marks plus labels, graticule, and scale
+  chrome out of the compatibility facade without changing output.
 
 ### GIS-1 — deterministic offline context
 

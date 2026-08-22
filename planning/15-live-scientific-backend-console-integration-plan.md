@@ -54,9 +54,10 @@ The merged scientific tree also contains:
 - Products and Stations inspection of validated station products plus exact
   waveform-lane markers gated by product creation time, with no inferred
   channel, station, event, geometry, or warning;
-- the first GIS-0 slice: a retained client-local `MapCameraState`, pure
+- the first two GIS-0 slices: a retained client-local `MapCameraState`, pure
   renderer-independent regional display transform, typed unsupported states,
-  accessible camera status, and unchanged no-basemap golden output.
+  accessible camera status, and separate scalar-field and arrival-contour
+  rendering modules with unchanged no-basemap golden output.
 
 Remaining integration gaps:
 
@@ -65,8 +66,8 @@ Remaining integration gaps:
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map has no GIS context, general CRS/spatial-index layer, monitored-site
-  registry, or site-impact product, and its remaining contour/field/mark/label/
-  scene responsibilities still need stable separation.
+  registry, or site-impact product, and its remaining mark/label/map-chrome
+  responsibilities still need stable separation.
 
 ## 3. Target runtime
 
@@ -320,8 +321,12 @@ The renderer creates none of these values.
 - complete at public `1b50480`: preserve every current no-basemap golden,
   retain the one-scale regional fallback, and add fit/round-trip/resize/DPI/
   alignment/unsupported-state tests;
-- remaining: split contours, fields, marks, labels, and scene construction from
-  `eew-viz::map` without changing output.
+- complete at public `b5f0983`: split scalar-field painting and arrival-front/
+  uncertainty-contour extraction into focused `eew-viz` modules, move direct
+  consumers to those modules, and retain the former `eew-viz::map` API as a
+  compatibility facade without changing output;
+- remaining: split rupture/station/pin marks plus labels, graticule, and scale
+  chrome from the compatibility facade without changing output.
 
 ### GIS-1 — deterministic offline context
 
@@ -430,7 +435,7 @@ Archive timing cannot substitute for live measurements.
 ```text
 A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
 B. detection/pick console rendering and exact waveform alignment — complete
-C. GIS-0 camera slice complete; stable map split → GIS-1 context — next
+C. GIS-0 camera and field/contour slices complete; marks/chrome split — next
 D. H1 physical user testing and focused fixes
 ```
 

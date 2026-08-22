@@ -16,7 +16,7 @@ Protective automation:      absent
 ```text
 Public repository:   wellivea1/seismic-code
 Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
-Public milestone:    1b50480f55871a508932927d8b6aa65933c4c26b (PR #65)
+Public milestone:    b5f0983d962544462225f055e18aecf52ae64bd4 (PR #66)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
@@ -33,7 +33,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 This is one maintainer environment, not independent review. Public PRs #60
-through #65 remain open and unreviewed. Hosted run `32594387983` for PR #65
+through #66 remain open and unreviewed. Hosted run `32595812007` for PR #66
 terminated all 12 jobs before any step executed. The recorded GitHub annotation
 states that recent account payments failed or the spending limit must be
 increased. ADR-0045 records the temporary maintainer policy and the evidence
@@ -42,13 +42,13 @@ sanitizers, coverage, and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     GIS-0 client-local camera/display-transform slice complete
-Engineering gate:      pass at 1b50480f55871a508932927d8b6aa65933c4c26b
+Bounded milestone:     GIS-0 scalar-field/arrival-contour module slice complete
+Engineering gate:      pass at b5f0983d962544462225f055e18aecf52ae64bd4
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public code/tests at PR #65 and this current
+Canonical evidence is the exact public code/tests at PR #66 and this current
 cursor. Planning 15 classifies this as routine engineering, so it does not add a
 gate-changing report stack.
 
@@ -82,6 +82,9 @@ The integrated tree contains:
   transform with typed CRS/viewport/DPI/antimeridian/high-latitude refusal;
 - one-scale no-basemap fitting, scale-bar ownership, multi-grid alignment, and a
   complete camera-state textual equivalent in AccessKit;
+- focused `eew-viz::fields` and `eew-viz::contours` modules for scalar-field
+  honesty and deterministic arrival fronts/bands, with direct console/legend/
+  golden consumers and a source-compatible `eew-viz::map` facade;
 - live-feed and local-notification presentation seams that remain inert.
 
 Recorded gates:
@@ -212,8 +215,8 @@ Association, event hypotheses, source location, magnitude, arrival fields,
 shaking/intensity, and scientific decision products remain absent.
 
 The native map is a strong deterministic scientific-product renderer and now
-has the first pure GIS-0 camera/display-transform boundary. It is still not a
-GIS subsystem:
+has pure GIS-0 camera/display-transform, scalar-field, and arrival-contour
+boundaries. It is still not a GIS subsystem:
 
 - no admitted basemap/context source or attribution manifest;
 - only the regional fitted EPSG:4326 profile exists; antimeridian and high-
@@ -221,9 +224,9 @@ GIS subsystem:
 - no general CRS transformation or spatial-index layer;
 - no monitored-site/location privacy contract;
 - no site-impact product;
-- projection/camera geometry is separate, but contours, fields, marks, labels,
-  and scene responsibilities still need stable module separation from the large
-  `eew-viz::map` surface.
+- projection/camera geometry, scalar fields, and arrival contours are separate,
+  but rupture/station/pin marks plus labels, graticule, and scale chrome still
+  need stable separation from the `eew-viz::map` compatibility facade.
 
 `planning/16-gis-mapping-location-awareness-integration-plan.md` now owns that
 lane.
@@ -263,7 +266,8 @@ that a station candidate is an earthquake event.
 
 ```text
 extract MapCameraState and renderer-independent display transform complete 1b50480
-→ split remaining contours/fields/marks/labels/scene responsibilities next
+→ split scalar-field and arrival-contour responsibilities          complete b5f0983
+→ split remaining marks/labels/map-chrome responsibilities         next
 → add deterministic offline Natural Earth-derived context and attribution
 → add monitored-site/privacy contracts and backend site registry
 → add site-impact products when source/arrival/shaking products exist
@@ -334,15 +338,18 @@ Historical playback remains the first UI mode, not the terminal architecture.
 - The pure camera is presentation-only and cannot revise products, but later GIS
   context/site work could still create a second authority or duplicate science
   if it escapes the plan-16 boundary.
-- Projection/camera code is now separate; `eew-viz::map`, console `main.rs`,
-  `panels.rs`, and `client.rs` remain large review surfaces.
+- Projection/camera and field/contour code are now separate;
+  `eew-viz::map`, console `main.rs`, `panels.rs`, and `client.rs` remain large
+  review surfaces.
 - Hosted cross-platform evidence remains absent.
 - H1 has targeted 1440×900 Windows checks for station cards, exact waveform
   markers, and the fitted map camera before/after maximize. The camera retained
   its center, refitted from 0.4472 to 0.3902 km/logical pixel, and exposed the
-  profile/scale/DPI/no-basemap/presentation-only text through AccessKit. No
-  independent assistive-technology, supported-platform, device, or
-  representative-user review exists.
+  profile/scale/DPI/no-basemap/presentation-only text through AccessKit. At
+  `b5f0983`, a replay-end T+40 check retained the scalar field, P/S fronts and
+  uncertainty, rupture, stations, graticule, scale bar, and the same complete
+  camera text. No independent assistive-technology, supported-platform, device,
+  or representative-user review exists.
 
 ## 9. Standing-lane health and exact next actions
 
@@ -352,19 +359,21 @@ Standing-lane status at this milestone:
   material changed; immutable readers and the differential verifier remain
   green;
 - CI/replay/corpus: all complete-local-gate constituents are green at exact
-  public `1b50480`, including one uninterrupted `cargo xtask ci`; hosted and
-  independent evidence remains absent under ADR-0045;
+  public `b5f0983`, including one uninterrupted `cargo xtask ci`; hosted run
+  `32595812007` started zero jobs, and independent evidence remains absent under
+  ADR-0045;
 - security/dependencies: both root and fuzz advisory, ban, license, and source
   policies pass; no credential or signing boundary changed;
-- publication/privacy: public PR #65 contains only code, tests, and the root
+- publication/privacy: public PR #66 contains only code, tests, and the root
   README; this value-free status update contains no provider payload, waveform
   value, private object name, local path, credential, user location, or signing
   material. The four raw Stage-1 files remain outside Git.
 
-Exact next bounded action: after external review of public PR #65 and its
-stacked internal evidence, continue GIS-0 by separating contour, field, mark,
-label, and scene responsibilities without changing scientific products or any
-current no-basemap golden output.
+Exact next bounded action: after external review of public PR #66 and its
+stacked internal evidence, complete GIS-0 by separating rupture/station/pin
+marks plus labels, graticule, and scale chrome from the `eew-viz::map`
+compatibility facade without changing scientific products, the released source
+API, or any current no-basemap golden output.
 
 After that bounded action:
 

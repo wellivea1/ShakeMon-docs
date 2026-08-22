@@ -241,7 +241,7 @@ Iteration 0 exits would violate the canonical build order.
 | SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
 | SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the agent-authored Python document validator; internal records are excluded from public export and reviewed directly. |
 | SC-QG-03 | Maintained Python locked/linted/typed/tested | partial | Three maintained offline synthetic reference generators have exact NumPy/SciPy requirements, type annotations, deterministic generation, and byte-identical `--check` verification. No automated Python lint or type-check gate exists. No generator enters the production runtime. |
-| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32594387983` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `1b50480f55871a508932927d8b6aa65933c4c26b` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32595812007` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `b5f0983d962544462225f055e18aecf52ae64bd4` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
 | SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | ADR-0006, 73-row strict inventory, deterministic validator, and registration/result/access JSON Schemas exist; zero gates are frozen or executed and future instance validation remains required. |
 
 ### Current-lineage supplement — phase-preserving resampling
@@ -549,9 +549,47 @@ completion-row state**:
 
 This is class-6 component/conformance evidence plus class-7 physical visual and
 accessibility inspection. It is not scientific, latency, warning-time, hosted,
-cross-platform, independent-review, or operational evidence. Remaining GIS-0
-contour/field/mark/label/scene module separation and all GIS-1 context work are
-still incomplete.
+cross-platform, independent-review, or operational evidence. At that milestone,
+GIS-0 contour/field/mark/label/scene module separation and all GIS-1 context
+work were still incomplete.
+
+### Current-lineage supplement — GIS-0 scalar-field/arrival-contour modules
+
+Public commit `b5f0983d962544462225f055e18aecf52ae64bd4`, published as
+stacked PR #66, adds the next bounded GIS-0 slice **without changing any
+completion-row state**:
+
+- `eew-viz::fields` owns scalar-field options, age thresholds, honesty
+  constants, and ground-motion grid painting, including unpainted,
+  unsupported, extrapolated, aging, and stale states;
+- `eew-viz::contours` owns arrival fronts, uncertainty bands, phase styles,
+  marching-squares extraction/interpolation, and deterministic segment
+  chaining;
+- the console scene, legend, and golden harness consume those focused modules
+  directly, while `eew-viz::map` re-exports every former field/contour symbol as
+  a source-compatible facade;
+- no product, schema, journal, capture, provider, scientific, security,
+  context-source, map-package, cache, network, tile-decoder, CRS-database,
+  geocoder, or dependency boundary changed;
+- all committed no-basemap golden images remain byte-unchanged; focused tests
+  pass 167 `eew-viz` unit tests, 82 console tests, and 6 golden-frame tests;
+- exact head `b5f0983d962544462225f055e18aecf52ae64bd4` passes one
+  uninterrupted local `cargo xtask ci`: 1,267/1,267 tests, zero skipped, strict
+  Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, 23,417 deterministic offline fuzz-smoke cases, and
+  repository lints;
+- a Windows replay-end T+40 physical inspection retained the scalar field, P/S
+  fronts and uncertainty, rupture, stations, graticule, scale bar, and complete
+  no-basemap camera text in the accessibility tree;
+- hosted run `32595812007` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no test
+  evidence and leaves current-head hosted/cross-platform evidence insufficient.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time, hosted,
+cross-platform, independent-review, or operational evidence. GIS-0
+rupture/station/pin mark, label, graticule, and scale-chrome separation remains
+incomplete, as does all GIS-1 context work.
 
 ## Current conclusion
 
@@ -559,18 +597,19 @@ The repository has product-reachable acquisition, exact capture, replay,
 normalization, causal DSP, station/provider health, a native historical console,
 and synthetic engineering paths for candidate detection, P/S picking, protocol
 envelopes, backend publication, Products/Stations inspection, exact waveform
-alignment, and a client-local regional camera/display transform. It is not
-software-complete. The detector baseline is unselected; full GIS context and
-remaining map responsibility separation are absent; and there is no
+alignment, a client-local regional camera/display transform, and focused
+scalar-field/arrival-contour rendering modules. It is not software-complete.
+The detector baseline is unselected; full GIS context and remaining mark/chrome
+responsibility separation are absent; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. complete the remaining GIS-0 contour/field/mark/label/scene responsibility
-   split while preserving every no-basemap golden and continuing H1 physical
-   user testing independently;
+1. complete the remaining GIS-0 rupture/station/pin mark, label, graticule, and
+   scale-chrome responsibility split while preserving every no-basemap golden
+   and continuing H1 physical user testing independently;
 2. begin GIS-1 deterministic offline context only after the GIS-0 boundary is
    complete and its current behavior remains exact;
 3. register a broader natural corpus only through a separate lineage before any
