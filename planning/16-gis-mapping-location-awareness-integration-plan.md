@@ -47,7 +47,9 @@ backend state.
 
 It is still not a complete GIS subsystem:
 
-- no admitted basemap/context source, source manifest, attribution, or cache;
+- bounded local-only source/style/package manifest admission exists, but no
+  external source is pinned or admitted and no package decoder, rendered
+  context, persistent attribution, or cache exists;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
@@ -142,6 +144,45 @@ source, package, cache, network, CRS-database, geocoder, or dependency boundary
 changed. This is class-6 component/conformance evidence plus class-7 physical
 visual and accessibility inspection, not scientific, latency, warning-time,
 hosted, cross-platform, independent-review, or operational evidence.
+
+### 2.4 GIS-1 source/style manifest-admission evidence
+
+Public commit `e5736594be555b5052ac4de219559289ee3f59b9`, stacked as PR
+#68, implements the first bounded GIS-1 slice:
+
+- pure `eew-map-context` owns schema `eew.map-context.manifest/1` and admits one
+  caller-selected local format/style pair only after exact source, rights,
+  attribution, build, spatial, layer, package, and resource validation;
+- crate-level hard maxima and tighter caller ceilings bound the 64-KiB manifest,
+  512-MiB package, 1-GiB decoded/storage declarations, feature/point/label
+  counts, layers, attributes, citations, and limitations; bundled context must
+  declare zero network requests and bytes;
+- package paths are portable, relative, and non-traversing; redistribution and
+  cache must both be explicitly `allowed`; future schema/profile values and
+  unknown/duplicate JSON fields fail closed;
+- a separate zero-I/O verifier checks actual length before SHA-256 and returns
+  only exact bytes paired with their admitted manifest; no geographic format,
+  feature, tile, label, or style definition is decoded;
+- one 1,995-byte project-authored synthetic conformance vector has SHA-256
+  `98e12f0107f25c56efc03027bab8ff0f9a39d8c483c6a8979aab0f5d25d245d2`;
+  19 unit tests plus one conformance test cover exact receipts, identity,
+  rights, malformed input, every resource family, paths, spatial declarations,
+  timestamps, and no-I/O behavior;
+- the seventh shared fuzz target adds nine reviewed seeds and 2,087 deterministic
+  cases; the complete smoke gate now executes 25,504 cases over 104 files;
+- one uninterrupted local `cargo xtask ci` gate passes 1,287/1,287 tests,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, and repository lints on Windows/Rust 1.97.0;
+- hosted run `32598772254` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no code-
+  test or cross-platform evidence.
+
+No external GIS data, new third-party dependency, runtime I/O, renderer, cache,
+scientific product, journal, protocol, or UI behavior enters this slice. This is
+class-5 registered synthetic/fault-input evidence plus class-6 component and
+conformance evidence. It is not source-data validation, rendered-context,
+scientific, latency, warning-time, hosted, cross-platform, independent-review,
+or operational evidence.
 
 ## 3. Required separation
 
@@ -521,7 +562,9 @@ cancellation, or unavailable state.
 
 ### GIS-1 — deterministic offline context
 
-- define source/style manifests and bounded admission;
+- complete at `e573659`: define versioned source/style/package manifests,
+  bounded caller/hard admission, explicit rights/provenance, safe bundled paths,
+  and exact package-size/hash verification without file/network I/O or decoding;
 - generate a small Natural Earth-derived package and manifest;
 - draw context below science with attribution;
 - implement pan/zoom/fit/follow suspension and deterministic labels;
@@ -631,8 +674,9 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Continue GIS-0 with the behavior-preserving contour/field/mark/label/scene
-responsibility split. In parallel, define monitored-site and site-impact
-contracts. Only after all GIS-0 responsibility boundaries preserve no-basemap
-behavior should GIS-1 admit and render a tiny Natural Earth-derived context
-artifact.
+Verify and pin the authoritative Natural Earth release, exact component files,
+terms/citation, source hashes, and project generator/filter/style parameters.
+Then generate and admit the smallest deterministic local package under the
+completed manifest boundary, retaining the exact no-basemap fallback. In
+parallel, monitored-site and site-impact contracts may proceed without
+inventing missing products.
