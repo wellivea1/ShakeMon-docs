@@ -1,0 +1,121 @@
+{
+  "schema_version": "eew.exp-0005.stage-1-attempt-ledger/1",
+  "date": "2026-08-22",
+  "experiment_id": "EXP-0005",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "corpus": {
+    "acquisition_receipt_sha256": "ca47ee5bd161d55163a2fb92400b2b43f9aeff6b86dc77657583a43ac5c5cdc0",
+    "manifest_sha256": "0d6cabdd2bae8144139a6958ba66be8a563c7e00595c428575940303786b8cc1",
+    "plan_id": "ci-gate-a-smoke-2017-010-011-v1",
+    "records_per_channel": 400,
+    "raw_or_derived_values_in_report": false
+  },
+  "attempts": [
+    {
+      "attempt_id": "stage-1-attempt-1",
+      "public_commit": "798175030e6b15124cc678f122c23cd14f881fbc",
+      "scope": "gsc_isolated",
+      "verdict": "invalid_harness",
+      "output_written": false,
+      "failure": "empty_fdsn_location_label_mismatch",
+      "failure_atomic": true,
+      "successor_commit": "c99f2e936933cfec88e9a8ddf9bc51ffaeb04f89"
+    },
+    {
+      "attempt_id": "stage-1-attempt-2",
+      "public_commit": "c99f2e936933cfec88e9a8ddf9bc51ffaeb04f89",
+      "verdict": "invalid_harness",
+      "result_schema": "eew.gate-a-coverage-stage-1/1",
+      "runner_identity": "eew-core/causal-coverage-watermark-detector-input-replay/1",
+      "replay_summary_schema": "eew.causal-coverage-watermark-replay.summary/3",
+      "result_files": {
+        "gsc_isolated": {
+          "bytes": 704216,
+          "sha256": "ded03f3445757072cb86a366e93d05c578865113bb7f8b499150c4243682af96",
+          "deterministic_summary_sha256": "4cc6243d31e8e595ebab9ea61a6f93157b6316e15e0b6a9f176ff3f96f4681c9",
+          "wall_execution_duration_nanos": 35220738700
+        },
+        "pasc_isolated": {
+          "bytes": 710783,
+          "sha256": "29b4534437dd4c909e519bc2e77259d0621fce871ddaad82678c0a5d7f09c22b",
+          "deterministic_summary_sha256": "45bc8542531881f3f394019af4f699ea8e21832ed32b4afa3b1999befbb7abb6",
+          "wall_execution_duration_nanos": 26681126100
+        },
+        "combined_gsc_first": {
+          "bytes": 1408684,
+          "sha256": "3e494909c986b67cbb859ec302e65d5118968ee66d0a0203405cb7c2741970c4",
+          "deterministic_summary_sha256": "0c5ab580093ae378d43b0444a4e30b31472cda1195f2e12dc55925ca4ea1994b",
+          "wall_execution_duration_nanos": 61090220800
+        },
+        "combined_pasc_first": {
+          "bytes": 1408684,
+          "sha256": "85e67d29bc156d76fe7159ce89af1c170b33a53b63e52a42adb54efa1b0c0723",
+          "deterministic_summary_sha256": "0c5ab580093ae378d43b0444a4e30b31472cda1195f2e12dc55925ca4ea1994b",
+          "wall_execution_duration_nanos": 61182978100
+        }
+      },
+      "common_invariants": {
+        "combined_station_order_deterministic_hash_equal": true,
+        "unregistered_records": 0,
+        "unexpected_stream_observations": 0,
+        "hard_failures": 0,
+        "poisoned": false,
+        "component_overload_rejections": 0,
+        "pending_records_at_exit": 0,
+        "pending_windows_at_exit": 0,
+        "pending_slice_references_at_exit": 0,
+        "warning_capability": false,
+        "stage_two_authorized": false,
+        "private_path_or_payload_field_matches": 0
+      },
+      "invalidating_findings": {
+        "declared_phase_source": "first_record_inference",
+        "first_observed_phase_nanos": 8300000,
+        "phase_mismatch_observations_per_station": 1197,
+        "gsc_isolated_decided_windows": 2741,
+        "gsc_combined_decided_windows": 2741,
+        "pasc_isolated_decided_windows": 1216,
+        "pasc_combined_decided_windows": 2741,
+        "station_local_eof_denominator_equal": false
+      },
+      "station_scientific_hashes": {
+        "CI.GSC.--.HN": "517cf57f39151cba942b64a9b689b931c665649b97af8281fdaaa7dd16123244",
+        "CI.PASC.00.HH": "26320ff80d4e55e946edd3003efd858cc5a52a7bb739f7e4ff63b90c90188c2d",
+        "isolated_combined_equal": true
+      },
+      "candidate_valid_samples": {
+        "CI.GSC.--.HN": 0,
+        "CI.PASC.00.HH": 0,
+        "interpretable_as_frozen_stage_1_verdict": false
+      },
+      "successor_commit": "9efeed1ab640112e382328aee6d02cfe7911691e"
+    }
+  ],
+  "successor_registration": {
+    "public_commit": "9efeed1ab640112e382328aee6d02cfe7911691e",
+    "result_schema": "eew.gate-a-coverage-stage-1/2",
+    "runner_identity": "eew-core/causal-coverage-watermark-detector-input-replay/2",
+    "replay_summary_schema": "eew.causal-coverage-watermark-replay.summary/4",
+    "declared_station_phase_nanos": {
+      "CI.GSC.--.HN": 8393000,
+      "CI.PASC.00.HH": 8393000
+    },
+    "phase_provenance": [
+      "ADR-0034",
+      "ADR-0039"
+    ],
+    "station_local_eof": true,
+    "partial_eof_frames_are_counted_not_scientific": true,
+    "frozen_inputs_or_criteria_changed": false,
+    "executed": false,
+    "stage_two_or_obspy_executed": false
+  },
+  "local_gate_at_successor_commit": {
+    "command": "cargo xtask ci",
+    "tests_passed": 1231,
+    "tests_skipped": 0,
+    "earthscope_libmseed_cases": 22,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "verdict": "pass"
+  }
+}

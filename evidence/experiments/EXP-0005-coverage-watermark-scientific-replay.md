@@ -1,7 +1,8 @@
 # EXP-0005 — Coverage-watermark scientific replay and natural-record eligibility
 
-- Status: registered — no implementation, private successor output, or ObsPy
-  output inspected
+- Status: complete — two invalid Stage-1 harness attempts retained; version-2
+  Stage 1 valid; engineering invariants pass; C1 insufficient evidence; no
+  ObsPy or Stage-2 output inspected
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0034,
@@ -268,11 +269,61 @@ Git, or latency/operational relabeling.
 
 ## Results
 
-Pending. No ADR-0041 implementation, coverage-watermark private output, ObsPy
-output, or new natural-waveform result was inspected before this registration.
+The pre-registration statement remains historical: no implementation or private
+successor output was inspected before this record was frozen.
+
+Two later Stage-1 attempts are retained in
+`../reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`:
+
+1. public `7981750` failed atomically before output because the wrapper did not
+   use the canonical empty-location label;
+2. public `c99f2e9` wrote all four bounded value-free files, but is invalid
+   because it inferred the declared grid phase from the first record and used a
+   global EOF that changed the shorter station's denominator in the combined
+   slice.
+
+Neither attempt supplies a Stage-1 sample-floor verdict. The reported zero
+candidate-valid counts are invalid-harness artifacts and cannot be called pass,
+fail, or insufficient evidence. No waveform value, StationXML body, local path,
+ObsPy output, or Stage-2 metric was inspected.
+
+Before any successor output, public `9efeed1` freezes result schema `/2`, runner
+identity `/2`, replay summary `/4`, an explicit 8,393,000 ns station-local phase
+for each exact registered station, station-local EOF, and a separate partial-EOF
+denominator. The phase is anchored to accepted ADR-0034/ADR-0039 evidence rather
+than selected from EXP-0005 performance. Corpus, expected stream identities,
+frontier/window rules, 250 ms baseline, limits, floor, edge/reference convention,
+metrics, slices, and claim boundary are unchanged.
+
+The registered successor then ran once for each of the four frozen slices. The
+complete value-free result is retained in
+`../reports/2026-08-22-coverage-watermark-stage-1.{md,json}`. All four files use
+the registered version-2 identities, are below the output cap, and report zero
+hard failure, poison, unregistered record, unexpected stream, overload, pending
+record/window/slice state, warning capability, or private-content match.
+
+The two combined argument orders have identical schedule, decision, and
+deterministic-summary hashes. Each station's complete summary, replay-group
+summary, and scientific-output hash are exactly equal between isolated and both
+combined runs. GSC retains 83,700 candidate-valid 50 Hz samples after the frozen
+edge rule and passes the 30,000-sample eligibility floor. PASC retains 14,300
+and is insufficient evidence. The paired Stage-2 authorization condition is
+therefore false. No waveform value, ObsPy/evalresp output, response metric,
+detector comparison, threshold, or protected slice was inspected.
 
 ## Decision
 
-Pending. Do not change the expected streams, frontier/window/release rules,
-250 ms baseline, finite limits, sample floor, edge/reference convention,
-metrics, slices, or promote/continue/kill criteria after execution.
+The ADR-0041 coverage-watermark staging/shared-downstream engineering promotion
+criteria pass at public candidate `9efeed1`; merge and independent-review state
+remain separate from that local evidence verdict. Scientific C1 is
+`insufficient evidence`, not fail: the valid PASC Stage-1 denominator is below
+the frozen floor, so the registered Stage-2 comparison is prohibited and this
+lineage ends without detector or picker selection.
+
+Retain both invalid attempts and all four valid raw value-free successor files.
+Do not weaken the floor or edge rule, reinterpret archive recordization as live
+latency, or use the GSC-only eligibility result to claim C1. Any broader or
+replacement natural corpus requires a separately registered successor lineage.
+The next unblocked product milestone is honest console rendering of the existing
+detection and pick products with unselected-threshold, no-event-association, and
+no-warning-capability scope preserved.

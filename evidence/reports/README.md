@@ -221,3 +221,37 @@ Current Iteration 3 causal archive evidence:
   station-isolation, private value-free execution, and complete local-gate
   result; it promotes only the bounded archive execution boundary and records
   EXP-0002, DSP Gate A, and C0 as insufficient evidence
+
+Current product-reachable console evidence:
+
+- [`2026-08-22-detection-pick-console.md`](2026-08-22-detection-pick-console.md)
+- [`2026-08-22-detection-pick-console.json`](2026-08-22-detection-pick-console.json),
+  the exact shared-schema, backend-to-client, Products/Stations, lifecycle,
+  provenance, payload-refusal, accessibility, reconnect, complete-local-gate,
+  and one-machine physical-display result for public PR 63; thresholds remain
+  unselected, no event or warning is created, C1 is unchanged, and hosted or
+  independent execution remains unobserved
+- [`2026-08-22-detection-pick-waveform-markers.md`](2026-08-22-detection-pick-waveform-markers.md)
+- [`2026-08-22-detection-pick-waveform-markers.json`](2026-08-22-detection-pick-waveform-markers.json),
+  the exact schema-2 contributor/candidate join, observation-versus-publication
+  clocks, replay/lifecycle/uncertainty marker geometry, deterministic raster,
+  AccessKit/focus, uninterrupted complete-local-gate, and one-machine physical
+  Windows result for public PR 64; no channel, event, source, warning, accuracy,
+  warning-time, or live-latency claim is inferred, and hosted code execution
+  remains unobserved because all jobs failed before steps under the billing
+  state
+
+Current GIS-1 source-provenance evidence:
+
+- [`2026-08-22-natural-earth-source-provenance.md`](2026-08-22-natural-earth-source-provenance.md),
+  the exact Natural Earth Vector `v5.1.2` release/commit, six-file identity,
+  public-domain terms and voluntary citation, framed source hash, bounded
+  no-download verifier, synthetic refusal/fuzz coverage, complete local gate,
+  zero-step hosted billing failure, and metadata-only/no-payload publication
+  boundary for public PR 69; no generated package, rendered context,
+  cartographic-accuracy, scientific, latency, or operational claim is made
+- [`2026-08-22-natural-earth-source-provenance.json`](2026-08-22-natural-earth-source-provenance.json),
+  the matching generated 527-record machine inventory with 504 locked Cargo
+  packages, 17 curated records including the exact Natural Earth dataset, and 6
+  internal references; it is inventory evidence, not a release SBOM or legal
+  approval

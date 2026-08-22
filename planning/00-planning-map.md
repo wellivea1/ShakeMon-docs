@@ -134,9 +134,9 @@ Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
 
 Current application gaps include:
 
-- registered private Stage-1 ADR-0041 summaries and C1 comparison are not
-  complete; the product path is ready but supplies no private verdict by itself;
-- the console receives detection/pick products but does not render them;
+- two private Stage-1 ADR-0041 attempts are retained as invalid harness; the
+  corrected version-2 summaries are valid, but PASC is below the frozen sample
+  floor, so Stage 2 was prohibited and C1 is insufficient evidence;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has scientific product rendering but no GIS context or monitored-site
@@ -147,8 +147,9 @@ Current application gaps include:
 ### Scientific lane
 
 ```text
-registered Stage-1 summaries
-→ C1 per-stream DSP comparison
+valid version-2 Stage-1 summaries; C1 insufficient evidence
+→ separately register any broader natural corpus before inspection
+→ C1 per-stream DSP comparison only when the frozen exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location
 → arrival/shaking/intensity/decision products
@@ -158,7 +159,7 @@ registered Stage-1 summaries
 ### UI/product lane
 
 ```text
-render existing detection and pick products
+Products/Stations rendering and exact waveform-marker alignment complete
 → add hypothesis/source/arrival views as products exist
 → preserve external-reference versus system-product distinction
 → run H1 physical user testing continuously
@@ -167,9 +168,13 @@ render existing detection and pick products
 ### GIS/location lane
 
 ```text
-split map responsibilities without visual change
-→ camera/display-transform contract
-→ deterministic offline geographic context
+camera/display-transform contract complete
+→ scalar-field and arrival-contour modules complete without visual change
+→ mark, label, and map-chrome ownership complete without visual change
+→ GIS-1 source/style manifests and bounded admission complete
+→ Natural Earth source/rights/build lineage pinned at exact bytes
+→ generate and admit deterministic offline context
+→ render context below science with attribution and exact fallback
 → monitored-site/privacy path
 → site-impact products
 → optional detailed local map package
@@ -187,7 +192,7 @@ A gate controls evidence use or promotion, not unrelated engineering.
   experimental products.
 - DSP Gate B blocks protected comparison and model selection.
 - H1 user testing evaluates software/UX, not detector accuracy.
-- GIS-0/GIS-1 may proceed with deterministic products while C1 is open.
+- GIS-0/GIS-1 may proceed with deterministic products without a C1 pass.
 - Site-impact contracts may be implemented before a source/shaking producer, but
   unavailable state must remain explicit.
 - Live shadow requires a registered live stream profile and measured receipt

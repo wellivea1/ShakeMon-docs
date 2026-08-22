@@ -1,0 +1,299 @@
+{
+  "schema_version": "eew.exp-0005.stage-1-result/1",
+  "date": "2026-08-22",
+  "experiment_id": "EXP-0005",
+  "public_commit": "9efeed1ab640112e382328aee6d02cfe7911691e",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "verdict": {
+    "stage_1_harness": "valid",
+    "coverage_watermark_engineering_invariants": "pass",
+    "scientific_gate_c1": "insufficient_evidence",
+    "stage_two_authorized": false,
+    "stage_two_executed": false,
+    "reason": "pasc_candidate_valid_samples_below_frozen_floor"
+  },
+  "corpus": {
+    "acquisition_receipt_schema": "eew.scedc-corpus-plan.acquisition-receipt/1",
+    "acquisition_receipt_sha256": "ca47ee5bd161d55163a2fb92400b2b43f9aeff6b86dc77657583a43ac5c5cdc0",
+    "manifest_sha256": "0d6cabdd2bae8144139a6958ba66be8a563c7e00595c428575940303786b8cc1",
+    "plan_id": "ci-gate-a-smoke-2017-010-011-v1",
+    "records_per_channel": 400,
+    "raw_or_derived_values_in_report": false
+  },
+  "frozen_configuration": {
+    "result_schema": "eew.gate-a-coverage-stage-1/2",
+    "runner_identity": "eew-core/causal-coverage-watermark-detector-input-replay/2",
+    "replay_summary_schema": "eew.causal-coverage-watermark-replay.summary/4",
+    "declared_station_phase_nanos": {
+      "CI.GSC.--.HN": 8393000,
+      "CI.PASC.00.HH": 8393000
+    },
+    "native_sample_rate_hz": 100,
+    "target_sample_rate_hz": 50,
+    "window_duration_seconds": 1,
+    "sample_floor_per_station": 30000,
+    "edge_rule": "ceil(0.05 * uninterrupted segment duration) + 60 seconds from both ends",
+    "station_local_eof": true,
+    "partial_eof_frames_are_counted_not_scientific": true,
+    "frozen_inputs_or_criteria_changed": false
+  },
+  "result_files": {
+    "gsc_isolated": {
+      "file_name": "gsc-isolated-v2.json",
+      "bytes": 704606,
+      "sha256": "41296dd90641a1e5869d6e70d071f64b82ee5781ba01b117fca0339995cc194f",
+      "wall_execution_duration_nanos": 96031806200,
+      "object_inputs": 3,
+      "stream_registrations": 3,
+      "replay_records": 1200,
+      "deterministic_summary_sha256": "ea6315f5ae1eda30088c626f97d425cc4fefdaac3f12e831b2e7b2ac2188ddc3",
+      "decision_summary_sha256": "ba38aca168c3e5ed1d98dc7d5c4cba7aa4dd4c30bef3d3c75e4a3a042d4ced12",
+      "schedule_sha256": "00078ccbe49a3cfa66b5e41ec32895ed3440a45b6a1fc35c2781caadf5e7dd49",
+      "decided_windows": 2740,
+      "coverage_ready_windows": 2731,
+      "unavailable_windows": 9,
+      "undecidable_eof_frames": 1,
+      "barrier_reasons": {
+        "end_of_input": 3,
+        "phase_mismatch": 3,
+        "proven_gap": 3
+      },
+      "stage_two_authorized": false
+    },
+    "pasc_isolated": {
+      "file_name": "pasc-isolated-v2.json",
+      "bytes": 711190,
+      "sha256": "e83bfe85d8729cd6dab913366a2f3ace082eb9f5597896ed93f9d0cfc2070646",
+      "wall_execution_duration_nanos": 339984670300,
+      "object_inputs": 3,
+      "stream_registrations": 3,
+      "replay_records": 1200,
+      "deterministic_summary_sha256": "590904c3cdc804004cadc3826b2828771eaa1cdbbd286ba8a5dee3c0c90743a0",
+      "decision_summary_sha256": "63966752acf9730cb413e91a3883115bc84c9233eb9977d843c3c73452619efb",
+      "schedule_sha256": "6602c9d768446af0d20baa06fe708249ce8931a0816680caae5336798a2e79d3",
+      "decided_windows": 1216,
+      "coverage_ready_windows": 1156,
+      "unavailable_windows": 60,
+      "undecidable_eof_frames": 1,
+      "barrier_reasons": {
+        "end_of_input": 3,
+        "phase_mismatch": 3,
+        "proven_gap": 3
+      },
+      "stage_two_authorized": false
+    },
+    "combined_gsc_first": {
+      "file_name": "combined-gsc-first-v2.json",
+      "bytes": 1409266,
+      "sha256": "8cf3777295aa1e9c164cf0de4a1185a0cb8c17e0da599438e706e784aca7d531",
+      "wall_execution_duration_nanos": 438106132800,
+      "object_inputs": 6,
+      "stream_registrations": 6,
+      "replay_records": 2400,
+      "deterministic_summary_sha256": "b4473737435fc9c6447fdf47748a420c36cd6aa9097074ac562369aa8b9f0a1a",
+      "decision_summary_sha256": "3c2d90ee8c5618e3c95be0b7f4702f5bf06d51c2c700c29f1207b95456ae232f",
+      "schedule_sha256": "2e7c5f66ab8958313fae17ad7a8248ce7f84c7827b0e8ebfb1fc73070e2c870b",
+      "decided_windows": 3956,
+      "coverage_ready_windows": 3887,
+      "unavailable_windows": 69,
+      "undecidable_eof_frames": 2,
+      "barrier_reasons": {
+        "end_of_input": 6,
+        "phase_mismatch": 6,
+        "proven_gap": 6
+      },
+      "stage_two_authorized": false
+    },
+    "combined_pasc_first": {
+      "file_name": "combined-pasc-first-v2.json",
+      "bytes": 1409266,
+      "sha256": "f8013f518b19f72e39301298891e4fa2dc7f7cf00cae4c2ffe8b49c3c9d0a239",
+      "wall_execution_duration_nanos": 435851055800,
+      "object_inputs": 6,
+      "stream_registrations": 6,
+      "replay_records": 2400,
+      "deterministic_summary_sha256": "b4473737435fc9c6447fdf47748a420c36cd6aa9097074ac562369aa8b9f0a1a",
+      "decision_summary_sha256": "3c2d90ee8c5618e3c95be0b7f4702f5bf06d51c2c700c29f1207b95456ae232f",
+      "schedule_sha256": "2e7c5f66ab8958313fae17ad7a8248ce7f84c7827b0e8ebfb1fc73070e2c870b",
+      "decided_windows": 3956,
+      "coverage_ready_windows": 3887,
+      "unavailable_windows": 69,
+      "undecidable_eof_frames": 2,
+      "barrier_reasons": {
+        "end_of_input": 6,
+        "phase_mismatch": 6,
+        "proven_gap": 6
+      },
+      "stage_two_authorized": false
+    }
+  },
+  "station_results": {
+    "CI.GSC.--.HN": {
+      "group": "CI.GSC.--.HN",
+      "decided_windows": 2740,
+      "complete_windows": 2731,
+      "unavailable_windows": 9,
+      "frames": 2740,
+      "available_frames": 2731,
+      "unavailable_frames": 9,
+      "undecidable_eof_frames": 1,
+      "eligible_frames": 2731,
+      "degraded_frames": 0,
+      "ineligible_frames": 9,
+      "startup_frames": 2,
+      "reset_frames": 9,
+      "startup_invalid_samples": 0,
+      "reset_invalid_samples": 50,
+      "other_invalid_samples": 1482,
+      "degraded_output_samples": 0,
+      "ineligible_output_samples": 0,
+      "proven_gap_observations": 0,
+      "barrier_observations": 6,
+      "late_observations": 0,
+      "gap_affected_decisions": 0,
+      "recordization_wait_nanos": {
+        "count": 2740,
+        "minimum": 840000000,
+        "median": 5300000000,
+        "nearest_rank_p95": 6730001000,
+        "maximum": 6870001000
+      },
+      "component_availability_spread_nanos": {
+        "count": 2740,
+        "minimum": 0,
+        "median": 3790000000,
+        "nearest_rank_p95": 7070000000,
+        "maximum": 7770000000
+      },
+      "release_batch_size": {
+        "count": 902,
+        "minimum": 1,
+        "median": 3,
+        "nearest_rank_p95": 5,
+        "maximum": 7
+      },
+      "candidate_samples": {
+        "comparison_segments": 42,
+        "valid_sample_upper_bound": 135018,
+        "edge_excluded_samples": 51318,
+        "remaining_candidate_valid_samples": 83700
+      },
+      "frozen_sample_floor": 30000,
+      "meets_station_sample_floor": true,
+      "sample_floor_verdict": "pass",
+      "scientific_output_sha256": "b2573dff29590db72df63d3d325ba03de460d7637ad41b8748fc2fdb92382d4a",
+      "stage_two_response_comparison": "not_run",
+      "c1_verdict": "insufficient_evidence"
+    },
+    "CI.PASC.00.HH": {
+      "group": "CI.PASC.00.HH",
+      "decided_windows": 1216,
+      "complete_windows": 1156,
+      "unavailable_windows": 60,
+      "frames": 1216,
+      "available_frames": 1156,
+      "unavailable_frames": 60,
+      "undecidable_eof_frames": 1,
+      "eligible_frames": 1156,
+      "degraded_frames": 0,
+      "ineligible_frames": 60,
+      "startup_frames": 2,
+      "reset_frames": 60,
+      "startup_invalid_samples": 0,
+      "reset_invalid_samples": 50,
+      "other_invalid_samples": 1482,
+      "degraded_output_samples": 0,
+      "ineligible_output_samples": 0,
+      "proven_gap_observations": 0,
+      "barrier_observations": 6,
+      "late_observations": 0,
+      "gap_affected_decisions": 0,
+      "recordization_wait_nanos": {
+        "count": 1216,
+        "minimum": 240000000,
+        "median": 2350001000,
+        "nearest_rank_p95": 3340000000,
+        "maximum": 56660001000
+      },
+      "component_availability_spread_nanos": {
+        "count": 1216,
+        "minimum": 0,
+        "median": 2880000000,
+        "nearest_rank_p95": 3629999000,
+        "maximum": 4350001000
+      },
+      "release_batch_size": {
+        "count": 818,
+        "minimum": 1,
+        "median": 1,
+        "nearest_rank_p95": 3,
+        "maximum": 57
+      },
+      "candidate_samples": {
+        "comparison_segments": 135,
+        "valid_sample_upper_bound": 56268,
+        "edge_excluded_samples": 41968,
+        "remaining_candidate_valid_samples": 14300
+      },
+      "frozen_sample_floor": 30000,
+      "meets_station_sample_floor": false,
+      "sample_floor_verdict": "insufficient_evidence",
+      "scientific_output_sha256": "cceb8141064d458067c92bafa429365323490934d379654a7fc46c2708aead90",
+      "stage_two_response_comparison": "not_run",
+      "c1_verdict": "insufficient_evidence"
+    }
+  },
+  "common_invariants": {
+    "all_four_registered_runs_completed_once": true,
+    "result_files_below_16_mib": true,
+    "explicit_phase_registered_for_all_streams": true,
+    "combined_station_order_schedule_hash_equal": true,
+    "combined_station_order_decision_hash_equal": true,
+    "combined_station_order_deterministic_hash_equal": true,
+    "isolated_combined_station_summaries_exactly_equal": true,
+    "isolated_combined_replay_group_summaries_exactly_equal": true,
+    "synthetic_no_early_release_and_no_revision_properties": "pass_at_public_commit",
+    "unregistered_records_all_runs": 0,
+    "unexpected_stream_observations_all_runs": 0,
+    "hard_failures_all_runs": 0,
+    "poisoned_any_run": false,
+    "overload_rejections_all_stages_all_runs": 0,
+    "pending_records_at_exit_all_runs": 0,
+    "pending_windows_at_exit_all_runs": 0,
+    "pending_slice_references_at_exit_all_runs": 0,
+    "warning_capability_any_run": false,
+    "forbidden_private_content_marker_matches": 0,
+    "forbidden_payload_or_path_key_matches": 0
+  },
+  "stage_two": {
+    "authorization_requires_two_stations_at_or_above_floor": true,
+    "all_reported_stations_meet_floor": false,
+    "authorized": false,
+    "obspy_or_evalresp_executed": false,
+    "waveform_values_inspected": false,
+    "disposition": "prohibited_by_frozen_continue_rule"
+  },
+  "local_gate_at_public_commit": {
+    "command": "cargo xtask ci",
+    "tests_passed": 1231,
+    "tests_skipped": 0,
+    "earthscope_libmseed_cases": 22,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "verdict": "pass",
+    "hosted_or_independent_evidence": "unobserved"
+  },
+  "claim_limits": {
+    "live_latency_claim": false,
+    "warning_time_claim": false,
+    "detector_or_picker_accuracy_claim": false,
+    "threshold_selected": false,
+    "operational_qualification": false,
+    "warning_capability": false
+  },
+  "private_output_retention": {
+    "raw_value_free_results_retained_outside_git": true,
+    "local_paths_recorded_in_git": false,
+    "private_object_names_recorded_in_git": false,
+    "raw_or_derived_waveform_values_recorded_in_git": false
+  }
+}
