@@ -179,7 +179,7 @@ Iteration 0 exits would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | partial | `eew-detect` defines bounded `DetectionCandidate` and `PhasePick` contracts, recursive STA/LTA and explicitly named `baer-kradolfer-recursive` candidate methods under one invariant suite, bounded AIC onset refinement, and distinct P/S assessment paths. Every shipped threshold carries `ThresholdBasis::Unselected`; no test or report selects a method or claims accuracy, sensitivity, or warning time. `eew-station` connects production `DetectorInputFrame` values to the narrow detector layer while retaining source, metadata epoch, units, sample grid, eligibility, clipping/saturation, reset lineage, stage identities, observation wait, and measured adapter compute time. Synthetic miniSEED integration proves packetization invariance, station isolation, mutually exclusive P/S declarations, stable product identity, candidate-to-pick lineage, and publication as `DetectionObservation` and `PhasePick` envelopes through the authoritative backend ledger. No natural-waveform comparison, real-data tuning, calibrated threshold, protected evaluation, baseline selection, association, or event claim exists. |
+| SC-SP-01 | Transparent classical causal detector | partial | `eew-detect` implements recursive STA/LTA and explicitly named `baer-kradolfer-recursive` candidate methods under one invariant suite, bounded AIC onset refinement, and distinct P/S assessment paths. Every shipped threshold carries `ThresholdBasis::Unselected`; no test or report selects a method or claims accuracy, sensitivity, or warning time. `eew-station` connects production `DetectorInputFrame` values to the narrow detector layer while retaining source, metadata epoch, units, sample grid, eligibility, clipping/saturation, reset lineage, stage identities, observation wait, and measured adapter compute time. Synthetic miniSEED integration proves packetization invariance, station isolation, mutually exclusive P/S declarations, stable product identity, candidate-to-pick lineage, and publication as `DetectionObservation` and `PhasePick` envelopes through the authoritative backend ledger. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` moves the language-neutral record readers into `eew-products`, preserves released schema-1/source-path readers, requires schema-2 threshold/refiner/exact-contributor provenance, binds candidate identity to the complete station representation, and makes both products inspectable in the native console without creating an event. No natural-waveform comparison, real-data tuning, calibrated threshold, protected evaluation, baseline selection, association, or event claim exists. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
@@ -208,17 +208,17 @@ Iteration 0 exits would violate the canonical build order.
 | SC-AP-03 | Issue/update/escalate/expand/downgrade/cancel/expire with hysteresis | not_implemented | Iteration 10. |
 | SC-AP-04 | Exact policy/science provenance and separated outcome metrics | not_implemented | Iteration 10 ledger and evaluation. |
 | SC-AP-05 | Distinguish physically unwarnable sites from software failures | not_implemented | Iteration 10 evaluation. |
-| SC-DP-01 | Versioned language-neutral internal schemas for all products/health | not_implemented | Iterations 1, 10, and 11. Capture JSON is not the semantic protocol. |
+| SC-DP-01 | Versioned language-neutral internal schemas for all products/health | partial | `eew-protocol` provides the common language-neutral envelope and product-kind boundary. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` places detection-candidate and phase-pick schema-2 readers in neutral `eew-products`, preserves immutable schema-1 readers, and rejects unsupported or incomplete current payloads. Complete schemas and conformance evidence for every health, hypothesis, magnitude, intensity, decision, and external-distribution product remain absent. |
 | SC-DP-02 | Ordered, idempotent, expiring revisions with stable IDs/provenance/uncertainty | not_implemented | Iteration 11. |
 | SC-DP-03 | Signing, replay protection, reconnect, and state recovery | not_implemented | Iterations 11 and 13; keys/operator externally blocked for activation. |
 | SC-DP-04 | Appropriate external adapters without dictating internal model | not_implemented | Iteration 11, consumer-driven. |
 | SC-DP-05 | Distribution latency separate from scientific latency | not_implemented | Iteration 11. |
 | SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is an authoritative background process and `eew-console` is a separate native client projection with tested disconnect/reconnect and stale-state behavior. The notification presentation seam is closed by default and no scientific alert engine, operating-system delivery service, restart-persistent decision router, or qualified UI-independent alert path exists. |
-| SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | not_implemented | Iteration 12 with privacy controls. |
-| SC-UI-03 | Distinguish product/source types and expose P/S arrivals | not_implemented | Iteration 12. |
+| SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | partial | Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` renders detection/pick envelope lifecycle, revision, uncertainty, confidence state, exact input, detector/picker/refiner, threshold, reset, and latency provenance plus payload-refusal status. Saved locations, policy controls, user-location privacy flows, and later scientific/decision product states remain absent. |
+| SC-UI-03 | Distinguish product/source types and expose P/S arrivals | partial | The native console already distinguishes source/ground-motion product bases and modeled P/S arrival fields. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` separately labels station detection candidates and P/S/indeterminate phase-pick families, joining a pick only through explicit candidate identity and adding no event/map mark without authoritative geometry. Exact waveform-lane markers, future multi-track source products, and full product-chain comparison remain absent. |
 | SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
-| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | not_implemented | Iteration 12. |
-| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | not_implemented | Iteration 12 and independent review before public stages. |
+| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact waveform marker synchronization, realistic product-rate/long-session testing, and the later scientific/decision chain remain absent. |
+| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views and passed one 1440×900 Windows physical-display inspection. Independent assistive-technology, supported-platform, device, and user review remain absent. |
 | SC-UI-07 | Never present stale/expired alerts as current | not_implemented | Iterations 11-12 conformance tests. |
 | SC-PE-01 | Warning and later impact products remain separate | not_implemented | Later product lifecycle. |
 | SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Immutable ledger required. |
@@ -523,17 +523,18 @@ modeled latency and not hosted or independent reproduction.
 The repository has product-reachable acquisition, exact capture, replay,
 normalization, causal DSP, station/provider health, a native historical console,
 and synthetic engineering paths for candidate detection, P/S picking, protocol
-envelopes, and backend publication. It is not software-complete. The detector
-baseline is unselected, the console does not render detection/pick products,
-and there is no association, location, magnitude, ground-motion/intensity
-producer, scientific alert policy, public distribution system, or protective
-automation.
+envelopes, backend publication, and Products/Stations inspection of those
+station records. It is not software-complete. The detector baseline is
+unselected, detection/pick waveform alignment is absent, and there is no
+association, location, magnitude, ground-motion/intensity producer, scientific
+alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. render already-published historical detection/pick products without
-   inventing event identity or selected thresholds;
+1. align already-rendered detection/pick products with exact waveform viewport
+   lanes and replay time without inventing a channel, event identity, or
+   selected threshold;
 2. begin the GIS-0 camera/display-transform foundation and continue H1 physical
    user testing independently;
 3. register a broader natural corpus only through a separate lineage before any

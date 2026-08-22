@@ -1,0 +1,160 @@
+{
+  "schema_version": "eew.detection-pick-console-evidence/1",
+  "date": "2026-08-22",
+  "public_commit": "8dd04c0a0db6e575c512d1541ffe5cc67d269519",
+  "public_pull_request": {
+    "number": 63,
+    "url": "https://github.com/wellivea1/seismic-code/pull/63",
+    "base": "codex/exp0005-stage1-runner",
+    "head": "codex/detection-pick-console"
+  },
+  "evidence_classes": {
+    "automated_engineering": "6_component_tests_and_analytical_reasoning",
+    "physical_display": "7_visual_demo_on_one_maintainer_machine"
+  },
+  "verdicts": {
+    "shared_station_product_contracts": "pass",
+    "released_schema_read_compatibility": "pass",
+    "unknown_or_incomplete_current_schema_refusal": "pass",
+    "candidate_identity_binds_complete_station_representation": "pass",
+    "authoritative_backend_to_console_path": "pass",
+    "products_view_station_product_rendering": "pass",
+    "stations_view_candidate_pick_linkage": "pass",
+    "persistent_no_event_no_warning_scope": "pass",
+    "accessibility_text_coverage": "pass",
+    "coherent_reconnect_clears_prior_session_error": "pass",
+    "physical_display_1440x900": "pass",
+    "waveform_marker_alignment": "not_implemented",
+    "event_association": "not_implemented",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "hosted_cross_platform_execution": "unobserved",
+    "independent_review": "unobserved"
+  },
+  "contracts": {
+    "detection_schema_current": "eew.detection-candidate/2",
+    "detection_schema_compatible_reader": "eew.detection-candidate/1",
+    "phase_pick_schema_current": "eew.phase-pick/2",
+    "phase_pick_schema_compatible_reader": "eew.phase-pick/1",
+    "neutral_owner": "eew-products",
+    "compatibility_paths": [
+      "eew_detect::candidate",
+      "eew_detect::pick"
+    ],
+    "current_detection_additions": [
+      "threshold_basis",
+      "contributing_sources"
+    ],
+    "current_pick_additions": [
+      "threshold_basis",
+      "refiner_identity",
+      "refiner_threshold_basis"
+    ]
+  },
+  "product_path": {
+    "producer": "eew-station",
+    "envelope_store_and_replay_authority": "eew-backend",
+    "consumer": "eew-console",
+    "rendered_views": [
+      "Products",
+      "Stations"
+    ],
+    "candidate_pick_join_key": "candidate_id",
+    "implicit_station_or_event_inference": false,
+    "synthetic_fixture_records": {
+      "detection_candidates": 1,
+      "phase_picks": 1,
+      "threshold_basis": "unselected",
+      "declares_event": false,
+      "warning_capability": false
+    }
+  },
+  "local_validation": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "aggregate_command": "cargo xtask ci",
+    "aggregate_first_attempt": "environment_interrupted_after_rustdoc",
+    "aggregate_interruption": "cargo-deny advisory database lock was read-only inside the managed sandbox",
+    "all_constituent_gates_on_identical_tree": "pass",
+    "nextest": {
+      "passed": 1243,
+      "failed": 0,
+      "skipped": 0
+    },
+    "doctests": {
+      "passed": 1,
+      "failed": 0
+    },
+    "earthscope_libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "format": "pass",
+    "workspace_check_all_targets_all_features": "pass",
+    "strict_clippy_all_targets_all_features": "pass",
+    "fuzz_check_and_strict_clippy": "pass",
+    "rustdoc_deny_warnings": "pass",
+    "root_dependency_policy_outside_read_only_lock": "pass",
+    "fuzz_dependency_policy_outside_read_only_lock": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo_format": "pass"
+  },
+  "physical_display": {
+    "platform": "Windows",
+    "window_size": "1440x900",
+    "backend_mode": "bundled_project_authored_synthetic_replay",
+    "checked_views": [
+      "Map",
+      "Products",
+      "Stations"
+    ],
+    "checked_states": [
+      "connected",
+      "replay_end",
+      "detection_candidate_card",
+      "phase_pick_card",
+      "station_candidate_pick_link",
+      "persistent_claim_limit_chips"
+    ],
+    "finding_fixed_during_review": "a prior named-pipe connection error remained visible after a coherent reconnect",
+    "post_fix_recheck": "pass"
+  },
+  "hosted_execution": {
+    "github_actions_run": 32588497503,
+    "jobs_configured": 12,
+    "jobs_started": 0,
+    "verdict": "not_code_test_evidence",
+    "reason": "GitHub reported failed account payments or an Actions spending limit before every job started"
+  },
+  "software_completion_status": {
+    "command": "cargo xtask completion-status --json",
+    "expected_exit_code": 1,
+    "terminal_status": "Checkpoint — continuation required",
+    "software_complete": false,
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0
+  },
+  "claim_limits": {
+    "detector_or_picker_accuracy_claim": false,
+    "threshold_selected": false,
+    "event_declared": false,
+    "association_implemented": false,
+    "warning_capability": false,
+    "warning_time_claim": false,
+    "latency_claim": false,
+    "operational_qualification": false
+  },
+  "privacy_and_publication": {
+    "provider_access": false,
+    "private_waveform_access": false,
+    "raw_or_derived_waveform_values_recorded": false,
+    "private_paths_or_object_names_recorded": false,
+    "new_credentials_or_signing_boundary": false,
+    "public_files": "code_tests_and_root_readme_only"
+  },
+  "next_bounded_action": "align decoded detection and pick evidence with exact waveform viewport lanes and replay time without inferring channels, event identity, or selected thresholds"
+}

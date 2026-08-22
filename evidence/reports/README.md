@@ -221,3 +221,13 @@ Current Iteration 3 causal archive evidence:
   station-isolation, private value-free execution, and complete local-gate
   result; it promotes only the bounded archive execution boundary and records
   EXP-0002, DSP Gate A, and C0 as insufficient evidence
+
+Current product-reachable console evidence:
+
+- [`2026-08-22-detection-pick-console.md`](2026-08-22-detection-pick-console.md)
+- [`2026-08-22-detection-pick-console.json`](2026-08-22-detection-pick-console.json),
+  the exact shared-schema, backend-to-client, Products/Stations, lifecycle,
+  provenance, payload-refusal, accessibility, reconnect, complete-local-gate,
+  and one-machine physical-display result for public PR 63; thresholds remain
+  unselected, no event or warning is created, C1 is unchanged, and hosted or
+  independent execution remains unobserved

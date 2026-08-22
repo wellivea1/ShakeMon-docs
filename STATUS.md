@@ -16,15 +16,19 @@ Protective automation:      absent
 ```text
 Public repository:   wellivea1/seismic-code
 Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
-Public milestone:    9efeed1ab640112e382328aee6d02cfe7911691e (PR #62)
+Public milestone:    8dd04c0a0db6e575c512d1541ffe5cc67d269519 (PR #63)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The public milestone head was reproduced locally in this environment:
+The public milestone head was reproduced locally in this environment. The
+managed sandbox interrupted the aggregate command only when `cargo deny` could
+not take its read-only external advisory-database lock; both dependency graphs
+were then run outside that lock and passed, as did every remaining constituent
+gate on the identical clean tree:
 
 ```text
-cargo xtask ci
-1,231 tests, zero skipped
+complete cargo xtask ci constituent sequence
+1,243 tests, zero skipped
 23,417 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, and repository lints
@@ -32,17 +36,18 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 This is one maintainer environment, not independent review. Public PRs #60,
-#61, and #62 remain open and unreviewed. Hosted GitHub Actions still
-terminates every job before steps execute because of the account
+#61, #62, and #63 remain open and unreviewed. Hosted run `32588497503` for PR
+#63 terminated all 12 jobs before steps executed because of the account
 billing/spending state. ADR-0045 records the temporary maintainer policy and the
 evidence still unobserved: hosted Linux/macOS/additional-Windows execution,
 hosted sanitizers, coverage, and a second independent environment.
 
 ```text
-Current iteration:     Iteration 3/4 gate boundary
-Bounded milestone:     EXP-0005 Stage 1 valid; honest C1 disposition recorded
-Engineering gate:      pass at 9efeed1ab640112e382328aee6d02cfe7911691e
+Current iteration:     Iteration 3/4 product-reachability boundary
+Bounded milestone:     Detection/pick Products and Stations slice complete
+Engineering gate:      pass at 8dd04c0a0db6e575c512d1541ffe5cc67d269519
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
+Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
 ## 2. Product-reachable application
@@ -58,6 +63,14 @@ The integrated tree contains:
 - real archive waveforms and metadata in the native console;
 - bounded waveform viewports, replay/seek/step, diagnostics, accessibility, and
   one-command launch;
+- validated detection-candidate and phase-pick readers in neutral
+  `eew-products`, with released schema-1 compatibility and strict schema-2
+  provenance requirements;
+- dedicated Products and Stations rendering for station detection/pick
+  lifecycle, phase, uncertainty, threshold, input, reset, latency, and
+  detector/picker/refiner provenance;
+- explicit candidate-to-pick joins with no inferred station, event, source, or
+  warning, plus payload-refusal and accessibility coverage;
 - live-feed and local-notification presentation seams that remain inert.
 
 Recorded gates:
@@ -67,6 +80,7 @@ B0 — pass
 U0 — pass
 B1 — pass
 H1 — pass for historical UI/engineering use
+Lane-B station/product slice — pass at public 8dd04c0
 ```
 
 H1 physical user testing may continue. It is not detector or warning evidence.
@@ -86,6 +100,10 @@ Implemented:
 - P and S assessment/refinement paths;
 - `eew-station` adapter from DetectorInputFrame to detection/pick records;
 - detection/pick product envelopes through the backend store and journal;
+- schema-2 records explicitly retain threshold basis, exact contributing
+  sources, and onset-refiner provenance while schema-1 readers remain usable;
+- candidate identity is bound to provider, metadata epoch, component state,
+  and the complete contributing-source representation;
 - historical-session schema 2 declares an exact expected-stream registry while
   schema 1 remains raw-playback compatible;
 - verified schema-2 sessions drive ADR-0041 coverage-watermark release and
@@ -163,10 +181,17 @@ Threshold provenance remains `Unselected`. Before per-stream C1:
 
 ## 4. Current UI gaps
 
-The backend publishes `DetectionObservation` and `PhasePick` products, and they
-reach clients through snapshots/deltas. The console product ledger can retain
-all product kinds, but no dedicated detection/pick map, station, waveform, or
-product rendering exists yet.
+The backend publishes `DetectionObservation` and `PhasePick` products through
+snapshots/deltas. The console now validates and renders them in dedicated
+Products cards and candidate-linked Stations history. Persistent chips state
+station observation, no event association, development/unselected thresholds,
+and no warning capability. Unknown or incomplete current schemas are retained
+as refused payloads rather than partially interpreted.
+
+Exact waveform-lane markers remain absent. The schema now carries every
+contributing source needed to implement them without channel-suffix inference;
+map event marks remain intentionally absent because station products provide no
+authoritative event/source geometry.
 
 Association, event hypotheses, source location, magnitude, arrival fields,
 shaking/intensity, and scientific decision products remain absent.
@@ -205,9 +230,10 @@ change the frozen deadline or floor.
 ### Lane B — existing scientific products in the UI
 
 ```text
-render detections and picks from backend envelopes
-→ show station/time/phase/quality/threshold/reset lineage
-→ align markers with waveform viewports and replay clock
+decode and validate detections/picks from backend envelopes       complete 8dd04c0
+→ show station/product lifecycle, phase, quality, threshold,
+  input, reset, refiner, and latency lineage                     complete 8dd04c0
+→ align markers with exact waveform viewports and replay clock   next
 → preserve external-reference versus system-product distinction
 ```
 
@@ -274,15 +300,16 @@ Historical playback remains the first UI mode, not the terminal architecture.
 
 ## 8. Current risks
 
-- ADR-0041 may still fail the frozen exposure floor.
-- The corrected explicit phase may still expose legitimate barriers or
-  insufficient coverage; invalid attempts cannot be reused as a verdict.
-- A private descriptor or stream may fail the new exact registry/epoch/geometry
-  contract; that is an explicit exclusion or insufficient-evidence result, not
-  permission to weaken the contract.
+- EXP-0005 is closed at `insufficient evidence`; its invalid attempts cannot be
+  reused, its frozen floor cannot be weakened, and Stage 2 remains prohibited.
+- A future natural-corpus lineage may still expose legitimate barriers or
+  insufficient coverage; that requires a new registration, not reopening the
+  protected EXP-0005 outcome.
 - Archive packetization cannot establish live provider timing.
-- Unselected detector outputs may be misread as earthquake detections unless the
-  UI labels their scope explicitly.
+- Product and station views now label unselected station observations
+  explicitly; the same scope must survive the next waveform-marker slice.
+- A waveform marker could silently imply the wrong channel unless it uses the
+  schema-2 exact `contributing_sources` list rather than name inference.
 - No event association or source authority exists.
 - GIS work could create a second rendering authority or duplicate science if not
   kept behind the plan-16 boundary.
@@ -298,24 +325,28 @@ Standing-lane status at this milestone:
 - capture/integrity: no capture format, provider, permission, or retained raw
   material changed; immutable readers and the differential verifier remain
   green;
-- CI/replay/corpus: the complete local gate is green at the exact public hash;
-  hosted and independent evidence remains absent under ADR-0045;
+- CI/replay/corpus: all complete-local-gate constituents are green at exact
+  public `8dd04c0`; the aggregate sandbox invocation's only interruption was
+  the read-only external advisory lock, and both policy graphs then passed
+  outside that lock; hosted and independent evidence remains absent under
+  ADR-0045;
 - security/dependencies: both root and fuzz advisory, ban, license, and source
   policies pass; no credential or signing boundary changed;
-- publication/privacy: only public code/tests/README and value-free internal
-  records are committed; the four raw Stage-1 result files, private waveform
-  values, object names, and local paths remain outside Git.
+- publication/privacy: public PR #63 contains only code, tests, and the root
+  README; this value-free report contains no provider payload, waveform value,
+  private object name, local path, credential, user location, or signing
+  material. The four raw Stage-1 files remain outside Git.
 
-Exact next bounded action: publish the valid EXP-0005 Stage-1 report and this
-cursor as one stacked internal review unit, then implement the first bounded
-Lane-B slice in a separate public PR: decode and render the existing backend
-`DetectionObservation` and `PhasePick` envelopes without creating event identity
-or selected thresholds.
+Exact next bounded action: after external review of public PR #63 and its
+stacked internal evidence, implement one separate public slice that aligns the
+decoded detection and pick with exact waveform viewport lanes and replay time
+using schema-2 `contributing_sources`. Do not infer a channel, event identity,
+source geometry, selected threshold, or warning.
 
 After that bounded action:
 
-1. Add station/product/waveform presentation and persistent unselected-threshold,
-   no-event-association, and no-warning-capability scope.
+1. Preserve the completed station/product scope on exact waveform markers and
+   add marker lifecycle/replay tests.
 2. Begin GIS-0: split projection/contour/marks/scene responsibilities, introduce
    `MapCameraState`, and preserve every current no-basemap golden frame exactly.
 3. Continue H1 physical user testing.
