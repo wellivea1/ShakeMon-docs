@@ -237,11 +237,11 @@ Iteration 0 exits would violate the canonical build order.
 | SC-RS-07 | Release provenance and SBOM | partial | Root `LICENSE` and scoped `NOTICE` exist and a validated machine-readable Iteration 0 inventory records 197 items. Release-grade SPDX/CycloneDX, complete third-party notices, Corresponding Source packaging, attestations, authorship approval, and reproducible-build evidence remain Iteration 13 work. |
 | SC-RS-08 | Location/community-sensor privacy policy enforced | partial | ADR-0004 and the R0/R1 threat/privacy model forbid central collection; no client, consent/deletion flow, or community-sensor path exists. |
 | SC-RS-09 | No silent failure | implemented | Typed errors and failure tests cover existing paths. Exact commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` proves registered timing, epoch, response, rate, session, encoding, snapshot, gap, and overlap conditions remain explicit; an unaccepted component processing basis produces typed health/filter/correction unavailability and clears state without poisoning the pipeline. Exact commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` proves missing/noncovering/ambiguous target epochs, rate/family/numerical/resource/Nyquist/tolerance faults, unresolved grids, and individual delay disagreements remain typed and cannot silently admit a digital chain. Exact commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` proves right-half-plane and nonconjugate roots, singular or tiny pivots, unresolved nested grids, transient-tail violations, and no registered candidate remain typed, clear streaming state, and cannot fall back to an unvalidated correction. This invariant must be re-proven per future component. |
-| SC-RS-10 | Untrusted parser fuzz boundaries | partial | Six shared targets now have 95 reviewed synthetic seeds and a 23,417-case deterministic gate; the new StationXML target contributes six seeds and 1,498 stable cases through the production admission API. ADR-0022 extends the provider-audit target to 44 seeds and composes strict outer-frame, inner-record, and producer-specific XML parsing. Exact commit `6974633c81f896ae1e14255981cd01837ead382f` passed 100,000 Windows AddressSanitizer executions with final coverage 2,594, 5,424 features, 435 MiB reported peak RSS, and no failure artifact. Exact ADR-0023 transport commit `c6340df67e0e92ac969430edba3e0c570e901e1f` reran the same parser boundary for 100,000 executions with fixed seed 230823, final coverage 2,553, 5,475 features, 438 MiB reported peak RSS, and no crash, hang, timeout, or artifact; its separate transport state machine has injected partial-I/O property/fault tests rather than a dedicated fuzz target. The StationXML target has no sanitizer campaign yet. Earlier exact commits preserve separately reported reader campaigns. Remote Linux observation, longer scheduled campaigns, a triage owner, production transport disposition, and every future parser remain open under SEC-001. |
-| SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
+| SC-RS-10 | Untrusted parser fuzz boundaries | partial | Eight shared targets now have 115 reviewed synthetic seeds and a 27,021-case deterministic gate. Exact commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd` adds the context-source-inventory target with 11 malformed/boundary seeds and 1,517 stable cases through the production admission API. Exact commit `e5736594be555b5052ac4de219559289ee3f59b9` added the context-manifest target with nine malformed/boundary seeds and 2,087 stable cases; the StationXML target contributes six seeds and 1,498 stable cases. ADR-0022 extends the provider-audit target to 44 seeds and composes strict outer-frame, inner-record, and producer-specific XML parsing. Exact commit `6974633c81f896ae1e14255981cd01837ead382f` passed 100,000 Windows AddressSanitizer executions with final coverage 2,594, 5,424 features, 435 MiB reported peak RSS, and no failure artifact. Exact ADR-0023 transport commit `c6340df67e0e92ac969430edba3e0c570e901e1f` reran the same parser boundary for 100,000 executions with fixed seed 230823, final coverage 2,553, 5,475 features, 438 MiB reported peak RSS, and no crash, hang, timeout, or artifact; its separate transport state machine has injected partial-I/O property/fault tests rather than a dedicated fuzz target. The StationXML, context-manifest, and context-source-inventory targets have no sanitizer campaign yet. Earlier exact commits preserve separately reported reader campaigns. Remote Linux observation, longer scheduled campaigns, a triage owner, production transport disposition, and every future parser remain open under SEC-001. |
+| SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean GIS-1 source-provenance head `333db17aa96675fe943691bf3534ebd11090bb64` passes one uninterrupted local `cargo xtask ci` with 1,302/1,302 nextest tests, zero skipped, the 22-case verifier, both policy graphs, and 27,021 fuzz-smoke cases. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
 | SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the agent-authored Python document validator; internal records are excluded from public export and reviewed directly. |
 | SC-QG-03 | Maintained Python locked/linted/typed/tested | partial | Three maintained offline synthetic reference generators have exact NumPy/SciPy requirements, type annotations, deterministic generation, and byte-identical `--check` verification. No automated Python lint or type-check gate exists. No generator enters the production runtime. |
-| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32596925297` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `758f67b644dba16c1db9eb9bfd4f98a47391e222` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32602083396` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `333db17aa96675fe943691bf3534ebd11090bb64` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
 | SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | ADR-0006, 73-row strict inventory, deterministic validator, and registration/result/access JSON Schemas exist; zero gates are frozen or executed and future instance validation remains required. |
 
 ### Current-lineage supplement — phase-preserving resampling
@@ -631,6 +631,90 @@ cross-platform, independent-review, or operational evidence. GIS-0 module
 ownership is complete; every GIS-1 context-source, admission, package,
 attribution, cache, and rendering deliverable remains incomplete.
 
+### Current-lineage supplement — GIS-1 source/style manifest admission
+
+Public commit `e5736594be555b5052ac4de219559289ee3f59b9`, published as
+stacked PR #68, completes the first bounded GIS-1 slice **without changing any
+completion-row state**:
+
+- pure `eew-map-context` owns versioned, deny-unknown-field source/style/package
+  manifests and an admission receipt bound to the exact manifest bytes;
+- one caller-selected local format/style pair must carry exact source/build/
+  package hashes, UTC lineage, EPSG:4326 bounds and axis/datum declarations,
+  complete layer order, attribution, citations, limitations, and explicit
+  redistribution/cache permission;
+- hard and caller-selected ceilings bind manifest/package/decoded/storage bytes,
+  features, points, label candidates, layers, attributes, citations, and
+  limitations; bundled schema 1 admits no network request, endpoint,
+  compression, tile matrix, path traversal, or unknown future profile;
+- actual package bytes must match exact length before SHA-256 and are exposed to
+  a future decoder only through a verified wrapper; this boundary performs no
+  file/network I/O or geographic decoding;
+- the 1,995-byte project-authored synthetic conformance vector is fixed at
+  SHA-256 `98e12f0107f25c56efc03027bab8ff0f9a39d8c483c6a8979aab0f5d25d245d2`;
+  19 unit tests and one conformance test pass;
+- the registered context-manifest fuzz target adds nine reviewed seeds and 2,087
+  deterministic cases; the complete class-5 smoke set is now seven targets,
+  104 files, and 25,504 cases;
+- exact head `e5736594be555b5052ac4de219559289ee3f59b9` passes one
+  uninterrupted local `cargo xtask ci`: 1,287/1,287 tests, zero skipped, strict
+  Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, and repository lints;
+- hosted run `32598772254` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no test
+  evidence and leaves current-head hosted/cross-platform evidence insufficient.
+
+No external GIS data, runtime I/O, renderer, cache, scientific product, protocol,
+UI behavior, or new third-party dependency enters the slice. This is class-5
+registered synthetic/fault-input evidence plus class-6 component/conformance
+evidence, not source-data validation, rendered-context, scientific, latency,
+warning-time, hosted, cross-platform, independent-review, or operational
+evidence. Manifest admission is complete; authoritative Natural Earth source
+pinning, the derived package/profile, decoding, attribution display, cache,
+labels, rendering, fallbacks, and physical review remain incomplete.
+
+### Current-lineage supplement — GIS-1 Natural Earth source provenance
+
+Public implementation commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd`,
+with final exact stacked PR #69 head
+`333db17aa96675fe943691bf3534ebd11090bb64`, completes the next bounded GIS-1
+slice **without changing any completion-row state**:
+
+- Natural Earth Vector `v5.1.2` is pinned at immutable commit
+  `f1890d9f152c896d250a77557a5751a93d494776`; the exact inventory JSON has
+  SHA-256 `85fbf5ab8e96ddb2f49c9acce1dad8d35b7c9b1a59a52709ae22ce8042b67cf0`;
+- upstream terms plus five 1:110m GeoJSON inputs total 825,432 bytes and are
+  fixed by byte count, raw-byte SHA-256, Git-blob SHA-1, immutable URL, role,
+  theme version, allowed geometry, output layer, and retained attributes;
+- the length-framed, ID-sorted six-artifact snapshot has SHA-256
+  `5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee`;
+  fresh retrievals from every immutable URL matched the inventory;
+- public-domain terms, voluntary citation, political-boundary classes, source-
+  page/theme-version discrepancy, coordinate encoding, generator/format/style
+  identity, layer order, and limitations are explicit and inventory-hash bound;
+- pure source admission and byte verification are deny-unknown-field,
+  resource-bounded, exact-identity, and no-I/O; the separate offline CLI performs
+  no download/fallback, bounds opened-file reads, rejects path escape/non-files,
+  and requires exact per-file and framed-snapshot hashes;
+- exact head `333db17aa96675fe943691bf3534ebd11090bb64` passes one
+  uninterrupted local `cargo xtask ci`: 1,302/1,302 tests, zero skipped, strict
+  Clippy, doctests, Rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, 27,021 fuzz-smoke cases, and repository lints;
+- the eighth fuzz target adds 11 reviewed synthetic seeds and 1,517 cases. It
+  has no sanitizer campaign yet;
+- hosted run `32602083396` started zero steps in all twelve jobs because GitHub
+  reported failed account payments or an Actions spending limit. It contributes
+  no hosted/cross-platform evidence.
+
+No Natural Earth source payload or derived geographic package is tracked. This
+is class-5 registered synthetic/fault-input plus class-6 component,
+conformance, source-identity, and terms-review evidence, not rendered-context,
+scientific, latency, warning-time, hosted, cross-platform, independent-review,
+or operational evidence. Full lineage is recorded in
+`evidence/reports/2026-08-22-natural-earth-source-provenance.md`. Source pinning
+is complete; package generation/admission, decoding, attribution display,
+cache, labels, rendering, fallbacks, and physical review remain incomplete.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -638,7 +722,8 @@ normalization, causal DSP, station/provider health, a native historical console,
 and synthetic engineering paths for candidate detection, P/S picking, protocol
 envelopes, backend publication, Products/Stations inspection, exact waveform
 alignment, a client-local regional camera/display transform, and focused
-field/contour/mark/map-chrome rendering modules. It is not software-complete.
+field/contour/mark/map-chrome rendering modules, plus bounded local GIS-context
+manifest and exact Natural Earth source admission. It is not software-complete.
 The detector baseline is unselected; full GIS context is absent; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
@@ -646,16 +731,14 @@ alert policy, public distribution system, or protective automation.
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. define the GIS-1 versioned source/style manifest and bounded context-
-   admission contract without importing data or enabling network access;
-2. generate and admit the deterministic Natural Earth-derived context package
-   only after source/version/license/build provenance is pinned, while
+1. generate and admit the deterministic Natural Earth-derived context package
+   under the bounded local-only contract while
    preserving the exact no-basemap fallback;
-3. register a broader natural corpus only through a separate lineage before any
+2. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
-4. run continuous detector/picker evaluation and baseline selection only after
+3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-5. implement association and the remaining scientific chain without inventing
+4. implement association and the remaining scientific chain without inventing
    the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or

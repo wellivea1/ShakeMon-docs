@@ -58,7 +58,10 @@ The merged scientific tree also contains:
   `MapCameraState`, pure renderer-independent regional display transform,
   typed unsupported states, accessible camera status, and separate field,
   contour, mark, and map-chrome rendering modules with unchanged no-basemap
-  golden output.
+  golden output;
+- the first GIS-1 boundary: pure, versioned, fail-closed admission of one
+  allowlisted local source/style/package profile with explicit rights,
+  provenance, CRS/bounds, resource ceilings, and exact package-byte identity.
 
 Remaining integration gaps:
 
@@ -66,8 +69,9 @@ Remaining integration gaps:
   but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
-- the map has no GIS context, general CRS/spatial-index layer, monitored-site
-  registry, or site-impact product.
+- the map still has no admitted external GIS package, context decoder/rendering,
+  general CRS/spatial-index layer, monitored-site registry, or site-impact
+  product.
 
 ## 3. Target runtime
 
@@ -333,6 +337,15 @@ The renderer creates none of these values.
 
 ### GIS-1 — deterministic offline context
 
+- complete at public `e573659`: define schema-1 source/style/package manifests,
+  local-only allowlist admission, explicit redistribution/cache permission,
+  hard resource ceilings, and exact package-size/hash verification in pure
+  `eew-map-context`, with no file/network I/O or decoder;
+- complete at public `bf5f9c5`: pin Natural Earth Vector `v5.1.2` at immutable
+  commit `f1890d9f152c896d250a77557a5751a93d494776`, exact inventory and six-file
+  snapshot hashes, public-domain terms/citation, retained attributes, build
+  profile, resource ceilings, and a bounded no-download offline verifier; no
+  upstream payload or derived package is committed;
 - build one small Natural Earth-derived package and manifest;
 - render land/water/boundaries/place labels below science;
 - display attribution and source/style identity;
@@ -438,7 +451,7 @@ Archive timing cannot substitute for live measurements.
 ```text
 A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
 B. detection/pick console rendering and exact waveform alignment — complete
-C. GIS-0 responsibility split complete; GIS-1 manifest/admission — next
+C. GIS-1 manifest/admission and source provenance complete; package — next
 D. H1 physical user testing and focused fixes
 ```
 

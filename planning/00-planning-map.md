@@ -171,8 +171,10 @@ Products/Stations rendering and exact waveform-marker alignment complete
 camera/display-transform contract complete
 → scalar-field and arrival-contour modules complete without visual change
 → mark, label, and map-chrome ownership complete without visual change
-→ define GIS-1 source/style manifests and bounded admission
-→ deterministic offline geographic context
+→ GIS-1 source/style manifests and bounded admission complete
+→ Natural Earth source/rights/build lineage pinned at exact bytes
+→ generate and admit deterministic offline context
+→ render context below science with attribution and exact fallback
 → monitored-site/privacy path
 → site-impact products
 → optional detailed local map package
