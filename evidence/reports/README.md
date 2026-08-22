@@ -231,3 +231,12 @@ Current product-reachable console evidence:
   and one-machine physical-display result for public PR 63; thresholds remain
   unselected, no event or warning is created, C1 is unchanged, and hosted or
   independent execution remains unobserved
+- [`2026-08-22-detection-pick-waveform-markers.md`](2026-08-22-detection-pick-waveform-markers.md)
+- [`2026-08-22-detection-pick-waveform-markers.json`](2026-08-22-detection-pick-waveform-markers.json),
+  the exact schema-2 contributor/candidate join, observation-versus-publication
+  clocks, replay/lifecycle/uncertainty marker geometry, deterministic raster,
+  AccessKit/focus, uninterrupted complete-local-gate, and one-machine physical
+  Windows result for public PR 64; no channel, event, source, warning, accuracy,
+  warning-time, or live-latency claim is inferred, and hosted code execution
+  remains unobserved because all jobs failed before steps under the billing
+  state

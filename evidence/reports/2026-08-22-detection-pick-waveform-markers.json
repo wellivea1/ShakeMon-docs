@@ -1,0 +1,168 @@
+{
+  "schema_version": "eew.detection-pick-waveform-marker-evidence/1",
+  "date": "2026-08-22",
+  "public_commit": "e01cd6f60a362e12f9435eaf79adf611ac920869",
+  "public_pull_request": {
+    "number": 64,
+    "url": "https://github.com/wellivea1/seismic-code/pull/64",
+    "base": "codex/detection-pick-console",
+    "base_commit": "8dd04c0a0db6e575c512d1541ffe5cc67d269519",
+    "head": "codex/detection-pick-waveform-markers"
+  },
+  "evidence_classes": {
+    "synthetic_and_fault_injection": "5_project_authored_registered_tests",
+    "automated_engineering": "6_component_integration_tests_and_analytical_reasoning",
+    "physical_display": "7_visual_and_accessibility_demo_on_one_maintainer_machine"
+  },
+  "verdicts": {
+    "exact_detection_source_join": "pass",
+    "exact_candidate_pick_join": "pass",
+    "schema_1_no_guessing": "pass",
+    "observation_and_publication_clock_separation": "pass",
+    "replay_availability_gating": "pass",
+    "lifecycle_and_uncertainty_rendering": "pass",
+    "out_of_window_no_edge_pinning": "pass",
+    "deterministic_marker_rendering": "pass",
+    "accessibility_text_and_focus": "pass",
+    "physical_display_1440x900": "pass",
+    "event_association": "not_implemented",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "hosted_cross_platform_execution": "unobserved_environment_failure",
+    "independent_review": "unobserved"
+  },
+  "projection_contract": {
+    "detection_exact_lane_field": "contributing_sources",
+    "pick_join_key": "candidate_id",
+    "detection_position_clock": "first_crossing_utc",
+    "pick_position_clock": "onset_utc",
+    "availability_clock": "envelope.created_utc",
+    "payload_effective_utc_used_as_availability": false,
+    "schema_1_detection_placement": "withheld_missing_exact_sources",
+    "orphan_pick_placement": "withheld_notice",
+    "ambiguous_candidate_placement": "withheld_notice",
+    "out_of_window_behavior": "omit",
+    "implicit_station_channel_component_or_order_inference": false,
+    "creates_event_source_geometry_alert_or_warning": false
+  },
+  "rendering_contract": {
+    "detection_shape": "dashed_vertical_line",
+    "p_pick_shape": "triangle",
+    "s_pick_shape": "diamond",
+    "indeterminate_pick_shape": "bar",
+    "withdrawn_or_expired_shape": "x_overlay",
+    "numeric_onset_uncertainty": "band_and_bracket",
+    "categorical_or_unavailable_uncertainty": "point_only_plus_text",
+    "golden_marker_raster_digest": "4849477680294683654",
+    "persistent_status_fields": [
+      "exact_marker_count",
+      "threshold_basis",
+      "no_event",
+      "no_warning"
+    ]
+  },
+  "local_validation": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "focused_console_tests": {
+      "command": "cargo test -p eew-console",
+      "passed": 81,
+      "failed": 0,
+      "ignored": 0
+    },
+    "focused_console_clippy": "pass",
+    "aggregate_command": "cargo xtask ci",
+    "aggregate_exit_code": 0,
+    "aggregate_uninterrupted": true,
+    "nextest": {
+      "passed": 1256,
+      "failed": 0,
+      "skipped": 0
+    },
+    "doctests": {
+      "passed": 1,
+      "failed": 0
+    },
+    "earthscope_libmseed_version": "3.5.4",
+    "earthscope_libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 23417,
+    "format": "pass",
+    "workspace_check_all_targets_all_features": "pass",
+    "strict_clippy_all_targets_all_features": "pass",
+    "fuzz_check_and_strict_clippy": "pass",
+    "rustdoc_deny_warnings": "pass",
+    "root_dependency_policy": "pass",
+    "fuzz_dependency_policy": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo_format": "pass",
+    "lingering_eew_processes": 0,
+    "temporary_fixture_directory_present": false
+  },
+  "physical_display": {
+    "platform": "Windows",
+    "window_size": "1440x900",
+    "backend_mode": "project_authored_synthetic_detection_publication_fixture",
+    "exact_contributor_lanes": 3,
+    "checked_states": [
+      "replay_end",
+      "exact_candidate_crossing",
+      "refined_p_onset",
+      "compact_scope_status",
+      "per_lane_accessibility_equivalent",
+      "click_focus",
+      "tab_focus"
+    ],
+    "finding_fixed_during_review": "click selected a waveform lane without moving accessibility focus",
+    "post_fix_recheck": "pass"
+  },
+  "hosted_execution": {
+    "github_actions_run": 32591899451,
+    "jobs_configured": 12,
+    "jobs_with_steps_started": 0,
+    "verdict": "not_code_test_evidence",
+    "reason": "GitHub reported failed account payments or an Actions spending limit before every job started"
+  },
+  "software_completion_status": {
+    "command": "cargo xtask completion-status --json",
+    "expected_exit_code": 1,
+    "terminal_status": "Checkpoint — continuation required",
+    "software_complete": false,
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0
+  },
+  "claim_limits": {
+    "detector_or_picker_accuracy_claim": false,
+    "threshold_selected": false,
+    "event_declared": false,
+    "association_implemented": false,
+    "warning_capability": false,
+    "warning_time_claim": false,
+    "latency_claim": false,
+    "operational_qualification": false
+  },
+  "boundary_changes": {
+    "capture_format": false,
+    "protocol_or_product_schema": false,
+    "model_or_coefficient": false,
+    "provider_or_data_rights": false,
+    "license_or_patent_fto": false,
+    "privacy": false,
+    "credential_or_signing": false,
+    "redistribution": false
+  },
+  "privacy_and_publication": {
+    "provider_access": false,
+    "private_waveform_access": false,
+    "raw_or_derived_waveform_values_recorded": false,
+    "private_paths_or_object_names_recorded": false,
+    "new_credentials_or_signing_boundary": false,
+    "public_files": "code_tests_and_root_readme_only"
+  },
+  "next_bounded_action": "after external review, begin GIS-0 with renderer-independent MapCameraState while preserving scientific products and no-basemap golden output"
+}

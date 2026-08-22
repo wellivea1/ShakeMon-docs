@@ -50,14 +50,16 @@ The merged scientific tree also contains:
 - backend publication and replay scheduling of detections and picks;
 - historical-session schema 2 with an explicit stream/component-role registry;
 - schema-2 scientific replay through ADR-0041 with exact metadata epochs,
-  causal product creation, typed barriers, and raw-only legacy fallback.
+  causal product creation, typed barriers, and raw-only legacy fallback;
+- Products and Stations inspection of validated station products plus exact
+  waveform-lane markers gated by product creation time, with no inferred
+  channel, station, event, geometry, or warning.
 
 Remaining integration gaps:
 
 - private Stage-1 ADR-0041 evidence is valid and the engineering invariants pass,
   but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
   is insufficient evidence;
-- the console does not render detection/pick payloads;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map has no GIS context, camera/CRS layer, monitored-site registry, or
   site-impact product.
@@ -266,7 +268,8 @@ The console never samples a rendered texture to create a scientific site value.
 
 ### 7.1 Existing detections and picks
 
-Implement now:
+Implemented through exact public commit
+`e01cd6f60a362e12f9435eaf79adf611ac920869`:
 
 - Products view details;
 - station history;
@@ -274,6 +277,14 @@ Implement now:
 - map station marks only with authoritative geometry;
 - unselected/no-event/no-warning labels;
 - revision, expiry, unknown-schema, and reconnect behavior.
+
+Waveform placement uses schema-2 `contributing_sources` exactly. Detection
+position uses `first_crossing_utc`, pick position uses `onset_utc`, and neither
+is visible before its envelope `created_utc`. A schema-1 detection has no exact
+source set and therefore remains inspectable but unplaced. A pick is placed
+only through exactly one current candidate identity; orphaned and ambiguous
+joins remain explicit notices. These station products create no event, source,
+map geometry, alert, or warning.
 
 ### 7.2 Sources and arrivals
 
@@ -412,8 +423,8 @@ Archive timing cannot substitute for live measurements.
 
 ```text
 A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
-B. detection/pick console rendering — current
-C. GIS-0 map/camera foundation → GIS-1 offline context
+B. detection/pick console rendering and exact waveform alignment — complete
+C. GIS-0 map/camera foundation → GIS-1 offline context — next
 D. H1 physical user testing and focused fixes
 ```
 

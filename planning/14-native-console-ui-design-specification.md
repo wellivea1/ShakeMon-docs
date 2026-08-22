@@ -1,7 +1,7 @@
 # Native Console UI Design Specification and UX Guidelines
 
-_Last reviewed: 2026-08-18. Owning stack decision: ADR-0032. Corrected twice by
-running the console on a display; see §14.1 for what that found._
+_Last reviewed: 2026-08-22. Owning stack decision: ADR-0032. Corrected through
+four physical/accessibility passes; see §14.1 for what they found._
 
 ## 1. Purpose and authority
 
@@ -566,6 +566,36 @@ never dismissable:
 SOURCE — DO NOT USE FOR PROTECTIVE ACTION`. Repeated in every export footer
 and the About dialog.
 
+### 8.6 Detection and phase-pick waveform markers
+
+Station-product markers are overlays on existing waveform lanes, not event or
+source marks. Placement follows these non-negotiable rules:
+
+- a schema-2 detection is copied only to the lanes named by its exact
+  `contributing_sources`; station, channel suffix, component order, or display
+  order is never used to infer another lane;
+- a pick reaches a lane only through exactly one current `candidate_id`; an
+  orphan or ambiguous candidate identity remains a visible notice;
+- the x position is `first_crossing_utc` for a detection and `onset_utc` for a
+  pick, while replay visibility waits for envelope `created_utc`; observation,
+  effective, publication, replay, and rendering clocks are not substituted for
+  one another;
+- a marker outside the visible time window is omitted, never pinned to an edge;
+- a detection is a dashed vertical line, P is a triangle, S is a diamond,
+  indeterminate phase is a bar, and retracted/expired state adds an X; identity
+  never depends on hue alone;
+- numeric onset uncertainty renders as a bounded band and bracket; categorical
+  or unavailable uncertainty remains point-only and is stated in text;
+- the persistent status states exact marker count, threshold basis, no event,
+  and no warning. Schema-1 detections remain inspectable but unplaced because
+  they do not carry exact contributors.
+
+Each rendered lane is one selectable AccessKit node whose complete textual
+equivalent includes exact product/candidate/pick identity, crossing/onset and
+availability times, threshold basis, lifecycle, no-event scope, and no-warning
+scope. Click and keyboard traversal place focus on that lane, and the focus
+ring defined in §9 must remain visible at every supported UI scale.
+
 ## 9. Interaction and keyboard
 
 Full keyboard operability. Focus ring: 2 px `accent`, 2 px offset, always
@@ -744,7 +774,7 @@ All of these are gates, not intentions:
 
 ### 14.1 What running it on a display has found
 
-Two passes so far. Both found defects that the unit suite had passed, which is
+Four passes so far. Each found defects that the unit suite had passed, which is
 why step 0 exists.
 
 **First pass** (704 tests green): no wgpu backend declared, so the console did
@@ -779,6 +809,15 @@ technology with no name or no node at all (§10). The station health states of
 no fixture reaches is a state nobody has seen. The bundled scenario now carries
 a clipped station and a silent one.
 
+**Fourth pass**, using the real Windows console at 1440×900 and the
+project-authored three-component detector fixture: exact detection and P-pick
+markers, compact status text, and every lane's full AccessKit equivalent were
+legible at replay end. Clicking a lane selected it but did not move UIA focus,
+so keyboard users could not reliably continue from the selection. The lane now
+requests focus explicitly; a second physical pass showed the complete focus
+rectangle, Tab moved to the next exact lane, and UIA reported that lane's full
+textual equivalent. A focus-state regression test now guards the repair.
+
 Every one is now covered by a test that fails against the defect. Where a test
 existed and passed anyway, the test was rewritten rather than left: the
 grayscale-distinctness test compared total painted pixels, which stayed valid
@@ -788,5 +827,5 @@ now measures the run-length structure a reader without colour actually uses.
 ## 15. Explicitly deferred
 
 Docking/multi-window, live-mode chrome (blocked by claim boundary until its
-gates), waveform trace viewport typography (specified when the trace panel is
-implemented), i18n, theming beyond Console + print.
+gates), waveform annotation editing/export and advanced trace controls, i18n,
+theming beyond Console + print.
