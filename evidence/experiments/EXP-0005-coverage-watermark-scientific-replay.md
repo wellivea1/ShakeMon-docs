@@ -1,7 +1,8 @@
 # EXP-0005 — Coverage-watermark scientific replay and natural-record eligibility
 
-- Status: running — two invalid Stage-1 harness attempts retained; version-2
-  successor registered but not executed; no ObsPy or Stage-2 output inspected
+- Status: complete — two invalid Stage-1 harness attempts retained; version-2
+  Stage 1 valid; engineering invariants pass; C1 insufficient evidence; no
+  ObsPy or Stage-2 output inspected
 - Owner: project maintainer
 - Date registered: 2026-08-20
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C0, ADR-0034,
@@ -294,12 +295,35 @@ than selected from EXP-0005 performance. Corpus, expected stream identities,
 frontier/window rules, 250 ms baseline, limits, floor, edge/reference convention,
 metrics, slices, and claim boundary are unchanged.
 
+The registered successor then ran once for each of the four frozen slices. The
+complete value-free result is retained in
+`../reports/2026-08-22-coverage-watermark-stage-1.{md,json}`. All four files use
+the registered version-2 identities, are below the output cap, and report zero
+hard failure, poison, unregistered record, unexpected stream, overload, pending
+record/window/slice state, warning capability, or private-content match.
+
+The two combined argument orders have identical schedule, decision, and
+deterministic-summary hashes. Each station's complete summary, replay-group
+summary, and scientific-output hash are exactly equal between isolated and both
+combined runs. GSC retains 83,700 candidate-valid 50 Hz samples after the frozen
+edge rule and passes the 30,000-sample eligibility floor. PASC retains 14,300
+and is insufficient evidence. The paired Stage-2 authorization condition is
+therefore false. No waveform value, ObsPy/evalresp output, response metric,
+detector comparison, threshold, or protected slice was inspected.
+
 ## Decision
 
-Pending. Both recorded attempts are invalid harness and remain outside the
-promotion denominator. Execute the four version-2 Stage-1 slices once into new
-no-clobber files only after the attempt ledger is committed and published. Do
-not change the expected streams, frontier/window/release rules, 250 ms baseline,
-finite limits, sample floor, edge/reference convention, metrics, slices, or
-promote/continue/kill criteria. Do not run Stage 2 unless both corrected station
-summaries meet the frozen floor.
+The ADR-0041 coverage-watermark staging/shared-downstream engineering promotion
+criteria pass at public candidate `9efeed1`; merge and independent-review state
+remain separate from that local evidence verdict. Scientific C1 is
+`insufficient evidence`, not fail: the valid PASC Stage-1 denominator is below
+the frozen floor, so the registered Stage-2 comparison is prohibited and this
+lineage ends without detector or picker selection.
+
+Retain both invalid attempts and all four valid raw value-free successor files.
+Do not weaken the floor or edge rule, reinterpret archive recordization as live
+latency, or use the GSC-only eligibility result to claim C1. Any broader or
+replacement natural corpus requires a separately registered successor lineage.
+The next unblocked product milestone is honest console rendering of the existing
+detection and pick products with unselected-threshold, no-event-association, and
+no-warning-capability scope preserved.

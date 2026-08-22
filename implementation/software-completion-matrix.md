@@ -492,6 +492,32 @@ This remains class-4 eligibility work plus class-5/6 engineering evidence. It
 does not satisfy SC-QG-01's hosted/independent evidence, C1, any detector/picker
 scientific target, latency, warning time, or operational qualification.
 
+### Current-lineage supplement — EXP-0005 valid Stage 1 and C1 disposition
+
+`evidence/reports/2026-08-22-coverage-watermark-stage-1.{md,json}` adds the
+following evidence **without changing any completion-row state**:
+
+- all four frozen version-2 slices completed once at public `9efeed1`, used the
+  predeclared phase and registered schemas, stayed within the output bound, and
+  passed the value-free privacy scan;
+- all runs report zero hard failure, poison, unregistered record, unexpected
+  stream, overload rejection, pending state, or warning capability;
+- combined station-order schedule, decision, and deterministic hashes match,
+  while each station's isolated/combined complete summary, replay-group summary,
+  and scientific-output hash are exactly equal;
+- GSC retains 83,700 candidate-valid 50 Hz samples and passes the frozen Stage-1
+  floor; PASC retains 14,300 and is insufficient evidence against 30,000;
+- the paired Stage-2 authorization condition is false, so no ObsPy/evalresp,
+  response comparison, detector comparison, threshold tuning, or protected
+  outcome was inspected; and
+- the ADR-0041 staging/shared-downstream engineering invariants pass, while C1
+  remains `insufficient evidence` and cannot authorize real-data detector or
+  picker selection.
+
+The raw value-free result files remain outside Git. This is class-4 historical
+eligibility evidence plus class-5/6 engineering evidence, not captured or
+modeled latency and not hosted or independent reproduction.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -503,16 +529,19 @@ and there is no association, location, magnitude, ground-motion/intensity
 producer, scientific alert policy, public distribution system, or protective
 automation.
 
-The critical path is no longer additional synthetic health categories. It is:
+The critical path is no longer additional synthetic health categories or
+further execution of the closed EXP-0005 lineage. It is:
 
-1. run the four authorized version-2 value-free Stage-1 summaries on the
-   now-integrated schema-2 product path, then issue honest per-stream C1
-   dispositions only if the frozen floor authorizes comparison;
-2. render already-published historical detection/pick products without
+1. render already-published historical detection/pick products without
    inventing event identity or selected thresholds;
-3. run the registered continuous development comparison only after C1;
-4. select or retain insufficient evidence for the transparent baseline;
-5. implement association and the remaining scientific chain.
+2. begin the GIS-0 camera/display-transform foundation and continue H1 physical
+   user testing independently;
+3. register a broader natural corpus only through a separate lineage before any
+   new private scientific inspection;
+4. run continuous detector/picker evaluation and baseline selection only after
+   a future C1-passing stream class exists; and
+5. implement association and the remaining scientific chain without inventing
+   the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until

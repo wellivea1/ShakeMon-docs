@@ -449,8 +449,8 @@ licensing, attribution, and Windows packaging. Adopt one only if needed.
 Render detections/picks now; attach association/source/arrival/shaking/site
 products as C2/C3 advance; use the same map in live shadow and local alerting.
 
-GIS-0 and a bounded GIS-1 spike may proceed while C1 is open. They may not invent
-missing C2/C3 products.
+GIS-0 and a bounded GIS-1 spike may proceed without a C1 pass. They may not
+invent missing C2/C3 products.
 
 ## 13. Acceptance
 

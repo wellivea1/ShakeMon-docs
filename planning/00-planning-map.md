@@ -135,8 +135,8 @@ Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
 Current application gaps include:
 
 - two private Stage-1 ADR-0041 attempts are retained as invalid harness; the
-  corrected version-2 summaries and C1 comparison are not complete, and the
-  product path supplies no private verdict by itself;
+  corrected version-2 summaries are valid, but PASC is below the frozen sample
+  floor, so Stage 2 was prohibited and C1 is insufficient evidence;
 - the console receives detection/pick products but does not render them;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
@@ -148,8 +148,9 @@ Current application gaps include:
 ### Scientific lane
 
 ```text
-registered version-2 Stage-1 summaries
-→ C1 per-stream DSP comparison
+valid version-2 Stage-1 summaries; C1 insufficient evidence
+→ separately register any broader natural corpus before inspection
+→ C1 per-stream DSP comparison only when the frozen exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location
 → arrival/shaking/intensity/decision products
@@ -188,7 +189,7 @@ A gate controls evidence use or promotion, not unrelated engineering.
   experimental products.
 - DSP Gate B blocks protected comparison and model selection.
 - H1 user testing evaluates software/UX, not detector accuracy.
-- GIS-0/GIS-1 may proceed with deterministic products while C1 is open.
+- GIS-0/GIS-1 may proceed with deterministic products without a C1 pass.
 - Site-impact contracts may be implemented before a source/shaking producer, but
   unavailable state must remain explicit.
 - Live shadow requires a registered live stream profile and measured receipt

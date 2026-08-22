@@ -40,9 +40,9 @@ hosted sanitizers, coverage, and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 gate boundary
-Bounded milestone:     EXP-0005 invalid attempts retained; successor registered
+Bounded milestone:     EXP-0005 Stage 1 valid; honest C1 disposition recorded
 Engineering gate:      pass at 9efeed1ab640112e382328aee6d02cfe7911691e
-Scientific gate C1:    open — no valid private Stage-1 result yet
+Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 ```
 
 ## 2. Product-reachable application
@@ -97,7 +97,7 @@ been selected or validated.
 
 ## 3. Current scientific blockers
 
-### 3.1 ADR-0041 is product-reachable but has no private verdict
+### 3.1 ADR-0041 is product-reachable and engineering-valid
 
 Public commit `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` closes the
 descriptor/backend integration prerequisite. The schema-2 registry binds full
@@ -122,7 +122,7 @@ CI.PASC: 22 available frames of 1,217 emitted
 Those counts describe archive recordization under the frozen deadline. They do
 not describe the new runner and are not live SeedLink latency evidence.
 
-### 3.2 ADR-0041 private evidence has no valid verdict
+### 3.2 EXP-0005 closes with insufficient evidence
 
 The synthetic properties and product-path proofs are implemented and green,
 including no-early-release, packetization/input/station permutation, gaps,
@@ -130,7 +130,7 @@ overlaps, missing streams, EOF, bounds, station isolation, shared-downstream
 equivalence, exact-epoch barriers, descriptor permutation, optional raw-only
 streams, role/metadata geometry refusal, and the incomplete-window barrier.
 
-Two Stage-1 attempts ran and are retained in
+Two invalid Stage-1 attempts remain retained in
 `evidence/reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`.
 Attempt 1 failed atomically before output on a value-free empty-location label
 mismatch. Attempt 2 wrote all four bounded value-free files but is invalid: its
@@ -140,10 +140,17 @@ counts are not a scientific verdict.
 
 Public `9efeed1` makes phase explicit, closes EOF station-locally, counts partial
 EOF frames without exposing them as science, advances the affected identities,
-and passes the complete local gate. The corrected four-run successor is frozen
-but unexecuted. C1/DSP Gate A remains open. ObsPy/evalresp remains prohibited
-unless both corrected registered stations meet the frozen minimum of 30,000
-matched valid 50 Hz samples.
+and passes the complete local gate. The corrected four-run successor is valid;
+its exact value-free result is in
+`evidence/reports/2026-08-22-coverage-watermark-stage-1.{md,json}`. Both combined
+station orders and every isolated/combined station summary match exactly, with
+zero hard failure, poison, overload, pending state, or private-content match.
+
+GSC retains 83,700 candidate-valid 50 Hz samples and passes the frozen 30,000-
+sample Stage-1 floor. PASC retains 14,300 and is insufficient evidence. Because
+both stations must meet the floor, Stage 2 and ObsPy/evalresp were not run. The
+ADR-0041 staging/shared-downstream engineering invariants pass; scientific C1
+is `insufficient evidence`, with no detector or picker performance verdict.
 
 ### 3.3 Real detector selection remains prohibited
 
@@ -187,9 +194,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A3 frozen product-path property proofs       complete at 5f51e805
 → A4 complete corrected local gate             pass at 9efeed1
 → A5 invalid Stage-1 attempts                  retained before successor run
-→ A6 execute only registered version-2 Stage-1 summaries
-→ run per-stream independent comparison if the exposure floor is met
-→ issue C1 verdicts
+→ A6 registered version-2 Stage-1 summaries    complete and valid
+→ A7 independent response comparison           prohibited: paired floor not met
+→ A8 C1 disposition                            insufficient evidence
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -234,7 +241,7 @@ Continue the H1 script and collect engineering/UX findings about:
 
 User observations are not scientific validation.
 
-## 6. Dependency order after C1
+## 6. Dependency order after a future C1 pass
 
 ```text
 continuous historical detector/picker evaluation
@@ -296,23 +303,23 @@ Standing-lane status at this milestone:
 - security/dependencies: both root and fuzz advisory, ban, license, and source
   policies pass; no credential or signing boundary changed;
 - publication/privacy: only public code/tests/README and value-free internal
-  records are committed; private waveform values and local paths remain outside
-  Git.
+  records are committed; the four raw Stage-1 result files, private waveform
+  values, object names, and local paths remain outside Git.
 
-Exact next bounded action: after publishing the attempt ledger, execute only the
-four frozen EXP-0005 version-2 Stage-1 summaries against the registered private
-inputs at public hash `9efeed1ab640112e382328aee6d02cfe7911691e`, with the
-predeclared 8,393,000 ns station-local phase, retain raw private outputs outside
-Git in new no-clobber files, and record only authorized value-free summaries.
+Exact next bounded action: publish the valid EXP-0005 Stage-1 report and this
+cursor as one stacked internal review unit, then implement the first bounded
+Lane-B slice in a separate public PR: decode and render the existing backend
+`DetectionObservation` and `PhasePick` envelopes without creating event identity
+or selected thresholds.
 
 After that bounded action:
 
-1. Run the independent per-stream comparison only if both stations meet the
-   frozen exposure floor, then issue honest C1 dispositions.
-2. In a separate UI PR, render existing detection and pick products without
-   calling them event hypotheses or warnings.
-3. Begin GIS-0: split projection/contour/marks/scene responsibilities, introduce
+1. Add station/product/waveform presentation and persistent unselected-threshold,
+   no-event-association, and no-warning-capability scope.
+2. Begin GIS-0: split projection/contour/marks/scene responsibilities, introduce
    `MapCameraState`, and preserve every current no-basemap golden frame exactly.
-4. Continue H1 physical user testing.
+3. Continue H1 physical user testing.
+4. Register any broader natural corpus as a separate scientific lineage before
+   inspecting it; do not run Stage 2 for EXP-0005.
 
 Do not activate live provider input or local protective notifications.

@@ -54,8 +54,9 @@ The merged scientific tree also contains:
 
 Remaining integration gaps:
 
-- private Stage-1 ADR-0041 evidence and C1 are open; the integrated product path
-  supplies engineering evidence only;
+- private Stage-1 ADR-0041 evidence is valid and the engineering invariants pass,
+  but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
+  is insufficient evidence;
 - the console does not render detection/pick payloads;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map has no GIS context, camera/CRS layer, monitored-site registry, or
@@ -177,19 +178,20 @@ path unavailable reason.
 
 ### 5.2 C1
 
-The complete local gate passed at public commit `5f51e805`. Run only frozen
-EXP-0005 Stage-1 summaries next.
-ObsPy/evalresp runs only if both registered stations meet the 30,000-valid-50-Hz-
-sample floor.
+The complete corrected local gate passed at public commit `9efeed1`. All four
+frozen EXP-0005 Stage-1 summaries are valid and station-isolated. GSC retains
+83,700 candidate-valid 50 Hz samples; PASC retains 14,300. Because both stations
+had to meet 30,000, ObsPy/evalresp and Stage 2 were not run.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
 `excluded_with_reason`. Only C1-passing stream classes support real detector
-selection/tuning.
+selection/tuning. This lineage closes as `insufficient_evidence`; any broader
+natural corpus requires a separately registered successor before inspection.
 
 ### 5.3 Detector/picker display before selection
 
-Synthetic or explicitly unselected station products may be displayed before C1
-when the UI retains:
+Synthetic or explicitly unselected station products may be displayed without a
+C1 pass when the UI retains:
 
 - `ThresholdBasis::Unselected`;
 - no-event-association meaning;
@@ -200,7 +202,7 @@ The UI may not aggregate station candidates into an event.
 
 ### 5.4 Event and shaking continuation
 
-After C1:
+After a future C1 pass:
 
 ```text
 continuous detector/picker evaluation and calibration
@@ -409,8 +411,8 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. Stage-1 → C1
-B. detection/pick console rendering
+A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
+B. detection/pick console rendering — current
 C. GIS-0 map/camera foundation → GIS-1 offline context
 D. H1 physical user testing and focused fixes
 ```
