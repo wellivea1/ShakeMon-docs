@@ -240,3 +240,18 @@ Current product-reachable console evidence:
   warning-time, or live-latency claim is inferred, and hosted code execution
   remains unobserved because all jobs failed before steps under the billing
   state
+
+Current GIS-1 source-provenance evidence:
+
+- [`2026-08-22-natural-earth-source-provenance.md`](2026-08-22-natural-earth-source-provenance.md),
+  the exact Natural Earth Vector `v5.1.2` release/commit, six-file identity,
+  public-domain terms and voluntary citation, framed source hash, bounded
+  no-download verifier, synthetic refusal/fuzz coverage, complete local gate,
+  zero-step hosted billing failure, and metadata-only/no-payload publication
+  boundary for public PR 69; no generated package, rendered context,
+  cartographic-accuracy, scientific, latency, or operational claim is made
+- [`2026-08-22-natural-earth-source-provenance.json`](2026-08-22-natural-earth-source-provenance.json),
+  the matching generated 527-record machine inventory with 504 locked Cargo
+  packages, 17 curated records including the exact Natural Earth dataset, and 6
+  internal references; it is inventory evidence, not a release SBOM or legal
+  approval
