@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-08-20.
+Status date: 2026-08-22.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -179,7 +179,7 @@ Iteration 0 exits would violate the canonical build order.
 
 | ID | Criterion group | State | Canonical destination/prerequisite |
 |---|---|---|---|
-| SC-SP-01 | Transparent classical causal detector | partial | The parallel-permitted part only. `crates/eew-detect` carries the `DetectionCandidate` and `PhasePick` record contracts from planning 08 sections 3.1 and 3.2, and one interpretable method (recursive STA/LTA) with bounded state and the six properties section 5.1 requires: eligibility-gated noise update, exposed bands/thresholds/debounce/reset, retained first crossing, bounded state and per-sample work, determinism under equivalent chunking, and candidates that declare no event. Twenty-eight synthetic invariant and record tests; nothing reads a waveform. **The baseline is not selected.** Section 5.1 requires that choice to come from a narrow development-only comparison among interpretable methods, which needs DSP Gate A and the primary development corpus; ADR-0044 records that implementing one method is not selecting it, and the shipped thresholds carry `ThresholdBasis::Unselected` so no result computed with them can be reported as tuned. A second interpretable method, `baer-kradolfer-recursive`, is implemented behind the same `CandidateDetector` trait, so the shared invariant suite runs every behavioural property against both and a third method inherits the checks by implementing the trait. It differs from the first in both halves of the problem: the characteristic function combines the signal with its derivative rather than comparing recent with background energy, and the threshold is standardized against the stream's own running noise statistics rather than being a fixed ratio. It deviates from the published algorithm by using recursive statistics instead of a preset-length variance buffer, which is why its detector name is `baer-kradolfer-recursive` and why its results are not comparable with published Baer-Kradolfer results. Onset refinement is implemented as bounded AIC (Maeda) over a fixed-size window, with post-onset samples reported as observation wait per section 5.1, and with refusals as first-class outcomes because the criterion has a minimum on stationary noise too. The S path combines all four kinds of evidence section 5.1 names -- amplitude evolution, three-component polarization, onset refinement, and an explicit rejection path -- and requires two independent statements to agree before declaring S: the motion points horizontally *and* the horizontals grew preferentially. Planar horizontal motion has an analytic rectilinearity of exactly one half, so the rectilinearity threshold is validated to exceed one half; that is what makes "a horizontal-energy peak alone is insufficient" a checked rule rather than an intention. An arrival the evidence does not name returns `Indeterminate`, which section 3.2 requires the contract to allow. Real-data tuning remains unimplemented, and **the comparison itself has not been run**: no test asserts that either method is better, earlier, or more sensitive than the other. A P path mirrors the S path with the answers inverted where the physics inverts -- linear motion pointing steeply rather than horizontally, growing on every component rather than preferentially on the horizontals -- plus one requirement the S path has no analogue for: a P is the first arrival since the last reset, and a later arrival is declined because this evidence cannot separate a second event from a converted or later phase. First-motion polarity is reported only when the first motion stands clear of the background, and `Undetermined` says the method looked and could not tell. A sweep over the whole horizontality and growth-ratio plane asserts that **no arrival is ever declared both P and S**, which neither path's own tests can see, with a companion test reaching both declarations so the sweep cannot pass vacuously. `crates/eew-station` connects `DetectorInputFrame` to the detector at a layer permitted to depend on both, so `eew-detect` does not acquire the waveform stack as a dependency; the end-to-end test runs real miniSEED bytes through admission, assembly, health, correction, resampling, orientation, coherence, the detector, refinement and the P path, and checks that source, epoch, unit, the rate the detector actually ran at, reset lineage and the decomposed latency all cross the seam with their meaning intact. Real-data tuning remains unimplemented and no result from any of it is a scientific claim. |
+| SC-SP-01 | Transparent classical causal detector | partial | `eew-detect` implements recursive STA/LTA and explicitly named `baer-kradolfer-recursive` candidate methods under one invariant suite, bounded AIC onset refinement, and distinct P/S assessment paths. Every shipped threshold carries `ThresholdBasis::Unselected`; no test or report selects a method or claims accuracy, sensitivity, or warning time. `eew-station` connects production `DetectorInputFrame` values to the narrow detector layer while retaining source, metadata epoch, units, sample grid, eligibility, clipping/saturation, reset lineage, stage identities, observation wait, and measured adapter compute time. Synthetic miniSEED integration proves packetization invariance, station isolation, mutually exclusive P/S declarations, stable product identity, candidate-to-pick lineage, and publication as `DetectionObservation` and `PhasePick` envelopes through the authoritative backend ledger. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` moves the language-neutral record readers into `eew-products`, preserves released schema-1/source-path readers, requires schema-2 threshold/refiner/exact-contributor provenance, binds candidate identity to the complete station representation, and makes both products inspectable in the native console without creating an event. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` aligns those products to waveform lanes only by exact contributors and candidate identity, positions them by their observation times, and withholds them until causal product creation. No natural-waveform comparison, real-data tuning, calibrated threshold, protected evaluation, baseline selection, association, or event claim exists. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Iteration 4 after the classical development benchmark, DSP Gate B, and one frozen primary protected registration. |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Iterations 3-4. |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Required with any production learned inference. |
@@ -208,17 +208,17 @@ Iteration 0 exits would violate the canonical build order.
 | SC-AP-03 | Issue/update/escalate/expand/downgrade/cancel/expire with hysteresis | not_implemented | Iteration 10. |
 | SC-AP-04 | Exact policy/science provenance and separated outcome metrics | not_implemented | Iteration 10 ledger and evaluation. |
 | SC-AP-05 | Distinguish physically unwarnable sites from software failures | not_implemented | Iteration 10 evaluation. |
-| SC-DP-01 | Versioned language-neutral internal schemas for all products/health | not_implemented | Iterations 1, 10, and 11. Capture JSON is not the semantic protocol. |
+| SC-DP-01 | Versioned language-neutral internal schemas for all products/health | partial | `eew-protocol` provides the common language-neutral envelope and product-kind boundary. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` places detection-candidate and phase-pick schema-2 readers in neutral `eew-products`, preserves immutable schema-1 readers, and rejects unsupported or incomplete current payloads. Complete schemas and conformance evidence for every health, hypothesis, magnitude, intensity, decision, and external-distribution product remain absent. |
 | SC-DP-02 | Ordered, idempotent, expiring revisions with stable IDs/provenance/uncertainty | not_implemented | Iteration 11. |
 | SC-DP-03 | Signing, replay protection, reconnect, and state recovery | not_implemented | Iterations 11 and 13; keys/operator externally blocked for activation. |
 | SC-DP-04 | Appropriate external adapters without dictating internal model | not_implemented | Iteration 11, consumer-driven. |
 | SC-DP-05 | Distribution latency separate from scientific latency | not_implemented | Iteration 11. |
-| SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is a background process, but no alert engine or UI exists. |
-| SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | not_implemented | Iteration 12 with privacy controls. |
-| SC-UI-03 | Distinguish product/source types and expose P/S arrivals | not_implemented | Iteration 12. |
+| SC-UI-01 | Alert engine independent of visible UI and survives UI closure | partial | `eewd` is an authoritative background process and `eew-console` is a separate native client projection with tested disconnect/reconnect and stale-state behavior. The notification presentation seam is closed by default and no scientific alert engine, operating-system delivery service, restart-persistent decision router, or qualified UI-independent alert path exists. |
+| SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | partial | Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` renders detection/pick envelope lifecycle, revision, uncertainty, confidence state, exact input, detector/picker/refiner, threshold, reset, and latency provenance plus payload-refusal status. Saved locations, policy controls, user-location privacy flows, and later scientific/decision product states remain absent. |
+| SC-UI-03 | Distinguish product/source types and expose P/S arrivals | partial | The native console already distinguishes source/ground-motion product bases and modeled P/S arrival fields. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` separately labels station detection candidates and P/S/indeterminate phase-pick families, joining a pick only through explicit candidate identity and adding no event/map mark without authoritative geometry. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds detection/P/S/indeterminate waveform markers with non-color geometry, explicit withdrawal, numeric uncertainty brackets, and persistent no-event/no-warning scope. Future multi-track source products and full product-chain comparison remain absent. |
 | SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
-| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | not_implemented | Iteration 12. |
-| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | not_implemented | Iteration 12 and independent review before public stages. |
+| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` synchronizes exact-source markers to waveform observation time and product-creation availability, preserves lifecycle and uncertainty, and omits rather than edge-pins out-of-window evidence. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` makes the fitted map camera a retained presentation-only state with one-scale fit, locally owned scale bar, multi-grid alignment, and typed unsupported geometry rather than a silent fallback. Realistic product-rate/long-session testing, full GIS context, and the later scientific/decision chain remain absent. |
+| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds marker shapes, deterministic grayscale-safe raster coverage, complete per-lane AccessKit equivalents at scales 1.0/1.25/1.5, visible click/keyboard focus, and a 1440×900 Windows physical-display check. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` adds the map profile, center, logical scale, DPI, no-basemap state, presentation-only authority, and typed refusal as an AccessKit textual equivalent; a Windows replay-end/maximize check confirms the camera refits while retaining center. Independent assistive-technology, supported-platform, device, and user review remain absent. |
 | SC-UI-07 | Never present stale/expired alerts as current | not_implemented | Iterations 11-12 conformance tests. |
 | SC-PE-01 | Warning and later impact products remain separate | not_implemented | Later product lifecycle. |
 | SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Immutable ledger required. |
@@ -237,11 +237,11 @@ Iteration 0 exits would violate the canonical build order.
 | SC-RS-07 | Release provenance and SBOM | partial | Root `LICENSE` and scoped `NOTICE` exist and a validated machine-readable Iteration 0 inventory records 197 items. Release-grade SPDX/CycloneDX, complete third-party notices, Corresponding Source packaging, attestations, authorship approval, and reproducible-build evidence remain Iteration 13 work. |
 | SC-RS-08 | Location/community-sensor privacy policy enforced | partial | ADR-0004 and the R0/R1 threat/privacy model forbid central collection; no client, consent/deletion flow, or community-sensor path exists. |
 | SC-RS-09 | No silent failure | implemented | Typed errors and failure tests cover existing paths. Exact commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` proves registered timing, epoch, response, rate, session, encoding, snapshot, gap, and overlap conditions remain explicit; an unaccepted component processing basis produces typed health/filter/correction unavailability and clears state without poisoning the pipeline. Exact commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` proves missing/noncovering/ambiguous target epochs, rate/family/numerical/resource/Nyquist/tolerance faults, unresolved grids, and individual delay disagreements remain typed and cannot silently admit a digital chain. Exact commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` proves right-half-plane and nonconjugate roots, singular or tiny pivots, unresolved nested grids, transient-tail violations, and no registered candidate remain typed, clear streaming state, and cannot fall back to an unvalidated correction. This invariant must be re-proven per future component. |
-| SC-RS-10 | Untrusted parser fuzz boundaries | partial | Six shared targets now have 95 reviewed synthetic seeds and a 23,417-case deterministic gate; the new StationXML target contributes six seeds and 1,498 stable cases through the production admission API. ADR-0022 extends the provider-audit target to 44 seeds and composes strict outer-frame, inner-record, and producer-specific XML parsing. Exact commit `6974633c81f896ae1e14255981cd01837ead382f` passed 100,000 Windows AddressSanitizer executions with final coverage 2,594, 5,424 features, 435 MiB reported peak RSS, and no failure artifact. Exact ADR-0023 transport commit `c6340df67e0e92ac969430edba3e0c570e901e1f` reran the same parser boundary for 100,000 executions with fixed seed 230823, final coverage 2,553, 5,475 features, 438 MiB reported peak RSS, and no crash, hang, timeout, or artifact; its separate transport state machine has injected partial-I/O property/fault tests rather than a dedicated fuzz target. The StationXML target has no sanitizer campaign yet. Earlier exact commits preserve separately reported reader campaigns. Remote Linux observation, longer scheduled campaigns, a triage owner, production transport disposition, and every future parser remain open under SEC-001. |
-| SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
+| SC-RS-10 | Untrusted parser fuzz boundaries | partial | Eight shared targets now have 115 reviewed synthetic seeds and a 27,021-case deterministic gate. Exact commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd` adds the context-source-inventory target with 11 malformed/boundary seeds and 1,517 stable cases through the production admission API. Exact commit `e5736594be555b5052ac4de219559289ee3f59b9` added the context-manifest target with nine malformed/boundary seeds and 2,087 stable cases; the StationXML target contributes six seeds and 1,498 stable cases. ADR-0022 extends the provider-audit target to 44 seeds and composes strict outer-frame, inner-record, and producer-specific XML parsing. Exact commit `6974633c81f896ae1e14255981cd01837ead382f` passed 100,000 Windows AddressSanitizer executions with final coverage 2,594, 5,424 features, 435 MiB reported peak RSS, and no failure artifact. Exact ADR-0023 transport commit `c6340df67e0e92ac969430edba3e0c570e901e1f` reran the same parser boundary for 100,000 executions with fixed seed 230823, final coverage 2,553, 5,475 features, 438 MiB reported peak RSS, and no crash, hang, timeout, or artifact; its separate transport state machine has injected partial-I/O property/fault tests rather than a dedicated fuzz target. The StationXML, context-manifest, and context-source-inventory targets have no sanitizer campaign yet. Earlier exact commits preserve separately reported reader campaigns. Remote Linux observation, longer scheduled campaigns, a triage owner, production transport disposition, and every future parser remain open under SEC-001. |
+| SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Clean commit `e21b2091a9026fb707cb82173a791fbc82942345` and its isolated 131-file public archive both pass `cargo xtask ci`. Later clean ADR-0013 implementation commit `897ac518fe345b3320d876f6897fe5b6604deca4` passes with 138/138 nextest tests. Exact clean ADR-0014 implementation commit `6540e43684063d1c96c32ba5c6de45ca2c7bf2c2` passes with 141/141 tests and every gate. Exact clean hardened ADR-0018 implementation commit `f4aaf857e2234b8b6c624aaff6f4f085f99986b5` passes with 154/154 tests and every gate; exact clean registration integration commit `eb5943a7ee0356d4f1849716874b3c23904f1038` and exact clean result commit `5cc9e09447cbcd663704361ad618301dbf92dc61` each pass with 156/156 tests and every configured local gate. Exact clean ADR-0019 identity implementation commit `25cb5b82f545ed983e394196326da5a6442e979d` passes every local gate with 172/172 nextest tests. Exact clean identity registration integration commit `022e8cb3be4aef671ce78cfd1bb9b40e7a280117` and exact clean consumed-result commit `f0f1dd0c3e3cfab5a482ef0f5503496d0659c87a` each pass every local gate with 174/174 nextest tests, zero skipped, and one doctest. Exact clean ADR-0020 parser commit `0c08b1c1884a524df2721bcaf3238195452ec6a2` passes every configured gate with 180/180 tests. Exact clean ADR-0021 implementation commit `23fdbc63dc607ee4e048fefccf09ff7eaa75c4cd` passes every configured gate with 187/187 tests. Exact clean ADR-0022 implementation commit `6974633c81f896ae1e14255981cd01837ead382f` passes every configured gate with 204/204 tests, zero skipped, and one doctest. Exact clean ADR-0023 implementation commit `c6340df67e0e92ac969430edba3e0c570e901e1f` passes every configured gate with 219/219 tests, zero skipped, and one doctest; exact clean registration-integration commit `435be8805db7c785b1d633917827feb0830ed267` and exact clean consumed-result commit `1a4a89b8c7faf9c11e4ea690674c8a1f94caa708` each pass every configured gate with 220/220 tests, zero skipped, and one doctest. ADR-0012 removed test dependence on excluded internal records without weakening production checks. Exact clean component timing/basis commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` passes every configured local gate with 856/856 nextest tests, zero skipped, one compile-fail doctest, the 22-case official-libmseed verifier, both dependency-policy graphs, and 23,417 fuzz-smoke executions. Exact clean epoch-bound digital-chain commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` passes every configured local gate with 863/863 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean bounded full-response correction commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` passes every configured local gate with 873/873 nextest tests, zero skipped, the same 22-case verifier, both policy graphs, and 23,417 fuzz-smoke executions. Exact clean GIS-1 source-provenance head `333db17aa96675fe943691bf3534ebd11090bb64` passes one uninterrupted local `cargo xtask ci` with 1,302/1,302 nextest tests, zero skipped, the 22-case verifier, both policy graphs, and 27,021 fuzz-smoke cases. Hosted cross-platform evidence remains tracked separately by SC-QG-04. |
 | SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the agent-authored Python document validator; internal records are excluded from public export and reviewed directly. |
 | SC-QG-03 | Maintained Python locked/linted/typed/tested | partial | Three maintained offline synthetic reference generators have exact NumPy/SciPy requirements, type annotations, deterministic generation, and byte-identical `--check` verification. No automated Python lint or type-check gate exists. No generator enters the production runtime. |
-| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32376997570` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `6aece2df7fb7d18bfc162f05f785b5862ae98483` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Exact commit `1a0412ac9930370b5d812b1a86755f161435710b` passed hosted run `31762918019`: Linux, Windows, macOS, coverage, dependency policy, repository/Rust lint, and five sanitizer jobs. Latest exact-head run `32602083396` started 0 of 12 jobs because GitHub reported failed account payments or an Actions spending limit; it is not code-test evidence, and exact head `333db17aa96675fe943691bf3534ebd11090bb64` has insufficient hosted cross-platform evidence until that external account state is repaired and the workflow reruns. |
 | SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | ADR-0006, 73-row strict inventory, deterministic validator, and registration/result/access JSON Schemas exist; zero gates are frozen or executed and future instance validation remains required. |
 
 ### Current-lineage supplement — phase-preserving resampling
@@ -363,10 +363,11 @@ engineering evidence under planning document 13.
 
 ### Current-lineage supplement — correctness prerequisites and the detector seam
 
-Public head `3c283303`, commits `36977c9`, `7965091`, `189b5bb`, `e4e1373`
-and `3c28330`. These implement packages 0A and 0B of the post-merge cursor and
-the detector-frame adapter, and add the following evidence. Only SC-SP-01's
-narrative changes; **no row changes state**.
+Public head `21b89319`, commits `36977c9`, `7965091`, `189b5bb`, `e4e1373`,
+`3c28330`, `912eb41`, `a86d621`, `3f283a6`, and `21b8931`. These implement
+packages 0A and 0B, the detector-frame adapter, distinct P/S routing, complete
+adapter lineage, detection/pick envelopes, and verified-session backend
+publication. Only SC-SP-01's narrative changes; **no row changes state**.
 
 - **SC-RA-05, SC-WN-01 (package 0A):** a component slice is now a reference to
   an immutable record rather than a copy of one. ADR-0034 always described it
@@ -399,29 +400,346 @@ narrative changes; **no row changes state**.
   coherence keys by group. Orientation is deliberately excluded because it is
   stateless. The composed test was written first and two of its five cases
   failed on the existing code.
-- **SC-SP-01:** the P path and the `eew-station` adapter, as recorded in the row
-  itself. The adapter is where `eew-core` and `eew-detect` meet; neither crate
-  gains a dependency on the other.
-- **SC-QG-01:** exact clean head `3c283303` passes every configured local gate
-  with 1,206/1,206 nextest tests, zero skipped, both dependency-policy graphs,
-  and 23,417 fuzz-smoke executions. Hosted CI has still not executed; ADR-0045's
-  claim limits apply unchanged.
+- **SC-SP-01:** `eew-station` is where `eew-core` and `eew-detect` meet; neither
+  crate gains a dependency on the other. The P path owns first-arrival and
+  polarity semantics, the S path is reached only when the P path declines a
+  later arrival for the registered reason, and a full-plane property proves no
+  arrival can satisfy both paths. Clipping/saturation, stage identities,
+  adapter compute time, packetization invariance, and station isolation cross
+  the seam. Detection and pick records become protocol envelopes with stable
+  identity and lineage, and a verified synthetic session schedules them into
+  the backend ledger at their evidence instants. Thresholds remain unselected;
+  nothing here is a real-data comparison, selection, event, or warning claim.
+- **SC-QG-01:** exact clean head `21b89319` passes every configured local gate
+  with 1,217 tests, all fourteen stages, on one Windows environment. GitHub
+  Actions run `32512874784` contains zero steps in every job, so hosted results
+  remain unobserved under ADR-0045.
+
+### Current-lineage supplement — schema-2 historical coverage product path
+
+Public commit `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab`, published as
+stacked PR #61, closes the descriptor/backend prerequisite for frozen EXP-0005
+and adds the following evidence **without changing any row state**. No private
+Stage-1 slice or protected outcome was inspected. The evidence is registered
+synthetic/component engineering evidence, not detector suitability, latency,
+warning-time, or operational qualification.
+
+- **SC-AD-13, SC-RA-08:** historical-session schema 2 explicitly binds every
+  declared stream's full FDSN identity, component group and role, exact
+  StationXML snapshot and epoch hashes, integer sample rate and phase, timing
+  basis, and required/optional status. Schema 1 remains readable for immutable
+  raw playback but cannot authorize science. Missing, invalid, or
+  metadata-geometry-inconsistent registries preserve raw playback and publish an
+  explicit no-science reason; no suffix or arrival-order dependency is inferred.
+- **SC-WN-01, SC-RS-09:** normalized records on the exact declared epoch drive
+  the existing ADR-0041 coverage-watermark runner and the one shared downstream
+  `DetectorInputPipeline`. Exact epoch disagreement becomes a typed
+  `metadata_epoch_changed` barrier; optional streams remain hash-bound raw
+  material and neither drive the watermark nor count as unregistered science.
+  Required-role completeness, duplicate identity/role, group mismatch,
+  declaration permutation, optional-stream, role/metadata geometry, EOF, and
+  no-prefix-on-bound failures are covered without silent fallback or truncation.
+- **SC-RS-01:** the backend publishes value-free availability/refusal and
+  normalization counts, required/optional counts, windows decided/ready/
+  unavailable, unregistered and ignored-optional records, typed barrier reason
+  counts, maximum recordization wait and component spread, and domain-separated
+  descriptor registry, core registry, configuration, and schedule hashes.
+  Metadata refusal labels are path-redacted.
+- **SC-SP-01, SC-RA-07:** observations retain their sample-derived effective
+  time, while product creation and replay scheduling use the later record/
+  watermark processing availability. End-to-end tests prove no detection is
+  visible before the complete record that created it, `created_utc` may be later
+  than `effective_utc`, products retain lineage, and every published summary
+  denies warning, live-latency, and operational qualification.
+- **SC-QG-01:** exact public head
+  `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` completed one uninterrupted
+  local `cargo xtask ci` run on `x86_64-pc-windows-msvc` with Rust 1.97.0:
+  1,228/1,228 nextest tests, zero skipped, formatting, workspace/fuzz checks,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, 23,417 deterministic offline fuzz-smoke cases,
+  and repository lints. Hosted and independent evidence remains absent under
+  ADR-0045.
+
+### Current-lineage supplement — EXP-0005 invalid attempts and version-2 successor
+
+Public commit `9efeed1ab640112e382328aee6d02cfe7911691e`, published in
+stacked PR #62, and
+`evidence/reports/2026-08-22-coverage-watermark-stage-1-attempts.{md,json}`
+add the following evidence **without changing any row state**:
+
+- public `7981750` failed atomically before private result serialization on a
+  value-free empty-location label mismatch;
+- public `c99f2e9` produced four bounded value-free files, but they are retained
+  as invalid harness because first-record phase inference contradicted the
+  explicit expected-grid boundary and global EOF changed the shorter station's
+  combined denominator;
+- the invalid candidate counts are not a C1 or sample-floor verdict, and no
+  Stage 2, ObsPy, waveform value, protected slice, or detector threshold was
+  inspected;
+- public `9efeed1` advances the runner and result identities, requires an
+  explicit station-local phase, closes EOF at each group's own last registered
+  availability, counts partial EOF frames without exposing them as science, and
+  adds isolated/combined partial-window station-isolation proofs;
+- the successor phase/configuration and unchanged EXP-0005 criteria are frozen
+  in the attempt ledger before successor execution;
+- exact public `9efeed1` passed one uninterrupted local `cargo xtask ci` run on
+  Windows/Rust 1.97.0: 1,231/1,231 nextest tests, zero skipped, formatting,
+  workspace/fuzz checks, strict Clippy, doctests, rustdoc, the 22-case EarthScope
+  verifier, both dependency-policy graphs, 23,417 deterministic fuzz-smoke
+  cases, and repository lints.
+
+This remains class-4 eligibility work plus class-5/6 engineering evidence. It
+does not satisfy SC-QG-01's hosted/independent evidence, C1, any detector/picker
+scientific target, latency, warning time, or operational qualification.
+
+### Current-lineage supplement — EXP-0005 valid Stage 1 and C1 disposition
+
+`evidence/reports/2026-08-22-coverage-watermark-stage-1.{md,json}` adds the
+following evidence **without changing any completion-row state**:
+
+- all four frozen version-2 slices completed once at public `9efeed1`, used the
+  predeclared phase and registered schemas, stayed within the output bound, and
+  passed the value-free privacy scan;
+- all runs report zero hard failure, poison, unregistered record, unexpected
+  stream, overload rejection, pending state, or warning capability;
+- combined station-order schedule, decision, and deterministic hashes match,
+  while each station's isolated/combined complete summary, replay-group summary,
+  and scientific-output hash are exactly equal;
+- GSC retains 83,700 candidate-valid 50 Hz samples and passes the frozen Stage-1
+  floor; PASC retains 14,300 and is insufficient evidence against 30,000;
+- the paired Stage-2 authorization condition is false, so no ObsPy/evalresp,
+  response comparison, detector comparison, threshold tuning, or protected
+  outcome was inspected; and
+- the ADR-0041 staging/shared-downstream engineering invariants pass, while C1
+  remains `insufficient evidence` and cannot authorize real-data detector or
+  picker selection.
+
+The raw value-free result files remain outside Git. This is class-4 historical
+eligibility evidence plus class-5/6 engineering evidence, not captured or
+modeled latency and not hosted or independent reproduction.
+
+### Current-lineage supplement — GIS-0 camera/display-transform foundation
+
+Public commit `1b50480f55871a508932927d8b6aa65933c4c26b`, published as
+stacked PR #65, adds the first bounded GIS-0 slice **without changing any
+completion-row state**:
+
+- a pure `eew-viz::camera` boundary owns validated regional bounds,
+  `MapCameraState`, forward/inverse display transforms, one logical ground
+  scale, viewport/DPI, follow mode, and ordered client-local interactions;
+- the console retains camera state independently of backend/product state,
+  refits it only for a changed fitted target/viewport/DPI, and exposes profile,
+  center, scale, DPI, no-basemap state, presentation-only authority, and typed
+  refusal through AccessKit;
+- one camera aligns overlapping product grids and owns scale-bar geometry;
+  antimeridian, high-latitude, unsupported-CRS, invalid-viewport, and invalid-DPI
+  inputs fail as typed states;
+- no product, schema, journal, capture, provider, scientific, security, map-
+  package, cache, network, tile-decoder, CRS-database, geocoder, or dependency
+  boundary changed;
+- every committed no-basemap golden image remains unchanged, and the exact head
+  passes one uninterrupted local `cargo xtask ci`: 1,267/1,267 tests, zero
+  skipped, strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed
+  verifier, both dependency-policy graphs, 23,417 deterministic offline fuzz-
+  smoke cases, and repository lints;
+- a Windows physical replay-end/maximize check retained camera center, refitted
+  from 0.4472 to 0.3902 km/logical pixel, kept the scientific map legible, and
+  exposed the complete camera/no-basemap/presentation-only text in the
+  accessibility tree.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time, hosted,
+cross-platform, independent-review, or operational evidence. At that milestone,
+GIS-0 contour/field/mark/label/scene module separation and all GIS-1 context
+work were still incomplete.
+
+### Current-lineage supplement — GIS-0 scalar-field/arrival-contour modules
+
+Public commit `b5f0983d962544462225f055e18aecf52ae64bd4`, published as
+stacked PR #66, adds the next bounded GIS-0 slice **without changing any
+completion-row state**:
+
+- `eew-viz::fields` owns scalar-field options, age thresholds, honesty
+  constants, and ground-motion grid painting, including unpainted,
+  unsupported, extrapolated, aging, and stale states;
+- `eew-viz::contours` owns arrival fronts, uncertainty bands, phase styles,
+  marching-squares extraction/interpolation, and deterministic segment
+  chaining;
+- the console scene, legend, and golden harness consume those focused modules
+  directly, while `eew-viz::map` re-exports every former field/contour symbol as
+  a source-compatible facade;
+- no product, schema, journal, capture, provider, scientific, security,
+  context-source, map-package, cache, network, tile-decoder, CRS-database,
+  geocoder, or dependency boundary changed;
+- all committed no-basemap golden images remain byte-unchanged; focused tests
+  pass 167 `eew-viz` unit tests, 82 console tests, and 6 golden-frame tests;
+- exact head `b5f0983d962544462225f055e18aecf52ae64bd4` passes one
+  uninterrupted local `cargo xtask ci`: 1,267/1,267 tests, zero skipped, strict
+  Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, 23,417 deterministic offline fuzz-smoke cases, and
+  repository lints;
+- a Windows replay-end T+40 physical inspection retained the scalar field, P/S
+  fronts and uncertainty, rupture, stations, graticule, scale bar, and complete
+  no-basemap camera text in the accessibility tree;
+- hosted run `32595812007` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no test
+  evidence and leaves current-head hosted/cross-platform evidence insufficient.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time, hosted,
+cross-platform, independent-review, or operational evidence. At that milestone,
+GIS-0 rupture/station/pin mark, label, graticule, and scale-chrome separation
+remained incomplete, as did all GIS-1 context work.
+
+### Current-lineage supplement — GIS-0 mark and map-chrome modules
+
+Public commit `758f67b644dba16c1db9eb9bfd4f98a47391e222`, published as
+stacked PR #67, completes the GIS-0 production-responsibility split **without
+changing any completion-row state**:
+
+- `eew-viz::marks` owns rupture patches, station observation/health geometry,
+  and pinned-cell brackets;
+- `eew-viz::chrome` owns graticules, fitted-frame corner ticks, scale bars, and
+  the one graticule-line list used by scene geometry and console labels;
+- console scene construction and window-layer label placement consume `marks`
+  and `chrome` directly; the legend and golden harness consume the same owning
+  modules;
+- `eew-viz::map` retains every former public symbol as a source-compatible
+  facade and keeps its facade-level regression tests, but owns no rendering
+  behavior;
+- no product, schema, journal, capture, provider, scientific, security,
+  context-source, map-package, cache, network, tile-decoder, CRS-database,
+  geocoder, or dependency boundary changed;
+- all six committed no-basemap golden images remain byte-exact; focused tests
+  pass 167 `eew-viz` unit tests and 82 console tests;
+- exact head `758f67b644dba16c1db9eb9bfd4f98a47391e222` passes one
+  uninterrupted local `cargo xtask ci`: 1,267/1,267 tests, zero skipped, strict
+  Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, 23,417 deterministic offline fuzz-smoke cases, and
+  repository lints;
+- a Windows replay-end T+40 physical inspection retained the scalar field,
+  qualification hatches, rupture, P/S contours and uncertainty, station rings
+  and notch geometry, graticule labels, pin, scale bar, and complete no-basemap
+  camera text in the accessibility tree;
+- hosted run `32596925297` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no test
+  evidence and leaves current-head hosted/cross-platform evidence insufficient.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time, hosted,
+cross-platform, independent-review, or operational evidence. GIS-0 module
+ownership is complete; every GIS-1 context-source, admission, package,
+attribution, cache, and rendering deliverable remains incomplete.
+
+### Current-lineage supplement — GIS-1 source/style manifest admission
+
+Public commit `e5736594be555b5052ac4de219559289ee3f59b9`, published as
+stacked PR #68, completes the first bounded GIS-1 slice **without changing any
+completion-row state**:
+
+- pure `eew-map-context` owns versioned, deny-unknown-field source/style/package
+  manifests and an admission receipt bound to the exact manifest bytes;
+- one caller-selected local format/style pair must carry exact source/build/
+  package hashes, UTC lineage, EPSG:4326 bounds and axis/datum declarations,
+  complete layer order, attribution, citations, limitations, and explicit
+  redistribution/cache permission;
+- hard and caller-selected ceilings bind manifest/package/decoded/storage bytes,
+  features, points, label candidates, layers, attributes, citations, and
+  limitations; bundled schema 1 admits no network request, endpoint,
+  compression, tile matrix, path traversal, or unknown future profile;
+- actual package bytes must match exact length before SHA-256 and are exposed to
+  a future decoder only through a verified wrapper; this boundary performs no
+  file/network I/O or geographic decoding;
+- the 1,995-byte project-authored synthetic conformance vector is fixed at
+  SHA-256 `98e12f0107f25c56efc03027bab8ff0f9a39d8c483c6a8979aab0f5d25d245d2`;
+  19 unit tests and one conformance test pass;
+- the registered context-manifest fuzz target adds nine reviewed seeds and 2,087
+  deterministic cases; the complete class-5 smoke set is now seven targets,
+  104 files, and 25,504 cases;
+- exact head `e5736594be555b5052ac4de219559289ee3f59b9` passes one
+  uninterrupted local `cargo xtask ci`: 1,287/1,287 tests, zero skipped, strict
+  Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, and repository lints;
+- hosted run `32598772254` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no test
+  evidence and leaves current-head hosted/cross-platform evidence insufficient.
+
+No external GIS data, runtime I/O, renderer, cache, scientific product, protocol,
+UI behavior, or new third-party dependency enters the slice. This is class-5
+registered synthetic/fault-input evidence plus class-6 component/conformance
+evidence, not source-data validation, rendered-context, scientific, latency,
+warning-time, hosted, cross-platform, independent-review, or operational
+evidence. Manifest admission is complete; authoritative Natural Earth source
+pinning, the derived package/profile, decoding, attribution display, cache,
+labels, rendering, fallbacks, and physical review remain incomplete.
+
+### Current-lineage supplement — GIS-1 Natural Earth source provenance
+
+Public implementation commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd`,
+with final exact stacked PR #69 head
+`333db17aa96675fe943691bf3534ebd11090bb64`, completes the next bounded GIS-1
+slice **without changing any completion-row state**:
+
+- Natural Earth Vector `v5.1.2` is pinned at immutable commit
+  `f1890d9f152c896d250a77557a5751a93d494776`; the exact inventory JSON has
+  SHA-256 `85fbf5ab8e96ddb2f49c9acce1dad8d35b7c9b1a59a52709ae22ce8042b67cf0`;
+- upstream terms plus five 1:110m GeoJSON inputs total 825,432 bytes and are
+  fixed by byte count, raw-byte SHA-256, Git-blob SHA-1, immutable URL, role,
+  theme version, allowed geometry, output layer, and retained attributes;
+- the length-framed, ID-sorted six-artifact snapshot has SHA-256
+  `5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee`;
+  fresh retrievals from every immutable URL matched the inventory;
+- public-domain terms, voluntary citation, political-boundary classes, source-
+  page/theme-version discrepancy, coordinate encoding, generator/format/style
+  identity, layer order, and limitations are explicit and inventory-hash bound;
+- pure source admission and byte verification are deny-unknown-field,
+  resource-bounded, exact-identity, and no-I/O; the separate offline CLI performs
+  no download/fallback, bounds opened-file reads, rejects path escape/non-files,
+  and requires exact per-file and framed-snapshot hashes;
+- exact head `333db17aa96675fe943691bf3534ebd11090bb64` passes one
+  uninterrupted local `cargo xtask ci`: 1,302/1,302 tests, zero skipped, strict
+  Clippy, doctests, Rustdoc, the 22-case EarthScope libmseed verifier, both
+  dependency-policy graphs, 27,021 fuzz-smoke cases, and repository lints;
+- the eighth fuzz target adds 11 reviewed synthetic seeds and 1,517 cases. It
+  has no sanitizer campaign yet;
+- hosted run `32602083396` started zero steps in all twelve jobs because GitHub
+  reported failed account payments or an Actions spending limit. It contributes
+  no hosted/cross-platform evidence.
+
+No Natural Earth source payload or derived geographic package is tracked. This
+is class-5 registered synthetic/fault-input plus class-6 component,
+conformance, source-identity, and terms-review evidence, not rendered-context,
+scientific, latency, warning-time, hosted, cross-platform, independent-review,
+or operational evidence. Full lineage is recorded in
+`evidence/reports/2026-08-22-natural-earth-source-provenance.md`. Source pinning
+is complete; package generation/admission, decoding, attribution display,
+cache, labels, rendering, fallbacks, and physical review remain incomplete.
 
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
-normalization, causal DSP, and station/provider health groundwork. It is not
-software-complete and has no detector, phase picker, event/source model,
-ground-motion product, alert policy, distribution system, or UI.
+normalization, causal DSP, station/provider health, a native historical console,
+and synthetic engineering paths for candidate detection, P/S picking, protocol
+envelopes, backend publication, Products/Stations inspection, exact waveform
+alignment, a client-local regional camera/display transform, and focused
+field/contour/mark/map-chrome rendering modules, plus bounded local GIS-context
+manifest and exact Natural Earth source admission. It is not software-complete.
+The detector baseline is unselected; full GIS context is absent; and there is no
+association, location, magnitude, ground-motion/intensity producer, scientific
+alert policy, public distribution system, or protective automation.
 
-The critical path is no longer additional synthetic health categories. It is:
+The critical path is no longer additional synthetic health categories or
+further execution of the closed EXP-0005 lineage. It is:
 
-1. categorical station eligibility;
-2. staged whole-chain DSP assurance on representative real records;
-3. the Southern California development and protected corpus;
-4. a transparent continuous causal detector/picker baseline;
-5. one protected baseline-versus-challenger comparison;
-6. association and the remaining scientific chain.
+1. generate and admit the deterministic Natural Earth-derived context package
+   under the bounded local-only contract while
+   preserving the exact no-basemap fallback;
+2. register a broader natural corpus only through a separate lineage before any
+   new private scientific inspection;
+3. run continuous detector/picker evaluation and baseline selection only after
+   a future C1-passing stream class exists; and
+4. implement association and the remaining scientific chain without inventing
+   the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
