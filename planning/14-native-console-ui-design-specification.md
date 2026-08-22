@@ -376,7 +376,7 @@ default, and is labeled *cosmetic* — planning/12 §9.3.
   fixed field revision. Rendering at 60 fps evaluates the same fixed field at
   a continuously interpolated clock — clock interpolation is exact, not
   scientific invention.
-- P: 2 px solid `#41C6F2`, cased. S: 2 px dashed 7–4 `#FFB454`, cased. The
+- P: 2 px solid `#41C6F2`, cased. S: 2 px dashed 7–4 `#B287FF`, cased. The
   dash is the CVD-independent discriminator; the casing invariant (§5.3)
   guarantees legibility over any field.
 - **Uncertainty band**: the region `earliest_s ≤ t ≤ latest_s` fills at 15%

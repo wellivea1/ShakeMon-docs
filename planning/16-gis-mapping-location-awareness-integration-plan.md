@@ -1,6 +1,6 @@
 # GIS, Mapping, and Location-Awareness Integration Plan
 
-_Last reviewed: 2026-08-21._
+_Last reviewed: 2026-08-22._
 
 ## 1. Purpose and authority
 
@@ -38,18 +38,49 @@ The current map already has strong scientific behavior:
 - golden-frame, accessibility, and physical-display review;
 - backend/client authority separation.
 
-It is not yet a GIS subsystem:
+The first GIS-0 slice now provides a retained client-local camera and pure
+display transform. The current camera is initially fitted to accepted product
+geometry, but it owns center, scale, viewport, DPI, profile, follow state, and
+interaction order independently of scientific products and backend state.
 
-- projection is derived from one product grid instead of an independent camera;
+It is still not a complete GIS subsystem:
+
 - no admitted basemap/context source, source manifest, attribution, or cache;
-- no dedicated CRS/spatial-index layer;
+- only the regional fitted EPSG:4326 profile exists; there is no general
+  CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
 - no backend site-impact product;
-- `eew-viz/src/map.rs` is already too large to absorb camera state, tile I/O,
-  CRS databases, caching, geocoding, and user-location state.
+- projection/camera geometry is separate, but contours, fields, marks, labels,
+  and scene construction remain concentrated in `eew-viz/src/map.rs`.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
+
+### 2.1 GIS-0 camera/display-transform evidence
+
+Public commit `1b50480f55871a508932927d8b6aa65933c4c26b`, stacked as PR
+#65, implements the first bounded GIS-0 slice:
+
+- `eew-viz::camera` contains the pure `MapCameraState`, validated regional
+  bounds, display transform, follow/interaction state, and typed unsupported
+  CRS/viewport/DPI/antimeridian/high-latitude states;
+- the console retains camera state across reactive frames, refits only when the
+  fitted target/viewport/DPI changes, and exposes profile, center, scale, DPI,
+  no-basemap state, and presentation-only authority through AccessKit;
+- one camera aligns overlapping grids and owns the scale bar; no product,
+  journal, protocol, map-package, cache, network, geocoder, CRS database, or new
+  dependency enters the boundary;
+- forward/inverse, fit, resize, DPI, one-scale, cell/multi-grid alignment,
+  follow suspension, determinism, unsupported-state, and no-science-mutation
+  tests pass; all committed no-basemap golden images remain byte-unchanged;
+- the uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests and
+  23,417 deterministic fuzz-smoke cases on Windows/Rust 1.97.0; a physical
+  replay-end/maximize check retained center, refitted scale, and exposed the
+  complete camera text in the accessibility tree.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time,
+cross-platform, independent-review, or operational evidence.
 
 ## 3. Required separation
 
@@ -412,14 +443,16 @@ cancellation, or unavailable state.
 
 ### GIS-0 — pure module and camera foundation
 
-- split projection, contours, fields, marks, labels, and scene construction out
-  of the large `eew-viz::map` surface;
-- introduce the pure camera/display-transform boundary and `MapCameraState`;
-- preserve all current no-basemap goldens exactly;
-- add forward/inverse, fit, resize, DPI, one-scale, alignment, antimeridian, and
-  unsupported-high-latitude tests;
-- add no map package, cache, network, tile decoder, CRS database, geocoder, or
-  new context dependency.
+- complete at `1b50480`: projection/camera geometry is split into the pure
+  camera/display-transform boundary and retained `MapCameraState`;
+- complete at `1b50480`: current no-basemap goldens are exactly preserved;
+- complete at `1b50480`: forward/inverse, fit, resize, DPI, one-scale,
+  alignment, antimeridian, unsupported-high-latitude, follow, and determinism
+  tests exist;
+- complete at `1b50480`: no map package, cache, network, tile decoder, CRS
+  database, geocoder, or new context dependency was added;
+- remaining: split contours, fields, marks, labels, and scene construction out
+  of the large `eew-viz::map` surface without changing output.
 
 ### GIS-1 — deterministic offline context
 
@@ -533,7 +566,8 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Begin GIS-0 as a pure, behavior-preserving map/camera package. In parallel,
-define monitored-site and site-impact contracts. Only after GIS-0 preserves all
-no-basemap behavior should GIS-1 admit and render a tiny Natural Earth-derived
-context artifact.
+Continue GIS-0 with the behavior-preserving contour/field/mark/label/scene
+responsibility split. In parallel, define monitored-site and site-impact
+contracts. Only after all GIS-0 responsibility boundaries preserve no-basemap
+behavior should GIS-1 admit and render a tiny Natural Earth-derived context
+artifact.

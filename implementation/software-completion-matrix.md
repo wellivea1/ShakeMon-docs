@@ -217,8 +217,8 @@ Iteration 0 exits would violate the canonical build order.
 | SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | partial | Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` renders detection/pick envelope lifecycle, revision, uncertainty, confidence state, exact input, detector/picker/refiner, threshold, reset, and latency provenance plus payload-refusal status. Saved locations, policy controls, user-location privacy flows, and later scientific/decision product states remain absent. |
 | SC-UI-03 | Distinguish product/source types and expose P/S arrivals | partial | The native console already distinguishes source/ground-motion product bases and modeled P/S arrival fields. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` separately labels station detection candidates and P/S/indeterminate phase-pick families, joining a pick only through explicit candidate identity and adding no event/map mark without authoritative geometry. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds detection/P/S/indeterminate waveform markers with non-color geometry, explicit withdrawal, numeric uncertainty brackets, and persistent no-event/no-warning scope. Future multi-track source products and full product-chain comparison remain absent. |
 | SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
-| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` synchronizes exact-source markers to waveform observation time and product-creation availability, preserves lifecycle and uncertainty, and omits rather than edge-pins out-of-window evidence. Realistic product-rate/long-session testing and the later scientific/decision chain remain absent. |
-| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds marker shapes, deterministic grayscale-safe raster coverage, complete per-lane AccessKit equivalents at scales 1.0/1.25/1.5, visible click/keyboard focus, and a 1440×900 Windows physical-display check. Independent assistive-technology, supported-platform, device, and user review remain absent. |
+| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` synchronizes exact-source markers to waveform observation time and product-creation availability, preserves lifecycle and uncertainty, and omits rather than edge-pins out-of-window evidence. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` makes the fitted map camera a retained presentation-only state with one-scale fit, locally owned scale bar, multi-grid alignment, and typed unsupported geometry rather than a silent fallback. Realistic product-rate/long-session testing, full GIS context, and the later scientific/decision chain remain absent. |
+| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds marker shapes, deterministic grayscale-safe raster coverage, complete per-lane AccessKit equivalents at scales 1.0/1.25/1.5, visible click/keyboard focus, and a 1440×900 Windows physical-display check. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` adds the map profile, center, logical scale, DPI, no-basemap state, presentation-only authority, and typed refusal as an AccessKit textual equivalent; a Windows replay-end/maximize check confirms the camera refits while retaining center. Independent assistive-technology, supported-platform, device, and user review remain absent. |
 | SC-UI-07 | Never present stale/expired alerts as current | not_implemented | Iterations 11-12 conformance tests. |
 | SC-PE-01 | Warning and later impact products remain separate | not_implemented | Later product lifecycle. |
 | SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Immutable ledger required. |
@@ -518,25 +518,61 @@ The raw value-free result files remain outside Git. This is class-4 historical
 eligibility evidence plus class-5/6 engineering evidence, not captured or
 modeled latency and not hosted or independent reproduction.
 
+### Current-lineage supplement — GIS-0 camera/display-transform foundation
+
+Public commit `1b50480f55871a508932927d8b6aa65933c4c26b`, published as
+stacked PR #65, adds the first bounded GIS-0 slice **without changing any
+completion-row state**:
+
+- a pure `eew-viz::camera` boundary owns validated regional bounds,
+  `MapCameraState`, forward/inverse display transforms, one logical ground
+  scale, viewport/DPI, follow mode, and ordered client-local interactions;
+- the console retains camera state independently of backend/product state,
+  refits it only for a changed fitted target/viewport/DPI, and exposes profile,
+  center, scale, DPI, no-basemap state, presentation-only authority, and typed
+  refusal through AccessKit;
+- one camera aligns overlapping product grids and owns scale-bar geometry;
+  antimeridian, high-latitude, unsupported-CRS, invalid-viewport, and invalid-DPI
+  inputs fail as typed states;
+- no product, schema, journal, capture, provider, scientific, security, map-
+  package, cache, network, tile-decoder, CRS-database, geocoder, or dependency
+  boundary changed;
+- every committed no-basemap golden image remains unchanged, and the exact head
+  passes one uninterrupted local `cargo xtask ci`: 1,267/1,267 tests, zero
+  skipped, strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed
+  verifier, both dependency-policy graphs, 23,417 deterministic offline fuzz-
+  smoke cases, and repository lints;
+- a Windows physical replay-end/maximize check retained camera center, refitted
+  from 0.4472 to 0.3902 km/logical pixel, kept the scientific map legible, and
+  exposed the complete camera/no-basemap/presentation-only text in the
+  accessibility tree.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection. It is not scientific, latency, warning-time, hosted,
+cross-platform, independent-review, or operational evidence. Remaining GIS-0
+contour/field/mark/label/scene module separation and all GIS-1 context work are
+still incomplete.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
 normalization, causal DSP, station/provider health, a native historical console,
 and synthetic engineering paths for candidate detection, P/S picking, protocol
-envelopes, backend publication, and Products/Stations inspection of those
-station records. It is not software-complete. The detector baseline is
-unselected, detection/pick waveform alignment is absent, and there is no
+envelopes, backend publication, Products/Stations inspection, exact waveform
+alignment, and a client-local regional camera/display transform. It is not
+software-complete. The detector baseline is unselected; full GIS context and
+remaining map responsibility separation are absent; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. align already-rendered detection/pick products with exact waveform viewport
-   lanes and replay time without inventing a channel, event identity, or
-   selected threshold;
-2. begin the GIS-0 camera/display-transform foundation and continue H1 physical
+1. complete the remaining GIS-0 contour/field/mark/label/scene responsibility
+   split while preserving every no-basemap golden and continuing H1 physical
    user testing independently;
+2. begin GIS-1 deterministic offline context only after the GIS-0 boundary is
+   complete and its current behavior remains exact;
 3. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
 4. run continuous detector/picker evaluation and baseline selection only after
