@@ -124,16 +124,18 @@ At the last review, the public tree already contains:
 - shared record ownership and incomplete-window station barriers;
 - bounded detection/pick records and station adapter;
 - backend publication of detections and picks from verified sessions;
+- historical-session schema 2 with an explicit required/optional stream-role,
+  exact metadata snapshot/epoch, sample-grid, phase, and timing-basis registry;
+- verified schema-2 backend science through ADR-0041 coverage-watermark release,
+  with legacy/invalid registries preserved as explicit raw-only playback;
 - inert live-state and local-notification presentation seams.
 
 Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
 
 Current application gaps include:
 
-- historical descriptors do not yet declare the expected stream/component-role
-  registry required to use ADR-0041 in the backend;
 - registered private Stage-1 ADR-0041 summaries and C1 comparison are not
-  complete;
+  complete; the product path is ready but supplies no private verdict by itself;
 - the console receives detection/pick products but does not render them;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
@@ -145,9 +147,7 @@ Current application gaps include:
 ### Scientific lane
 
 ```text
-historical descriptor declares expected stream roles
-→ backend uses ADR-0041 coverage-watermark runner
-→ registered Stage-1 summaries
+registered Stage-1 summaries
 → C1 per-stream DSP comparison
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

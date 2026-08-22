@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-08-20.
+Status date: 2026-08-22.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -415,6 +415,51 @@ publication. Only SC-SP-01's narrative changes; **no row changes state**.
   Actions run `32512874784` contains zero steps in every job, so hosted results
   remain unobserved under ADR-0045.
 
+### Current-lineage supplement — schema-2 historical coverage product path
+
+Public commit `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab`, published as
+stacked PR #61, closes the descriptor/backend prerequisite for frozen EXP-0005
+and adds the following evidence **without changing any row state**. No private
+Stage-1 slice or protected outcome was inspected. The evidence is registered
+synthetic/component engineering evidence, not detector suitability, latency,
+warning-time, or operational qualification.
+
+- **SC-AD-13, SC-RA-08:** historical-session schema 2 explicitly binds every
+  declared stream's full FDSN identity, component group and role, exact
+  StationXML snapshot and epoch hashes, integer sample rate and phase, timing
+  basis, and required/optional status. Schema 1 remains readable for immutable
+  raw playback but cannot authorize science. Missing, invalid, or
+  metadata-geometry-inconsistent registries preserve raw playback and publish an
+  explicit no-science reason; no suffix or arrival-order dependency is inferred.
+- **SC-WN-01, SC-RS-09:** normalized records on the exact declared epoch drive
+  the existing ADR-0041 coverage-watermark runner and the one shared downstream
+  `DetectorInputPipeline`. Exact epoch disagreement becomes a typed
+  `metadata_epoch_changed` barrier; optional streams remain hash-bound raw
+  material and neither drive the watermark nor count as unregistered science.
+  Required-role completeness, duplicate identity/role, group mismatch,
+  declaration permutation, optional-stream, role/metadata geometry, EOF, and
+  no-prefix-on-bound failures are covered without silent fallback or truncation.
+- **SC-RS-01:** the backend publishes value-free availability/refusal and
+  normalization counts, required/optional counts, windows decided/ready/
+  unavailable, unregistered and ignored-optional records, typed barrier reason
+  counts, maximum recordization wait and component spread, and domain-separated
+  descriptor registry, core registry, configuration, and schedule hashes.
+  Metadata refusal labels are path-redacted.
+- **SC-SP-01, SC-RA-07:** observations retain their sample-derived effective
+  time, while product creation and replay scheduling use the later record/
+  watermark processing availability. End-to-end tests prove no detection is
+  visible before the complete record that created it, `created_utc` may be later
+  than `effective_utc`, products retain lineage, and every published summary
+  denies warning, live-latency, and operational qualification.
+- **SC-QG-01:** exact public head
+  `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` completed one uninterrupted
+  local `cargo xtask ci` run on `x86_64-pc-windows-msvc` with Rust 1.97.0:
+  1,228/1,228 nextest tests, zero skipped, formatting, workspace/fuzz checks,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, 23,417 deterministic offline fuzz-smoke cases,
+  and repository lints. Hosted and independent evidence remains absent under
+  ADR-0045.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -428,15 +473,13 @@ automation.
 
 The critical path is no longer additional synthetic health categories. It is:
 
-1. re-prove ADR-0041/EXP-0005 on the repaired shared-record and station-barrier
-   chain;
-2. run the four authorized value-free Stage-1 summaries and issue honest C1
-   per-stream verdicts;
-3. render already-published historical detection/pick products without
+1. run the four authorized value-free Stage-1 summaries on the now-integrated
+   schema-2 product path and issue honest per-stream C1 verdicts;
+2. render already-published historical detection/pick products without
    inventing event identity or selected thresholds;
-4. run the registered continuous development comparison only after C1;
-5. select or retain insufficient evidence for the transparent baseline;
-6. implement association and the remaining scientific chain.
+3. run the registered continuous development comparison only after C1;
+4. select or retain insufficient evidence for the transparent baseline;
+5. implement association and the remaining scientific chain.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until

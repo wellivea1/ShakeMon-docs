@@ -47,13 +47,15 @@ The merged scientific tree also contains:
 - one downstream DetectorInputPipeline;
 - bounded detector/pick contracts and P/S assessment paths;
 - a frame adapter in `eew-station`;
-- backend publication and replay scheduling of detections and picks.
+- backend publication and replay scheduling of detections and picks;
+- historical-session schema 2 with an explicit stream/component-role registry;
+- schema-2 scientific replay through ADR-0041 with exact metadata epochs,
+  causal product creation, typed barriers, and raw-only legacy fallback.
 
 Remaining integration gaps:
 
-- historical descriptors lack the explicit expected-stream/component-role
-  registry needed to use ADR-0041 in the backend;
-- private Stage-1 ADR-0041 evidence and C1 are open;
+- private Stage-1 ADR-0041 evidence and C1 are open; the integrated product path
+  supplies engineering evidence only;
 - the console does not render detection/pick payloads;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map has no GIS context, camera/CRS layer, monitored-site registry, or
@@ -143,8 +145,8 @@ mode.
 
 ### 5.1 Historical descriptor and ADR-0041
 
-Extend the historical-session descriptor with the explicit bounded registry
-required by ADR-0041:
+Historical-session schema 2 contains the explicit bounded registry required by
+ADR-0041:
 
 ```text
 full stream identity
@@ -157,7 +159,7 @@ required/optional status
 
 Do not infer the registry from channel suffix or arrival order.
 
-The backend then runs:
+The backend now runs:
 
 ```text
 verified session records
@@ -175,7 +177,8 @@ path unavailable reason.
 
 ### 5.2 C1
 
-After a complete local gate, run only frozen EXP-0005 Stage-1 summaries.
+The complete local gate passed at public commit `5f51e805`. Run only frozen
+EXP-0005 Stage-1 summaries next.
 ObsPy/evalresp runs only if both registered stations meet the 30,000-valid-50-Hz-
 sample floor.
 
@@ -406,7 +409,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. descriptor → ADR-0041 backend → Stage-1 → C1
+A. Stage-1 → C1
 B. detection/pick console rendering
 C. GIS-0 map/camera foundation → GIS-1 offline context
 D. H1 physical user testing and focused fixes

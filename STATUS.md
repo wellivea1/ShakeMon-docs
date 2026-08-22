@@ -1,4 +1,4 @@
-# Project status — 2026-08-21
+# Project status — 2026-08-22
 
 This is the current execution cursor. Git history, ADRs, experiment records, and
 reports preserve milestone history.
@@ -16,23 +16,34 @@ Protective automation:      absent
 ```text
 Public repository:   wellivea1/seismic-code
 Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
+Public milestone:    5f51e80580b43e854b653a27ae7ac3c12a6ae1ab (PR #61)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The public head reports:
+The public milestone head was reproduced locally in this environment:
 
 ```text
 cargo xtask ci
-1,217 tests
-all 14 local stages
+1,228 tests, zero skipped
+23,417 deterministic offline fuzz-smoke cases
+format, check, strict Clippy, doctests, rustdoc, dependency policy,
+EarthScope libmseed differential verification, and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-That result was not independently reproduced in this review environment. Hosted
-GitHub Actions remains unavailable because of the account billing/spending
-state. ADR-0045 records the temporary maintainer policy and the evidence still
-unobserved: hosted Linux/macOS/additional-Windows execution, hosted sanitizers,
-coverage, and a second independent environment.
+This is one maintainer environment, not independent review. Public PRs #60 and
+#61 remain open, mergeable, and unreviewed. Hosted GitHub Actions still
+terminates every job before steps execute because of the account
+billing/spending state. ADR-0045 records the temporary maintainer policy and the
+evidence still unobserved: hosted Linux/macOS/additional-Windows execution,
+hosted sanitizers, coverage, and a second independent environment.
+
+```text
+Current iteration:     Iteration 3/4 gate boundary
+Bounded milestone:     EXP-0005 registered private Stage-1 summaries
+Engineering gate:      pass at 5f51e80580b43e854b653a27ae7ac3c12a6ae1ab
+Scientific gate C1:    open — no private Stage-1 result yet
+```
 
 ## 2. Product-reachable application
 
@@ -75,43 +86,49 @@ Implemented:
 - P and S assessment/refinement paths;
 - `eew-station` adapter from DetectorInputFrame to detection/pick records;
 - detection/pick product envelopes through the backend store and journal;
-- verified historical sessions schedule those products at their replay times.
+- historical-session schema 2 declares an exact expected-stream registry while
+  schema 1 remains raw-playback compatible;
+- verified schema-2 sessions drive ADR-0041 coverage-watermark release and
+  schedule detections/picks no earlier than the records and watermark that
+  created them.
 
 The detector seam is product-reachable. This does not mean a real baseline has
 been selected or validated.
 
 ## 3. Current scientific blockers
 
-### 3.1 Historical backend still uses the deadline runner
+### 3.1 ADR-0041 is product-reachable but has no private verdict
 
-Verified historical session descriptors do not yet declare the complete
-expected-stream registry required by ADR-0041:
+Public commit `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` closes the
+descriptor/backend integration prerequisite. The schema-2 registry binds full
+FDSN identity, required/optional role, exact StationXML snapshot and epoch,
+sample grid, phase, and timing basis without channel-suffix inference. Invalid,
+missing, legacy, or geometry-inconsistent registries keep raw playback open but
+publish no science and state why.
 
-```text
-full stream identity
-component role
-metadata epoch/snapshot
-sample rate and phase
-timing basis
-```
+The backend now runs normalized required streams through ADR-0041, publishes
+value-free descriptor/core registry hashes, configuration and schedule hashes,
+admission/refusal/window/barrier/wait counters, and retains exact observation
+time separately from causal product creation time. Optional streams remain
+hash-bound raw material and do not drive or appear as unregistered science.
 
-The backend therefore still uses the ADR-0040 complete-record/deadline runner.
-The unchanged private result remains:
+The earlier ADR-0040 private result remains historical negative evidence:
 
 ```text
 CI.GSC:  0 available frames of 2,742 emitted
 CI.PASC: 22 available frames of 1,217 emitted
 ```
 
-These counts describe archive recordization under the frozen deadline. They are
-not live SeedLink latency evidence.
+Those counts describe archive recordization under the frozen deadline. They do
+not describe the new runner and are not live SeedLink latency evidence.
 
 ### 3.2 ADR-0041 private evidence has not run
 
-The synthetic properties are implemented and green, including no-early-release,
-packetization/input/station permutation, gaps, overlaps, missing streams, EOF,
-bounds, station isolation, shared-downstream equivalence, and the incomplete-
-window barrier.
+The synthetic properties and product-path proofs are implemented and green,
+including no-early-release, packetization/input/station permutation, gaps,
+overlaps, missing streams, EOF, bounds, station isolation, shared-downstream
+equivalence, exact-epoch barriers, descriptor permutation, optional raw-only
+streams, role/metadata geometry refusal, and the incomplete-window barrier.
 
 The registered private Stage-1 summaries have not been executed. C1/DSP Gate A
 remains open. ObsPy/evalresp remains prohibited unless both registered stations
@@ -154,10 +171,11 @@ lane.
 ### Lane A — scientific suitability
 
 ```text
-extend historical descriptor with explicit expected stream/component roles
-→ run backend archive path through ADR-0041
-→ re-run complete local gate
-→ execute only registered value-free Stage-1 summaries
+A1 descriptor registry                         complete at 5f51e805
+→ A2 backend ADR-0041 product path             complete at 5f51e805
+→ A3 frozen product-path property proofs       complete at 5f51e805
+→ A4 complete local gate                       pass at 5f51e805
+→ A5 execute only registered value-free Stage-1 summaries
 → run per-stream independent comparison if the exposure floor is met
 → issue C1 verdicts
 ```
@@ -238,6 +256,9 @@ Historical playback remains the first UI mode, not the terminal architecture.
 ## 8. Current risks
 
 - ADR-0041 may still fail the frozen exposure floor.
+- A private descriptor or stream may fail the new exact registry/epoch/geometry
+  contract; that is an explicit exclusion or insufficient-evidence result, not
+  permission to weaken the contract.
 - Archive packetization cannot establish live provider timing.
 - Unselected detector outputs may be misread as earthquake detections unless the
   UI labels their scope explicitly.
@@ -249,11 +270,30 @@ Historical playback remains the first UI mode, not the terminal architecture.
 - Hosted cross-platform evidence remains absent.
 - H1 physical-user findings have not yet been consolidated.
 
-## 9. Exact next actions
+## 9. Standing-lane health and exact next actions
 
-1. Extend the historical-session descriptor with an explicit ADR-0041 expected-
-   stream/component-role registry and switch the backend archive scientific path
-   to the coverage-watermark runner without suffix inference.
+Standing-lane status at this milestone:
+
+- capture/integrity: no capture format, provider, permission, or retained raw
+  material changed; immutable readers and the differential verifier remain
+  green;
+- CI/replay/corpus: the complete local gate is green at the exact public hash;
+  hosted and independent evidence remains absent under ADR-0045;
+- security/dependencies: both root and fuzz advisory, ban, license, and source
+  policies pass; no credential or signing boundary changed;
+- publication/privacy: only public code/tests/README and value-free internal
+  records are committed; private waveform values and local paths remain outside
+  Git.
+
+Exact next bounded action: execute only the four frozen EXP-0005 Stage-1
+summaries against the registered private inputs at public hash
+`5f51e80580b43e854b653a27ae7ac3c12a6ae1ab`, retain raw private outputs outside
+Git, and record only the authorized value-free summaries.
+
+After that bounded action:
+
+1. Run the independent per-stream comparison only if both stations meet the
+   frozen exposure floor, then issue honest C1 dispositions.
 2. In a separate UI PR, render existing detection and pick products without
    calling them event hypotheses or warnings.
 3. Begin GIS-0: split projection/contour/marks/scene responsibilities, introduce

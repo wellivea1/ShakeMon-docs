@@ -69,26 +69,29 @@ Do not rebuild work already delivered:
 - `eew-station` frame adapter and product envelopes;
 - backend scheduling of detection and pick products in verified historical
   sessions;
+- historical-session schema 2's explicit expected-stream registry, with schema
+  1 and invalid registries retained as raw-only playback;
+- backend scientific replay through ADR-0041 using exact declared metadata
+  epochs, causal creation times, and value-free run summaries;
 - live-feed and local-notification presentation seams, still inert.
 
-The public head reported `cargo xtask ci` passing 1,217 tests on one Windows
-machine. Hosted CI remains unobserved under ADR-0045.
+Public milestone `5f51e80580b43e854b653a27ae7ac3c12a6ae1ab` passed one
+uninterrupted local `cargo xtask ci` run: 1,228 tests with zero skipped, 23,417
+offline fuzz-smoke cases, both dependency-policy graphs, the 22-case libmseed
+verifier, rustdoc, and repository lints on Windows/Rust 1.97.0. Hosted and
+independent evidence remains unobserved under ADR-0045.
 
 ## 3. Current gaps
 
-1. Historical session descriptors do not yet declare the complete expected-
-   stream/component-role registry required to use ADR-0041 in the backend. The
-   session scientific path therefore remains on ADR-0040, which produced zero
-   available GSC frames and 22 PASC frames on the registered private slice.
-2. ADR-0041 private Stage-1 summaries and the per-stream C1 comparison have not
+1. ADR-0041 private Stage-1 summaries and the per-stream C1 comparison have not
    run.
-3. Thresholds remain `Unselected`; real-data detector comparison, tuning, and
+2. Thresholds remain `Unselected`; real-data detector comparison, tuning, and
    baseline selection remain prohibited before C1.
-4. Detection and pick products reach the client but have no dedicated console
+3. Detection and pick products reach the client but have no dedicated console
    rendering.
-5. Association, source location, magnitude, arrival fields, shaking/intensity,
+4. Association, source location, magnitude, arrival fields, shaking/intensity,
    and scientific decision products remain absent.
-6. The native map has strong scientific rendering but no GIS context source,
+5. The native map has strong scientific rendering but no GIS context source,
    map-camera/CRS layer, monitored-site privacy contract, or site-impact product.
 
 ## 4. Mission and parallel dependency order
@@ -98,11 +101,11 @@ Run four lanes without contaminating evidence:
 ### Lane A — real scientific suitability
 
 ```text
-A1. session descriptor declares expected stream/component roles
-A2. backend historical scientific path uses ADR-0041
-A3. re-prove frozen EXP-0005 properties on the product path
-A4. run complete local gate
-A5. execute only registered value-free Stage-1 private summaries
+A1. complete — session descriptor declares expected stream/component roles
+A2. complete — backend historical scientific path uses ADR-0041
+A3. complete — frozen product-path properties are re-proved
+A4. pass — complete local gate at 5f51e805
+A5. current — execute only registered value-free Stage-1 private summaries
 A6. run independent per-stream comparison only if both stations meet the floor
 A7. issue C1 verdicts
 ```
@@ -139,8 +142,8 @@ context layer. Do not add a basemap as a prerequisite for science.
 
 ### 5.1 Descriptor contract
 
-Extend the verified historical-session descriptor with an explicit bounded
-registry for every required station stream:
+Historical-session schema 2 now contains the explicit bounded registry for
+every declared required or optional station stream:
 
 ```text
 provider/session-independent FDSN stream identity
@@ -151,17 +154,18 @@ timing basis
 required/optional status
 ```
 
-Do not infer dependencies from channel suffix or arrival order. Validate that
-records agree with the declaration; disagreement creates a typed barrier.
+Dependencies are not inferred from channel suffix or arrival order. Exact
+metadata basis disagreement creates a typed barrier; declared role/metadata
+geometry disagreement disables science while preserving raw playback.
 
-Descriptor changes require versioning, compatibility tests, deterministic
-serialization, private-path redaction, and a migration path for existing H1
-sessions.
+Schema 1 remains readable for H1 raw playback but cannot authorize science.
+Compatibility, deterministic registry hashing, descriptor/file permutation,
+optional-stream, and private-path-redaction tests are present at `5f51e805`.
 
 ### 5.2 Backend integration
 
-Use the existing ADR-0041 coverage-watermark runner for the scientific path while
-retaining the existing raw-count waveform viewport service.
+The backend uses the existing ADR-0041 coverage-watermark runner for schema-2
+science while retaining the raw-count waveform viewport service.
 
 Publish value-free run state including:
 
@@ -180,8 +184,8 @@ waveforms, but it publishes no scientific detections and states why.
 
 ### 5.3 Frozen execution boundary
 
-Run the complete local gate, then only the four registered Stage-1 private
-summaries from EXP-0005.
+The complete local gate passed at `5f51e805`. Execute only the four registered
+Stage-1 private summaries from EXP-0005 next.
 
 Run ObsPy/evalresp only if both registered stations meet:
 
