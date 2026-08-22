@@ -590,6 +590,47 @@
       ]
     },
     {
+      "id": "dataset:natural-earth-vector-110m-v5.1.2",
+      "name": "Natural Earth Vector 1:110m context source snapshot",
+      "kind": "dataset",
+      "version": "v5.1.2; commit f1890d9f152c896d250a77557a5751a93d494776; framed source sha256:5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee",
+      "source": "https://github.com/nvkelso/natural-earth-vector/releases/tag/v5.1.2",
+      "retrieved_at": "2026-08-22T21:22:51Z",
+      "license_expression": "LicenseRef-Natural-Earth-Public-Domain",
+      "license_files": [
+        {
+          "path": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/f1890d9f152c896d250a77557a5751a93d494776/LICENSE.md",
+          "sha256": "2631b5b39b6d1acc56de75235109b5af2dbb4b0ac5a127b6f06185977247fd4b"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No dataset-specific patent/FTO opinion was obtained; this source review does not clear unrelated map formats, renderer code, geocoders, or scientific methods.",
+      "model_weight_terms": "",
+      "data_terms": "Natural Earth states that all versions of its raster and vector map data are in the public domain and may be modified and redistributed without permission; the exact upstream terms file and official terms page were reviewed. No provider service guarantee is inferred.",
+      "redistribution_allowed": "yes",
+      "attribution_required": "No; the project voluntarily retains Natural Earth's suggested citation.",
+      "citation": "Made with Natural Earth.",
+      "integration_mode": "reference-only",
+      "clean_room_record": null,
+      "region_and_instruments": "global 1:110m cartographic context; no seismic or geodetic instruments",
+      "generated_method": "Pinned six immutable upstream files by release tag, commit, byte count, Git blob SHA-1, and raw-byte SHA-256; recomputed a length-framed SHA-256 over 825432 exact bytes. The public repository currently carries only the source inventory and verifier, not upstream or derived geographic bytes.",
+      "reviewer": "Codex implementation session (non-legal source and terms review)",
+      "review_date": "2026-08-22",
+      "known_limitations": [
+        "Natural Earth 1:110m is schematic small-scale context and is not suitable for local boundary, shoreline, or distance decisions.",
+        "Boundary features include disputed, claim, indefinite, indeterminant-frontier, line-of-control, and international classes; the planned build must retain FEATURECLA and must not silently render every class as settled.",
+        "Names and political geography reflect the exact 2022 snapshot and may be outdated, disputed, or inconsistent with an official local authority.",
+        "The Natural Earth 110m land webpage currently labels theme 4.0.0 while VERSION.txt at the pinned commit reports 4.1.0; the immutable commit and verified bytes are authoritative for this record.",
+        "This is a non-legal metadata review; it does not constitute legal advice or independent clearance.",
+        "No Natural Earth payload or derived package is committed at this milestone."
+      ],
+      "canonical_repository": "https://github.com/nvkelso/natural-earth-vector",
+      "package_source": "Exact immutable raw-file URLs and per-file identities are recorded in assets/map-context/natural-earth-v5.1.2/source-inventory.json at public commit bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd.",
+      "dependency_roles": [
+        "cartographic-context-source"
+      ]
+    },
+    {
       "id": "provider:earthscope-seedlink-export-audit-only",
       "name": "EarthScope SeedLink Export Service audit boundary",
       "kind": "provider",
