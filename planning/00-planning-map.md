@@ -170,7 +170,8 @@ Products/Stations rendering and exact waveform-marker alignment complete
 ```text
 camera/display-transform contract complete
 → scalar-field and arrival-contour modules complete without visual change
-→ separate remaining marks, labels, and map chrome
+→ mark, label, and map-chrome ownership complete without visual change
+→ define GIS-1 source/style manifests and bounded admission
 → deterministic offline geographic context
 → monitored-site/privacy path
 → site-impact products

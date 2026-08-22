@@ -465,9 +465,9 @@ edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
 - **Legend** (inspector column, `Legend` tab): generated from the same
   constants that paint the map — ramp stops from `ramp::field_colour`, phase
   strokes from `contours::phase_colour`/`phase_dash`, hatch pitches and
-  opacities from the `fields` constants, intensity steps from
-  `ramp::mmi_legend`. It cannot drift, because there is nowhere else those
-  values are written down.
+  opacities from the `fields` constants, rupture/station geometry from the
+  `marks` constants, and intensity steps from `ramp::mmi_legend`. It cannot
+  drift, because there is nowhere else those values are written down.
 
   Only enabled layers contribute a section. A continuous ramp is drawn at
   **full panel width** with its domain endpoints beneath it, not as a swatch
