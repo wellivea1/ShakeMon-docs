@@ -38,22 +38,22 @@ The current map already has strong scientific behavior:
 - golden-frame, accessibility, and physical-display review;
 - backend/client authority separation.
 
-The first two GIS-0 slices now provide a retained client-local camera and pure
-display transform plus focused scalar-field and arrival-contour rendering
-modules. The current camera is initially fitted to accepted product geometry,
-but it owns center, scale, viewport, DPI, profile, follow state, and interaction
-order independently of scientific products and backend state.
+The completed GIS-0 boundary now provides a retained client-local camera and
+pure display transform plus focused scalar-field, arrival-contour, mark, and
+map-chrome rendering modules. The current camera is initially fitted to
+accepted product geometry, but it owns center, scale, viewport, DPI, profile,
+follow state, and interaction order independently of scientific products and
+backend state.
 
 It is still not a complete GIS subsystem:
 
-- no admitted basemap/context source, source manifest, attribution, or cache;
+- bounded local-only source/style/package manifest admission exists, but no
+  external source is pinned or admitted and no package decoder, rendered
+  context, persistent attribution, or cache exists;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
-- no backend site-impact product;
-- projection/camera geometry, scalar fields, and arrival contours are separate,
-  while rupture/station/pin marks plus labels, graticule, and scale chrome remain
-  in the `eew-viz::map` compatibility facade.
+- no backend site-impact product.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
@@ -113,6 +113,115 @@ source, package, cache, network, CRS-database, geocoder, or dependency boundary
 changed. This is class-6 component/conformance evidence plus class-7 physical
 visual and accessibility inspection, not scientific, latency, warning-time,
 hosted, cross-platform, independent-review, or operational evidence.
+
+### 2.3 GIS-0 mark/map-chrome evidence
+
+Public commit `758f67b644dba16c1db9eb9bfd4f98a47391e222`, stacked as PR
+#67, completes the GIS-0 production-responsibility split:
+
+- `eew-viz::marks` owns rupture patches, station observation symbols and health
+  geometry, and pinned-cell brackets;
+- `eew-viz::chrome` owns graticules, fitted-frame corner ticks, scale-bar
+  geometry, and the shared graticule-line list consumed by console labels;
+- console scene assembly and window-layer label placement remain explicitly in
+  `eew-console`, but now consume `marks` and `chrome` directly; the legend and
+  golden harness likewise consume the owning module;
+- `eew-viz::map` contains only source-compatible re-exports plus its existing
+  facade-level regression tests, preserving every former public symbol;
+- all six committed no-basemap golden images remain byte-exact; focused tests
+  pass 167 `eew-viz` unit tests and 82 console tests;
+- one uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, 23,417 deterministic fuzz-smoke cases, and
+  repository lints on Windows/Rust 1.97.0;
+- a physical Windows replay-end inspection at T+40 retained the field,
+  qualification hatches, rupture, P/S contours and uncertainty, station rings
+  and notch geometry, graticule labels, pin, scale bar, and complete no-basemap
+  camera text in the accessibility tree.
+
+No product, schema, journal, capture, provider, scientific, security, context-
+source, package, cache, network, CRS-database, geocoder, or dependency boundary
+changed. This is class-6 component/conformance evidence plus class-7 physical
+visual and accessibility inspection, not scientific, latency, warning-time,
+hosted, cross-platform, independent-review, or operational evidence.
+
+### 2.4 GIS-1 source/style manifest-admission evidence
+
+Public commit `e5736594be555b5052ac4de219559289ee3f59b9`, stacked as PR
+#68, implements the first bounded GIS-1 slice:
+
+- pure `eew-map-context` owns schema `eew.map-context.manifest/1` and admits one
+  caller-selected local format/style pair only after exact source, rights,
+  attribution, build, spatial, layer, package, and resource validation;
+- crate-level hard maxima and tighter caller ceilings bound the 64-KiB manifest,
+  512-MiB package, 1-GiB decoded/storage declarations, feature/point/label
+  counts, layers, attributes, citations, and limitations; bundled context must
+  declare zero network requests and bytes;
+- package paths are portable, relative, and non-traversing; redistribution and
+  cache must both be explicitly `allowed`; future schema/profile values and
+  unknown/duplicate JSON fields fail closed;
+- a separate zero-I/O verifier checks actual length before SHA-256 and returns
+  only exact bytes paired with their admitted manifest; no geographic format,
+  feature, tile, label, or style definition is decoded;
+- one 1,995-byte project-authored synthetic conformance vector has SHA-256
+  `98e12f0107f25c56efc03027bab8ff0f9a39d8c483c6a8979aab0f5d25d245d2`;
+  19 unit tests plus one conformance test cover exact receipts, identity,
+  rights, malformed input, every resource family, paths, spatial declarations,
+  timestamps, and no-I/O behavior;
+- the seventh shared fuzz target adds nine reviewed seeds and 2,087 deterministic
+  cases; the complete smoke gate now executes 25,504 cases over 104 files;
+- one uninterrupted local `cargo xtask ci` gate passes 1,287/1,287 tests,
+  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
+  both dependency-policy graphs, and repository lints on Windows/Rust 1.97.0;
+- hosted run `32598772254` started zero of twelve jobs because GitHub reported
+  failed account payments or an Actions spending limit. It contributes no code-
+  test or cross-platform evidence.
+
+No external GIS data, new third-party dependency, runtime I/O, renderer, cache,
+scientific product, journal, protocol, or UI behavior enters this slice. This is
+class-5 registered synthetic/fault-input evidence plus class-6 component and
+conformance evidence. It is not source-data validation, rendered-context,
+scientific, latency, warning-time, hosted, cross-platform, independent-review,
+or operational evidence.
+
+### 2.5 GIS-1 Natural Earth source-provenance evidence
+
+Public implementation commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd`,
+with final exact stacked PR #69 head
+`333db17aa96675fe943691bf3534ebd11090bb64`, completes the next bounded GIS-1
+slice without changing a completion-row state:
+
+- the official Natural Earth Vector `v5.1.2` release is pinned at immutable
+  commit `f1890d9f152c896d250a77557a5751a93d494776` with exact release and
+  retrieval timestamps;
+- the source inventory pins the upstream terms plus land, lakes, coastline,
+  administrative boundary lines, and populated-place GeoJSON: six artifacts,
+  825,432 bytes, exact per-file SHA-256/Git-blob identities, and framed snapshot
+  SHA-256 `5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee`;
+- public-domain disposition, voluntary `Made with Natural Earth.` citation,
+  political-boundary caveats, the land theme-version discrepancy, selected
+  attributes, coordinate encoding, layer order, and generator/format/style
+  identities are explicit and bound by the exact inventory JSON hash;
+- pure schema-1 admission has hard and caller limits, deny-unknown-field parsing,
+  exact source/build identity, and per-artifact/framed snapshot verification;
+- the offline CLI verifier performs no download or fallback, rejects path
+  escape/non-files/missing/wrong-size/wrong-hash inputs, caps each opened-file
+  read at the declaration plus one byte, and emits a path-free receipt;
+- one uninterrupted local `cargo xtask ci` passes 1,302/1,302 tests, the full
+  format/check/strict-Clippy/doctest/Rustdoc/dependency-policy/libmseed/lint
+  chain, and fuzz smoke schema 7 with eight targets, 115 reviewed files, and
+  27,021 cases. The source target contributes 11 synthetic files and 1,517
+  cases; it has no sanitizer campaign yet;
+- hosted run `32602083396` started zero steps in all twelve jobs because GitHub
+  reported failed account payments or an Actions spending limit. It supplies no
+  hosted or cross-platform evidence.
+
+The public repository contains source metadata, verifier code, and synthetic
+tests only; it contains no Natural Earth source payload or derived package. The
+curated dataset record and complete limitations are preserved in
+`evidence/reports/2026-08-22-natural-earth-source-provenance.md`. This remains
+class-5/6 engineering evidence, not rendered-context, scientific, latency,
+warning-time, independent-review, or operational evidence.
 
 ## 3. Required separation
 
@@ -486,12 +595,18 @@ cancellation, or unavailable state.
 - complete at `b5f0983`: scalar-field painting and arrival-front/uncertainty-
   contour extraction are focused modules, direct consumers use those modules,
   and `eew-viz::map` preserves the former source API as a compatibility facade;
-- remaining: split rupture/station/pin marks plus labels, graticule, and scale
-  chrome out of the compatibility facade without changing output.
+- complete at `758f67b`: rupture/station/pin marks and graticule/frame-tick/
+  scale chrome are focused modules; console scene/label placement consumes the
+  owning APIs; `eew-viz::map` is a source-compatible facade; output is exact.
 
 ### GIS-1 — deterministic offline context
 
-- define source/style manifests and bounded admission;
+- complete at `e573659`: define versioned source/style/package manifests,
+  bounded caller/hard admission, explicit rights/provenance, safe bundled paths,
+  and exact package-size/hash verification without file/network I/O or decoding;
+- complete at `bf5f9c5`: pin the exact Natural Earth `v5.1.2` source/rights/build
+  inventory and verify separately supplied source bytes through a bounded,
+  no-download offline command; no payload or derived package is tracked;
 - generate a small Natural Earth-derived package and manifest;
 - draw context below science with attribution;
 - implement pan/zoom/fit/follow suspension and deterministic labels;
@@ -592,6 +707,7 @@ invent missing C2/C3 products.
 - [PMTiles v3](https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md)
 - [OGC GeoPackage](https://www.ogc.org/standards/geopackage/)
 - [OGC API — Tiles](https://www.ogc.org/standards/ogcapi-tiles/)
+- [Natural Earth Vector v5.1.2](https://github.com/nvkelso/natural-earth-vector/releases/tag/v5.1.2)
 - [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
 - [OpenStreetMap license](https://www.openstreetmap.org/copyright)
 - [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
@@ -601,8 +717,10 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Continue GIS-0 with the behavior-preserving contour/field/mark/label/scene
-responsibility split. In parallel, define monitored-site and site-impact
-contracts. Only after all GIS-0 responsibility boundaries preserve no-basemap
-behavior should GIS-1 admit and render a tiny Natural Earth-derived context
-artifact.
+Generate the smallest deterministic local package from the exact verified
+Natural Earth inputs under the completed source and manifest boundaries. Prove
+byte determinism, retained boundary/place semantics, and declared feature,
+point, label, and resource counts before admitting the output; retain the exact
+no-basemap fallback and do not add renderer work to the generator milestone. In
+parallel, monitored-site and site-impact contracts may proceed without
+inventing missing products.
