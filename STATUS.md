@@ -15,7 +15,7 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         21b89319e59eca75c161fa3ae7c7784c72c78b3c
+Public main:         a503dcfd796f6e2d634fdb415327446161e00e73
 Public milestone:    333db17aa96675fe943691bf3534ebd11090bb64 (PR #69)
 Internal repository: wellivea1/seismic-code-internal
 ```
