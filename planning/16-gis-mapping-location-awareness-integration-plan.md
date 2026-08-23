@@ -47,9 +47,11 @@ backend state.
 
 It is still not a complete GIS subsystem:
 
-- one exact Natural Earth source/style/package profile is pinned, admitted, and
-  strictly decoded under bounded local-only contracts, but no client loader,
-  rendered context, persistent attribution display, or cache exists;
+- one exact Natural Earth source/style/package profile is pinned, admitted,
+  decoded by a cancellable client worker, and rendered below science through a
+  pure bounded renderer and one-entry cache with attribution, context-off
+  fallback, and deterministic labels; keyboard/pointer pan/zoom/fit wiring and
+  full physical label acceptance remain;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
@@ -272,6 +274,58 @@ context-on/off golden, physical review, scientific product, or protocol change
 enters this slice. The exact no-basemap rendering path is unchanged. Full
 evidence and limitations are in
 `evidence/reports/2026-08-22-natural-earth-package.{md,json}`.
+
+### 2.7 GIS-1 bounded client loader and renderer evidence
+
+Public implementation commit `fba6036a9aae0d1a7186669eb254d9739eb9d762`
+(PR #72), followed by the exact textual-equivalent correction at
+`0d09817d52f5b4753528f129ef3f146cbe40d0cb` (PR #73), exact final tree
+`24f563206d379fde7b8914d56dd83d944cfb49a2`, completes the bounded loader/
+rendering milestone without changing a completion-row state:
+
+- `eew-console` compiles in the exact manifest/style/package and admits/decodes
+  it once on named background worker `eew-map-context-loader`; a capacity-one
+  result channel, one decoded entry, cancellation checkpoints, and late-result
+  refusal keep UI work nonblocking and bounded with no runtime file/network I/O;
+- pure `eew-viz::context` supports only the exact package/style identity and
+  atomically returns a complete context scene or typed error under caller and
+  compiled command/label/avoidance/frame ceilings;
+- ocean, land, lakes, coastlines, and all six retained administrative classes
+  render below deterministic collision-culled place labels and every scientific
+  layer; solid/dashed/dotted/dash-dot patterns retain boundary disagreement
+  without consuming scientific or status hues;
+- a client-owned one-entry cache is keyed by package, transform, dimensions,
+  scientific avoidance rectangles, and limits; a changed view replaces rather
+  than accumulates context geometry;
+- loading/off/unavailable/ready states, full source/version/package identity,
+  voluntary attribution, display-only authority, and no-network behavior are
+  visible and exposed through AccessKit; every retained place name is listed in
+  deterministic order as a placement beneath science, and any context failure
+  leaves the independently built scientific scene usable;
+- exact 480×320 on/off references bind geometry and label layout separately:
+  the on case has 528 commands, 12 visible geometry parts, and four retained
+  labels; all six earlier scientific/no-basemap goldens remain byte-exact;
+- one uninterrupted local `cargo xtask ci` passes 1,330/1,330 tests, zero
+  skipped, the full differential/policy/documentation/lint chain, and 28,107
+  fuzz-smoke cases on Windows/Rust 1.97.0;
+- a corrected representative replay-end/context-on release run at 1280×800
+  measured frame CPU p50 4.52 ms, p95 5.49 ms, max 6.18 ms, 420 ms cold start,
+  and 357,376,000-byte peak console working set, passing document 14's one-host
+  component budgets;
+- a real 1440×900 Windows pass confirms context below science, readable backed
+  attribution, non-colour legend semantics, accessibility text, and context-off
+  science continuity. The bundled regional extent retained zero labels, so
+  actual label glyphs remain physically unobserved;
+- hosted runs `32608392939`/`32609422360` each executed zero steps in all 12
+  jobs under the recorded GitHub billing/spending refusal and contribute no
+  hosted evidence.
+
+No provider, protocol, product, scientific, user-location, CRS-database, tile,
+geocoder, signing, or credential boundary changes. This is class-5/6 engineering
+plus class-7 one-machine visual evidence, not cartographic accuracy, official-
+boundary, scientific, latency, warning-time, supported-platform, independent-
+review, or operational evidence. Full evidence and limitations are in
+`evidence/reports/2026-08-22-offline-context-renderer.{md,json}`.
 
 ## 3. Required separation
 
@@ -663,10 +717,16 @@ cancellation, or unavailable state.
   manifest from verified source bytes, bind the semantic style and recipe,
   admit/decode under exact resource limits, and register deterministic failure
   and fuzz evidence without adding renderer behavior;
-- draw context below science with attribution;
-- implement pan/zoom/fit/follow suspension and deterministic labels;
-- retain no-basemap fallback;
-- add context on/off goldens and physical-display review.
+- complete at `fba6036`: load/decode once on a bounded cancellable client worker
+  and render context plus deterministic bounded labels below science through a
+  pure renderer and one-entry cache with persistent attribution and isolated
+  failure;
+- complete at `fba6036`: retain the byte-exact no-basemap fallback and add exact
+  context-on/off geometry plus label-layout references and one-machine physical
+  integration/performance review;
+- expose bounded pointer/keyboard pan, zoom, fit, and follow suspension through
+  the retained camera; prove deterministic cache invalidation and physically
+  review visible label glyphs.
 
 ### GIS-2 — monitored-site/privacy path
 
@@ -772,10 +832,10 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Load the already admitted package through a client-owned, bounded, cancellable
-local loader and render land, water, coastline, boundary-class patterns, and a
-deterministic bounded place-label set below every scientific layer. Keep
-persistent attribution visible, keep context failure isolated from science,
-add context-on/off exact goldens, and retain the byte-exact no-basemap fallback
-before physical-display review. In parallel, monitored-site and site-impact
-contracts may proceed without inventing missing products.
+Continue GIS-1 interaction and acceptance by exposing bounded pointer and
+keyboard pan/zoom/fit/follow suspension through the retained client camera.
+Prove deterministic cache invalidation, unchanged science, context-off/grayscale
+comprehension, and actual place-label glyph behavior in a physical window. Do
+not add a new CRS, network source, tile cache, geocoder, monitored site, or
+scientific authority in this interaction slice. In parallel, monitored-site
+and site-impact contracts may proceed without inventing missing products.

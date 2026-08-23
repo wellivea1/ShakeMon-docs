@@ -1,0 +1,303 @@
+{
+  "schema_version": "eew.offline-context-renderer-evidence/1",
+  "date": "2026-08-22",
+  "public_implementation_commit": "fba6036a9aae0d1a7186669eb254d9739eb9d762",
+  "public_final_tested_commit": "0d09817d52f5b4753528f129ef3f146cbe40d0cb",
+  "public_tree": "24f563206d379fde7b8914d56dd83d944cfb49a2",
+  "public_merge_commit": "ef00f5e32e5c03a20e7fc997371937cf826d2dd6",
+  "public_pull_requests": [
+    {
+      "number": 72,
+      "url": "https://github.com/wellivea1/seismic-code/pull/72",
+      "base": "main",
+      "head": "codex/gis1-context-renderer",
+      "scope": "bounded offline loader and renderer"
+    },
+    {
+      "number": 73,
+      "url": "https://github.com/wellivea1/seismic-code/pull/73",
+      "base": "main",
+      "head": "codex/gis1-context-a11y-followup",
+      "scope": "retained place-name textual equivalent"
+    }
+  ],
+  "evidence_classes": {
+    "registered_fault_and_golden": "5_registered_synthetic_and_fault_injection_tests",
+    "component_and_conformance": "6_component_tests_and_analytical_reasoning",
+    "physical_display": "7_code_inspection_or_visual_demo_on_one_maintainer_machine"
+  },
+  "verdicts": {
+    "exact_package_and_style_identity": "pass",
+    "client_owned_bounded_cancellable_loader": "pass",
+    "no_runtime_file_or_network_io": "pass",
+    "pure_deterministic_renderer": "pass",
+    "land_water_coastline_and_boundary_patterns": "pass",
+    "deterministic_bounded_label_layout": "pass",
+    "labels_yield_to_scientific_geometry": "pass",
+    "one_entry_projected_render_cache": "pass",
+    "context_failure_isolated_from_science": "pass",
+    "persistent_attribution_and_accessibility_text": "pass",
+    "retained_place_names_in_accessibility_text": "pass",
+    "context_on_off_exact_regression": "pass",
+    "existing_scientific_no_basemap_goldens": "pass",
+    "representative_release_performance_budget": "pass",
+    "physical_display_context_integration_1440x900": "pass",
+    "physical_place_label_glyph_review_in_real_console": "insufficient_evidence_zero_labels_visible_in_bundled_regional_extent",
+    "keyboard_pan_zoom_fit": "not_implemented",
+    "general_crs_spatial_index_tiles_or_geocoder": "not_implemented",
+    "cartographic_accuracy_or_official_boundary_review": "unobserved",
+    "hosted_cross_platform_execution": "unobserved",
+    "independent_review": "unobserved",
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "exact_context_lineage": {
+    "source": "Natural Earth Vector v5.1.2",
+    "source_commit": "f1890d9f152c896d250a77557a5751a93d494776",
+    "manifest_id": "natural-earth-110m-v5.1.2-context-v1",
+    "style_id": "eew.context.muted",
+    "style_version": 1,
+    "style_sha256": "d4abec7a09b4772b4eac7b683b19efe296415eed3e4c6c06b0230b606f28baab",
+    "package_format": "eew.context.quantized-json/1",
+    "package_sha256": "245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7",
+    "package_bytes": 417285,
+    "features": 859,
+    "points": 14087,
+    "label_candidates": 243,
+    "attribution": "Made with Natural Earth.",
+    "network_requests": 0,
+    "network_bytes": 0
+  },
+  "loader_contract": {
+    "owner": "eew-console",
+    "package_delivery": "compile_time_include_bytes",
+    "worker_name": "eew-map-context-loader",
+    "background_workers": 1,
+    "result_channel_capacity": 1,
+    "decoded_cache_entries": 1,
+    "cancellation": "atomic_checkpoint_and_late_result_unreachable",
+    "runtime_filesystem_access": false,
+    "runtime_network_access": false,
+    "path_in_diagnostics": false,
+    "failure_effect": "typed_context_unavailable_science_remains_available"
+  },
+  "renderer_contract": {
+    "owner": "eew-viz::context",
+    "input_boundary": "fully_admitted_decoded_exact_package_only",
+    "output": "complete_context_scene_and_label_layout_or_typed_error",
+    "mutates_scientific_scene": false,
+    "default_max_commands": 65536,
+    "hard_max_commands": 262144,
+    "default_max_visible_labels": 64,
+    "hard_max_visible_labels": 243,
+    "default_max_reserved_scientific_rectangles": 1024,
+    "hard_max_reserved_scientific_rectangles": 4096,
+    "hard_max_frame_dimension": 16384,
+    "projected_render_cache_entries": 1,
+    "cache_key_includes": [
+      "package_sha256",
+      "display_transform",
+      "frame_dimensions",
+      "scientific_label_avoidance_rectangles",
+      "render_limits"
+    ],
+    "paint_order": [
+      "water_background",
+      "land",
+      "inland_water",
+      "coastline",
+      "administrative_boundaries",
+      "place_labels",
+      "all_scientific_layers",
+      "map_chrome"
+    ],
+    "boundary_patterns": {
+      "international": "solid",
+      "claim_or_disputed": "dash_6_4",
+      "indefinite_or_indeterminant": "dot_1_3",
+      "line_of_control": "dash_dot_7_3_1_3"
+    },
+    "scientific_or_status_hue_reuse": false,
+    "runtime_network_access": false
+  },
+  "exact_golden_regression": {
+    "schema_version": "eew.context.render-golden/1",
+    "frame_width": 480,
+    "frame_height": 320,
+    "display_extent": {
+      "south_latitude_deg": 25.0,
+      "north_latitude_deg": 55.0,
+      "west_longitude_deg": -135.0,
+      "east_longitude_deg": -95.0
+    },
+    "context_off": {
+      "frame_digest_fnv1a64": "c049d8e8436d0895",
+      "ppm_bytes": 460815,
+      "ppm_sha256": "53eb566e330e56d1ffbe0b5e705a6443a576f6d2f8d51170cc882f97ff590497"
+    },
+    "context_on": {
+      "effective_zoom_milli": 3909,
+      "eligible_labels": 6,
+      "visible_labels": 4,
+      "label_layout_sha256": "a90a7ea779264179fbc04341851e04ce2cbfc1432685bf3801ef51280bebbeb1",
+      "render_commands": 528,
+      "visible_geometry_parts": 12,
+      "frame_digest_fnv1a64": "a9dea9965e423f36",
+      "ppm_bytes": 460815,
+      "ppm_sha256": "8936c1f695fabcc373e898f0cec5f651e9f7f5a0cc86811e92893cb55d00068f"
+    },
+    "labels_in_pixel_frame": false,
+    "label_layout_hash_bound_separately": true,
+    "existing_six_scientific_golden_frames": "byte_exact_pass",
+    "external_cartographic_data": true,
+    "provider_data": false
+  },
+  "local_validation": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "aggregate_command": "cargo xtask ci",
+    "aggregate_result": "pass",
+    "uninterrupted": true,
+    "nextest": {
+      "passed": 1330,
+      "failed": 0,
+      "skipped": 0
+    },
+    "doctests": {
+      "passed": 1,
+      "failed": 0
+    },
+    "eew_viz_unit_tests": 175,
+    "context_golden_tests": 2,
+    "existing_scientific_golden_tests": 6,
+    "eew_console_tests": 91,
+    "earthscope_libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "context_package_fuzz_smoke_cases": 1086,
+    "format": "pass",
+    "workspace_check_all_targets_all_features": "pass",
+    "strict_clippy_all_targets_all_features": "pass",
+    "fuzz_check_and_strict_clippy": "pass",
+    "rustdoc_deny_warnings": "pass",
+    "root_dependency_policy": "pass",
+    "fuzz_dependency_policy": "pass",
+    "exact_bundled_context_verification": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo_format": "pass"
+  },
+  "representative_release_measurement": {
+    "build": "release",
+    "platform": "Windows_x86_64",
+    "viewport": "1280x800",
+    "state": "bundled_replay_end_context_on",
+    "frames_measured": 240,
+    "warmup_frames_discarded": 60,
+    "frame_cpu_ms": {
+      "p50": 4.523499868810177,
+      "p95": 5.48669695854187,
+      "max": 6.176300346851349,
+      "budget_max": 8.0,
+      "verdict": "pass"
+    },
+    "cold_start_to_first_frame_ms": 420.4411,
+    "cold_start_budget_ms": 1500,
+    "console_peak_working_set_bytes": 357376000,
+    "console_peak_working_set_approx_mib": 340.82,
+    "console_working_set_budget_mb": 400,
+    "daemon_peak_working_set_bytes": 11780096,
+    "single_machine_engineering_measurement_only": true
+  },
+  "physical_display": {
+    "platform": "Windows",
+    "application_inner_size": "1440x900",
+    "backend_mode": "bundled_project_authored_synthetic_replay",
+    "checked_states": [
+      "context_loader_ready",
+      "replay_start_without_geographic_extent",
+      "replay_end_context_on_below_science",
+      "replay_end_context_off_science_continuity",
+      "persistent_attribution_over_hot_field",
+      "context_legend",
+      "accessibility_tree",
+      "explicit_zero_label_placement_accessibility_state"
+    ],
+    "finding_fixed_during_review": "the first attribution line was too long and low contrast and context-off duplicated the hidden-layer notice",
+    "post_fix_recheck": "pass",
+    "accessibility_followup": "every retained context place name is listed in deterministic render order as a placement beneath science; an empty view explicitly reports no deterministic place-label placements",
+    "accessibility_followup_recheck": "pass_at_replay_end_with_explicit_zero_label_state",
+    "broad_exact_context_frame_visual_review": "pass_for_ocean_land_coastline_and_boundary_geometry",
+    "real_console_place_labels_visible": 0,
+    "real_console_place_label_glyph_review": "insufficient_evidence",
+    "independent_assistive_technology_review": false,
+    "representative_user_review": false
+  },
+  "hosted_execution": {
+    "github_actions_runs": [
+      {
+        "run": 32608392939,
+        "commit": "fba6036a9aae0d1a7186669eb254d9739eb9d762",
+        "scope": "implementation"
+      },
+      {
+        "run": 32609422360,
+        "commit": "0d09817d52f5b4753528f129ef3f146cbe40d0cb",
+        "scope": "accessibility follow-up and final tested tree"
+      }
+    ],
+    "jobs_configured": 12,
+    "jobs_started": 0,
+    "steps_executed": 0,
+    "verdict": "not_code_test_evidence",
+    "reason": "GitHub reported failed recent account payments or an Actions spending limit before every job started"
+  },
+  "provenance": {
+    "inventory": "2026-08-22-offline-context-renderer-provenance.json",
+    "inventory_sha256": "8d4ca8a8bdfb9d841bf8b324a038c7da973dd56c13a90cebaf7824aa1cd4217d",
+    "workspace_components": 15,
+    "locked_cargo_packages": 504,
+    "curated_records": 18,
+    "internal_references": 6,
+    "total_records": 528,
+    "new_third_party_dependencies": 0
+  },
+  "software_completion_status": {
+    "command": "cargo xtask completion-status --json",
+    "expected_exit_code": 1,
+    "terminal_status": "Checkpoint — continuation required",
+    "software_complete": false,
+    "total_rows": 97,
+    "required_rows": 96,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "row_state_changes": 0
+  },
+  "claim_limits": {
+    "context_is_scientific_evidence": false,
+    "cartographic_accuracy_claim": false,
+    "official_boundary_claim": false,
+    "detector_or_picker_accuracy_claim": false,
+    "threshold_selected": false,
+    "event_declared": false,
+    "warning_capability": false,
+    "warning_time_claim": false,
+    "live_latency_claim": false,
+    "operational_qualification": false
+  },
+  "privacy_and_publication": {
+    "provider_access": false,
+    "runtime_network_access": false,
+    "upstream_geojson_committed": false,
+    "derived_public_domain_context_present": true,
+    "private_waveform_access": false,
+    "raw_or_derived_waveform_values_recorded": false,
+    "user_location_collected": false,
+    "private_paths_or_object_names_recorded": false,
+    "new_credentials_or_signing_boundary": false,
+    "new_publication_policy_exception": false
+  },
+  "next_bounded_action": "continue GIS-1 interaction and acceptance by wiring bounded keyboard and pointer pan/zoom/fit/follow suspension into the retained client camera, proving deterministic cache invalidation and science invariance, and physically reviewing visible place-label glyphs without adding a new CRS, network, geocoder, site, or scientific authority"
+}

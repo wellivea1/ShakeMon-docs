@@ -618,7 +618,7 @@
       "review_date": "2026-08-22",
       "known_limitations": [
         "Natural Earth 1:110m is schematic small-scale context and is not suitable for local boundary, shoreline, or distance decisions.",
-        "Boundary features include disputed, claim, indefinite, indeterminant-frontier, line-of-control, and international classes; the derived package retains FEATURECLA and the semantic style refuses an unknown class, but no renderer or independent political-geography review exists.",
+        "Boundary features include disputed, claim, indefinite, indeterminant-frontier, line-of-control, and international classes; the derived package retains FEATURECLA, the renderer maps each accepted class to a non-colour line pattern and refuses unknown classes, but no independent political-geography review exists.",
         "Names and political geography reflect the exact 2022 snapshot and may be outdated, disputed, or inconsistent with an official local authority.",
         "The Natural Earth 110m land webpage currently labels theme 4.0.0 while VERSION.txt at the pinned commit reports 4.1.0; the immutable commit and verified bytes are authoritative for this record.",
         "This is a non-legal metadata review; it does not constitute legal advice or independent clearance.",
@@ -662,8 +662,8 @@
       "known_limitations": [
         "Natural Earth 1:110m is schematic and cannot support local boundary, shoreline, or distance decisions.",
         "Names and political geography reflect the exact 2022 snapshot and may be outdated, disputed, or inconsistent with an official local authority.",
-        "The package is untiled and no renderer, cache, attribution display, context-on/off golden, or physical-display review exists yet.",
-        "Package conformance is class-5/6 engineering evidence, not cartographic-accuracy, scientific, warning-time, cross-platform, independent-review, or operational evidence."
+        "The package is untiled and the first renderer accepts only this exact package/style through the regional fitted EPSG:4326 profile; no remote tiles, general CRS database, spatial index, or geocoder exists.",
+        "Rendering has class-5/6 deterministic, fault, golden, bounded-resource, and one-maintainer-machine physical evidence; it is not cartographic-accuracy, official-boundary, scientific, warning-time, supported-platform, independent-review, or operational evidence."
       ],
       "canonical_repository": "https://github.com/nvkelso/natural-earth-vector",
       "package_source": "workspace://assets/map-context/natural-earth-v5.1.2/build-recipe-v1.json",
