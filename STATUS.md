@@ -286,7 +286,7 @@ decode and validate detections/picks from backend envelopes       complete 8dd04
 → show station/product lifecycle, phase, quality, threshold,
   input, reset, refiner, and latency lineage                     complete 8dd04c0
 → align markers with exact waveform viewports and replay clock   complete e01cd6f
-→ preserve external-reference versus system-product distinction ongoing
+→ preserve external-reference versus system-product distinction PR #75
 ```
 
 Do not wait for association to make existing products inspectable. Do not imply
@@ -302,7 +302,7 @@ extract MapCameraState and renderer-independent display transform complete 1b504
 → pin Natural Earth source/rights/build lineage                    complete bf5f9c5
 → generate, admit, and decode deterministic local context package  complete 07f92e6
 → render deterministic offline context below science with attribution complete fba6036
-→ wire bounded pan/zoom/fit/follow and physical label acceptance   next
+→ wire bounded pan/zoom/fit/follow and physical label acceptance   PR #74
 → add monitored-site/privacy contracts and backend site registry
 → add site-impact products when source/arrival/shaking products exist
 → evaluate one detailed local map package format
