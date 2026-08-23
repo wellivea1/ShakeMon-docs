@@ -1,7 +1,7 @@
 # Native Console UI Design Specification and UX Guidelines
 
 _Last reviewed: 2026-08-22. Owning stack decision: ADR-0032. Corrected through
-four physical/accessibility passes; see §14.1 for what they found._
+five physical/accessibility passes; see §14.1 for what they found._
 
 ## 1. Purpose and authority
 
@@ -775,7 +775,7 @@ All of these are gates, not intentions:
 
 ### 14.1 What running it on a display has found
 
-Four passes so far. Each found defects that the unit suite had passed, which is
+Five passes so far. Each found defects that the unit suite had passed, which is
 why step 0 exists.
 
 **First pass** (704 tests green): no wgpu backend declared, so the console did
@@ -819,8 +819,27 @@ requests focus explicitly; a second physical pass showed the complete focus
 rectangle, Tab moved to the next exact lane, and UIA reported that lane's full
 textual equivalent. A focus-state regression test now guards the repair.
 
-Every one is now covered by a test that fails against the defect. Where a test
-existed and passed anyway, the test was rewritten rather than left: the
+**Fifth pass**, after the bounded Natural Earth context renderer, used the real
+Windows console at 1440×900 at T+0 and T+40. The first attribution line was too
+long, had no contrast-stable backing over a hot scientific field, and context-
+off repeated its state in the generic hidden-layer notice. The final pass uses
+a compact canvas-backed attribution/status strip and reserves exactly one
+context-off message. Context remained below science, its full identity and non-
+colour boundary semantics reached UIA, and turning it off left science intact.
+The final textual-equivalent audit then found that retained place names were
+counted but not named; the follow-up now lists every bounded placement in
+deterministic order and states that it sits beneath science. The real zero-label
+view reports that absence explicitly.
+The broad exact context frame showed ocean, land, coastline, and boundaries,
+but the bundled regional replay retained zero place labels; real-window label-
+glyph acceptance therefore remains explicitly open rather than inferred from
+the deterministic layout hash.
+
+Every fixed defect from all five passes is now covered by a regression test that
+fails against it. The fifth pass also has exact on/off geometry and label-layout
+hashes plus AccessKit/physical evidence; the still-unobserved label glyph state
+is the next acceptance item. Where an earlier test existed and passed anyway,
+it was rewritten rather than left: the
 grayscale-distinctness test compared total painted pixels, which stayed valid
 while the front was visibly broken because casing pixels count as painted, and
 now measures the run-length structure a reader without colour actually uses.

@@ -255,3 +255,26 @@ Current GIS-1 source-provenance evidence:
   packages, 17 curated records including the exact Natural Earth dataset, and 6
   internal references; it is inventory evidence, not a release SBOM or legal
   approval
+
+Current GIS-1 package/renderer evidence:
+
+- [`2026-08-22-natural-earth-package.md`](2026-08-22-natural-earth-package.md)
+  and [`2026-08-22-natural-earth-package.json`](2026-08-22-natural-earth-package.json),
+  the exact deterministic generator, package, decoder, failure/fuzz, rights,
+  complete-local-gate, zero-step hosted, and publication-boundary result for
+  public PRs 70/71; no renderer or cartographic-accuracy claim exists at that
+  historical cursor
+- [`2026-08-22-natural-earth-package-provenance.json`](2026-08-22-natural-earth-package-provenance.json),
+  the matching historical 528-record package inventory
+- [`2026-08-22-offline-context-renderer.md`](2026-08-22-offline-context-renderer.md)
+  and [`2026-08-22-offline-context-renderer.json`](2026-08-22-offline-context-renderer.json),
+  the exact bounded/cancellable client loader, pure one-entry-cache renderer,
+  context-on/off and label-layout regression, failure isolation, representative
+  1280×800 performance measurement, complete local gate, zero-step hosted run,
+  and one-machine 1440×900 physical result for public PRs 72/73; every retained
+  place name has a deterministic textual equivalent, while real-window glyph
+  review, hosted platforms, cartographic accuracy, and independent review remain
+  unobserved
+- [`2026-08-22-offline-context-renderer-provenance.json`](2026-08-22-offline-context-renderer-provenance.json),
+  the fresh 528-record inventory with the Natural Earth renderer profile and
+  current limitations, not a release SBOM or legal approval

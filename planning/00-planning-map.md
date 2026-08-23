@@ -173,8 +173,9 @@ camera/display-transform contract complete
 → mark, label, and map-chrome ownership complete without visual change
 → GIS-1 source/style manifests and bounded admission complete
 → Natural Earth source/rights/build lineage pinned at exact bytes
-→ generate and admit deterministic offline context
-→ render context below science with attribution and exact fallback
+→ generate and admit deterministic offline context complete
+→ render context below science with attribution and exact fallback complete
+→ wire bounded camera interaction and finish physical/accessibility acceptance
 → monitored-site/privacy path
 → site-impact products
 → optional detailed local map package
