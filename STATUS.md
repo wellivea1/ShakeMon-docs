@@ -287,6 +287,7 @@ decode and validate detections/picks from backend envelopes       complete 8dd04
   input, reset, refiner, and latency lineage                     complete 8dd04c0
 → align markers with exact waveform viewports and replay clock   complete e01cd6f
 → preserve external-reference versus system-product distinction PR #75
+→ state station products the map cannot place                   PR #76
 ```
 
 Do not wait for association to make existing products inspectable. Do not imply
