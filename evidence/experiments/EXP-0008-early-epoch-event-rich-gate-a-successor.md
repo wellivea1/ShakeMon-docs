@@ -1,10 +1,10 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: phase-observation-corrected pre-execution freeze — two four-command
-  batches are retained as invalid harness evidence with zero result files; the
-  phase-observation correction passed its synthetic and complete local gates,
-  and its additive public lineage/command binding is frozen; valid Stage 1
-  remains unrun
+- Status: persistent-output pre-execution checkpoint — three four-command
+  batches are retained as invalid harness/orchestration evidence with zero
+  result files; the phase-observation correction passed its synthetic and
+  complete local gates, its additive public lineage/command binding is frozen,
+  and valid Stage 1 remains unrun
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -42,6 +42,10 @@
   `../reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`;
   machine-report SHA-256
   `111d5600d0841e7fe1481159c1e83798087f76aab56c722c582e7cdc4156d568`
+- Retained third invalid-attempt report:
+  `../reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`;
+  machine-report SHA-256
+  `21f78e86eb025e2f0d6e7b32917ec66dc34ca825f741f3fcb327c99290f8d352`
 
 ## Hypothesis
 
@@ -514,18 +518,32 @@ unchanged. Hosted PR/main runs `32750055826` and `32750107957` executed zero
 steps in all 12 jobs because billing refused the runners; no hosted code result
 was observed.
 
+The next fresh orchestration attempted to create its no-clobber output parent
+with PowerShell `New-Item -LiteralPath`. That parameter is unsupported, and the
+nonterminating parameter-binding error was masked when the wrapper subsequently
+echoed the intended path and returned zero. A diagnostic-redirection probe did
+not launch cargo. The direct retry did invoke all four frozen commands; each
+terminated with OS `NotFound` after the nonexistent parent reached the atomic
+output boundary. No result file was emitted or opened and the evaluator did not
+run. A controlled value-free reproduction returned
+`NamedParameterNotFound,Microsoft.PowerShell.Commands.NewItemCommand`; all 33
+receipt placements and sizes remained present. This is an orchestration failure,
+not a public-runner, corpus, or scientific result, and it changes no binding or
+criterion.
+
 Candidate-valid exposure, waveform morphology, numerical comparison, detector
 or picker performance, latency, warning time, and every scientific outcome
-remain unobserved. Two invalid Stage-1 command batches ran, but no valid Stage-1
+remain unobserved. Three invalid Stage-1 command batches ran, but no valid Stage-1
 result exists and Stage 2 has not run; DSP Gate A and C1 remain `insufficient
 evidence`.
 
 ## Decision
 
-Commit, publish, and merge the additive phase-observation-corrected binding
-before any fresh Stage-1 invocation. Then use an entirely new result directory,
-execute the four exact value-free runs into atomic files outside every Git
-worktree without inspecting partial output, and invoke the evaluator only after
-all four commands and file bounds succeed. Stage 2 remains prohibited unless
-the evaluator reports both exact stations at or above the frozen floor and
-every registered Stage-1 invariant passes.
+Retain the output-parent failure before any fresh Stage-1 invocation. Then use
+`New-Item -Path ... -ErrorAction Stop` to create an entirely new no-clobber
+result directory in persistent private corpus storage, verify it across command
+invocations, execute the four exact value-free runs into atomic files outside
+every Git worktree without inspecting partial output, and invoke the evaluator
+only after all four commands and file bounds succeed. Stage 2 remains prohibited
+unless the evaluator reports both exact stations at or above the frozen floor
+and every registered Stage-1 invariant passes.

@@ -1219,8 +1219,15 @@ changing a completion-row state or opening a scientific outcome**:
   `24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85`,
   and additive binding SHA-256
   `ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba`
-  pass the complete local gate. Fresh valid Stage 1 and Stage 2 remain unrun and
-  C1 unchanged.
+  pass the complete local gate; and
+- the third bound four-command batch emitted zero result files because its
+  PowerShell setup used unsupported `New-Item -LiteralPath`, leaving the atomic
+  output parent absent. All four commands returned OS `NotFound`; no partial
+  result was opened and the evaluator did not run. Machine-report SHA-256
+  `21f78e86eb025e2f0d6e7b32917ec66dc34ca825f741f3fcb327c99290f8d352`
+  and a controlled value-free reproduction retain the typed orchestration
+  failure. Public code, configuration, commands, science, and binding remain
+  unchanged. Fresh valid Stage 1 and Stage 2 remain unrun and C1 unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1229,7 +1236,8 @@ comparison, detector selection, or scientific result. Full criteria/results are 
 its paired JSON registrations plus
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` and
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`.
 
 ## Current conclusion
 
@@ -1253,13 +1261,14 @@ The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
 is complete with a negative exact-key availability result and no acquisition;
 EXP-0008 is receipt-bound after exact availability/acquisition. Its first bound
 Stage-1 batch and the post-PR-#90 second batch are retained as invalid harness
-evidence with zero result files; the PR-#91 phase-observation-corrected runner
-is additively rebound before a fresh batch.
+evidence with zero result files. The post-binding third batch is retained as an
+invalid absent-output-parent attempt with zero result files; the unchanged
+PR-#91 binding is ready for a persistent-directory fresh batch.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's additive phase-observation-corrected binding;
+1. merge EXP-0008's output-parent invalid-attempt record;
 2. run a fresh four-command Stage-1 batch without inspecting partial
    output and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
