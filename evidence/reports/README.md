@@ -363,3 +363,15 @@ Current H1 map-legibility/control-density evidence:
   cosmetic hex resampling is prohibited, detailed local context remains absent,
   and scientific, supported-platform, independent-review, and operational
   claims remain open.
+
+Current EXP-0007 availability evidence:
+
+- [`2026-08-24-exp0007-availability.md`](2026-08-24-exp0007-availability.md)
+  and
+  [`2026-08-24-exp0007-availability.json`](2026-08-24-exp0007-availability.json),
+  the exact post-registration 11-request TLS listing run, deterministic
+  reconciliation, private artifact identities, and stop verdict. Twenty-one of
+  27 planned objects resolve; all six GSC `HN[ZNE]` objects on event days
+  2017-234/262 are absent, so the manifest remains non-transfer-ready, the 96
+  unplanned observations are not substituted, no object payload is acquired,
+  and Stage 1/Stage 2/C1 remain unrun or unchanged.
