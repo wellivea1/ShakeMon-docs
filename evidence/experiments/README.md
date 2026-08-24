@@ -21,6 +21,8 @@ Current records:
   frozen GSC strong-motion objects on the two event days are absent, so the
   partial manifest is not acquired and neither Stage 1 nor Stage 2 runs).
 - `EXP-0008` — early-epoch event-rich Southern California Gate A successor
-  (registered before any new listing: exact GSC/PASC streams on five days,
-  three catalog-only chronologically selected event windows, unchanged paired
-  floor/reference criteria, rights, caps, stop rules, and claim limits frozen).
+  (registered before any new listing; all 33 exact objects then resolved,
+  acquired, rehashed, structurally admitted, and receipt-bound before Stage 1.
+  The registered event-rich runner is not yet implemented; command binding,
+  candidate-valid exposure, morphology, scientific comparison, Stage 1, and
+  Stage 2 remain unobserved).

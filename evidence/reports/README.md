@@ -375,3 +375,16 @@ Current EXP-0007 availability evidence:
   2017-234/262 are absent, so the manifest remains non-transfer-ready, the 96
   unplanned observations are not substituted, no object payload is acquired,
   and Stage 1/Stage 2/C1 remain unrun or unchanged.
+
+Current EXP-0008 availability/acquisition evidence:
+
+- [`2026-08-24-exp0008-availability-acquisition.md`](2026-08-24-exp0008-availability-acquisition.md)
+  and
+  [`2026-08-24-exp0008-availability-acquisition.json`](2026-08-24-exp0008-availability-acquisition.json),
+  the exact post-registration 13-request TLS listing, 33-object acquisition,
+  offline receipt-bound rehash, waveform/metadata/catalog structural admission,
+  and additive object/configuration binding. All exact objects resolve and all
+  597,130 waveform records admit, but those are structural facts only. The
+  registered event-rich runner and exact command binding remain absent; Stage
+  1, Stage 2, candidate-valid exposure, morphology, numerical comparison, and
+  C1 remain unrun, unobserved, or unchanged.

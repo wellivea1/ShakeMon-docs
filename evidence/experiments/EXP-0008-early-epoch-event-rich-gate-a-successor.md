@@ -1,7 +1,8 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: registered — exact request and criteria frozen before any new listing
-  or event-day waveform access
+- Status: corpus receipt-bound — exact availability, acquisition, offline
+  verification, and structural admission passed; the registered EXP-0008
+  event-rich runner remains unimplemented and Stage 1 remains unrun
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -14,6 +15,9 @@
 - Frozen machine registration:
   `EXP-0008-early-epoch-event-rich-gate-a-execution-registration.json`, SHA-256
   `9767634ef9660b262ee9bf4283e02a795750afd7127f9e6ef3d205b6d05dfcb6`
+- Receipt-bound machine registration:
+  `EXP-0008-early-epoch-event-rich-gate-a-receipt-binding.json`, SHA-256
+  `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`
 
 ## Hypothesis
 
@@ -125,10 +129,12 @@ the existing declared 8,393,000 ns station-local phase. Days are 2017-010,
 2017-011, 2017-041, 2017-046, and 2017-073. All are development evidence;
 no protected holdout is defined or accessed.
 
-The request has no availability snapshot. Any exact-key absence, identity or
-terms mismatch, provider stop, or byte/call limit violation stops this lineage.
-The 96 unplanned EXP-0007 observations and any new unplanned object are never
-substitutes.
+At registration the request had no availability snapshot. The later exact
+snapshot and receipt are additive, hash-bound observations; they do not rewrite
+the frozen request. Any exact-key absence, identity or terms mismatch, provider
+stop, or byte/call limit violation would have stopped this lineage. The 96
+unplanned EXP-0007 observations and the 138 unplanned EXP-0008 observations are
+never substitutes.
 
 ### Metadata boundary
 
@@ -193,7 +199,9 @@ for every object.
 
 ### Leakage controls
 
-- The new event-day waveform objects have not been requested or inspected.
+- Before registration, the new event-day waveform objects had not been
+  requested or inspected. The later authorized bodies remain private; no sample
+  value or scientific output was inspected to revise the frozen configuration.
 - January bytes, metadata, the catalog, and prior reports are open development
   evidence and are explicitly not untouched.
 - The early-day choice is informed by EXP-0007 availability metadata, not by a
@@ -378,20 +386,50 @@ output, private payload in Git, or latency/operational relabeling.
 
 ## Results
 
-Frozen empty result at registration. The request deterministically plans 33
-objects and 13 listing requests, but availability, transfer bytes, event-day
-object hashes, candidate-valid exposure, morphology, numerical comparison, and
-every scientific outcome remain unobserved.
+The pre-registered availability run issued 13/13 exact TLS listing requests and
+found all 33 planned objects, zero absent objects, and 138 unplanned observations
+that were counted but never substituted. The 325,935,849-byte exact object set
+was transfer-ready under the 40-GiB cap. Listing issued zero object-body
+requests.
 
-The only additional computation was an offline deterministic screen of the
-already acquired catalog and StationXML. No new provider/archive request or
-selected-day waveform access occurred. The exact current public tree passes all
-60 focused `eew-scedc-manifest` tests.
+The authorized acquisition then retrieved and hash-verified all 33 objects with
+zero failures, redirects, retries, proxy uses, or plaintext fallbacks. A second
+receipt-bound invocation rehashed all 33 retained objects with zero HTTP
+requests and zero transferred bytes. Provider payloads remain outside Git and
+are not authorized for public redistribution.
+
+Structural admission parsed all 30 waveform objects: 597,130 records were
+admitted and zero rejected, describing 259,054,072 samples. All 193,601 GSC and
+403,529 PASC records joined uniquely to the exact StationXML epochs, with zero
+unresolved, ambiguous, or sample-rate-mismatched records. The annual catalog
+parsed 16,344 events with zero rejected rows and reproduced the three registered
+event identities. Raw gap, overlap, coverage, and sample totals are continuity
+accounting only, not candidate-valid exposure or a scientific verdict.
+
+The additive receipt binding freezes every exact object key, size, content
+hash, private artifact identity, acquisition environment, registered Stage-1
+identity/order, and claim limit. It also records that public commit `32f39eb`
+does not implement the registered event-rich runner and that no exact Stage-1
+command is frozen. The existing EXP-0005 example is incompatible because it
+hard-binds a different receipt/plan, limits each channel to 400 records, and has
+no registered interval-filtering contract. An exhaustive 82-assertion
+reconciliation rehashed every retained object and passed. The exact current
+public tree passes all 60 focused `eew-scedc-manifest` tests. Full evidence is in
+`../reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
+
+Candidate-valid exposure, waveform morphology, numerical comparison, detector
+or picker performance, latency, warning time, and every scientific outcome
+remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
+`insufficient evidence`.
 
 ## Decision
 
-Commit and merge this registration before any availability request. Then issue
-only its 13 exact listings. If all 33 objects resolve within the frozen caps,
-acquire/re-verify only the exact request and commit an additive receipt-bound
-registration before Stage 1. Do not alter this lineage after observing
-availability, acquisition, eligibility, morphology, or numerical outcomes.
+Commit and merge the additive corpus receipt binding. Then implement and
+synthetically validate the exact registered event-rich runner without changing
+any station, day, interval, floor, edge rule, equality, or claim boundary.
+Publish that public implementation and add an exact pre-execution binding for
+its commit, tree, command templates, and packages before any Stage-1 run. Only
+then execute the four value-free runs in frozen order, atomically outside every
+Git worktree, and do not inspect any result until all four complete. Stage 2
+remains prohibited unless both exact stations meet the frozen floor and every
+registered Stage-1 invariant passes.
