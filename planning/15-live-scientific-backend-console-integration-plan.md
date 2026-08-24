@@ -78,9 +78,12 @@ Remaining integration gaps:
   harness refusal. The version-2 interval binding was merged before a fresh
   attempt, which also emitted no artifact because timing changes between frames
   in one interval. The publicly merged version-3 correction binds timing per
-  channel frame and requires a replacement merged internal binding before a
-  third attempt. The offline comparison and physical review remain unevaluated
-  and C1 is insufficient evidence;
+  channel frame. Its replacement-bound exporter emitted one sealed private
+  artifact, but the evaluator failed before an aggregate result because the
+  Rust/Python hash representation disagreed. The publicly merged version-4
+  correction recursively enforces canonical hexadecimal and requires a new
+  merged internal binding before a fourth attempt. The offline comparison and
+  physical review remain unevaluated and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/

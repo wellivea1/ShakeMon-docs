@@ -1256,9 +1256,15 @@ changing a completion-row state or opening a scientific outcome**:
   output was opened. Public PR #94 records exact timing on each channel frame,
   selects the causal reference only at exact production timestamps, advances
   the unreleased interfaces to version 3, and passes the same 1,400-test/
-  28,107-fuzz gates plus 166 Python tests. A new replacement binding is frozen
-  before a third attempt; criteria, corpus, packages, thresholds, review slices,
-  and claim limits remain unchanged.
+  28,107-fuzz gates plus 166 Python tests. Its replacement binding merges before
+  a third attempt. The exporter writes one sealed 149,659,640-byte artifact,
+  but the evaluator fails before an aggregate result because Rust emits a
+  32-byte tuple hash where Python requires canonical hexadecimal. No value,
+  plot, or partial output is opened. Public PR #95 recursively enforces the
+  cross-language hash contract, advances the unreleased interfaces to version
+  4, and passes the same aggregate gates plus 167 Python tests. A new binding is
+  frozen before a fourth attempt; criteria, corpus, packages, processing,
+  thresholds, review slices, and claim limits remain unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1271,7 +1277,8 @@ and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempt
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`.
 
 ## Current conclusion
 
@@ -1302,16 +1309,18 @@ Stage 2 is authorized and publicly implemented. Its first bound exporter
 attempt is retained as an invalid zero-artifact harness result. The
 replacement-bound version-2 attempt is also retained as an invalid zero-
 artifact result after interval-scoped timing proved too coarse. The version-3
-frame-timing correction is synthetically validated and publicly merged, but its
-replacement internal binding must merge before a third attempt; Stage 2 remains
-unevaluated.
+frame-timing correction is replacement-bound; its exporter emits one sealed
+artifact, but the evaluator fails before an aggregate result on the cross-
+language hash shape. The version-4 hexadecimal contract is synthetically
+validated and publicly merged, but its replacement internal binding must merge
+before a fourth attempt; Stage 2 remains unevaluated.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's replacement frame-timing binding;
-2. run the now-authorized version-3 exact-bound Stage-2 comparison in an
-   entirely new third private output parent and complete DSP Gate A honestly,
+1. merge EXP-0008's replacement hexadecimal-contract binding;
+2. run the now-authorized version-4 exact-bound Stage-2 comparison in an
+   entirely new fourth private output parent and complete DSP Gate A honestly,
    including every physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and

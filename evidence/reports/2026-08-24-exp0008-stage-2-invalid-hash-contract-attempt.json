@@ -1,0 +1,106 @@
+{
+  "schema_version": "eew.exp0008.stage-2-invalid-hash-contract-attempt/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "attempt": "stage_2_production_export_3_and_offline_evaluation_1",
+  "evidence_class": "registered_historical_scientific_replay_harness_failure_with_unopened_private_production_artifact_without_aggregate_result_or_latency_claim",
+  "binding": {
+    "public_commit": "ad26a229dd254103cb150740b3a0272da7fb5de6",
+    "public_tree": "ada719ef1ebf0f479c48533278dc0aa37a0a87c8",
+    "internal_frame_timing_binding_merge": "a690d1a8494ec5edbb29d3c18c4c5e246c75184e",
+    "frame_timing_binding_sha256": "c4abaf08edc38e6a86d4f0b5a76fe299c8b01f5a794915688cd83ae8ad9c7156",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "preflight": {
+    "public_and_internal_worktrees_clean": true,
+    "public_commit_tree_source_and_package_hashes_verified": true,
+    "bound_input_hashes_verified": 5,
+    "receipt_objects_present": 33,
+    "receipt_objects_with_wrong_size": 0,
+    "first_and_second_failed_output_parents_retained_empty": true,
+    "new_third_no_clobber_output_parent": true,
+    "third_output_parent_verified_empty_in_separate_invocation": true,
+    "private_inputs_and_output_outside_every_git_worktree": true
+  },
+  "production_export": {
+    "command_identity": "bound_event-rich-stage-2-export_command_version_3",
+    "invocations": 1,
+    "exit_code": 0,
+    "artifact_created": true,
+    "artifact_bytes": 149659640,
+    "artifact_sha256": "0307ccacb45daf8844d8067b501694816d5e379e2d6a97a7d89bdc4772d89618",
+    "artifact_within_combined_cap": true,
+    "output_parent_entries_after_export": 1,
+    "production_values_opened": false
+  },
+  "offline_evaluation": {
+    "command_identity": "bound_eew-gate-a-stage-two_command_version_3",
+    "invocations": 1,
+    "exit_code": 1,
+    "typed_error": "resampling FIR hash must be a nonempty string",
+    "aggregate_result_created": false,
+    "diagnostic_directory_created": false,
+    "output_parent_entries_after_failure": 1,
+    "only_retained_entry_is_bound_production_export": true,
+    "partial_output_inspected": false,
+    "stage_two_values_or_plots_opened": false,
+    "scientific_outcomes_observed": false
+  },
+  "cause": {
+    "category": "stage_two_cross_language_hash_serialization_contract",
+    "description": "Rust ContentHash derives tuple serialization and therefore emitted a 32-byte JSON array for resampling FIR identity, while the language-neutral Python evaluator requires one canonical 64-character lower-case hexadecimal string",
+    "test_gap": "the Rust exporter test did not assert serialized hash shapes and the Python reference fixture hand-authored canonical text rather than consuming the real Rust serializer contract",
+    "scientific_design_changed": false,
+    "corpus_or_criteria_contradiction": false,
+    "threshold_or_exclusion_change_required": false
+  },
+  "correction": {
+    "public_pull_request": 95,
+    "implementation_commit": "d1c79ca7dd7b409b4d6d4bd4726b685894689271",
+    "merged_main_commit": "238ace502098341350689f6ca94ee30e351003fb",
+    "tree": "a25ef2bf8de5850fc9375300068b0e5d81aeb08a",
+    "production_schema": "eew.gate-a-event-rich-stage-2-production/4",
+    "production_exporter_identity": "eew-core/event-rich-gate-a-stage-2-production-export/4",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-2-evaluation/4",
+    "evaluator_identity": "eew-reference/exp0008-gate-a-stage-2/4",
+    "boundary": "every serialized Stage-2 field ending in _sha256 is canonical lower-case hexadecimal or explicit null; response-correction and resampling equality remain typed before serialization",
+    "real_rust_export_contract_recursively_checked": true,
+    "former_tuple_shape_rejected_by_python": true,
+    "local_cargo_xtask_ci": "pass_1400_tests_28107_deterministic_fuzz_cases",
+    "gate_a_coverage_example_tests_debug": "pass_22_of_22",
+    "gate_a_coverage_example_tests_release": "pass_22_of_22",
+    "python_reference_tests": "pass_167_of_167",
+    "focused_stage_two_tests": 32,
+    "github_actions_pull_request_run": 32775571518,
+    "github_actions_main_run": 32775620583,
+    "github_jobs_with_executed_steps": 0,
+    "github_disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase"
+  },
+  "verdict": {
+    "attempt": "invalid_cross_language_harness_no_aggregate_result",
+    "stage_one": "unchanged_pass",
+    "stage_two": "not_run_to_evaluable_completion",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "v3_production_artifact_reusable": false,
+    "fresh_execution_requires_new_merged_binding": true
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_stage_one_or_stage_two_results_recorded": false,
+    "private_plots_recorded": false
+  }
+}
