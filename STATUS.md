@@ -15,18 +15,18 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         32f39ebec1e0cd6579e523dea3a684fbc169072a
-Public milestone:    24a6b39573f9b3076173fc21ae513b161f05adf6 (PR #88)
-Predecessor GIS-3:   b463ac4f007a5d03730e14a7207d44ff76d6edb6 (PR #87)
+Public main:         3036e83476f01637dcdbc8ceea69052834de5088
+Public milestone:    52a9668593bf53f4ebfc8141afefc07dbf00fc41 (PR #92)
+Predecessor Stage 1: b66c4a92fb86e500f6d31218352b59e783376893 (PR #91)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be` completed one
+The exact final public tree `297dfb4baa6f3815e46a0fb42e2424b861ead354` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
 cargo xtask ci: pass
-1,397 tests, zero failed
+1,400 tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, exact bundled-context
@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #91 has no independent reviewer approval at this cursor; merge
+series through #92 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -57,6 +57,8 @@ Runner PR/main runs `32747315964` and `32747366746` after the multi-interval
 correction did the same.
 Phase-observation-correction PR/main runs `32750055826` and `32750107957` also
 started zero steps in all 12 jobs.
+Stage-2 implementation PR run `32763824756` likewise started zero steps in all
+12 jobs.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -65,8 +67,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 Stage 1 passes; frozen evaluator authorizes Stage 2
-Engineering gate:      all Stage-1 invariants and paired 30,000-sample floor pass
+Bounded milestone:     Stage-2 implementation merged; criteria/execution binding frozen
+Engineering gate:      Stage 1 and synthetic Stage-2 implementation gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -88,7 +90,9 @@ runner/correction command bindings, and
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`,
+plus the frozen Stage-2 criteria and pre-execution binding in
+`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-{criteria,execution-binding}.json`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -798,14 +802,18 @@ scientific outcome in Git.
 The persistent-directory successor passes all four runs and the evaluator.
 GSC retains 75,950 candidate-valid samples, PASC retains 39,650, both exact
 stations meet the frozen floor, and every registered Stage-1 equality passes.
-Stage 2 is authorized but has not run; no response/reference value or physical
-review outcome has been opened.
+Public PR #92 implements and synthetically validates the frozen production
+exporter and offline ObsPy/SciPy evaluator at merged commit `3036e83`, tree
+`297dfb4`, with 1,400 Rust tests and 164 Python tests passing locally. The exact
+criteria and path-free command/package/source binding are frozen; Stage 2 has
+not run and no response/reference value or physical-review outcome has been
+opened.
 
-Exact next bounded action: publish and merge the Stage-1 authorization report.
-Then implement, synthetically validate, publish, and exact-commit/package/command
-bind the frozen EXP-0002/EXP-0008 Stage-2 offline comparison before opening any
-private Stage-2 value. Run it only under the unchanged reference convention and
-report numerical metrics and every required physical review class honestly.
+Exact next bounded action: publish and merge the frozen Stage-2 execution
+binding before producing any private Stage-2 export. Then run the exact exporter
+and offline evaluator once under the unchanged reference convention, inspect
+only atomically complete aggregate/plot artifacts, and report numerical metrics
+and every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
 unchanged frozen comparison. Any future detailed-context

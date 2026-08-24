@@ -557,12 +557,32 @@ remain unobserved. Registered Stage 1 passes and authorizes Stage 2, but Stage 2
 has not run; DSP Gate A and C1 remain `insufficient evidence` pending the frozen
 comparison and physical review classes.
 
+Public PR #92 implements the separately invoked Stage-2 production exporter
+and offline ObsPy/SciPy comparator. Implementation commit `52a9668`, merged
+public main `3036e83`, and exact tree
+`297dfb4baa6f3815e46a0fb42e2424b861ead354` pass the complete local 1,400-test
+Rust gate, 22/22 debug and release example tests, 28,107 deterministic fuzz-smoke
+cases, and the pinned Python package's format, lint, strict-type, and 164-test
+gate. Its 29 focused synthetic/fault-injection tests do not inspect provider
+values and are not a scientific outcome. Hosted run `32763824756` executed zero
+steps in all 12 jobs because billing refused the runners; no hosted code result
+was observed.
+
+The exact Stage-2 reference convention is serialized before execution in
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-criteria.json`, SHA-256
+`3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59`.
+The paired path-free execution binding freezes the Stage-1 authorization,
+public commit/tree and source blobs, Rust/Python lockfiles and runtimes, both
+commands, private no-clobber ordering, 256 MiB combined artifact cap, all three
+predeclared event reviews, and unchanged claim limits. It must merge before any
+private Stage-2 export is created. No Stage-2 value has been opened while this
+binding is prepared.
+
 ## Decision
 
-Retain the successful Stage-1 authorization before opening Stage-2 values.
-Implement and synthetically validate the complete frozen EXP-0002/EXP-0008
-offline response and natural-record comparison, publish it publicly, and freeze
-its exact commit/tree/command/package binding. Then run it on the private corpus
-without changing packages, shifts, edge rule, thresholds, review slices, or
-claim limits. A Stage-2 numerical pass still cannot establish C1 unless every
-required physical review class is present and reported.
+Retain the successful Stage-1 authorization and merge the frozen Stage-2
+execution binding before opening Stage-2 values. Then run the exact exporter and
+offline evaluator on the private corpus without changing packages, shifts, edge
+rule, thresholds, review slices, or claim limits. A Stage-2 numerical pass still
+cannot establish C1 unless every required physical review class is present and
+reported.

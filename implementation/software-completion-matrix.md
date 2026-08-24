@@ -1236,7 +1236,15 @@ changing a completion-row state or opening a scientific outcome**:
   isolated/combined/order invariant passes. Machine-report SHA-256
   `028d7362e86567c3ad72c667448309380c3f934ce0058871724ee7e3253475f3`
   records Stage-1 pass and Stage-2 authorization. Stage 2 and physical review
-  remain unrun, so C1 remains insufficient evidence.
+  remain unrun, so C1 remains insufficient evidence; and
+- public PR #92 implements the hash-bound private production exporter and the
+  frozen offline ObsPy/SciPy comparison. Merged public main `3036e83`, exact
+  tree `297dfb4baa6f3815e46a0fb42e2424b861ead354`, the complete local 1,400-test
+  Rust gate, and the 164-test pinned Python gate pass. Criteria SHA-256
+  `3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59`
+  and a path-free commit/tree/source/package/command binding are frozen before
+  any private Stage-2 export. This is implementation and registered synthetic/
+  fault-injection evidence, not the still-unrun scientific comparison.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1274,13 +1282,14 @@ Stage-1 batch and the post-PR-#90 second batch are retained as invalid harness
 evidence with zero result files. The post-binding third batch is retained as an
 invalid absent-output-parent attempt with zero result files; the unchanged
 PR-#91 binding then passes a persistent-directory four-run batch and evaluator.
-Stage 2 is authorized but remains unimplemented and unrun.
+Stage 2 is authorized, publicly implemented, synthetically validated, and
+pre-execution bound, but remains unrun.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's Stage-1 authorization record;
-2. implement, exact-bind, and run the now-authorized frozen Stage-2 comparison
+1. merge EXP-0008's frozen Stage-2 execution binding;
+2. run the now-authorized exact-bound Stage-2 comparison
    and complete DSP Gate A honestly, including every physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and

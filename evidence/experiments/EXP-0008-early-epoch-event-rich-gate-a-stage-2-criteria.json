@@ -1,0 +1,154 @@
+{
+  "schema_version": "eew.gate-a-stage-2-comparison-configuration/1",
+  "experiment_id": "EXP-0008",
+  "packages": {
+    "python": "3.14",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0"
+  },
+  "response_grid": {
+    "fine_points": 16385,
+    "coarse_points": 4097,
+    "low_hz": 0.5,
+    "high_hz": 20.0,
+    "endpoint_inclusive": true,
+    "normalization_frequency_hz": 1.0,
+    "normalization_identity": "complete-evalresp-magnitude-anchor/1",
+    "evalresp_delay_convention": "default-correction-applied",
+    "production_phase_reconciliation": "multiply-exp-positive-j-two-pi-f-declared-correction/1",
+    "rms_identity": "frequency-trapezoidal-rms/1",
+    "resolution_guard_identity": "fine-plus-absolute-fine-coarse-delta/1",
+    "engine_limits": {
+      "maximum_magnitude_difference": 0.000001,
+      "rms_magnitude_difference": 0.0000001,
+      "absolute_mean_group_delay_difference_seconds": 0.000005,
+      "group_delay_difference_spread_seconds": 0.000005
+    },
+    "corrected_transfer_limits": {
+      "maximum_magnitude_error": 0.01,
+      "rms_magnitude_error": 0.005,
+      "absolute_mean_delay_error_seconds": 0.0005,
+      "delay_spread_seconds": 0.00025
+    }
+  },
+  "natural_reference": {
+    "remove_response_identity": "ObsPy-1.5.0-Trace.remove_response/evalresp",
+    "output_unit_by_station": {
+      "GSC": "ACC",
+      "PASC": "VEL"
+    },
+    "water_level": null,
+    "pre_filt_hz": [
+      0.25,
+      0.4,
+      22.0,
+      25.0
+    ],
+    "zero_mean": true,
+    "taper": true,
+    "taper_fraction": 0.05,
+    "high_pass_order": 4,
+    "high_pass_hz": 0.5,
+    "low_pass_order": 4,
+    "low_pass_hz": 20.0,
+    "fractional_delay_identity": "zero-padded-rfft-phase-shift/1",
+    "anti_alias_taps": 65,
+    "anti_alias_window": "hamming",
+    "anti_alias_cutoff_hz": 20.0,
+    "target_sample_rate_hz": 50,
+    "known_residual_delay_source": "production-declared-no-fit",
+    "causal_filter_application": true,
+    "decimation_identity": "causal-100-to-50-exact-UTC-grid/1",
+    "orientation_identity": "StationXML-azimuth-dip-direction-rows-only/1",
+    "timestamp_join_identity": "exact-no-shift-no-interpolation/1",
+    "edge_rule": "ceil(0.05 * uninterrupted segment duration) + 60 seconds from both ends"
+  },
+  "natural_limits": {
+    "candidate_samples_per_station": 30000,
+    "reference_rms_floor": 1e-20,
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio": [
+      0.98,
+      1.02
+    ],
+    "absolute_peak_ratio": [
+      0.95,
+      1.05
+    ],
+    "zero_lag_pearson_minimum": 0.995,
+    "cross_correlation_lags": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "best_lag": 0,
+    "finite_values_required": true,
+    "canonical_station_metric_identity": "three-component-vector-time-lag/1",
+    "insufficient_evidence_reasons": [
+      "candidate_sample_floor",
+      "reference_rms_floor",
+      "missing_timestamp_join",
+      "correlation_variance_floor",
+      "absent_review_class"
+    ]
+  },
+  "review_plan": {
+    "robust_rms_identity": "five-percent-trimmed-vector-rms/1",
+    "non_catalog_interval_ids": [
+      "2017_010_0000_0015",
+      "2017_011_0000_0015"
+    ],
+    "catalog_contexts": [
+      {
+        "interval_id": "2017_041_1005_1020",
+        "event_id": "37580807",
+        "origin_utc": "2017-02-10T10:10:32.62Z",
+        "magnitude": 3.44,
+        "distance_km_by_station": {
+          "GSC": 132.132331,
+          "PASC": 104.933499
+        }
+      },
+      {
+        "interval_id": "2017_046_0610_0625",
+        "event_id": "37583871",
+        "origin_utc": "2017-02-15T06:15:11.35Z",
+        "magnitude": 3.39,
+        "distance_km_by_station": {
+          "GSC": 44.530913,
+          "PASC": 141.395319
+        }
+      },
+      {
+        "interval_id": "2017_073_0501_0516",
+        "event_id": "37828544",
+        "origin_utc": "2017-03-14T05:06:54.46Z",
+        "magnitude": 3.61,
+        "distance_km_by_station": {
+          "GSC": 145.896309,
+          "PASC": 88.354832
+        }
+      }
+    ],
+    "maximum_catalog_contexts_per_station": 2,
+    "review_all_predeclared_catalog_contexts": true,
+    "required_morphologies": [
+      "impulsive",
+      "emergent"
+    ],
+    "continuity_identity": "every-reset-plus-first-recovery/1",
+    "catalog_supplies_phase_truth": false
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}
