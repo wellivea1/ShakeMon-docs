@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-21._
+_Last reviewed: 2026-08-24._
 
 ## 1. Purpose
 
@@ -181,7 +181,13 @@ Current application gaps include:
   seventh exporter/evaluator completes. All response grids pass, but both
   stations have zero exact natural-record joins and no required review artifact
   under the frozen convention. EXP-0008 and C1 close at
-  `insufficient_evidence`;
+  `insufficient_evidence`. ADR-0047 and EXP-0009 are now frozen before
+  implementation or private reaccess. They reuse the exact development corpus
+  and unchanged production/numerical/review limits, but test one new value-
+  independent reference convention: exact stream/window/sample identity with
+  both encoded timestamps and the ADR-0036 precision residual retained. No
+  interpolation, fitted shift, timestamp relabeling, old-artifact reuse, new
+  provider object, or protected access is authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -223,7 +229,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → exact ObsPy nanosecond observation-time correction gated and merged through PR #98
 → seventh exporter/evaluator complete; all response grids pass; zero exact joins
 → required physical review unavailable; C1 insufficient evidence; EXP-0008 closed
-→ register a new scientific successor before any changed corpus/reference access
+→ ADR-0047 accepted and EXP-0009 registered before implementation/private reaccess
+→ implement and synthetically gate value-independent semantic reference mapping
+→ merge exact public implementation and freeze a new execution binding
+→ only then run one fresh private export/evaluation; never reuse EXP-0008 artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

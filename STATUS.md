@@ -75,7 +75,7 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 complete; six invalid Stage-2 attempts retained
+Bounded milestone:     ADR-0047 accepted; EXP-0009 frozen before implementation/reaccess
 Engineering gate:      Stage 1, harness, and all six response-grid comparisons pass
 Scientific gate C1:    insufficient evidence — zero exact joins; review classes absent
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
@@ -121,6 +121,13 @@ current binding SHA-256 is
 The completed Stage-2 machine/human report SHA-256 values are respectively
 `bf27df3c4dbdb865933eee3897f91707751956393a8e434b6514c3979c613da0`
 and `a6cfe480bdb74cc1031df0438e825f6275ce0b5d1d1b6786dc3cdc3ec930b0c0`.
+ADR-0047 and
+`evidence/experiments/EXP-0009-metadata-derived-semantic-reference.md`
+now freeze the distinct pre-access successor. Its machine registration SHA-256
+is `34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`.
+It changes only independent pairing to exact semantic sample identity with both
+timestamps and their ADR-0036 precision residual retained; implementation and
+private execution have not begun.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -463,10 +470,36 @@ decision equality. Evaluation SHA-256 is
 `406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb`;
 machine-report SHA-256 is
 `028d7362e86567c3ad72c667448309380c3f934ce0058871724ee7e3253475f3`.
-Only the evaluator authorizes Stage 2. Stage 2 and required physical review
-remain unrun, so C1 remains `insufficient evidence`.
+Only the evaluator authorized Stage 2. The later exact-bound Stage-2 execution
+is retained in the consolidated result report: all six response grids pass,
+but every natural-record exact join is absent and every physical-review class
+is unavailable, so EXP-0008 and C1 close at `insufficient_evidence`.
 
-### 3.5 Real detector selection remains prohibited
+### 3.5 EXP-0009 is registered before implementation or private reaccess
+
+ADR-0047 accepts one distinct development-only successor after the EXP-0008
+exact-join convention was exhausted. Machine registration
+`evidence/experiments/EXP-0009-metadata-derived-semantic-reference-registration.json`,
+SHA-256 `34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`,
+reuses only the exact verified EXP-0008 receipt and authorizes no provider
+listing/download, object substitution, corpus expansion, protected access, or
+old private artifact reuse.
+
+The production chain, floor, edges, response/natural limits, review classes,
+evidence class, and claim boundary are unchanged. The new reference convention
+pairs exact FDSN/window/output-index identity with native semantic index `2*j`,
+retains both timestamps plus the signed ADR-0036 precision residual, and
+requires a unique monotonic mapping for every target. Alignment must be built
+and hash-bound before amplitudes are available. Fitted or correlation-selected
+shifts, interpolation, fractional grid shifting, timestamp relabeling, hidden
+residuals, and outcome-selected exclusions remain prohibited.
+
+No private waveform or Stage-2 value was accessed after the EXP-0008 result and
+before this registration. Public implementation must now pass the registered
+synthetic/fault matrix and complete local gate, merge, and receive an additive
+exact internal execution binding before one fresh no-clobber private attempt.
+
+### 3.6 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
 
@@ -553,7 +586,10 @@ A1 descriptor registry                         complete at 5f51e805
 → A35 v7 export/evaluation                     complete; response 6/6 pass; zero joins
 → A36 physical review and C1                   unavailable / insufficient evidence
 → A37 EXP-0008 disposition                     complete; no same-lineage retry
-→ A38 next scientific successor                register before any new access
+→ A38 ADR-0047 and EXP-0009 registration       complete before implementation/reaccess
+→ A39 semantic reference implementation        pending; synthetic/fault evidence only
+→ A40 exact public merge and internal binding  pending before any private access
+→ A41 fresh EXP-0009 execution                 prohibited until A39/A40 pass
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -684,6 +720,13 @@ Historical playback remains the first UI mode, not the terminal architecture.
   required physical-review artifact. EXP-0008 and C1 close at
   `insufficient_evidence`; a same-lineage retry, fitted shift, interpolation, or
   reinterpretation is prohibited.
+- EXP-0009 is frozen before implementation or private reaccess. Its semantic
+  mapping could still expose a missing, ambiguous, discontinuous, wrong-rate,
+  or outside-precision relationship and remain `insufficient_evidence`; it is
+  not assumed to repair the zero joins. The mapping must be value-independent,
+  one-to-one, residual-retaining, and complete. Any interpolation, waveform fit,
+  timestamp relabeling, changed criterion, new object, protected access, or old-
+  artifact reuse kills the lineage.
 - Archive packetization cannot establish live provider timing.
 - Product, station, and waveform views now label unselected station
   observations explicitly; the same scope must survive later association and
@@ -811,6 +854,10 @@ Standing-lane status at this milestone:
   aggregates. Its listing XML, exact provider payloads, manifests/receipts,
   admission bodies, and local paths remain private; no provider body, path,
   sample value, or reconstructive derivative enters Git.
+  EXP-0009 currently adds only project-authored ADR/registration/planning text
+  and one value-free machine registration. It performs no private or remote
+  data access and adds no external payload, sample, coefficient, model, or
+  reconstructive derivative.
   Exact registry paths and private site fields remain excluded from default
   diagnostics; default/unselected map accessibility omits coordinates. The two
   physical review registries were synthetic, exact temporary files and were
@@ -969,11 +1016,12 @@ join and absent-review-class verdicts are `insufficient_evidence`. EXP-0008 and
 C1 close at `insufficient_evidence`; no detector/picker selection or warning
 claim follows.
 
-Exact next bounded action: publish and merge the EXP-0008 Stage-2 result report,
-then create the required ADR and pre-access EXP-0009 registration for a
-scientifically defensible, metadata-derived production-grid reference
-convention. Use synthetic evidence before any private-value reuse; do not fit a
-shift, interpolate silently, weaken a threshold, or retry EXP-0008.
+Exact next bounded action: implement the value-independent semantic alignment
+and bounded timing-evidence export using project-authored synthetic/fault cases
+only. Run focused Python/Rust gates and the complete local repository gate,
+publish and merge the public implementation, and freeze its exact internal
+execution binding before any private-value reaccess. Do not fit a shift,
+interpolate, relabel a timestamp, weaken a threshold, or retry EXP-0008.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
 unchanged frozen comparison. Any future detailed-context

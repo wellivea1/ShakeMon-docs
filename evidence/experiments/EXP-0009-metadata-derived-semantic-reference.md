@@ -1,0 +1,389 @@
+# EXP-0009 — Metadata-derived semantic production-grid reference
+
+- Status: registered; implementation and private execution not started
+- Owner: project maintainer
+- Date registered: 2026-08-24
+- Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
+  ADR-0038, ADR-0039, ADR-0041, ADR-0047, EXP-0008, SC-RA-07,
+  SC-RA-08, SC-WN-01, SC-WN-02, SC-RS-01, SC-RS-09
+- Evidence class: future historical scientific replay without a latency claim;
+  implementation entry is registered synthetic/fault-injection and component
+  evidence
+- Frozen machine registration:
+  `EXP-0009-metadata-derived-semantic-reference-registration.json`, SHA-256
+  `34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`
+
+## Hypothesis
+
+The exact unchanged EXP-0008 production candidate and development corpus pair
+the same native observations that the independent ObsPy/SciPy path processes,
+but expose different finite-precision timestamp representatives. Every
+candidate-valid 50 Hz production target can therefore be paired one-to-one with
+the independent 100 Hz reference sample having the same stream, one-second
+window ordinal, and native semantic sample index, while its signed timestamp
+residual remains inside the already accepted ADR-0036 per-observation precision
+allowance and strictly below half a native sample period.
+
+If that value-independent mapping is complete, the unchanged response, channel,
+canonical, and physical-review criteria can supply a valid DSP Gate-A result for
+the exact GSC strong-motion and PASC broadband classes. Missing, ambiguous,
+duplicate, discontinuous, or outside-precision mappings remain
+`insufficient_evidence`; a mapped numerical threshold miss is `fail`.
+
+This experiment does not revise EXP-0008, select a detector or picker, inspect a
+protected holdout, measure live latency, establish warning time, or qualify an
+operational stream.
+
+## Why this is a new lineage
+
+EXP-0008 completed under `exact-no-shift-no-interpolation/1`. Its Stage 1 and
+all six response grids pass, but every channel and canonical axis has zero exact
+timestamp joins, so every required review class is unavailable and C1 is
+`insufficient_evidence`. That is the registered result, not a harness defect.
+
+EXP-0009 changes one material scientific convention: comparison pairing follows
+bounded semantic sample identity and retains both encoded timestamps instead of
+requiring their integer nanoseconds to be equal. ADR-0047 accepts that new
+boundary before implementation or private reaccess. The corpus, production DSP,
+sample floor, edge rule, response convention, numerical limits, review plan,
+evidence class, and claim limits remain unchanged.
+
+No EXP-0008 private production artifact, reference value, or plot may be opened,
+reinterpreted, copied, or used by this lineage. A fresh export is mandatory.
+
+## Causal information budget
+
+Before this registration, design used only:
+
+- public source and synthetic tests at commit
+  `eb39574eeda75d347456482cf38a6c14d3d9bff1`, tree
+  `b488fc74c644b1164aa8a71fcac305b4e7033000`;
+- accepted ADRs and planning records;
+- the committed non-reconstructive EXP-0008 Stage-2 reports, including the
+  zero-join counts and aggregate response-grid verdicts; and
+- the exact public hashes, counts, schemas, package identities, and claim limits
+  already published in those records.
+
+No private waveform amplitude, old Stage-2 production/reference value, old
+plot, detector output, uncommitted private artifact, or protected outcome was
+accessed after the EXP-0008 result and before this freeze. No new provider
+request was made.
+
+After this registration merges:
+
+1. implementation may use only project-authored synthetic/fault fixtures;
+2. the alignment-plan builder receives only identities, exact integer rates,
+   counts, window/output indices, timestamps, timing precision/quanta,
+   continuity, and the fixed 2:1 ratio before it receives amplitude arrays;
+3. public implementation must pass its focused gates and the complete local
+   repository gate, then merge;
+4. an additive internal binding must freeze the exact public commit/tree,
+   source and lock hashes, packages, commands, schemas, artifact limits, and
+   fresh no-clobber paths before private access;
+5. only then may one fresh exporter/evaluator attempt re-open the locally
+   verified EXP-0008 input objects; and
+6. no later sample, waveform agreement, cross-correlation, catalog arrival,
+   detector result, or plot judgment may alter a mapping.
+
+The reference remains an offline comparator. Its existing response-removal edge
+context does not become causal latency evidence. The semantic pairing itself
+adds no lookahead or signal delay.
+
+## Baselines
+
+- Simple baseline: EXP-0008 exact timestamp equality, zero matches for all six
+  channels and all six canonical axes, natural comparison and C1
+  `insufficient_evidence`.
+- Current production baseline: unchanged ADR-0041 coverage-watermark staging
+  through the shared ADR-0038 correction, ADR-0039 station-local integer
+  resampling, and metadata-derived orientation path.
+- Candidate reference: the unchanged pinned ObsPy/SciPy reference processing
+  followed by ADR-0047 value-independent semantic sample pairing.
+- Rollback: retain EXP-0008 as the current result and leave both stream classes
+  scientifically unselected.
+
+There is no waveform-interpolation, fitted-lag, ordinal-only, pass-through, or
+degraded-representation baseline authorized for execution.
+
+## Data and splits
+
+- Corpus/version: exact EXP-0008 two-station, five-day, five-interval
+  development corpus; receipt SHA-256
+  `8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185`.
+- Receipt binding: SHA-256
+  `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`.
+- Run configuration: SHA-256
+  `6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd`.
+- Development split: the exact GSC `HN[ZNE]` strong-motion and PASC location-00
+  `HH[ZNE]` broadband streams on 2017-010/011/041/046/073.
+- Protected holdout: none. This already observed corpus can never become an
+  untouched protected set.
+- Leakage checks: no new key, day, event, interval, station, component, label,
+  edge, threshold, or exclusion; no provider network access; no old private
+  Stage-2 artifact reuse; mapping plan finalized before amplitude access.
+- Reference-label limitations: the three catalog events provide context only,
+  not reviewed phase truth, detectability, or morphology labels.
+
+All 33 local objects must pass exact receipt placement, size, and SHA-256 checks
+before any scientific command. No listing, download, partial manifest,
+substitution, expansion, or protected access is authorized.
+
+## Frozen alignment convention
+
+Method identity:
+`metadata-derived-semantic-sample-projection/1`.
+
+For one exact FDSN stream and production frame:
+
+1. target output sample `j` is identified by the frame's exact one-second
+   window ordinal and output index;
+2. the only admissible native reference index is `2*j` in that same window;
+3. exactly one uninterrupted independently decoded reference segment must own
+   that semantic index;
+4. retain exact production and reference timestamps and signed
+   `reference - production` residual;
+5. recompute the allowed residual as selected timing quantum plus observed
+   timing quantum plus one nanosecond from the value-free ADR-0036 timing
+   evidence;
+6. require the residual magnitude not exceed that bound and remain strictly
+   below 5,000,000 ns;
+7. require mapped native indices to be unique, strictly increasing, and step by
+   two inside a frame; and
+8. retain the complete value-free alignment plan and deterministic hash before
+   applying it to values.
+
+There is no nearest-waveform selection. Zero semantic candidates are missing;
+multiple candidates are ambiguous. Both are reported. Neither timestamp is
+relabelled, and no value is interpolated or fractionally shifted for grid
+alignment.
+
+The existing production-declared residual signal delay is still applied by the
+unchanged independent reference method. It is a separate response-processing
+quantity and cannot absorb a grid residual.
+
+## Metrics and slices
+
+### Synthetic pre-access engineering gate
+
+Before private reaccess, require deterministic tests for:
+
+- exact mappings;
+- positive and negative within-precision residuals;
+- the exact allowed boundary and one nanosecond beyond it;
+- half-period ambiguity;
+- wrong native/output rate or ratio;
+- duplicate reference ownership;
+- gap and discontinuous-segment locality;
+- first/last samples and one-second window boundaries;
+- record packetization and input permutation;
+- frame-scoped phase and precision changes;
+- amplitude mutation with an unchanged alignment-plan hash;
+- immutable EXP-0008 exact-join identities; and
+- bounded atomic no-clobber output and artifact-cap refusal.
+
+Focused Rust/Python tests, Ruff, strict mypy, `cargo xtask ci`, and the expected
+nonzero `cargo xtask completion-status --json` must all run. Passing this gate
+authorizes only the bound private experiment; it does not predict its result.
+
+### Alignment coverage
+
+Report for every station, interval, channel, and canonical axis:
+
+- candidate targets;
+- unique mapped, missing, ambiguous, duplicate, discontinuous, wrong-rate,
+  outside-precision, and half-period counts;
+- selected and observed timing precision bases/quanta;
+- signed residual minimum/maximum and absolute maximum;
+- allowed-residual minimum/maximum;
+- native-index step/uniqueness verdict;
+- alignment-plan identity and deterministic hash; and
+- explicit zero counts for fitted shifts, interpolation, timestamp relabeling,
+  outcome-selected exclusions, and value-dependent decisions.
+
+Every candidate target must map exactly once. No missing or bad mapping may be
+discarded merely because the remaining count exceeds the sample floor.
+
+### Response grids
+
+Retain the complete EXP-0008 fine/coarse response comparison:
+
+- engine maximum magnitude difference `<= 1e-6`;
+- engine RMS magnitude difference `<= 1e-7`;
+- engine absolute mean group-delay difference `<= 5e-6 s`;
+- engine group-delay-difference spread `<= 5e-6 s`;
+- corrected-transfer maximum magnitude error `<= 0.01`;
+- corrected-transfer RMS magnitude error `<= 0.005`;
+- corrected-transfer absolute mean delay error `<= 0.0005 s`; and
+- corrected-transfer delay spread `<= 0.00025 s`.
+
+The six EXP-0008 passes are predecessor evidence, not substituted results. The
+fresh bound evaluator must recompute and report all six.
+
+### Natural channel and canonical comparisons
+
+For all six channels and both three-component canonical station outputs retain:
+
+- at least 30,000 mapped candidate-valid 50 Hz samples per station;
+- finite values;
+- reference RMS above `1e-20`;
+- normalized RMSE `<= 0.02`;
+- production/reference RMS ratio in `[0.98, 1.02]`;
+- absolute-peak ratio in `[0.95, 1.05]`;
+- zero-lag Pearson correlation `>= 0.995`; and
+- best normalized cross-correlation over lags `[-2, -1, 0, 1, 2]` at zero.
+
+The edge rule remains
+`ceil(0.05 * uninterrupted segment duration) + 60 s` from both ends. No bad
+interval, reset, component, warning, or exclusion may disappear in an
+aggregate.
+
+### Physical-review classes
+
+- Quiet/noisy: unchanged lowest/highest five-percent-trimmed vector-RMS eligible
+  60-second interval per station, outside catalog contexts.
+- Catalog context: all three predeclared EXP-0008 event intervals at both
+  stations.
+- Morphology: at least one observed impulsive and one observed emergent example,
+  or `insufficient_evidence`.
+- Instrument: GSC strong motion and PASC broadband separately; both required.
+- Continuity: every reset plus its first recovery interval.
+- Context: all registered intervals, components, unavailable reasons, and
+  exclusions.
+
+Review remains blind to candidate name. Catalog context is not phase truth.
+Plots are private review artifacts, not product UI or publication material.
+
+### Protected slices
+
+None. No protected comparison, threshold tuning, model selection, calibration,
+or holdout access is authorized.
+
+## Resource and latency budget
+
+- Hardware/profile: local Windows CPU; retain exact OS, processor, cores, RAM,
+  Rust, Python, package, commit, and tree identities.
+- Native/target rates: exact 100/50 Hz integer ratio 2.
+- Private artifacts: total `<= 268,435,456` bytes.
+- Execution: one fresh verified-empty no-clobber parent; one exporter and one
+  evaluator invocation per exact binding; atomic outputs; no partial inspection.
+- Network: disabled during scientific execution.
+- State: retain every existing production bound plus a finite alignment-plan and
+  output cap; no silent truncation.
+- Required fallback: typed missing/ambiguous/outside-precision/discontinuous
+  mapping or atomic failure.
+
+There is no production latency change. Archive recordization remains class-4
+historical availability and cannot pass the ADR-0040 250 ms path or support a
+warning-time claim. Offline wall time is diagnostic only.
+
+## Calibration and uncertainty test
+
+No detector probability, pick uncertainty, health weight, or operating
+threshold is calibrated. Timing residuals are retained observations bounded by
+source representation precision, not estimates of physical clock error.
+
+Natural metrics retain finite sample counts and reference limitations. The
+catalog supplies no phase-truth uncertainty. A broad timing quantum cannot be
+reported as zero uncertainty merely because semantic mapping succeeds.
+
+## Failure-mode tests
+
+- wrong registration, predecessor, receipt, configuration, Stage-1, code, tree,
+  source, lock, package, schema, command, or artifact hash;
+- text/integer timestamp drift, wrong FDSN/group/window/output/native index,
+  rate, ratio, phase, timing basis, quantum, residual, or allowance;
+- missing, duplicate, ambiguous, reused, nonmonotonic, skipped, or wrong-step
+  native sample;
+- gap, overlap, reset, trace split, interval edge, reference taper edge, or
+  missing component silently bridged;
+- amplitude, cross-correlation, event arrival, detector output, or plot result
+  influencing the alignment plan;
+- interpolation, fractional grid shift, timestamp relabeling, hidden residual,
+  selected exclusion, or altered edge/floor/threshold;
+- future record exposure, station-order difference, packetization difference,
+  prefix change, old-artifact reuse, non-finite output, unbounded allocation,
+  partial mutation, overwrite, or artifact-cap excess; and
+- private path, payload, sample, StationXML/catalog body, plot, or reconstructive
+  derivative entering either Git worktree.
+
+## Promote criteria
+
+Promote the public alignment/export/evaluator boundary only if every synthetic
+case, focused Rust/Python test, Ruff, strict mypy, and complete local repository
+gate passes at one exact tree without private data access.
+
+DSP Gate A / C1 may pass only if the subsequent exact-bound fresh attempt:
+
+1. passes every preflight, lineage, atomicity, and determinism invariant;
+2. uniquely maps every candidate target under ADR-0047;
+3. freshly passes all six response grids;
+4. passes every channel and canonical natural-record limit with the frozen
+   sample floor and edges;
+5. supplies and physically reviews every required class; and
+6. leaves no known pick-invalidating defect unbounded.
+
+Missing mapping, energy, count, or review evidence is `insufficient_evidence`.
+A sufficient mapped numerical threshold miss is `fail`. Neither verdict alone
+selects a detector or picker.
+
+## Continue criteria
+
+Continue within this lineage only for a specific implementation, serialization,
+or orchestration defect that can be corrected without changing alignment
+identity, production science, corpus, interval, sample floor, edge, response
+convention, numerical limit, review class, evidence class, or claim boundary.
+Retain every invalid attempt. After a code change, merge a new public version
+and additive internal execution binding before a fresh no-clobber parent.
+
+An alternate alignment algorithm, interpolator, fractional grid shift, corpus,
+provider, degraded representation, protected set, or latency model requires a
+new registration and, where durable, a new ADR.
+
+## Kill criteria
+
+Kill EXP-0009 if it requires:
+
+- waveform-value or correlation-selected alignment;
+- interpolation, fractional grid shifting, timestamp relabeling, or a hidden
+  residual;
+- a changed floor, edge, interval, threshold, review class, or excluded bad
+  slice;
+- a new or substituted provider object;
+- reopening or reinterpreting an EXP-0008 sealed artifact;
+- protected outcome access;
+- a future sample, silent gap bridge, unbounded or overwritten output;
+- provider payload, private value, plot, or reconstructive derivative in Git;
+  or
+- captured-latency, warning-time, warning-capability, or operational relabeling.
+
+When killed or insufficient, retain EXP-0008 and EXP-0009 as separate negative
+evidence and leave C1 unpassed.
+
+## Provenance and rights
+
+- Code/model/weights: Rust production path plus project-authored offline Python
+  reference; no learned model or weights.
+- Data/provider terms: unchanged `scedc-aws-direct-grant/2026-08-16`, SCEDC
+  dataset DOI `10.7909/C3WD3xH1`, CI network DOI `10.7914/SN/CI`; local reuse
+  only under the exact receipt.
+- Publication: provider waveform, StationXML, catalog, values, plots, paths, and
+  reconstructive derivatives remain private. Only code, synthetic fixtures,
+  non-reconstructive hashes/counts, and aggregate results may enter their
+  reviewed repositories.
+- License expression: project-authored public code remains `GPL-3.0-only`;
+  private data and external packages retain their own terms.
+- Patent/FTO: standard exact integer sample-index reconciliation is used for
+  research; this is not professional patent or freedom-to-operate clearance.
+
+## Results
+
+Not run. Registration precedes implementation and every private waveform or
+Stage-2 value access. EXP-0008 remains the current scientific result:
+`insufficient_evidence`.
+
+## Decision
+
+Pending execution. Do not fill this section from a synthetic test or partial
+artifact. The final decision must report all registered mappings, numerical
+slices, physical-review classes, failures, exclusions, evidence class, and
+claim limits without rewriting the criteria above.

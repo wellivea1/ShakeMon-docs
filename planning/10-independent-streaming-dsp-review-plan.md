@@ -1,6 +1,6 @@
 # Independent Streaming DSP Review Plan
 
-_Last substantive review: 2026-08-14._
+_Last substantive review: 2026-08-24._
 
 ## 1. Purpose
 
@@ -149,6 +149,17 @@ Build one reproducible harness that can:
 Reuse production readers and exact capture verification. Do not create a
 simplified parallel waveform pipeline merely for tests.
 
+Reference alignment is itself a frozen scientific convention. Exact timestamp
+equality is appropriate only when both sides name the same time representation.
+When production deliberately reconciles multiple finite-precision encoded
+times by semantic sample identity, a separately accepted reference may pair the
+same stream/window/sample ordinal only when it retains both timestamps, their
+signed residual, the exact representation-precision allowance, continuity, and
+one-to-one ownership. Build that plan without waveform amplitudes. Never fit a
+lag, relabel a timestamp, bridge a gap, or interpolate silently to make a
+comparison exist. ADR-0047 owns the first such development-only convention;
+its result cannot rewrite the earlier exact-join lineage.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing
@@ -158,6 +169,8 @@ Test the encodings and timing cases used by the selected corpus, including:
 - start, end, and next-sample time;
 - sample count and rate;
 - timing corrections and quality fields;
+- semantic sample identity, encoded timing precision, and every residual used
+  by a registered reference-alignment convention;
 - record fragmentation, concatenation, gaps, overlaps, duplicates, and late
   delivery;
 - malformed and resource-limit cases.
@@ -212,6 +225,8 @@ Verify:
 
 - anti-alias design and DC gain;
 - exact target grid;
+- exact value-independent mapping between native semantic indices and the
+  target grid, when the registered reference convention requires one;
 - identity-rate equality;
 - group delay and validity;
 - arbitrary chunking;
