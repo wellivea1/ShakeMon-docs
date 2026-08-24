@@ -1,6 +1,6 @@
 # GIS, Mapping, and Location-Awareness Integration Plan
 
-_Last reviewed: 2026-08-22._
+_Last reviewed: 2026-08-24._
 
 ## 1. Purpose and authority
 
@@ -55,8 +55,12 @@ It is still not a complete GIS subsystem:
   physical label-glyph acceptance are complete;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
-- no monitored-site or location privacy contract;
-- no backend site-impact product.
+- the bounded backend monitored-site registry, location-privacy contract, local
+  protocol commands, and value-free unavailable-impact product exist, but the
+  console has no transient/save interaction, typed site projection, pins,
+  inspector, or edit/delete/select controls;
+- no available site-impact product exists because authoritative source/arrival/
+  shaking inputs and uncertainty propagation remain absent.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
@@ -782,11 +786,17 @@ cancellation, or unavailable state.
 
 ### GIS-2 — monitored-site/privacy path
 
-- backend site registry and bounded protocol commands;
-- transient manual/map-click input followed by explicit save;
-- site-state and site-impact unavailable/available products;
-- pins and site inspector;
-- persistence, deletion, reconnect, uncertainty, and diagnostic-redaction tests.
+- complete at public `2355f13` (PR #79, main `e654c63`): strict v1/current
+  v2 protocol contracts, bounded backend registry, backend-owned IDs and
+  optimistic revisions, create/replace/delete/select commands, explicit
+  session/local-file persistence, site-state and value-free site-impact-
+  unavailable products, aggregate-only diagnostics, and restart/reconnect/
+  stale-edit/privacy-deletion tests;
+- remaining: transient manual/map-click console draft followed by visibly
+  explicit save, typed site/unavailable-impact projection, deterministic pins,
+  inspector, edit/delete/select controls, and accessibility/physical review;
+- available site impact remains deferred until authoritative scientific inputs
+  and uncertainty propagation exist.
 
 ### GIS-3 — detailed package spike
 
@@ -884,12 +894,14 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-GIS-1 interaction and acceptance are complete at public `01b39d9`, merged as
-main `980f430`. The next bounded package is GIS-2: define the monitored-site and
-location-privacy contracts, then implement a bounded backend site registry and
-language-neutral commands. Preserve the distinction between transient map
-inspection and explicit save; include persistence, edit/delete, reconnect,
-uncertainty/source, and diagnostic-redaction tests. Publish explicit
-unavailable site-impact state without inventing source, arrival, shaking, or
-decision science that does not yet exist. Do not add a new CRS, network source,
-tile cache, geocoder, or OS-location permission in that package.
+The GIS-2 backend/protocol/privacy foundation is complete at public `2355f13`,
+merged by PR #79 as main `e654c63`, with evidence in
+`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`. The next
+bounded package is the client half of GIS-2: decode exact site and unavailable-
+impact products; keep transient manual/map-click inspection client-local;
+mutate only through visibly explicit create/replace/delete actions; and add
+deterministic pins, an inspector, persistence choice, stale-revision/reconnect,
+accessibility, and privacy tests. Keep available site impact absent until
+authoritative source/arrival/shaking inputs and uncertainty propagation exist.
+Do not add a new CRS, network source, tile cache, geocoder, or OS-location
+permission in that package.

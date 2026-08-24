@@ -1,4 +1,4 @@
-# Project status — 2026-08-23
+# Project status — 2026-08-24
 
 This is the current execution cursor. Git history, ADRs, experiment records, and
 reports preserve milestone history.
@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         980f4308bc37b351124466fcf5e9296f303444b9
-Public milestone:    01b39d9fb709b13e511128ea58c9e67af4175a3f (PRs #74–#78)
+Public main:         e654c6371c81330b903b1de18a6525e35647b5de
+Public milestone:    2355f13e809477014d35cdb3b17bbade0cf7cce1 (PR #79)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
@@ -25,7 +25,7 @@ gate in this environment:
 
 ```text
 cargo xtask ci: pass
-1,358 tests, zero failed
+1,377 tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, exact bundled-context
@@ -34,8 +34,8 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 This is one maintainer environment, not independent review. The published PR
-series through #78 has no independent reviewer approval at this cursor; merge
-status cannot substitute for review. Current hosted run `32687124980` and the
+series through #79 has no independent reviewer approval at this cursor; merge
+status cannot substitute for review. Current hosted run `32691564900` and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. The
 recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
@@ -45,19 +45,18 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     GIS-1 interaction/acceptance and UI integration complete
-Engineering gate:      pass at 01b39d9fb709b13e511128ea58c9e67af4175a3f
+Bounded milestone:     GIS-2 backend/protocol/privacy foundation complete
+Engineering gate:      pass at 2355f13e809477014d35cdb3b17bbade0cf7cce1
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree and tests merged by PR #78, the
-earlier package/renderer provenance, and
-`evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.{md,json}`.
+Canonical evidence is the exact public tree and tests merged by PR #79, ADR-0046,
+and `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`.
 Planning 15 classifies this as routine engineering; the evidence records
-bounded interaction, cache/science invariance, native product topology, exact
-regressions, one-host visual/accessibility review, rights, and publication
-boundaries without creating a gate-changing benchmark stack.
+protocol compatibility, bounds, persistence/restart/reconnect, privacy deletion,
+diagnostic omission, and explicit unavailable impact without creating a
+gate-changing benchmark stack or scientific result.
 
 ## 2. Product-reachable application
 
@@ -66,8 +65,15 @@ boundaries without creating a gate-changing benchmark stack.
 The integrated tree contains:
 
 - authoritative headless backend and product store;
-- versioned local protocol, bounded journal, snapshots, deltas, commands, and
-  reconnect/resnapshot behavior;
+- canonical local protocol/product-envelope v2 with strict frozen v1 readers
+  and vectors, bounded journal, snapshots, deltas, commands, and reconnect/
+  resnapshot behavior;
+- a bounded backend-owned private monitored-site registry with stable opaque
+  IDs, optimistic revisions, manual/map-click source and uncertainty retention,
+  session-only/explicit local-file persistence, and create/replace/delete/
+  select commands;
+- coherent monitored-site-state and value-free site-impact-unavailable products,
+  privacy-erasing deletion stream rotation, and aggregate-only diagnostics;
 - backend-owned deterministic and verified historical replay;
 - real archive waveforms and metadata in the native console;
 - bounded waveform viewports, replay/seek/step, diagnostics, accessibility, and
@@ -251,19 +257,20 @@ authoritative event/source geometry.
 Association, event hypotheses, source location, magnitude, arrival fields,
 shaking/intensity, and scientific decision products remain absent.
 
-The native map is a strong deterministic scientific-product renderer. GIS-0 is
-complete: camera/display-transform, scalar-field, arrival-contour, mark, map-
-chrome, scene, and label responsibilities have stable owners. Bounded GIS-1 is
-also complete: the exact offline context loads, renders, attributes, caches one
-view, fails independently of science, responds to bounded pointer/keyboard
-camera controls, and has physical exact-package label-glyph acceptance. It is
-still not a complete GIS subsystem:
+The native map is a strong deterministic scientific-product renderer. GIS-0
+and GIS-1 are complete. The GIS-2 backend/protocol/privacy foundation is also
+implemented: private sites persist/reconnect, publish typed current state plus
+explicit unavailable impact, redact default diagnostics, and disappear from a
+new stream after deletion. The console site path remains incomplete:
 
 - only the regional fitted EPSG:4326 profile exists; antimeridian and high-
   latitude extents are typed unsupported states rather than silently wrapped;
 - no general CRS transformation or spatial-index layer;
-- no monitored-site/location privacy contract;
-- no site-impact product.
+- no transient manual/map-click draft or visibly explicit save/edit/delete/
+  persistence controls;
+- no typed site projection, pins, inspector, selection, or accessible/physical
+  site interaction;
+- no available site-impact product or authoritative site science.
 
 `planning/16-gis-mapping-location-awareness-integration-plan.md` now owns that
 lane.
@@ -311,8 +318,9 @@ extract MapCameraState and renderer-independent display transform complete 1b504
 → generate, admit, and decode deterministic local context package  complete 07f92e6
 → render deterministic offline context below science with attribution complete fba6036
 → wire bounded pan/zoom/fit/follow and physical label acceptance complete 01b39d9
-→ add monitored-site/privacy contracts and backend site registry
-→ add site-impact products when source/arrival/shaking products exist
+→ add monitored-site/privacy contracts and backend site registry complete 2355f13
+→ add transient/save site UI, typed pins/inspector/edit/delete/select
+→ add available site-impact products when source/arrival/shaking products exist
 → evaluate one detailed local map package format
 ```
 
@@ -363,6 +371,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
 - Manual location and map selection are first; OS location and geocoding require
   explicit consent and configured providers.
 - Exact user locations are excluded from default diagnostics and telemetry.
+- Exact saved coordinates travel only over the authorized local pipe; they are
+  never stable-hashed, and deletion removes disk state and rotates the live
+  stream/journal before the replacement snapshot.
+- Current site-impact products are explicit value-free unavailability, not a
+  renderer sample or a hidden use of the synthetic demo field.
 - The application remains usable with no basemap or network.
 
 ## 8. Current risks
@@ -381,12 +394,13 @@ Historical playback remains the first UI mode, not the terminal architecture.
 - No event association or source authority exists.
 - The pure camera, manifest, source-admission, decoder, and renderer boundaries
   cannot revise products. The client loader/cache are bounded, exact, local-
-  only, and failure-isolated, but later site/detailed-package work
-  could still create a second authority or duplicate science if it escapes plan
-  16.
+  only, and failure-isolated. The backend site registry is now authoritative;
+  the remaining client/detailed-package work could still create a second
+  authority or duplicate science if it escapes plan 16.
 - GIS-0 rendering code now has stable camera, field, contour, mark, chrome,
-  scene, and label owners; console `main.rs`, `panels.rs`, and `client.rs`
-  remain large review surfaces.
+  scene, and label owners; the new registry/protocol boundary is bounded and
+  tested, while console `main.rs`, `panels.rs`, and `client.rs` remain large
+  review surfaces for the remaining site interaction path.
 - Hosted cross-platform evidence remains absent.
 - H1 has targeted 1440×900 Windows checks for station cards, exact waveform
   markers, and the fitted map camera before/after maximize. The camera retained
@@ -417,29 +431,29 @@ Standing-lane status at this milestone:
   material changed; immutable readers and the differential verifier remain
   green;
 - CI/replay/corpus: all complete-local-gate constituents are green at exact
-  public `01b39d9`, including one uninterrupted `cargo xtask ci` with 1,358
-  tests and 28,107 fuzz-smoke cases; hosted run `32687124980` started zero
+  public `2355f13`, including one uninterrupted `cargo xtask ci` with 1,377
+  tests and 28,107 fuzz-smoke cases; hosted run `32691564900` started zero
   steps in all 12 jobs, and independent evidence remains absent under ADR-0045;
 - security/dependencies: both root and fuzz advisory, ban, license, and source
-  policies pass; no third-party dependency, credential, signing, or network
-  boundary changed. The exact compiled-in loader has no runtime file/network
-  path; the pure decoder/renderer have no I/O or product authority; cancellation,
-  command, label, avoidance, frame, camera-input, and one-entry cache bounds are
-  explicit;
-- publication/privacy: public PRs #74–#78 add code, tests, regenerated project-
-  authored render fixtures, and their exact manifests but no second payload or
-  new publication exception. The earlier exact context paths remain the only
-  deliberate cartographic exception. Upstream GeoJSON/terms, provider payload,
-  waveform value, private object name/path, credential, user location, and
-  signing material remain absent. The four raw Stage-1 files remain outside Git.
+  policies pass. The already locked `tempfile` crate became a direct backend
+  dependency; no new crate/version/license, credential, signing, provider, or
+  network boundary entered. Registry/message/site/file bounds, optimistic
+  revision refusal, atomic-write failure, local-pipe identity, diagnostics
+  omission, and deletion stream rotation are explicit and green;
+- publication/privacy: public PR #79 adds code, project-authored v2 schemas/
+  vectors, and recognizable synthetic private-site fixtures, but no real user
+  location, provider payload, waveform value, external dataset, credential,
+  signing material, or publication exception. Exact registry paths and private
+  site fields are excluded from default diagnostics. The four raw Stage-1 files
+  remain outside Git.
 
-Exact next bounded action after this external-review pause: define GIS-2
-monitored-site and location-privacy contracts, then add a bounded backend site
-registry and language-neutral commands. Preserve transient inspection versus
-explicit save; test persistence, edit/delete, reconnect, uncertainty/source,
-and default diagnostic redaction. Keep site impact explicitly unavailable until
-authoritative source/arrival/shaking products exist. Do not add a new CRS,
-network source, tile cache, geocoder, OS-location permission, or scientific
+Exact next bounded action: implement the client half of GIS-2 over the completed
+backend: typed site/unavailable-impact projection, client-local transient
+manual/map-click draft, visibly explicit save/persistence choice, deterministic
+pins/inspector/edit/delete/select, and reconnect/stale-revision/accessibility/
+privacy tests. Keep available site impact absent until authoritative source/
+arrival/shaking products and uncertainty propagation exist. Do not add a new
+CRS, network source, tile cache, geocoder, OS-location permission, or scientific
 authority in that package.
 
 After that bounded action:

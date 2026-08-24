@@ -1,6 +1,6 @@
 # Scientific Backend, Historical UI, GIS, Live Detection, and Alert Integration Plan
 
-_Last reviewed: 2026-08-22._
+_Last reviewed: 2026-08-24._
 
 ## 1. Purpose and authority
 
@@ -59,9 +59,15 @@ The merged scientific tree also contains:
   typed unsupported states, accessible camera status, and separate field,
   contour, mark, and map-chrome rendering modules with unchanged no-basemap
   golden output;
-- the first GIS-1 boundary: pure, versioned, fail-closed admission of one
-  allowlisted local source/style/package profile with explicit rights,
-  provenance, CRS/bounds, resource ceilings, and exact package-byte identity.
+- the complete bounded GIS-1 path: pure, versioned, fail-closed admission of one
+  allowlisted local source/style/package profile; a cancellable client loader,
+  bounded decoder/renderer, one-entry projected cache, persistent attribution,
+  deterministic labels, and bounded camera interaction;
+- the GIS-2 backend/protocol/privacy foundation: strict v1/current v2 local
+  protocol readers, a bounded private monitored-site registry, explicit
+  persistence, create/replace/delete/select commands, site-state and value-free
+  unavailable-impact products, aggregate diagnostics, and deletion stream
+  rotation.
 
 Remaining integration gaps:
 
@@ -69,10 +75,11 @@ Remaining integration gaps:
   but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
-- the map now has one exact admitted Natural Earth-derived package and a strict
-  bounded decoder, but still has no client loader/rendered context, persistent
-  attribution display, general CRS/spatial-index layer, monitored-site registry,
-  or site-impact product.
+- the map still has no general CRS/spatial-index layer;
+- the console has no transient/save monitored-site interaction, typed site
+  projection, pins, inspector, or edit/delete/select controls;
+- no available site-impact product exists because authoritative source/arrival/
+  shaking inputs and uncertainty propagation remain absent.
 
 ## 3. Target runtime
 
@@ -358,11 +365,17 @@ The renderer creates none of these values.
 
 ### GIS-2 — monitored sites
 
-- bounded backend registry and protocol commands;
-- manual/map-click input;
-- site state and privacy-safe diagnostics;
-- unavailable/available site-impact products;
-- reconnect, persistence, edit, and deletion tests.
+- complete at public `2355f13` (merged by PR #79 as main `e654c63`):
+  canonical local protocol v2 with retained strict v1 readers, bounded backend
+  registry and create/replace/delete/select commands, explicit session/local-
+  file persistence, site-state and value-free site-impact-unavailable products,
+  aggregate-only diagnostics, and reconnect/restart/stale-edit/deletion stream-
+  rotation tests;
+- remaining: client-local transient manual/map-click draft and explicit save,
+  typed site projection, pins/inspector/edit/delete/select UI, accessibility and
+  physical acceptance;
+- available site impact remains deferred until authoritative source/arrival/
+  shaking products and uncertainty propagation exist.
 
 ### GIS-3 — detailed package spike
 
