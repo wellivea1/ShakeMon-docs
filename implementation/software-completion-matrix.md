@@ -1250,8 +1250,15 @@ changing a completion-row state or opening a scientific outcome**:
   design. No evaluator, value, or plot was opened. Public PR #93 corrects that
   harness split, advances the unreleased interfaces to version 2, and passes the
   same 1,400-test/28,107-fuzz/164-Python gates plus a two-interval one-nanosecond
-  phase regression. A replacement binding is frozen before retry; criteria,
-  corpus, thresholds, review slices, and claim limits remain unchanged.
+  phase regression. Its replacement binding merges before a second attempt;
+  that attempt also fails closed with zero artifacts because timing changes
+  between frames within an interval. No evaluator, value, plot, or partial
+  output was opened. Public PR #94 records exact timing on each channel frame,
+  selects the causal reference only at exact production timestamps, advances
+  the unreleased interfaces to version 3, and passes the same 1,400-test/
+  28,107-fuzz gates plus 166 Python tests. A new replacement binding is frozen
+  before a third attempt; criteria, corpus, packages, thresholds, review slices,
+  and claim limits remain unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1262,7 +1269,9 @@ its paired JSON registrations plus
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`.
 
 ## Current conclusion
 
@@ -1290,17 +1299,20 @@ evidence with zero result files. The post-binding third batch is retained as an
 invalid absent-output-parent attempt with zero result files; the unchanged
 PR-#91 binding then passes a persistent-directory four-run batch and evaluator.
 Stage 2 is authorized and publicly implemented. Its first bound exporter
-attempt is retained as an invalid zero-artifact harness result; the version-2
-interval-phase correction is synthetically validated and replacement-bound, but
-Stage 2 remains unevaluated.
+attempt is retained as an invalid zero-artifact harness result. The
+replacement-bound version-2 attempt is also retained as an invalid zero-
+artifact result after interval-scoped timing proved too coarse. The version-3
+frame-timing correction is synthetically validated and publicly merged, but its
+replacement internal binding must merge before a third attempt; Stage 2 remains
+unevaluated.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's replacement interval-phase binding;
-2. run the now-authorized version-2 exact-bound Stage-2 comparison in a new
-   private output parent and complete DSP Gate A honestly, including every
-   physical review class;
+1. merge EXP-0008's replacement frame-timing binding;
+2. run the now-authorized version-3 exact-bound Stage-2 comparison in an
+   entirely new third private output parent and complete DSP Gate A honestly,
+   including every physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

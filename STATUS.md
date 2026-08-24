@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         c9ce5e1d6d69436468f20976579728e12bd01355
-Public milestone:    735f8058c2f4ad30fb672b60f73a437108f46aab (PR #93)
-Predecessor Stage 2: 3036e83476f01637dcdbc8ceea69052834de5088 (PR #92)
+Public main:         ad26a229dd254103cb150740b3a0272da7fb5de6
+Public milestone:    af408276a2366da9162de485892161e7eaa7aa4a (PR #94)
+Predecessor Stage 2: c9ce5e1d6d69436468f20976579728e12bd01355 (PR #93)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `6580977b9e4ae2b3b9bc29d800fcd8c172b11f62` completed one
+The exact final public tree `ada719ef1ebf0f479c48533278dc0aa37a0a87c8` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -57,8 +57,9 @@ Runner PR/main runs `32747315964` and `32747366746` after the multi-interval
 correction did the same.
 Phase-observation-correction PR/main runs `32750055826` and `32750107957` also
 started zero steps in all 12 jobs.
-Stage-2 implementation and interval-phase-correction PR runs `32763824756` and
-`32768176467` likewise started zero steps in all 12 jobs.
+Stage-2 implementation, interval-phase correction, and frame-timing correction
+PR runs `32763824756`, `32768176467`, and `32771148089` likewise started zero
+steps in all 12 jobs. Frame-timing main run `32771200446` did the same.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -67,13 +68,13 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     failed Stage-2 export retained; v2 correction/rebind ready
-Engineering gate:      Stage 1 and corrected synthetic Stage-2 harness gates pass
+Bounded milestone:     two failed Stage-2 exports retained; v3 correction/rebind ready
+Engineering gate:      Stage 1 and frame-scoped synthetic Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree merged through PR #91, ADR-0046,
+Canonical evidence includes the exact current public tree, ADR-0046,
 `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
@@ -93,9 +94,12 @@ and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.
 and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`,
 plus the frozen Stage-2 criteria and pre-execution binding in
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-{criteria,execution-binding}.json`,
-the invalid static-phase attempt in
+the invalid static- and interval-phase attempts in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`,
-and its replacement interval-phase binding.
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`,
+and their additive interval-phase and frame-timing bindings.
+The frame-timing binding SHA-256 is
+`c4abaf08edc38e6a86d4f0b5a76fe299c8b01f5a794915688cd83ae8ad9c7156`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -513,7 +517,10 @@ A1 descriptor registry                         complete at 5f51e805
 → A20 third four-command batch                 invalid output parent; zero result files
 → A21 persistent output-parent retry           pass; four bounded atomic results
 → A22 four-result Stage-1 evaluator            pass; Stage 2 authorized
-→ A23 frozen Stage-2 implementation/binding    next; values remain unopened
+→ A23 v1 static-phase attempt                  invalid; zero artifacts
+→ A24 v2 interval-phase correction/binding     merged before second invocation
+→ A25 v2 interval-phase attempt                invalid; zero artifacts
+→ A26 v3 frame-timing correction               public gate pass; merge binding next
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -625,9 +632,13 @@ Historical playback remains the first UI mode, not the terminal architecture.
 - EXP-0008 is that separate registered replacement. Its three early event days
   were selected by a catalog-only chronological rule, and all 33 exact objects
   now pass availability, acquisition, offline rehash, and structural admission.
-  Raw continuity totals do not establish candidate-valid exposure or morphology.
-  Stage-1 output, numerical behavior, and scientific suitability remain
-  unobserved; partial run output may not be inspected.
+  Stage 1 passes its exact paired floor and invariants and authorizes Stage 2.
+  Two bound Stage-2 exporter attempts failed closed before emitting artifacts:
+  the first treated phase as stream-static and the second treated it as
+  interval-static. The version-3 frame-timing correction is locally gated and
+  publicly merged, but must be internally rebound before a third attempt.
+  Stage-2 numerical behavior and scientific suitability remain unobserved;
+  partial output may not be inspected.
 - Archive packetization cannot establish live provider timing.
 - Product, station, and waveform views now label unselected station
   observations explicitly; the same scope must survive later association and
@@ -806,20 +817,27 @@ The persistent-directory successor passes all four runs and the evaluator.
 GSC retains 75,950 candidate-valid samples, PASC retains 39,650, both exact
 stations meet the frozen floor, and every registered Stage-1 equality passes.
 The first bound Stage-2 exporter invocation failed closed because it compared
-interval-specific output-grid phase as part of a stream-static design. It
-emitted no production artifact, left its new output parent empty, never invoked
-the offline evaluator, and exposed no Stage-2 value or plot. Public PR #93 keeps
-the scientific correction/resampling design stream-static while binding timing
-per stream and interval. Corrected merged commit `c9ce5e1`, tree `6580977`, the
-1,400-test aggregate gate, 22/22 release example tests, and 164 Python tests pass
-locally. Criteria, corpus, thresholds, shifts, review slices, and claim limits
-are unchanged.
+interval-specific output-grid phase as part of a stream-static design. Public
+PR #93 moved timing to a per-stream/per-interval basis, but the second bound
+invocation then failed closed because the basis changed between frames in one
+interval. Both attempts emitted no production artifact, left distinct new
+output parents empty, never invoked the offline evaluator, and exposed no
+Stage-2 value or plot.
 
-Exact next bounded action: publish and merge the replacement interval-phase
-execution binding, create an entirely new private no-clobber output parent, and
-retry the exact version-2 exporter/evaluator once. Inspect only atomically
-complete aggregate/plot artifacts and report numerical metrics and every
-required physical review class honestly.
+Public PR #94 retains the scientific correction/resampling design as
+stream-static while recording exact timing on every channel frame. The offline
+reference is processed causally at 100 Hz and selected only at exact production
+timestamps, without interpolation or fitted shift. Corrected merged commit
+`ad26a22`, tree `ada719ef1ebf0f479c48533278dc0aa37a0a87c8`, the 1,400-test
+aggregate gate, 22/22 debug and release example tests, and 166 Python tests pass
+locally. Criteria, corpus, packages, thresholds, shifts, review slices, and
+claim limits are unchanged.
+
+Exact next bounded action: publish and merge the replacement frame-timing
+execution binding, create an entirely new third private no-clobber output
+parent, and retry the exact version-3 exporter/evaluator once. Inspect only
+atomically complete aggregate/plot artifacts and report numerical metrics and
+every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
 unchanged frozen comparison. Any future detailed-context

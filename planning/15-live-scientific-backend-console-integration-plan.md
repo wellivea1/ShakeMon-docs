@@ -75,9 +75,12 @@ Remaining integration gaps:
 - the EXP-0008 persistent Stage-1 batch and evaluator pass every engineering
   invariant and the paired exposure floor, so Stage 2 is authorized. Its first
   exporter attempt emitted no artifact after a static/interval timing-basis
-  harness refusal; the version-2 correction passes locally and requires a
-  replacement merged binding before retry. The offline comparison and physical
-  review remain unevaluated and C1 is insufficient evidence;
+  harness refusal. The version-2 interval binding was merged before a fresh
+  attempt, which also emitted no artifact because timing changes between frames
+  in one interval. The publicly merged version-3 correction binds timing per
+  channel frame and requires a replacement merged internal binding before a
+  third attempt. The offline comparison and physical review remain unevaluated
+  and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
