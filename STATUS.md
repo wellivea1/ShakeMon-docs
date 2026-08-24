@@ -65,9 +65,9 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 three invalid batches retained; persistent output retry next
-Engineering gate:      PR #91 complete local gates pass; output-parent failure typed
-Scientific gate C1:    insufficient evidence — fresh paired floor unobserved; Stage 2 prohibited
+Bounded milestone:     EXP-0008 Stage 1 passes; frozen evaluator authorizes Stage 2
+Engineering gate:      all Stage-1 invariants and paired 30,000-sample floor pass
+Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
@@ -87,7 +87,8 @@ runner/correction command bindings, and
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` plus
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -417,6 +418,22 @@ all 33 receipt placements and sizes remained present. Machine-report SHA-256 is
 This is invalid orchestration evidence, not a runner, corpus, or scientific
 result. The frozen binding remains unchanged.
 
+After that report merged, a new persistent no-clobber directory was created
+with `New-Item -Path ... -ErrorAction Stop` and verified empty from a separate
+command invocation. All four unchanged commands then exited zero in frozen
+order and emitted bounded atomic results; none was opened before all four file
+bounds succeeded. GSC retains 75,950 candidate-valid samples and PASC 39,650,
+both above the unchanged 30,000-sample floor.
+
+The four-result evaluator passes every isolated/combined station-summary,
+replay-group, scientific-output, combined-order schedule, and combined-order
+decision equality. Evaluation SHA-256 is
+`406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb`;
+machine-report SHA-256 is
+`028d7362e86567c3ad72c667448309380c3f934ce0058871724ee7e3253475f3`.
+Only the evaluator authorizes Stage 2. Stage 2 and required physical review
+remain unrun, so C1 remains `insufficient evidence`.
+
 ### 3.5 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
@@ -487,7 +504,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A18 second four-command batch                invalid harness; zero result files
 → A19 phase-observation correction/rebind      frozen; merge before fresh batch
 → A20 third four-command batch                 invalid output parent; zero result files
-→ A21 persistent output-parent retry           next; no partial-output inspection
+→ A21 persistent output-parent retry           pass; four bounded atomic results
+→ A22 four-result Stage-1 evaluator            pass; Stage 2 authorized
+→ A23 frozen Stage-2 implementation/binding    next; values remain unopened
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -776,15 +795,20 @@ commands but emitted zero results because unsupported PowerShell
 remain retained, with no private path, provider body, sample, raw result, or
 scientific outcome in Git.
 
-Exact next bounded action: publish and merge the output-parent invalid-attempt
-record. Then create and cross-invocation-verify a completely fresh no-clobber
-directory in persistent private corpus storage with `New-Item -Path ...
--ErrorAction Stop`, run the unchanged four-command Stage-1 batch without
-inspecting partial output, and invoke the bound evaluator only after all four
-commands and file bounds succeed.
+The persistent-directory successor passes all four runs and the evaluator.
+GSC retains 75,950 candidate-valid samples, PASC retains 39,650, both exact
+stations meet the frozen floor, and every registered Stage-1 equality passes.
+Stage 2 is authorized but has not run; no response/reference value or physical
+review outcome has been opened.
+
+Exact next bounded action: publish and merge the Stage-1 authorization report.
+Then implement, synthetically validate, publish, and exact-commit/package/command
+bind the frozen EXP-0002/EXP-0008 Stage-2 offline comparison before opening any
+private Stage-2 value. Run it only under the unchanged reference convention and
+report numerical metrics and every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
-reopen EXP-0005/EXP-0007. Stage 2 remains prohibited unless both stations meet
-the frozen floor and every Stage-1 invariant passes. Any future detailed-context
+reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
+unchanged frozen comparison. Any future detailed-context
 attempt still requires a new need/candidate lineage and ADR; do not reopen
 EXP-0006 or revive either killed stack.
 

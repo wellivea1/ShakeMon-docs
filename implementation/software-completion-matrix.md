@@ -1227,7 +1227,16 @@ changing a completion-row state or opening a scientific outcome**:
   `21f78e86eb025e2f0d6e7b32917ec66dc34ca825f741f3fcb327c99290f8d352`
   and a controlled value-free reproduction retain the typed orchestration
   failure. Public code, configuration, commands, science, and binding remain
-  unchanged. Fresh valid Stage 1 and Stage 2 remain unrun and C1 unchanged.
+  unchanged; and
+- the persistent-directory successor executes all four commands in frozen order
+  and emits bounded atomic results. GSC retains 75,950 candidate-valid samples;
+  PASC retains 39,650. Evaluation SHA-256
+  `406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb`
+  proves both exact stations meet the 30,000-sample floor and every registered
+  isolated/combined/order invariant passes. Machine-report SHA-256
+  `028d7362e86567c3ad72c667448309380c3f934ce0058871724ee7e3253475f3`
+  records Stage-1 pass and Stage-2 authorization. Stage 2 and physical review
+  remain unrun, so C1 remains insufficient evidence.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1237,7 +1246,8 @@ its paired JSON registrations plus
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` and
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`.
 
 ## Current conclusion
 
@@ -1263,15 +1273,15 @@ EXP-0008 is receipt-bound after exact availability/acquisition. Its first bound
 Stage-1 batch and the post-PR-#90 second batch are retained as invalid harness
 evidence with zero result files. The post-binding third batch is retained as an
 invalid absent-output-parent attempt with zero result files; the unchanged
-PR-#91 binding is ready for a persistent-directory fresh batch.
+PR-#91 binding then passes a persistent-directory four-run batch and evaluator.
+Stage 2 is authorized but remains unimplemented and unrun.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's output-parent invalid-attempt record;
-2. run a fresh four-command Stage-1 batch without inspecting partial
-   output and, only when authorized, the frozen Stage 2
-   comparison and complete DSP Gate A honestly;
+1. merge EXP-0008's Stage-1 authorization record;
+2. implement, exact-bind, and run the now-authorized frozen Stage-2 comparison
+   and complete DSP Gate A honestly, including every physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

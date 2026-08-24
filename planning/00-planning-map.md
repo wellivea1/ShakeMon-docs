@@ -153,7 +153,10 @@ Current application gaps include:
   additive exact rebind is frozen. A third batch invoked all four commands but
   emitted zero results because its PowerShell setup used unsupported
   `New-Item -LiteralPath`, leaving the atomic output parent absent. That
-  orchestration failure is retained before a persistent-directory retry;
+  orchestration failure is retained. The persistent-directory retry then passes
+  all four runs and the frozen evaluator: GSC retains 75,950 candidate-valid
+  samples, PASC 39,650, all registered equalities pass, and Stage 2 is
+  authorized but remains unimplemented and unrun;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -179,8 +182,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → observed-phase/static-registration correction gated/merged and additively rebound
 → third value-free four-command batch invalid; output parent absent; zero results
 → output-parent orchestration failure retained; persistent directory required
-→ fresh value-free Stage 1 on the unchanged frozen EXP-0008 configuration
-→ C1 per-stream DSP comparison only when the frozen paired exposure gate authorizes it
+→ fresh value-free Stage 1 passes; both floors and all registered invariants pass
+→ frozen evaluator authorizes Stage 2; implementation/binding required before values
+→ C1 per-stream DSP comparison and physical review under the frozen convention
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location
 → arrival/shaking/intensity/decision products
