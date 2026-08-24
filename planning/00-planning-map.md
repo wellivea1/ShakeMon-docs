@@ -167,8 +167,12 @@ Current application gaps include:
   Its replacement binding merged before the third exporter completed with one
   sealed private artifact, but the evaluator failed before an aggregate result
   because Rust emitted a tuple hash where Python required canonical hexadecimal.
-  PR #95 corrects and recursively tests that cross-language boundary; a new
-  binding must merge before a fourth attempt. Stage 2 remains unevaluated;
+  PR #95 corrects and recursively tests that boundary. Its replacement-bound
+  exporter emitted another sealed artifact, but the evaluator failed before an
+  aggregate because Rust integer `UtcTimestamp` serialization disagreed with
+  hand-authored Python text fixtures. PR #96 binds production timestamps as
+  exact Unix nanoseconds; a new binding must merge before a fifth attempt.
+  Stage 2 remains unevaluated;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -202,7 +206,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → frame-scoped timing basis correction gated and merged through PR #94
 → third exporter succeeds; evaluator fails closed; sealed export, no values opened
 → hexadecimal hash contract correction gated and merged through PR #95
-→ merge the replacement binding before a fourth private Stage-2 export
+→ fourth exporter succeeds; evaluator fails closed; sealed export, no values opened
+→ Unix-nanosecond timestamp contract gated and merged through PR #96
+→ merge the replacement binding before a fifth private Stage-2 export
 → C1 per-stream DSP comparison and physical review under the frozen convention
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

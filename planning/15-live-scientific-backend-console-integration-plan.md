@@ -80,10 +80,12 @@ Remaining integration gaps:
   in one interval. The publicly merged version-3 correction binds timing per
   channel frame. Its replacement-bound exporter emitted one sealed private
   artifact, but the evaluator failed before an aggregate result because the
-  Rust/Python hash representation disagreed. The publicly merged version-4
-  correction recursively enforces canonical hexadecimal and requires a new
-  merged internal binding before a fourth attempt. The offline comparison and
-  physical review remain unevaluated and C1 is insufficient evidence;
+  Rust/Python hash representation disagreed. The replacement-bound version-4
+  exporter emitted another sealed artifact, but its evaluator failed before an
+  aggregate because production timestamp representation disagreed. The
+  publicly merged version-5 correction binds exact integer Unix nanoseconds and
+  requires a new internal binding before a fifth attempt. The offline comparison
+  and physical review remain unevaluated and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/

@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         238ace502098341350689f6ca94ee30e351003fb
-Public milestone:    d1c79ca7dd7b409b4d6d4bd4726b685894689271 (PR #95)
-Predecessor Stage 2: ad26a229dd254103cb150740b3a0272da7fb5de6 (PR #94)
+Public main:         3eae31fe82bb34e303b162b1ebfce21922f59d09
+Public milestone:    37e47a55c05aaad8cce649c629e8620670f921b7 (PR #96)
+Predecessor Stage 2: 238ace502098341350689f6ca94ee30e351003fb (PR #95)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `a25ef2bf8de5850fc9375300068b0e5d81aeb08a` completed one
+The exact final public tree `36c5ca997cbda07d4802064312fb01f14fcad7c3` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -62,6 +62,8 @@ PR runs `32763824756`, `32768176467`, and `32771148089` likewise started zero
 steps in all 12 jobs. Frame-timing main run `32771200446` did the same.
 Hash-contract PR/main runs `32775571518` and `32775620583` also started zero
 steps in all 12 jobs.
+Unix-nanosecond-contract PR/main runs `32778071706` and `32778125278` did the
+same.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -70,8 +72,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     three invalid Stage-2 attempts retained; v4 correction/rebind ready
-Engineering gate:      Stage 1 and cross-language Stage-2 harness gates pass
+Bounded milestone:     four invalid Stage-2 attempts retained; v5 correction/rebind ready
+Engineering gate:      Stage 1 and complete serialized Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -101,10 +103,11 @@ the invalid static- and interval-phase attempts in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`,
 the invalid hash-contract attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`,
-and their additive interval-phase, frame-timing, and hexadecimal-contract
-bindings.
-The hexadecimal-contract binding SHA-256 is
-`cb3534484237397ac74a12dd4099202e7e058ed128a7dc8b595cc81ae7d85cf1`.
+the invalid timestamp-contract attempt in
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`,
+and their additive interval-phase, frame-timing, hexadecimal-contract, and
+Unix-nanosecond bindings. The Unix-nanosecond binding SHA-256 is
+`e410a57f2f4e9eade56736c06a9144186c1b9f94f6ba9d7a86ce25fedef53680`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -527,7 +530,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A25 v2 interval-phase attempt                invalid; zero artifacts
 → A26 v3 frame-timing correction/binding       merged before third invocation
 → A27 v3 export/evaluation                     invalid contract; sealed export only
-→ A28 v4 hexadecimal contract                  public gate pass; merge binding next
+→ A28 v4 hexadecimal correction/binding        merged before fourth invocation
+→ A29 v4 export/evaluation                     invalid timestamp contract; sealed export
+→ A30 v5 Unix-nanosecond contract              public gate pass; merge binding next
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -645,8 +650,10 @@ Historical playback remains the first UI mode, not the terminal architecture.
   interval-static. The replacement-bound version-3 exporter then emitted one
   sealed artifact, but its evaluator failed before an aggregate result because
   Rust and Python disagreed on serialized hash shape. The version-4 hexadecimal
-  contract is locally gated and publicly merged, but must be internally rebound
-  before a fourth attempt.
+  correction was rebound before another sealed export, whose evaluator failed
+  before an aggregate because Rust integer timestamps met hand-authored Python
+  text fixtures. The version-5 Unix-nanosecond contract is locally gated and
+  publicly merged, but must be internally rebound before a fifth attempt.
   Stage-2 numerical behavior and scientific suitability remain unobserved;
   partial output may not be inspected.
 - Archive packetization cannot establish live provider timing.
@@ -859,9 +866,27 @@ aggregate gate, 22/22 debug and release example tests, and 167 Python tests pass
 locally. The sealed v3 artifact remains private and cannot be reinterpreted or
 reused. All scientific and claim boundaries remain unchanged.
 
-Exact next bounded action: publish and merge the replacement hexadecimal-
-contract binding, create an entirely new fourth private no-clobber output
-parent, and retry the exact version-4 exporter/evaluator once. Inspect only
+The hexadecimal-contract binding merged internally before a fourth distinct
+parent was used. Its exporter completed once and wrote one sealed 149,621,325-
+byte artifact, SHA-256
+`ca742496d73fcf4d4bb1ba39fb035794a6cccb0901303a8b24f1540a7a8e8d6e`,
+without opening values. The evaluator then failed closed with `channel output
+start must be a nonempty string`, emitted no aggregate or diagnostic directory,
+and exposed no value or plot. Rust `UtcTimestamp` is exact integer Unix
+nanoseconds; the Python production fixture had substituted UTC text.
+
+Public PR #96 binds every production `*_utc` field to bounded integer Unix
+nanoseconds or explicit null while keeping catalog origin text separate. The
+real Rust export and Python rejection tests enforce the boundary. Version-5
+merged commit `3eae31f`, tree `36c5ca997cbda07d4802064312fb01f14fcad7c3`,
+the 1,400-test aggregate gate, 22/22 debug and release example tests, and 168
+Python tests pass locally. Both earlier sealed artifacts remain private and
+cannot be reinterpreted or reused. All scientific and claim boundaries remain
+unchanged.
+
+Exact next bounded action: publish and merge the replacement Unix-nanosecond
+binding, create an entirely new fifth private no-clobber output parent, and
+retry the exact version-5 exporter/evaluator once. Inspect only
 atomically complete aggregate/plot artifacts and report numerical metrics and
 every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or

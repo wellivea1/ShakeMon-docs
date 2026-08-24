@@ -647,13 +647,40 @@ boundaries remain unchanged. The path-free hexadecimal-contract binding is
 `EXP-0008-early-epoch-event-rich-gate-a-stage-2-hex-contract-binding.json`,
 SHA-256 `cb3534484237397ac74a12dd4099202e7e058ed128a7dc8b595cc81ae7d85cf1`.
 
+That binding merged internally as `6e26362` before a distinct fourth output
+parent was used. The version-4 exporter completed once and atomically emitted
+one sealed 149,621,325-byte private artifact, SHA-256
+`ca742496d73fcf4d4bb1ba39fb035794a6cccb0901303a8b24f1540a7a8e8d6e`.
+Only its existence, size, and hash were inspected. The exact evaluator then
+failed closed with `channel output start must be a nonempty string`, emitted no
+aggregate or diagnostic directory, and exposed no value, plot, or partial
+output. The invalid attempt is retained in
+`2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`. It is
+a cross-language harness result, not a scientific pass or fail.
+
+Code inspection showed that Rust `UtcTimestamp` intentionally serializes exact
+Unix-epoch nanoseconds as an integer, while Python production fixtures had
+substituted RFC 3339 text. Public PR #96 binds every Stage-2 production
+`*_utc` field as a bounded integer Unix-nanosecond value or explicit null and
+keeps registered catalog origin text separate. The real Rust synthetic export
+recursively checks the complete timestamp contract, and Python rejects the
+former text production shape. Unreleased production/evaluation schemas and
+identities advance to version 5. Implementation `37e47a5`, merged public main
+`3eae31f`, exact tree `36c5ca997cbda07d4802064312fb01f14fcad7c3`, the complete
+local 1,400-test gate, 22/22 debug and release example tests, and 168 Python
+tests pass. The frozen corpus, packages, timestamp values, criteria, processing,
+review, and claim boundaries remain unchanged. The path-free Unix-nanosecond
+binding is
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-unix-nanos-binding.json`,
+SHA-256 `e410a57f2f4e9eade56736c06a9144186c1b9f94f6ba9d7a86ce25fedef53680`.
+
 ## Decision
 
 Retain the successful Stage-1 authorization, both invalid zero-artifact
-exporter attempts, and the third invalid sealed-export/no-aggregate attempt.
-Do not reinterpret or reuse the version-3 artifact. Merge the replacement
-hexadecimal-contract binding before retrying in an entirely new fourth output
-parent. Then run the exact version-4 exporter and offline evaluator without
-changing packages, shifts, edge rule, thresholds, review slices, or claim
-limits. A Stage-2 numerical pass still cannot establish C1 unless every
-required physical review class is present and reported.
+exporter attempts, and both invalid sealed-export/no-aggregate attempts. Do not
+reinterpret or reuse either sealed artifact. Merge the replacement Unix-
+nanosecond binding before retrying in an entirely new fifth output parent. Then
+run the exact version-5 exporter and offline evaluator without changing
+packages, shifts, edge rule, thresholds, review slices, or claim limits. A
+Stage-2 numerical pass still cannot establish C1 unless every required physical
+review class is present and reported.
