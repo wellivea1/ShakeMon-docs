@@ -622,11 +622,38 @@ The path-free frame-timing execution binding is
 `EXP-0008-early-epoch-event-rich-gate-a-stage-2-frame-timing-binding.json`,
 SHA-256 `c4abaf08edc38e6a86d4f0b5a76fe299c8b01f5a794915688cd83ae8ad9c7156`.
 
+That binding merged internally as `a690d1a` before a distinct third output
+parent was used. The version-3 exporter completed once and atomically emitted
+one sealed 149,659,640-byte private artifact, SHA-256
+`0307ccacb45daf8844d8067b501694816d5e379e2d6a97a7d89bdc4772d89618`.
+Only its existence, size, and hash were inspected. The exact offline evaluator
+then failed closed with `resampling FIR hash must be a nonempty string`, emitted
+no aggregate result or diagnostic directory, and exposed no value, plot, or
+partial output. The invalid attempt is retained in
+`2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`. It is a
+cross-language harness result, not a scientific pass or fail.
+
+Code inspection showed that Rust's generic `ContentHash` tuple serialization
+emitted 32 JSON bytes while Python required canonical hexadecimal. Public PR
+#95 serializes every nested Stage-2 `*_sha256` identity as 64 lower-case
+hexadecimal characters or explicit null. The real Rust synthetic exporter now
+recursively checks the complete serialized contract, and Python rejects the
+former tuple shape. Unreleased production/evaluation schemas and identities
+advance to version 4. Implementation `d1c79ca`, merged public main `238ace5`,
+exact tree `a25ef2bf8de5850fc9375300068b0e5d81aeb08a`, the complete local
+1,400-test gate, 22/22 debug and release example tests, and 167 Python tests
+pass. The frozen corpus, packages, criteria, processing, review, and claim
+boundaries remain unchanged. The path-free hexadecimal-contract binding is
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-hex-contract-binding.json`,
+SHA-256 `cb3534484237397ac74a12dd4099202e7e058ed128a7dc8b595cc81ae7d85cf1`.
+
 ## Decision
 
-Retain the successful Stage-1 authorization and both invalid zero-artifact
-Stage-2 attempts. Merge the replacement frame-timing binding before retrying in
-an entirely new third output parent. Then run the exact version-3 exporter and
-offline evaluator without changing packages, shifts, edge rule, thresholds,
-review slices, or claim limits. A Stage-2 numerical pass still cannot establish
-C1 unless every required physical review class is present and reported.
+Retain the successful Stage-1 authorization, both invalid zero-artifact
+exporter attempts, and the third invalid sealed-export/no-aggregate attempt.
+Do not reinterpret or reuse the version-3 artifact. Merge the replacement
+hexadecimal-contract binding before retrying in an entirely new fourth output
+parent. Then run the exact version-4 exporter and offline evaluator without
+changing packages, shifts, edge rule, thresholds, review slices, or claim
+limits. A Stage-2 numerical pass still cannot establish C1 unless every
+required physical review class is present and reported.

@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         ad26a229dd254103cb150740b3a0272da7fb5de6
-Public milestone:    af408276a2366da9162de485892161e7eaa7aa4a (PR #94)
-Predecessor Stage 2: c9ce5e1d6d69436468f20976579728e12bd01355 (PR #93)
+Public main:         238ace502098341350689f6ca94ee30e351003fb
+Public milestone:    d1c79ca7dd7b409b4d6d4bd4726b685894689271 (PR #95)
+Predecessor Stage 2: ad26a229dd254103cb150740b3a0272da7fb5de6 (PR #94)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `ada719ef1ebf0f479c48533278dc0aa37a0a87c8` completed one
+The exact final public tree `a25ef2bf8de5850fc9375300068b0e5d81aeb08a` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -60,6 +60,8 @@ started zero steps in all 12 jobs.
 Stage-2 implementation, interval-phase correction, and frame-timing correction
 PR runs `32763824756`, `32768176467`, and `32771148089` likewise started zero
 steps in all 12 jobs. Frame-timing main run `32771200446` did the same.
+Hash-contract PR/main runs `32775571518` and `32775620583` also started zero
+steps in all 12 jobs.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -68,8 +70,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     two failed Stage-2 exports retained; v3 correction/rebind ready
-Engineering gate:      Stage 1 and frame-scoped synthetic Stage-2 harness gates pass
+Bounded milestone:     three invalid Stage-2 attempts retained; v4 correction/rebind ready
+Engineering gate:      Stage 1 and cross-language Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -97,9 +99,12 @@ plus the frozen Stage-2 criteria and pre-execution binding in
 the invalid static- and interval-phase attempts in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`,
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`,
-and their additive interval-phase and frame-timing bindings.
-The frame-timing binding SHA-256 is
-`c4abaf08edc38e6a86d4f0b5a76fe299c8b01f5a794915688cd83ae8ad9c7156`.
+the invalid hash-contract attempt in
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`,
+and their additive interval-phase, frame-timing, and hexadecimal-contract
+bindings.
+The hexadecimal-contract binding SHA-256 is
+`cb3534484237397ac74a12dd4099202e7e058ed128a7dc8b595cc81ae7d85cf1`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -520,7 +525,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A23 v1 static-phase attempt                  invalid; zero artifacts
 → A24 v2 interval-phase correction/binding     merged before second invocation
 → A25 v2 interval-phase attempt                invalid; zero artifacts
-→ A26 v3 frame-timing correction               public gate pass; merge binding next
+→ A26 v3 frame-timing correction/binding       merged before third invocation
+→ A27 v3 export/evaluation                     invalid contract; sealed export only
+→ A28 v4 hexadecimal contract                  public gate pass; merge binding next
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -635,8 +642,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
   Stage 1 passes its exact paired floor and invariants and authorizes Stage 2.
   Two bound Stage-2 exporter attempts failed closed before emitting artifacts:
   the first treated phase as stream-static and the second treated it as
-  interval-static. The version-3 frame-timing correction is locally gated and
-  publicly merged, but must be internally rebound before a third attempt.
+  interval-static. The replacement-bound version-3 exporter then emitted one
+  sealed artifact, but its evaluator failed before an aggregate result because
+  Rust and Python disagreed on serialized hash shape. The version-4 hexadecimal
+  contract is locally gated and publicly merged, but must be internally rebound
+  before a fourth attempt.
   Stage-2 numerical behavior and scientific suitability remain unobserved;
   partial output may not be inspected.
 - Archive packetization cannot establish live provider timing.
@@ -833,9 +843,25 @@ aggregate gate, 22/22 debug and release example tests, and 166 Python tests pass
 locally. Criteria, corpus, packages, thresholds, shifts, review slices, and
 claim limits are unchanged.
 
-Exact next bounded action: publish and merge the replacement frame-timing
-execution binding, create an entirely new third private no-clobber output
-parent, and retry the exact version-3 exporter/evaluator once. Inspect only
+The frame-timing binding merged internally before a third distinct parent was
+used. Its exporter completed once and wrote one sealed 149,659,640-byte
+artifact, SHA-256 `0307ccacb45daf8844d8067b501694816d5e379e2d6a97a7d89bdc4772d89618`,
+without opening values. The evaluator then failed closed with `resampling FIR
+hash must be a nonempty string`, emitted no aggregate or diagnostic directory,
+and exposed no value or plot. Rust had serialized `ContentHash` as 32 bytes
+while Python required canonical hexadecimal.
+
+Public PR #95 serializes every Stage-2 `*_sha256` identity as canonical
+lower-case hexadecimal or explicit null and makes the real Rust export plus
+Python rejection tests enforce that boundary. Version-4 merged commit
+`238ace5`, tree `a25ef2bf8de5850fc9375300068b0e5d81aeb08a`, the 1,400-test
+aggregate gate, 22/22 debug and release example tests, and 167 Python tests pass
+locally. The sealed v3 artifact remains private and cannot be reinterpreted or
+reused. All scientific and claim boundaries remain unchanged.
+
+Exact next bounded action: publish and merge the replacement hexadecimal-
+contract binding, create an entirely new fourth private no-clobber output
+parent, and retry the exact version-4 exporter/evaluator once. Inspect only
 atomically complete aggregate/plot artifacts and report numerical metrics and
 every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or

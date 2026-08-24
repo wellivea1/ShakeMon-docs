@@ -163,9 +163,12 @@ Current application gaps include:
   stream-static. PR #93 moved the basis to each stream/interval, but the second
   bound attempt also failed closed with zero artifacts because the basis changes
   between frames inside one interval. PR #94 records timing on each channel
-  frame and selects the causal reference only at exact production timestamps;
-  a replacement binding must merge before a third attempt. Stage 2 remains
-  unevaluated;
+  frame and selects the causal reference only at exact production timestamps.
+  Its replacement binding merged before the third exporter completed with one
+  sealed private artifact, but the evaluator failed before an aggregate result
+  because Rust emitted a tuple hash where Python required canonical hexadecimal.
+  PR #95 corrects and recursively tests that cross-language boundary; a new
+  binding must merge before a fourth attempt. Stage 2 remains unevaluated;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -197,7 +200,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → interval-specific timing basis correction gated and merged through PR #93
 → second Stage-2 exporter attempt fails closed; zero artifacts; no values opened
 → frame-scoped timing basis correction gated and merged through PR #94
-→ merge the replacement binding before a third private Stage-2 export
+→ third exporter succeeds; evaluator fails closed; sealed export, no values opened
+→ hexadecimal hash contract correction gated and merged through PR #95
+→ merge the replacement binding before a fourth private Stage-2 export
 → C1 per-stream DSP comparison and physical review under the frozen convention
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

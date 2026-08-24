@@ -27,6 +27,8 @@ Current records:
   The first bound Stage-2 exporter attempt emits zero artifacts after a
   static-versus-interval timing-basis refusal. The replacement-bound version-2
   attempt also emits zero artifacts after an interval-versus-frame refusal. The
-  publicly merged version-3 correction passes locally and requires a new merged
-  frame-timing binding before a third attempt; Stage-2 numerical and physical-
-  review outcomes remain unobserved).
+  replacement-bound version-3 exporter then emits one sealed artifact, but the
+  evaluator fails before an aggregate result on a tuple-versus-hexadecimal hash
+  contract. The publicly merged version-4 correction passes locally and
+  requires a new merged hexadecimal-contract binding before a fourth attempt;
+  Stage-2 numerical and physical-review outcomes remain unobserved).

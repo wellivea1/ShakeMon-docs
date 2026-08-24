@@ -407,4 +407,11 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   [`2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.json`](2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.json),
   the replacement-bound second exporter refusal. It also emitted zero artifacts
   and exposed no Stage-2 values; the corrected version-3 frame timing basis must
-  be rebound before an entirely new third attempt.
+  be rebound before an entirely new third attempt; and
+- [`2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.md`](2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.json`](2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.json),
+  the replacement-bound third attempt. Its exporter emitted one sealed private
+  artifact, but its evaluator failed before an aggregate result on the Rust/
+  Python hash shape; no value or plot was opened, and version 4 must be newly
+  bound before a fourth attempt.
