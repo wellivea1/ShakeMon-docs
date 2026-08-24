@@ -286,3 +286,14 @@ Current GIS-1 package/renderer evidence:
   one-machine controls/collapse/exact-package label-glyph result for public PRs
   74–78; monitored sites/privacy, detailed context, hosted platforms,
   cartographic accuracy, scientific claims, and independent review remain open
+
+Current GIS-2 monitored-site backend evidence:
+
+- [`2026-08-24-gis2-site-registry-and-protocol.md`](2026-08-24-gis2-site-registry-and-protocol.md)
+  and [`2026-08-24-gis2-site-registry-and-protocol.json`](2026-08-24-gis2-site-registry-and-protocol.json),
+  the exact protocol-v2/v1-reader, bounded backend registry, explicit local
+  persistence, restart/reconnect, optimistic mutation, value-free unavailable-
+  impact, aggregate-diagnostic, privacy-deletion stream-rotation, complete
+  local-gate, and zero-step hosted result for public PR #79; console site
+  interaction, available site-impact science, hosted platforms, privacy
+  certification, and independent review remain open
