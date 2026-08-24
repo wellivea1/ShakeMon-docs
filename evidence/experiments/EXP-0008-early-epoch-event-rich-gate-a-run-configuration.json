@@ -1,0 +1,291 @@
+{
+  "schema_version": "eew.gate-a-event-rich-run-configuration/1",
+  "runner_identity": "eew-core/event-rich-coverage-watermark-gate-a-replay/1",
+  "result_schema": "eew.gate-a-event-rich-stage-1/1",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "corpus": {
+    "acquisition_receipt_schema": "eew.scedc-corpus-plan.acquisition-receipt/1",
+    "acquisition_receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "manifest_sha256": "4fa52685b6ce90753294c65b48cfea821d6bcf3dd38ca99b0749d58a69b4a6fe",
+    "plan_id": "ci-gate-a-development-2017-010-011-041-046-073-v1",
+    "acquisition_completed_at_utc": "2026-08-24T13:20:55Z",
+    "metadata_server_receipt_unix_nanos": 1787577655000000000
+  },
+  "native_sample_rate_hz": 100,
+  "target_sample_rate_hz": 50,
+  "candidate_valid_sample_floor_per_station": 30000,
+  "frozen_edge_rule": "ceil(0.05 * uninterrupted segment duration) + 60 seconds from both ends",
+  "maximum_result_bytes": 16777216,
+  "intervals": [
+    {
+      "interval_id": "2017_010_0000_0015",
+      "start_unix_nanos": 1484006400000000000,
+      "end_exclusive_unix_nanos": 1484007300000000000
+    },
+    {
+      "interval_id": "2017_011_0000_0015",
+      "start_unix_nanos": 1484092800000000000,
+      "end_exclusive_unix_nanos": 1484093700000000000
+    },
+    {
+      "interval_id": "2017_041_1005_1020",
+      "start_unix_nanos": 1486721100000000000,
+      "end_exclusive_unix_nanos": 1486722000000000000
+    },
+    {
+      "interval_id": "2017_046_0610_0625",
+      "start_unix_nanos": 1487139000000000000,
+      "end_exclusive_unix_nanos": 1487139900000000000
+    },
+    {
+      "interval_id": "2017_073_0501_0516",
+      "start_unix_nanos": 1489467660000000000,
+      "end_exclusive_unix_nanos": 1489468560000000000
+    }
+  ],
+  "stations": [
+    {
+      "station_id": "GSC",
+      "group": "CI.GSC.--.HN",
+      "stationxml_key": "FDSNstationXML/CI/CI_GSC.xml",
+      "stationxml_sha256": "6c07b86f8a9a6f53119b19703eedbcd58b0a54859c36a9c5a3e9ca22024cfbf2",
+      "phase_nanos": 8393000,
+      "sample_rate_hz": 100,
+      "streams": [
+        {
+          "fdsn": "CI.GSC.--.HNZ",
+          "role": "vertical",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIGSC__HNZ___2017010.ms",
+              "content_sha256": "7dbd6826eedb840ac63a0a8b2682e14663e8b8c3e8cb251c7a6a9217b91dd787"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIGSC__HNZ___2017011.ms",
+              "content_sha256": "89ac75aeafbaad7ae961537682c03e06e6e7c15fb217ca2c38fe96e370ae854d"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIGSC__HNZ___2017041.ms",
+              "content_sha256": "3d00ddc4a6a6dcd2a41a64a7a3a3ee2cdfe5430762d36e4f2fffc894203ba746"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIGSC__HNZ___2017046.ms",
+              "content_sha256": "55ebfec7125fa9bcf853003233f4ef238b09c7fadd89667fe537e6637878c45d"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIGSC__HNZ___2017073.ms",
+              "content_sha256": "a3273cdf4222de31c389bd033279da71bf6a1c2af9a0860ac20b6657ea3526b6"
+            }
+          ]
+        },
+        {
+          "fdsn": "CI.GSC.--.HNN",
+          "role": "north_horizontal",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIGSC__HNN___2017010.ms",
+              "content_sha256": "e3a105ab9dba0f5f35571a11bed9d24b16da270cff8a2badfab92de34910544e"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIGSC__HNN___2017011.ms",
+              "content_sha256": "e1378cd2c875b5f762641080ab4a136b369949b42101a926da1784d956c68dc6"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIGSC__HNN___2017041.ms",
+              "content_sha256": "15f3222690b9fdaa0933830da594b0c7adcf280aaadfc6b4586e98b1e8cccdf1"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIGSC__HNN___2017046.ms",
+              "content_sha256": "7ee76c23ac6c4af81d26e1bd65f36b85d09004951bec118d0b72ee8387351d1d"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIGSC__HNN___2017073.ms",
+              "content_sha256": "cf6fc84fe4cd4f2d0fc3f44b86a4dfb92a4d058f9acb8adb924e282e8e7d9182"
+            }
+          ]
+        },
+        {
+          "fdsn": "CI.GSC.--.HNE",
+          "role": "east_horizontal",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIGSC__HNE___2017010.ms",
+              "content_sha256": "0a8e9088e4a759f7b7fca892b185f55744ec903fce0d86c48e4138816543a772"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIGSC__HNE___2017011.ms",
+              "content_sha256": "50c989ce1d6a7dd6c677cf50bfec2dc345ab4f806b57c286f5d0e0fe9afa0382"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIGSC__HNE___2017041.ms",
+              "content_sha256": "cdd61c7446efcb75d2e86cf44bf7fb8cb3c4dda457933f9b636a985571b8922c"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIGSC__HNE___2017046.ms",
+              "content_sha256": "9ae16d4d6486a32fb2558a59ba76941138564b45d1b78454dec4ad9a8df0c67c"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIGSC__HNE___2017073.ms",
+              "content_sha256": "06cbeef884853f6eb5aa110b96ab47583e9d0ec96ae891ab49712b4a08614d3e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "station_id": "PASC",
+      "group": "CI.PASC.00.HH",
+      "stationxml_key": "FDSNstationXML/CI/CI_PASC.xml",
+      "stationxml_sha256": "8323527c06fb92f082b5fa08f567b09cb6fcc33efb9ec3377008116ae513d158",
+      "phase_nanos": 8393000,
+      "sample_rate_hz": 100,
+      "streams": [
+        {
+          "fdsn": "CI.PASC.00.HHZ",
+          "role": "vertical",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIPASC_HHZ00_2017010.ms",
+              "content_sha256": "c0d089c46f020c47c8b476afd07b5f02e6c612b7541f332665f860e9601d8f48"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIPASC_HHZ00_2017011.ms",
+              "content_sha256": "829441e28210457333890ef17d794ad649d1760df69708b86e3037a15151c946"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIPASC_HHZ00_2017041.ms",
+              "content_sha256": "c8621c6e7795179a36c5a06f15c5ea1850da013273d415ceac2098cd89d46da8"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIPASC_HHZ00_2017046.ms",
+              "content_sha256": "8c4f274da010ed75f6a54b57704a39257e70f90ea1afeb617fe5677109095b71"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIPASC_HHZ00_2017073.ms",
+              "content_sha256": "374edf04651fcbdf92dba3ceea1b1e22303fd21ac19c434fcaecf0e5681f6643"
+            }
+          ]
+        },
+        {
+          "fdsn": "CI.PASC.00.HHN",
+          "role": "north_horizontal",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIPASC_HHN00_2017010.ms",
+              "content_sha256": "988375d1b736649b18a29fae03517cea0c46d93130db986a0f42441b1ee541cc"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIPASC_HHN00_2017011.ms",
+              "content_sha256": "c142346f6efa6fa751b57c436fc553b451392c08418ac1f900e7b3276e589a83"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIPASC_HHN00_2017041.ms",
+              "content_sha256": "3eb7f809ab842fc334d574e28b59adc36ecd1f770218f0cae558eafd7c2513a5"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIPASC_HHN00_2017046.ms",
+              "content_sha256": "4a7b08067f4100644de57ec6abadc0cb544dd779d57dd938a4b0dc81f44bd4e7"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIPASC_HHN00_2017073.ms",
+              "content_sha256": "2b1991eb756ada5feaa9b879c1a2fa0cc8b3c1ea081c615def6e5b2e121d35c8"
+            }
+          ]
+        },
+        {
+          "fdsn": "CI.PASC.00.HHE",
+          "role": "east_horizontal",
+          "objects": [
+            {
+              "interval_id": "2017_010_0000_0015",
+              "key": "continuous_waveforms/2017/2017_010/CIPASC_HHE00_2017010.ms",
+              "content_sha256": "eea9a13aad992e16f0dbc3f70dcf82bab38a70d1463ac7698189eb1067e57728"
+            },
+            {
+              "interval_id": "2017_011_0000_0015",
+              "key": "continuous_waveforms/2017/2017_011/CIPASC_HHE00_2017011.ms",
+              "content_sha256": "7de4947caad780b113ffe68e9c644ae608866b8651c7cb27766d96654233a185"
+            },
+            {
+              "interval_id": "2017_041_1005_1020",
+              "key": "continuous_waveforms/2017/2017_041/CIPASC_HHE00_2017041.ms",
+              "content_sha256": "920794e5452c60078098e14608d3fd5a338855f6a0e84c9160d4f464412c0ced"
+            },
+            {
+              "interval_id": "2017_046_0610_0625",
+              "key": "continuous_waveforms/2017/2017_046/CIPASC_HHE00_2017046.ms",
+              "content_sha256": "ad333d76bfe600e0fc4264dfd0a31be18f0865068879f4114f5c7a5de4d453e6"
+            },
+            {
+              "interval_id": "2017_073_0501_0516",
+              "key": "continuous_waveforms/2017/2017_073/CIPASC_HHE00_2017073.ms",
+              "content_sha256": "706011369be93f1041ce28b1431d618ff1732c6e622388fd21e05d79cf0d0018"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "required_runs": [
+    {
+      "run_id": "GSC_isolated",
+      "station_order": [
+        "GSC"
+      ]
+    },
+    {
+      "run_id": "PASC_isolated",
+      "station_order": [
+        "PASC"
+      ]
+    },
+    {
+      "run_id": "GSC_then_PASC",
+      "station_order": [
+        "GSC",
+        "PASC"
+      ]
+    },
+    {
+      "run_id": "PASC_then_GSC",
+      "station_order": [
+        "PASC",
+        "GSC"
+      ]
+    }
+  ],
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}

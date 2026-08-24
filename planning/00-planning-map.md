@@ -142,7 +142,9 @@ Current application gaps include:
   strong-motion objects were absent; no object acquisition occurred. EXP-0008
   separately froze an early-epoch replacement, then passed exact availability,
   acquisition, offline re-verification, and structural admission. Its additive
-  receipt binding is frozen before Stage 1, which remains unrun;
+  receipt binding is frozen; its registered event-rich runner/evaluator is now
+  merged publicly and its exact path-free configuration, public lineage,
+  commands, and packages are frozen before Stage 1, which remains unrun;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -160,8 +162,8 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → EXP-0008 early-epoch replacement registered before any new listing
 → exact 13-request availability and 33-object acquisition pass
 → offline re-verification and receipt-bound registration complete before science
-→ implement and synthetically gate the exact registered event-rich runner
-→ additive public-commit/command/package binding before execution
+→ exact registered event-rich runner synthetically/full-local gated and merged
+→ additive public-commit/command/package binding frozen before execution
 → value-free Stage 1 on the frozen EXP-0008 lineage
 → C1 per-stream DSP comparison only when the frozen paired exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection

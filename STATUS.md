@@ -51,22 +51,23 @@ status cannot substitute for review. Hosted runs `32695609163` and
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
 hosted runs `32703590714`, `32709285456`, `32715228804`, `32715437007`,
 `32716492350`, and `32718106833` did the same. H1 PR/main runs `32724738935`
-and `32724909588` also started zero steps in all 12 jobs. The
-recorded GitHub annotation states that recent account payments failed or the
+and `32724909588` also started zero steps in all 12 jobs.
+EXP-0008 runner PR run `32743782740` likewise started zero steps in all 12 jobs.
+The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
 hosted Linux/macOS/additional-Windows execution, hosted sanitizers, coverage,
 and a second independent environment.
 
 ```text
-Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     EXP-0008 exact corpus acquired, structurally admitted, and receipt-bound
-Engineering gate:      corpus pass; registered event-rich runner/command binding still absent
+Current iteration:     Iteration 3 DSP Gate-A closure
+Bounded milestone:     EXP-0008 event-rich runner and exact pre-execution binding frozen
+Engineering gate:      runner/evaluator synthetic and complete local gates pass; Stage 1 unrun
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree merged through PR #88, ADR-0046,
+Canonical evidence is the exact public tree merged through PR #89, ADR-0046,
 `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
@@ -77,7 +78,8 @@ Canonical evidence is the exact public tree merged through PR #88, ADR-0046,
 machine registrations and
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`, plus
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md`
-with its exact machine registrations and
+with its exact machine registrations, path-free run configuration, public
+runner/command binding, and
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
@@ -317,7 +319,7 @@ The exact negative result and private artifact hashes are in
 event-rich strong-motion request requires a separate registration before any
 additional listing query.
 
-### 3.4 EXP-0008 is receipt-bound before Stage 1
+### 3.4 EXP-0008 is receipt- and runner-bound before Stage 1
 
 EXP-0008 is a separate development lineage, not a revision of EXP-0005 or
 EXP-0007. Its exact request and execution registration are in
@@ -347,9 +349,25 @@ admit 597,130/597,130 records; all records join uniquely to the exact GSC/PASC
 StationXML epochs; the annual catalog reproduces all three selected event IDs.
 These are transport, integrity, and structural facts only. The additive binding
 SHA-256 is `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`.
-It also records that the registered event-rich runner is not implemented at the
-bound public commit and no exact Stage-1 command is frozen. Stage 1 remains
-unrun and uninspected.
+
+Public PR #89 implements the separately registered event-rich runner and
+four-result evaluator at implementation commit `5237c5a`, merged main
+`0cf77d2`, exact tree `03a03eb7c78e0385fc23481e1813a5106987bd8b`, and
+unchanged Cargo.lock SHA-256
+`eb4ff8a9e1660157d506e07ed88c47fa8d6397e930b58969aaaf9f3eebcfe900`.
+That exact tree passes the 1,397-test complete local gate, 22 libmseed cases,
+28,107 deterministic fuzz-smoke cases, Rustdoc, dependency policy, and
+repository lints. The hosted PR run observed no code because billing refused
+all runners before any job step.
+
+The path-free configuration SHA-256 is
+`6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd`;
+the exact public commit/tree/command/package binding SHA-256 is
+`754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`.
+All 32 scientific input hashes, five intervals, six streams, phases, roles, and
+four run orders reconcile to the frozen registration and 33-object receipt;
+the catalog remains registration evidence rather than a runner input. Stage 1
+remains unrun and uninspected.
 
 ### 3.5 Real detector selection remains prohibited
 
@@ -414,9 +432,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A11 EXP-0008 early-epoch successor           registered before any new listing
 → A12 exact availability/acquisition           pass: 33/33 objects, 325,935,849 bytes
 → A13 offline rehash/structural admission      pass; receipt binding frozen
-→ A14 registered event-rich runner             next; implement and synthetic-gate
-→ A15 exact public code/command binding        required before Stage 1
-→ A16 four exact value-free Stage-1 runs       then; no partial-output inspection
+→ A14 registered event-rich runner             complete; synthetic/full local gate pass
+→ A15 exact public code/command binding        frozen; merge before Stage 1
+→ A16 four exact value-free Stage-1 runs       next; no partial-output inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -693,16 +711,20 @@ rights, caps, stop rules, every object hash, and execution environment are
 frozen before Stage 1. Evidence is in
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
 
-Exact next bounded action: publish and merge the additive EXP-0008 corpus
-receipt binding. Then implement and synthetically validate the registered
-event-rich runner, publish its public commit, and freeze an additive exact
-commit/tree/command/package binding before any Stage-1 invocation. Only then run
-the four value-free slices in frozen order, atomically outside every Git
-worktree, without inspecting partial output. Do not substitute an unplanned
-object, change a day/event/interval/floor, or reopen EXP-0005/EXP-0007. Stage 2
-remains prohibited unless both stations meet the frozen floor and every Stage-1
-invariant passes. Any future detailed-context attempt still requires a new
-need/candidate lineage and ADR; do not reopen EXP-0006 or revive either killed
-stack.
+The registered event-rich runner/evaluator is merged publicly through PR #89.
+Its exact tree passes the complete local repository gate, and the additive
+path-free configuration and commit/tree/command/package binding freeze every
+Stage-1 input and invocation before output. No private path, provider body,
+sample, raw result, or scientific outcome enters Git.
+
+Exact next bounded action: publish and merge the additive EXP-0008 runner and
+configuration binding. Then run all four value-free Stage-1 slices into new
+atomic files outside every Git worktree without inspecting partial output, and
+invoke the bound evaluator only after all four commands and file bounds succeed.
+Do not substitute an unplanned object, change a day/event/interval/floor, or
+reopen EXP-0005/EXP-0007. Stage 2 remains prohibited unless both stations meet
+the frozen floor and every Stage-1 invariant passes. Any future detailed-context
+attempt still requires a new need/candidate lineage and ADR; do not reopen
+EXP-0006 or revive either killed stack.
 
 Do not activate live provider input or local protective notifications.
