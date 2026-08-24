@@ -1,0 +1,37 @@
+{
+  "schema_version": "eew.scedc-corpus-plan.request/1",
+  "plan_id": "ci-gate-a-development-2017-010-011-041-046-073-v1",
+  "stage": "gate_a_development",
+  "access_date": "2026-08-24",
+  "stations": [
+    {
+      "station": "GSC",
+      "location": "",
+      "channels": [
+        "HNZ",
+        "HNN",
+        "HNE"
+      ],
+      "split_role": "development",
+      "rationale": "strong-motion path with prior January continuity evidence and three catalog-selected early-epoch event days before the EXP-0007 late-epoch availability failure"
+    },
+    {
+      "station": "PASC",
+      "location": "00",
+      "channels": [
+        "HHZ",
+        "HHN",
+        "HHE"
+      ],
+      "split_role": "development",
+      "rationale": "urban broadband path paired with GSC on the same five UTC days under the unchanged Gate-A exposure and comparison rules"
+    }
+  ],
+  "days": [
+    "2017-010",
+    "2017-011",
+    "2017-041",
+    "2017-046",
+    "2017-073"
+  ]
+}

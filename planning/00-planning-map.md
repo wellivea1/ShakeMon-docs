@@ -139,7 +139,9 @@ Current application gaps include:
   floor, so Stage 2 was prohibited and C1 is insufficient evidence. EXP-0007
   froze a separate event-rich development request and comparison criteria before
   new event-day waveform access, then stopped when six exact GSC event-day
-  strong-motion objects were absent; no object acquisition occurred;
+  strong-motion objects were absent; no object acquisition occurred. EXP-0008
+  now freezes a separately selected early-epoch replacement before any new
+  listing or waveform access;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has scientific product rendering but no GIS context or monitored-site
@@ -153,9 +155,10 @@ Current application gaps include:
 valid version-2 Stage-1 summaries; C1 insufficient evidence
 → EXP-0007 broader event-rich development corpus registered before inspection
 → exact availability failed/stopped at 21/27 objects; no acquisition or Stage 1
-→ separately register a replacement event-rich strong-motion request
-→ exact availability, acquisition, and receipt-bound execution registration
-→ value-free Stage 1 on that separately frozen lineage
+→ EXP-0008 early-epoch replacement registered before any new listing
+→ exact 13-request availability; acquire only if all 33 objects resolve
+→ receipt-bound execution registration before scientific inspection
+→ value-free Stage 1 on the frozen EXP-0008 lineage
 → C1 per-stream DSP comparison only when the frozen paired exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

@@ -60,8 +60,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     EXP-0007 exact availability request stopped
-Engineering gate:      listing transport/reconciliation pass; corpus availability fail/stop at 21/27 exact objects
+Bounded milestone:     EXP-0008 early-epoch event-rich request registered
+Engineering gate:      pre-access request/criteria integrity pass; no new listing or waveform access
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -75,12 +75,15 @@ Canonical evidence is the exact public tree merged through PR #88, ADR-0046,
 `evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}` and
 `evidence/experiments/EXP-0007-event-rich-gate-a-successor.md` with its exact
 machine registrations and
-`evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
+`evidence/reports/2026-08-24-exp0007-availability.{md,json}`, plus
+`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md`
+with its exact machine registrations.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
 and one-machine visual/accessibility evidence. EXP-0007 adds direct listing-
-metadata availability and stop evidence only. None adds a scientific,
+metadata availability and stop evidence only; EXP-0008 adds a frozen offline-
+selected development configuration only. None adds a scientific,
 cartographic-accuracy, independent-review, or operational result.
 
 ## 2. Product-reachable application
@@ -312,7 +315,30 @@ The exact negative result and private artifact hashes are in
 event-rich strong-motion request requires a separate registration before any
 additional listing query.
 
-### 3.4 Real detector selection remains prohibited
+### 3.4 EXP-0008 is frozen before any successor listing
+
+EXP-0008 is a separate development lineage, not a revision of EXP-0005 or
+EXP-0007. Its exact request and execution registration are in
+`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-corpus-request.json`
+and `EXP-0008-early-epoch-event-rich-gate-a-execution-registration.json`, bound
+by SHA-256 in the experiment record.
+
+The request keeps GSC empty-location `HN[ZNE]` strong motion and PASC location-
+00 `HH[ZNE]` broadband on 2017-010/011 plus event days 2017-041/046/073: ten
+station-days, 30 waveform objects, two StationXML objects, one annual catalog,
+13 listing requests, and 46 pre-retry remote operations under the unchanged
+1,000-operation/40-GiB caps. Five exact 15-minute intervals retain the two
+January development spans and add catalog-only M3.44, M3.39, and M3.61 context.
+
+Selection used only the already acquired catalog/StationXML and published
+EXP-0007 listing metadata. After 2017-011 it required quality A, magnitude at
+least 3.3, both stations within 150 km, the highest magnitude per day, then the
+earliest three distinct days. Nine events on nine days were eligible. No new
+listing, selected-day waveform body, value, continuity result, corrected/
+reference output, or detector result was requested or inspected. Exact
+availability remains unobserved and any missing key stops acquisition.
+
+### 3.5 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
 
@@ -372,7 +398,8 @@ A1 descriptor registry                         complete at 5f51e805
 → A8 C1 disposition                            insufficient evidence
 → A9 EXP-0007 event-rich successor             registered before new waveform access
 → A10 exact availability listing               fail/stop: 6 GSC event-day objects absent
-→ A11 replacement strong-motion request        register separately before listing
+→ A11 EXP-0008 early-epoch successor           registered before any new listing
+→ A12 exact 13-request availability listing    next; no scientific inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -481,6 +508,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
   Candidate-valid exposure, event morphology, and numerical comparison remain
   unobserved. A replacement request requires another pre-access registration;
   EXP-0005 and EXP-0007 remain immutable negative evidence.
+- EXP-0008 is that separate registered replacement. Its three early event days
+  were selected by a catalog-only chronological rule; their exact waveform
+  availability, bytes, continuity, morphology, and numerical behavior remain
+  unobserved. A metadata epoch or January availability is not permission to
+  assume they exist, and any missing key stops the exact request.
 - Archive packetization cannot establish live provider timing.
 - Product, station, and waveform views now label unselected station
   observations explicitly; the same scope must survive later association and
@@ -569,7 +601,11 @@ Standing-lane status at this milestone:
   objects, with all six GSC event-day strong-motion objects absent. The manifest
   remains non-transfer-ready and acquisition stops. The exact current public
   tree passes all 60 focused `eew-scedc-manifest` planner/listing/acquisition
-  tests. This is availability evidence, not waveform science;
+  tests. The same builder parses and plans frozen EXP-0008 as 2 stations, 5
+  days, 10 station-days, 30 waveform plus 3 metadata/catalog objects, 13
+  listings, and 46 pre-retry operations. Its request/registration hashes match,
+  but no new listing or waveform result exists. This is configuration and
+  availability evidence, not waveform science;
 - security/dependencies: root/fuzz policies pass at the exact aggregate tree.
   GIS-3 candidate crates remain confined to a standalone excluded crate and
   standalone lock; the production graph/lock is unchanged. The isolated
@@ -596,6 +632,8 @@ Standing-lane status at this milestone:
   provider object payload is tracked. EXP-0007 listing XML, resolved request,
   unresolved manifest, and fetch/snapshot reports remain private; only hashes,
   counts, source identities, and the negative availability result enter Git.
+  EXP-0008 adds only project-authored registration text/JSON and hashes of
+  already admitted inputs; no provider body, path, or reconstructive derivative.
   Exact registry paths and private site fields remain excluded from default
   diagnostics; default/unselected map accessibility omits coordinates. The two
   physical review registries were synthetic, exact temporary files and were
@@ -624,13 +662,16 @@ resolve, all six GSC event-day strong-motion objects are absent, no acquisition
 occurs, and Stage 1/Stage 2/C1 remain unrun or unchanged. Evidence is in
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
 
-Exact next bounded action: publish this stop result, then register a separate
-replacement event-rich strong-motion station/day request before any additional
-listing query. Candidate selection may use the retained listing result and
-already acquired catalog/metadata, but it must freeze its own station,
-location, channels, days, events, intervals, rights, limits, and stop rules.
-Do not substitute one of EXP-0007's 96 unplanned observations or reopen
-EXP-0005. Any future detailed-context attempt still requires a new need/
-candidate lineage and ADR; do not reopen EXP-0006 or revive either killed stack.
+EXP-0008 now freezes that replacement before access: exact GSC/PASC streams on
+2017-010/011/041/046/073, five intervals, three catalog-selected events, the
+unchanged paired floor/reference criteria, rights, caps, and stop rules.
+
+Exact next bounded action: publish the EXP-0008 registration, then issue only
+its 13 derived availability listings. If all 33 exact objects resolve within
+the frozen caps, acquire/re-verify the exact request and commit an additive
+receipt/object-hash/execution binding before Stage 1. Do not substitute an
+unplanned object, change a day/event/interval, or reopen EXP-0005/EXP-0007. Any
+future detailed-context attempt still requires a new need/candidate lineage and
+ADR; do not reopen EXP-0006 or revive either killed stack.
 
 Do not activate live provider input or local protective notifications.

@@ -1,0 +1,282 @@
+{
+  "schema_version": "eew.exp0008.early-epoch-event-rich-gate-a-registration/1",
+  "experiment_id": "EXP-0008",
+  "date_registered": "2026-08-24",
+  "predecessor_lineages": [
+    "EXP-0005",
+    "EXP-0007"
+  ],
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "protected_holdout": false,
+  "selection_inputs": {
+    "public_code_commit": "32f39ebec1e0cd6579e523dea3a684fbc169072a",
+    "exp0007_availability_internal_merge_commit": "3a5ad2af508d52aa770fc33adfb2fabd565a29bb",
+    "exp0007_availability_report_sha256": "d786bab051d015afeb0a0fcce424641b54288fc1a5be1f0bd3e3426dba2410b3",
+    "catalog_sha256": "912c84f31fd062450fc5269293b751edbfbeded15419dcfa5e0359808dfe000d",
+    "gsc_stationxml_sha256": "6c07b86f8a9a6f53119b19703eedbcd58b0a54859c36a9c5a3e9ca22024cfbf2",
+    "pasc_stationxml_sha256": "8323527c06fb92f082b5fa08f567b09cb6fcc33efb9ec3377008116ae513d158",
+    "allowed_observations": "already_acquired_catalog_and_stationxml_plus_published_EXP_0007_listing_metadata_only",
+    "excluded_observations": "new_event_day_waveform_bodies_values_continuity_detector_outputs_corrected_outputs_reference_outputs_and_scientific_results",
+    "new_provider_or_scientific_data_remote_access_after_exp0007_result_before_registration": false
+  },
+  "acquisition": {
+    "request_path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-corpus-request.json",
+    "request_sha256": "32bb77231bdf3b685ab527d4671d48af178e77a96a2def03f42d273eaf878606",
+    "plan_id": "ci-gate-a-development-2017-010-011-041-046-073-v1",
+    "stage": "gate_a_development",
+    "station_count": 2,
+    "days_per_station": 5,
+    "station_days": 10,
+    "waveform_object_count": 30,
+    "stationxml_object_count": 2,
+    "catalog_object_count": 1,
+    "total_object_count": 33,
+    "listing_request_count": 13,
+    "total_remote_operations_before_retries": 46,
+    "maximum_remote_operations": 1000,
+    "maximum_transfer_bytes": 42949672960,
+    "availability_stop_rule": "every_exact_key_must_resolve_and_the_manifest_must_be_transfer_ready_or_acquisition_is_prohibited",
+    "unplanned_object_rule": "count_but_never_substitute_or_admit",
+    "availability_and_hash_binding": "must_be_committed_as_an_additive_receipt_bound_registration_before_stage_1"
+  },
+  "catalog_selection": {
+    "screening_window_start_utc": "2017-01-12T00:00:00Z",
+    "screening_window_end_utc": "2018-01-01T00:00:00Z",
+    "maximum_epicentral_distance_per_station_km": 150.0,
+    "selection_basis": "catalog_identity_origin_magnitude_quality_and_constant_velocity_plausibility_only_no_selected_day_waveform_value_availability_or_detector_output",
+    "selection_rule": "quality_A_local_earthquakes_with_magnitude_at_least_3_3_and_both_GSC_and_PASC_within_150_km; retain_highest_magnitude_per_UTC_day_breaking_ties_by_earlier_origin_then_take_the_earliest_three_distinct_days_after_2017_011",
+    "eligible_event_count": 9,
+    "eligible_distinct_day_count": 9,
+    "selected_events": [
+      {
+        "event_id": "37580807",
+        "origin_utc": "2017-02-10T10:10:32.62Z",
+        "event_type": "eq",
+        "geographic_type": "l",
+        "magnitude": 3.44,
+        "magnitude_type": "l",
+        "quality": "A",
+        "depth_km": 9.7,
+        "phase_count": 315,
+        "trace_count": 3064,
+        "station_screening": [
+          {
+            "station": "GSC",
+            "epicentral_distance_km": 132.132331,
+            "hypocentral_distance_km": 132.487897,
+            "plausible_p_arrival_unix_nanos": 1486721453002753382,
+            "plausible_s_arrival_unix_nanos": 1486721471587028525
+          },
+          {
+            "station": "PASC",
+            "epicentral_distance_km": 104.933499,
+            "hypocentral_distance_km": 105.380877,
+            "plausible_p_arrival_unix_nanos": 1486721448832442599,
+            "plausible_s_arrival_unix_nanos": 1486721463614375558
+          }
+        ]
+      },
+      {
+        "event_id": "37583871",
+        "origin_utc": "2017-02-15T06:15:11.35Z",
+        "event_type": "eq",
+        "geographic_type": "l",
+        "magnitude": 3.39,
+        "magnitude_type": "w",
+        "quality": "A",
+        "depth_km": 1.6,
+        "phase_count": 77,
+        "trace_count": 3093,
+        "station_screening": [
+          {
+            "station": "GSC",
+            "epicentral_distance_km": 44.530913,
+            "hypocentral_distance_km": 44.559648,
+            "plausible_p_arrival_unix_nanos": 1487139318205330459,
+            "plausible_s_arrival_unix_nanos": 1487139324455778819
+          },
+          {
+            "station": "PASC",
+            "epicentral_distance_km": 141.395319,
+            "hypocentral_distance_km": 141.404372,
+            "plausible_p_arrival_unix_nanos": 1487139333104518697,
+            "plausible_s_arrival_unix_nanos": 1487139352939521038
+          }
+        ]
+      },
+      {
+        "event_id": "37828544",
+        "origin_utc": "2017-03-14T05:06:54.46Z",
+        "event_type": "eq",
+        "geographic_type": "l",
+        "magnitude": 3.61,
+        "magnitude_type": "w",
+        "quality": "A",
+        "depth_km": 17.6,
+        "phase_count": 348,
+        "trace_count": 3128,
+        "station_screening": [
+          {
+            "station": "GSC",
+            "epicentral_distance_km": 145.896309,
+            "hypocentral_distance_km": 146.95405,
+            "plausible_p_arrival_unix_nanos": 1489468037068315409,
+            "plausible_s_arrival_unix_nanos": 1489468057681779458
+          },
+          {
+            "station": "PASC",
+            "epicentral_distance_km": 88.354832,
+            "hypocentral_distance_km": 90.090712,
+            "plausible_p_arrival_unix_nanos": 1489468028320109517,
+            "plausible_s_arrival_unix_nanos": 1489468040957268194
+          }
+        ]
+      }
+    ],
+    "arrival_interpretation": "screening_bounds_only_not_phase_picks_detectability_truth_or_morphology_labels"
+  },
+  "station_metadata_epochs": [
+    {
+      "group": "CI.GSC.--.HN",
+      "stationxml": "CI_GSC",
+      "stationxml_sha256": "6c07b86f8a9a6f53119b19703eedbcd58b0a54859c36a9c5a3e9ca22024cfbf2",
+      "epoch_start_utc": "2015-12-08T17:30:00Z",
+      "epoch_end_utc": "2017-09-28T16:30:00Z",
+      "phase_nanos": 8393000,
+      "sample_rate_hz": 100,
+      "streams": [
+        {
+          "fdsn": "CI.GSC..HNZ",
+          "role": "vertical"
+        },
+        {
+          "fdsn": "CI.GSC..HNN",
+          "role": "north_horizontal"
+        },
+        {
+          "fdsn": "CI.GSC..HNE",
+          "role": "east_horizontal"
+        }
+      ],
+      "instrument_class": "strong_motion",
+      "metadata_limit": "declared_epoch_does_not_establish_archive_object_availability"
+    },
+    {
+      "group": "CI.PASC.00.HH",
+      "stationxml": "CI_PASC",
+      "stationxml_sha256": "8323527c06fb92f082b5fa08f567b09cb6fcc33efb9ec3377008116ae513d158",
+      "epoch_start_utc": "2015-06-24T00:00:00Z",
+      "epoch_end_utc": "2023-08-04T18:30:00Z",
+      "phase_nanos": 8393000,
+      "sample_rate_hz": 100,
+      "streams": [
+        {
+          "fdsn": "CI.PASC.00.HHZ",
+          "role": "vertical"
+        },
+        {
+          "fdsn": "CI.PASC.00.HHN",
+          "role": "north_horizontal"
+        },
+        {
+          "fdsn": "CI.PASC.00.HHE",
+          "role": "east_horizontal"
+        }
+      ],
+      "instrument_class": "broadband",
+      "metadata_limit": "declared_epoch_does_not_establish_archive_object_availability"
+    }
+  ],
+  "replay_intervals": [
+    {
+      "start_utc": "2017-01-10T00:00:00Z",
+      "end_utc": "2017-01-10T00:15:00Z",
+      "purpose": "prior_continuity_gap_reset_and_unmatched_development_exposure",
+      "catalog_context_event_ids": []
+    },
+    {
+      "start_utc": "2017-01-11T00:00:00Z",
+      "end_utc": "2017-01-11T00:15:00Z",
+      "purpose": "complete_coverage_quiet_noisy_candidate_exposure_not_verified_noise",
+      "catalog_context_event_ids": []
+    },
+    {
+      "start_utc": "2017-02-10T10:05:00Z",
+      "end_utc": "2017-02-10T10:20:00Z",
+      "purpose": "predeclared_M3_44_two_station_catalog_context",
+      "catalog_context_event_ids": [
+        "37580807"
+      ]
+    },
+    {
+      "start_utc": "2017-02-15T06:10:00Z",
+      "end_utc": "2017-02-15T06:25:00Z",
+      "purpose": "predeclared_M3_39_near_GSC_catalog_context",
+      "catalog_context_event_ids": [
+        "37583871"
+      ]
+    },
+    {
+      "start_utc": "2017-03-14T05:01:00Z",
+      "end_utc": "2017-03-14T05:16:00Z",
+      "purpose": "predeclared_M3_61_two_station_catalog_context",
+      "catalog_context_event_ids": [
+        "37828544"
+      ]
+    }
+  ],
+  "stage_1": {
+    "runner_identity": "eew-core/event-rich-coverage-watermark-gate-a-replay/1",
+    "result_schema": "eew.gate-a-event-rich-stage-1/1",
+    "native_sample_rate_hz": 100,
+    "target_sample_rate_hz": 50,
+    "candidate_valid_sample_floor_per_station": 30000,
+    "frozen_edge_rule": "ceil(0.05 * uninterrupted segment duration) + 60 seconds from both ends",
+    "stage_2_authorization": "both_exact_stations_meet_floor_and_all_registered_stage_1_invariants_pass",
+    "value_free": true,
+    "maximum_result_bytes": 16777216,
+    "required_runs": [
+      "GSC_isolated",
+      "PASC_isolated",
+      "GSC_then_PASC",
+      "PASC_then_GSC"
+    ],
+    "required_exact_equalities": [
+      "schedule_and_decision_hash_for_combined_station_argument_orders",
+      "station_summary_replay_group_summary_and_scientific_output_hash_between_isolated_and_combined_runs"
+    ]
+  },
+  "stage_2": {
+    "reference_stack": "frozen_EXP_0002_ObsPy_1_5_0_NumPy_2_5_2_SciPy_1_18_0_evalresp_convention",
+    "minimum_exact_timestamp_matched_samples_per_station": 30000,
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio_minimum": 0.98,
+    "rms_ratio_maximum": 1.02,
+    "absolute_peak_ratio_minimum": 0.95,
+    "absolute_peak_ratio_maximum": 1.05,
+    "zero_lag_pearson_minimum": 0.995,
+    "best_normalized_cross_correlation_lag_range_samples": [
+      -2,
+      2
+    ],
+    "best_lag_required": 0,
+    "reference_rms_insufficient_evidence_at_or_below": 1e-20,
+    "production_candidate_changed_from_EXP_0005": false
+  },
+  "gate_a_review_classes": {
+    "quiet_and_noisy": "select_lowest_and_highest_robust_RMS_eligible_60_second_intervals_per_station_by_frozen_rule_and_report_catalog_context_separately",
+    "impulsive_and_emergent": "review_all_three_predeclared_event_windows_blind_to_candidate_name_and_require_both_classes_or_insufficient_evidence",
+    "broadband_and_strong_motion": "both_exact_station_classes_required",
+    "gap_overlap_or_metadata_transition": "retain_prior_EXP_0005_class_and_every_new_observed_boundary_with_first_recovery_interval",
+    "reference_labels": "catalog_context_only_no_phase_truth_or_picker_accuracy_claim"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}
