@@ -414,4 +414,11 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   the replacement-bound third attempt. Its exporter emitted one sealed private
   artifact, but its evaluator failed before an aggregate result on the Rust/
   Python hash shape; no value or plot was opened, and version 4 must be newly
-  bound before a fourth attempt.
+  bound before a fourth attempt; and
+- [`2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.md`](2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.json`](2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.json),
+  the replacement-bound fourth attempt. Its exporter emitted another sealed
+  private artifact, but its evaluator failed before an aggregate result on the
+  integer/text timestamp shape; no value or plot was opened, and version 5 must
+  be newly bound before a fifth attempt.

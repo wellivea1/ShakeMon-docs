@@ -30,5 +30,8 @@ Current records:
   replacement-bound version-3 exporter then emits one sealed artifact, but the
   evaluator fails before an aggregate result on a tuple-versus-hexadecimal hash
   contract. The publicly merged version-4 correction passes locally and
-  requires a new merged hexadecimal-contract binding before a fourth attempt;
-  Stage-2 numerical and physical-review outcomes remain unobserved).
+  is replacement-bound before another sealed export, but its evaluator fails on
+  an integer-versus-text production timestamp contract. The publicly merged
+  version-5 correction passes locally and requires a new Unix-nanosecond binding
+  before a fifth attempt; Stage-2 numerical and physical-review outcomes remain
+  unobserved).
