@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #88 has no independent reviewer approval at this cursor; merge
+series through #90 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -53,6 +53,8 @@ hosted runs `32703590714`, `32709285456`, `32715228804`, `32715437007`,
 `32716492350`, and `32718106833` did the same. H1 PR/main runs `32724738935`
 and `32724909588` also started zero steps in all 12 jobs.
 EXP-0008 runner PR run `32743782740` likewise started zero steps in all 12 jobs.
+Runner PR/main runs `32747315964` and `32747366746` after the multi-interval
+correction did the same.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -61,13 +63,13 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 event-rich runner and exact pre-execution binding frozen
-Engineering gate:      runner/evaluator synthetic and complete local gates pass; Stage 1 unrun
-Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
+Bounded milestone:     EXP-0008 invalid first batch retained; corrected runner rebind frozen
+Engineering gate:      corrected multi-interval/full local gates pass; fresh Stage 1 unrun
+Scientific gate C1:    insufficient evidence — fresh paired floor unobserved; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree merged through PR #89, ADR-0046,
+Canonical evidence is the exact public tree merged through PR #90, ADR-0046,
 `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
@@ -79,8 +81,9 @@ machine registrations and
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`, plus
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md`
 with its exact machine registrations, path-free run configuration, public
-runner/command binding, and
-`evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
+runner/correction command bindings, and
+`evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` plus
+`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -366,8 +369,23 @@ the exact public commit/tree/command/package binding SHA-256 is
 `754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`.
 All 32 scientific input hashes, five intervals, six streams, phases, roles, and
 four run orders reconcile to the frozen registration and 33-object receipt;
-the catalog remains registration evidence rather than a runner input. Stage 1
-remains unrun and uninspected.
+the catalog remains registration evidence rather than a runner input.
+
+The first bound four-command batch failed closed before emitting any result
+file. No partial result was opened and the evaluator did not run. The retained
+typed cause is a scratch capture identity conflict when object-local ordinal
+zero restarted for the same stream on the next registered day. This is invalid
+harness evidence, not a corpus or scientific result.
+
+Public PR #90 corrects the runner to use the already-verified archive
+normalization seam and expands the four-run synthetic gate to two chronological
+intervals. Corrected implementation `5859aa7`, merged main `39bda6e`, tree
+`95e67e117fc5508923867bc943dda80d5d0d7a33`, and source SHA-256
+`c31aaa83d2b47aa1c326624a1b039af24284f65a0a5a9e15c9ba4aaabae54fc6`
+pass the complete local gate. The additive corrected-runner binding SHA-256 is
+`ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52`.
+The configuration and every scientific criterion remain unchanged. Fresh valid
+Stage 1 remains unrun and uninspected.
 
 ### 3.5 Real detector selection remains prohibited
 
@@ -433,8 +451,10 @@ A1 descriptor registry                         complete at 5f51e805
 → A12 exact availability/acquisition           pass: 33/33 objects, 325,935,849 bytes
 → A13 offline rehash/structural admission      pass; receipt binding frozen
 → A14 registered event-rich runner             complete; synthetic/full local gate pass
-→ A15 exact public code/command binding        frozen; merge before Stage 1
-→ A16 four exact value-free Stage-1 runs       next; no partial-output inspection
+→ A15 exact public code/command binding        merged before first invocation
+→ A16 first four-command batch                 invalid harness; zero result files
+→ A17 verified-archive correction/rebind       frozen; merge before fresh batch
+→ A18 fresh four exact value-free runs         next; no partial-output inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -711,16 +731,18 @@ rights, caps, stop rules, every object hash, and execution environment are
 frozen before Stage 1. Evidence is in
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
 
-The registered event-rich runner/evaluator is merged publicly through PR #89.
-Its exact tree passes the complete local repository gate, and the additive
-path-free configuration and commit/tree/command/package binding freeze every
-Stage-1 input and invocation before output. No private path, provider body,
-sample, raw result, or scientific outcome enters Git.
+The registered event-rich runner/evaluator is merged publicly through PR #89;
+the first bound four-command batch then failed closed with zero result files.
+PR #90 corrects the multi-interval verified-object boundary without changing
+the frozen configuration, and its exact tree passes the complete local gate.
+The invalid attempts remain retained, with no private path, provider body,
+sample, raw result, or scientific outcome in Git.
 
-Exact next bounded action: publish and merge the additive EXP-0008 runner and
-configuration binding. Then run all four value-free Stage-1 slices into new
-atomic files outside every Git worktree without inspecting partial output, and
-invoke the bound evaluator only after all four commands and file bounds succeed.
+Exact next bounded action: publish and merge the additive EXP-0008 corrected-
+runner binding. Then run a completely fresh four-command Stage-1 batch into a
+new result directory with atomic files outside every Git worktree, without
+inspecting partial output, and invoke the corrected bound evaluator only after
+all four commands and file bounds succeed.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 remains prohibited unless both stations meet
 the frozen floor and every Stage-1 invariant passes. Any future detailed-context

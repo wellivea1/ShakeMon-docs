@@ -1196,15 +1196,27 @@ changing a completion-row state or opening a scientific outcome**:
   `754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`
   freezes the exact public commits/tree, source and Cargo hashes, toolchain,
   four Stage-1 commands, evaluator command, atomic/no-clobber paths, and the
-  no-partial-output-inspection rule before execution. Stage 1 and Stage 2 remain
-  unrun and C1 unchanged.
+  no-partial-output-inspection rule before execution;
+- the first bound four-command batch failed closed with zero result files. No
+  partial result was opened and the evaluator did not run. Machine-report
+  SHA-256 `23cf2cec23772dfcbd2c974bc0e6d9cad7eed4ac1fcabe8e49c5a49016740e5f`
+  retains the typed scratch-capture identity conflict across registered days.
+  It is invalid harness evidence, not a corpus or scientific result; and
+- public PR #90 uses the existing verified-archive normalization seam and adds
+  a two-interval four-run regression without changing configuration or science.
+  Corrected implementation `5859aa7`, merged public main `39bda6e`, exact tree
+  `95e67e117fc5508923867bc943dda80d5d0d7a33`, and additive binding SHA-256
+  `ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52`
+  pass the complete local gate. Fresh valid Stage 1 and Stage 2 remain unrun and
+  C1 unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
 comparison, detector selection, or scientific result. Full criteria/results are in
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md` and
 its paired JSON registrations plus
-`evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
+`evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` and
+`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`.
 
 ## Current conclusion
 
@@ -1226,14 +1238,15 @@ alert policy, public distribution system, or protective automation.
 
 The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
 is complete with a negative exact-key availability result and no acquisition;
-EXP-0008 is receipt- and runner-bound after exact availability/acquisition and
-before Stage 1.
+EXP-0008 is receipt-bound after exact availability/acquisition. Its first bound
+Stage-1 batch is retained as invalid harness evidence with zero result files;
+the corrected runner is additively rebound before a fresh batch.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's additive runner/configuration binding;
-2. run its four registered Stage-1 invocations without inspecting partial
+1. merge EXP-0008's additive corrected-runner binding;
+2. run a fresh four-command Stage-1 batch without inspecting partial
    output and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
 3. run continuous detector/picker evaluation and baseline selection only after
