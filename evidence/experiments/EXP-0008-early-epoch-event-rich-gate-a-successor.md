@@ -1,8 +1,9 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: corpus receipt-bound — exact availability, acquisition, offline
-  verification, and structural admission passed; the registered EXP-0008
-  event-rich runner remains unimplemented and Stage 1 remains unrun
+- Status: runner-ready pre-execution freeze — exact acquisition and structural
+  admission remain receipt-bound; the registered event-rich runner passed its
+  synthetic and complete local gates, and its exact public lineage,
+  configuration, commands, and packages are frozen; Stage 1 remains unrun
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -18,6 +19,12 @@
 - Receipt-bound machine registration:
   `EXP-0008-early-epoch-event-rich-gate-a-receipt-binding.json`, SHA-256
   `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`
+- Frozen Stage-1 configuration:
+  `EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json`, SHA-256
+  `6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd`
+- Frozen public runner and command binding:
+  `EXP-0008-early-epoch-event-rich-gate-a-runner-binding.json`, SHA-256
+  `754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`
 
 ## Hypothesis
 
@@ -417,6 +424,34 @@ reconciliation rehashed every retained object and passed. The exact current
 public tree passes all 60 focused `eew-scedc-manifest` tests. Full evidence is in
 `../reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
 
+Public PR 89 adds the separately registered event-rich runner and evaluator at
+implementation commit `5237c5a`, merged public commit `0cf77d2`, and exact tree
+`03a03eb7c78e0385fc23481e1813a5106987bd8b`. The implementation admits every
+complete miniSEED record in each bound object, selects records by intersection
+with the five registered half-open intervals, and restricts comparison
+denominators to detector windows fully inside each interval. It preserves the
+production normalization and coverage-watermark seams, validates receipt,
+object, stream, phase, role, rate, configuration, and output boundaries, and
+emits only bounded value-free atomic results outside Git. An individual result
+cannot authorize Stage 2; only the four-result evaluator can do so.
+
+The exact tree passed `cargo xtask ci` locally: 1,397 tests, 22 EarthScope
+libmseed differential cases, 28,107 deterministic fuzz-smoke cases, doctests,
+Rustdoc, dependency policy, and repository lints. The 21-test release example
+suite and strict focused Clippy also passed. GitHub Actions run `32743782740`
+executed zero job steps because all 12 jobs were refused by the existing
+account billing/spending-limit condition; it observed no code failure.
+
+The additive path-free run configuration binds 32 scientific inputs from the
+33-object receipt: 30 waveform objects and two StationXML objects. The annual
+catalog is registration evidence and is deliberately not a scientific-runner
+input. All hashes, five interval clocks, six streams, station-local phases,
+roles, and four run orders reconcile exactly. GSC's registered empty location
+is serialized using the production canonical `--` convention; no semantic
+identity or provider key changes. A hash-bound runner preflight accepted the
+schema and `GSC_isolated` run identity, then stopped at a deliberately absent
+receipt before any payload access.
+
 Candidate-valid exposure, waveform morphology, numerical comparison, detector
 or picker performance, latency, warning time, and every scientific outcome
 remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
@@ -424,12 +459,9 @@ remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
 
 ## Decision
 
-Commit and merge the additive corpus receipt binding. Then implement and
-synthetically validate the exact registered event-rich runner without changing
-any station, day, interval, floor, edge rule, equality, or claim boundary.
-Publish that public implementation and add an exact pre-execution binding for
-its commit, tree, command templates, and packages before any Stage-1 run. Only
-then execute the four value-free runs in frozen order, atomically outside every
-Git worktree, and do not inspect any result until all four complete. Stage 2
-remains prohibited unless both exact stations meet the frozen floor and every
-registered Stage-1 invariant passes.
+Commit, publish, and merge this additive runner/configuration binding before
+any Stage-1 invocation. Then execute the four exact value-free runs into new
+atomic files outside every Git worktree without inspecting partial output, and
+invoke the evaluator only after all four commands and file bounds succeed.
+Stage 2 remains prohibited unless the evaluator reports both exact stations at
+or above the frozen floor and every registered Stage-1 invariant passes.

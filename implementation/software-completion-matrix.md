@@ -1135,7 +1135,7 @@ detector comparison, or a scientific result. Full criteria and results are in
 JSON registrations plus
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
 
-### Current-lineage supplement — EXP-0008 registration and receipt-bound acquisition
+### Current-lineage supplement — EXP-0008 receipt- and runner-bound execution
 
 EXP-0008 freezes a separate early-epoch replacement, then completes exact
 availability, acquisition, re-verification, and structural admission **without
@@ -1179,12 +1179,25 @@ changing a completion-row state or opening a scientific outcome**:
   `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`
   freezes all corpus/object identities before Stage 1. Eighty-two reconciliation
   assertions, 33 payload rehashes, and all 60 focused manifest tests pass; and
-- the binding also records that exact public `32f39eb` has no implementation of
-  the registered event-rich runner and no exact Stage-1 command is frozen. The
-  EXP-0005 example is incompatible because it hard-binds another receipt/plan,
-  caps each channel at 400 records, and lacks the five-interval contract. A
-  public implementation and additive commit/tree/command/package binding are
-  required before Stage 1. Stage 1 and Stage 2 remain unrun and C1 unchanged.
+- public PR #89 implements the separately registered event-rich runner and
+  four-result evaluator at implementation commit `5237c5a`, merged public main
+  `0cf77d2`, and exact tree `03a03eb7c78e0385fc23481e1813a5106987bd8b`.
+  The exact tree passes the 1,397-test complete local gate, 22 libmseed cases,
+  28,107 deterministic fuzz-smoke cases, Rustdoc, dependency policy, and
+  repository lints. GitHub Actions run `32743782740` executed zero steps after
+  billing refused all 12 jobs, so it observed no code result;
+- path-free run-configuration SHA-256
+  `6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd`
+  binds 30 waveform and two StationXML inputs, five intervals, six streams,
+  phases, roles, four run orders, the unchanged paired floor/edge rule, and all
+  claim limits to the receipt. The annual catalog remains registration evidence
+  and is deliberately not a scientific-runner input; and
+- runner/command/package binding SHA-256
+  `754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`
+  freezes the exact public commits/tree, source and Cargo hashes, toolchain,
+  four Stage-1 commands, evaluator command, atomic/no-clobber paths, and the
+  no-partial-output-inspection rule before execution. Stage 1 and Stage 2 remain
+  unrun and C1 unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1213,21 +1226,19 @@ alert policy, public distribution system, or protective automation.
 
 The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
 is complete with a negative exact-key availability result and no acquisition;
-EXP-0008 is receipt-bound after exact availability/acquisition and before Stage
-1.
+EXP-0008 is receipt- and runner-bound after exact availability/acquisition and
+before Stage 1.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's additive corpus receipt binding;
-2. implement and synthetically validate its registered event-rich runner, then
-   add the exact public commit/tree/command/package binding before execution;
-3. run its four registered Stage-1 invocations without inspecting partial
+1. merge EXP-0008's additive runner/configuration binding;
+2. run its four registered Stage-1 invocations without inspecting partial
    output and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
-4. run continuous detector/picker evaluation and baseline selection only after
+3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-5. implement association and the remaining scientific chain without inventing
+4. implement association and the remaining scientific chain without inventing
    the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
