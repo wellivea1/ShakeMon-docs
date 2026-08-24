@@ -177,8 +177,11 @@ Current application gaps include:
   complete detector windows inside each registered interval. Its replacement-
   bound exporter emitted a fourth sealed artifact, but the evaluator rejected
   a remaining text consumer of the integer interval observation time. PR #98
-  constructs ObsPy time from exact Unix nanoseconds; a new binding must merge
-  before a seventh attempt. Stage 2 remains unevaluated;
+  constructs ObsPy time from exact Unix nanoseconds and is rebound before the
+  seventh exporter/evaluator completes. All response grids pass, but both
+  stations have zero exact natural-record joins and no required review artifact
+  under the frozen convention. EXP-0008 and C1 close at
+  `insufficient_evidence`;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -218,9 +221,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → registered-interval frame scope correction gated and merged through PR #97
 → sixth exporter succeeds; evaluator rejects observation-time text consumer
 → exact ObsPy nanosecond observation-time correction gated and merged through PR #98
-→ merge the replacement binding before a seventh private Stage-2 export
-→ C1 per-stream DSP comparison and physical review under the frozen convention
-→ continuous detector/picker evaluation and baseline selection
+→ seventh exporter/evaluator complete; all response grids pass; zero exact joins
+→ required physical review unavailable; C1 insufficient evidence; EXP-0008 closed
+→ register a new scientific successor before any changed corpus/reference access
+→ continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
 → measured live profile and live shadow

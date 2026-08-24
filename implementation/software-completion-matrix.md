@@ -1283,13 +1283,19 @@ changing a completion-row state or opening a scientific outcome**:
   observation time as text. No value, plot, or partial output is opened. Public
   PR #98 constructs ObsPy time through the exact nanosecond parameter, advances
   the unreleased interfaces to version 7, and passes the same aggregate gates
-  plus 169 Python tests and an exact-epoch direction regression. A new binding
-  is frozen before a seventh attempt; criteria, corpus, packages, processing,
-  timestamps, thresholds, review slices, and claim limits remain unchanged.
+  plus 169 Python tests and an exact-epoch direction regression. Its binding
+  merges before the seventh exporter/evaluator completes. All six response-grid
+  comparisons pass, but both stations have zero exact natural-record timestamp
+  joins under the frozen no-shift/no-interpolation convention. No required
+  physical-review artifact can be emitted. The preregistered natural-record,
+  review, and C1 verdicts are `insufficient_evidence`; EXP-0008 is complete.
+  Criteria, corpus, packages, processing, timestamps, thresholds, review
+  slices, and claim limits remain unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
-and structural-admission evidence, not a Gate A scientific pass, protected
-comparison, detector selection, or scientific result. Full criteria/results are in
+and structural-admission evidence and a class-4 historical scientific replay
+result. It is not a Gate A pass, protected comparison, detector selection, or
+warning result. Full criteria/results are in
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md` and
 its paired JSON registrations plus
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` and
@@ -1302,7 +1308,8 @@ and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-2-evaluation.{md,json}`.
 
 ## Current conclusion
 
@@ -1344,16 +1351,18 @@ registered-interval-scope correction is synthetically validated and publicly
 merged and replacement-bound before a fourth sealed export, but the evaluator
 rejects a remaining text consumer of the integer interval observation time.
 The version-7 exact ObsPy nanosecond correction is synthetically validated and
-publicly merged, but its replacement internal binding must merge before a
-seventh attempt; Stage 2 remains unevaluated.
+publicly merged and replacement-bound before the seventh exporter/evaluator
+completes. All six response-grid comparisons pass, but both stations have zero
+exact natural-record timestamp joins and every required physical-review class
+is unavailable. EXP-0008 and C1 close at preregistered
+`insufficient_evidence`.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's replacement observation-time binding;
-2. run the now-authorized version-7 exact-bound Stage-2 comparison in an
-   entirely new seventh private output parent and complete DSP Gate A honestly,
-   including every physical review class;
+1. retain EXP-0008 without a same-lineage retry or changed reference rule;
+2. register any scientific successor before new corpus/reference access and
+   preserve the no-fit/no-interpolation contradiction that closed EXP-0008;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

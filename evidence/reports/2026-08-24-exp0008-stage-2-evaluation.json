@@ -1,0 +1,213 @@
+{
+  "schema_version": "eew.exp0008.stage-2-evaluation-report/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "binding": {
+    "public_commit": "eb39574eeda75d347456482cf38a6c14d3d9bff1",
+    "public_tree": "b488fc74c644b1164aa8a71fcac305b4e7033000",
+    "internal_observation_time_binding_merge": "17b4eb757ce43421448611705d9aa7b61ed9d7fa",
+    "observation_time_binding_sha256": "751334a25f9eae6a3a58491ec3ba93f0c784fdcc63db58035439f708710a1cdc",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "execution": {
+    "preflight_bound_hashes_verified": 5,
+    "receipt_objects_present": 33,
+    "receipt_objects_with_wrong_size": 0,
+    "first_and_second_failed_output_parents_retained_empty": true,
+    "third_through_sixth_failed_output_parents_retain_only_their_bound_unopened_exports": true,
+    "seventh_no_clobber_output_parent_verified_empty_before_execution": true,
+    "private_inputs_and_output_outside_every_git_worktree": true,
+    "production_export_invocations": 1,
+    "production_export_exit_code": 0,
+    "offline_evaluator_invocations": 1,
+    "offline_evaluator_exit_code": 0,
+    "network_access_used": false,
+    "partial_output_inspected": false
+  },
+  "artifacts": {
+    "production_export_schema": "eew.gate-a-event-rich-stage-2-production/7",
+    "production_export_bytes": 149096305,
+    "production_export_sha256": "ba5cd197e2da9e919839b467756f3dc314dc44b137aa7f7092e2f88f1dec7fd0",
+    "aggregate_result_schema": "eew.gate-a-event-rich-stage-2-evaluation/7",
+    "aggregate_result_bytes": 39077,
+    "aggregate_result_sha256": "d4300bd25556599d7f61a80f80cfd61465867cb33f140cfd04b0964adea4d0ca",
+    "deterministic_summary_sha256": "55c224130c8827d2561bf718d15b8c48cac27dd2475223baf1446d09965b4e63",
+    "private_review_plot_files": 0,
+    "private_review_plot_bytes": 0,
+    "total_stage_two_artifact_bytes": 149135382,
+    "maximum_stage_two_artifact_bytes": 268435456,
+    "artifact_budget_pass": true
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0"
+  },
+  "response_grid": {
+    "streams_evaluated": 6,
+    "streams_passed": 6,
+    "engine_limits": {
+      "maximum_magnitude_difference": 0.000001,
+      "rms_magnitude_difference": 0.0000001,
+      "absolute_mean_group_delay_difference_seconds": 0.000005,
+      "group_delay_difference_spread_seconds": 0.000005
+    },
+    "engine_worst_observed": {
+      "fine": {
+        "maximum_magnitude_error": 2.6645352591003757e-15,
+        "rms_magnitude_error": 5.166702858723123e-16,
+        "absolute_mean_delay_error_seconds": 8.008325939374986e-18,
+        "delay_error_spread_seconds": 3.410605131648481e-13
+      },
+      "coarse": {
+        "maximum_magnitude_error": 2.220446049250313e-15,
+        "rms_magnitude_error": 5.141750816450381e-16,
+        "absolute_mean_delay_error_seconds": 2.6028898952651022e-17,
+        "delay_error_spread_seconds": 7.815970093361102e-14
+      },
+      "resolution_delta": {
+        "maximum_magnitude_error": 8.881784197001252e-16,
+        "rms_magnitude_error": 1.1256693548626208e-17,
+        "absolute_mean_delay_error_seconds": 1.8020573013276036e-17,
+        "delay_error_spread_seconds": 2.7711166694643907e-13
+      }
+    },
+    "corrected_transfer_limits": {
+      "maximum_magnitude_error": 0.01,
+      "rms_magnitude_error": 0.005,
+      "absolute_mean_delay_error_seconds": 0.0005,
+      "delay_error_spread_seconds": 0.00025
+    },
+    "corrected_transfer_worst_observed": {
+      "fine": {
+        "maximum_magnitude_error": 0.0004890380641913161,
+        "rms_magnitude_error": 0.00006397127179075403,
+        "absolute_mean_delay_error_seconds": 8.65409908253384e-7,
+        "delay_error_spread_seconds": 0.00010242592321370263
+      },
+      "coarse": {
+        "maximum_magnitude_error": 0.0004890380641913161,
+        "rms_magnitude_error": 0.00006397314903806937,
+        "absolute_mean_delay_error_seconds": 8.654099082533814e-7,
+        "delay_error_spread_seconds": 0.00010145804957527976
+      },
+      "resolution_delta": {
+        "maximum_magnitude_error": 0.0,
+        "rms_magnitude_error": 1.8772473153326648e-9,
+        "absolute_mean_delay_error_seconds": 2.8587361969832636e-21,
+        "delay_error_spread_seconds": 9.678736392909214e-7
+      }
+    },
+    "verdict": "pass"
+  },
+  "natural_record_comparison": {
+    "timestamp_join_identity": "exact-no-shift-no-interpolation/1",
+    "stations": {
+      "GSC": {
+        "instrument_class": "strong_motion",
+        "stage_one_candidate_samples": 75950,
+        "frozen_sample_floor": 30000,
+        "exact_timestamp_matched_samples_per_channel": 0,
+        "missing_exact_timestamps_per_channel": 75950,
+        "channels": 3,
+        "canonical_axes": 3,
+        "channel_verdicts": "all_insufficient_evidence_missing_timestamp_join",
+        "canonical_verdicts": "all_insufficient_evidence_missing_timestamp_join",
+        "station_verdict": "insufficient_evidence"
+      },
+      "PASC": {
+        "instrument_class": "broadband",
+        "stage_one_candidate_samples": 39650,
+        "frozen_sample_floor": 30000,
+        "exact_timestamp_matched_samples_per_channel": 0,
+        "missing_exact_timestamps_per_channel": 39650,
+        "channels": 3,
+        "canonical_axes": 3,
+        "channel_verdicts": "all_insufficient_evidence_missing_timestamp_join",
+        "canonical_verdicts": "all_insufficient_evidence_missing_timestamp_join",
+        "station_verdict": "insufficient_evidence"
+      }
+    },
+    "reference_warnings": 0,
+    "fitted_shift_used": false,
+    "interpolation_used": false,
+    "outcome_selected_exclusion_used": false,
+    "verdict": "insufficient_evidence_missing_timestamp_join"
+  },
+  "physical_review": {
+    "aggregate_result_status": "pending",
+    "post_run_disposition": "not_performable_absent_matched_production_reference_samples",
+    "quiet_noisy": {
+      "GSC_eligible_sixty_second_windows": 0,
+      "PASC_eligible_sixty_second_windows": 0,
+      "lowest_and_highest_windows_reviewed": false
+    },
+    "catalog_contexts": [
+      {
+        "interval_id": "2017_041_1005_1020",
+        "event_id": "37580807",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      },
+      {
+        "interval_id": "2017_046_0610_0625",
+        "event_id": "37583871",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      },
+      {
+        "interval_id": "2017_073_0501_0516",
+        "event_id": "37828544",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      }
+    ],
+    "continuity": {
+      "GSC_resets_selected": 12,
+      "GSC_first_recoveries_identified": 12,
+      "GSC_review_artifacts_available": 0,
+      "PASC_resets_selected": 8,
+      "PASC_first_recoveries_identified": 8,
+      "PASC_review_artifacts_available": 0
+    },
+    "instrument_classes_reviewed": 0,
+    "impulsive_examples_observed": 0,
+    "emergent_examples_observed": 0,
+    "required_review_class_absent": true,
+    "verdict": "insufficient_evidence_absent_review_class"
+  },
+  "verdict": {
+    "stage_one": "pass",
+    "stage_two_response_grid": "pass",
+    "stage_two_natural_record": "insufficient_evidence",
+    "stage_two_numerical": "insufficient_evidence",
+    "physical_review": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence",
+    "lineage_disposition": "complete_insufficient_evidence_under_frozen_criteria",
+    "same_lineage_retry_authorized": false,
+    "reason": "zero exact production/reference timestamp joins and absent physical-review classes under the preregistered no-shift/no-interpolation rule"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false
+  }
+}
