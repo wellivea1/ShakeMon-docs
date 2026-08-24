@@ -87,9 +87,12 @@ Remaining integration gaps:
   its exporter emitted a third sealed artifact, but the evaluator rejected a
   boundary-overlap frame outside the frozen Stage-1 denominator. The publicly
   merged version-6 correction binds both sides to complete detector windows
-  inside each registered interval and requires a new internal binding before a
-  sixth attempt. The offline comparison and physical review remain unevaluated
-  and C1 is insufficient evidence;
+  inside each registered interval. Its replacement-bound exporter emitted a
+  fourth sealed artifact, but the evaluator rejected a remaining text consumer
+  of the integer interval observation time. The publicly merged version-7
+  correction uses ObsPy's exact nanosecond constructor and requires a new
+  internal binding before a seventh attempt. The offline comparison and
+  physical review remain unevaluated and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
