@@ -156,7 +156,9 @@ Current application gaps include:
   orchestration failure is retained. The persistent-directory retry then passes
   all four runs and the frozen evaluator: GSC retains 75,950 candidate-valid
   samples, PASC 39,650, all registered equalities pass, and Stage 2 is
-  authorized but remains unimplemented and unrun;
+  authorized. Public PR #92 implements and synthetically validates the frozen
+  exporter/reference evaluator, and its exact criteria and pre-execution
+  binding are frozen before values; Stage 2 remains unrun;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -183,7 +185,8 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → third value-free four-command batch invalid; output parent absent; zero results
 → output-parent orchestration failure retained; persistent directory required
 → fresh value-free Stage 1 passes; both floors and all registered invariants pass
-→ frozen evaluator authorizes Stage 2; implementation/binding required before values
+→ frozen evaluator authorizes Stage 2; implementation merged and binding frozen
+→ merge the pre-execution binding before any private Stage-2 export
 → C1 per-stream DSP comparison and physical review under the frozen convention
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location
