@@ -1,0 +1,152 @@
+{
+  "schema_version": "eew.exp0008.event-rich-stage-1-runner-phase-observation-binding/1",
+  "experiment_id": "EXP-0008",
+  "date_bound": "2026-08-24",
+  "predecessor_binding": {
+    "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-runner-correction-binding.json",
+    "sha256": "ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52",
+    "internal_merge_commit": "284153cc5152a7be4cec839bc4ec917d58eb02a9",
+    "superseded_for_fresh_execution": true,
+    "retained_as_immutable_invalid_attempt_lineage": true
+  },
+  "invalid_attempt_evidence": {
+    "machine_report_path": "evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.json",
+    "machine_report_sha256": "111d5600d0841e7fe1481159c1e83798087f76aab56c722c582e7cdc4156d568",
+    "human_report_path": "evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.md",
+    "human_report_sha256": "d354cb703581b8c18039d06dd6429f9ca73e24aa5c43c97682ea9676929fccb6",
+    "registered_commands_failed": 4,
+    "result_files_emitted": 0,
+    "partial_results_inspected": false,
+    "scientific_outcomes_observed": false
+  },
+  "corrected_public_runner": {
+    "pull_request": 91,
+    "implementation_commit": "454d454a8fcb63399dae92a2490c15792a7aad73",
+    "merged_main_commit": "b66c4a92fb86e500f6d31218352b59e783376893",
+    "tree": "80bce08af9ece2656d0432c2034cad293b5bec39",
+    "runner_identity": "eew-core/event-rich-coverage-watermark-gate-a-replay/1",
+    "evaluator_identity": "eew-core/event-rich-coverage-watermark-gate-a-evaluator/1",
+    "result_schema": "eew.gate-a-event-rich-stage-1/1",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-1-evaluation/1",
+    "source_files": [
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage.rs",
+        "sha256": "3a82236ab497bd1b86930f93d879fc6769f61b7f6496b734b8d0ce81d9ffa6b6"
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+        "sha256": "24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85"
+      }
+    ],
+    "correction": "separate interval-observed record phase from static stream registration identity while retaining and equality-binding every phase observation",
+    "reported_addition": "intervals[].observed_phase_nanos_by_stream",
+    "station_summary_hash_domain": "eew-gate-a-event-rich-station-summaries-v2",
+    "static_registration_field_name_diagnostics": true,
+    "one_nanosecond_multi_interval_regression_present": true
+  },
+  "packages": {
+    "cargo_lock_sha256": "eb4ff8a9e1660157d506e07ed88c47fa8d6397e930b58969aaaf9f3eebcfe900",
+    "eew_core_cargo_toml_sha256": "74c07084664ba4e3f8e6fb65937a323df28b13924ba65ef0c14a27385888825a",
+    "workspace_package_versions": {
+      "eew-capture": "0.1.0",
+      "eew-core": "0.1.0",
+      "eew-domain": "0.1.0",
+      "eew-ingest": "0.1.0"
+    },
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "configuration": {
+    "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json",
+    "schema_version": "eew.gate-a-event-rich-run-configuration/1",
+    "sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "bytes": 11776,
+    "changed_after_invalid_attempts": false,
+    "frozen_inputs_or_criteria_changed": false
+  },
+  "commands": {
+    "working_tree": "public repository checked out at corrected merged main b66c4a92fb86e500f6d31218352b59e783376893 and tree 80bce08af9ece2656d0432c2034cad293b5bec39",
+    "private_placeholders": "local corpus, acquisition-receipt, result, and evaluation paths remain outside every Git worktree and are never expanded in repository evidence",
+    "stage_1": [
+      {
+        "run_id": "GSC_isolated",
+        "environment": "EEW_GATE_A_RESULT_PATH=<new-absolute-no-clobber-GSC-isolated-result-outside-Git>",
+        "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich <private-object-root> <private-acquisition-receipt> <internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd GSC_isolated"
+      },
+      {
+        "run_id": "PASC_isolated",
+        "environment": "EEW_GATE_A_RESULT_PATH=<new-absolute-no-clobber-PASC-isolated-result-outside-Git>",
+        "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich <private-object-root> <private-acquisition-receipt> <internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd PASC_isolated"
+      },
+      {
+        "run_id": "GSC_then_PASC",
+        "environment": "EEW_GATE_A_RESULT_PATH=<new-absolute-no-clobber-GSC-then-PASC-result-outside-Git>",
+        "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich <private-object-root> <private-acquisition-receipt> <internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd GSC_then_PASC"
+      },
+      {
+        "run_id": "PASC_then_GSC",
+        "environment": "EEW_GATE_A_RESULT_PATH=<new-absolute-no-clobber-PASC-then-GSC-result-outside-Git>",
+        "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich <private-object-root> <private-acquisition-receipt> <internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd PASC_then_GSC"
+      }
+    ],
+    "evaluation": {
+      "environment": "EEW_GATE_A_EVALUATION_PATH=<new-absolute-no-clobber-evaluation-result-outside-Git>",
+      "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich-evaluate <internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd <GSC-isolated-result> <PASC-isolated-result> <GSC-then-PASC-result> <PASC-then-GSC-result>"
+    },
+    "orchestration_rule": "use an entirely new result directory; execute all four Stage-1 commands in frozen order; inspect no partial output; evaluate only after all four commands and file bounds succeed"
+  },
+  "validation": {
+    "exact_tree_local_ci": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "tests_passed": 1397,
+      "tests_skipped": 0,
+      "earthscope_libmseed_cases": 22,
+      "deterministic_fuzz_smoke_cases": 28107,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "focused_release_example_tests": {
+      "command": "cargo test --release -p eew-core --example gate_a_coverage",
+      "tests_passed": 21,
+      "verdict": "pass",
+      "registered_intervals_in_fixture": 2,
+      "second_interval_phase_shift_nanos": 1
+    },
+    "github_actions": {
+      "pull_request_run": 32750055826,
+      "merged_main_run": 32750107957,
+      "jobs_per_run": 12,
+      "jobs_with_executed_steps": 0,
+      "disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase",
+      "code_failure_observed": false
+    },
+    "independent_review": "unobserved"
+  },
+  "fresh_execution_state": {
+    "this_phase_observation_binding_must_be_merged_before_rerun": true,
+    "fresh_stage_1_batch_run": false,
+    "fresh_stage_1_output_inspected": false,
+    "stage_2_authorized": false,
+    "stage_2_run": false,
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_1_results_committed": false
+  }
+}

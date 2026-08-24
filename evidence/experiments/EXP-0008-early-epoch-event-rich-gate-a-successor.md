@@ -1,9 +1,10 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: corrected-runner pre-execution freeze — the first four-command batch
-  is retained as invalid harness evidence with zero result files; the corrected
-  multi-interval runner passed its synthetic and complete local gates, and its
-  additive public lineage/command binding is frozen; valid Stage 1 remains unrun
+- Status: phase-observation-corrected pre-execution freeze — two four-command
+  batches are retained as invalid harness evidence with zero result files; the
+  phase-observation correction passed its synthetic and complete local gates,
+  and its additive public lineage/command binding is frozen; valid Stage 1
+  remains unrun
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -29,10 +30,18 @@
   `EXP-0008-early-epoch-event-rich-gate-a-runner-correction-binding.json`,
   SHA-256
   `ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52`
-- Retained invalid-attempt report:
+- Phase-observation-corrected public runner and command binding:
+  `EXP-0008-early-epoch-event-rich-gate-a-runner-phase-observation-binding.json`,
+  SHA-256
+  `ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba`
+- Retained first invalid-attempt report:
   `../reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`;
   machine-report SHA-256
   `23cf2cec23772dfcbd2c974bc0e6d9cad7eed4ac1fcabe8e49c5a49016740e5f`
+- Retained second invalid-attempt report:
+  `../reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`;
+  machine-report SHA-256
+  `111d5600d0841e7fe1481159c1e83798087f76aab56c722c582e7cdc4156d568`
 
 ## Hypothesis
 
@@ -480,17 +489,43 @@ main `39bda6e`, and exact tree
 configuration SHA-256, stations, objects, intervals, phases, floor, edge rule,
 equalities, schemas, and claim limits remain byte-for-byte unchanged.
 
+After the PR #90 rebind merged, a new four-command batch was invoked in frozen
+order. Every command again failed closed and no result file was emitted, so no
+partial result was opened and the evaluator did not run. Bound diagnostics
+showed that only `observed_phase_nanos` changed when the same static stream
+registration advanced between intervals; metadata epoch, response, role, unit,
+rate, declared phase, timing quality, and geometry remained stable. Treating a
+record-local observed phase as static registration identity was a runner harness
+defect, not a corpus or scientific result. The second invalid batch and its
+diagnostics are retained in the paired report without local paths or payload
+values.
+
+Public PR #91 separates interval-observed record phase from static stream
+registration while retaining every observation in
+`intervals[].observed_phase_nanos_by_stream` and equality-binding it into the
+version-2 station-summary digest domain. Its synthetic two-interval fixture
+shifts every second-interval stream by one nanosecond and proves all four runs
+and the evaluator. Implementation commit `454d454`, merged public main
+`b66c4a9`, exact tree `80bce08af9ece2656d0432c2034cad293b5bec39`, and source
+SHA-256 `24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85`
+pass the complete local 1,397-test/22-libmseed/28,107-fuzz gate and 21/21
+release example tests. The configuration and scientific criteria remain
+unchanged. Hosted PR/main runs `32750055826` and `32750107957` executed zero
+steps in all 12 jobs because billing refused the runners; no hosted code result
+was observed.
+
 Candidate-valid exposure, waveform morphology, numerical comparison, detector
 or picker performance, latency, warning time, and every scientific outcome
-remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
-`insufficient evidence`.
+remain unobserved. Two invalid Stage-1 command batches ran, but no valid Stage-1
+result exists and Stage 2 has not run; DSP Gate A and C1 remain `insufficient
+evidence`.
 
 ## Decision
 
-Commit, publish, and merge the additive corrected-runner binding before any
-fresh Stage-1 invocation. Then use an entirely new result directory, execute
-the four exact value-free runs into atomic files outside every Git worktree
-without inspecting partial output, and invoke the evaluator only after all four
-commands and file bounds succeed. Stage 2 remains prohibited unless the
-evaluator reports both exact stations at or above the frozen floor and every
-registered Stage-1 invariant passes.
+Commit, publish, and merge the additive phase-observation-corrected binding
+before any fresh Stage-1 invocation. Then use an entirely new result directory,
+execute the four exact value-free runs into atomic files outside every Git
+worktree without inspecting partial output, and invoke the evaluator only after
+all four commands and file bounds succeed. Stage 2 remains prohibited unless
+the evaluator reports both exact stations at or above the frozen floor and
+every registered Stage-1 invariant passes.

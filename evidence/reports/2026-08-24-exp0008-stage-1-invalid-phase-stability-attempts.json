@@ -1,0 +1,140 @@
+{
+  "schema_version": "eew.exp0008.stage-1-invalid-attempts/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "attempt_sequence": 2,
+  "evidence_class": "component_and_harness_failure_without_scientific_output",
+  "predecessor_binding": {
+    "internal_merge_commit": "284153cc5152a7be4cec839bc4ec917d58eb02a9",
+    "runner_correction_binding_sha256": "ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "public_commit": "39bda6ec38e889d9f9a86523f9eb511ea7c79164",
+    "public_tree": "95e67e117fc5508923867bc943dda80d5d0d7a33"
+  },
+  "registered_batch": {
+    "all_four_commands_invoked_in_frozen_order": true,
+    "partial_result_semantics_inspected": false,
+    "attempts": [
+      {
+        "run_id": "GSC_isolated",
+        "exit_code": 1,
+        "wall_execution_seconds": 30.399,
+        "diagnostic_sha256": "160e5b3f176cfb5ecce497b0557b4db48344b2d15bec8c901f8553dc0c642f3a",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "PASC_isolated",
+        "exit_code": 1,
+        "wall_execution_seconds": 13.669,
+        "diagnostic_sha256": "f1f660fcf5013b8dabe430bb0b1327b4a48b06ff59a3d8a3ca5094eb7a13ad46",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "GSC_then_PASC",
+        "exit_code": 1,
+        "wall_execution_seconds": 33.42,
+        "diagnostic_sha256": "a922508c4698bc7c251e3fc3484ef12d58ba27e7f79ae9221fbd4a8b4382ddce",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "PASC_then_GSC",
+        "exit_code": 1,
+        "wall_execution_seconds": 33.392,
+        "diagnostic_sha256": "18f7f6e058e99bfeb3c6789df92a0f43906a60de714f96e559faa9b9d4f5062b",
+        "result_file_emitted": false
+      }
+    ],
+    "all_four_result_files_emitted": false,
+    "evaluator_invoked": false,
+    "stage_two_authorized": false,
+    "stage_two_run": false
+  },
+  "diagnostic_attempts": [
+    {
+      "invocation": "corrected_direct_bound_binary_GSC_isolated_diagnostic_only",
+      "exit_code": 1,
+      "diagnostic_sha256": "dc7040f24cc79499c5e8aff15a1ff94627b2b86d25dffcd174ada1e098d44fa4",
+      "terminal_category": "stream_registration_changed_between_intervals",
+      "result_file_emitted": false
+    },
+    {
+      "invocation": "unbound_field_name_only_direct_binary_GSC_isolated_diagnostic_only",
+      "exit_code": 1,
+      "diagnostic_sha256": "3d983540ae6e39a3507a21fd815e8ee1c76c2c65fcfc9ffbb9be82f69643adbd",
+      "changed_field_names": [
+        "observed_phase_nanos"
+      ],
+      "result_file_emitted": false
+    }
+  ],
+  "root_cause": {
+    "category": "interval_observation_misclassified_as_static_registration_identity",
+    "stream": "CI.GSC.--.HNZ",
+    "only_changed_field": "observed_phase_nanos",
+    "verified_static_fields": [
+      "fdsn",
+      "group",
+      "role",
+      "metadata_snapshot_sha256",
+      "metadata_epoch_sha256",
+      "response_sha256",
+      "physical_unit",
+      "sample_rate_hz",
+      "declared_phase_nanos",
+      "timing_basis",
+      "timing_quantum_nanos",
+      "azimuth_degrees",
+      "dip_degrees"
+    ],
+    "interpretation": "record start phase is an observed property of each registered interval; it must be reported and equality-bound, while only metadata/role/grid/timing/geometry identity is required to remain static"
+  },
+  "correction": {
+    "public_pull_request": 91,
+    "implementation_commit": "454d454a8fcb63399dae92a2490c15792a7aad73",
+    "merged_main_commit": "b66c4a92fb86e500f6d31218352b59e783376893",
+    "tree": "80bce08af9ece2656d0432c2034cad293b5bec39",
+    "event_rich_source_sha256": "24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85",
+    "implementation": "compare only static registration fields, report every interval's observed phase by exact stream, require the phase-observation stream set, and include phase observations in the station equality hash",
+    "station_summary_hash_domain": "eew-gate-a-event-rich-station-summaries-v2",
+    "regression": "the two-interval four-run fixture shifts all second-interval streams by one nanosecond, retains both phase maps, and passes isolated/combined evaluation",
+    "configuration_changed": false,
+    "declared_phase_or_scientific_criterion_changed": false,
+    "runner_identity_or_result_schema_identity_changed": false
+  },
+  "corrected_exact_tree_local_gate": {
+    "command": "cargo xtask ci",
+    "verdict": "pass",
+    "tests_passed": 1397,
+    "tests_skipped": 0,
+    "earthscope_libmseed_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "rustdoc": "pass",
+    "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+    "repository_lints": "pass",
+    "focused_release_example_tests_passed": 21
+  },
+  "hosted_ci": {
+    "pull_request_run": 32750055826,
+    "merged_main_run": 32750107957,
+    "jobs_per_run": 12,
+    "executed_steps_per_run": 0,
+    "disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase",
+    "code_failure_observed": false
+  },
+  "verdict": {
+    "attempt_valid_for_stage_1": false,
+    "corpus_failure_observed": false,
+    "scientific_outcome_observed": false,
+    "dsp_gate_a": "unchanged_insufficient_evidence",
+    "next_action": "merge_an_additive_exact_phase_observation_binding_before_any_fresh_four_run_batch"
+  },
+  "privacy_and_claim_limits": {
+    "local_paths_recorded": false,
+    "provider_payloads_or_samples_recorded": false,
+    "raw_stage_1_results_exist": false,
+    "warning_capability": false,
+    "latency_or_warning_claim": false,
+    "detector_or_picker_selection": false,
+    "operational_qualification": false
+  }
+}
