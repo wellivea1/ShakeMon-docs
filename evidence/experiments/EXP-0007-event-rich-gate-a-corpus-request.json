@@ -1,0 +1,36 @@
+{
+  "schema_version": "eew.scedc-corpus-plan.request/1",
+  "plan_id": "ci-gate-a-development-2017-010-011-234-262-v1",
+  "stage": "gate_a_development",
+  "access_date": "2026-08-24",
+  "stations": [
+    {
+      "station": "GSC",
+      "location": "",
+      "channels": [
+        "HNZ",
+        "HNN",
+        "HNE"
+      ],
+      "split_role": "development",
+      "rationale": "strong-motion path, contrasting remote site, prior continuity evidence, and catalog-selected M4.12/M3.65 context"
+    },
+    {
+      "station": "PASC",
+      "location": "00",
+      "channels": [
+        "HHZ",
+        "HHN",
+        "HHE"
+      ],
+      "split_role": "development",
+      "rationale": "urban broadband path, prior gap and metadata evidence, and catalog-selected nearby M3.61 context"
+    }
+  ],
+  "days": [
+    "2017-010",
+    "2017-011",
+    "2017-234",
+    "2017-262"
+  ]
+}
