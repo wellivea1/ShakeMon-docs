@@ -384,6 +384,14 @@ Compare PMTiles v3 with one alternative such as GeoPackage. Adopt one only after
 parser security, resource, determinism, license, attribution, performance, and
 Windows packaging review.
 
+Execution cursor: the post-registration double-build/package inventory is
+complete at public `8fc563e`, merged as main `6996b23`. The exact PMTiles/MVT
+stack fails the real-fixture coordinate-sequence invariant and stops before
+timing. GeoPackage passes only the deterministic semantic stage and continues
+to the registered fresh-subprocess fault/resource/packaging/timing gates. No
+format is adopted and no detailed-corpus need has been demonstrated; see
+`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+
 ### GIS-4/GIS-5 — scientific and live integration
 
 Attach source/arrival/shaking/site-impact products as C2/C3 advance, then use the

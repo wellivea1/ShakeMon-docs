@@ -807,6 +807,16 @@ Compare PMTiles and GeoPackage against actual requirements; measure parser
 security, cold open, tile lookup, memory, package size, pan/zoom latency,
 licensing, attribution, and Windows packaging. Adopt one only if needed.
 
+Current execution at public `8fc563e`, merged by PR #82 as main `6996b23`:
+the registered pre-timing inventory and double-build gate are complete. Both
+candidates satisfy package-size/determinism/provenance and synthetic query
+semantics. The exact PMTiles/MVT representation loses 167 real-fixture
+coordinate tuples, fails the frozen semantic gate, and stops before timing.
+GeoPackage preserves both fixtures exactly and continues only to the registered
+fault/resource/packaging/timing gates. This is not adoption; the detailed-
+corpus need gate remains absent. Evidence is in
+`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+
 ### GIS-4/5 — science and live integration
 
 Render detections/picks now; attach association/source/arrival/shaking/site
@@ -873,8 +883,8 @@ invent missing C2/C3 products.
 | Regional camera/display transform | Small in-tree pure implementation | Preferred GIS-0 boundary |
 | Geometry/geodesy/index | Rust `geo`/`rstar` | Evaluate through a narrow spike |
 | General CRS/datum transforms | PROJ | Defer until needed; review native packaging |
-| Immutable local vector tiles | PMTiles v3 | Preferred detailed-package spike |
-| Editable/imported features | GeoPackage | Secondary candidate |
+| Immutable local vector tiles | PMTiles v3 | Exact registered stack failed real-fixture semantic gate; stopped before timing |
+| Editable/imported features | GeoPackage | Deterministic gate passed; fault/resource/timing evaluation continues for immutable read-only role |
 | Full external map engine | MapLibre Native | Not default; duplicate renderer and experimental Rust bridge |
 | Bundled low-detail context | Natural Earth-derived artifact | Preferred GIS-1 source |
 | Detailed world context | OSM-derived artifact | Optional after ODbL review |
@@ -905,14 +915,14 @@ final main `8c46fea`. Evidence is in
 remains absent until authoritative source/arrival/shaking inputs and uncertainty
 propagation exist.
 
-The next bounded GIS package is the now-registered GIS-3 comparison and parser-
-security spike in
-`evidence/experiments/EXP-0006-detailed-local-context-format-comparison.md`.
-Execute its frozen PMTiles-v3/MVT, GeoPackage-vector, and current-baseline
-comparison against the actual immutable local-context role: licensing/
-attribution, bounded offsets/directories/compression/geometry, deterministic
-process-cold open and lookup, memory/package size, pan/zoom latency, failure
-isolation, and Windows packaging. Adopt neither format without all registered
+The GIS-3 pre-timing inventory is complete at public `8fc563e` / main
+`6996b23`; see
+`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`. The exact
+PMTiles/MVT stack failed the real-fixture coordinate-sequence gate and is
+stopped before timing. The next bounded GIS action is the registered fresh-
+subprocess GeoPackage malformed-input/resource suite. If and only if those
+safety gates pass, run the frozen cold-open and steady-query timing and record
+Windows packaging/license inventory. Adopt no format without all registered
 evidence, an admitted detailed-corpus need, and a later ADR. Do not add runtime
 network access, a public tile service, geocoding, OS-location permission, or a
-second renderer in that comparison.
+second renderer.

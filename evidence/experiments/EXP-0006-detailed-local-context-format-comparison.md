@@ -1,6 +1,8 @@
 # EXP-0006 — Detailed local-context package format and parser-security comparison
 
-- Status: registered — execution has not started
+- Status: execution in progress — pre-timing package inventory complete;
+  exact PMTiles/MVT stack failed the real-fixture semantic gate and stopped;
+  GeoPackage fault/resource/timing gates remain
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: GIS-3, Iteration 3/4 product-reachability
@@ -456,13 +458,33 @@ versions/commits.
 
 ## Results
 
-Not executed. Complete only after the registration commit is merged. Include
-exact public/internal commits, commands, toolchain/hardware, candidate feature
-graphs, fixture/package/fault-corpus hashes, all raw denominators and slices,
-machine-readable output, failures, confidence/timing summaries, and rollback.
+The preregistered package-inventory stage executed only after the registration
+merge. Public implementation `8fc563e`, merged by PR #82 as main `6996b23`,
+builds the exact real and registered synthetic fixtures twice per
+representation, requires byte identity, reopens them through bounded candidate
+paths, and publishes exact hashes/provenance/semantic receipts before timing.
+
+Deterministic package-size/provenance gates pass for all representations. Both
+standard candidates retain exact feature identities/properties and both match
+all 256 synthetic query receipts. GeoPackage retains the exact real and
+synthetic coordinate sequences. PMTiles/MVT retains 108,800/108,800 synthetic
+tuples within 0.500001 tile unit but only 13,920/14,087 real tuples. That exact
+stack therefore fails the registered real-fixture semantic invariant. Per the
+frozen stop rule, no PMTiles timing was run and none may be added to this
+lineage.
+
+GeoPackage may continue to its fresh-subprocess malformed-input/resource,
+packaging/license-inventory, and timing gates. No candidate-wide pass or format
+adoption exists, and the rights-cleared detailed-corpus need gate remains
+absent. Full partial evidence is in
+`../reports/2026-08-24-gis3-package-inventory.{md,json}` and the public
+`tools/gis-format-spike/evidence/package-inventory.json`.
 
 ## Decision
 
-Pending. Do not rewrite these criteria after seeing execution output. A pass
-cannot adopt a format without the separate need gate and ADR; a negative result
-must be retained.
+Partial disposition: kill the exact registered PMTiles-0.24.0 plus
+MVT-reader-2.4.0 representation for this frozen role and retain its negative
+result; continue GeoPackage only to the still-pending registered gates. Overall
+decision remains pending. Do not rewrite these criteria after seeing execution
+output. A later pass cannot adopt a format without the separate need gate and
+ADR.

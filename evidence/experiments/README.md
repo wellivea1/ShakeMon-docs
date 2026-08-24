@@ -13,4 +13,5 @@ Current records:
 - `EXP-0004` — causal archive availability;
 - `EXP-0005` — coverage-watermark scientific replay;
 - `EXP-0006` — detailed local-context package format and parser-security
-  comparison (registered; execution not started).
+  comparison (execution in progress: PMTiles semantic fail/stop; GeoPackage
+  safety/resource/timing gates pending).

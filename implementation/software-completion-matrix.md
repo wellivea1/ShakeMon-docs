@@ -940,6 +940,40 @@ privacy/security certification, independent review, and operational
 qualification remain absent. Full evidence is in
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`.
 
+### Current-lineage supplement — GIS-3 pre-timing package inventory
+
+Exact public implementation `8fc563e3adf58fe8500ce8a0f7e9b368a7dfe75a`,
+merged by PR #82 as main `6996b23404db03e1ed71885ecae41b89e86cd917`,
+completes the registered EXP-0006 pre-timing package stage **without changing
+any completion-row state**:
+
+- the standalone production-workspace-excluded Rust spike admits the exact
+  current package, generates the frozen 340-tile/32,640-feature synthetic
+  fixture, independently builds baseline, PMTiles/MVT, and GeoPackage outputs
+  twice, refuses byte drift, and commits exact hashes/provenance before timing;
+- every artifact is below 64 MiB and retains exact source inventory, style,
+  license, and attribution. Both candidates retain exact feature identities/
+  properties and all 256 synthetic query receipts;
+- GeoPackage retains 14,087/14,087 real and 108,800/108,800 synthetic tuples.
+  The exact PMTiles/MVT stack retains the synthetic 108,800 within the frozen
+  half-unit tolerance but only 13,920/14,087 real tuples, so it fails the
+  semantic invariant and is stopped before timing under the registered rule;
+- PMTiles uses an owned bounded no-network/no-mmap path and narrow range/gzip/
+  directory/MVT preflight. GeoPackage uses a read-only hardened SQLite profile,
+  exact DDL/catalogues, pre-upstream GPB/WKB scanning, and complete R-tree
+  audit; the required fresh-subprocess fault/resource suite remains pending;
+- release tests pass 10/10 with strict all-feature Clippy, deterministic double
+  build, and locked production metadata/root lock unchanged. Hosted run
+  `32703590714` executed zero steps in all 12 jobs under the recorded billing/
+  spending condition and contributes no hosted evidence.
+
+This is class-5/6 package and registered-synthetic evidence plus class-7 source
+inspection, not product-reachable detailed context. It neither adopts a format
+nor changes SC-UI-05: GeoPackage safety/resource/timing/packaging/license gates
+and the separate rights-cleared detailed-corpus need remain absent. Full
+evidence is in
+`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -952,17 +986,18 @@ source, package-generation, manifest, style-verification, decoding, client-
 loading, cache, label-layout, below-science rendering, and current value-free
 monitored-site backend/client boundaries. It is not software-complete.
 The detector baseline is unselected; GIS-2 is complete for the current explicit
-unavailable-impact boundary, but detailed-context and available-site-impact work
-remain incomplete; and there is no
+unavailable-impact boundary. GIS-3 has a retained negative PMTiles result and a
+GeoPackage candidate still awaiting safety/resource/timing gates, so detailed-
+context and available-site-impact work remain incomplete; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. register and execute the bounded GIS-3 PMTiles-v3 versus GeoPackage format,
-   parser-security, licensing/attribution, resource/performance, determinism,
-   and Windows-packaging comparison; adopt neither without evidence;
+1. execute the remaining registered GeoPackage fault/resource/timing,
+   licensing, and Windows-packaging gates; keep the failed PMTiles stack
+   stopped and adopt neither without the separate need gate;
 2. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
 3. run continuous detector/picker evaluation and baseline selection only after

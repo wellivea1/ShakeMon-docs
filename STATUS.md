@@ -15,14 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         8c46fea1c95d6540f322a2a8c820ca77078c2921
-Public milestone:    9f1e67f289034a8854df55f3e7df025b5cf29f67 +
-                     3991eddb55512e42e3574c475ebdd170b1880359 (PRs #80/#81)
+Public main:         6996b23404db03e1ed71885ecae41b89e86cd917
+Public milestone:    8fc563e3adf58fe8500ce8a0f7e9b368a7dfe75a (PR #82)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact public milestone head completed one uninterrupted local aggregate
-gate in this environment:
+The preceding application head `8c46fea` completed one uninterrupted local
+aggregate gate in this environment:
 
 ```text
 cargo xtask ci: pass
@@ -34,11 +33,18 @@ verification, and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
+At exact GIS-3 implementation `8fc563e`, the standalone excluded spike passes
+10/10 release tests, warning-denied all-feature Clippy, formatting, two
+independent byte-identical builds, full candidate reopen/semantic receipts, and
+locked production-workspace metadata with no root `Cargo.lock` change. This is
+the registered pre-timing gate, not another aggregate application gate.
+
 This is one maintainer environment, not independent review. The published PR
-series through #81 has no independent reviewer approval at this cursor; merge
+series through #82 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. The
+GIS-3 hosted run `32703590714` did the same. The
 recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -47,21 +53,19 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     GIS-3 detailed-package comparison registered; not executed
-Engineering gate:      GIS-2 pass; GIS-3 pending execution under EXP-0006
+Bounded milestone:     GIS-3 pre-timing package inventory complete
+Engineering gate:      PMTiles semantic fail/stop; GeoPackage deterministic pass, safety/timing pending
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public trees and tests merged through PR #81,
-ADR-0046, and
-`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}` plus
-`evidence/reports/2026-08-24-gis2-site-console.{md,json}`. Planning 15
-classifies this as routine engineering; the evidence records protocol
-compatibility, bounds, persistence/restart/reconnect, privacy deletion,
-diagnostic omission, client-local draft/save interaction, typed live marks and
-inspection, and explicit unavailable impact without creating a gate-changing
-benchmark stack or scientific result.
+Canonical evidence is the exact public tree merged through PR #82, ADR-0046,
+`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
+`evidence/reports/2026-08-24-gis2-site-console.{md,json}`, and
+`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`. Planning 15
+classifies these as routine engineering. The GIS-3 record is package,
+registered-synthetic, and component evidence only; it adds no scientific,
+cartographic-need, security-qualification, or operational result.
 
 ## 2. Product-reachable application
 
@@ -156,6 +160,9 @@ GIS-1 interaction/UI integration — pass at public 01b39d9; merged main 980f430
 GIS-2 backend/protocol/privacy — pass at public 2355f13; merged main e654c63
 GIS-2 client/physical interaction — pass at public 9f1e67f + 3991edd;
   final main 8c46fea
+GIS-3 pre-timing package gate — PMTiles/MVT fail/stop on real semantics;
+  GeoPackage deterministic semantics pass with safety/timing pending at
+  public 8fc563e; final main 6996b23
 ```
 
 H1 physical user testing may continue. It is not detector or warning evidence.
@@ -336,7 +343,8 @@ extract MapCameraState and renderer-independent display transform complete 1b504
 → add monitored-site/privacy contracts and backend site registry complete 2355f13
 → add transient/save site UI, typed live marks/inspector/edit/delete/select complete 9f1e67f + 3991edd
 → add available site-impact products when source/arrival/shaking products exist
-→ evaluate one detailed local map package format
+→ GIS-3 double-build/provenance/semantic package gate complete 8fc563e
+  PMTiles/MVT failed/stopped; GeoPackage fault/resource/timing gates pending
 ```
 
 GIS context does not block C1. Scientific work does not wait for a basemap.
@@ -457,45 +465,51 @@ Standing-lane status at this milestone:
   material changed; immutable readers and the differential verifier remain
   green;
 - CI/replay/corpus: all complete-local-gate constituents are green at exact
-  final public tree `5fee99f1c021f759812e316ba637a43344697cd1`, including
+  application tree `5fee99f1c021f759812e316ba637a43344697cd1`, including
   one uninterrupted `cargo xtask ci` with 1,392 tests and 28,107 fuzz-smoke
-  cases; hosted runs `32695609163` and `32697423844` started zero steps in all
-  12 jobs, and independent evidence remains absent under ADR-0045;
-- security/dependencies: both root and fuzz advisory, ban, license, and source
-  policies pass. No new crate/version/license, credential, signing, provider,
-  dataset, or network boundary entered the client package. Registry/message/
-  site/file/queue bounds, optimistic revision refusal, atomic-write failure,
-  local-pipe identity, diagnostics omission, stale/disconnected mutation
-  refusal, exact-after-selection accessibility, and deletion stream rotation
-  are explicit and green;
+  cases. Exact GIS-3 `8fc563e` separately passes 10 release tests, strict
+  Clippy, deterministic double-build, and locked-workspace checks. Hosted runs
+  `32695609163`, `32697423844`, and GIS-3 `32703590714` started zero steps in
+  all 12 jobs, and independent evidence remains absent under ADR-0045;
+- security/dependencies: existing root/fuzz policies passed at the preceding
+  aggregate tree. GIS-3 candidate crates are confined to a standalone excluded
+  crate and standalone lock; the production graph/lock is unchanged. PMTiles
+  mmap/network backends are excluded, while GeoPackage is read-only/hardened
+  with exact DDL/catalogue, GPB/WKB, and R-tree preflight/audit. The registered
+  subprocess fault/resource suite remains pending, so no parser-security gate
+  is claimed;
 - publication/privacy: public PRs #80/#81 add Rust client/renderer code and
   synthetic tests, but no real user location, provider payload, waveform value,
   external dataset, credential, signing material, or publication exception.
+  Public PR #82 adds a project-authored offline spike, standalone lock, and
+  exact derived package hashes/provenance; generated candidate files remain
+  ignored and no new upstream/provider payload is tracked.
   Exact registry paths and private site fields remain excluded from default
   diagnostics; default/unselected map accessibility omits coordinates. The two
   physical review registries were synthetic, exact temporary files and were
   removed. The four raw Stage-1 files remain outside Git.
 
-EXP-0006 now freezes the GIS-3 role, exact current and synthetic fixtures,
-candidate versions, query orders, parser/fault corpus, resource/performance
-budgets, source-observed upstream risks, and promote/continue/kill rules before
-dynamic execution. No benchmark, package-size, crash, allocation, or fault-
-corpus outcome has been inspected.
+EXP-0006 pre-timing execution is now published. All representations satisfy
+package-size/determinism/provenance; GeoPackage retains both fixtures exactly.
+The exact PMTiles/MVT stack retains identities/properties but loses 167 real-
+fixture coordinate tuples, fails the frozen semantic invariant, and is stopped
+before timing. The negative result is retained in
+`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`. No format is
+adopted and the detailed-corpus need gate is absent.
 
-Exact next bounded action: implement and execute the EXP-0006 offline comparison
-and parser-security spike against the actual immutable local-context role:
-license/attribution, bounded offset/directory/compression/geometry parsing,
-deterministic process-cold open and viewport lookup, memory/package size/pan-
-zoom latency, failure isolation, and Windows packaging. Publish the negative
-result if neither candidate passes. Adopt neither without the registered need
-gate and a later ADR. Do not add runtime network access, a public tile service,
-geocoding, OS-location permission, a second renderer, or scientific authority.
+Exact next bounded action: execute the registered fresh-subprocess GeoPackage
+malformed-input and resource suite under the EXP-0006 caps. Only after those
+safety gates pass may the frozen 31-run cold-open and complete steady-query
+timing proceed. Record Windows packaging and the exact license inventory in the
+same lineage. Do not time the failed PMTiles stack, weaken the tuple invariant,
+add runtime network access, a public tile service, geocoding, OS-location
+permission, a second renderer, or scientific authority.
 
 After that bounded action:
 
 1. Continue H1 physical user testing.
-2. Evaluate and, only if justified, adopt one detailed local package after the
-   registered GIS-3 comparison, licensing, and parser-security spike.
+2. Continue only GeoPackage through the remaining registered GIS-3 gates;
+   adoption still requires a separately admitted detailed-corpus need and ADR.
 3. Register any broader natural corpus as a separate scientific lineage before
    inspecting it; do not run Stage 2 for EXP-0005.
 
