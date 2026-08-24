@@ -1244,7 +1244,14 @@ changing a completion-row state or opening a scientific outcome**:
   `3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59`
   and a path-free commit/tree/source/package/command binding are frozen before
   any private Stage-2 export. This is implementation and registered synthetic/
-  fault-injection evidence, not the still-unrun scientific comparison.
+  fault-injection evidence, not the still-unrun scientific comparison; and
+- the first bound Stage-2 exporter attempt fails closed with zero artifacts
+  because interval-specific output phase was compared inside a stream-static
+  design. No evaluator, value, or plot was opened. Public PR #93 corrects that
+  harness split, advances the unreleased interfaces to version 2, and passes the
+  same 1,400-test/28,107-fuzz/164-Python gates plus a two-interval one-nanosecond
+  phase regression. A replacement binding is frozen before retry; criteria,
+  corpus, thresholds, review slices, and claim limits remain unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1282,15 +1289,18 @@ Stage-1 batch and the post-PR-#90 second batch are retained as invalid harness
 evidence with zero result files. The post-binding third batch is retained as an
 invalid absent-output-parent attempt with zero result files; the unchanged
 PR-#91 binding then passes a persistent-directory four-run batch and evaluator.
-Stage 2 is authorized, publicly implemented, synthetically validated, and
-pre-execution bound, but remains unrun.
+Stage 2 is authorized and publicly implemented. Its first bound exporter
+attempt is retained as an invalid zero-artifact harness result; the version-2
+interval-phase correction is synthetically validated and replacement-bound, but
+Stage 2 remains unevaluated.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's frozen Stage-2 execution binding;
-2. run the now-authorized exact-bound Stage-2 comparison
-   and complete DSP Gate A honestly, including every physical review class;
+1. merge EXP-0008's replacement interval-phase binding;
+2. run the now-authorized version-2 exact-bound Stage-2 comparison in a new
+   private output parent and complete DSP Gate A honestly, including every
+   physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

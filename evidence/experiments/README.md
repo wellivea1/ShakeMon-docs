@@ -22,7 +22,9 @@ Current records:
   partial manifest is not acquired and neither Stage 1 nor Stage 2 runs).
 - `EXP-0008` — early-epoch event-rich Southern California Gate A successor
   (registered before any new listing; all 33 exact objects then resolved,
-  acquired, rehashed, structurally admitted, and receipt-bound before Stage 1.
-  The registered event-rich runner is not yet implemented; command binding,
-  candidate-valid exposure, morphology, scientific comparison, Stage 1, and
-  Stage 2 remain unobserved).
+  acquired, rehashed, structurally admitted, and receipt-bound before Stage 1;
+  all four value-free Stage-1 runs and the evaluator pass and authorize Stage 2.
+  The first bound Stage-2 exporter attempt emits zero artifacts after a
+  static-versus-interval timing-basis refusal. The version-2 correction passes
+  locally and requires a replacement merged binding before retry; Stage-2
+  numerical and physical-review outcomes remain unobserved).

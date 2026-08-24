@@ -73,9 +73,11 @@ The merged scientific tree also contains:
 Remaining integration gaps:
 
 - the EXP-0008 persistent Stage-1 batch and evaluator pass every engineering
-  invariant and the paired exposure floor, so Stage 2 is authorized; the frozen
-  offline comparison and physical review remain unrun and C1 is insufficient
-  evidence;
+  invariant and the paired exposure floor, so Stage 2 is authorized. Its first
+  exporter attempt emitted no artifact after a static/interval timing-basis
+  harness refusal; the version-2 correction passes locally and requires a
+  replacement merged binding before retry. The offline comparison and physical
+  review remain unevaluated and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
@@ -482,10 +484,10 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. EXP-0008 Stage 1 pass; Stage 2 authorized, implementation/binding next
+A. EXP-0008 Stage 1 pass; Stage-2 v2 correction merged, replacement binding next
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
-D. H1 map-legibility and control-density physical review/focused fixes — next
+D. H1 map-legibility and control-density physical review/focused fixes — complete
 ```
 
 None waits for the other except where an explicit product or gate dependency is
