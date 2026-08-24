@@ -348,3 +348,18 @@ Current GIS-3 pre-timing package evidence:
   already-stopped PMTiles stack; application integration is not executed, the
   detailed-corpus need remains insufficient evidence, and adoption is
   prohibited.
+
+Current H1 map-legibility/control-density evidence:
+
+- [`2026-08-24-h1-map-legibility-control-density.md`](2026-08-24-h1-map-legibility-control-density.md)
+  and
+  [`2026-08-24-h1-map-legibility-control-density.json`](2026-08-24-h1-map-legibility-control-density.json),
+  the exact live regular-grid generation/render path, native coalesced boundary,
+  fixed-domain ramp, context/science paint-order, 34 px app-bar, default-
+  collapsed labelled side-column, deterministic golden, rejected and accepted
+  one-host performance, complete local-gate, zero-step hosted, and 1440×900
+  physical/accessibility result for public PR #88. The console still has no
+  typed intensity-grid renderer or authoritative ground-motion producer;
+  cosmetic hex resampling is prohibited, detailed local context remains absent,
+  and scientific, supported-platform, independent-review, and operational
+  claims remain open.
