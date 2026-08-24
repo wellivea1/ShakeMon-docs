@@ -140,12 +140,14 @@ Current application gaps include:
   froze a separate event-rich development request and comparison criteria before
   new event-day waveform access, then stopped when six exact GSC event-day
   strong-motion objects were absent; no object acquisition occurred. EXP-0008
-  now freezes a separately selected early-epoch replacement before any new
-  listing or waveform access;
+  separately froze an early-epoch replacement, then passed exact availability,
+  acquisition, offline re-verification, and structural admission. Its additive
+  receipt binding is frozen before Stage 1, which remains unrun;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
-- the map has scientific product rendering but no GIS context or monitored-site
-  privacy/product path.
+- the map has bounded low-detail GIS context and a value-free monitored-site
+  privacy/product path, but no detailed local context or available site-impact
+  science.
 
 ## 7. Current parallel execution lanes
 
@@ -156,8 +158,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → EXP-0007 broader event-rich development corpus registered before inspection
 → exact availability failed/stopped at 21/27 objects; no acquisition or Stage 1
 → EXP-0008 early-epoch replacement registered before any new listing
-→ exact 13-request availability; acquire only if all 33 objects resolve
-→ receipt-bound execution registration before scientific inspection
+→ exact 13-request availability and 33-object acquisition pass
+→ offline re-verification and receipt-bound registration complete before science
+→ implement and synthetically gate the exact registered event-rich runner
+→ additive public-commit/command/package binding before execution
 → value-free Stage 1 on the frozen EXP-0008 lineage
 → C1 per-stream DSP comparison only when the frozen paired exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection

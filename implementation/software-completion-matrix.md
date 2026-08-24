@@ -1135,10 +1135,11 @@ detector comparison, or a scientific result. Full criteria and results are in
 JSON registrations plus
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
 
-### Current-lineage supplement — EXP-0008 pre-access registration
+### Current-lineage supplement — EXP-0008 registration and receipt-bound acquisition
 
-EXP-0008 freezes a separate early-epoch replacement **without changing a
-completion-row state or opening a new waveform outcome**:
+EXP-0008 freezes a separate early-epoch replacement, then completes exact
+availability, acquisition, re-verification, and structural admission **without
+changing a completion-row state or opening a scientific outcome**:
 
 - exact request
   `EXP-0008-early-epoch-event-rich-gate-a-corpus-request.json`, SHA-256
@@ -1160,16 +1161,37 @@ completion-row state or opening a new waveform outcome**:
   The exact catalog contexts are M3.44 on 2017-041, M3.39 on 2017-046, and
   M3.61 on 2017-073;
 - selection used only admitted catalog/StationXML and the published EXP-0007
-  availability result. No new listing, selected-day body, sample value,
-  continuity result, corrected/reference result, detector output, or scientific
-  result was accessed. Exact availability and every scientific outcome remain
-  unobserved; any missing key stops acquisition.
+  availability result. No selected-day sample value, continuity result,
+  corrected/reference result, detector output, or scientific result was
+  accessed before registration;
+- all 13 exact listings return HTTP 200 XML over TLS 1.3 and resolve 33/33
+  planned objects. The 138 unplanned observations are counted but never
+  substituted, and the exact set is transfer-ready at 325,935,849 bytes;
+- acquisition retrieves and hash-verifies all 33 objects with zero failure,
+  then the receipt-bound resume path rehashes all 33 with zero HTTP requests.
+  All payloads stay private and redistribution remains unauthorized;
+- 30 waveform inventories admit 597,130/597,130 records and describe
+  259,054,072 samples; all GSC/PASC records join uniquely to exact StationXML,
+  and the catalog admission reproduces the three frozen event identities. Raw
+  continuity counts are structural only, not candidate-valid or morphology
+  evidence; and
+- receipt-bound registration SHA-256
+  `d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125`
+  freezes all corpus/object identities before Stage 1. Eighty-two reconciliation
+  assertions, 33 payload rehashes, and all 60 focused manifest tests pass; and
+- the binding also records that exact public `32f39eb` has no implementation of
+  the registered event-rich runner and no exact Stage-1 command is frozen. The
+  EXP-0005 example is incompatible because it hard-binds another receipt/plan,
+  caps each channel at 400 records, and lacks the five-interval contract. A
+  public implementation and additive commit/tree/command/package binding are
+  required before Stage 1. Stage 1 and Stage 2 remain unrun and C1 unchanged.
 
-This is frozen development configuration/provenance evidence, not Gate A
-waveform evidence, a protected comparison, detector selection, or a scientific
-result. Full criteria are in
+This is frozen development configuration plus class-6 transport, integrity,
+and structural-admission evidence, not a Gate A scientific pass, protected
+comparison, detector selection, or scientific result. Full criteria/results are in
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md` and
-its paired JSON registrations.
+its paired JSON registrations plus
+`evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}`.
 
 ## Current conclusion
 
@@ -1191,16 +1213,17 @@ alert policy, public distribution system, or protective automation.
 
 The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
 is complete with a negative exact-key availability result and no acquisition;
-EXP-0008 is frozen before successor access.
+EXP-0008 is receipt-bound after exact availability/acquisition and before Stage
+1.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. execute only EXP-0008's 13 exact availability listings and stop unless all
-   33 objects resolve;
-2. acquire/re-verify that exact request and bind its receipt before scientific
-   inspection;
-3. run its registered Stage 1 and, only when authorized, the frozen Stage 2
+1. merge EXP-0008's additive corpus receipt binding;
+2. implement and synthetically validate its registered event-rich runner, then
+   add the exact public commit/tree/command/package binding before execution;
+3. run its four registered Stage-1 invocations without inspecting partial
+   output and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
 4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and

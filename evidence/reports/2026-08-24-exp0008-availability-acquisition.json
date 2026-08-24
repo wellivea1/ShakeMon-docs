@@ -1,0 +1,295 @@
+{
+  "schema_version": "eew.exp0008.availability-acquisition-evidence/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "verdict": "pass_exact_availability_acquisition_and_structural_admission",
+  "gate_class": "E_engineering_corpus_availability_integrity_and_structural_admission",
+  "evidence_class": "6_component_and_direct_public_archive_transport_observation",
+  "public_code_commit": "32f39ebec1e0cd6579e523dea3a684fbc169072a",
+  "public_tree": "ce4cf799c71756a34e8e38c82bb63eff0b60c5be",
+  "registration_internal_merge_commit": "e961421c4efa6ae245347374f145a29be5735eba",
+  "registration_internal_pull_request": 51,
+  "registration_internal_pull_request_url": "https://github.com/wellivea1/seismic-code-internal/pull/51",
+  "registration": {
+    "request_sha256": "32bb77231bdf3b685ab527d4671d48af178e77a96a2def03f42d273eaf878606",
+    "execution_registration_sha256": "9767634ef9660b262ee9bf4283e02a795750afd7127f9e6ef3d205b6d05dfcb6",
+    "plan_id": "ci-gate-a-development-2017-010-011-041-046-073-v1",
+    "planned_station_count": 2,
+    "planned_days_per_station": 5,
+    "planned_station_days": 10,
+    "planned_waveform_objects": 30,
+    "planned_stationxml_objects": 2,
+    "planned_catalog_objects": 1,
+    "planned_total_objects": 33,
+    "planned_listing_requests": 13,
+    "planned_total_remote_operations_before_retries": 46,
+    "maximum_remote_operations": 1000,
+    "maximum_transfer_bytes": 42949672960
+  },
+  "availability": {
+    "observed_at_utc": "2026-08-24T13:19:09Z",
+    "listing_requests": 13,
+    "http_200_xml_responses": 13,
+    "planned_objects": 33,
+    "present_planned_objects": 33,
+    "absent_planned_objects": 0,
+    "unplanned_observed_objects": 138,
+    "resolved_transfer_bytes": 325935849,
+    "transfer_ready": true,
+    "object_payload_requests": 0,
+    "listing_page_set_sha256": "bc3f40c7162aca0031398ba7637536c6b3d2d572b164f86cb01c95da743d46ad",
+    "tls_protocols": [
+      "TLSv1_3"
+    ],
+    "tls_cipher_suites": [
+      "TLS13_AES_128_GCM_SHA256"
+    ],
+    "peer_certificate_sha256": "02a57013852996d8db484013c1fc733a17f23558e705f596c7ded196fee0f765",
+    "redirects": 0,
+    "retries": 0,
+    "proxy_uses": 0,
+    "plaintext_fallbacks": 0
+  },
+  "acquisition": {
+    "started_at_utc": "2026-08-24T13:20:13Z",
+    "completed_at_utc": "2026-08-24T13:20:55Z",
+    "requested_objects": 33,
+    "retrieved_objects": 33,
+    "failed_objects": 0,
+    "http_200_responses": 33,
+    "transferred_bytes": 325935849,
+    "strong_listing_response_etag_matches": 33,
+    "redirects": 0,
+    "retries": 0,
+    "proxy_uses": 0,
+    "plaintext_fallbacks": 0,
+    "manifest_sha256": "4fa52685b6ce90753294c65b48cfea821d6bcf3dd38ca99b0749d58a69b4a6fe",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "object_set_sha256": "a078d918778a225da5ba16817072ad712f8e3f028cbb2f1b7651662900e50154",
+    "object_payloads_retained_privately": true,
+    "payloads_public_redistribution_authorized": false
+  },
+  "post_acquisition_verification": {
+    "receipt_sha256": "fbe8649d999391b56d90713a1febbbbc9c09f8eb8d689064ec4124e2407e63bf",
+    "prior_receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "objects_rehashed_and_verified": 33,
+    "http_requests": 0,
+    "transferred_bytes": 0,
+    "failures": 0
+  },
+  "structural_admission": {
+    "waveform_objects": 30,
+    "waveform_bytes": 305730560,
+    "record_count": 597130,
+    "admitted_record_count": 597130,
+    "rejected_record_count": 0,
+    "admitted_sample_count": 259054072,
+    "raw_gap_count": 63415,
+    "raw_overlap_count": 63410,
+    "minimum_whole_day_component_coverage_ratio": 0.993034,
+    "inventory_report_set_sha256": "ea6d12c306eb561d1177c2bd200f0a5de2882218a915f2cf8c65a562cac10136",
+    "continuity_interpretation": "record_identity_and_raw_continuity_accounting_only_not_candidate_valid_exposure_morphology_or_scientific_quality",
+    "metadata": [
+      {
+        "station": "GSC",
+        "waveform_joins": 15,
+        "records": 193601,
+        "uniquely_resolved_records": 193601,
+        "unresolved_records": 0,
+        "ambiguous_records": 0,
+        "sample_rate_mismatches": 0,
+        "admission_report_sha256": "74b9b68e88e7ba6c401dad8b96e4f05a79ae325114618541a048b929447fab29"
+      },
+      {
+        "station": "PASC",
+        "waveform_joins": 15,
+        "records": 403529,
+        "uniquely_resolved_records": 403529,
+        "unresolved_records": 0,
+        "ambiguous_records": 0,
+        "sample_rate_mismatches": 0,
+        "admission_report_sha256": "4baefc60a673c405a1e6212069b8f6a61a55b5d4097d0de0139248809939cf18"
+      }
+    ],
+    "catalog": {
+      "catalog_sha256": "912c84f31fd062450fc5269293b751edbfbeded15419dcfa5e0359808dfe000d",
+      "admission_report_sha256": "4dbe2325eb5607fb561be5327cfe39deed466e5169cd01d90e18fc890cead072",
+      "parsed_events": 16344,
+      "rejected_rows": 0,
+      "registered_selection_reproduced": true,
+      "selected_event_ids": [
+        "37580807",
+        "37583871",
+        "37828544"
+      ]
+    }
+  },
+  "station_day_inventory": [
+    {
+      "station": "GSC",
+      "utc_day": "2017-010",
+      "objects": 3,
+      "bytes": 19569664,
+      "records": 38222,
+      "samples": 25919286,
+      "raw_gaps": 4492,
+      "raw_overlaps": 4490,
+      "minimum_coverage_ratio": 0.999965
+    },
+    {
+      "station": "PASC",
+      "utc_day": "2017-010",
+      "objects": 3,
+      "bytes": 39150080,
+      "records": 76465,
+      "samples": 25774783,
+      "raw_gaps": 8734,
+      "raw_overlaps": 8731,
+      "minimum_coverage_ratio": 0.993034
+    },
+    {
+      "station": "GSC",
+      "utc_day": "2017-011",
+      "objects": 3,
+      "bytes": 19655680,
+      "records": 38390,
+      "samples": 25920000,
+      "raw_gaps": 4217,
+      "raw_overlaps": 4217,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "PASC",
+      "utc_day": "2017-011",
+      "objects": 3,
+      "bytes": 39598080,
+      "records": 77340,
+      "samples": 25920000,
+      "raw_gaps": 7874,
+      "raw_overlaps": 7874,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "GSC",
+      "utc_day": "2017-041",
+      "objects": 3,
+      "bytes": 19582464,
+      "records": 38247,
+      "samples": 25920000,
+      "raw_gaps": 4653,
+      "raw_overlaps": 4653,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "PASC",
+      "utc_day": "2017-041",
+      "objects": 3,
+      "bytes": 42262528,
+      "records": 82544,
+      "samples": 25920000,
+      "raw_gaps": 8859,
+      "raw_overlaps": 8858,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "GSC",
+      "utc_day": "2017-046",
+      "objects": 3,
+      "bytes": 19630080,
+      "records": 38340,
+      "samples": 25920000,
+      "raw_gaps": 5006,
+      "raw_overlaps": 5005,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "PASC",
+      "utc_day": "2017-046",
+      "objects": 3,
+      "bytes": 42504192,
+      "records": 83016,
+      "samples": 25920000,
+      "raw_gaps": 6198,
+      "raw_overlaps": 6198,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "GSC",
+      "utc_day": "2017-073",
+      "objects": 3,
+      "bytes": 20685824,
+      "records": 40402,
+      "samples": 25920000,
+      "raw_gaps": 4876,
+      "raw_overlaps": 4876,
+      "minimum_coverage_ratio": 1.0
+    },
+    {
+      "station": "PASC",
+      "utc_day": "2017-073",
+      "objects": 3,
+      "bytes": 43091968,
+      "records": 84164,
+      "samples": 25920003,
+      "raw_gaps": 8506,
+      "raw_overlaps": 8508,
+      "minimum_coverage_ratio": 0.999989
+    }
+  ],
+  "receipt_binding": {
+    "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-receipt-binding.json",
+    "sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "object_identities_bound": 33,
+    "private_paths_recorded": false,
+    "provider_payloads_committed": false,
+    "public_event_rich_runner_implemented": false,
+    "exact_stage_1_command_binding_frozen": false,
+    "preexecution_addendum_required": true,
+    "stage_1_run": false,
+    "stage_1_output_inspected": false
+  },
+  "private_artifact_hashes": {
+    "fetch_report_sha256": "467dc76dedb5a3411fbd05000ecf4367d68f18560340afe7e17fed672e2138d7",
+    "listing_plan_sha256": "9a3187db21305726532202712736ea7188e383be2bea597e8c8c3c9f8ef889db",
+    "snapshot_report_sha256": "a7afac310c34ced4439896a1174f36dd7a6cd7f324c69dd5a87f6832e2c859e6",
+    "resolved_request_sha256": "b0aa51dc4edd1dbd8ddca8e5c45dfb83869bb74393c8e31652d10bcc14e32d25",
+    "manifest_sha256": "4fa52685b6ce90753294c65b48cfea821d6bcf3dd38ca99b0749d58a69b4a6fe",
+    "acquisition_receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "verification_receipt_sha256": "fbe8649d999391b56d90713a1febbbbc9c09f8eb8d689064ec4124e2407e63bf"
+  },
+  "validation": {
+    "receipt_binding_assertions_passed": 82,
+    "receipt_binding_assertions_failed": 0,
+    "private_object_payloads_rehashed": 33,
+    "focused_command": "cargo test -p eewctl --bin eew-scedc-manifest",
+    "focused_passed": 60,
+    "focused_failed": 0,
+    "prior_complete_public_tree_ci_nextest_passed": 1397,
+    "prior_complete_public_tree_fuzz_smoke_cases": 28107,
+    "public_source_changed": false
+  },
+  "scientific_disposition": {
+    "candidate_valid_sample_count_observed": false,
+    "waveform_morphology_observed": false,
+    "stage_1_run": false,
+    "stage_2_authorized": false,
+    "stage_2_run": false,
+    "dsp_gate_a": "unchanged_insufficient_evidence",
+    "c1": "unchanged_insufficient_evidence",
+    "detector_or_picker_comparison": false,
+    "threshold_tuning": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "software_completion_status": {
+    "row_state_changes": 0,
+    "software_complete": false,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1
+  },
+  "next_bounded_action": "merge this corpus receipt binding; then implement and synthetically validate the registered event-rich runner, publish its public commit, and freeze an additive exact command/package binding before any Stage-1 run"
+}
