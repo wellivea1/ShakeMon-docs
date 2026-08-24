@@ -1097,10 +1097,11 @@ assistive-technology review, and representative-user review remain absent.
 Full evidence is in
 `evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
 
-### Current-lineage supplement — EXP-0007 pre-inspection corpus registration
+### Current-lineage supplement — EXP-0007 registration and availability stop
 
-EXP-0007 freezes the next Southern California development lineage **without
-changing any completion-row state or opening new waveform outcomes**:
+EXP-0007 froze the next Southern California development lineage before access,
+then stopped at its exact availability gate **without changing any completion-
+row state or opening new waveform outcomes**:
 
 - exact acquire-only request
   `EXP-0007-event-rich-gate-a-corpus-request.json`, SHA-256
@@ -1108,8 +1109,7 @@ changing any completion-row state or opening new waveform outcomes**:
   fixes GSC strong motion and PASC broadband on 2017-010/011/234/262;
 - the existing bounded public builder deterministically verifies two stations,
   four days, eight station-days, 24 waveform objects, two StationXML objects,
-  one annual catalog, 27 unresolved objects, and 11 listing requests. No
-  availability snapshot or transfer result exists yet;
+  one annual catalog, 27 objects, and 11 listing requests;
 - exact execution registration SHA-256
   `654721565b4d4f56a60f6303baff2ce8961f52c05361f0ff483ff4875028a033`
   freezes five 15-minute intervals and catalog-only M4.12 GSC, nearby M3.61
@@ -1119,15 +1119,21 @@ changing any completion-row state or opening new waveform outcomes**:
   edge/reference conventions, response/value thresholds, exact station-
   isolation runs, morphology/instrument/continuity classes, and no-detector/
   no-latency/no-warning claim limits remain unchanged;
-- availability listings, acquisition, exact resolved-manifest/receipt/object
-  hashes, eligibility, Stage 2, and every scientific outcome remain unobserved.
-  A receipt-bound registration must be committed before Stage 1.
+- after registration merge `564516a`, all 11 exact listing requests return HTTP
+  200 XML over TLS 1.3 with zero redirect, retry, proxy, plaintext fallback, or
+  object-payload request. Twenty-one planned objects resolve; all six GSC
+  `HN[ZNE]` objects on 2017-234/262 are absent. Ninety-six unplanned
+  observations are counted but not substituted;
+- the manifest is deterministically valid but retains six unresolved objects
+  and `transfer_ready: false`. Acquisition stops; receipt binding, eligibility,
+  Stage 1, Stage 2, and every waveform/scientific outcome remain unobserved.
 
-This is a frozen development configuration and corpus/provenance control, not
-Gate A evidence, protected evidence, a detector comparison, or a scientific
-result. Full criteria are in
+This is frozen development configuration plus direct listing-metadata
+availability evidence, not Gate A waveform evidence, protected evidence, a
+detector comparison, or a scientific result. Full criteria and results are in
 `evidence/experiments/EXP-0007-event-rich-gate-a-successor.md` and its paired
-JSON registrations.
+JSON registrations plus
+`evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
 
 ## Current conclusion
 
@@ -1147,19 +1153,20 @@ context and available-site-impact work remain incomplete; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
-The bounded H1 map-legibility/control-density follow-up is complete, and the
-EXP-0007 successor is frozen before new event-day waveform access. The critical
-path is no longer additional synthetic health categories, further cosmetic
-renderer work, registration of a corpus, or execution of the closed EXP-0005
-lineage. It is:
+The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
+is complete with a negative exact-key availability result and no acquisition.
+The critical path is no longer additional synthetic health categories, further
+cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
+acquisition. It is:
 
-1. execute the exact EXP-0007 availability-first listings, then acquire and
-   commit its receipt-bound configuration before Stage 1;
-2. run the registered Stage 1 and, only when authorized, the frozen Stage 2
+1. separately register a replacement event-rich strong-motion station/day
+   request before any additional listing query;
+2. bind its exact availability/acquisition receipt before scientific inspection;
+3. run its registered Stage 1 and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
-3. run continuous detector/picker evaluation and baseline selection only after
+4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-4. implement association and the remaining scientific chain without inventing
+5. implement association and the remaining scientific chain without inventing
    the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or

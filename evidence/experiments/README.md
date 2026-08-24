@@ -17,6 +17,6 @@ Current records:
   steady-query fail beyond continuation allowance after all preceding
   standalone gates pass; neither format selected or adopted).
 - `EXP-0007` — event-rich Southern California Gate A development corpus and
-  coverage-watermark successor (registered before new event-day waveform
-  access; exact request, event windows, sample floor, reference criteria,
-  rights, and claim limits frozen; no result yet).
+  coverage-watermark successor (complete negative availability result: all six
+  frozen GSC strong-motion objects on the two event days are absent, so the
+  partial manifest is not acquired and neither Stage 1 nor Stage 2 runs).

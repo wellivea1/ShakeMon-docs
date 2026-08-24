@@ -1,0 +1,280 @@
+{
+  "schema_version": "eew.exp0007.availability-evidence/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0007",
+  "verdict": "fail_stop_exact_request_unavailable",
+  "gate_class": "E_engineering_and_corpus_availability",
+  "evidence_class": "6_component_and_direct_public_archive_listing_observation",
+  "public_code_commit": "32f39ebec1e0cd6579e523dea3a684fbc169072a",
+  "public_tree": "ce4cf799c71756a34e8e38c82bb63eff0b60c5be",
+  "registration_internal_merge_commit": "564516a3de81c13af71da4c07cac388db55a3712",
+  "registration_internal_pull_request": 49,
+  "registration_internal_pull_request_url": "https://github.com/wellivea1/seismic-code-internal/pull/49",
+  "registration": {
+    "request_sha256": "291481bc04b1050a13100b5065c3731f9fa6794688f216185be54d21d2ffc187",
+    "execution_registration_sha256": "654721565b4d4f56a60f6303baff2ce8961f52c05361f0ff483ff4875028a033",
+    "plan_id": "ci-gate-a-development-2017-010-011-234-262-v1",
+    "planned_station_count": 2,
+    "planned_days_per_station": 4,
+    "planned_station_days": 8,
+    "planned_waveform_objects": 24,
+    "planned_stationxml_objects": 2,
+    "planned_catalog_objects": 1,
+    "planned_total_objects": 27,
+    "planned_listing_requests": 11,
+    "planned_total_remote_operations_before_retries": 38,
+    "maximum_remote_operations": 1000
+  },
+  "listing_execution": {
+    "schema_version": "eew.scedc-corpus-plan.fetch-report/1",
+    "observed_at_utc": "2026-08-24T12:38:10Z",
+    "planned_listing_request_count": 11,
+    "actual_https_request_count": 11,
+    "http_200_count": 11,
+    "total_http_response_body_bytes": 33314,
+    "listed_objects_total": 117,
+    "network_access_performed": true,
+    "object_payloads_requested": 0,
+    "object_payloads_retained": false,
+    "listing_response_bodies_retained_privately": true,
+    "redirects_followed": 0,
+    "retries": 0,
+    "proxy_used": false,
+    "plaintext_fallback": false,
+    "tls_protocols": [
+      "TLSv1_3"
+    ],
+    "tls_cipher_suites": [
+      "TLS13_AES_128_GCM_SHA256",
+      "TLS13_CHACHA20_POLY1305_SHA256"
+    ],
+    "peer_certificate_sha256": "02a57013852996d8db484013c1fc733a17f23558e705f596c7ded196fee0f765",
+    "pages": [
+      {
+        "index": 1,
+        "purpose": "station_xml",
+        "body_bytes": 498,
+        "body_sha256": "bc11519348693982923b83ce540321776691c34f833dcebee51ef0b6c196c810",
+        "listed_objects": 1
+      },
+      {
+        "index": 2,
+        "purpose": "station_xml",
+        "body_bytes": 585,
+        "body_sha256": "81a97158cd281a135773986f57867eae3a18ec791bddecb1c1cc83da1c6b4754",
+        "listed_objects": 1
+      },
+      {
+        "index": 3,
+        "purpose": "continuous_station_day",
+        "body_bytes": 2601,
+        "body_sha256": "1f4b3bdf4426a1945d45b6c6167203276e12b915c12d48047b37d16d8b21a4a0",
+        "listed_objects": 9
+      },
+      {
+        "index": 4,
+        "purpose": "continuous_station_day",
+        "body_bytes": 6463,
+        "body_sha256": "3d7d53e70a689c12bc742f0d7ecd72f91a9baa465932b43ce82fb2cca023b4c3",
+        "listed_objects": 24
+      },
+      {
+        "index": 5,
+        "purpose": "continuous_station_day",
+        "body_bytes": 2601,
+        "body_sha256": "d57661870a0e5ebff3aa8b2209e695e2ae115be094ff7dbac9baf61f555af66e",
+        "listed_objects": 9
+      },
+      {
+        "index": 6,
+        "purpose": "continuous_station_day",
+        "body_bytes": 6463,
+        "body_sha256": "fccfb83097eea7bef6c1bded6c62bd29bc8f677189dedc129c6b3e64bd4d7f54",
+        "listed_objects": 24
+      },
+      {
+        "index": 7,
+        "purpose": "continuous_station_day",
+        "body_bytes": 1053,
+        "body_sha256": "57a325c39e9aa92b9def05e51899461ed1d8833b9ca36797faa0b7963a9b5cdb",
+        "listed_objects": 3
+      },
+      {
+        "index": 8,
+        "purpose": "continuous_station_day",
+        "body_bytes": 4921,
+        "body_sha256": "e3b90b084d4c23492c8d11514a810af7375d08ffa06fb1fbf242f9fabc0e0e90",
+        "listed_objects": 18
+      },
+      {
+        "index": 9,
+        "purpose": "continuous_station_day",
+        "body_bytes": 2601,
+        "body_sha256": "a47432c0f92e97363463a54dc3d7955ab875b36a6490f7f18dd4e33ab61b87df",
+        "listed_objects": 9
+      },
+      {
+        "index": 10,
+        "purpose": "continuous_station_day",
+        "body_bytes": 4921,
+        "body_sha256": "c04d831c76933fe9300a8761c09762951512a4481848122b0f338f618a0a7b4b",
+        "listed_objects": 18
+      },
+      {
+        "index": 11,
+        "purpose": "year_catalog",
+        "body_bytes": 607,
+        "body_sha256": "b940ff09c8dbe21d57e44020ac34ba0bcd1436413d8b467ab7281bc8cda853b6",
+        "listed_objects": 1
+      }
+    ]
+  },
+  "reconciliation": {
+    "planned_objects": 27,
+    "present_planned_objects": 21,
+    "absent_planned_objects": 6,
+    "unplanned_observed_objects": 96,
+    "resolved_transfer_bytes": 225213673,
+    "maximum_transfer_bytes": 42949672960,
+    "transfer_ready": false,
+    "resolved_request_matches_frozen_after_canonical_sort_and_availability_addition": true,
+    "deterministic_manifest_rebuild": "pass",
+    "deterministic_verifier_status": "ok_identity_not_transfer_approval",
+    "absent": [
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNE",
+        "utc_day": "2017-234"
+      },
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNN",
+        "utc_day": "2017-234"
+      },
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNZ",
+        "utc_day": "2017-234"
+      },
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNE",
+        "utc_day": "2017-262"
+      },
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNN",
+        "utc_day": "2017-262"
+      },
+      {
+        "station": "GSC",
+        "location": "",
+        "channel": "HNZ",
+        "utc_day": "2017-262"
+      }
+    ],
+    "station_day_resolution": [
+      {
+        "station": "GSC",
+        "utc_day": "2017-010",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 19569664
+      },
+      {
+        "station": "GSC",
+        "utc_day": "2017-011",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 19655680
+      },
+      {
+        "station": "GSC",
+        "utc_day": "2017-234",
+        "planned": 3,
+        "resolved": 0,
+        "bytes": 0
+      },
+      {
+        "station": "GSC",
+        "utc_day": "2017-262",
+        "planned": 3,
+        "resolved": 0,
+        "bytes": 0
+      },
+      {
+        "station": "PASC",
+        "utc_day": "2017-010",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 39150080
+      },
+      {
+        "station": "PASC",
+        "utc_day": "2017-011",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 39598080
+      },
+      {
+        "station": "PASC",
+        "utc_day": "2017-234",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 40664064
+      },
+      {
+        "station": "PASC",
+        "utc_day": "2017-262",
+        "planned": 3,
+        "resolved": 3,
+        "bytes": 46370816
+      }
+    ]
+  },
+  "private_artifact_hashes": {
+    "fetch_report_sha256": "92777b13756298372425cf98c0b45f41d9ba7cb1f3b5bd7a5a40b4fa0c19cf49",
+    "listing_plan_sha256": "17ed85b2beff3d91bc0f0def83251f8c5c7460b54375dbcd57f578935b994883",
+    "snapshot_report_sha256": "0c5ecf10c654148fa397ad42556648b839914fc9a10f547ff649bb152b34b0f7",
+    "resolved_request_sha256": "1e3ad0dc9cb64e60184011caabd09821c2f65ffec74acad7ddca0e75f69f65dc",
+    "manifest_sha256": "b8c2fe8b4ce88e9d54bd484edbf573ab353b4c59b9363e80007210898c9c4a40",
+    "private_path_recorded": false,
+    "provider_listing_xml_committed": false
+  },
+  "acquisition": {
+    "acquisition_command_run": false,
+    "new_object_payload_requests": 0,
+    "new_waveform_bodies_retrieved": 0,
+    "new_stationxml_bodies_retrieved": 0,
+    "new_catalog_bodies_retrieved": 0,
+    "stop_reason": "resolved_manifest_not_transfer_ready"
+  },
+  "focused_validation": {
+    "command": "cargo test -p eewctl --bin eew-scedc-manifest",
+    "passed": 60,
+    "failed": 0
+  },
+  "scientific_disposition": {
+    "stage_1_run": false,
+    "stage_2_run": false,
+    "dsp_gate_a": "unchanged_insufficient_evidence",
+    "c1": "unchanged_insufficient_evidence",
+    "detector_or_picker_comparison": false,
+    "threshold_tuning": false,
+    "warning_capability": false
+  },
+  "software_completion_status": {
+    "row_state_changes": 0,
+    "software_complete": false,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0
+  },
+  "next_bounded_action": "retain this stopped lineage, then separately register a replacement event-rich strong-motion station/day request before any additional availability query; do not substitute an unplanned key into EXP-0007"
+}

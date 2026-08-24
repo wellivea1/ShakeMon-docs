@@ -137,8 +137,9 @@ Current application gaps include:
 - two private Stage-1 ADR-0041 attempts are retained as invalid harness; the
   corrected version-2 summaries are valid, but PASC is below the frozen sample
   floor, so Stage 2 was prohibited and C1 is insufficient evidence. EXP-0007
-  now freezes a separate event-rich development request and comparison criteria
-  before new event-day waveform access; availability remains unobserved;
+  froze a separate event-rich development request and comparison criteria before
+  new event-day waveform access, then stopped when six exact GSC event-day
+  strong-motion objects were absent; no object acquisition occurred;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has scientific product rendering but no GIS context or monitored-site
@@ -151,8 +152,10 @@ Current application gaps include:
 ```text
 valid version-2 Stage-1 summaries; C1 insufficient evidence
 → EXP-0007 broader event-rich development corpus registered before inspection
+→ exact availability failed/stopped at 21/27 objects; no acquisition or Stage 1
+→ separately register a replacement event-rich strong-motion request
 → exact availability, acquisition, and receipt-bound execution registration
-→ value-free Stage 1 on the frozen intervals
+→ value-free Stage 1 on that separately frozen lineage
 → C1 per-stream DSP comparison only when the frozen paired exposure gate authorizes it
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location

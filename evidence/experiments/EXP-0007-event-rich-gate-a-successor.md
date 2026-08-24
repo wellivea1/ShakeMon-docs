@@ -1,7 +1,7 @@
 # EXP-0007 — Event-rich Gate A corpus and coverage-watermark successor
 
-- Status: registered — acquisition keys and scientific criteria frozen; no new
-  event-day waveform body or successor output inspected
+- Status: complete — exact availability request stopped with six GSC event-day
+  strong-motion objects absent; no object acquisition, Stage 1, or Stage 2
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -376,22 +376,33 @@ exact request. It does not authorize a nearby day or channel replacement.
 
 ## Results
 
-Frozen empty result at registration. The unresolved request deterministically
-contains 27 objects and 11 listing requests, but no availability, transfer,
-admission, sample, corrected/reference, detector, latency, or scientific result
-has been observed for the new event days. The exact current public tree passes
-all 60 focused `eew-scedc-manifest` planner, listing, acquisition, admission,
-resume, budget, and failure tests while parsing and planning the frozen request.
+Internal PR #49 merged this registration as
+`564516a3de81c13af71da4c07cac388db55a3712` before the listing request.
+At `2026-08-24T12:38:10Z`, the exact current public tree issued all 11 bounded
+listing requests over TLS 1.3. Every response was HTTP 200 XML; zero redirects,
+retries, proxy use, plaintext fallback, or object-payload requests occurred.
 
-The only inputs inspected before freeze were the previously acquired annual
-catalog and already published development evidence. New 2017-234/262 waveform
-object bodies were not requested, retrieved, decoded, or inspected.
+Reconciliation found 21 of 27 planned objects and 96 unplanned observations.
+The six absent objects are GSC empty-location `HNE`, `HNN`, and `HNZ` on both
+2017-234 and 2017-262. PASC resolves on all four days; GSC resolves only on the
+two already acquired January days. The 21 resolved objects total 225,213,673
+bytes, but exact-key completeness is required, so the deterministic manifest
+retains six unresolved objects and `transfer_ready: false`.
+
+The implementation did not treat the 96 unplanned observations as substitutes.
+`acquire` was not invoked and no new waveform, StationXML, or catalog body was
+requested. Stage 1 and Stage 2 remain unrun. Full hashes, transport evidence,
+per-day denominators, claim limits, and the focused 60/60 corpus-tool result are
+retained in `../reports/2026-08-24-exp0007-availability.{md,json}`.
 
 ## Decision
 
-Commit and publish this registration before any new event-day waveform access.
-Then execute the availability-first listing stage exactly. If all keys resolve
-within the frozen caps, acquire/re-verify the exact objects and commit an
-additive receipt-bound registration before Stage 1. Do not modify this record's
-criteria after observing availability, acquisition, eligibility, or numerical
-outcomes.
+EXP-0007 stops at availability under its frozen kill rule. Retain the private
+listing evidence and exact negative result. Do not acquire the partial manifest,
+substitute an unplanned key, or reuse the event-rich PASC-only availability as
+paired Stage-1 authorization. DSP Gate A and C1 remain `insufficient evidence`.
+
+Any replacement event-rich strong-motion station/day request requires a
+separate registration before another listing query. It may use this result as
+development availability evidence, but it cannot rewrite EXP-0007's station,
+channel, day, event, interval, or verdict.
