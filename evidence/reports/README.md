@@ -435,4 +435,12 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   the replacement-bound sixth attempt. Its exporter emitted a fourth sealed
   private artifact, but its evaluator rejected the remaining text consumer of
   an integer interval timestamp before an aggregate result; no value or plot
-  was opened, and version 7 must be newly bound before a seventh attempt.
+  was opened, and version 7 must be newly bound before a seventh attempt; and
+- [`2026-08-24-exp0008-stage-2-evaluation.md`](2026-08-24-exp0008-stage-2-evaluation.md)
+  and
+  [`2026-08-24-exp0008-stage-2-evaluation.json`](2026-08-24-exp0008-stage-2-evaluation.json),
+  the completed seventh Stage-2 execution. All six response-grid comparisons
+  pass, but both stations have zero exact natural-record timestamp joins and no
+  required physical-review artifact can be produced. The preregistered verdict
+  is `insufficient_evidence`; EXP-0008 is complete without a detector, latency,
+  warning, or operational claim.

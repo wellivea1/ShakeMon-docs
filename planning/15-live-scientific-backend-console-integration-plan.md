@@ -90,9 +90,13 @@ Remaining integration gaps:
   inside each registered interval. Its replacement-bound exporter emitted a
   fourth sealed artifact, but the evaluator rejected a remaining text consumer
   of the integer interval observation time. The publicly merged version-7
-  correction uses ObsPy's exact nanosecond constructor and requires a new
-  internal binding before a seventh attempt. The offline comparison and
-  physical review remain unevaluated and C1 is insufficient evidence;
+  correction uses ObsPy's exact nanosecond constructor and is rebound before a
+  seventh attempt. That exporter/evaluator completes: all six response grids
+  pass, but both stations have zero exact natural-record timestamp joins under
+  the frozen no-shift/no-interpolation rule. No physical-review artifact can be
+  produced. EXP-0008 closes at `insufficient_evidence`; continuous detector/
+  picker selection remains gated on a future registered C1-passing stream
+  class;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
@@ -499,7 +503,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. EXP-0008 Stage 1 pass; Stage-2 v2 correction merged, replacement binding next
+A. EXP-0008 complete: Stage 1 pass; Stage 2/C1 insufficient on zero exact joins
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
 D. H1 map-legibility and control-density physical review/focused fixes — complete

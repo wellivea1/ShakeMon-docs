@@ -727,13 +727,45 @@ unchanged. The path-free observation-time binding is
 `EXP-0008-early-epoch-event-rich-gate-a-stage-2-observation-time-binding.json`,
 SHA-256 `751334a25f9eae6a3a58491ec3ba93f0c784fdcc63db58035439f708710a1cdc`.
 
+That binding merged internally as `17b4eb7` before a distinct seventh output
+parent was used. The version-7 exporter and evaluator each completed exactly
+once with exit 0. The sealed production artifact is 149,096,305 bytes, SHA-256
+`ba5cd197e2da9e919839b467756f3dc314dc44b137aa7f7092e2f88f1dec7fd0`.
+The aggregate result is 39,077 bytes, SHA-256
+`d4300bd25556599d7f61a80f80cfd61465867cb33f140cfd04b0964adea4d0ca`,
+with deterministic summary SHA-256
+`55c224130c8827d2561bf718d15b8c48cac27dd2475223baf1446d09965b4e63`.
+The complete private artifact set is 149,135,382 bytes under the unchanged 256
+MiB cap.
+
+All six response-grid engine and corrected-transfer comparisons pass. The
+natural-record path has zero exact timestamp joins for every channel and
+canonical axis: 75,950 GSC and 39,650 PASC candidate timestamps are missing
+from each corresponding reference stream. The frozen
+`exact-no-shift-no-interpolation/1` rule explicitly makes a missing join
+`insufficient_evidence`; no fitted shift, interpolation, edge change, or
+outcome-selected exclusion was used.
+
+No private review plot exists because every selected slice reports
+`unavailable_no_matched_production_reference_samples`. Quiet/noisy has zero
+eligible matched 60-second windows at both stations; all three catalog contexts
+at both stations are unavailable; all 12 GSC and 8 PASC reset/recovery slices
+are retained but unplottable; neither instrument class nor required morphology
+can be physically reviewed. The frozen absent-review-class rule is also
+`insufficient_evidence`. Full non-reconstructive evidence is in
+`2026-08-24-exp0008-stage-2-evaluation.{md,json}`; machine-report SHA-256 is
+`bf27df3c4dbdb865933eee3897f91707751956393a8e434b6514c3979c613da0`.
+
 ## Decision
 
 Retain the successful Stage-1 authorization, both invalid zero-artifact
 exporter attempts, and all four invalid sealed-export/no-aggregate attempts.
-Do not reinterpret or reuse any sealed artifact. Merge the replacement
-observation-time binding before retrying in an entirely new seventh output
-parent. Then run the exact version-7 exporter and offline evaluator without
-changing packages, shifts, edge rule, thresholds, review slices, or claim limits. A
-Stage-2 numerical pass still cannot establish C1 unless every required physical
-review class is present and reported.
+Do not reinterpret or reuse any sealed artifact. Retain the completed seventh
+result as the registered EXP-0008 outcome. Stage 1 is `pass`, response-grid
+comparison is `pass`, natural-record comparison and physical review are
+`insufficient_evidence`, and scientific Gate C1 is `insufficient_evidence`.
+
+Close EXP-0008 without selecting a detector or picker. A same-lineage retry is
+not authorized. Any changed reference/timestamp convention or new corpus must
+be registered as a new experiment before access and must not weaken, fit, or
+reinterpret this outcome.

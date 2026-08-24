@@ -38,5 +38,8 @@ Current records:
   is replacement-bound before a fourth sealed export, but its evaluator rejects
   the remaining text consumer of the integer interval observation time. The
   publicly merged version-7 correction passes locally and requires a new
-  observation-time binding before a seventh attempt; Stage-2 numerical and
-  physical-review outcomes remain unobserved).
+  observation-time binding before a seventh attempt. That exact-bound attempt
+  completes: all six response-grid comparisons pass, but both stations have
+  zero exact natural-record timestamp joins and no required physical-review
+  artifact. EXP-0008 is complete at preregistered `insufficient_evidence`, with
+  no detector/picker selection or warning claim).

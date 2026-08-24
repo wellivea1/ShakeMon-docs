@@ -75,9 +75,9 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     six invalid Stage-2 attempts retained; v7 correction/rebind ready
-Engineering gate:      Stage 1 and complete serialized Stage-2 harness gates pass
-Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
+Bounded milestone:     EXP-0008 complete; six invalid Stage-2 attempts retained
+Engineering gate:      Stage 1, harness, and all six response-grid comparisons pass
+Scientific gate C1:    insufficient evidence — zero exact joins; review classes absent
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
@@ -112,18 +112,23 @@ the invalid interval-scope attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`,
 the invalid observation-time attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`,
+the completed Stage-2 result in
+`evidence/reports/2026-08-24-exp0008-stage-2-evaluation.{md,json}`,
 and their additive interval-phase, frame-timing, hexadecimal-contract, Unix-
 nanosecond, registered-interval-scope, and observation-time bindings. The
 current binding SHA-256 is
 `751334a25f9eae6a3a58491ec3ba93f0c784fdcc63db58035439f708710a1cdc`.
+The completed Stage-2 machine/human report SHA-256 values are respectively
+`bf27df3c4dbdb865933eee3897f91707751956393a8e434b6514c3979c613da0`
+and `a6cfe480bdb74cc1031df0438e825f6275ce0b5d1d1b6786dc3cdc3ec930b0c0`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
 and one-machine visual/accessibility evidence. EXP-0007 adds direct listing-
-metadata availability and stop evidence only; EXP-0008 adds direct transport,
-integrity, and structural-admission evidence after its frozen offline-selected
-development configuration. None adds a scientific,
-cartographic-accuracy, independent-review, or operational result.
+metadata availability and stop evidence only. EXP-0008 adds direct transport,
+integrity, structural-admission, and class-4 historical scientific-replay
+evidence; its scientific verdict is `insufficient_evidence`, not pass. None adds
+cartographic-accuracy, independent-review, or operational qualification.
 
 ## 2. Product-reachable application
 
@@ -544,7 +549,11 @@ A1 descriptor registry                         complete at 5f51e805
 → A31 v5 export/evaluation                     invalid interval scope; sealed export
 → A32 v6 registered interval correction/binding merged before sixth invocation
 → A33 v6 export/evaluation                     invalid observation time; sealed export
-→ A34 v7 exact ObsPy observation time          public gate pass; merge binding next
+→ A34 v7 exact ObsPy correction/binding        merged before seventh invocation
+→ A35 v7 export/evaluation                     complete; response 6/6 pass; zero joins
+→ A36 physical review and C1                   unavailable / insufficient evidence
+→ A37 EXP-0008 disposition                     complete; no same-lineage retry
+→ A38 next scientific successor                register before any new access
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -669,11 +678,12 @@ Historical playback remains the first UI mode, not the terminal architecture.
   outside the Stage-1 registered-window denominator. The version-6 registered-
   interval-scope correction was rebound before a fourth sealed export, whose
   evaluator rejected a remaining text consumer of the integer interval
-  observation time. The version-7 exact ObsPy nanosecond correction is locally
-  gated and publicly merged, but must be internally rebound before a seventh
-  attempt.
-  Stage-2 numerical behavior and scientific suitability remain unobserved;
-  partial output may not be inspected.
+  observation time. The version-7 exact ObsPy nanosecond correction was rebound
+  before a completed seventh exporter/evaluator. All six response grids pass,
+  but both stations have zero exact natural-record timestamp joins and no
+  required physical-review artifact. EXP-0008 and C1 close at
+  `insufficient_evidence`; a same-lineage retry, fitted shift, interpolation, or
+  reinterpretation is prohibited.
 - Archive packetization cannot establish live provider timing.
 - Product, station, and waveform views now label unselected station
   observations explicitly; the same scope must survive later association and
@@ -939,11 +949,31 @@ locally. All four sealed artifacts remain private and cannot be reinterpreted
 or reused. The exact timestamp and all scientific and claim boundaries remain
 unchanged.
 
-Exact next bounded action: publish and merge the replacement observation-time
-binding, create an entirely new seventh private no-clobber output parent, and
-retry the exact version-7 exporter/evaluator once. Inspect only
-atomically complete aggregate/plot artifacts and report numerical metrics and
-every required physical review class honestly.
+The observation-time binding merged internally before a seventh distinct
+parent was used. Its exporter and evaluator each completed exactly once with
+exit 0. The private production artifact is 149,096,305 bytes, SHA-256
+`ba5cd197e2da9e919839b467756f3dc314dc44b137aa7f7092e2f88f1dec7fd0`;
+the 39,077-byte aggregate is SHA-256
+`d4300bd25556599d7f61a80f80cfd61465867cb33f140cfd04b0964adea4d0ca`
+with deterministic summary
+`55c224130c8827d2561bf718d15b8c48cac27dd2475223baf1446d09965b4e63`.
+All six response-grid comparisons pass. GSC has 75,950 candidate timestamps
+and PASC 39,650, but every channel and canonical axis has zero exact reference
+joins under the frozen no-shift/no-interpolation convention.
+
+No review plot can be emitted. Quiet/noisy has zero eligible matched windows;
+all three catalog contexts at both stations, all 12 GSC resets, and all 8 PASC
+resets explicitly report unavailable matched samples. Neither instrument class
+nor required morphology can be physically reviewed. The preregistered missing-
+join and absent-review-class verdicts are `insufficient_evidence`. EXP-0008 and
+C1 close at `insufficient_evidence`; no detector/picker selection or warning
+claim follows.
+
+Exact next bounded action: publish and merge the EXP-0008 Stage-2 result report,
+then create the required ADR and pre-access EXP-0009 registration for a
+scientifically defensible, metadata-derived production-grid reference
+convention. Use synthetic evidence before any private-value reuse; do not fit a
+shift, interpolate silently, weaken a threshold, or retry EXP-0008.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
 unchanged frozen comparison. Any future detailed-context
