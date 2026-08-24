@@ -428,4 +428,11 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   the replacement-bound fifth attempt. Its exporter emitted a third sealed
   private artifact, but its evaluator rejected one boundary-overlap frame
   before an aggregate result; no value or plot was opened, and version 6 must
-  be newly bound before a sixth attempt.
+  be newly bound before a sixth attempt; and
+- [`2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.md`](2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.json`](2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.json),
+  the replacement-bound sixth attempt. Its exporter emitted a fourth sealed
+  private artifact, but its evaluator rejected the remaining text consumer of
+  an integer interval timestamp before an aggregate result; no value or plot
+  was opened, and version 7 must be newly bound before a seventh attempt.

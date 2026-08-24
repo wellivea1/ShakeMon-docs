@@ -35,5 +35,8 @@ Current records:
   version-5 correction is replacement-bound before a third sealed export, but
   its evaluator rejects a boundary-overlap frame absent from the frozen Stage-1
   denominator. The publicly merged version-6 correction passes locally and
-  requires a new registered-interval-scope binding before a sixth attempt;
-  Stage-2 numerical and physical-review outcomes remain unobserved).
+  is replacement-bound before a fourth sealed export, but its evaluator rejects
+  the remaining text consumer of the integer interval observation time. The
+  publicly merged version-7 correction passes locally and requires a new
+  observation-time binding before a seventh attempt; Stage-2 numerical and
+  physical-review outcomes remain unobserved).

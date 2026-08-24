@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         1de4cb9796bb2dff32593bcaad892130ac9f3a14
-Public milestone:    180ebb7e8068441adfc3e90013d75418b4670ea6 (PR #97)
-Predecessor Stage 2: 3eae31fe82bb34e303b162b1ebfce21922f59d09 (PR #96)
+Public main:         eb39574eeda75d347456482cf38a6c14d3d9bff1
+Public milestone:    b11a944c20ea1c03f13675fa0efb1567b508fb77 (PR #98)
+Predecessor Stage 2: 1de4cb9796bb2dff32593bcaad892130ac9f3a14 (PR #97)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `4e77112ae169143a762ae2e8deb64818a05f38cc` completed one
+The exact final public tree `b488fc74c644b1164aa8a71fcac305b4e7033000` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #97 has no independent reviewer approval at this cursor; merge
+series through #98 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -66,6 +66,7 @@ Unix-nanosecond-contract PR/main runs `32778071706` and `32778125278` did the
 same.
 Registered-interval-scope PR/main runs `32780779817` and `32780815718` did the
 same.
+Observation-time PR/main runs `32783299506` and `32783330561` did the same.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -74,7 +75,7 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     five invalid Stage-2 attempts retained; v6 correction/rebind ready
+Bounded milestone:     six invalid Stage-2 attempts retained; v7 correction/rebind ready
 Engineering gate:      Stage 1 and complete serialized Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
@@ -109,9 +110,12 @@ the invalid timestamp-contract attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`,
 the invalid interval-scope attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`,
+the invalid observation-time attempt in
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`,
 and their additive interval-phase, frame-timing, hexadecimal-contract, Unix-
-nanosecond, and registered-interval-scope bindings. The current binding SHA-256
-is `2caaeac76a071ca51ff8a223574d6532b72a870c59e7db601d7cf2f3b5ee69d8`.
+nanosecond, registered-interval-scope, and observation-time bindings. The
+current binding SHA-256 is
+`751334a25f9eae6a3a58491ec3ba93f0c784fdcc63db58035439f708710a1cdc`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -538,7 +542,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A29 v4 export/evaluation                     invalid timestamp contract; sealed export
 → A30 v5 Unix-nanosecond correction/binding    merged before fifth invocation
 → A31 v5 export/evaluation                     invalid interval scope; sealed export
-→ A32 v6 registered interval scope             public gate pass; merge binding next
+→ A32 v6 registered interval correction/binding merged before sixth invocation
+→ A33 v6 export/evaluation                     invalid observation time; sealed export
+→ A34 v7 exact ObsPy observation time          public gate pass; merge binding next
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -661,8 +667,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
   text fixtures. The version-5 Unix-nanosecond correction was rebound before a
   third sealed export, whose evaluator rejected one boundary-overlap frame
   outside the Stage-1 registered-window denominator. The version-6 registered-
-  interval-scope correction is locally gated and publicly merged, but must be
-  internally rebound before a sixth attempt.
+  interval-scope correction was rebound before a fourth sealed export, whose
+  evaluator rejected a remaining text consumer of the integer interval
+  observation time. The version-7 exact ObsPy nanosecond correction is locally
+  gated and publicly merged, but must be internally rebound before a seventh
+  attempt.
   Stage-2 numerical behavior and scientific suitability remain unobserved;
   partial output may not be inspected.
 - Archive packetization cannot establish live provider timing.
@@ -731,7 +740,7 @@ Standing-lane status at this milestone:
   remain green. EXP-0007 retained 11 exact listing XML responses privately but
   requested zero provider object bodies;
 - CI/replay/corpus: all complete-local-gate constituents are green at final
-  public tree `4e77112ae169143a762ae2e8deb64818a05f38cc`, including one
+  public tree `b488fc74c644b1164aa8a71fcac305b4e7033000`, including one
   uninterrupted `cargo xtask ci` with 1,400 tests and 28,107 fuzz-smoke cases.
   The initial boundary implementation was rejected at 8.0147 ms maximum frame
   CPU; the coalesced exact tree passes at p50 4.6741 ms, p95 5.5081 ms, maximum
@@ -912,9 +921,27 @@ locally. All three sealed artifacts remain private and cannot be reinterpreted
 or reused. The frozen denominator and all scientific and claim boundaries
 remain unchanged.
 
-Exact next bounded action: publish and merge the replacement registered-
-interval-scope binding, create an entirely new sixth private no-clobber output
-parent, and retry the exact version-6 exporter/evaluator once. Inspect only
+The registered-interval-scope binding merged internally before a sixth distinct
+parent was used. Its exporter completed once and wrote one sealed 149,096,305-
+byte artifact, SHA-256
+`fb121696537ee62ebd37c16e922828cc0ac0b21d6befd1e3c428cb5c4a001f56`,
+without opening values. The evaluator then failed closed with `interval
+observation time must be a nonempty string`, emitted no aggregate or diagnostic
+directory, and exposed no value or plot. The Python StationXML direction lookup
+still treated the integer interval start as text.
+
+Public PR #98 validates that production value as bounded Unix nanoseconds and
+constructs ObsPy time through its explicit nanosecond parameter. Version-7
+merged commit `eb39574`, tree `b488fc74c644b1164aa8a71fcac305b4e7033000`,
+the 1,400-test aggregate gate, 22/22 debug and release example tests, 28,107
+deterministic fuzz-smoke cases, 169 Python tests, Ruff, and strict mypy pass
+locally. All four sealed artifacts remain private and cannot be reinterpreted
+or reused. The exact timestamp and all scientific and claim boundaries remain
+unchanged.
+
+Exact next bounded action: publish and merge the replacement observation-time
+binding, create an entirely new seventh private no-clobber output parent, and
+retry the exact version-7 exporter/evaluator once. Inspect only
 atomically complete aggregate/plot artifacts and report numerical metrics and
 every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or

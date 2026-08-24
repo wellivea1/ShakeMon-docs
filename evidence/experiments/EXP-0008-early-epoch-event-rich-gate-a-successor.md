@@ -701,14 +701,39 @@ unchanged. The path-free registered-interval-scope binding is
 `EXP-0008-early-epoch-event-rich-gate-a-stage-2-interval-scope-binding.json`,
 SHA-256 `2caaeac76a071ca51ff8a223574d6532b72a870c59e7db601d7cf2f3b5ee69d8`.
 
+That binding merged internally as `14b2ea5` before a distinct sixth output
+parent was used. The version-6 exporter completed once and atomically emitted
+one sealed 149,096,305-byte private artifact, SHA-256
+`fb121696537ee62ebd37c16e922828cc0ac0b21d6befd1e3c428cb5c4a001f56`.
+Only its existence, size, and hash were inspected. The exact evaluator then
+failed closed with `interval observation time must be a nonempty string`,
+emitted no aggregate or diagnostic directory, and exposed no value, plot, or
+partial output. The invalid attempt is retained in
+`2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`. It is
+a cross-language harness result, not a scientific pass or fail.
+
+Code inspection showed that the Python StationXML direction lookup remained a
+text consumer of the integer production interval `start_utc`. Public PR #98
+validates that value as bounded Unix nanoseconds and constructs ObsPy
+`UTCDateTime` with its explicit nanosecond parameter. A regression captures the
+exact epoch delivered to the inventory. Unreleased production/evaluation
+schemas and identities advance to version 7. Implementation `b11a944`, merged
+public main `eb39574`, exact tree
+`b488fc74c644b1164aa8a71fcac305b4e7033000`, the complete local 1,400-test
+gate, 22/22 debug and release example tests, 28,107 deterministic fuzz-smoke
+cases, and 169 Python tests pass. The frozen timestamp value, denominator,
+corpus, packages, criteria, processing, review, and claim boundaries remain
+unchanged. The path-free observation-time binding is
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-observation-time-binding.json`,
+SHA-256 `751334a25f9eae6a3a58491ec3ba93f0c784fdcc63db58035439f708710a1cdc`.
+
 ## Decision
 
 Retain the successful Stage-1 authorization, both invalid zero-artifact
-exporter attempts, and all three invalid sealed-export/no-aggregate attempts.
+exporter attempts, and all four invalid sealed-export/no-aggregate attempts.
 Do not reinterpret or reuse any sealed artifact. Merge the replacement
-registered-interval-scope binding before retrying in an entirely new sixth
-output parent. Then run the exact version-6 exporter and offline evaluator
-without changing
-packages, shifts, edge rule, thresholds, review slices, or claim limits. A
+observation-time binding before retrying in an entirely new seventh output
+parent. Then run the exact version-7 exporter and offline evaluator without
+changing packages, shifts, edge rule, thresholds, review slices, or claim limits. A
 Stage-2 numerical pass still cannot establish C1 unless every required physical
 review class is present and reported.
