@@ -1,9 +1,9 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: runner-ready pre-execution freeze — exact acquisition and structural
-  admission remain receipt-bound; the registered event-rich runner passed its
-  synthetic and complete local gates, and its exact public lineage,
-  configuration, commands, and packages are frozen; Stage 1 remains unrun
+- Status: corrected-runner pre-execution freeze — the first four-command batch
+  is retained as invalid harness evidence with zero result files; the corrected
+  multi-interval runner passed its synthetic and complete local gates, and its
+  additive public lineage/command binding is frozen; valid Stage 1 remains unrun
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -25,6 +25,14 @@
 - Frozen public runner and command binding:
   `EXP-0008-early-epoch-event-rich-gate-a-runner-binding.json`, SHA-256
   `754c8ca5d04a30ab4d74c9b0ad166ab26720eb62b2bb4abd052a6b9774de77ab`
+- Corrected public runner and command binding:
+  `EXP-0008-early-epoch-event-rich-gate-a-runner-correction-binding.json`,
+  SHA-256
+  `ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52`
+- Retained invalid-attempt report:
+  `../reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`;
+  machine-report SHA-256
+  `23cf2cec23772dfcbd2c974bc0e6d9cad7eed4ac1fcabe8e49c5a49016740e5f`
 
 ## Hypothesis
 
@@ -452,6 +460,26 @@ identity or provider key changes. A hash-bound runner preflight accepted the
 schema and `GSC_isolated` run identity, then stopped at a deliberately absent
 receipt before any payload access.
 
+After that first binding merged, all four exact commands were invoked in frozen
+order. Every command failed closed and no result file was emitted, so no partial
+result was opened and the evaluator did not run. A bound diagnostic reproduced
+a scratch-capture `IdentityConflict`: already receipt-and-hash-verified records
+were being re-captured into one scratch ledger, while object-local ordinal zero
+restarted when a stream advanced to the next registered day. The conflict is a
+runner harness defect, not a corpus, continuity, numerical, or scientific
+result. The invalid batch and both diagnostic attempts are retained in the
+paired report without local paths or payload values.
+
+Public PR #90 corrects the runner to use the existing verified-archive
+normalization seam, avoiding an invented second capture ledger. Its synthetic
+four-run fixture now uses two chronological intervals with restarted
+object-local ordinals. Corrected implementation commit `5859aa7`, merged public
+main `39bda6e`, and exact tree
+`95e67e117fc5508923867bc943dda80d5d0d7a33` pass the same complete local
+1,397-test/22-libmseed/28,107-fuzz gate and 21/21 release example tests. The
+configuration SHA-256, stations, objects, intervals, phases, floor, edge rule,
+equalities, schemas, and claim limits remain byte-for-byte unchanged.
+
 Candidate-valid exposure, waveform morphology, numerical comparison, detector
 or picker performance, latency, warning time, and every scientific outcome
 remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
@@ -459,9 +487,10 @@ remain unobserved. Stage 1 and Stage 2 have not run; DSP Gate A and C1 remain
 
 ## Decision
 
-Commit, publish, and merge this additive runner/configuration binding before
-any Stage-1 invocation. Then execute the four exact value-free runs into new
-atomic files outside every Git worktree without inspecting partial output, and
-invoke the evaluator only after all four commands and file bounds succeed.
-Stage 2 remains prohibited unless the evaluator reports both exact stations at
-or above the frozen floor and every registered Stage-1 invariant passes.
+Commit, publish, and merge the additive corrected-runner binding before any
+fresh Stage-1 invocation. Then use an entirely new result directory, execute
+the four exact value-free runs into atomic files outside every Git worktree
+without inspecting partial output, and invoke the evaluator only after all four
+commands and file bounds succeed. Stage 2 remains prohibited unless the
+evaluator reports both exact stations at or above the frozen floor and every
+registered Stage-1 invariant passes.
