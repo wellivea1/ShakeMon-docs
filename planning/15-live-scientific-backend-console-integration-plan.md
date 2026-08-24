@@ -385,12 +385,15 @@ parser security, resource, determinism, license, attribution, performance, and
 Windows packaging review.
 
 Execution cursor: the post-registration double-build/package inventory is
-complete at public `8fc563e`, merged as main `6996b23`. The exact PMTiles/MVT
-stack fails the real-fixture coordinate-sequence invariant and stops before
-timing. GeoPackage passes only the deterministic semantic stage and continues
-to the registered fresh-subprocess fault/resource/packaging/timing gates. No
-format is adopted and no detailed-corpus need has been demonstrated; see
-`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+complete at public `8fc563e`, merged as main `6996b23`; the exact PMTiles/MVT
+stack fails the real-fixture coordinate-sequence invariant and remains stopped
+before timing. The registered GeoPackage fresh-subprocess malformed-input/
+resource stage passes 89/89 cases at public `cfde1f2`, merged as main
+`3d0ee48`, on one Windows host. GeoPackage continues only to the frozen
+packaging/license and timing gates. No format is adopted and no detailed-corpus
+need has been demonstrated; see
+`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
+`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
 
 ### GIS-4/GIS-5 — scientific and live integration
 

@@ -961,7 +961,8 @@ any completion-row state**:
 - PMTiles uses an owned bounded no-network/no-mmap path and narrow range/gzip/
   directory/MVT preflight. GeoPackage uses a read-only hardened SQLite profile,
   exact DDL/catalogues, pre-upstream GPB/WKB scanning, and complete R-tree
-  audit; the required fresh-subprocess fault/resource suite remains pending;
+  audit; the required fresh-subprocess fault/resource suite was pending at that
+  package-inventory cursor;
 - release tests pass 10/10 with strict all-feature Clippy, deterministic double
   build, and locked production metadata/root lock unchanged. Hosted run
   `32703590714` executed zero steps in all 12 jobs under the recorded billing/
@@ -973,6 +974,44 @@ nor changes SC-UI-05: GeoPackage safety/resource/timing/packaging/license gates
 and the separate rights-cleared detailed-corpus need remain absent. Full
 evidence is in
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+
+### Current-lineage supplement — GIS-3 GeoPackage fault/resource gate
+
+Exact public implementation `cfde1f2c3b6768154ff114b28bc3ba8b765b8ae9`,
+merged by PR #83 as main `3d0ee48f6769a3055eeee6803649063a0eb8a9a2`
+with exact tree `e32df72fe752f84e8cfa99b302d7674982fe4984`, completes
+the registered standalone GeoPackage malformed-input/resource stage **without
+changing any completion-row state**:
+
+- all 89 independently regenerated fresh-subprocess cases pass with zero
+  timeout, failure, unexpected write, or SQLite sidecar under a one-child
+  Windows Job Object, 268,435,456-byte hard committed-memory cap, 2,000 ms wall
+  limit, and 1 ms resident sampling;
+- maximum wall time is 500,729 microseconds, maximum sampled working set is
+  74,637,312 bytes, and maximum committed memory is 69,537,792 bytes. Three
+  dangerous WKB count mutations remain bounded;
+- all 11 registered cancellation checkpoints return typed cancellation, all
+  five SQLite policy probes are blocked, and lock/busy, path traversal, and an
+  actually performed replacement end in the registered bounded outcomes;
+- 37 coverage requirements pass. Application-cache/scientific-scene invariance
+  is honestly insufficient evidence because the standalone spike owns neither;
+  tile-matrix handling is not applicable to this vector-feature/R-tree role;
+- the isolated harness adds exactly 16 locked packages whose declared licenses
+  are recorded; advisory, ban, license, and source policy gates pass for that
+  GeoPackage-only graph. The feature is absent from default candidate and
+  production graphs, the root lock remains unchanged, and all 11 default
+  package outputs rebuild byte-identically;
+- the exact tree passes 10/10 default and 14/14 all-feature standalone release
+  tests, strict Clippy, the minimal fault-harness check, and one uninterrupted
+  `cargo xtask ci` with 1,392/1,392 nextest and 28,107 fuzz-smoke cases. Hosted
+  run `32709285456` executes zero steps in all 12 jobs and adds no evidence.
+
+This is class-5/6 registered fault/component evidence plus class-7 inspection
+on one Windows host. It neither makes the format product-reachable nor changes
+SC-UI-05. Exact Windows candidate packaging/license/PE/compiler receipts,
+performance, application integration, detailed-corpus need, independent review,
+and adoption remain absent. Full evidence is in
+`evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
 
 ## Current conclusion
 
@@ -987,17 +1026,18 @@ loading, cache, label-layout, below-science rendering, and current value-free
 monitored-site backend/client boundaries. It is not software-complete.
 The detector baseline is unselected; GIS-2 is complete for the current explicit
 unavailable-impact boundary. GIS-3 has a retained negative PMTiles result and a
-GeoPackage candidate still awaiting safety/resource/timing gates, so detailed-
-context and available-site-impact work remain incomplete; and there is no
+GeoPackage candidate whose standalone safety/resource gate passes but whose
+packaging/license and timing gates remain pending, so detailed-context and
+available-site-impact work remain incomplete; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. execute the remaining registered GeoPackage fault/resource/timing,
-   licensing, and Windows-packaging gates; keep the failed PMTiles stack
-   stopped and adopt neither without the separate need gate;
+1. execute the remaining registered GeoPackage licensing, Windows-packaging,
+   and timing gates; keep the failed PMTiles stack stopped and adopt neither
+   without the separate need gate;
 2. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
 3. run continuous detector/picker evaluation and baseline selection only after

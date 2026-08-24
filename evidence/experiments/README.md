@@ -14,4 +14,5 @@ Current records:
 - `EXP-0005` — coverage-watermark scientific replay;
 - `EXP-0006` — detailed local-context package format and parser-security
   comparison (execution in progress: PMTiles semantic fail/stop; GeoPackage
-  safety/resource/timing gates pending).
+  deterministic and standalone fault/resource gates pass on one Windows host;
+  packaging/license and timing gates pending).

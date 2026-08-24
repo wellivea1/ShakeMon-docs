@@ -1,0 +1,119 @@
+{
+  "schema_version": "eew.gis3.geopackage-fault-resource-report/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0006",
+  "status": "in_progress",
+  "evidence_class": [
+    "registered_synthetic_fault_injection",
+    "component",
+    "source_dependency_inspection"
+  ],
+  "lineage": {
+    "public_commit": "cfde1f2c3b6768154ff114b28bc3ba8b765b8ae9",
+    "public_merge": "3d0ee48f6769a3055eeee6803649063a0eb8a9a2",
+    "public_tree": "e32df72fe752f84e8cfa99b302d7674982fe4984",
+    "public_pr": 83,
+    "registration_commit": "8164dae13aa639f66f0c3ebf88810d74c27269f8",
+    "registration_merge": "239c469c9766b9428c775701f0c29641f9724316",
+    "public_report_path": "tools/gis-format-spike/evidence/geopackage-fault-report.json",
+    "public_report_bytes": 96638,
+    "public_report_sha256": "8d1340bc1f7df6051e8c241393849e0808d15a8ee31b9e11fa3b7091fe9d67c2",
+    "corpus_sha256": "65ff96cc11fecef562404efb6a2e83aebf59386267eb34b8c928983f16722f40",
+    "spike_lock_sha256": "a8df8c54809cdcd6fa1951d139849300e06e0bb14d7a51c7acc68442ea6a1be7"
+  },
+  "candidate_versions": {
+    "geopackage": "0.9.1",
+    "rusqlite": "0.40.2",
+    "libsqlite3_sys": "0.38.2",
+    "bundled_sqlite": "3.53.2",
+    "processkit": "3.3.4"
+  },
+  "host": {
+    "os": "Microsoft Windows 11 Pro",
+    "version": "10.0.26200",
+    "build": "26200",
+    "cpu": "AMD Ryzen 5 6600U with Radeon Graphics",
+    "logical_processors": 12,
+    "physical_ram_bytes": 21243588608,
+    "target": "x86_64-pc-windows-msvc",
+    "rust": "1.97.0",
+    "rust_commit": "2d8144b7880597b6e6d3dfd63a9a9efae3f533d3"
+  },
+  "containment": {
+    "mechanism": "windows_job_object",
+    "launch_sequence": "CREATE_SUSPENDED_then_configure_and_assign_one_child_job_then_resume",
+    "hard_commit_cap_bytes": 268435456,
+    "peak_working_set_ceiling_bytes": 268435456,
+    "wall_timeout_ms": 2000,
+    "resident_sample_period_ms": 1,
+    "fresh_subprocess_per_case": true,
+    "runtime_network": false,
+    "unexpected_writes": 0
+  },
+  "results": {
+    "cases_total": 89,
+    "cases_passed": 89,
+    "cases_failed": 0,
+    "independently_deterministic_cases": 89,
+    "maximum_elapsed_microseconds": 500729,
+    "maximum_peak_working_set_bytes": 74637312,
+    "maximum_peak_committed_bytes": 69537792,
+    "dangerous_allocation_count_cases": 3,
+    "cancellation_checkpoints": 11,
+    "policy_probes": 5,
+    "replacement_actually_performed": true,
+    "coverage_requirements_passed": 37,
+    "coverage_requirements_insufficient_evidence": 1,
+    "coverage_requirements_not_applicable": 1
+  },
+  "coverage_limits": {
+    "application_cache_and_scientific_scene_unchanged": "insufficient_evidence_standalone_spike_has_no_application_state",
+    "unsupported_tile_matrix": "not_applicable_registered_vector_feature_rtree_role"
+  },
+  "dependency_containment": {
+    "fault_harness_delta_packages": 16,
+    "delta_matches_locked_metadata": true,
+    "isolated_geopackage_fault_graph_cargo_deny": {
+      "advisories": "pass",
+      "bans": "pass",
+      "licenses": "pass",
+      "sources": "pass"
+    },
+    "fault_harness_in_default_candidate_graph": false,
+    "fault_harness_in_production_graph": false,
+    "production_cargo_lock_changed": false,
+    "default_package_outputs_byte_identical": 11,
+    "candidate_windows_packaging_receipt": "pending"
+  },
+  "local_validation": {
+    "standalone_default_release_tests_passed": 10,
+    "standalone_all_feature_release_tests_passed": 14,
+    "strict_all_feature_clippy": "pass",
+    "minimal_fault_harness_check": "pass",
+    "aggregate_nextest_passed": 1392,
+    "aggregate_nextest_failed": 0,
+    "aggregate_fuzz_smoke_cases": 28107,
+    "aggregate_gate": "pass"
+  },
+  "hosted_validation": {
+    "run_id": 32709285456,
+    "jobs": 12,
+    "executed_steps": 0,
+    "verdict": "insufficient_evidence_hosted_billing_or_spending_refusal"
+  },
+  "gates": {
+    "geopackage_fault_resource_cancellation": "pass_on_one_windows_host",
+    "geopackage_application_cache_scene": "insufficient_evidence",
+    "geopackage_windows_packaging_license": "pending",
+    "geopackage_performance": "pending",
+    "pmtiles": "failed_and_stopped_by_preceding_semantic_gate",
+    "detailed_corpus_need": "insufficient_evidence",
+    "adoption": "prohibited"
+  },
+  "verdict": {
+    "geopackage": "continue_to_packaging_license_and_timing_gates",
+    "experiment": "in_progress",
+    "adopted_format": null
+  },
+  "claim_limit": "Registered synthetic/fault-injection and component evidence on one Windows host only; no cartographic-need, application-integration, scientific, warning-time, operational, supported-platform, independent-security-review, or adoption claim."
+}

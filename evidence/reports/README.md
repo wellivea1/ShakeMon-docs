@@ -325,3 +325,14 @@ Current GIS-3 pre-timing package evidence:
   frozen semantic gate, and is not timed. No detailed-corpus need, adoption,
   cartographic, scientific, security-qualification, hosted-platform, or
   independent-review claim exists.
+
+- [`2026-08-24-gis3-geopackage-fault-resource.md`](2026-08-24-gis3-geopackage-fault-resource.md)
+  and
+  [`2026-08-24-gis3-geopackage-fault-resource.json`](2026-08-24-gis3-geopackage-fault-resource.json),
+  the exact registered GeoPackage-only 89-case fresh-subprocess malformed-input,
+  containment, resource, cancellation, policy, lock, path, and replacement
+  result for public PR #83. All cases pass on one Windows host under the hard
+  Job Object and wall-time caps. Application-cache/scientific-scene invariance
+  remains insufficient evidence; Windows packaging/license and performance
+  gates, hosted platforms, independent review, detailed-corpus need, and
+  adoption remain open.

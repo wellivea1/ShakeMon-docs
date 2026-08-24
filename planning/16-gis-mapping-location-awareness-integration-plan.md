@@ -807,15 +807,17 @@ Compare PMTiles and GeoPackage against actual requirements; measure parser
 security, cold open, tile lookup, memory, package size, pan/zoom latency,
 licensing, attribution, and Windows packaging. Adopt one only if needed.
 
-Current execution at public `8fc563e`, merged by PR #82 as main `6996b23`:
-the registered pre-timing inventory and double-build gate are complete. Both
-candidates satisfy package-size/determinism/provenance and synthetic query
-semantics. The exact PMTiles/MVT representation loses 167 real-fixture
-coordinate tuples, fails the frozen semantic gate, and stops before timing.
-GeoPackage preserves both fixtures exactly and continues only to the registered
-fault/resource/packaging/timing gates. This is not adoption; the detailed-
-corpus need gate remains absent. Evidence is in
-`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
+Current execution: public `8fc563e`, merged by PR #82 as main `6996b23`,
+completes the registered pre-timing inventory and double-build gate. The exact
+PMTiles/MVT representation loses 167 real-fixture coordinate tuples, fails the
+frozen semantic gate, and remains stopped before timing. GeoPackage preserves
+both fixtures exactly, and its registered 89-case fresh-subprocess malformed-
+input/resource suite passes on one Windows host at public `cfde1f2`, merged by
+PR #83 as main `3d0ee48`. GeoPackage continues only to the packaging/license
+and frozen performance gates. This is not adoption; the detailed-corpus need
+gate remains absent. Evidence is in
+`../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
+`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
 
 ### GIS-4/5 — science and live integration
 
@@ -884,7 +886,7 @@ invent missing C2/C3 products.
 | Geometry/geodesy/index | Rust `geo`/`rstar` | Evaluate through a narrow spike |
 | General CRS/datum transforms | PROJ | Defer until needed; review native packaging |
 | Immutable local vector tiles | PMTiles v3 | Exact registered stack failed real-fixture semantic gate; stopped before timing |
-| Editable/imported features | GeoPackage | Deterministic gate passed; fault/resource/timing evaluation continues for immutable read-only role |
+| Editable/imported features | GeoPackage | Deterministic and standalone fault/resource gates pass on one Windows host; packaging/license/timing evaluation continues for immutable read-only role |
 | Full external map engine | MapLibre Native | Not default; duplicate renderer and experimental Rust bridge |
 | Bundled low-detail context | Natural Earth-derived artifact | Preferred GIS-1 source |
 | Detailed world context | OSM-derived artifact | Optional after ODbL review |
@@ -916,13 +918,14 @@ remains absent until authoritative source/arrival/shaking inputs and uncertainty
 propagation exist.
 
 The GIS-3 pre-timing inventory is complete at public `8fc563e` / main
-`6996b23`; see
-`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`. The exact
-PMTiles/MVT stack failed the real-fixture coordinate-sequence gate and is
-stopped before timing. The next bounded GIS action is the registered fresh-
-subprocess GeoPackage malformed-input/resource suite. If and only if those
-safety gates pass, run the frozen cold-open and steady-query timing and record
-Windows packaging/license inventory. Adopt no format without all registered
-evidence, an admitted detailed-corpus need, and a later ADR. Do not add runtime
-network access, a public tile service, geocoding, OS-location permission, or a
-second renderer.
+`6996b23`, and the GeoPackage-only malformed-input/resource gate passes 89/89
+cases on one Windows host at public `cfde1f2` / main `3d0ee48`; see
+`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
+`evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`. The
+exact PMTiles/MVT stack remains stopped by its real-fixture semantic failure.
+The next bounded GIS action is the isolated GeoPackage Windows package/license/
+PE/compiler receipt followed by the frozen 31-run cold-open and complete
+steady-query timing. Adopt no format without all registered evidence, an
+admitted detailed-corpus need, and a later ADR. Do not add runtime network
+access, a public tile service, geocoding, OS-location permission, or a second
+renderer.
