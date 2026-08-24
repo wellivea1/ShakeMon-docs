@@ -1,10 +1,10 @@
 # EXP-0008 — Early-epoch event-rich Gate A successor
 
-- Status: persistent-output pre-execution checkpoint — three four-command
-  batches are retained as invalid harness/orchestration evidence with zero
-  result files; the phase-observation correction passed its synthetic and
-  complete local gates, its additive public lineage/command binding is frozen,
-  and valid Stage 1 remains unrun
+- Status: Stage 1 pass — three prior four-command batches are retained as
+  invalid harness/orchestration evidence with zero result files; the fresh
+  persistent batch and frozen evaluator pass every registered invariant and
+  authorize Stage 2, which remains unrun and requires a separate implementation
+  binding
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iterations 1.5 and 3, DSP Gate A, C1,
@@ -46,6 +46,10 @@
   `../reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`;
   machine-report SHA-256
   `21f78e86eb025e2f0d6e7b32917ec66dc34ca825f741f3fcb327c99290f8d352`
+- Stage-1 authorization report:
+  `../reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`;
+  machine-report SHA-256
+  `028d7362e86567c3ad72c667448309380c3f934ce0058871724ee7e3253475f3`
 
 ## Hypothesis
 
@@ -531,19 +535,34 @@ receipt placements and sizes remained present. This is an orchestration failure,
 not a public-runner, corpus, or scientific result, and it changes no binding or
 criterion.
 
+After that failure was retained, a new persistent private result directory was
+created with terminating error semantics and verified empty from a separate
+command invocation. All four unchanged commands then exited zero in frozen
+order and emitted bounded atomic results. Nothing was opened until all four
+commands and file bounds succeeded. GSC retains 75,950 candidate-valid samples;
+PASC retains 39,650. Both exceed the unchanged 30,000-sample floor.
+
+The frozen evaluator passed every isolated/combined station-summary,
+replay-group, scientific-output, combined-order schedule, and combined-order
+decision equality. Its 2,365-byte result has SHA-256
+`406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb`
+and deterministic summary SHA-256
+`408aa595ed0615ba56b934ca755ee179c2facb7bfa1b24a7f7666515b7629eef`.
+Only this four-result evaluator reports `stage_two_authorized: true`; each
+individual result correctly denies unilateral authorization.
+
 Candidate-valid exposure, waveform morphology, numerical comparison, detector
-or picker performance, latency, warning time, and every scientific outcome
-remain unobserved. Three invalid Stage-1 command batches ran, but no valid Stage-1
-result exists and Stage 2 has not run; DSP Gate A and C1 remain `insufficient
-evidence`.
+or picker performance, latency, warning time, and Stage-2 numerical outcomes
+remain unobserved. Registered Stage 1 passes and authorizes Stage 2, but Stage 2
+has not run; DSP Gate A and C1 remain `insufficient evidence` pending the frozen
+comparison and physical review classes.
 
 ## Decision
 
-Retain the output-parent failure before any fresh Stage-1 invocation. Then use
-`New-Item -Path ... -ErrorAction Stop` to create an entirely new no-clobber
-result directory in persistent private corpus storage, verify it across command
-invocations, execute the four exact value-free runs into atomic files outside
-every Git worktree without inspecting partial output, and invoke the evaluator
-only after all four commands and file bounds succeed. Stage 2 remains prohibited
-unless the evaluator reports both exact stations at or above the frozen floor
-and every registered Stage-1 invariant passes.
+Retain the successful Stage-1 authorization before opening Stage-2 values.
+Implement and synthetically validate the complete frozen EXP-0002/EXP-0008
+offline response and natural-record comparison, publish it publicly, and freeze
+its exact commit/tree/command/package binding. Then run it on the private corpus
+without changing packages, shifts, edge rule, thresholds, review slices, or
+claim limits. A Stage-2 numerical pass still cannot establish C1 unless every
+required physical review class is present and reported.

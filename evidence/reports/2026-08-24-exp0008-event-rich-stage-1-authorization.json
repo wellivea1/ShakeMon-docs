@@ -1,0 +1,123 @@
+{
+  "schema_version": "eew.exp0008.event-rich-stage-1-authorization-report/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "evidence_class": "registered_historical_scientific_replay_stage_1_without_latency_claim",
+  "binding": {
+    "public_commit": "b66c4a92fb86e500f6d31218352b59e783376893",
+    "public_tree": "80bce08af9ece2656d0432c2034cad293b5bec39",
+    "internal_phase_observation_binding_merge": "194fdb9aba8cf35a9172cd363ff082d3745e8094",
+    "internal_attempt_lineage_merge_before_execution": "93eded2f3ea2176dafed0f3760dd42f67286e09a",
+    "phase_observation_binding_sha256": "ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185"
+  },
+  "persistent_output_preflight": {
+    "new_no_clobber_directory": true,
+    "outside_every_git_worktree": true,
+    "created_with_terminating_error_semantics": true,
+    "verified_empty_during_creation": true,
+    "verified_empty_in_a_separate_command_invocation": true,
+    "receipt_objects_present": 33,
+    "receipt_objects_with_wrong_size": 0
+  },
+  "stage_1_runs": [
+    {
+      "run_id": "GSC_isolated",
+      "exit_code": 0,
+      "result_sha256": "837e77fd9ecb60fbd9fa154a21a6ff45cf844bdf9cbab32b914e5c4c2e28acf8",
+      "result_bytes": 1338112,
+      "shell_wall_seconds": 51.9,
+      "runner_wall_execution_nanos": 50861479500,
+      "intervals": 5,
+      "stream_registrations": 3,
+      "result_stage_two_authorized": false
+    },
+    {
+      "run_id": "PASC_isolated",
+      "exit_code": 0,
+      "result_sha256": "8f00144ea982864336932dd3e9bde8e4a26091eac2cad3f6001813020c8b7d07",
+      "result_bytes": 2880180,
+      "shell_wall_seconds": 36.5,
+      "runner_wall_execution_nanos": 35661160100,
+      "intervals": 5,
+      "stream_registrations": 3,
+      "result_stage_two_authorized": false
+    },
+    {
+      "run_id": "GSC_then_PASC",
+      "exit_code": 0,
+      "result_sha256": "f2ed9de723084ffe7fbfe2650655e980ecf3bcfc3938a3cc0b4298cbc3eb0e1c",
+      "result_bytes": 4181102,
+      "shell_wall_seconds": 88.4,
+      "runner_wall_execution_nanos": 87395343000,
+      "intervals": 5,
+      "stream_registrations": 6,
+      "result_stage_two_authorized": false
+    },
+    {
+      "run_id": "PASC_then_GSC",
+      "exit_code": 0,
+      "result_sha256": "260e72c3f1549b61223907ae7e2b0e15766fa743b86487943f2a1d3c8317655c",
+      "result_bytes": 4181102,
+      "shell_wall_seconds": 86.7,
+      "runner_wall_execution_nanos": 85602566800,
+      "intervals": 5,
+      "stream_registrations": 6,
+      "result_stage_two_authorized": false
+    }
+  ],
+  "station_authorization": {
+    "GSC": {
+      "group": "CI.GSC.--.HN",
+      "remaining_candidate_valid_samples": 75950,
+      "frozen_sample_floor": 30000,
+      "candidate_floor_met": true,
+      "station_summary_sha256": "ab1617c88be1ddc7412c4038b76c3a66140b9d7efca2ea16733c4b6d70285290",
+      "replay_group_summary_sha256": "d32eada3338c4b0575b3a4ed3c6b1e933ecee82a6fa4513d4dca86b77d916e2e",
+      "scientific_output_sha256": "8141cb0b1129b30c8e836ee8bf18a0aa56176d268d06532966b91df3c0d67f2b"
+    },
+    "PASC": {
+      "group": "CI.PASC.00.HH",
+      "remaining_candidate_valid_samples": 39650,
+      "frozen_sample_floor": 30000,
+      "candidate_floor_met": true,
+      "station_summary_sha256": "423c32a3f07a718e96a4209faf11584acfb5184eee3a149cc330398e1adc9fcc",
+      "replay_group_summary_sha256": "8c92e78880eaa775398a497cec15015eac4f738afb8bc299eb940293be060a29",
+      "scientific_output_sha256": "07bc43d3ec96c3f452c43d4393a1a27dfad6c97fcfce57510d175e9b19397786"
+    }
+  },
+  "evaluation": {
+    "schema_version": "eew.gate-a-event-rich-stage-1-evaluation/1",
+    "evaluator_identity": "eew-core/event-rich-coverage-watermark-gate-a-evaluator/1",
+    "sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb",
+    "bytes": 2365,
+    "deterministic_summary_sha256": "408aa595ed0615ba56b934ca755ee179c2facb7bfa1b24a7f7666515b7629eef",
+    "required_runs_present": true,
+    "combined_station_order_schedule_equal": true,
+    "combined_station_order_decision_equal": true,
+    "all_station_isolated_combined_equalities_pass": true,
+    "all_registered_stage_one_invariants_pass": true,
+    "both_exact_stations_meet_floor": true,
+    "stage_two_authorized": true
+  },
+  "verdict": {
+    "stage_1": "pass",
+    "stage_2": "authorized_but_not_yet_run",
+    "scientific_gate_c1": "insufficient_evidence_until_registered_stage_2_and_physical_review",
+    "detector_or_picker_selection_authorized": false
+  },
+  "claim_limits": {
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "protected_comparison": false
+  },
+  "publication_boundary": {
+    "private_result_paths_recorded": false,
+    "provider_payloads_or_samples_recorded": false,
+    "raw_stage_1_results_committed": false,
+    "sample_or_reconstructive_values_committed": false
+  }
+}

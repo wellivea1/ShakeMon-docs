@@ -72,9 +72,10 @@ The merged scientific tree also contains:
 
 Remaining integration gaps:
 
-- private Stage-1 ADR-0041 evidence is valid and the engineering invariants pass,
-  but PASC is below the frozen exposure floor, so Stage 2 was prohibited and C1
-  is insufficient evidence;
+- the EXP-0008 persistent Stage-1 batch and evaluator pass every engineering
+  invariant and the paired exposure floor, so Stage 2 is authorized; the frozen
+  offline comparison and physical review remain unrun and C1 is insufficient
+  evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
@@ -196,15 +197,16 @@ path unavailable reason.
 
 ### 5.2 C1
 
-The complete corrected local gate passed at public commit `9efeed1`. All four
-frozen EXP-0005 Stage-1 summaries are valid and station-isolated. GSC retains
-83,700 candidate-valid 50 Hz samples; PASC retains 14,300. Because both stations
-had to meet 30,000, ObsPy/evalresp and Stage 2 were not run.
+EXP-0005 remains closed with GSC at 83,700 candidate-valid 50 Hz samples and
+PASC at 14,300. EXP-0008 separately passes its four-run Stage-1 evaluator with
+GSC at 75,950 and PASC at 39,650. Both exact stations meet the frozen 30,000-
+sample floor and all registered equalities pass, so the frozen Stage-2
+ObsPy/evalresp comparison is authorized but remains unimplemented and unrun.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
-`excluded_with_reason`. Only C1-passing stream classes support real detector
-selection/tuning. This lineage closes as `insufficient_evidence`; any broader
-natural corpus requires a separately registered successor before inspection.
+`excluded_with_reason` after Stage 2 and physical review. Only C1-passing stream
+classes support real detector selection/tuning. Do not promote EXP-0008 from
+Stage-1 authorization alone.
 
 ### 5.3 Detector/picker display before selection
 
@@ -480,7 +482,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
+A. EXP-0008 Stage 1 pass; Stage 2 authorized, implementation/binding next
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
 D. H1 map-legibility and control-density physical review/focused fixes — next
