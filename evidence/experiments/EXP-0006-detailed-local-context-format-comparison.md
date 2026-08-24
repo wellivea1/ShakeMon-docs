@@ -1,9 +1,10 @@
 # EXP-0006 — Detailed local-context package format and parser-security comparison
 
-- Status: execution in progress — exact PMTiles/MVT stack failed the
-  real-fixture semantic gate and stopped; GeoPackage deterministic and
-  standalone fault/resource gates pass on one Windows host; packaging/license
-  and timing gates remain
+- Status: complete with negative result — exact PMTiles/MVT stack failed the
+  real-fixture semantic gate; exact GeoPackage stack passed deterministic,
+  safety/resource, packaging/license, cold-process, memory, containment, and
+  semantic gates but failed steady-query performance beyond the continuation
+  allowance; neither format is selected or adopted
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: GIS-3, Iteration 3/4 product-reachability
@@ -511,20 +512,45 @@ all-feature Clippy, the minimal feature check, and a complete `cargo xtask ci`
 with 1,392/1,392 nextest and 28,107 fuzz-smoke cases. Hosted run `32709285456`
 executed zero steps in all 12 jobs and contributes no hosted evidence.
 
-This passes only the registered standalone GeoPackage malformed-input/resource/
-cancellation stage on one Windows host. Candidate PE/imported-DLL, compiler,
-package-count and license receipt, frozen performance measurements,
-application integration, detailed-corpus need, and adoption remain pending.
+The GeoPackage Windows packaging/license gate then passed on the exact isolated
+release graph: 128 packages, complete acceptable license/source policy, bundled
+SQLite 3.53.2 compiled by the recorded MSVC 19.51.36256 executable, and a
+3,393,024-byte PE whose 12 imports all resolve to Windows API-set/System32/
+VCRuntime locations with no dynamic SQLite DLL. The real and synthetic
+GeoPackages remain 491,520 and 8,527,872 bytes, both below the 67,108,864-byte
+limit.
+
+After a parent-runtime defect failed before packaging or candidate measurement
+and wrote no report, public PR #85 added the missing Tokio timer driver and a
+regression test. A new-path complete run retained 279 cold-process and 240
+complete-sequence receipts: all 519 child processes passed containment and all
+61,440 query observations retained exact semantics/cache receipts. Candidate
+cold-first-viewport maximum was 240,970 microseconds against 250,000 and maximum
+working-set increase was 12,021,760 bytes against 134,217,728, so those gates
+pass.
+
+The combined GeoPackage steady-query nearest-rank P95 was 31,627 microseconds
+against 4,000 and maximum was 167,996 microseconds against 8,000. Both exceed
+even the frozen 10% continuation bounds of 4,400 and 8,800 microseconds. The
+failure occurs across every query order and is concentrated in the registered
+synthetic/cross-tile/clamped/low-zoom slices. The real low-detail fixture's 681-
+microsecond P95 cannot override the candidate-wide gate.
+
+The 39,502,093-byte public machine report SHA-256 is
+`d5bff4692693d31b321b8c6097f3f06fe11acb2c069e5752be37444ff03d451c`.
 Full evidence is in
-`../reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and the public
-`tools/gis-format-spike/evidence/geopackage-fault-report.json`.
+`../reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`,
+`../reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`, and the
+corresponding public machine reports.
 
 ## Decision
 
-Partial disposition: kill the exact registered PMTiles-0.24.0 plus
-MVT-reader-2.4.0 representation for this frozen role and retain its negative
-result. The GeoPackage standalone safety/resource gate passes and permits only
-the registered Windows packaging/license and performance stages to proceed.
-Overall decision remains pending. Do not rewrite these criteria after seeing
-execution output. A later pass cannot adopt a format without the separate need
-gate and ADR.
+Final disposition: kill the exact registered PMTiles-0.24.0 plus
+MVT-reader-2.4.0 representation for its semantic failure, and kill the exact
+GeoPackage-0.9.1/rusqlite-0.40.2/bundled-SQLite-3.53.2 representation for its
+steady-query failure beyond the continuation allowance. Do not time PMTiles,
+optimize or application-integrate GeoPackage, or rewrite this lineage after the
+result. Retain the current bounded quantized-JSON Natural Earth package; no
+detailed format is selected or adopted. A future attempt requires a separately
+admitted rights-cleared detailed-context need, new registration/candidate
+lineage, and ADR.
