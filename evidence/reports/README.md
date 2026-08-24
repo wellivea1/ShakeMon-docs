@@ -311,3 +311,17 @@ Current GIS-2 monitored-site console evidence:
   map-click provenance loss. Available site-impact science, general CRS/spatial
   indexing, hosted platforms, privacy certification, and independent review
   remain open.
+
+Current GIS-3 pre-timing package evidence:
+
+- [`2026-08-24-gis3-package-inventory.md`](2026-08-24-gis3-package-inventory.md)
+  and
+  [`2026-08-24-gis3-package-inventory.json`](2026-08-24-gis3-package-inventory.json),
+  the exact post-registration double-build package inventory, source/style/
+  rights retention, bounded parser profiles, deterministic semantic receipts,
+  and registered stop verdict for public PR #82. GeoPackage preserves both
+  fixtures exactly and may continue to fault/resource/timing gates; the exact
+  PMTiles/MVT stack loses 167 coordinate tuples on the real fixture, fails the
+  frozen semantic gate, and is not timed. No detailed-corpus need, adoption,
+  cartographic, scientific, security-qualification, hosted-platform, or
+  independent-review claim exists.

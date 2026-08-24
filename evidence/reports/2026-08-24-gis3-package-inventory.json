@@ -1,0 +1,141 @@
+{
+  "schema_version": "eew.gis3.package-build-report/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0006",
+  "status": "in_progress",
+  "evidence_class": [
+    "registered_synthetic",
+    "component",
+    "source_inspection"
+  ],
+  "lineage": {
+    "public_commit": "8fc563e3adf58fe8500ce8a0f7e9b368a7dfe75a",
+    "public_merge": "6996b23404db03e1ed71885ecae41b89e86cd917",
+    "public_tree": "e754d885a07f6f5f5a97ef90dad6f7de1a61c792",
+    "public_pr": 82,
+    "registration_commit": "8164dae13aa639f66f0c3ebf88810d74c27269f8",
+    "registration_merge": "239c469c9766b9428c775701f0c29641f9724316",
+    "inventory_path": "tools/gis-format-spike/evidence/package-inventory.json",
+    "inventory_sha256": "e8dc282dcc9c3acae261d1213e03489022a24f3f52756c859ad75533d14773cb"
+  },
+  "candidate_versions": {
+    "pmtiles": "0.24.0",
+    "mvt_reader": "2.4.0",
+    "mvt_offline_encoder": "0.15.0",
+    "geopackage": "0.9.1",
+    "rusqlite": "0.40.2",
+    "libsqlite3_sys": "0.38.2",
+    "bundled_sqlite": "3.53.2"
+  },
+  "host": {
+    "os": "Microsoft Windows 11 Pro",
+    "version": "10.0.26200",
+    "build": "26200",
+    "cpu": "AMD Ryzen 5 6600U with Radeon Graphics",
+    "logical_processors": 12,
+    "physical_ram_bytes": 21243588608,
+    "target": "x86_64-pc-windows-msvc",
+    "rust": "1.97.0",
+    "rust_commit": "2d8144b7880597b6e6d3dfd63a9a9efae3f533d3"
+  },
+  "fixtures": {
+    "real": {
+      "input_bytes": 417285,
+      "input_sha256": "245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7",
+      "features": 859,
+      "points": 14087
+    },
+    "synthetic": {
+      "schema_version": "eew.gis3.synthetic-detailed-context/1",
+      "tiles": 340,
+      "features": 32640,
+      "points": 108800,
+      "queries": 256,
+      "semantic_sha256": "f4fa4bc6ee0336401d95742c8f3f3c4f85a2bd7556f6a74a4a797f29c87ac0db",
+      "query_sha256": "9b154a8d1f9ad84713323eb59426a663d1cba863a4e741bae31d49c8b59201de"
+    }
+  },
+  "artifacts": {
+    "real_baseline": {
+      "bytes": 417285,
+      "sha256": "245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7",
+      "points": 14087
+    },
+    "synthetic_baseline": {
+      "bytes": 7699241,
+      "sha256": "63197049b13b1b10e3fc7aaec3f83069aa1ba606ac77121bfcbc19e7560e2d44",
+      "points": 108800
+    },
+    "real_pmtiles": {
+      "bytes": 50953,
+      "sha256": "77fdc8f7e981b29b452d05f55b05c54fdc690124f381211b8c735750a0ee828b",
+      "features": 859,
+      "points": 13920,
+      "identity_and_properties_exact": true,
+      "coordinate_counts_exact": false,
+      "max_tile_unit_error": 0.4999708427671976
+    },
+    "synthetic_pmtiles": {
+      "bytes": 569359,
+      "sha256": "cc09e7bf1a5bd9f50b2ad10ba524864a3bebbaedc80bc3f23315579ae8d00ebc",
+      "features": 32640,
+      "points": 108800,
+      "identity_and_properties_exact": true,
+      "coordinate_counts_exact": true,
+      "max_tile_unit_error": 0.49987586273346096,
+      "registered_queries_exact": true
+    },
+    "real_geopackage": {
+      "bytes": 491520,
+      "sha256": "77aebbc6049fcedf4abff9ca439ab222ccbb4055f195b9e22fe595c9bc14098c",
+      "features": 859,
+      "points": 14087,
+      "identity_and_properties_exact": true,
+      "coordinate_counts_exact": true,
+      "max_tile_unit_error": 0.0
+    },
+    "synthetic_geopackage": {
+      "bytes": 8527872,
+      "sha256": "419a3d39baef7f5819f6c864f572e70ac1e6f613cc166600ec409851a930f610",
+      "features": 32640,
+      "points": 108800,
+      "identity_and_properties_exact": true,
+      "coordinate_counts_exact": true,
+      "max_tile_unit_error": 0.0,
+      "registered_queries_exact": true
+    }
+  },
+  "gates": {
+    "independent_builds_byte_identical": "pass",
+    "package_bytes": "pass",
+    "provenance_and_attribution": "pass",
+    "pmtiles_real_semantics": "fail",
+    "pmtiles_timing": "not_executed_by_registered_stop_rule",
+    "geopackage_deterministic_semantics": "pass",
+    "geopackage_fault_resource_packaging_timing": "pending",
+    "detailed_corpus_need": "insufficient_evidence",
+    "adoption": "prohibited"
+  },
+  "local_validation": {
+    "release_tests_passed": 10,
+    "release_tests_failed": 0,
+    "strict_clippy": "pass",
+    "format": "pass",
+    "production_workspace_metadata_locked": true,
+    "production_cargo_lock_changed": false,
+    "independent_candidate_builds": 2
+  },
+  "hosted_validation": {
+    "run_id": 32703590714,
+    "jobs": 12,
+    "executed_steps": 0,
+    "verdict": "insufficient_evidence_hosted_billing_or_spending_refusal"
+  },
+  "verdict": {
+    "pmtiles_exact_stack": "fail_stop_timing",
+    "geopackage": "continue_to_fault_resource_and_timing_gates",
+    "experiment": "in_progress",
+    "adopted_format": null
+  },
+  "claim_limit": "Package, registered-synthetic, and component evidence only; no cartographic-need, scientific, warning-time, operational, supported-platform, security-qualification, or adoption claim."
+}
