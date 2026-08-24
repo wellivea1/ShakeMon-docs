@@ -401,4 +401,10 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   [`2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.json`](2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.json),
   the first bound Stage-2 exporter refusal. It emitted zero artifacts and
   exposed no Stage-2 values; the corrected version-2 interval timing basis must
-  be rebound before a fresh retry.
+  be rebound before a fresh retry; and
+- [`2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.md`](2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.json`](2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.json),
+  the replacement-bound second exporter refusal. It also emitted zero artifacts
+  and exposed no Stage-2 values; the corrected version-3 frame timing basis must
+  be rebound before an entirely new third attempt.

@@ -25,6 +25,8 @@ Current records:
   acquired, rehashed, structurally admitted, and receipt-bound before Stage 1;
   all four value-free Stage-1 runs and the evaluator pass and authorize Stage 2.
   The first bound Stage-2 exporter attempt emits zero artifacts after a
-  static-versus-interval timing-basis refusal. The version-2 correction passes
-  locally and requires a replacement merged binding before retry; Stage-2
-  numerical and physical-review outcomes remain unobserved).
+  static-versus-interval timing-basis refusal. The replacement-bound version-2
+  attempt also emits zero artifacts after an interval-versus-frame refusal. The
+  publicly merged version-3 correction passes locally and requires a new merged
+  frame-timing binding before a third attempt; Stage-2 numerical and physical-
+  review outcomes remain unobserved).

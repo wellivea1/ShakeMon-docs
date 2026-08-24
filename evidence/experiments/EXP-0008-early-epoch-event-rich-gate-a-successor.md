@@ -598,11 +598,35 @@ complete local 1,400-test gate, 22/22 release example tests, and 164 Python test
 pass. Its two-interval fixture shifts all six streams by one nanosecond. The
 criteria and every scientific/claim boundary remain unchanged.
 
+The exact version-2 binding merged internally as `530842b` before a different
+fresh output parent was used. That second exporter invocation failed closed
+with `Stage-2 stream execution basis changed within an interval`. It emitted no
+production export, left the second parent empty, did not invoke the evaluator,
+and exposed no Stage-2 value, plot, or partial output. The invalid attempt is
+retained in
+`2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`. It proves
+that the execution timing basis is frame-scoped rather than interval-scoped; it
+is not a scientific pass or fail.
+
+Public PR #94 retains the stream-static response-correction/resampling design,
+records output-grid phase and timing precision on every channel frame, and
+selects the independently processed causal 100 Hz reference only at exact
+production timestamps. It neither interpolates nor fits a shift. Unreleased
+production/evaluation schemas and identities advance to version 3.
+Implementation `af40827`, merged public main `ad26a22`, exact tree
+`ada719ef1ebf0f479c48533278dc0aa37a0a87c8`, the complete local 1,400-test
+gate, 22/22 debug and release example tests, and 166 Python tests pass. Its 31
+focused Stage-2 tests include frame-scoped timing and exact timestamp-selection
+regressions. The criteria and every scientific/claim boundary remain unchanged.
+The path-free frame-timing execution binding is
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-frame-timing-binding.json`,
+SHA-256 `c4abaf08edc38e6a86d4f0b5a76fe299c8b01f5a794915688cd83ae8ad9c7156`.
+
 ## Decision
 
-Retain the successful Stage-1 authorization and invalid zero-artifact Stage-2
-attempt. Merge the replacement interval-phase binding before retrying in an
-entirely new output parent. Then run the exact version-2 exporter and offline
-evaluator without changing packages, shifts, edge rule, thresholds, review
-slices, or claim limits. A Stage-2 numerical pass still cannot establish C1
-unless every required physical review class is present and reported.
+Retain the successful Stage-1 authorization and both invalid zero-artifact
+Stage-2 attempts. Merge the replacement frame-timing binding before retrying in
+an entirely new third output parent. Then run the exact version-3 exporter and
+offline evaluator without changing packages, shifts, edge rule, thresholds,
+review slices, or claim limits. A Stage-2 numerical pass still cannot establish
+C1 unless every required physical review class is present and reported.

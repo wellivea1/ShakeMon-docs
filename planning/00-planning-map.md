@@ -160,8 +160,12 @@ Current application gaps include:
   exporter/reference evaluator, and its exact criteria and pre-execution
   binding are frozen before values. Its first exporter invocation failed closed
   with zero artifacts because interval-specific output phase was compared as
-  stream-static. PR #93 corrects and gates that harness boundary; a replacement
-  binding must merge before retry. Stage 2 remains unevaluated;
+  stream-static. PR #93 moved the basis to each stream/interval, but the second
+  bound attempt also failed closed with zero artifacts because the basis changes
+  between frames inside one interval. PR #94 records timing on each channel
+  frame and selects the causal reference only at exact production timestamps;
+  a replacement binding must merge before a third attempt. Stage 2 remains
+  unevaluated;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -191,7 +195,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → frozen evaluator authorizes Stage 2; implementation merged and binding frozen
 → first Stage-2 exporter attempt fails closed; zero artifacts; no values opened
 → interval-specific timing basis correction gated and merged through PR #93
-→ merge the replacement binding before a new private Stage-2 export
+→ second Stage-2 exporter attempt fails closed; zero artifacts; no values opened
+→ frame-scoped timing basis correction gated and merged through PR #94
+→ merge the replacement binding before a third private Stage-2 export
 → C1 per-stream DSP comparison and physical review under the frozen convention
 → continuous detector/picker evaluation and baseline selection
 → association and point-source location
