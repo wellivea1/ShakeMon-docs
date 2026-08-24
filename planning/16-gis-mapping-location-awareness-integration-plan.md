@@ -905,11 +905,14 @@ final main `8c46fea`. Evidence is in
 remains absent until authoritative source/arrival/shaking inputs and uncertainty
 propagation exist.
 
-The next bounded GIS package is the registered GIS-3 comparison and parser-
-security spike. Compare PMTiles v3 and GeoPackage against the actual immutable
-local-context role: licensing/attribution, bounded offsets/directories/
-compression/geometry, deterministic cold open and lookup, memory/package size,
-pan/zoom latency, failure isolation, and Windows packaging. Adopt neither
-format without measured evidence. Do not add runtime network access, a public
-tile service, geocoding, OS-location permission, or a second renderer in that
-comparison.
+The next bounded GIS package is the now-registered GIS-3 comparison and parser-
+security spike in
+`evidence/experiments/EXP-0006-detailed-local-context-format-comparison.md`.
+Execute its frozen PMTiles-v3/MVT, GeoPackage-vector, and current-baseline
+comparison against the actual immutable local-context role: licensing/
+attribution, bounded offsets/directories/compression/geometry, deterministic
+process-cold open and lookup, memory/package size, pan/zoom latency, failure
+isolation, and Windows packaging. Adopt neither format without all registered
+evidence, an admitted detailed-corpus need, and a later ADR. Do not add runtime
+network access, a public tile service, geocoding, OS-location permission, or a
+second renderer in that comparison.

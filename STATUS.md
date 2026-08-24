@@ -47,8 +47,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     GIS-2 current value-free backend and client path complete
-Engineering gate:      pass at final tree 5fee99f1c021f759812e316ba637a43344697cd1
+Bounded milestone:     GIS-3 detailed-package comparison registered; not executed
+Engineering gate:      GIS-2 pass; GIS-3 pending execution under EXP-0006
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -476,14 +476,20 @@ Standing-lane status at this milestone:
   physical review registries were synthetic, exact temporary files and were
   removed. The four raw Stage-1 files remain outside Git.
 
-Exact next bounded action: register and execute the GIS-3 detailed local-package
-format comparison and parser-security spike. Compare PMTiles v3 and GeoPackage
-against the actual immutable local-context role: license/attribution, bounded
-offset/directory/compression/geometry parsing, deterministic cold open and
-lookup, memory/package size/pan-zoom latency, failure isolation, and Windows
-packaging. Adopt neither without evidence. Do not add runtime network access, a
-public tile service, geocoding, OS-location permission, a second renderer, or
-scientific authority in that package.
+EXP-0006 now freezes the GIS-3 role, exact current and synthetic fixtures,
+candidate versions, query orders, parser/fault corpus, resource/performance
+budgets, source-observed upstream risks, and promote/continue/kill rules before
+dynamic execution. No benchmark, package-size, crash, allocation, or fault-
+corpus outcome has been inspected.
+
+Exact next bounded action: implement and execute the EXP-0006 offline comparison
+and parser-security spike against the actual immutable local-context role:
+license/attribution, bounded offset/directory/compression/geometry parsing,
+deterministic process-cold open and viewport lookup, memory/package size/pan-
+zoom latency, failure isolation, and Windows packaging. Publish the negative
+result if neither candidate passes. Adopt neither without the registered need
+gate and a later ADR. Do not add runtime network access, a public tile service,
+geocoding, OS-location permission, a second renderer, or scientific authority.
 
 After that bounded action:
 
