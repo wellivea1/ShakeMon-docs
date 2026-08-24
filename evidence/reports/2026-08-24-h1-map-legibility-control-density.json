@@ -1,0 +1,241 @@
+{
+  "schema_version": "eew.h1-map-legibility-control-density-evidence/1",
+  "date": "2026-08-24",
+  "verdict": "pass",
+  "gate_class": "E_engineering_invariant",
+  "public_implementation_commit": "24a6b39573f9b3076173fc21ae513b161f05adf6",
+  "public_tree": "ce4cf799c71756a34e8e38c82bb63eff0b60c5be",
+  "public_merge_commit": "32f39ebec1e0cd6579e523dea3a684fbc169072a",
+  "public_pull_request": 88,
+  "public_pull_request_url": "https://github.com/wellivea1/seismic-code/pull/88",
+  "evidence_classes": {
+    "registered_synthetic_and_golden": "5_registered_synthetic_and_fault_injection_tests",
+    "component_conformance_and_performance": "6_component_tests_and_analytical_reasoning_on_one_maintainer_machine",
+    "physical_display": "7_code_inspection_or_visual_demo_on_one_maintainer_machine"
+  },
+  "verdicts": {
+    "live_native_regular_grid_rendering": "pass",
+    "readable_scale_dependent_product_boundaries": "pass",
+    "shared_edge_coalescing": "pass",
+    "fixed_domain_and_monotonic_lightness": "pass",
+    "context_scientific_paint_priority": "pass",
+    "slim_application_bar": "pass",
+    "default_collapsed_right_column": "pass",
+    "named_restore_and_collapse_controls": "pass",
+    "registered_frame_and_cold_start_budgets": "pass_one_host",
+    "deterministic_golden_regression": "pass",
+    "physical_1440x900_review": "pass_one_maintainer_machine",
+    "cosmetic_rectangular_to_hex_resampling": "prohibited",
+    "typed_intensity_grid_decode_and_render": "not_implemented",
+    "authoritative_ground_motion_producer": "not_implemented",
+    "detailed_local_context": "not_implemented",
+    "hosted_cross_platform_execution": "unobserved",
+    "independent_review": "unobserved",
+    "representative_user_review": "unobserved",
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "current_rendering_path": {
+    "reachable_fixture": "bundled_project_authored_synthetic_source_prediction",
+    "grid": {
+      "topology": "regular_rectangular_grid",
+      "crs": "EPSG:4326",
+      "rows": 30,
+      "columns": 30
+    },
+    "measure": "PGA",
+    "units": "cm/s^2",
+    "model_id": "synthetic_reference_attenuation_v1",
+    "model_qualification": "development_unqualified",
+    "envelope_kind_decoded": "GroundMotionGrid",
+    "intensity_grid_kind_recognized_but_not_decoded": true,
+    "scene_cell_command": "eew_viz::raster::Command::FilledRect",
+    "boundary_command": "eew_viz::raster::Command::Polyline",
+    "production_backend": "egui_native_painter_with_wgpu_window_backend",
+    "reference_backend": "eew_viz::raster::rasterize_for_tests_and_goldens",
+    "production_is_baked_bitmap": false,
+    "production_is_svg": false,
+    "production_is_live_typed_scene": true,
+    "future_dense_path": "bounded_live_topology_aware_gpu_mesh_or_polygon_layer",
+    "hex_support_requirement": "separate_versioned_product_with_stable_hex_identity_polygon_adjacency_resolution_crs_aggregation_and_provenance"
+  },
+  "field_contract": {
+    "field_alpha": 0.9,
+    "pga_fixed_domain_cm_s2": [
+      0.1,
+      1000.0
+    ],
+    "pga_mapping": "log10_fixed_domain",
+    "auto_scaled_per_frame": false,
+    "boundary_width_logical_px": 1.0,
+    "boundary_minimum_cell_dimension_logical_px": 12.0,
+    "boundary_edges": "drawable_cells_only_shared_horizontal_vertical_edges_coalesced_into_maximal_runs",
+    "complete_4x4_boundary_lines": 10,
+    "complete_30x30_boundary_lines": 62,
+    "missing_or_unsupported_cells": "unpainted",
+    "context_and_science_paint_order": [
+      "admitted_context_land_and_water",
+      "scientific_graticule_and_scalar_field",
+      "admitted_context_coastline_boundaries_and_labels",
+      "rupture_arrival_station_site_pin_and_scale_marks"
+    ]
+  },
+  "ui_contract": {
+    "application_bar_logical_height": 34,
+    "application_metric_logical_width": 72,
+    "right_column_initially_collapsed": true,
+    "collapsed_right_column_logical_width": 76,
+    "collapsed_visible_caption": "< Layers",
+    "expanded_visible_caption": "Hide >",
+    "show_accessible_name": "Show layers and inspector",
+    "collapse_accessible_name": "Collapse layers and inspector",
+    "collapse_mutates_scientific_or_backend_state": false
+  },
+  "rejected_performance_attempt": {
+    "implementation": "one_closed_polyline_per_drawable_cell",
+    "accepted": false,
+    "frame_cpu_ms": {
+      "p50": 5.6928,
+      "p95": 6.8821,
+      "max": 8.0147
+    },
+    "cold_start_to_first_frame_ms": 378.474,
+    "failure": "maximum_exceeded_existing_8_ms_frame_budget"
+  },
+  "accepted_performance_measurement": {
+    "schema_version": "eew.frame-report/1",
+    "platform": "one_Windows_maintainer_machine",
+    "viewport": "1280x800",
+    "representative_state": "bundled_replay_end_context_on",
+    "frames_measured": 240,
+    "warmup_frames_discarded": 60,
+    "frame_cpu_ms": {
+      "p50": 4.67410683631897,
+      "p95": 5.508095026016235,
+      "max": 6.633399985730648
+    },
+    "cold_start_to_first_frame_ms": 356.1045,
+    "frame_budget_ms": 8.0,
+    "cold_start_budget_ms": 1500.0,
+    "verdict": "pass_one_host_component_budget"
+  },
+  "exact_regressions": {
+    "console_golden_manifest_bytes": 2305,
+    "console_golden_manifest_sha256": "1b27e96289227d08a32017ad9403b1054b63d14d5a319f496dd8e0316e29396b",
+    "console_binary_ppm_frames": 9,
+    "deliberately_changed_frames": 8,
+    "unchanged_frame": "fronts-only-t07.5.ppm",
+    "unchanged_frame_sha256": "0deb1ddd6fa8af4a333383601d1d31800629b23b4a71d3af58843d4011b3c977",
+    "exact_digest_equality_required": true
+  },
+  "physical_display": {
+    "platform": "Windows",
+    "window_size": "1440x900",
+    "replay_times_reviewed_seconds": [
+      0,
+      40
+    ],
+    "right_column_opened_and_collapsed": true,
+    "access_tree_names_verified": true,
+    "field_boundary_topology_observed": "regular_rectangular",
+    "reference_design_direction": [
+      "map_dominant_composition",
+      "quiet_chrome",
+      "collapsible_supporting_controls",
+      "crisp_field_boundaries",
+      "subdued_context"
+    ],
+    "reference_assets_copied_or_redistributed": false,
+    "independent_assistive_technology_review": false,
+    "representative_user_review": false
+  },
+  "local_validation": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "focused_eew_viz_library_tests": 191,
+    "focused_eew_console_tests": 122,
+    "focused_console_golden_tests": 7,
+    "targeted_strict_clippy": "pass",
+    "aggregate_command": "cargo xtask ci",
+    "aggregate_result": "pass",
+    "final_aggregate_uninterrupted": true,
+    "nextest": {
+      "passed": 1397,
+      "failed": 0
+    },
+    "doctest_compile_fail_passed": 1,
+    "earthscope_libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "format": "pass",
+    "workspace_check_all_targets_all_features": "pass",
+    "strict_clippy_all_targets_all_features": "pass",
+    "fuzz_check_and_strict_clippy": "pass",
+    "rustdoc": "pass",
+    "root_dependency_policy": "pass",
+    "fuzz_dependency_policy": "pass",
+    "exact_bundled_context_verification": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo_format": "pass",
+    "prior_transient": {
+      "stage": "fuzz_dependency_policy_advisory_database_fetch",
+      "reason": "network_connection_reset",
+      "standalone_retry": "pass_after_database_refresh",
+      "complete_uninterrupted_retry": "pass"
+    }
+  },
+  "hosted_execution": [
+    {
+      "scope": "pull_request",
+      "github_actions_run": 32724738935,
+      "jobs_configured": 12,
+      "jobs_started": 0,
+      "steps_executed": 0,
+      "verdict": "not_code_test_evidence",
+      "reason": "GitHub reported failed recent account payments or an Actions spending limit before every job started"
+    },
+    {
+      "scope": "main_push",
+      "github_actions_run": 32724909588,
+      "jobs_configured": 12,
+      "jobs_started": 0,
+      "steps_executed": 0,
+      "verdict": "not_code_test_evidence",
+      "reason": "GitHub reported failed recent account payments or an Actions spending limit before every job started"
+    }
+  ],
+  "software_completion_status": {
+    "row_state_changes": 0,
+    "software_complete": false,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0
+  },
+  "claim_limits": {
+    "typed_intensity_product_claim": false,
+    "calibrated_ground_motion_model_claim": false,
+    "cartographic_accuracy_claim": false,
+    "official_boundary_claim": false,
+    "scientific_resolution_claim": false,
+    "warning_capability": false,
+    "warning_time_claim": false,
+    "live_latency_claim": false,
+    "supported_platform_claim": false,
+    "operational_qualification": false
+  },
+  "privacy_rights_and_publication": {
+    "provider_access": false,
+    "runtime_network_access_added": false,
+    "new_external_dataset": false,
+    "reference_design_asset_copied": false,
+    "private_waveform_access": false,
+    "raw_or_derived_waveform_values_recorded": false,
+    "user_location_collected": false,
+    "private_paths_or_object_names_recorded": false,
+    "new_product_protocol_or_schema": false,
+    "new_dependency": false,
+    "new_credentials_or_signing_boundary": false,
+    "new_publication_policy_exception": false
+  },
+  "next_bounded_action": "after external review of this H1 slice, register any broader natural corpus as a separate scientific lineage before inspection; do not reopen EXP-0005 or revive either killed EXP-0006 stack"
+}

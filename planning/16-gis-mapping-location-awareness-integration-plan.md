@@ -48,9 +48,10 @@ backend state.
 It is still not a complete GIS subsystem:
 
 - one exact Natural Earth source/style/package profile is pinned, admitted,
-  decoded by a cancellable client worker, and rendered below science through a
-  pure bounded renderer and one-entry cache with attribution, context-off
-  fallback, and deterministic labels; bounded keyboard/pointer pan/zoom/fit,
+  decoded by a cancellable client worker, and rendered through a pure bounded
+  renderer and one-entry cache with fills below the scalar field and geographic
+  linework/labels below higher-priority science; attribution, context-off
+  fallback, deterministic labels, bounded keyboard/pointer pan/zoom/fit,
   follow suspension/restoration, visible controls, cache invalidation, and
   physical label-glyph acceptance are complete;
 - only the regional fitted EPSG:4326 profile exists; there is no general
@@ -374,6 +375,45 @@ spatial indexing, monitored sites/privacy, detailed local context, supported-
 platform review, independent assistive-technology review, cartographic
 accuracy, and every scientific/operational claim remain open. Full evidence is
 in `evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.{md,json}`.
+
+### 2.9 H1 map-legibility and control-density evidence
+
+Public implementation `24a6b39573f9b3076173fc21ae513b161f05adf6`, exact
+tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be`, merged by PR #88 as
+public main `32f39ebec1e0cd6579e523dea3a684fbc169072a`, completes the
+bounded follow-up without changing any product topology or completion-row
+state:
+
+- the field remains live typed regular-grid geometry; readable cells gain
+  coalesced one-pixel boundaries at a 12-logical-pixel minimum dimension, while
+  missing cells remain unpainted and smaller cells withdraw the boundary layer;
+- the fixed-domain monotonic ramp redistributes perceptual anchors and the field
+  becomes 90% opaque. Admitted land/water remains below it; admitted coastline,
+  boundary linework, and labels paint above it but below rupture, arrival,
+  station, site, pin, and scale marks;
+- the application bar is 34 logical pixels, and the supporting Layers/Legend/
+  Sites/Inspector column starts collapsed behind a visible named 76 px restore
+  tab without changing product, camera, backend, or journal state;
+- the first one-path-per-cell version was rejected when its maximum frame CPU
+  reached 8.0147 ms. Shared-edge coalescing passes the exact one-host release
+  gate over 240 measured frames after 60 warm-up frames: p50 4.6741 ms, p95
+  5.5081 ms, maximum 6.6334 ms, and 356.1045 ms cold start;
+- focused tests pass 191 `eew-viz`, 122 console, and seven golden cases. One
+  uninterrupted exact-tree `cargo xtask ci` passes 1,397/1,397 nextest, the
+  complete policy/differential/documentation/lint chain, and 28,107 fuzz-smoke
+  cases on Windows/Rust 1.97.0;
+- a native 1440×900 T+0/T+40 pass physically confirms field separation, actual
+  rectangular-cell boundaries, context/science priority, slim chrome, and
+  collapse/restore plus exact accessibility names. The admitted 1:110m package
+  still provides little inland detail at the bundled extent;
+- PR run `32724738935` and main run `32724909588` each start zero steps in all
+  12 jobs under the GitHub billing/spending refusal and add no hosted evidence.
+
+This is class-5/6 engineering plus class-7 one-machine visual evidence, not an
+intensity product, calibrated ground-motion producer, cartographic accuracy,
+scientific resolution, supported-platform, independent-review, or operational
+result. Full evidence is in
+`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
 
 ## 3. Required separation
 
@@ -783,7 +823,12 @@ cancellation, or unavailable state.
   pointer/keyboard pan, zoom, fit, and follow suspension/restoration through the
   retained camera; prove deterministic cache invalidation and science
   invariance; physically review exact admitted-package label glyphs; and finish
-  the bounded console-legibility integration without changing product topology.
+  the bounded console-legibility integration without changing product topology;
+- complete at `24a6b39` (PR #88, main `32f39eb`): complete the follow-up H1
+  legibility/control-density revision with coalesced native grid boundaries,
+  stronger fixed-domain separation, context/science paint priority, 34 px app
+  bar, default-collapsed labelled right column, exact goldens, one-host frame
+  budget, complete local gate, and physical/accessibility review.
 
 ### GIS-2 — monitored-site/privacy path
 
@@ -930,8 +975,12 @@ See `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`,
 `evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`, and
 `evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
 
-The next bounded GIS/UI action is the H1 map-legibility and control-density
-revision. Keep the admitted low-detail context and existing renderer; do not
-revive either killed stack, add runtime network access, a public tile service,
+The H1 map-legibility/control-density revision is complete at public `24a6b39`,
+PR #88, main `32f39eb`; evidence is in
+`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
+Keep the admitted low-detail context and existing renderer. Any future detailed-
+context attempt requires a new need/candidate lineage and ADR; do not revive
+either killed stack, add runtime network access, a public tile service,
 geocoding, OS-location permission, a second renderer, or invented scientific
-topology.
+topology. The next scientific action is a separately registered broader natural-
+corpus lineage before inspecting new private evidence; do not reopen EXP-0005.

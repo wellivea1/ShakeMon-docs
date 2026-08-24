@@ -15,18 +15,18 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         b463ac4f007a5d03730e14a7207d44ff76d6edb6
-Public milestone:    2c5d42bc16069c2aae26e4ca941d71b568f86c51 (PR #86)
-Lint integration:    59ccc936f29b2bf8130e53412abef37e70ea7928 (PR #87)
+Public main:         32f39ebec1e0cd6579e523dea3a684fbc169072a
+Public milestone:    24a6b39573f9b3076173fc21ae513b161f05adf6 (PR #88)
+Predecessor GIS-3:   b463ac4f007a5d03730e14a7207d44ff76d6edb6 (PR #87)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `239e516b8a3c26b6d8500d0888c133092b6f37ec` completed one
+The exact final public tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
 cargo xtask ci: pass
-1,392 tests, zero failed
+1,397 tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, exact bundled-context
@@ -34,7 +34,7 @@ verification, and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The standalone excluded spike separately passes 24/24 all-feature release tests
+The standalone excluded GIS-3 spike separately passes 24/24 all-feature release tests
 and warning-denied all-target/all-feature Clippy. Its 89-case GeoPackage fault
 suite and complete 519-process packaging/timing run retain exact machine
 receipts. The production workspace metadata and root `Cargo.lock` remain
@@ -45,12 +45,13 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #87 has no independent reviewer approval at this cursor; merge
+series through #88 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
 hosted runs `32703590714`, `32709285456`, `32715228804`, `32715437007`,
-`32716492350`, and `32718106833` did the same. The
+`32716492350`, and `32718106833` did the same. H1 PR/main runs `32724738935`
+and `32724909588` also started zero steps in all 12 jobs. The
 recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -59,22 +60,24 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     GIS-3 format comparison complete with negative result
-Engineering gate:      PMTiles semantic kill; GeoPackage steady-query kill beyond allowance; no detailed format adopted
+Bounded milestone:     H1 map legibility and control density complete
+Engineering gate:      pass — exact grid topology, chrome, a11y, goldens, local CI, and one-host frame budget
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree merged through PR #87, ADR-0046,
+Canonical evidence is the exact public tree merged through PR #88, ADR-0046,
 `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
 `evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and
-`evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
-Planning 15 classifies these as routine engineering. The GIS-3 record is
-package, registered-synthetic/fault-injection, and one-host component/
-performance evidence only; it adds no scientific, cartographic-need,
-independent security-qualification, or operational result.
+`evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`, plus
+`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
+Planning 15 classifies these as routine engineering. GIS-3 is package,
+registered-synthetic/fault-injection, and one-host component/performance
+evidence. H1 adds registered synthetic/golden, component, one-host performance,
+and one-machine visual/accessibility evidence. Neither adds a scientific,
+cartographic-accuracy, independent-review, or operational result.
 
 ## 2. Product-reachable application
 
@@ -142,17 +145,24 @@ The integrated tree contains:
   cancellation checkpoints, and no runtime file/network I/O;
 - a pure bounded context renderer and one-entry projected cache for muted land,
   water, coastline, class-patterned administrative boundaries, and deterministic
-  place labels below science, with persistent attribution, accessible identity,
-  context-off fallback, and typed failure isolation;
+  place labels; fills paint below the scalar field while linework/labels paint
+  below higher-priority scientific marks, with persistent attribution,
+  accessible identity, context-off fallback, and typed failure isolation;
 - bounded pointer and keyboard pan/zoom/fit, ordered follow suspension and
   restoration, visible north/zoom/fit controls, and deterministic one-entry
   cache replacement without product/backend/journal mutation;
 - a live native scene in which published regular-grid cells remain rectangular
-  typed primitives with exact shared edges; the test-only rasterizer binds nine
-  binary PPM frames by SHA-256, and cosmetic hex resampling is prohibited;
-- a 40 px application bar, complete right-column collapse/restore, grouped
-  operational status, compact generated product/scale key, physically reviewed
-  field palette/hatches/context, and an exact-package five-label glyph harness;
+  typed primitives with exact shared edges; readable cells gain coalesced one-
+  pixel product boundaries at a 12 px threshold, smaller cells withdraw them,
+  the test-only rasterizer binds nine binary PPM frames by SHA-256, and
+  cosmetic hex resampling is prohibited;
+- a 90%-opaque fixed-domain field with redistributed monotonic ramp anchors;
+  admitted land/water paints below it, admitted coastline/boundary/labels paint
+  above it, and all higher-priority scientific marks remain above context;
+- a 34 px application bar, default-collapsed complete right column with a
+  labelled 76 px restore rail, grouped operational status, compact generated
+  product/scale key, physically reviewed field palette/hatches/context, and an
+  exact-package five-label glyph harness;
 - live-feed and local-notification presentation seams that remain inert.
 
 Recorded gates:
@@ -176,6 +186,8 @@ GIS-3 GeoPackage malformed-input/resource gate — 89/89 pass on one Windows
 GIS-3 terminal GeoPackage packaging/timing gate — packaging/cold/memory/
   containment/semantics pass; steady P95 31,627 us > 4,000 and max 167,996 us
   > 8,000; exact stack killed at public 2c5d42b; final main b463ac4
+H1 map legibility/control density — pass at public 24a6b39; PR #88; final main
+  32f39eb; 1,397 local tests and one-host max frame CPU 6.6334 ms
 ```
 
 H1 physical user testing may continue. It is not detector or warning evidence.
@@ -363,6 +375,8 @@ extract MapCameraState and renderer-independent display transform complete 1b504
 → GIS-3 GeoPackage packaging/license/timing gate complete 2c5d42b
   packaging/cold/memory/containment/semantics pass; steady-query fails beyond
   allowance; exact GeoPackage stack killed; EXP-0006 complete negative
+→ H1 map legibility/control density complete 24a6b39
+  live regular topology, 34 px app bar, labelled collapsed rail, frame gate pass
 ```
 
 GIS context does not block C1. Scientific work does not wait for a basemap.
@@ -464,7 +478,13 @@ Historical playback remains the first UI mode, not the terminal architecture.
   San Francisco, Los Angeles, Denver, and Monterrey; the normal console also
   exercised bounded zoom/fit/follow, complete right-column collapse/restore,
   fixed-domain scale direction, and context-off continuity at approximately
-  1442×924. No independent assistive-technology, supported-platform, device, or
+  1442×924. At `24a6b39`, a further 1440×900 T+0/T+40 pass confirmed the 34 px
+  app bar, default-collapsed labelled 76 px restore rail, exact accessibility
+  names, separated fixed-domain field colours, coalesced one-pixel boundaries
+  on the actual rectangular cells, and coastline/boundary priority between the
+  90%-opaque field and higher scientific marks. The admitted 1:110m package
+  still has little inland detail at the bundled Ridgecrest extent. No
+  independent assistive-technology, supported-platform, device, or
   representative-user review exists.
 - At `9f1e67f`, a local Windows `eewd`/console pass exercised a client-local
   draft, one-shot map capture, explicit local-file save, opaque backend ID/
@@ -485,14 +505,21 @@ Standing-lane status at this milestone:
   material changed; immutable readers and the differential verifier remain
   green;
 - CI/replay/corpus: all complete-local-gate constituents are green at final
-  public tree `239e516b8a3c26b6d8500d0888c133092b6f37ec`, including one
-  uninterrupted `cargo xtask ci` with 1,392 tests and 28,107 fuzz-smoke cases.
+  public tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be`, including one
+  uninterrupted `cargo xtask ci` with 1,397 tests and 28,107 fuzz-smoke cases.
+  The initial boundary implementation was rejected at 8.0147 ms maximum frame
+  CPU; the coalesced exact tree passes at p50 4.6741 ms, p95 5.5081 ms, maximum
+  6.6334 ms, and 356.1045 ms cold start over 240 release frames after 60 warm-
+  up frames. An earlier aggregate attempt encountered only a RustSec advisory-
+  database connection reset; standalone policy and the complete uninterrupted
+  retry then passed.
   The standalone crate separately passes 24 all-feature release tests, strict
   Clippy, deterministic package/fault receipts, and the complete 519-process
   timing run. Hosted runs `32695609163`, `32697423844`, `32703590714`,
   `32709285456`, `32715228804`, `32715437007`, `32716492350`, and
-  `32718106833` started zero steps in all 12 jobs, and independent evidence
-  remains absent under ADR-0045;
+  `32718106833`, plus H1 PR/main runs `32724738935` and `32724909588`,
+  started zero steps in all 12 jobs, and independent evidence remains absent
+  under ADR-0045;
 - security/dependencies: root/fuzz policies pass at the exact aggregate tree.
   GIS-3 candidate crates remain confined to a standalone excluded crate and
   standalone lock; the production graph/lock is unchanged. The isolated
@@ -512,8 +539,11 @@ Standing-lane status at this milestone:
   exact derived package hashes/provenance. Public PR #83 adds only the isolated
   harness, mutations, and machine receipts. PRs #84/#85 add the isolated
   evaluator/runtime correction; PR #86 adds its exact machine report; PR #87
-  adds only the generated-evidence spelling exclusion. Generated candidate and
-  mutated files remain ignored and no new upstream/provider payload is tracked.
+  adds only the generated-evidence spelling exclusion. PR #88 adds only Rust
+  presentation/geometry changes, synthetic tests, and eight intentionally
+  refreshed project-authored golden frames. No reference-design asset is copied.
+  Generated candidate and mutated files remain ignored and no new upstream/
+  provider payload is tracked.
   Exact registry paths and private site fields remain excluded from default
   diagnostics; default/unselected map accessibility omits coordinates. The two
   physical review registries were synthetic, exact temporary files and were
@@ -532,22 +562,16 @@ application integration. The results are retained in
 `evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`. No
 format is adopted and the detailed-corpus need remains insufficient evidence.
 
-Exact next bounded action: resume the H1 console physical-review lane with a
-bounded map-legibility and control-density revision informed by the desktop
-reference designs: slim the top bar, make layer controls collapsible, and
-improve scalar-field/map legibility without changing product topology or
-inventing an authoritative intensity product. Preserve exact accessibility,
-stale/uncertain-state semantics, context-off science invariance, goldens, and
-physical-display checks. Do not cosmetically resample rectangular product cells
-into hexagons or revive either killed GIS-3 stack.
+The bounded H1 map-legibility/control-density revision is complete at public
+`24a6b39`, PR #88, main `32f39eb`; evidence is in
+`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`. It
+preserves the regular product topology and does not create an intensity product.
 
-After that bounded action:
-
-1. Complete the bounded H1 map-legibility/control-density revision and physical
-   checks.
-2. Register any future detailed-context attempt as a new need/candidate lineage
-   and ADR; do not reopen EXP-0006.
-3. Register any broader natural corpus as a separate scientific lineage before
-   inspecting it; do not run Stage 2 for EXP-0005.
+Exact next bounded action: after external review of this H1 slice, register a
+broader natural corpus as a separate scientific lineage before inspecting any
+new private evidence. Do not weaken or reopen EXP-0005, and do not run Stage 2
+without a future C1-passing stream class. Any future detailed-context attempt
+requires a new need/candidate lineage and ADR; do not reopen EXP-0006 or revive
+either killed stack.
 
 Do not activate live provider input or local protective notifications.

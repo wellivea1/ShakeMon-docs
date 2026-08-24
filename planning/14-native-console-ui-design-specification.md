@@ -54,7 +54,7 @@ everywhere.
 ┌──────────────────────────────────────────────────────────────────┐
 │ disclaimer strip (22 px, always visible, non-interactive)        │
 ├──────────────────────────────────────────────────────────────────┤
-│ app bar (40 px): identity · clock · bounded metrics · Keys       │
+│ app bar (34 px): identity · clock · bounded metrics · Keys       │
 ├────┬───────────┬──────────────────────────┬──────────────────────┤
 │ nav│ status    │                          │ Layers │ Legend      │
 │rail│ rail      │       body view          │ (tab pane, 320 px    │
@@ -89,9 +89,11 @@ visible while the reader changes layers — behind a tab, hovering the map would
 show nothing. Neither list fits one fixed height (the layer control is ten
 rows, the full legend is longer), so the reader sizes the split.
 
-The complete Layers/Legend/Inspector column is also explicitly collapsible.
-Collapse returns its width to the map and leaves a 36 px named restore rail;
-restoring recreates the same split and does not alter camera or product state.
+The complete Layers/Legend/Sites/Inspector column is also explicitly
+collapsible and starts collapsed so the scientific map owns the first frame.
+Collapse returns its width to the map and leaves a 76 px rail with a visible
+`< Layers` restore tab; restoring recreates the same split and does not alter
+camera or product state.
 
 Decision banners (§8.4) insert between app bar and the body region when
 active; they push content down once and reserve one row — they do not overlay
@@ -292,22 +294,23 @@ that assert the block order and by raster measurements of run length.
 
 Perceptually ordered, monotonic in L*, dark-native (low end sits just above
 `canvas`, high end is the brightest thing on the map — on a dark instrument,
-**brightness is intensity**). The cool-to-hot progression preserves useful
-separation in the upper 1.5 decades occupied by the frozen reference replay;
-the former six-anchor inferno family compressed that range into a nearly
-uniform red-orange wall. Linear interpolation in sRGB between anchors:
+**brightness is intensity**). The cool-to-hot progression retains blue and
+teal through the lower half of the fixed domain before moving through green,
+amber, orange, and pale yellow. This separates the range occupied by the frozen
+reference replay without changing the domain or auto-scaling a frame. Linear
+interpolation in sRGB between anchors:
 
 | t | Hex |
 | --- | --- |
 | 0.00 | `#071B38` |
 | 0.20 | `#0E3F6E` |
-| 0.40 | `#126A84` |
-| 0.58 | `#19836F` |
-| 0.70 | `#3F9760` |
-| 0.78 | `#8AA34F` |
-| 0.84 | `#C9A441` |
-| 0.90 | `#EF9C3D` |
-| 0.96 | `#FFA59A` |
+| 0.40 | `#125276` |
+| 0.60 | `#126A84` |
+| 0.70 | `#19836F` |
+| 0.78 | `#3F9760` |
+| 0.84 | `#8AA34F` |
+| 0.90 | `#C9A441` |
+| 0.96 | `#EF9C3D` |
 | 1.00 | `#FFE9B0` |
 
 Monotonic-L* is an enforced property: a unit test asserts strictly increasing
@@ -334,11 +337,11 @@ surfaces feel like one instrument:
 
 | MMI | Console hex | | MMI | Console hex |
 | --- | --- | --- | --- | --- |
-| I | `#071B38` | | VI | `#8AA34F` |
-| II | `#0E3F6E` | | VII | `#C9A441` |
-| III | `#126A84` | | VIII | `#EF9C3D` |
-| IV | `#19836F` | | IX | `#FFA59A` |
-| V | `#3F9760` | | X+ | `#FFE9B0` |
+| I | `#071B38` | | VI | `#3F9760` |
+| II | `#0E3F6E` | | VII | `#8AA34F` |
+| III | `#125276` | | VIII | `#C9A441` |
+| IV | `#126A84` | | IX | `#EF9C3D` |
+| V | `#19836F` | | X+ | `#FFE9B0` |
 
 Reports on white paper instead use the ShakeMap-conventional palette (§12)
 for community familiarity; the two are never mixed on one surface.
@@ -347,7 +350,7 @@ for community familiarity; the two are never mixed on one surface.
 
 | State | Encoding |
 | --- | --- |
-| Missing / unsupported cell | **unpainted** (`canvas` shows) + 1 px dotted `border-strong` cell outline |
+| Missing / unsupported cell | **unpainted** (`canvas` shows); only an adjacent reportable cell may contribute the shared product-grid edge |
 | Extrapolated | painted + hatch H1: 45° lines, 1 px, **14 px** pitch, `canvas` @ **18%** |
 | Stale (age > threshold) | chroma **−55%** + hatch H2: 135° lines, 1 px, **13 px** pitch, `canvas` @ **20%** |
 | Aging (mid threshold) | chroma **−30%**, no hatch |
@@ -384,12 +387,14 @@ Adjacent cells share an exact half-open edge so translucent neighbours have one
 owner and cannot manufacture dark seams.
 
 Rectangles are not a stylistic choice: they preserve the regular grid topology
-the product publishes. A hexagonal display is valid only for a separately
-versioned product whose contract declares stable hex identities, boundaries,
-adjacency, aggregation/resampling method, CRS, resolution, and provenance. The
-renderer may then emit live polygon commands through the same scene pipeline.
-It must not cosmetically turn a rectangular scientific grid into hexagons or
-outline every cell in a way that implies unsupported spatial resolution.
+the product publishes. At readable scale, one-pixel boundaries expose those
+actual cells; shared edges are coalesced into runs and the boundaries withdraw
+when the smaller projected cell dimension falls below 12 logical pixels. A
+hexagonal display is valid only for a separately versioned product whose
+contract declares stable hex identities, boundaries, adjacency, aggregation/
+resampling method, CRS, resolution, and provenance. The renderer may then emit
+live polygon or mesh commands through the same scene pipeline. It must not
+cosmetically turn a rectangular scientific grid into hexagons.
 
 ## 6. Map rendering specification
 
@@ -507,8 +512,9 @@ edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
 - **Scale bar** bottom-right of the content, drawn cased in the scene with its
   length label added by the windowing layer; length chosen from a round set
   (1, 2, 5 × 10ⁿ km). Graticule `hairline` at 0.5° is drawn below the field.
-  The field is 80% opaque, so the reference frame remains visible without
-  cutting a synthetic dark lattice through the dominant surface.
+  The 90%-opaque field is painted above admitted land/water. Admitted coastline,
+  boundary linework, and labels are then restored below every higher-priority
+  scientific mark, keeping both value colour and geographic reference legible.
 - Corner watermark `EXPERIMENTAL` 10 px, on a translucent `canvas` backing.
   Bare `text-tertiary` over a hot field falls under every contrast floor in
   §5.1, and a claim boundary that cannot be read is not a claim boundary.
@@ -886,10 +892,26 @@ cards, and the 36 px restore rail. Context-off still leaves science legible.
 Waveform detection, pick, withdrawal, and uncertainty glyphs were also
 reviewed through the deterministic marker-output path.
 
-Every fixed defect from all six passes is now covered by a regression test that
-fails against it. The fifth and sixth passes also have exact on/off geometry and
-label-layout hashes plus AccessKit/physical evidence; the label-glyph gap left
-by the fifth pass is closed by the sixth pass. Where an earlier test existed
+**Seventh pass**, after the bounded H1 legibility/control-density revision,
+used the native Windows console at 1440×900 at T+0 and replay end T+40. It
+confirmed the 34 px application bar, default-collapsed right column, labelled
+76 px `< Layers` restore rail, exact collapse/restore accessibility names, and
+the complete layer pane when opened. The scientific field retained blue/teal,
+green, amber, and orange separation at its unchanged fixed domain; one-pixel
+coalesced boundaries exposed the actual regular cells without hex resampling;
+and admitted coastline/boundary detail remained above the 90%-opaque field but
+below rupture, arrival, station, site, pin, and scale marks. The admitted 1:110m
+package still supplies little inland detail at the bundled Ridgecrest extent;
+no road, local-label, or detailed-context completeness is inferred. The first
+one-path-per-cell boundary attempt exceeded the 8 ms maximum frame budget and
+was rejected. The coalesced exact tree measured p50 4.6741 ms, p95 5.5081 ms,
+maximum 6.6334 ms, and 356.1045 ms cold start over 240 release frames after 60
+warm-up frames.
+
+Every fixed defect from all seven passes is now covered by a regression test
+that fails against it. The fifth through seventh passes also have exact
+geometry/golden plus AccessKit/physical evidence; the label-glyph gap left by
+the fifth pass is closed by the sixth pass. Where an earlier test existed
 and passed anyway,
 it was rewritten rather than left: the
 grayscale-distinctness test compared total painted pixels, which stayed valid
