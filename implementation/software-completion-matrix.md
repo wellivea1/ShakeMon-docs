@@ -969,10 +969,10 @@ any completion-row state**:
   spending condition and contributes no hosted evidence.
 
 This is class-5/6 package and registered-synthetic evidence plus class-7 source
-inspection, not product-reachable detailed context. It neither adopts a format
-nor changes SC-UI-05: GeoPackage safety/resource/timing/packaging/license gates
-and the separate rights-cleared detailed-corpus need remain absent. Full
-evidence is in
+inspection, not product-reachable detailed context. At that intermediate cursor
+it neither adopted a format nor changed SC-UI-05: GeoPackage safety/resource/
+timing/packaging/license gates and the separate rights-cleared detailed-corpus
+need remained absent. Full evidence is in
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`.
 
 ### Current-lineage supplement — GIS-3 GeoPackage fault/resource gate
@@ -1007,11 +1007,49 @@ changing any completion-row state**:
   run `32709285456` executes zero steps in all 12 jobs and adds no evidence.
 
 This is class-5/6 registered fault/component evidence plus class-7 inspection
-on one Windows host. It neither makes the format product-reachable nor changes
-SC-UI-05. Exact Windows candidate packaging/license/PE/compiler receipts,
-performance, application integration, detailed-corpus need, independent review,
-and adoption remain absent. Full evidence is in
+on one Windows host. At that intermediate cursor it neither made the format
+product-reachable nor changed SC-UI-05. Exact Windows candidate packaging/
+license/PE/compiler receipts, performance, application integration, detailed-
+corpus need, independent review, and adoption remained absent. Full evidence is in
 `evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
+
+### Current-lineage supplement — GIS-3 terminal GeoPackage result
+
+Exact public evaluator `11b8703c3ffa199499ac3603f558bdb628e898bc`, merged
+by PR #84 as main `2d295a3201d48f206b414294f80450f8f867d061`, plus
+runtime correction `df0f1242a9d73bc33b6b9f13234a7b8a2358e46c`, merged
+by PR #85 as `7a53b0ff58642d3023b030789576a65c1f8919bf`, executes
+the remaining registered EXP-0006 gates. Public PR #86 retains the exact
+39,502,093-byte machine result at main
+`71c32dd6adfc04fe5580738e3f1632c17e81a6a9`; PR #87 preserves its hash while
+integrating the generated artifact with repository lint. The terminal result
+**does not change any completion-row state**:
+
+- the exact isolated GeoPackage release graph has 128 packages and passes
+  advisory, ban, license, source, PE/import, static SQLite/compiler, and package-
+  byte gates. The production workspace graph and lock remain unchanged;
+- all 519 fresh child processes pass containment and retain 61,440 exact query
+  observations. Candidate cold-first-viewport maximum is 240,970 microseconds
+  against 250,000; maximum working-set increase is 12,021,760 bytes against
+  134,217,728; query semantics and one-entry-cache receipts are exact;
+- candidate-wide steady-query P95 is **31,627 microseconds against 4,000** and
+  maximum is **167,996 against 8,000**. Both exceed the frozen 10% continuation
+  bounds, so the exact GeoPackage-0.9.1/rusqlite-0.40.2/bundled-SQLite-3.53.2
+  stack is killed for this role and is not optimized or application-integrated;
+- the exact PMTiles stack remains killed by its earlier semantic failure.
+  EXP-0006 is complete with no selected format; the detailed-corpus need remains
+  insufficient evidence and adoption remains prohibited;
+- final public tree `239e516b8a3c26b6d8500d0888c133092b6f37ec` passes one
+  complete local `cargo xtask ci` with 1,392/1,392 nextest and 28,107 fuzz-smoke
+  cases. Hosted PR #84-#87 runs each execute zero steps in 12 jobs and add no
+  evidence.
+
+This is class-6 one-host component/performance evidence plus class-7 packaging
+inspection, not detailed context, application-frame evidence, cartographic
+need, science, or independent review. SC-UI-05 remains partial because the
+admitted low-detail quantized-JSON package remains the only context and the
+later scientific/decision chain is absent. Full evidence is in
+`evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
 
 ## Current conclusion
 
@@ -1025,19 +1063,17 @@ source, package-generation, manifest, style-verification, decoding, client-
 loading, cache, label-layout, below-science rendering, and current value-free
 monitored-site backend/client boundaries. It is not software-complete.
 The detector baseline is unselected; GIS-2 is complete for the current explicit
-unavailable-impact boundary. GIS-3 has a retained negative PMTiles result and a
-GeoPackage candidate whose standalone safety/resource gate passes but whose
-packaging/license and timing gates remain pending, so detailed-context and
-available-site-impact work remain incomplete; and there is no
+unavailable-impact boundary. GIS-3 is complete with retained negative PMTiles
+and GeoPackage results and no selected/adopted detailed format, so detailed-
+context and available-site-impact work remain incomplete; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. execute the remaining registered GeoPackage licensing, Windows-packaging,
-   and timing gates; keep the failed PMTiles stack stopped and adopt neither
-   without the separate need gate;
+1. complete the bounded H1 map-legibility/control-density physical-review fixes
+   without inventing missing scientific products or reviving killed GIS stacks;
 2. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
 3. run continuous detector/picker evaluation and baseline selection only after

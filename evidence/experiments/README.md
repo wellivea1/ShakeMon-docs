@@ -13,6 +13,6 @@ Current records:
 - `EXP-0004` — causal archive availability;
 - `EXP-0005` — coverage-watermark scientific replay;
 - `EXP-0006` — detailed local-context package format and parser-security
-  comparison (execution in progress: PMTiles semantic fail/stop; GeoPackage
-  deterministic and standalone fault/resource gates pass on one Windows host;
-  packaging/license and timing gates pending).
+  comparison (complete negative result: PMTiles semantic fail/stop; GeoPackage
+  steady-query fail beyond continuation allowance after all preceding
+  standalone gates pass; neither format selected or adopted).

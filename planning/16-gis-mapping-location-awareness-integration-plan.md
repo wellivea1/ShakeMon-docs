@@ -581,8 +581,9 @@ format with bounded header/directory metadata and local/range access. Treat this
 as a candidate, not an adopted dependency; fuzz offsets, sizes, compression,
 directories, and geometry.
 
-GeoPackage remains an alternative for editable/imported local features. Do not
-use two formats for the same first-alpha role.
+GeoPackage was registered as the alternative for editable/imported local
+features; its terminal GIS-3 disposition is recorded below. Do not use two
+formats for the same first-alpha role.
 
 Do not replace the current renderer with MapLibre Native by default. Its Rust
 integration is an experimental bridge into a second C++/CMake renderer and would
@@ -807,17 +808,20 @@ Compare PMTiles and GeoPackage against actual requirements; measure parser
 security, cold open, tile lookup, memory, package size, pan/zoom latency,
 licensing, attribution, and Windows packaging. Adopt one only if needed.
 
-Current execution: public `8fc563e`, merged by PR #82 as main `6996b23`,
-completes the registered pre-timing inventory and double-build gate. The exact
-PMTiles/MVT representation loses 167 real-fixture coordinate tuples, fails the
-frozen semantic gate, and remains stopped before timing. GeoPackage preserves
-both fixtures exactly, and its registered 89-case fresh-subprocess malformed-
-input/resource suite passes on one Windows host at public `cfde1f2`, merged by
-PR #83 as main `3d0ee48`. GeoPackage continues only to the packaging/license
-and frozen performance gates. This is not adoption; the detailed-corpus need
-gate remains absent. Evidence is in
+Final execution: public PR #82 kills the exact PMTiles/MVT representation after
+it loses 167 real-fixture coordinate tuples and fails the frozen semantic gate.
+GeoPackage preserves both fixtures and passes its 89-case fresh-subprocess
+safety/resource stage in PR #83. PRs #84-#87 then retain its exact Windows
+packaging/license and complete timing result: package, cold-first-viewport,
+memory, containment, and semantics pass, but steady-query P95 is 31,627
+microseconds against 4,000 and maximum is 167,996 against 8,000. Both exceed
+the continuation allowance, so the exact GeoPackage stack is killed and the
+application 240-frame gate is not run. EXP-0006 is complete with no selected or
+adopted detailed format; the need gate remains insufficient evidence. Evidence
+is in
 `../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
-`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
+`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and
+`../evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
 
 ### GIS-4/5 — science and live integration
 
@@ -885,8 +889,8 @@ invent missing C2/C3 products.
 | Regional camera/display transform | Small in-tree pure implementation | Preferred GIS-0 boundary |
 | Geometry/geodesy/index | Rust `geo`/`rstar` | Evaluate through a narrow spike |
 | General CRS/datum transforms | PROJ | Defer until needed; review native packaging |
-| Immutable local vector tiles | PMTiles v3 | Exact registered stack failed real-fixture semantic gate; stopped before timing |
-| Editable/imported features | GeoPackage | Deterministic and standalone fault/resource gates pass on one Windows host; packaging/license/timing evaluation continues for immutable read-only role |
+| Immutable local vector tiles | PMTiles v3 | Exact registered stack failed real-fixture semantic gate and is killed for this role |
+| Editable/imported features | GeoPackage | Exact registered stack passes preceding standalone gates but fails steady-query performance beyond allowance and is killed for the immutable read-only role |
 | Full external map engine | MapLibre Native | Not default; duplicate renderer and experimental Rust bridge |
 | Bundled low-detail context | Natural Earth-derived artifact | Preferred GIS-1 source |
 | Detailed world context | OSM-derived artifact | Optional after ODbL review |
@@ -917,15 +921,17 @@ final main `8c46fea`. Evidence is in
 remains absent until authoritative source/arrival/shaking inputs and uncertainty
 propagation exist.
 
-The GIS-3 pre-timing inventory is complete at public `8fc563e` / main
-`6996b23`, and the GeoPackage-only malformed-input/resource gate passes 89/89
-cases on one Windows host at public `cfde1f2` / main `3d0ee48`; see
-`evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
-`evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`. The
-exact PMTiles/MVT stack remains stopped by its real-fixture semantic failure.
-The next bounded GIS action is the isolated GeoPackage Windows package/license/
-PE/compiler receipt followed by the frozen 31-run cold-open and complete
-steady-query timing. Adopt no format without all registered evidence, an
-admitted detailed-corpus need, and a later ADR. Do not add runtime network
-access, a public tile service, geocoding, OS-location permission, or a second
-renderer.
+GIS-3 is complete with no selected format. The exact PMTiles/MVT stack is killed
+by its real-fixture semantic failure. The exact GeoPackage stack passes the
+preceding deterministic, safety/resource, packaging/license, cold-process,
+memory, containment, and semantic gates but is killed because its steady-query
+P95/maximum exceed the registered limits beyond the continuation allowance.
+See `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`,
+`evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`, and
+`evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
+
+The next bounded GIS/UI action is the H1 map-legibility and control-density
+revision. Keep the admitted low-detail context and existing renderer; do not
+revive either killed stack, add runtime network access, a public tile service,
+geocoding, OS-location permission, a second renderer, or invented scientific
+topology.

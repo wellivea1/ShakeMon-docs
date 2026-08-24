@@ -319,8 +319,9 @@ Current GIS-3 pre-timing package evidence:
   [`2026-08-24-gis3-package-inventory.json`](2026-08-24-gis3-package-inventory.json),
   the exact post-registration double-build package inventory, source/style/
   rights retention, bounded parser profiles, deterministic semantic receipts,
-  and registered stop verdict for public PR #82. GeoPackage preserves both
-  fixtures exactly and may continue to fault/resource/timing gates; the exact
+  and registered stop verdict for public PR #82. At that intermediate cursor,
+  GeoPackage preserves both fixtures exactly and may continue to fault/resource/
+  timing gates; the exact
   PMTiles/MVT stack loses 167 coordinate tuples on the real fixture, fails the
   frozen semantic gate, and is not timed. No detailed-corpus need, adoption,
   cartographic, scientific, security-qualification, hosted-platform, or
@@ -333,6 +334,17 @@ Current GIS-3 pre-timing package evidence:
   containment, resource, cancellation, policy, lock, path, and replacement
   result for public PR #83. All cases pass on one Windows host under the hard
   Job Object and wall-time caps. Application-cache/scientific-scene invariance
-  remains insufficient evidence; Windows packaging/license and performance
-  gates, hosted platforms, independent review, detailed-corpus need, and
-  adoption remain open.
+  remains insufficient evidence. This intermediate pass permits only the
+  subsequently recorded packaging/license and timing evaluation.
+
+- [`2026-08-24-gis3-geopackage-packaging-timing.md`](2026-08-24-gis3-geopackage-packaging-timing.md)
+  and
+  [`2026-08-24-gis3-geopackage-packaging-timing.json`](2026-08-24-gis3-geopackage-packaging-timing.json),
+  the terminal registered one-host packaging/performance result for public PRs
+  #84-#87. Packaging/license, package bytes, process-cold first viewport,
+  memory, containment, and exact semantics pass. Steady-query P95 is 31,627
+  microseconds against 4,000 and maximum is 167,996 against 8,000, both beyond
+  the continuation allowance. The exact GeoPackage stack is killed, as is the
+  already-stopped PMTiles stack; application integration is not executed, the
+  detailed-corpus need remains insufficient evidence, and adoption is
+  prohibited.

@@ -1,0 +1,241 @@
+{
+  "schema_version": "eew.gis3.geopackage-packaging-timing-summary/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0006",
+  "status": "complete_negative_result",
+  "evidence_class": [
+    "registered_component_performance",
+    "packaging_dependency_inspection"
+  ],
+  "lineage": {
+    "registration_commit": "8164dae13aa639f66f0c3ebf88810d74c27269f8",
+    "registration_merge": "239c469c9766b9428c775701f0c29641f9724316",
+    "evaluator_commit": "11b8703c3ffa199499ac3603f558bdb628e898bc",
+    "evaluator_merge": "2d295a3201d48f206b414294f80450f8f867d061",
+    "evaluator_tree": "0f7957bdb554315182868bbe7f67574d491ca9d5",
+    "evaluator_pr": 84,
+    "runtime_fix_commit": "df0f1242a9d73bc33b6b9f13234a7b8a2358e46c",
+    "runtime_fix_merge": "7a53b0ff58642d3023b030789576a65c1f8919bf",
+    "runtime_fix_tree": "49fa9e82e0b2357a4942185c2004b093e9e5921b",
+    "runtime_fix_pr": 85,
+    "result_commit": "2c5d42bc16069c2aae26e4ca941d71b568f86c51",
+    "result_merge": "71c32dd6adfc04fe5580738e3f1632c17e81a6a9",
+    "result_tree": "88acc88720bcc2b5ee5d3d4ecc4997467a0c7d4f",
+    "result_pr": 86,
+    "lint_fix_commit": "59ccc936f29b2bf8130e53412abef37e70ea7928",
+    "final_public_merge": "b463ac4f007a5d03730e14a7207d44ff76d6edb6",
+    "final_public_tree": "239e516b8a3c26b6d8500d0888c133092b6f37ec",
+    "lint_fix_pr": 87,
+    "public_report_path": "tools/gis-format-spike/evidence/geopackage-packaging-timing-report.json",
+    "public_report_bytes": 39502093,
+    "public_report_sha256": "d5bff4692693d31b321b8c6097f3f06fe11acb2c069e5752be37444ff03d451c",
+    "consumed_inventory_bytes": 8665,
+    "consumed_inventory_sha256": "3cf481df91804b991aa57712b009bd8072018ed12a387eec759959aaf609ec6a",
+    "tracked_inventory_bytes": 8666,
+    "tracked_inventory_sha256": "e8dc282dcc9c3acae261d1213e03489022a24f3f52756c859ad75533d14773cb",
+    "tracked_inventory_only_extra_byte": 10
+  },
+  "attempts": {
+    "v1": {
+      "verdict": "implementation_error_before_packaging_or_candidate_measurement",
+      "cause": "tokio_runtime_timer_driver_disabled",
+      "report_written": false,
+      "protected_candidate_metric_observed": false
+    },
+    "v2": {
+      "verdict": "complete_registered_run",
+      "new_work_and_report_paths": true,
+      "reused_v1_artifact": false
+    }
+  },
+  "candidate_versions": {
+    "geopackage": "0.9.1",
+    "rusqlite": "0.40.2",
+    "libsqlite3_sys": "0.38.2",
+    "bundled_sqlite": "3.53.2",
+    "processkit": "3.3.4"
+  },
+  "host": {
+    "os": "Microsoft Windows 11 Pro",
+    "version": "10.0.26200",
+    "build": "26200",
+    "cpu": "AMD Ryzen 5 6600U with Radeon Graphics",
+    "logical_processors": 12,
+    "physical_ram_bytes": 21243588608,
+    "storage_bus": "NVMe",
+    "storage_model": "512GB SSD",
+    "target": "x86_64-pc-windows-msvc",
+    "rust": "1.97.0",
+    "rust_commit": "2d8144b7880597b6e6d3dfd63a9a9efae3f533d3",
+    "power_scheme": "high_performance",
+    "background_load": "uncontrolled_interactive_maintainer_desktop",
+    "os_page_cache_flushed": false
+  },
+  "execution_contract": {
+    "cold_runs_per_representation_fixture_mode": 31,
+    "complete_sequences_per_order": 20,
+    "query_orders": [
+      "forward",
+      "reverse",
+      "rotate_left_97"
+    ],
+    "queries_per_sequence": 256,
+    "cold_processes": 279,
+    "sequence_processes": 240,
+    "total_processes": 519,
+    "candidate_query_observations": 30720,
+    "all_query_observations": 61440,
+    "hard_commit_cap_bytes": 268435456,
+    "working_set_sample_period_ms": 1,
+    "query_cache_capacity": 1,
+    "pmtiles_timed": false
+  },
+  "packaging": {
+    "gate": "pass",
+    "real_geopackage_bytes": 491520,
+    "synthetic_geopackage_bytes": 8527872,
+    "package_limit_bytes": 67108864,
+    "baseline_release_packages": 82,
+    "baseline_direct_packages": 10,
+    "baseline_transitive_packages": 71,
+    "candidate_release_packages": 128,
+    "candidate_direct_packages": 12,
+    "candidate_transitive_packages": 115,
+    "candidate_delta_packages": 46,
+    "baseline_executable_bytes": 1289728,
+    "candidate_executable_bytes": 3393024,
+    "release_binary_delta_bytes": 2103296,
+    "candidate_installed_bytes_including_two_packages": 12412416,
+    "standalone_lock_sha256": "375cd941336d96e4904210eb4addbf474de9d477c3e9115dbcbd0a02ba208d89",
+    "cargo_deny": {
+      "version": "0.20.2",
+      "advisories": "pass",
+      "bans": "pass",
+      "licenses": "pass",
+      "sources": "pass"
+    },
+    "candidate_pe": {
+      "format": "PE32+",
+      "all_imports_resolve_to_windows": true,
+      "dynamically_imports_sqlite": false,
+      "imported_dlls": [
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "vcruntime140.dll"
+      ]
+    },
+    "native_compiler": {
+      "source_bytes": 9507037,
+      "source_sha256": "0a409f1633283fa31a9126b11fbfd64a1991c5d30defad07e5745d4667f5e23d",
+      "compiler": "Microsoft_C_C++_19.51.36256_x64",
+      "compiler_executable_sha256": "e6d57100c82ae0310c18b16abfe52bc0df8fbb272ca6c5fb287d485807cfce91"
+    },
+    "build_elapsed_microseconds": {
+      "baseline_clean": 26339027,
+      "candidate_clean": 53252951,
+      "candidate_incremental": 302656
+    }
+  },
+  "performance": {
+    "candidate_cold_first_viewport": {
+      "observations": 62,
+      "maximum_microseconds": 240970,
+      "limit_microseconds": 250000,
+      "verdict": "pass"
+    },
+    "candidate_steady": {
+      "observations": 30720,
+      "p95_nearest_rank_microseconds": 31627,
+      "p95_limit_microseconds": 4000,
+      "maximum_microseconds": 167996,
+      "maximum_limit_microseconds": 8000,
+      "continue_p95_limit_microseconds": 4400,
+      "continue_maximum_limit_microseconds": 8800,
+      "verdict": "fail_beyond_continue_allowance"
+    },
+    "candidate_memory": {
+      "maximum_working_set_increase_bytes": 12021760,
+      "increase_limit_bytes": 134217728,
+      "maximum_peak_working_set_bytes": 29155328,
+      "maximum_peak_committed_bytes": 28090368,
+      "verdict": "pass"
+    },
+    "process_containment": {
+      "passed": 519,
+      "failed": 0,
+      "verdict": "pass"
+    },
+    "query_semantics": {
+      "observations": 61440,
+      "all_sequence_receipts_exact": true,
+      "cache_hits_per_sequence": 0,
+      "cache_misses_per_sequence": 256,
+      "cache_replacements_per_sequence": 255,
+      "verdict": "pass"
+    },
+    "candidate_slices": {
+      "real": { "observations": 15360, "p95_us": 681, "maximum_us": 1659 },
+      "synthetic": { "observations": 15360, "p95_us": 47385, "maximum_us": 167996 },
+      "within_tile": { "observations": 15360, "p95_us": 14394, "maximum_us": 34329 },
+      "cross_tile": { "observations": 15360, "p95_us": 47385, "maximum_us": 167996 },
+      "clamped_false": { "observations": 21600, "p95_us": 11911, "maximum_us": 64227 },
+      "clamped_true": { "observations": 9120, "p95_us": 48778, "maximum_us": 167996 },
+      "zoom_6": { "observations": 7680, "p95_us": 51107, "maximum_us": 167996 },
+      "zoom_7": { "observations": 7680, "p95_us": 17551, "maximum_us": 30845 },
+      "zoom_8": { "observations": 7680, "p95_us": 6269, "maximum_us": 11321 },
+      "zoom_9": { "observations": 7680, "p95_us": 2265, "maximum_us": 4460 },
+      "order_forward": { "observations": 10240, "p95_us": 32059, "maximum_us": 89440 },
+      "order_reverse": { "observations": 10240, "p95_us": 31690, "maximum_us": 167996 },
+      "order_rotate_left_97": { "observations": 10240, "p95_us": 31337, "maximum_us": 100095 }
+    }
+  },
+  "local_validation": {
+    "standalone_all_feature_release_tests_passed": 24,
+    "standalone_all_feature_release_tests_failed": 0,
+    "standalone_strict_clippy": "pass",
+    "initial_exact_result_tree_aggregate": "failed_only_at_typos_generated_machine_token_after_all_preceding_stages_passed",
+    "final_exact_tree_aggregate": "pass",
+    "final_aggregate_nextest_passed": 1392,
+    "final_aggregate_nextest_failed": 0,
+    "final_aggregate_fuzz_smoke_cases": 28107,
+    "public_report_hash_unchanged_by_lint_fix": true
+  },
+  "hosted_validation": [
+    { "public_pr": 84, "run_id": 32715228804, "jobs": 12, "executed_steps": 0 },
+    { "public_pr": 85, "run_id": 32715437007, "jobs": 12, "executed_steps": 0 },
+    { "public_pr": 86, "run_id": 32716492350, "jobs": 12, "executed_steps": 0 },
+    { "public_pr": 87, "run_id": 32718106833, "jobs": 12, "executed_steps": 0 }
+  ],
+  "gates": {
+    "packaging_license": "pass",
+    "package_bytes": "pass",
+    "process_cold_first_viewport": "pass",
+    "steady_viewport": "fail_beyond_continue_allowance",
+    "working_set_increase": "pass",
+    "process_containment": "pass",
+    "query_semantics": "pass",
+    "pmtiles_timing": "not_executed_by_registered_semantic_stop",
+    "application_240_frame": "not_executed_standalone_gate_did_not_pass",
+    "detailed_corpus_need": "insufficient_evidence",
+    "adoption": "prohibited"
+  },
+  "decision": {
+    "geopackage_candidate": "killed_for_registered_immutable_local_context_role",
+    "pmtiles_candidate": "killed_by_preceding_real_fixture_semantic_failure",
+    "experiment": "complete_negative_result",
+    "adopted_format": null,
+    "existing_low_detail_context": "retain_admitted_quantized_json_natural_earth_package",
+    "new_lineage_required_for_future_detailed_context": true
+  },
+  "next_bounded_action": "H1 console map-legibility and control-density revision using reference designs, without inventing scientific topology or an authoritative intensity product",
+  "claim_limit": "One-machine warm-OS-page-cache component/performance and packaging evidence only; no physical-disk-cold, cartographic-need, detailed-context-suitability, application-frame, scientific, warning-time, operational, supported-platform, independent-review, patent-clearance, or adoption claim."
+}

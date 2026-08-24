@@ -384,16 +384,18 @@ Compare PMTiles v3 with one alternative such as GeoPackage. Adopt one only after
 parser security, resource, determinism, license, attribution, performance, and
 Windows packaging review.
 
-Execution cursor: the post-registration double-build/package inventory is
-complete at public `8fc563e`, merged as main `6996b23`; the exact PMTiles/MVT
-stack fails the real-fixture coordinate-sequence invariant and remains stopped
-before timing. The registered GeoPackage fresh-subprocess malformed-input/
-resource stage passes 89/89 cases at public `cfde1f2`, merged as main
-`3d0ee48`, on one Windows host. GeoPackage continues only to the frozen
-packaging/license and timing gates. No format is adopted and no detailed-corpus
-need has been demonstrated; see
+Final execution: the post-registration inventory kills the exact PMTiles/MVT
+stack on its real-fixture coordinate-sequence invariant. GeoPackage passes its
+89-case fresh-subprocess safety/resource stage and its exact Windows packaging,
+license, package-byte, cold-process, memory, containment, and semantic gates,
+but its candidate-wide steady-query P95 is 31,627 microseconds against 4,000
+and maximum is 167,996 against 8,000. Both exceed the continuation allowance,
+so the exact GeoPackage stack is also killed and application integration is not
+run. EXP-0006 is complete with no selected or adopted format; the detailed-
+corpus need remains insufficient evidence. See
 `../evidence/reports/2026-08-24-gis3-package-inventory.{md,json}` and
-`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`.
+`../evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and
+`../evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
 
 ### GIS-4/GIS-5 — scientific and live integration
 
@@ -480,8 +482,8 @@ Archive timing cannot substitute for live measurements.
 ```text
 A. Stage-1 → C1 complete: insufficient evidence; no Stage 2
 B. detection/pick console rendering and exact waveform alignment — complete
-C. GIS-1 manifest/admission and source provenance complete; package — next
-D. H1 physical user testing and focused fixes
+C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
+D. H1 map-legibility and control-density physical review/focused fixes — next
 ```
 
 None waits for the other except where an explicit product or gate dependency is
