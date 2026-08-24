@@ -1,0 +1,221 @@
+{
+  "schema_version": "eew.gis1-interaction-ui-integration-evidence/1",
+  "date": "2026-08-23",
+  "verdict": "pass",
+  "gate_class": "E_engineering_invariant",
+  "public_implementation_commit": "01b39d9fb709b13e511128ea58c9e67af4175a3f",
+  "public_tree": "66d229502352a359cda7d48ba7f4c31eecbd6911",
+  "public_merge_commit": "980f4308bc37b351124466fcf5e9296f303444b9",
+  "public_pull_request": 78,
+  "public_pull_request_url": "https://github.com/wellivea1/seismic-code/pull/78",
+  "integrated_pull_requests": [
+    {
+      "number": 74,
+      "head_commit": "1950d24",
+      "integration_merge_commit": "823b92a",
+      "scope": "bounded camera interaction"
+    },
+    {
+      "number": 75,
+      "head_commit": "75ba66a",
+      "integration_merge_commit": "17089df",
+      "scope": "claim consistency"
+    },
+    {
+      "number": 76,
+      "head_commit": "84282bd",
+      "integration_merge_commit": "d9e6c29",
+      "scope": "unplaceable station product status"
+    },
+    {
+      "number": 77,
+      "head_commit": "d339ea6",
+      "integration_merge_commit": "62ec0fd",
+      "scope": "application bar alignment"
+    }
+  ],
+  "evidence_classes": {
+    "registered_synthetic_and_golden": "5_registered_synthetic_and_fault_injection_tests",
+    "component_and_conformance": "6_component_tests_and_analytical_reasoning",
+    "physical_display": "7_code_inspection_or_visual_demo_on_one_maintainer_machine"
+  },
+  "verdicts": {
+    "bounded_pointer_pan_zoom_fit": "pass",
+    "bounded_keyboard_pan_zoom_fit": "pass",
+    "visible_map_controls_share_declared_actions": "pass",
+    "manual_interaction_suspends_follow": "pass",
+    "fit_restores_all_products_follow": "pass",
+    "one_entry_context_cache_replacement": "pass",
+    "camera_does_not_mutate_science_backend_or_journal": "pass",
+    "map_control_input_isolated_from_canvas_input": "pass",
+    "physical_exact_package_place_label_glyph_review": "pass_five_visible_labels",
+    "right_column_collapse_restore": "pass",
+    "fixed_domain_scale_direction_and_fit": "pass",
+    "context_off_science_continuity": "pass",
+    "binary_golden_manifest_integrity": "pass",
+    "native_rectangular_product_topology_preserved": "pass",
+    "cosmetic_rectangular_to_hex_resampling": "prohibited",
+    "general_crs_spatial_index": "not_implemented",
+    "monitored_site_and_location_privacy": "not_implemented",
+    "detailed_local_context": "not_implemented",
+    "hosted_cross_platform_execution": "unobserved",
+    "independent_review": "unobserved",
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "rendering_contract": {
+    "scientific_input": "eew_products::ground_motion::GroundMotionGrid",
+    "scene_owner": "eew-viz",
+    "cell_command": "eew_viz::raster::Command::FilledRect",
+    "qualification_commands": [
+      "Hatch",
+      "FilledRect_veil"
+    ],
+    "production_backend": "eew_console::paint::paint_scene_to_egui_wgpu",
+    "reference_backend": "eew_viz::raster::rasterize_for_tests_and_goldens",
+    "production_is_baked_bitmap": false,
+    "production_is_svg": false,
+    "production_is_live_typed_scene": true,
+    "field_alpha": 0.8,
+    "adjacent_cell_edge_ownership": "exact_shared_half_open_edges_pixel_center_sampling",
+    "published_topology": "regular_rectangular_grid",
+    "hex_support_requirement": "separate_versioned_product_with_stable_identity_polygon_adjacency_resolution_crs_aggregation_and_provenance"
+  },
+  "ui_contract": {
+    "application_bar_logical_height": 40,
+    "collapsed_right_column_logical_width": 36,
+    "map_controls": [
+      "north_up",
+      "zoom_in",
+      "zoom_out",
+      "zoom_from_fit",
+      "fit_and_follow_all"
+    ],
+    "status_groups": [
+      "Run State",
+      "Input",
+      "Science Pipeline",
+      "Event Hypotheses",
+      "Geographic Products",
+      "Dominant Surface"
+    ],
+    "field_palette": "fixed_domain_monotonic_cool_to_hot_10_anchor",
+    "extrapolation_hatch_pitch_px": 14,
+    "extrapolation_hatch_alpha": 0.18,
+    "staleness_hatch_pitch_px": 13,
+    "staleness_hatch_alpha": 0.2,
+    "graticule_order": "below_translucent_field",
+    "dominant_surface_key": "compact_backed_identity_and_generated_fixed_domain_ramp"
+  },
+  "exact_regressions": {
+    "console_golden_manifest_bytes": 2305,
+    "console_golden_manifest_sha256": "0df742c6fa01101468c3240eb45ae32d033d33951215c8e89805a6127a771441",
+    "console_binary_ppm_frames": 9,
+    "context_manifest_bytes": 1595,
+    "context_manifest_sha256": "78b5caa8eb81541bfd04429a209a13da22c4eb00a11b84acd12e6e64a673d222",
+    "context_off": {
+      "frame_digest_fnv1a64": "c049d8e8436d0895",
+      "ppm_sha256": "53eb566e330e56d1ffbe0b5e705a6443a576f6d2f8d51170cc882f97ff590497"
+    },
+    "context_on": {
+      "frame_digest_fnv1a64": "bd42117a0d79396a",
+      "ppm_sha256": "fbd5a879ba82cad1b63c29afeb4b6e565e66cebe5f074c3015b4f39dea4f8323",
+      "render_commands": 528,
+      "visible_geometry_parts": 12,
+      "visible_labels": 4,
+      "label_layout_sha256": "a90a7ea779264179fbc04341851e04ce2cbfc1432685bf3801ef51280bebbeb1"
+    },
+    "waveform_marker_review_digest_u64": 15528547110244159359
+  },
+  "physical_display": {
+    "platform": "Windows",
+    "window_size": "approximately_1442x924",
+    "zoom_exercised": "1.00x_to_1.25x_then_fit_to_1.00x",
+    "manual_follow_off_observed": true,
+    "fit_follow_all_observed": true,
+    "right_column_collapsed_and_restored": true,
+    "context_off_science_continuity": true,
+    "context_glyph_review_mode": "--context-glyph-review",
+    "context_package_sha256": "245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7",
+    "visible_place_labels": [
+      "Vancouver",
+      "San Francisco",
+      "Los Angeles",
+      "Denver",
+      "Monterrey"
+    ],
+    "waveform_marker_output_reviewed": true,
+    "independent_assistive_technology_review": false,
+    "representative_user_review": false
+  },
+  "local_validation": {
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "aggregate_command": "cargo xtask ci",
+    "aggregate_result": "pass",
+    "uninterrupted": true,
+    "nextest": {
+      "passed": 1358,
+      "failed": 0
+    },
+    "doctests_passed": 1,
+    "focused_eew_viz_unit_tests": 187,
+    "focused_eew_console_tests": 106,
+    "focused_context_golden_tests": 2,
+    "focused_map_golden_tests": 7,
+    "earthscope_libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "fuzz_corpus_files": 125,
+    "format": "pass",
+    "workspace_check_all_targets_all_features": "pass",
+    "strict_clippy_all_targets_all_features": "pass",
+    "fuzz_check_and_strict_clippy": "pass",
+    "rustdoc": "pass",
+    "root_dependency_policy": "pass",
+    "fuzz_dependency_policy": "pass",
+    "exact_bundled_context_verification": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo_format": "pass"
+  },
+  "hosted_execution": {
+    "github_actions_run": 32687124980,
+    "jobs_configured": 12,
+    "jobs_started": 0,
+    "steps_executed": 0,
+    "verdict": "not_code_test_evidence",
+    "reason": "GitHub reported failed recent account payments or an Actions spending limit before every job started"
+  },
+  "new_representative_performance_measurement": false,
+  "software_completion_status": {
+    "row_state_changes": 0,
+    "software_complete": false,
+    "implemented": 20,
+    "partial": 26,
+    "not_implemented": 50,
+    "externally_blocked": 0
+  },
+  "claim_limits": {
+    "cartographic_accuracy_claim": false,
+    "official_boundary_claim": false,
+    "scientific_resolution_claim": false,
+    "detector_or_picker_accuracy_claim": false,
+    "event_declared": false,
+    "warning_capability": false,
+    "warning_time_claim": false,
+    "live_latency_claim": false,
+    "operational_qualification": false
+  },
+  "privacy_and_publication": {
+    "provider_access": false,
+    "runtime_network_access_added": false,
+    "new_external_dataset": false,
+    "upstream_geojson_committed": false,
+    "private_waveform_access": false,
+    "raw_or_derived_waveform_values_recorded": false,
+    "user_location_collected": false,
+    "private_paths_or_object_names_recorded": false,
+    "new_credentials_or_signing_boundary": false,
+    "new_publication_policy_exception": false
+  },
+  "next_bounded_action": "GIS-2 monitored-site and location-privacy contracts, bounded backend site registry, language-neutral commands, explicit transient-versus-saved semantics, persistence/edit/delete/reconnect and diagnostic-redaction tests, with site-impact unavailable until authoritative science exists"
+}

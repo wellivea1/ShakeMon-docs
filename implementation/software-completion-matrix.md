@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-08-22.
+Status date: 2026-08-23.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -217,8 +217,8 @@ Iteration 0 exits would violate the canonical build order.
 | SC-UI-02 | Saved locations/policies and lifecycle/uncertainty/provenance/status UI | partial | Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` renders detection/pick envelope lifecycle, revision, uncertainty, confidence state, exact input, detector/picker/refiner, threshold, reset, and latency provenance plus payload-refusal status. Saved locations, policy controls, user-location privacy flows, and later scientific/decision product states remain absent. |
 | SC-UI-03 | Distinguish product/source types and expose P/S arrivals | partial | The native console already distinguishes source/ground-motion product bases and modeled P/S arrival fields. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` separately labels station detection candidates and P/S/indeterminate phase-pick families, joining a pick only through explicit candidate identity and adding no event/map mark without authoritative geometry. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds detection/P/S/indeterminate waveform markers with non-color geometry, explicit withdrawal, numeric uncertainty brackets, and persistent no-event/no-warning scope. Future multi-track source products and full product-chain comparison remain absent. |
 | SC-UI-04 | Full-screen, audio, speech, device-change, sleep/wake behavior | not_implemented | Iteration 12 with accessibility and platform tests. |
-| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` synchronizes exact-source markers to waveform observation time and product-creation availability, preserves lifecycle and uncertainty, and omits rather than edge-pins out-of-window evidence. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` makes the fitted map camera a retained presentation-only state with one-scale fit, locally owned scale bar, multi-grid alignment, and typed unsupported geometry rather than a silent fallback. Exact public commit `fba6036a9aae0d1a7186669eb254d9739eb9d762` adds bounded exact offline context, source/hash/attribution status, a context toggle, one-entry projected cache, and failure-isolated no-basemap continuity without altering science. Realistic product-rate/long-session testing, camera interaction controls, monitored sites, detailed local context, and the later scientific/decision chain remain absent. |
-| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds marker shapes, deterministic grayscale-safe raster coverage, complete per-lane AccessKit equivalents at scales 1.0/1.25/1.5, visible click/keyboard focus, and a 1440×900 Windows physical-display check. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` adds the map profile, center, logical scale, DPI, no-basemap state, presentation-only authority, and typed refusal as an AccessKit textual equivalent; a Windows replay-end/maximize check confirms the camera refits while retaining center. Exact public commit `fba6036a9aae0d1a7186669eb254d9739eb9d762`, finalized by accessibility follow-up `0d09817d52f5b4753528f129ef3f146cbe40d0cb`, exposes full context source/version/hash/attribution, display-only and no-network status, loading/off/unavailable behavior, class-preserving solid/dashed/dotted/dash-dot legend text, and every retained place name in deterministic order as a placement beneath science. Keyboard pan/zoom/fit, real-window place-label glyph review, independent assistive technology, supported-platform, device, and user review remain absent. |
+| SC-UI-05 | Replay/scenario and waveform/health/latency/disagreement inspection | partial | Backend-owned replay/seek/step, bounded waveform viewports, feed health/data age, product ledger, source-basis disagreement, and diagnostics are product-reachable. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` adds station detection/pick provenance and latency inspection in Products and Stations. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` synchronizes exact-source markers to waveform observation time and product-creation availability, preserves lifecycle and uncertainty, and omits rather than edge-pins out-of-window evidence. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` makes the fitted map camera a retained presentation-only state with one-scale fit, locally owned scale bar, multi-grid alignment, and typed unsupported geometry rather than a silent fallback. Exact public commit `fba6036a9aae0d1a7186669eb254d9739eb9d762` adds bounded exact offline context, source/hash/attribution status, a context toggle, one-entry projected cache, and failure-isolated no-basemap continuity without altering science. Exact public commit `01b39d9fb709b13e511128ea58c9e67af4175a3f`, merged by PR #78 as main `980f4308bc37b351124466fcf5e9296f303444b9`, adds bounded pointer/keyboard pan, zoom, fit/follow restoration, visible controls, deterministic cache replacement, a collapsible map-side column, and a persistent fixed-domain product key while preserving native product geometry. Realistic product-rate/long-session testing, monitored sites, detailed local context, and the later scientific/decision chain remain absent. |
+| SC-UI-06 | Keyboard/screen-reader/contrast/scaling/non-color accessibility | partial | Existing console tests cover named keyboard controls, screen-reader text, contrast tokens, non-color map encodings, and supported UI scales. Exact public commit `8dd04c0a0db6e575c512d1541ffe5cc67d269519` proves the station detection/pick scope and provenance reach the accessibility tree in both views. Exact public commit `e01cd6f60a362e12f9435eaf79adf611ac920869` adds marker shapes, deterministic grayscale-safe raster coverage, complete per-lane AccessKit equivalents at scales 1.0/1.25/1.5, visible click/keyboard focus, and a 1440×900 Windows physical-display check. Exact public commit `1b50480f55871a508932927d8b6aa65933c4c26b` adds the map profile, center, logical scale, DPI, no-basemap state, presentation-only authority, and typed refusal as an AccessKit textual equivalent; a Windows replay-end/maximize check confirms the camera refits while retaining center. Exact public commit `fba6036a9aae0d1a7186669eb254d9739eb9d762`, finalized by accessibility follow-up `0d09817d52f5b4753528f129ef3f146cbe40d0cb`, exposes full context source/version/hash/attribution, display-only and no-network status, loading/off/unavailable behavior, class-preserving solid/dashed/dotted/dash-dot legend text, and every retained place name in deterministic order as a placement beneath science. Exact public commit `01b39d9fb709b13e511128ea58c9e67af4175a3f` adds declared keyboard camera actions, named visible map controls, named collapse/restore affordances, exact binary-golden integrity checks, reduced qualification texture, and a physical exact-package glyph review for five western North American places. Independent assistive technology, supported-platform, device, and representative-user review remain absent. |
 | SC-UI-07 | Never present stale/expired alerts as current | not_implemented | Iterations 11-12 conformance tests. |
 | SC-PE-01 | Warning and later impact products remain separate | not_implemented | Later product lifecycle. |
 | SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Immutable ledger required. |
@@ -814,9 +814,53 @@ This is class-5/6 engineering plus class-7 one-machine visual evidence, not
 cartographic-accuracy, official-boundary, scientific, warning-time, live-
 latency, supported-platform, independent-review, or operational evidence. Full
 evidence is in
-`evidence/reports/2026-08-22-offline-context-renderer.{md,json}`. GIS-1 client
-interaction, physical label acceptance, monitored-site/privacy work, and any
-detailed-package evaluation remain incomplete.
+`evidence/reports/2026-08-22-offline-context-renderer.{md,json}`. At that
+cursor, GIS-1 client interaction, physical label acceptance, monitored-site/
+privacy work, and any detailed-package evaluation remained incomplete.
+
+### Current-lineage supplement — GIS-1 interaction and console integration
+
+Public implementation commits `1950d24`, `75ba66a`, `84282bd`, `d339ea6`, and
+`01b39d9`, merged through PR #78 as public main `980f430`, close the bounded
+GIS-1 interaction/acceptance package **without changing any completion-row
+state**:
+
+- declared keyboard actions, pointer drag/wheel/double-click input, and visible
+  north/zoom/fit controls reach the same bounded presentation-only camera;
+  manual pan/zoom suspends follow and fit restores all-products follow;
+- cache invalidation replaces the one projected context entry, while tests
+  prove ordering, bounds, resize, map-control input exclusion, and unchanged
+  products/backend/journal state;
+- a real Windows console exercises zoom, fit, follow, complete right-column
+  collapse/restore, context-on/off, fixed-domain scale direction, and the exact
+  admitted western-North-America label harness with five visible place names;
+- `GroundMotionGrid` cells remain live rectangular scene primitives matching
+  their published topology. Exact shared half-open edges prevent double-alpha
+  seams; a hex display is deferred to an explicit versioned hex product rather
+  than cosmetic resampling;
+- the cool-to-hot fixed-domain palette, 80% field alpha, subdued 14/13 px
+  qualification hatches, below-field graticule, 40 px app bar, grouped status
+  cards, compact product/scale key, functional map furniture, and 36 px restore
+  rail were physically reviewed;
+- nine committed binary PPM frames are exact-SHA-256 verified. The context-on
+  reference is FNV-1a64 `bd42117a0d79396a`, PPM SHA-256
+  `fbd5a879ba82cad1b63c29afeb4b6e565e66cebe5f074c3015b4f39dea4f8323`,
+  while its separately bound label-layout hash remains unchanged;
+- one uninterrupted exact-tree local `cargo xtask ci` passes 1,358/1,358 tests,
+  strict Clippy, doctests, Rustdoc, both dependency-policy graphs, the 22-case
+  EarthScope libmseed verifier, 28,107 deterministic fuzz-smoke cases, and all
+  repository lints on Windows/Rust 1.97.0;
+- hosted run `32687124980` executed zero steps in all 12 jobs because of the
+  recorded GitHub billing/spending refusal. It contributes no hosted,
+  cross-platform, sanitizer, coverage, or independent evidence.
+
+This is class-6 component/conformance evidence plus class-7 one-machine visual
+and accessibility inspection. It closes GIS-1 interaction and physical label-
+glyph acceptance, not monitored sites/privacy, general CRS/spatial indexing,
+detailed context, cartographic accuracy, scientific validation, supported-
+platform review, independent review, or operational qualification. Full
+evidence is in
+`evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.{md,json}`.
 
 ## Current conclusion
 
@@ -829,17 +873,16 @@ field/contour/mark/map-chrome rendering modules, plus bounded local GIS-context
 source, package-generation, manifest, style-verification, decoding, client-
 loading, cache, label-layout, and below-science rendering boundaries. It is not
 software-complete.
-The detector baseline is unselected; GIS interaction/site/detailed-context
-work is incomplete; and there is no
+The detector baseline is unselected; GIS monitored-site/privacy and detailed-
+context work are incomplete; and there is no
 association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The critical path is no longer additional synthetic health categories or
 further execution of the closed EXP-0005 lineage. It is:
 
-1. complete bounded GIS-1 camera interaction, deterministic cache invalidation,
-   accessibility/grayscale checks, and physical place-label acceptance without
-   adding a new context or scientific authority;
+1. implement the bounded GIS-2 monitored-site/privacy contract and backend site
+   registry without inventing missing site-impact science;
 2. register a broader natural corpus only through a separate lineage before any
    new private scientific inspection;
 3. run continuous detector/picker evaluation and baseline selection only after

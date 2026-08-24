@@ -278,3 +278,11 @@ Current GIS-1 package/renderer evidence:
 - [`2026-08-22-offline-context-renderer-provenance.json`](2026-08-22-offline-context-renderer-provenance.json),
   the fresh 528-record inventory with the Natural Earth renderer profile and
   current limitations, not a release SBOM or legal approval
+- [`2026-08-23-gis1-interaction-and-ui-integration.md`](2026-08-23-gis1-interaction-and-ui-integration.md)
+  and [`2026-08-23-gis1-interaction-and-ui-integration.json`](2026-08-23-gis1-interaction-and-ui-integration.json),
+  the exact bounded pointer/keyboard camera interaction, follow/cache/science-
+  invariance, live native-grid rendering/topology contract, deterministic
+  scientific/context golden, complete local gate, zero-step hosted run, and
+  one-machine controls/collapse/exact-package label-glyph result for public PRs
+  74–78; monitored sites/privacy, detailed context, hosted platforms,
+  cartographic accuracy, scientific claims, and independent review remain open
