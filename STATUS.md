@@ -65,8 +65,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 two invalid batches retained; phase-observation rebind frozen
-Engineering gate:      PR #91 complete local gates pass; fresh valid Stage 1 unrun
+Bounded milestone:     EXP-0008 three invalid batches retained; persistent output retry next
+Engineering gate:      PR #91 complete local gates pass; output-parent failure typed
 Scientific gate C1:    insufficient evidence — fresh paired floor unobserved; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -86,7 +86,8 @@ with its exact machine registrations, path-free run configuration, public
 runner/correction command bindings, and
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` plus
 `evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -404,6 +405,18 @@ The additive phase-observation binding SHA-256 is
 The unchanged configuration and scientific criteria remain unopened; a fresh
 valid Stage-1 batch is still unrun.
 
+The next orchestration used unsupported PowerShell `New-Item -LiteralPath` for
+the new output parent. A redirected preflight wrapper therefore launched no
+native cargo commands. The direct retry invoked all four bound commands in
+frozen order, but every run terminated with OS `NotFound` and emitted no result
+because the intended output parent had never been created. A controlled
+value-free reproduction returned
+`NamedParameterNotFound,Microsoft.PowerShell.Commands.NewItemCommand`, while
+all 33 receipt placements and sizes remained present. Machine-report SHA-256 is
+`21f78e86eb025e2f0d6e7b32917ec66dc34ca825f741f3fcb327c99290f8d352`.
+This is invalid orchestration evidence, not a runner, corpus, or scientific
+result. The frozen binding remains unchanged.
+
 ### 3.5 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
@@ -473,7 +486,8 @@ A1 descriptor registry                         complete at 5f51e805
 → A17 verified-archive correction/rebind       merged before second invocation
 → A18 second four-command batch                invalid harness; zero result files
 → A19 phase-observation correction/rebind      frozen; merge before fresh batch
-→ A20 fresh four exact value-free runs         next; no partial-output inspection
+→ A20 third four-command batch                 invalid output parent; zero result files
+→ A21 persistent output-parent retry           next; no partial-output inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -756,15 +770,18 @@ PR #90 corrects the multi-interval verified-object boundary without changing
 the frozen configuration. The second bound batch also failed closed with zero
 result files because interval-observed phase was treated as static stream
 registration. PR #91 separates those concepts, equality-binds every observed
-phase, and passes the complete local gate. Both invalid batches remain retained,
-with no private path, provider body, sample, raw result, or scientific outcome
-in Git.
+phase, and passes the complete local gate. A third batch invoked all four
+commands but emitted zero results because unsupported PowerShell
+`New-Item -LiteralPath` left the output parent absent. All three invalid batches
+remain retained, with no private path, provider body, sample, raw result, or
+scientific outcome in Git.
 
-Exact next bounded action: publish and merge the additive EXP-0008 phase-
-observation-corrected binding. Then run a completely fresh four-command Stage-1
-batch into a new result directory with atomic files outside every Git worktree,
-without inspecting partial output, and invoke the bound evaluator only after
-all four commands and file bounds succeed.
+Exact next bounded action: publish and merge the output-parent invalid-attempt
+record. Then create and cross-invocation-verify a completely fresh no-clobber
+directory in persistent private corpus storage with `New-Item -Path ...
+-ErrorAction Stop`, run the unchanged four-command Stage-1 batch without
+inspecting partial output, and invoke the bound evaluator only after all four
+commands and file bounds succeed.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 remains prohibited unless both stations meet
 the frozen floor and every Stage-1 invariant passes. Any future detailed-context

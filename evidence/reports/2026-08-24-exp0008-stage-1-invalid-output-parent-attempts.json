@@ -1,0 +1,121 @@
+{
+  "schema_version": "eew.exp0008.stage-1-invalid-attempts/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "attempt_sequence": 3,
+  "evidence_class": "component_and_orchestration_failure_without_scientific_output",
+  "binding": {
+    "internal_merge_commit": "194fdb9aba8cf35a9172cd363ff082d3745e8094",
+    "phase_observation_binding_sha256": "ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "public_commit": "b66c4a92fb86e500f6d31218352b59e783376893",
+    "public_tree": "80bce08af9ece2656d0432c2034cad293b5bec39"
+  },
+  "pre_execution_wrapper_failure": {
+    "purpose": "capture_each_command_diagnostic_in_the_new_result_directory",
+    "registered_cargo_commands_invoked": 0,
+    "native_exit_codes": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "wall_execution_seconds": [
+      0.138,
+      0.127,
+      0.129,
+      0.135
+    ],
+    "result_files_emitted": 0,
+    "diagnostic_files_emitted": 0,
+    "classification": "pre_execution_orchestration_probe_not_a_stage_1_attempt"
+  },
+  "registered_batch": {
+    "all_four_commands_invoked_in_frozen_order": true,
+    "partial_result_semantics_inspected": false,
+    "attempts": [
+      {
+        "run_id": "GSC_isolated",
+        "exit_code": 1,
+        "wall_execution_seconds": 62.6,
+        "diagnostic_sha256": "bd8848dd4bbc60f5d00ac3a948a123b50899fc7e2105e117e31f6a3a23c74f21",
+        "terminal_category": "os_not_found",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "PASC_isolated",
+        "exit_code": 1,
+        "wall_execution_seconds": 36.8,
+        "diagnostic_sha256": "b0a80a9e4bdc0a594cb9ce11329ec1a21d0fe2c1bf0d2fe9bdcabd00366c150f",
+        "terminal_category": "os_not_found",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "GSC_then_PASC",
+        "exit_code": 1,
+        "wall_execution_seconds": 88.3,
+        "diagnostic_sha256": "253de35c617eadb21a0f932ceb5e9e84ac2df1b870e7dcbc3d42149ae0767f13",
+        "terminal_category": "os_not_found",
+        "result_file_emitted": false
+      },
+      {
+        "run_id": "PASC_then_GSC",
+        "exit_code": 1,
+        "wall_execution_seconds": 87.4,
+        "diagnostic_sha256": "3b1bc5e9386d6b3b65814ec0c47dce323ccbbcbd4ee8bea0a371dbab3d718099",
+        "terminal_category": "os_not_found",
+        "result_file_emitted": false
+      }
+    ],
+    "all_four_result_files_emitted": false,
+    "evaluator_invoked": false,
+    "stage_two_authorized": false,
+    "stage_two_run": false
+  },
+  "value_free_reconciliation": {
+    "configuration_hash_matches_binding": true,
+    "receipt_hash_matches_binding": true,
+    "public_commit_and_tree_match_binding": true,
+    "internal_binding_merge_matches": true,
+    "receipt_objects": 33,
+    "receipt_placements_present": 33,
+    "receipt_placements_with_wrong_size": 0,
+    "result_parent_present_after_batch": false
+  },
+  "root_cause": {
+    "category": "result_parent_was_never_created_by_orchestrator",
+    "setup_operation": "New-Item -ItemType Directory -LiteralPath <new-private-result-directory>",
+    "setup_shell_exit_code": 0,
+    "setup_error_was_nonterminating": true,
+    "controlled_reproduction_error_id": "NamedParameterNotFound,Microsoft.PowerShell.Commands.NewItemCommand",
+    "interpretation": "New-Item does not accept LiteralPath in this environment; the wrapper continued and passed a nonexistent parent to every otherwise bound invocation",
+    "runner_code_failure_observed": false,
+    "corpus_failure_observed": false,
+    "scientific_outcome_observed": false
+  },
+  "correction": {
+    "create_directory_with": "New-Item -ItemType Directory -Path <new-private-result-directory> -ErrorAction Stop",
+    "require_immediate_and_cross_invocation_existence_checks": true,
+    "use_persistent_private_corpus_area_instead_of_the_os_temporary_area": true,
+    "new_no_clobber_directory_required": true,
+    "public_code_changed": false,
+    "configuration_changed": false,
+    "commands_changed": false,
+    "scientific_criteria_changed": false,
+    "new_binding_required": false
+  },
+  "verdict": {
+    "attempt_valid_for_stage_1": false,
+    "dsp_gate_a": "unchanged_insufficient_evidence",
+    "next_action": "retain_this_attempt_then_execute_the_same_binding_in_a_verified_persistent_private_result_directory"
+  },
+  "privacy_and_claim_limits": {
+    "local_paths_recorded": false,
+    "provider_payloads_or_samples_recorded": false,
+    "raw_stage_1_results_exist": false,
+    "warning_capability": false,
+    "latency_or_warning_claim": false,
+    "detector_or_picker_selection": false,
+    "operational_qualification": false
+  }
+}
