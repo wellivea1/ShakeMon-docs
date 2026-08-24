@@ -83,9 +83,13 @@ Remaining integration gaps:
   Rust/Python hash representation disagreed. The replacement-bound version-4
   exporter emitted another sealed artifact, but its evaluator failed before an
   aggregate because production timestamp representation disagreed. The
-  publicly merged version-5 correction binds exact integer Unix nanoseconds and
-  requires a new internal binding before a fifth attempt. The offline comparison
-  and physical review remain unevaluated and C1 is insufficient evidence;
+  replacement-bound version-5 correction binds exact integer Unix nanoseconds;
+  its exporter emitted a third sealed artifact, but the evaluator rejected a
+  boundary-overlap frame outside the frozen Stage-1 denominator. The publicly
+  merged version-6 correction binds both sides to complete detector windows
+  inside each registered interval and requires a new internal binding before a
+  sixth attempt. The offline comparison and physical review remain unevaluated
+  and C1 is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/

@@ -421,4 +421,11 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   the replacement-bound fourth attempt. Its exporter emitted another sealed
   private artifact, but its evaluator failed before an aggregate result on the
   integer/text timestamp shape; no value or plot was opened, and version 5 must
-  be newly bound before a fifth attempt.
+  be newly bound before a fifth attempt; and
+- [`2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.md`](2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.json`](2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.json),
+  the replacement-bound fifth attempt. Its exporter emitted a third sealed
+  private artifact, but its evaluator rejected one boundary-overlap frame
+  before an aggregate result; no value or plot was opened, and version 6 must
+  be newly bound before a sixth attempt.

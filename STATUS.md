@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         3eae31fe82bb34e303b162b1ebfce21922f59d09
-Public milestone:    37e47a55c05aaad8cce649c629e8620670f921b7 (PR #96)
-Predecessor Stage 2: 238ace502098341350689f6ca94ee30e351003fb (PR #95)
+Public main:         1de4cb9796bb2dff32593bcaad892130ac9f3a14
+Public milestone:    180ebb7e8068441adfc3e90013d75418b4670ea6 (PR #97)
+Predecessor Stage 2: 3eae31fe82bb34e303b162b1ebfce21922f59d09 (PR #96)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `36c5ca997cbda07d4802064312fb01f14fcad7c3` completed one
+The exact final public tree `4e77112ae169143a762ae2e8deb64818a05f38cc` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #92 has no independent reviewer approval at this cursor; merge
+series through #97 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -64,6 +64,8 @@ Hash-contract PR/main runs `32775571518` and `32775620583` also started zero
 steps in all 12 jobs.
 Unix-nanosecond-contract PR/main runs `32778071706` and `32778125278` did the
 same.
+Registered-interval-scope PR/main runs `32780779817` and `32780815718` did the
+same.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -72,7 +74,7 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     four invalid Stage-2 attempts retained; v5 correction/rebind ready
+Bounded milestone:     five invalid Stage-2 attempts retained; v6 correction/rebind ready
 Engineering gate:      Stage 1 and complete serialized Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
@@ -105,9 +107,11 @@ the invalid hash-contract attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`,
 the invalid timestamp-contract attempt in
 `evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`,
-and their additive interval-phase, frame-timing, hexadecimal-contract, and
-Unix-nanosecond bindings. The Unix-nanosecond binding SHA-256 is
-`e410a57f2f4e9eade56736c06a9144186c1b9f94f6ba9d7a86ce25fedef53680`.
+the invalid interval-scope attempt in
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`,
+and their additive interval-phase, frame-timing, hexadecimal-contract, Unix-
+nanosecond, and registered-interval-scope bindings. The current binding SHA-256
+is `2caaeac76a071ca51ff8a223574d6532b72a870c59e7db601d7cf2f3b5ee69d8`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -532,7 +536,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A27 v3 export/evaluation                     invalid contract; sealed export only
 → A28 v4 hexadecimal correction/binding        merged before fourth invocation
 → A29 v4 export/evaluation                     invalid timestamp contract; sealed export
-→ A30 v5 Unix-nanosecond contract              public gate pass; merge binding next
+→ A30 v5 Unix-nanosecond correction/binding    merged before fifth invocation
+→ A31 v5 export/evaluation                     invalid interval scope; sealed export
+→ A32 v6 registered interval scope             public gate pass; merge binding next
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -652,8 +658,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
   Rust and Python disagreed on serialized hash shape. The version-4 hexadecimal
   correction was rebound before another sealed export, whose evaluator failed
   before an aggregate because Rust integer timestamps met hand-authored Python
-  text fixtures. The version-5 Unix-nanosecond contract is locally gated and
-  publicly merged, but must be internally rebound before a fifth attempt.
+  text fixtures. The version-5 Unix-nanosecond correction was rebound before a
+  third sealed export, whose evaluator rejected one boundary-overlap frame
+  outside the Stage-1 registered-window denominator. The version-6 registered-
+  interval-scope correction is locally gated and publicly merged, but must be
+  internally rebound before a sixth attempt.
   Stage-2 numerical behavior and scientific suitability remain unobserved;
   partial output may not be inspected.
 - Archive packetization cannot establish live provider timing.
@@ -722,8 +731,8 @@ Standing-lane status at this milestone:
   remain green. EXP-0007 retained 11 exact listing XML responses privately but
   requested zero provider object bodies;
 - CI/replay/corpus: all complete-local-gate constituents are green at final
-  public tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be`, including one
-  uninterrupted `cargo xtask ci` with 1,397 tests and 28,107 fuzz-smoke cases.
+  public tree `4e77112ae169143a762ae2e8deb64818a05f38cc`, including one
+  uninterrupted `cargo xtask ci` with 1,400 tests and 28,107 fuzz-smoke cases.
   The initial boundary implementation was rejected at 8.0147 ms maximum frame
   CPU; the coalesced exact tree passes at p50 4.6741 ms, p95 5.5081 ms, maximum
   6.6334 ms, and 356.1045 ms cold start over 240 release frames after 60 warm-
@@ -884,9 +893,28 @@ Python tests pass locally. Both earlier sealed artifacts remain private and
 cannot be reinterpreted or reused. All scientific and claim boundaries remain
 unchanged.
 
-Exact next bounded action: publish and merge the replacement Unix-nanosecond
-binding, create an entirely new fifth private no-clobber output parent, and
-retry the exact version-5 exporter/evaluator once. Inspect only
+The Unix-nanosecond binding merged internally before a fifth distinct parent
+was used. Its exporter completed once and wrote one sealed 149,621,325-byte
+artifact, SHA-256 `aaf1b92994d01fb0de156f805eb0cbcd45eda57b5c30f4ee728ffde411b6f43e`,
+without opening values. The evaluator then failed closed with `reproduced
+candidate count for GSC/2017_041_1005_1020 is 19900, expected 19850`, emitted
+no aggregate or diagnostic directory, and exposed no value or plot. Stage 1
+had counted only complete detector windows inside the registered interval;
+the exporter had also serialized one frame from a boundary-intersecting record.
+
+Public PR #97 serializes only complete registered-interval detector windows,
+requires each group count to equal the embedded Stage-1 denominator, and makes
+the Python evaluator independently enforce both invariants. Version-6 merged
+commit `1de4cb9`, tree `4e77112ae169143a762ae2e8deb64818a05f38cc`, the
+1,400-test aggregate gate, 22/22 debug and release example tests, 28,107
+deterministic fuzz-smoke cases, 168 Python tests, Ruff, and strict mypy pass
+locally. All three sealed artifacts remain private and cannot be reinterpreted
+or reused. The frozen denominator and all scientific and claim boundaries
+remain unchanged.
+
+Exact next bounded action: publish and merge the replacement registered-
+interval-scope binding, create an entirely new sixth private no-clobber output
+parent, and retry the exact version-6 exporter/evaluator once. Inspect only
 atomically complete aggregate/plot artifacts and report numerical metrics and
 every required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or

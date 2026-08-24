@@ -674,13 +674,41 @@ binding is
 `EXP-0008-early-epoch-event-rich-gate-a-stage-2-unix-nanos-binding.json`,
 SHA-256 `e410a57f2f4e9eade56736c06a9144186c1b9f94f6ba9d7a86ce25fedef53680`.
 
+That binding merged internally as `47b7980` before a distinct fifth output
+parent was used. The version-5 exporter completed once and atomically emitted
+one sealed 149,621,325-byte private artifact, SHA-256
+`aaf1b92994d01fb0de156f805eb0cbcd45eda57b5c30f4ee728ffde411b6f43e`.
+Only its existence, size, and hash were inspected. The exact evaluator then
+failed closed with `reproduced candidate count for GSC/2017_041_1005_1020 is
+19900, expected 19850`, emitted no aggregate or diagnostic directory, and
+exposed no value, plot, or partial output. The invalid attempt is retained in
+`2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`. It is a
+harness result, not a scientific pass or fail.
+
+Code inspection showed that Stage 1 counts only detector windows fully inside
+each registered interval, while the Stage-2 exporter serialized every frame
+produced from boundary-intersecting miniSEED records. Public PR #97 filters the
+export to the already frozen Stage-1 interval scope, equality-checks serialized
+per-group frame counts against the embedded Stage-1 summary, and makes Python
+independently reject out-of-interval frames and count disagreement. Unreleased
+production/evaluation schemas and identities advance to version 6.
+Implementation `180ebb7`, merged public main `1de4cb9`, exact tree
+`4e77112ae169143a762ae2e8deb64818a05f38cc`, the complete local 1,400-test
+gate, 22/22 debug and release example tests, 28,107 deterministic fuzz-smoke
+cases, and 168 Python tests pass. The frozen denominator, corpus, packages,
+timestamp values, criteria, processing, review, and claim boundaries remain
+unchanged. The path-free registered-interval-scope binding is
+`EXP-0008-early-epoch-event-rich-gate-a-stage-2-interval-scope-binding.json`,
+SHA-256 `2caaeac76a071ca51ff8a223574d6532b72a870c59e7db601d7cf2f3b5ee69d8`.
+
 ## Decision
 
 Retain the successful Stage-1 authorization, both invalid zero-artifact
-exporter attempts, and both invalid sealed-export/no-aggregate attempts. Do not
-reinterpret or reuse either sealed artifact. Merge the replacement Unix-
-nanosecond binding before retrying in an entirely new fifth output parent. Then
-run the exact version-5 exporter and offline evaluator without changing
+exporter attempts, and all three invalid sealed-export/no-aggregate attempts.
+Do not reinterpret or reuse any sealed artifact. Merge the replacement
+registered-interval-scope binding before retrying in an entirely new sixth
+output parent. Then run the exact version-6 exporter and offline evaluator
+without changing
 packages, shifts, edge rule, thresholds, review slices, or claim limits. A
 Stage-2 numerical pass still cannot establish C1 unless every required physical
 review class is present and reported.

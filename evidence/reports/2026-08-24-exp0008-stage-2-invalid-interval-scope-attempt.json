@@ -1,0 +1,111 @@
+{
+  "schema_version": "eew.exp0008.stage-2-invalid-interval-scope-attempt/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "attempt": "stage_2_production_export_5_and_offline_evaluation_3",
+  "evidence_class": "registered_historical_scientific_replay_harness_failure_with_unopened_private_production_artifact_without_aggregate_result_or_latency_claim",
+  "binding": {
+    "public_commit": "3eae31fe82bb34e303b162b1ebfce21922f59d09",
+    "public_tree": "36c5ca997cbda07d4802064312fb01f14fcad7c3",
+    "internal_unix_nanosecond_binding_merge": "47b79805ac664e4008a1d2ab509aae67ac8433c0",
+    "unix_nanosecond_binding_sha256": "e410a57f2f4e9eade56736c06a9144186c1b9f94f6ba9d7a86ce25fedef53680",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "preflight": {
+    "public_and_internal_worktrees_clean": true,
+    "public_commit_tree_source_and_package_hashes_verified": true,
+    "bound_input_hashes_verified": 5,
+    "receipt_objects_present": 33,
+    "receipt_objects_with_wrong_size": 0,
+    "first_and_second_failed_output_parents_retained_empty": true,
+    "third_and_fourth_failed_output_parents_retain_only_their_bound_unopened_exports": true,
+    "new_fifth_no_clobber_output_parent": true,
+    "fifth_output_parent_verified_empty_in_separate_invocation": true,
+    "private_inputs_and_output_outside_every_git_worktree": true
+  },
+  "production_export": {
+    "command_identity": "bound_event-rich-stage-2-export_command_version_5",
+    "invocations": 1,
+    "exit_code": 0,
+    "artifact_created": true,
+    "artifact_bytes": 149621325,
+    "artifact_sha256": "aaf1b92994d01fb0de156f805eb0cbcd45eda57b5c30f4ee728ffde411b6f43e",
+    "artifact_within_combined_cap": true,
+    "output_parent_entries_after_export": 1,
+    "production_values_opened": false
+  },
+  "offline_evaluation": {
+    "command_identity": "bound_eew-gate-a-stage-two_command_version_5",
+    "invocations": 1,
+    "exit_code": 1,
+    "typed_error": "reproduced candidate count for GSC/2017_041_1005_1020 is 19900, expected 19850",
+    "aggregate_result_created": false,
+    "diagnostic_directory_created": false,
+    "output_parent_entries_after_failure": 1,
+    "only_retained_entry_is_bound_production_export": true,
+    "partial_output_inspected": false,
+    "stage_two_values_or_plots_opened": false,
+    "scientific_outcomes_observed": false
+  },
+  "cause": {
+    "category": "stage_two_registered_interval_frame_scope",
+    "description": "Stage 1 counted only detector windows fully inside each registered half-open interval, while the Stage-2 exporter serialized every frame produced from miniSEED records that merely intersected the interval; the evaluator therefore admitted one additional eligible 50-sample frame for the named GSC interval",
+    "test_gap": "the synthetic Stage-2 waveform and registered interval had exactly coincident boundaries, and the Python production fixture did not require interval bounds or per-group frame counts from the embedded Stage-1 summary",
+    "frozen_stage_one_denominator_changed": false,
+    "scientific_timing_or_sample_value_changed": false,
+    "scientific_design_changed": false,
+    "corpus_or_criteria_contradiction": false,
+    "threshold_or_exclusion_change_required": false
+  },
+  "correction": {
+    "public_pull_request": 97,
+    "implementation_commit": "180ebb7e8068441adfc3e90013d75418b4670ea6",
+    "merged_main_commit": "1de4cb9796bb2dff32593bcaad892130ac9f3a14",
+    "tree": "4e77112ae169143a762ae2e8deb64818a05f38cc",
+    "production_schema": "eew.gate-a-event-rich-stage-2-production/6",
+    "production_exporter_identity": "eew-core/event-rich-gate-a-stage-2-production-export/6",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-2-evaluation/6",
+    "evaluator_identity": "eew-reference/exp0008-gate-a-stage-2/6",
+    "registered_frame_scope": "serialize only detector windows fully inside the registered half-open interval and require each serialized group count to equal its embedded Stage-1 frame denominator",
+    "evaluator_scope_checks": "require every frame inside the embedded registered interval and every station frame count equal to the embedded Stage-1 summary before candidate reproduction",
+    "boundary_overlap_regression": true,
+    "local_cargo_xtask_ci": "pass_1400_tests_28107_deterministic_fuzz_cases",
+    "gate_a_coverage_example_tests_debug": "pass_22_of_22",
+    "gate_a_coverage_example_tests_release": "pass_22_of_22",
+    "python_reference_tests": "pass_168_of_168",
+    "focused_stage_two_tests": 33,
+    "ruff": "pass",
+    "strict_mypy": "pass",
+    "github_actions_pull_request_run": 32780779817,
+    "github_actions_main_run": 32780815718,
+    "github_jobs_with_executed_steps": 0,
+    "github_disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase"
+  },
+  "verdict": {
+    "attempt": "invalid_registered_interval_scope_harness_no_aggregate_result",
+    "stage_one": "unchanged_pass",
+    "stage_two": "not_run_to_evaluable_completion",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "v5_production_artifact_reusable": false,
+    "fresh_execution_requires_new_merged_binding": true
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_stage_one_or_stage_two_results_recorded": false,
+    "private_plots_recorded": false
+  }
+}
