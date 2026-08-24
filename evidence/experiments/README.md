@@ -20,3 +20,7 @@ Current records:
   coverage-watermark successor (complete negative availability result: all six
   frozen GSC strong-motion objects on the two event days are absent, so the
   partial manifest is not acquired and neither Stage 1 nor Stage 2 runs).
+- `EXP-0008` — early-epoch event-rich Southern California Gate A successor
+  (registered before any new listing: exact GSC/PASC streams on five days,
+  three catalog-only chronologically selected event windows, unchanged paired
+  floor/reference criteria, rights, caps, stop rules, and claim limits frozen).

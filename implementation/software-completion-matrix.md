@@ -1135,6 +1135,42 @@ detector comparison, or a scientific result. Full criteria and results are in
 JSON registrations plus
 `evidence/reports/2026-08-24-exp0007-availability.{md,json}`.
 
+### Current-lineage supplement — EXP-0008 pre-access registration
+
+EXP-0008 freezes a separate early-epoch replacement **without changing a
+completion-row state or opening a new waveform outcome**:
+
+- exact request
+  `EXP-0008-early-epoch-event-rich-gate-a-corpus-request.json`, SHA-256
+  `32bb77231bdf3b685ab527d4671d48af178e77a96a2def03f42d273eaf878606`,
+  retains GSC `HN[ZNE]` strong motion and PASC location-00 `HH[ZNE]`
+  broadband on 2017-010/011/041/046/073;
+- the existing bounded builder verifies 2 stations, 5 days, 10 station-days,
+  30 waveform objects, 2 StationXML objects, 1 annual catalog, 33 total
+  objects, 13 listing requests, and 46 pre-retry remote operations under the
+  unchanged 1,000-operation and 40-GiB caps;
+- exact execution-registration SHA-256
+  `9767634ef9660b262ee9bf4283e02a795750afd7127f9e6ef3d205b6d05dfcb6`
+  freezes five 15-minute intervals, the unchanged paired 30,000-sample floor
+  and numerical criteria, required review classes, rights, stop rules, and
+  claim limits;
+- event days were selected offline from the already acquired catalog after
+  2017-011 by requiring quality A, magnitude at least 3.3, both stations within
+  150 km, highest magnitude per day, then the earliest three distinct days.
+  The exact catalog contexts are M3.44 on 2017-041, M3.39 on 2017-046, and
+  M3.61 on 2017-073;
+- selection used only admitted catalog/StationXML and the published EXP-0007
+  availability result. No new listing, selected-day body, sample value,
+  continuity result, corrected/reference result, detector output, or scientific
+  result was accessed. Exact availability and every scientific outcome remain
+  unobserved; any missing key stops acquisition.
+
+This is frozen development configuration/provenance evidence, not Gate A
+waveform evidence, a protected comparison, detector selection, or a scientific
+result. Full criteria are in
+`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md` and
+its paired JSON registrations.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -1154,14 +1190,16 @@ association, location, magnitude, ground-motion/intensity producer, scientific
 alert policy, public distribution system, or protective automation.
 
 The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
-is complete with a negative exact-key availability result and no acquisition.
+is complete with a negative exact-key availability result and no acquisition;
+EXP-0008 is frozen before successor access.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. separately register a replacement event-rich strong-motion station/day
-   request before any additional listing query;
-2. bind its exact availability/acquisition receipt before scientific inspection;
+1. execute only EXP-0008's 13 exact availability listings and stop unless all
+   33 objects resolve;
+2. acquire/re-verify that exact request and bind its receipt before scientific
+   inspection;
 3. run its registered Stage 1 and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;
 4. run continuous detector/picker evaluation and baseline selection only after
