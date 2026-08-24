@@ -16,3 +16,7 @@ Current records:
   comparison (complete negative result: PMTiles semantic fail/stop; GeoPackage
   steady-query fail beyond continuation allowance after all preceding
   standalone gates pass; neither format selected or adopted).
+- `EXP-0007` — event-rich Southern California Gate A development corpus and
+  coverage-watermark successor (registered before new event-day waveform
+  access; exact request, event windows, sample floor, reference criteria,
+  rights, and claim limits frozen; no result yet).

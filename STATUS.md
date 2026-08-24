@@ -60,8 +60,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3/4 product-reachability boundary
-Bounded milestone:     H1 map legibility and control density complete
-Engineering gate:      pass — exact grid topology, chrome, a11y, goldens, local CI, and one-host frame budget
+Bounded milestone:     EXP-0007 event-rich Gate A corpus registration frozen
+Engineering gate:      pre-inspection request/criteria integrity pass; no new waveform or scientific result yet
 Scientific gate C1:    insufficient evidence — paired floor not met; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -72,7 +72,9 @@ Canonical evidence is the exact public tree merged through PR #88, ADR-0046,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
 `evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and
 `evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`, plus
-`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
+`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}` and
+`evidence/experiments/EXP-0007-event-rich-gate-a-successor.md` with its exact
+machine registrations.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -277,7 +279,31 @@ both stations must meet the floor, Stage 2 and ObsPy/evalresp were not run. The
 ADR-0041 staging/shared-downstream engineering invariants pass; scientific C1
 is `insufficient evidence`, with no detector or picker performance verdict.
 
-### 3.3 Real detector selection remains prohibited
+### 3.3 EXP-0007 is frozen before new event-day waveform access
+
+EXP-0007 creates a distinct development lineage; it does not reopen or revise
+EXP-0005. Its exact acquire-only request and execution registration are in
+`evidence/experiments/EXP-0007-event-rich-gate-a-corpus-request.json` and
+`EXP-0007-event-rich-gate-a-execution-registration.json`, bound by SHA-256 in
+the experiment record.
+
+The request fixes GSC strong motion and PASC broadband across 2017-010/011 plus
+catalog-selected event days 2017-234/262: eight station-days, 24 waveform
+objects, two StationXML objects, one annual catalog, 11 listing requests, and
+38 pre-retry remote operations against the 1,000-operation Gate-A cap. Five
+exact 15-minute replay intervals include prior continuity/quiet candidates and
+M4.12/M3.61/M3.65 catalog context. The existing bounded builder verifies the
+unresolved request; availability remains unobserved.
+
+Selection used only the already acquired annual catalog and prior published
+development evidence. No new 2017-234/262 waveform body, corrected/reference
+value, detector output, or private successor result was requested or inspected.
+The unchanged paired 30,000-sample floor, edge/reference conventions, numerical
+limits, required morphology/instrument/continuity classes, and claim limits are
+frozen. Availability, acquisition, and exact object hashes must be bound in an
+additive committed registration before Stage 1.
+
+### 3.4 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
 
@@ -335,6 +361,8 @@ A1 descriptor registry                         complete at 5f51e805
 → A6 registered version-2 Stage-1 summaries    complete and valid
 → A7 independent response comparison           prohibited: paired floor not met
 → A8 C1 disposition                            insufficient evidence
+→ A9 EXP-0007 event-rich successor             registered before new waveform access
+→ A10 exact listings/receipt binding           next; no scientific inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -437,9 +465,11 @@ Historical playback remains the first UI mode, not the terminal architecture.
 
 - EXP-0005 is closed at `insufficient evidence`; its invalid attempts cannot be
   reused, its frozen floor cannot be weakened, and Stage 2 remains prohibited.
-- A future natural-corpus lineage may still expose legitimate barriers or
-  insufficient coverage; that requires a new registration, not reopening the
-  protected EXP-0005 outcome.
+- EXP-0007 is the separately frozen successor. Exact availability, bytes,
+  object hashes, candidate-valid exposure, event morphology, and numerical
+  comparison remain unobserved. Any unavailable key or insufficient class is a
+  result for this lineage, not permission to reopen EXP-0005 or substitute
+  another input after inspection.
 - Archive packetization cannot establish live provider timing.
 - Product, station, and waveform views now label unselected station
   observations explicitly; the same scope must survive later association and
@@ -519,7 +549,13 @@ Standing-lane status at this milestone:
   `32709285456`, `32715228804`, `32715437007`, `32716492350`, and
   `32718106833`, plus H1 PR/main runs `32724738935` and `32724909588`,
   started zero steps in all 12 jobs, and independent evidence remains absent
-  under ADR-0045;
+  under ADR-0045. The existing public corpus builder additionally parses and
+  deterministically plans the exact EXP-0007 request as 2 stations, 4 days,
+  8 station-days, 27 unresolved objects, and 11 listing requests; both frozen
+  registration JSON files parse and their SHA-256 identities match. This is
+  pre-inspection configuration evidence, not availability or science. The
+  exact current public tree also passes all 60 focused
+  `eew-scedc-manifest` planner/listing/acquisition tests;
 - security/dependencies: root/fuzz policies pass at the exact aggregate tree.
   GIS-3 candidate crates remain confined to a standalone excluded crate and
   standalone lock; the production graph/lock is unchanged. The isolated
@@ -567,11 +603,17 @@ The bounded H1 map-legibility/control-density revision is complete at public
 `evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`. It
 preserves the regular product topology and does not create an intensity product.
 
-Exact next bounded action: after external review of this H1 slice, register a
-broader natural corpus as a separate scientific lineage before inspecting any
-new private evidence. Do not weaken or reopen EXP-0005, and do not run Stage 2
-without a future C1-passing stream class. Any future detailed-context attempt
-requires a new need/candidate lineage and ADR; do not reopen EXP-0006 or revive
-either killed stack.
+EXP-0007 now freezes the broader event-rich development request and scientific
+criteria before any new event-day waveform access. It does not change C1,
+authorize Stage 2, or select a detector.
+
+Exact next bounded action: publish the registration, then issue only its 11
+derived availability listings. If all 27 exact objects resolve within the
+frozen ADR-0031 caps, acquire/re-verify them and commit an additive resolved-
+manifest/receipt/object-hash/execution binding before inspecting Stage 1. Do
+not substitute a day, station, location, channel, interval, floor, edge rule,
+or reference threshold after availability or acquisition. Any future detailed-
+context attempt still requires a new need/candidate lineage and ADR; do not
+reopen EXP-0006 or revive either killed stack.
 
 Do not activate live provider input or local protective notifications.

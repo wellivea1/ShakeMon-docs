@@ -1,0 +1,202 @@
+{
+  "schema_version": "eew.exp0007.event-rich-gate-a-registration/1",
+  "experiment_id": "EXP-0007",
+  "date_registered": "2026-08-24",
+  "predecessor_lineage": "EXP-0005",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "protected_holdout": false,
+  "acquisition": {
+    "request_path": "evidence/experiments/EXP-0007-event-rich-gate-a-corpus-request.json",
+    "request_sha256": "291481bc04b1050a13100b5065c3731f9fa6794688f216185be54d21d2ffc187",
+    "plan_id": "ci-gate-a-development-2017-010-011-234-262-v1",
+    "stage": "gate_a_development",
+    "station_count": 2,
+    "days_per_station": 4,
+    "station_days": 8,
+    "waveform_object_count": 24,
+    "stationxml_object_count": 2,
+    "catalog_object_count": 1,
+    "total_object_count": 27,
+    "listing_request_count": 11,
+    "total_remote_operations_before_retries": 38,
+    "maximum_remote_operations": 1000,
+    "availability_and_hash_binding": "must_be_committed_as_an_additive_receipt_bound_registration_before_stage_1"
+  },
+  "catalog_selection": {
+    "catalog_sha256": "912c84f31fd062450fc5269293b751edbfbeded15419dcfa5e0359808dfe000d",
+    "selection_basis": "catalog_identity_origin_magnitude_quality_and_constant_velocity_plausibility_only_no_waveform_value_or_detector_output",
+    "selected_events": [
+      {
+        "event_id": "37980632",
+        "origin_utc": "2017-08-22T19:51:59.45Z",
+        "magnitude": 4.12,
+        "magnitude_type": "w",
+        "quality": "A",
+        "depth_km": 6.1,
+        "context_station": "CI.GSC",
+        "epicentral_distance_km": 67.7848,
+        "plausible_p_arrival_unix_nanos": 1503431529920572016,
+        "plausible_s_arrival_unix_nanos": 1503431539467270031
+      },
+      {
+        "event_id": "37766535",
+        "origin_utc": "2017-09-19T06:20:44.37Z",
+        "magnitude": 3.61,
+        "magnitude_type": "l",
+        "quality": "A",
+        "depth_km": 10.5,
+        "context_station": "CI.PASC.00",
+        "epicentral_distance_km": 28.361816,
+        "plausible_p_arrival_unix_nanos": 1505802049022778267,
+        "plausible_s_arrival_unix_nanos": 1505802053265017275
+      },
+      {
+        "event_id": "38006496",
+        "origin_utc": "2017-09-19T18:45:43.78Z",
+        "magnitude": 3.65,
+        "magnitude_type": "l",
+        "quality": "A",
+        "depth_km": 1.8,
+        "context_station": "CI.GSC",
+        "epicentral_distance_km": 118.10687,
+        "plausible_p_arrival_unix_nanos": 1505846761952397789,
+        "plausible_s_arrival_unix_nanos": 1505846778521348714
+      }
+    ],
+    "arrival_interpretation": "screening_bounds_only_not_phase_picks_or_detectability_truth"
+  },
+  "stations": [
+    {
+      "group": "CI.GSC.--.HN",
+      "stationxml": "CI_GSC",
+      "phase_nanos": 8393000,
+      "streams": [
+        {
+          "fdsn": "CI.GSC..HNZ",
+          "role": "vertical"
+        },
+        {
+          "fdsn": "CI.GSC..HNN",
+          "role": "north_horizontal"
+        },
+        {
+          "fdsn": "CI.GSC..HNE",
+          "role": "east_horizontal"
+        }
+      ],
+      "instrument_class": "strong_motion"
+    },
+    {
+      "group": "CI.PASC.00.HH",
+      "stationxml": "CI_PASC",
+      "phase_nanos": 8393000,
+      "streams": [
+        {
+          "fdsn": "CI.PASC.00.HHZ",
+          "role": "vertical"
+        },
+        {
+          "fdsn": "CI.PASC.00.HHN",
+          "role": "north_horizontal"
+        },
+        {
+          "fdsn": "CI.PASC.00.HHE",
+          "role": "east_horizontal"
+        }
+      ],
+      "instrument_class": "broadband"
+    }
+  ],
+  "replay_intervals": [
+    {
+      "start_utc": "2017-01-10T00:00:00Z",
+      "end_utc": "2017-01-10T00:15:00Z",
+      "purpose": "prior_continuity_gap_reset_and_unmatched_development_exposure",
+      "catalog_context_event_ids": []
+    },
+    {
+      "start_utc": "2017-01-11T00:00:00Z",
+      "end_utc": "2017-01-11T00:15:00Z",
+      "purpose": "complete_coverage_quiet_noisy_candidate_exposure_not_verified_noise",
+      "catalog_context_event_ids": []
+    },
+    {
+      "start_utc": "2017-08-22T19:47:00Z",
+      "end_utc": "2017-08-22T20:02:00Z",
+      "purpose": "predeclared_M4_12_GSC_catalog_context",
+      "catalog_context_event_ids": [
+        "37980632"
+      ]
+    },
+    {
+      "start_utc": "2017-09-19T06:16:00Z",
+      "end_utc": "2017-09-19T06:31:00Z",
+      "purpose": "predeclared_nearby_M3_61_PASC_catalog_context",
+      "catalog_context_event_ids": [
+        "37766535"
+      ]
+    },
+    {
+      "start_utc": "2017-09-19T18:41:00Z",
+      "end_utc": "2017-09-19T18:56:00Z",
+      "purpose": "predeclared_M3_65_GSC_catalog_context",
+      "catalog_context_event_ids": [
+        "38006496"
+      ]
+    }
+  ],
+  "stage_1": {
+    "runner_identity": "eew-core/event-rich-coverage-watermark-gate-a-replay/1",
+    "result_schema": "eew.gate-a-event-rich-stage-1/1",
+    "native_sample_rate_hz": 100,
+    "target_sample_rate_hz": 50,
+    "candidate_valid_sample_floor_per_station": 30000,
+    "frozen_edge_rule": "ceil(0.05 * uninterrupted segment duration) + 60 seconds from both ends",
+    "stage_2_authorization": "both_exact_stations_meet_floor_and_all_registered_stage_1_invariants_pass",
+    "value_free": true,
+    "maximum_result_bytes": 16777216,
+    "required_runs": [
+      "GSC_isolated",
+      "PASC_isolated",
+      "GSC_then_PASC",
+      "PASC_then_GSC"
+    ],
+    "required_exact_equalities": [
+      "schedule_and_decision_hash_for_combined_station_argument_orders",
+      "station_summary_replay_group_summary_and_scientific_output_hash_between_isolated_and_combined_runs"
+    ]
+  },
+  "stage_2": {
+    "reference_stack": "frozen_EXP_0002_ObsPy_1_5_0_NumPy_2_5_2_SciPy_1_18_0_evalresp_convention",
+    "minimum_exact_timestamp_matched_samples_per_station": 30000,
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio_minimum": 0.98,
+    "rms_ratio_maximum": 1.02,
+    "absolute_peak_ratio_minimum": 0.95,
+    "absolute_peak_ratio_maximum": 1.05,
+    "zero_lag_pearson_minimum": 0.995,
+    "best_normalized_cross_correlation_lag_range_samples": [
+      -2,
+      2
+    ],
+    "best_lag_required": 0,
+    "reference_rms_insufficient_evidence_at_or_below": 1e-20,
+    "production_candidate_changed_from_EXP_0005": false
+  },
+  "gate_a_review_classes": {
+    "quiet_and_noisy": "select_lowest_and_highest_robust_RMS_eligible_60_second_intervals_per_station_by_frozen_rule_and_report_catalog_context_separately",
+    "impulsive_and_emergent": "review_all_three_predeclared_event_windows_blind_to_candidate_name_and_require_both_classes_or_insufficient_evidence",
+    "broadband_and_strong_motion": "both_exact_station_classes_required",
+    "gap_overlap_or_metadata_transition": "retain_prior_EXP_0005_class_and_every_new_observed_boundary_with_first_recovery_interval",
+    "reference_labels": "catalog_context_only_no_phase_truth_or_picker_accuracy_claim"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}
