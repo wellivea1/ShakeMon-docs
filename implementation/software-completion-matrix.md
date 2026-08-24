@@ -1269,9 +1269,17 @@ changing a completion-row state or opening a scientific outcome**:
   value, plot, or partial output is opened. Public PR #96 recursively enforces
   bounded integer Unix-nanosecond production timestamps, advances the
   unreleased interfaces to version 5, and passes the same aggregate gates plus
-  168 Python tests. A new binding is frozen before a fifth attempt; criteria,
-  corpus, packages, processing, timestamp values, thresholds, review slices,
-  and claim limits remain unchanged.
+  168 Python tests. Its replacement binding merges before a fifth attempt. The
+  exporter writes a third sealed artifact, but the evaluator fails before an
+  aggregate result because boundary-intersecting records produced one frame
+  outside the detector-window scope frozen in Stage 1. No value, plot, or
+  partial output is opened. Public PR #97 filters serialization to complete
+  detector windows inside the registered interval, equality-checks per-group
+  frame counts against Stage 1, advances the unreleased interfaces to version
+  6, and passes the same aggregate gates plus 168 Python tests and a boundary-
+  overlap regression. A new binding is frozen before a sixth attempt; criteria,
+  corpus, packages, processing, timestamps, thresholds, review slices, and
+  claim limits remain unchanged.
 
 This is frozen development configuration plus class-6 transport, integrity,
 and structural-admission evidence, not a Gate A scientific pass, protected
@@ -1286,7 +1294,8 @@ and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,js
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-phase-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-hash-contract-attempt.{md,json}`
-and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`.
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-timestamp-contract-attempt.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.{md,json}`.
 
 ## Current conclusion
 
@@ -1322,15 +1331,18 @@ artifact, but the evaluator fails before an aggregate result on the cross-
 language hash shape. The version-4 hexadecimal correction is replacement-bound;
 its exporter emits another sealed artifact, but the evaluator fails before an
 aggregate on the timestamp shape. The version-5 Unix-nanosecond contract is
-synthetically validated and publicly merged, but its replacement internal
-binding must merge before a fifth attempt; Stage 2 remains unevaluated.
+replacement-bound before a third sealed export, but the evaluator rejects a
+boundary-overlap frame outside the frozen Stage-1 denominator. The version-6
+registered-interval-scope correction is synthetically validated and publicly
+merged, but its replacement internal binding must merge before a sixth attempt;
+Stage 2 remains unevaluated.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's replacement Unix-nanosecond binding;
-2. run the now-authorized version-5 exact-bound Stage-2 comparison in an
-   entirely new fifth private output parent and complete DSP Gate A honestly,
+1. merge EXP-0008's replacement registered-interval-scope binding;
+2. run the now-authorized version-6 exact-bound Stage-2 comparison in an
+   entirely new sixth private output parent and complete DSP Gate A honestly,
    including every physical review class;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and

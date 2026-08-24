@@ -32,6 +32,8 @@ Current records:
   contract. The publicly merged version-4 correction passes locally and
   is replacement-bound before another sealed export, but its evaluator fails on
   an integer-versus-text production timestamp contract. The publicly merged
-  version-5 correction passes locally and requires a new Unix-nanosecond binding
-  before a fifth attempt; Stage-2 numerical and physical-review outcomes remain
-  unobserved).
+  version-5 correction is replacement-bound before a third sealed export, but
+  its evaluator rejects a boundary-overlap frame absent from the frozen Stage-1
+  denominator. The publicly merged version-6 correction passes locally and
+  requires a new registered-interval-scope binding before a sixth attempt;
+  Stage-2 numerical and physical-review outcomes remain unobserved).
