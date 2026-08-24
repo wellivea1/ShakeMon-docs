@@ -1207,6 +1207,18 @@ changing a completion-row state or opening a scientific outcome**:
   Corrected implementation `5859aa7`, merged public main `39bda6e`, exact tree
   `95e67e117fc5508923867bc943dda80d5d0d7a33`, and additive binding SHA-256
   `ec27cc702540027c02a6f9bb394a16f880ef550b48eea209072354ed83746a52`
+  pass the complete local gate; and
+- the second bound four-command batch also failed closed with zero result files.
+  No partial result was opened and the evaluator did not run. Machine-report
+  SHA-256 `111d5600d0841e7fe1481159c1e83798087f76aab56c722c582e7cdc4156d568`
+  retains the typed mismatch: only interval-observed phase changed while every
+  static registration field remained stable. Public PR #91 separates those
+  concepts and equality-binds each observed phase. Implementation `454d454`,
+  merged public main `b66c4a9`, exact tree
+  `80bce08af9ece2656d0432c2034cad293b5bec39`, source SHA-256
+  `24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85`,
+  and additive binding SHA-256
+  `ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba`
   pass the complete local gate. Fresh valid Stage 1 and Stage 2 remain unrun and
   C1 unchanged.
 
@@ -1216,7 +1228,8 @@ comparison, detector selection, or scientific result. Full criteria/results are 
 `evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-successor.md` and
 its paired JSON registrations plus
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` and
-`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`.
+`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`.
 
 ## Current conclusion
 
@@ -1239,13 +1252,14 @@ alert policy, public distribution system, or protective automation.
 The bounded H1 map-legibility/control-density follow-up is complete. EXP-0007
 is complete with a negative exact-key availability result and no acquisition;
 EXP-0008 is receipt-bound after exact availability/acquisition. Its first bound
-Stage-1 batch is retained as invalid harness evidence with zero result files;
-the corrected runner is additively rebound before a fresh batch.
+Stage-1 batch and the post-PR-#90 second batch are retained as invalid harness
+evidence with zero result files; the PR-#91 phase-observation-corrected runner
+is additively rebound before a fresh batch.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. merge EXP-0008's additive corrected-runner binding;
+1. merge EXP-0008's additive phase-observation-corrected binding;
 2. run a fresh four-command Stage-1 batch without inspecting partial
    output and, only when authorized, the frozen Stage 2
    comparison and complete DSP Gate A honestly;

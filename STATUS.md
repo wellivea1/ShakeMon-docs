@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #90 has no independent reviewer approval at this cursor; merge
+series through #91 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -55,6 +55,8 @@ and `32724909588` also started zero steps in all 12 jobs.
 EXP-0008 runner PR run `32743782740` likewise started zero steps in all 12 jobs.
 Runner PR/main runs `32747315964` and `32747366746` after the multi-interval
 correction did the same.
+Phase-observation-correction PR/main runs `32750055826` and `32750107957` also
+started zero steps in all 12 jobs.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -63,13 +65,13 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0008 invalid first batch retained; corrected runner rebind frozen
-Engineering gate:      corrected multi-interval/full local gates pass; fresh Stage 1 unrun
+Bounded milestone:     EXP-0008 two invalid batches retained; phase-observation rebind frozen
+Engineering gate:      PR #91 complete local gates pass; fresh valid Stage 1 unrun
 Scientific gate C1:    insufficient evidence — fresh paired floor unobserved; Stage 2 prohibited
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
 
-Canonical evidence is the exact public tree merged through PR #90, ADR-0046,
+Canonical evidence is the exact public tree merged through PR #91, ADR-0046,
 `evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`,
 `evidence/reports/2026-08-24-gis2-site-console.{md,json}`,
 `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`, and
@@ -83,7 +85,8 @@ machine registrations and
 with its exact machine registrations, path-free run configuration, public
 runner/correction command bindings, and
 `evidence/reports/2026-08-24-exp0008-availability-acquisition.{md,json}` plus
-`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`.
+`evidence/reports/2026-08-24-exp0008-stage-1-invalid-multi-interval-attempts.{md,json}`
+and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempts.{md,json}`.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -387,6 +390,20 @@ pass the complete local gate. The additive corrected-runner binding SHA-256 is
 The configuration and every scientific criterion remain unchanged. Fresh valid
 Stage 1 remains unrun and uninspected.
 
+The next four exact commands all failed closed with zero result files. No
+partial result was opened and the evaluator did not run. Only the record-local
+`observed_phase_nanos` changed between intervals; all static registration fields
+remained stable. Public PR #91 separates those observations from static stream
+identity, exposes an exact per-interval phase map, and equality-binds it into the
+station-summary digest. Implementation `454d454`, merged main `b66c4a9`, tree
+`80bce08af9ece2656d0432c2034cad293b5bec39`, and source SHA-256
+`24655bea9b2c24978b0892fb5e74a8d2339f58d2c2c968d97386f710a0d24f85`
+pass the complete local gate and the one-nanosecond two-interval regression.
+The additive phase-observation binding SHA-256 is
+`ca42154a7d0ea9d30f1ec690e133589e36c42bdae71616c139b153bd52412bba`.
+The unchanged configuration and scientific criteria remain unopened; a fresh
+valid Stage-1 batch is still unrun.
+
 ### 3.5 Real detector selection remains prohibited
 
 Threshold provenance remains `Unselected`. Before per-stream C1:
@@ -453,8 +470,10 @@ A1 descriptor registry                         complete at 5f51e805
 → A14 registered event-rich runner             complete; synthetic/full local gate pass
 → A15 exact public code/command binding        merged before first invocation
 → A16 first four-command batch                 invalid harness; zero result files
-→ A17 verified-archive correction/rebind       frozen; merge before fresh batch
-→ A18 fresh four exact value-free runs         next; no partial-output inspection
+→ A17 verified-archive correction/rebind       merged before second invocation
+→ A18 second four-command batch                invalid harness; zero result files
+→ A19 phase-observation correction/rebind      frozen; merge before fresh batch
+→ A20 fresh four exact value-free runs         next; no partial-output inspection
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -734,14 +753,17 @@ frozen before Stage 1. Evidence is in
 The registered event-rich runner/evaluator is merged publicly through PR #89;
 the first bound four-command batch then failed closed with zero result files.
 PR #90 corrects the multi-interval verified-object boundary without changing
-the frozen configuration, and its exact tree passes the complete local gate.
-The invalid attempts remain retained, with no private path, provider body,
-sample, raw result, or scientific outcome in Git.
+the frozen configuration. The second bound batch also failed closed with zero
+result files because interval-observed phase was treated as static stream
+registration. PR #91 separates those concepts, equality-binds every observed
+phase, and passes the complete local gate. Both invalid batches remain retained,
+with no private path, provider body, sample, raw result, or scientific outcome
+in Git.
 
-Exact next bounded action: publish and merge the additive EXP-0008 corrected-
-runner binding. Then run a completely fresh four-command Stage-1 batch into a
-new result directory with atomic files outside every Git worktree, without
-inspecting partial output, and invoke the corrected bound evaluator only after
+Exact next bounded action: publish and merge the additive EXP-0008 phase-
+observation-corrected binding. Then run a completely fresh four-command Stage-1
+batch into a new result directory with atomic files outside every Git worktree,
+without inspecting partial output, and invoke the bound evaluator only after
 all four commands and file bounds succeed.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 remains prohibited unless both stations meet
