@@ -574,15 +574,35 @@ The exact Stage-2 reference convention is serialized before execution in
 The paired path-free execution binding freezes the Stage-1 authorization,
 public commit/tree and source blobs, Rust/Python lockfiles and runtimes, both
 commands, private no-clobber ordering, 256 MiB combined artifact cap, all three
-predeclared event reviews, and unchanged claim limits. It must merge before any
-private Stage-2 export is created. No Stage-2 value has been opened while this
-binding is prepared.
+predeclared event reviews, and unchanged claim limits. It merged internally as
+`8aa6a89` before the first private Stage-2 exporter invocation.
+
+That exact exporter invocation failed closed with `Stage-2 production stream
+design changed between frames`. It emitted no production export, left the new
+output parent empty, did not invoke the offline evaluator, and exposed no
+Stage-2 value or plot. A value-free diagnostic of the already-authorized
+combined Stage-1 result shows 2–3 unique observed phases across the five
+intervals for every stream. The exporter had incorrectly included this
+interval-specific execution timing in the stream-static correction/resampling
+design. The invalid attempt is retained in
+`2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`. It is a
+harness result, not a scientific pass or fail.
+
+Public PR #93 preserves one exact response-correction/resampling design per
+stream while binding output-grid phase and timing precision per stream within
+each interval. The offline reference uses each interval's exact basis for its
+causal UTC-grid decimation. Unreleased production/evaluation schemas and
+identities advance to version 2. Implementation `735f805`, merged public main
+`c9ce5e1`, exact tree `6580977b9e4ae2b3b9bc29d800fcd8c172b11f62`, the
+complete local 1,400-test gate, 22/22 release example tests, and 164 Python tests
+pass. Its two-interval fixture shifts all six streams by one nanosecond. The
+criteria and every scientific/claim boundary remain unchanged.
 
 ## Decision
 
-Retain the successful Stage-1 authorization and merge the frozen Stage-2
-execution binding before opening Stage-2 values. Then run the exact exporter and
-offline evaluator on the private corpus without changing packages, shifts, edge
-rule, thresholds, review slices, or claim limits. A Stage-2 numerical pass still
-cannot establish C1 unless every required physical review class is present and
-reported.
+Retain the successful Stage-1 authorization and invalid zero-artifact Stage-2
+attempt. Merge the replacement interval-phase binding before retrying in an
+entirely new output parent. Then run the exact version-2 exporter and offline
+evaluator without changing packages, shifts, edge rule, thresholds, review
+slices, or claim limits. A Stage-2 numerical pass still cannot establish C1
+unless every required physical review class is present and reported.

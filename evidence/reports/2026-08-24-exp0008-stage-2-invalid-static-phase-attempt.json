@@ -1,0 +1,101 @@
+{
+  "schema_version": "eew.exp0008.stage-2-invalid-static-phase-attempt/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0008",
+  "attempt": "stage_2_production_export_1",
+  "evidence_class": "registered_historical_scientific_replay_harness_failure_without_stage_two_artifact_or_latency_claim",
+  "binding": {
+    "public_commit": "3036e83476f01637dcdbc8ceea69052834de5088",
+    "public_tree": "297dfb4baa6f3815e46a0fb42e2424b861ead354",
+    "internal_execution_binding_merge": "8aa6a894e1450020fa91024ec2a6bf89b175d32d",
+    "execution_binding_sha256": "68772fa5755bcc17b2b4deeef66be5da02c4a173077d7675fd5b2eff26381e14",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "preflight": {
+    "new_no_clobber_output_parent": true,
+    "output_parent_verified_empty_in_separate_invocation": true,
+    "private_inputs_and_output_outside_every_git_worktree": true,
+    "bound_input_hashes_verified": 4,
+    "receipt_objects_present": 33,
+    "receipt_objects_with_wrong_size": 0
+  },
+  "execution": {
+    "command_identity": "bound_event-rich-stage-2-export_command",
+    "exit_code": 1,
+    "shell_wall_seconds_rounded": 42.6,
+    "typed_error": "Stage-2 production stream design changed between frames",
+    "production_export_created": false,
+    "output_parent_entries_after_failure": 0,
+    "offline_evaluator_invoked": false,
+    "aggregate_result_created": false,
+    "diagnostic_directory_created": false,
+    "stage_two_values_or_plots_opened": false,
+    "partial_output_inspected": false
+  },
+  "value_free_diagnostic": {
+    "source": "already-authorized GSC_then_PASC Stage-1 result",
+    "source_sha256": "f2ed9de723084ffe7fbfe2650655e980ecf3bcfc3938a3cc0b4298cbc3eb0e1c",
+    "intervals": 5,
+    "unique_observed_phase_count_by_stream": {
+      "CI.GSC.--.HNE": 3,
+      "CI.GSC.--.HNN": 3,
+      "CI.GSC.--.HNZ": 3,
+      "CI.PASC.00.HHE": 2,
+      "CI.PASC.00.HHN": 3,
+      "CI.PASC.00.HHZ": 2
+    },
+    "exact_observed_phase_values_recorded": false,
+    "sample_or_waveform_values_inspected": false
+  },
+  "cause": {
+    "category": "stage_two_exporter_harness_static_versus_interval_timing_basis",
+    "description": "the exporter equality-compared output-grid phase and timing precision inside a stream-static correction/resampling design even though the registered Stage-1 lineage proves observed phase is interval-specific",
+    "scientific_design_changed": false,
+    "corpus_or_criteria_contradiction": false,
+    "threshold_or_exclusion_change_required": false
+  },
+  "correction": {
+    "public_pull_request": 93,
+    "implementation_commit": "735f8058c2f4ad30fb672b60f73a437108f46aab",
+    "merged_main_commit": "c9ce5e1d6d69436468f20976579728e12bd01355",
+    "tree": "6580977b9e4ae2b3b9bc29d800fcd8c172b11f62",
+    "production_schema": "eew.gate-a-event-rich-stage-2-production/2",
+    "production_exporter_identity": "eew-core/event-rich-gate-a-stage-2-production-export/2",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-2-evaluation/2",
+    "evaluator_identity": "eew-reference/exp0008-gate-a-stage-2/2",
+    "boundary": "one response-correction/resampling design remains equality-bound per stream; output-grid phase and timing precision are equality-bound per stream within each interval and may differ between intervals",
+    "two_interval_one_nanosecond_phase_regression": true,
+    "local_cargo_xtask_ci": "pass_1400_tests_28107_deterministic_fuzz_cases",
+    "release_example_tests": "pass_22_of_22",
+    "python_reference_tests": "pass_164_of_164",
+    "github_actions_run": 32768176467,
+    "github_jobs_with_executed_steps": 0,
+    "github_disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase"
+  },
+  "verdict": {
+    "attempt": "invalid_harness_no_artifact",
+    "stage_one": "unchanged_pass",
+    "stage_two": "not_run_to_evaluable_completion",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "fresh_execution_requires_new_merged_binding": true
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_stage_one_or_stage_two_results_recorded": false,
+    "private_plots_recorded": false
+  }
+}

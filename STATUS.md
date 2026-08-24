@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         3036e83476f01637dcdbc8ceea69052834de5088
-Public milestone:    52a9668593bf53f4ebfc8141afefc07dbf00fc41 (PR #92)
-Predecessor Stage 1: b66c4a92fb86e500f6d31218352b59e783376893 (PR #91)
+Public main:         c9ce5e1d6d69436468f20976579728e12bd01355
+Public milestone:    735f8058c2f4ad30fb672b60f73a437108f46aab (PR #93)
+Predecessor Stage 2: 3036e83476f01637dcdbc8ceea69052834de5088 (PR #92)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `297dfb4baa6f3815e46a0fb42e2424b861ead354` completed one
+The exact final public tree `6580977b9e4ae2b3b9bc29d800fcd8c172b11f62` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -57,8 +57,8 @@ Runner PR/main runs `32747315964` and `32747366746` after the multi-interval
 correction did the same.
 Phase-observation-correction PR/main runs `32750055826` and `32750107957` also
 started zero steps in all 12 jobs.
-Stage-2 implementation PR run `32763824756` likewise started zero steps in all
-12 jobs.
+Stage-2 implementation and interval-phase-correction PR runs `32763824756` and
+`32768176467` likewise started zero steps in all 12 jobs.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -67,8 +67,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     Stage-2 implementation merged; criteria/execution binding frozen
-Engineering gate:      Stage 1 and synthetic Stage-2 implementation gates pass
+Bounded milestone:     failed Stage-2 export retained; v2 correction/rebind ready
+Engineering gate:      Stage 1 and corrected synthetic Stage-2 harness gates pass
 Scientific gate C1:    insufficient evidence — Stage 2 and physical review remain unrun
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -92,7 +92,10 @@ and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-phase-stability-attempt
 and `evidence/reports/2026-08-24-exp0008-stage-1-invalid-output-parent-attempts.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-event-rich-stage-1-authorization.{md,json}`,
 plus the frozen Stage-2 criteria and pre-execution binding in
-`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-{criteria,execution-binding}.json`.
+`evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-{criteria,execution-binding}.json`,
+the invalid static-phase attempt in
+`evidence/reports/2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.{md,json}`,
+and its replacement interval-phase binding.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -802,18 +805,21 @@ scientific outcome in Git.
 The persistent-directory successor passes all four runs and the evaluator.
 GSC retains 75,950 candidate-valid samples, PASC retains 39,650, both exact
 stations meet the frozen floor, and every registered Stage-1 equality passes.
-Public PR #92 implements and synthetically validates the frozen production
-exporter and offline ObsPy/SciPy evaluator at merged commit `3036e83`, tree
-`297dfb4`, with 1,400 Rust tests and 164 Python tests passing locally. The exact
-criteria and path-free command/package/source binding are frozen; Stage 2 has
-not run and no response/reference value or physical-review outcome has been
-opened.
+The first bound Stage-2 exporter invocation failed closed because it compared
+interval-specific output-grid phase as part of a stream-static design. It
+emitted no production artifact, left its new output parent empty, never invoked
+the offline evaluator, and exposed no Stage-2 value or plot. Public PR #93 keeps
+the scientific correction/resampling design stream-static while binding timing
+per stream and interval. Corrected merged commit `c9ce5e1`, tree `6580977`, the
+1,400-test aggregate gate, 22/22 release example tests, and 164 Python tests pass
+locally. Criteria, corpus, thresholds, shifts, review slices, and claim limits
+are unchanged.
 
-Exact next bounded action: publish and merge the frozen Stage-2 execution
-binding before producing any private Stage-2 export. Then run the exact exporter
-and offline evaluator once under the unchanged reference convention, inspect
-only atomically complete aggregate/plot artifacts, and report numerical metrics
-and every required physical review class honestly.
+Exact next bounded action: publish and merge the replacement interval-phase
+execution binding, create an entirely new private no-clobber output parent, and
+retry the exact version-2 exporter/evaluator once. Inspect only atomically
+complete aggregate/plot artifacts and report numerical metrics and every
+required physical review class honestly.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
 unchanged frozen comparison. Any future detailed-context

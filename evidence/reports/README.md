@@ -384,7 +384,21 @@ Current EXP-0008 availability/acquisition evidence:
   the exact post-registration 13-request TLS listing, 33-object acquisition,
   offline receipt-bound rehash, waveform/metadata/catalog structural admission,
   and additive object/configuration binding. All exact objects resolve and all
-  597,130 waveform records admit, but those are structural facts only. The
-  registered event-rich runner and exact command binding remain absent; Stage
-  1, Stage 2, candidate-valid exposure, morphology, numerical comparison, and
-  C1 remain unrun, unobserved, or unchanged.
+  597,130 waveform records admit, but those are structural facts only. At that
+  acquisition milestone, the registered event-rich runner and exact command
+  binding were absent and Stage 1/Stage 2/C1 remained unrun or unchanged;
+  subsequent execution evidence is listed below.
+
+Current EXP-0008 Stage-1/Stage-2 execution evidence:
+
+- [`2026-08-24-exp0008-event-rich-stage-1-authorization.md`](2026-08-24-exp0008-event-rich-stage-1-authorization.md)
+  and
+  [`2026-08-24-exp0008-event-rich-stage-1-authorization.json`](2026-08-24-exp0008-event-rich-stage-1-authorization.json),
+  the successful four-run value-free Stage-1 evaluator result that authorizes
+  Stage 2 without establishing C1; and
+- [`2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.md`](2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.md)
+  and
+  [`2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.json`](2026-08-24-exp0008-stage-2-invalid-static-phase-attempt.json),
+  the first bound Stage-2 exporter refusal. It emitted zero artifacts and
+  exposed no Stage-2 values; the corrected version-2 interval timing basis must
+  be rebound before a fresh retry.
