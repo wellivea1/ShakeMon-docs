@@ -54,18 +54,18 @@ everywhere.
 ┌──────────────────────────────────────────────────────────────────┐
 │ disclaimer strip (22 px, always visible, non-interactive)        │
 ├──────────────────────────────────────────────────────────────────┤
-│ app bar (36 px): identity · clock · status chips · Keys          │
+│ app bar (40 px): identity · clock · bounded metrics · Keys       │
 ├────┬───────────┬──────────────────────────┬──────────────────────┤
 │ nav│ status    │                          │ Layers │ Legend      │
 │rail│ rail      │       body view          │ (tab pane, 320 px    │
 │(62 │ (264 px,  │  (fills remainder,       │  default, draggable) │
 │ px)│  min 220) │   min 640×480)           ├──────────────────────┤
 │    │           │                          │ inspector            │
-│Map │           │  Map: identity chip,     │ (336 px, min 280)    │
+│Map │           │  Map: product/scale key, │ (336 px, min 280)    │
 │Prod│           │  graticule labels,       │                      │
 │Stns│           │  scale bar, watermark    │ target · arrivals ·  │
 │Line│           │                          │ products · station · │
-│    │           │                          │ provenance           │
+│    │           │                          │ provenance · collapse│
 ├────┴───────────┴──────────────────────────┴──────────────────────┤
 │ timeline / transport bar (96 px)                                 │
 └──────────────────────────────────────────────────────────────────┘
@@ -86,8 +86,12 @@ bundled products; none is a placeholder.
 **The right column is split, and the divider is draggable.** Layer control and
 legend share a tab pane on top; the inspector holds the remainder and stays
 visible while the reader changes layers — behind a tab, hovering the map would
-show nothing. Neither list fits one fixed height (the layer control is nine
+show nothing. Neither list fits one fixed height (the layer control is ten
 rows, the full legend is longer), so the reader sizes the split.
+
+The complete Layers/Legend/Inspector column is also explicitly collapsible.
+Collapse returns its width to the map and leaves a 36 px named restore rail;
+restoring recreates the same split and does not alter camera or product state.
 
 Decision banners (§8.4) insert between app bar and the body region when
 active; they push content down once and reserve one row — they do not overlay
@@ -230,19 +234,13 @@ Each hue has exactly one meaning on the map:
 | Violet | `#B287FF` | S phase | ✔ |
 | Red | `#F0454F` | rupture (fault patches) | ✔ |
 | White | `#FFFFFF` | hypocenter marker; pin brackets | ✔ |
-| Inferno ramp | §5.4 | field magnitude only | ✔ |
+| Cool-to-hot ramp | §5.4 | field magnitude only | ✔ |
 
 **The ramp is in the budget.** The budget originally listed only the four mark
 hues, and the ramp was treated as a separate plane. It is not: it covers most
 of the map, and a mark the same color as the surface beneath it identifies
-nothing. Measured against the ramp:
-
-| Hue | Closest ramp ΔE | At t |
-| --- | --- | --- |
-| Cyan (P) | 77.1 | 0.05 |
-| Violet (S) | 46.9 | — |
-| Red (rupture) | 13.0 | 0.60 |
-| White (marker) | 63.2 | 0.90 |
+nothing. Tests sample the complete current ramp and every stepped MMI class
+against all four mark hues; a palette edit cannot rely on anchor-only review.
 
 Two floors, because two classes of mark are at stake:
 
@@ -258,18 +256,18 @@ Enforced by `tokens::tests::budgeted_hues_clear_the_field_ramp` and
 `…_clear_the_intensity_classes`.
 
 **S was amber, and that was a defect.** `#FFB454` measured **3.05 ΔE** from
-the ramp at t = 0.88 — below any noticeable difference. An S front crossing a
-strongly shaken region kept its dash but ceased to be identifiable as a color,
-and the casing was the only thing keeping it visible at all. Violet replaces
-it. The choice is structural rather than a fresh coincidence: the ramp is a
-*warm* monotonic-L* family by construction (§5.4), so a cool hue cannot
-collide with it at any future anchor adjustment. Violet also sits on the
-blue-violet axis, which protanopia and deuteranopia preserve.
+the former ramp at t = 0.88 — below any noticeable difference. An S front
+crossing a strongly shaken region kept its dash but ceased to be identifiable
+as a color, and the casing was the only thing keeping it visible at all. Violet
+replaces it. The current cool-to-hot ramp and every intensity class are checked
+against violet at sampled points, so future anchor edits cannot silently
+recreate the collision. Violet also sits on the blue-violet axis, which
+protanopia and deuteranopia preserve.
 
-Red for rupture remains at 13.0 ΔE, inside the area floor and outside the
-stroke floor. This is a deliberate, stated position: a rupture patch's fill
-can approach the field color beneath it, and its legibility rests on its
-casing and on being small squares on a fault trace rather than on hue.
+Red for rupture is held to the cased-area floor rather than the stroked-mark
+floor. This is a deliberate, stated position: a rupture patch's fill can
+approach the field color beneath it, and its legibility rests on its casing and
+on being small squares on a fault trace rather than on hue.
 
 The chrome `warn` amber and the map hues are different tokens on different
 planes; the rule that keeps them unambiguous is planar: semantic colors never
@@ -294,16 +292,23 @@ that assert the block order and by raster measurements of run length.
 
 Perceptually ordered, monotonic in L*, dark-native (low end sits just above
 `canvas`, high end is the brightest thing on the map — on a dark instrument,
-**brightness is intensity**). Linear interpolation in sRGB between anchors:
+**brightness is intensity**). The cool-to-hot progression preserves useful
+separation in the upper 1.5 decades occupied by the frozen reference replay;
+the former six-anchor inferno family compressed that range into a nearly
+uniform red-orange wall. Linear interpolation in sRGB between anchors:
 
-| t | Hex | ~L* |
-| --- | --- | --- |
-| 0.00 | `#150F27` | 7 |
-| 0.20 | `#48196B` | 22 |
-| 0.40 | `#94235E` | 38 |
-| 0.60 | `#D24A43` | 53 |
-| 0.80 | `#F5904B` | 69 |
-| 1.00 | `#F8DE5C` | 88 |
+| t | Hex |
+| --- | --- |
+| 0.00 | `#071B38` |
+| 0.20 | `#0E3F6E` |
+| 0.40 | `#126A84` |
+| 0.58 | `#19836F` |
+| 0.70 | `#3F9760` |
+| 0.78 | `#8AA34F` |
+| 0.84 | `#C9A441` |
+| 0.90 | `#EF9C3D` |
+| 0.96 | `#FFA59A` |
+| 1.00 | `#FFE9B0` |
 
 Monotonic-L* is an enforced property: a unit test asserts strictly increasing
 L* across 32 samples with tolerance −0.5 (§14).
@@ -324,16 +329,16 @@ the legend (`▲ 3 cells above scale`).
 ### 5.5 MMI (discrete, ordinal)
 
 MMI is ordinal, so it renders **stepped**, never smoothly interpolated. Ten
-classes sampled from the same inferno family so physical and intensity
+classes sampled from the same cool-to-hot family so physical and intensity
 surfaces feel like one instrument:
 
 | MMI | Console hex | | MMI | Console hex |
 | --- | --- | --- | --- | --- |
-| I | `#150F27` | | VI | `#B93452` |
-| II | `#2A1348` | | VII | `#D24A43` |
-| III | `#48196B` | | VIII | `#E76D43` |
-| IV | `#6C1D6C` | | IX | `#F5904B` |
-| V | `#94235E` | | X+ | `#F8DE5C` |
+| I | `#071B38` | | VI | `#8AA34F` |
+| II | `#0E3F6E` | | VII | `#C9A441` |
+| III | `#126A84` | | VIII | `#EF9C3D` |
+| IV | `#19836F` | | IX | `#FFA59A` |
+| V | `#3F9760` | | X+ | `#FFE9B0` |
 
 Reports on white paper instead use the ShakeMap-conventional palette (§12)
 for community familiarity; the two are never mixed on one surface.
@@ -343,8 +348,8 @@ for community familiarity; the two are never mixed on one surface.
 | State | Encoding |
 | --- | --- |
 | Missing / unsupported cell | **unpainted** (`canvas` shows) + 1 px dotted `border-strong` cell outline |
-| Extrapolated | painted + hatch H1: 45° lines, 1 px, **10 px** pitch, `canvas` @ **30%** |
-| Stale (age > threshold) | chroma **−55%** + hatch H2: 135° lines, 1 px, **9 px** pitch, `canvas` @ **32%** |
+| Extrapolated | painted + hatch H1: 45° lines, 1 px, **14 px** pitch, `canvas` @ **18%** |
+| Stale (age > threshold) | chroma **−55%** + hatch H2: 135° lines, 1 px, **13 px** pitch, `canvas` @ **20%** |
 | Aging (mid threshold) | chroma **−30%**, no hatch |
 | Zero support (layer on) | 45% `canvas` veil |
 | Above/below scale | clamped + legend flag |
@@ -359,13 +364,32 @@ cell that was both extrapolated and stale carried two crossing families roughly
 four pixels apart, which filled the cell, destroyed the field colour underneath,
 and read as noise rather than as a qualified measurement. The pitches are now
 wider, unequal so the two families beat rather than aligning into a denser
-grid, and the opacities and chroma reduction are lower. Hatching must say "this
-cell is qualified", not obliterate the value it qualifies. Any future change to
-these numbers is reviewed on a rendered frame, not in this table alone.
+grid, and the opacities and chroma reduction are lower. A later reference-design
+review widened them again from 10/9 px and reduced them from 30/32% so broad
+qualified regions no longer read as a screen-door texture. Hatching must say
+"this cell is qualified", not obliterate the value it qualifies. Any future
+change to these numbers is reviewed on a rendered frame, not in this table
+alone.
 
-Cell rendering is exact by default: the grid is the product; nearest-neighbor
-texture sampling, no smoothing. A "smooth display" toggle exists, is off by
-default, and is labeled *cosmetic* — planning/12 §9.3.
+Cell rendering is exact: the grid is the product; nearest-neighbor ownership,
+no smoothing. A future "smooth display" toggle is deferred; if implemented it
+must default off and be labeled *cosmetic* — planning/12 §9.3.
+
+**Rendering model and topology.** A published `GroundMotionGrid` cell is
+projected into an ordered live `eew-viz` scene as a filled rectangle plus any
+qualification overlays. The native egui/wgpu painter tessellates those typed
+commands every frame; no baked map bitmap or SVG is the production authority.
+The separate P6 rasterizer exists for deterministic goldens and comparisons.
+Adjacent cells share an exact half-open edge so translucent neighbours have one
+owner and cannot manufacture dark seams.
+
+Rectangles are not a stylistic choice: they preserve the regular grid topology
+the product publishes. A hexagonal display is valid only for a separately
+versioned product whose contract declares stable hex identities, boundaries,
+adjacency, aggregation/resampling method, CRS, resolution, and provenance. The
+renderer may then emit live polygon commands through the same scene pipeline.
+It must not cosmetically turn a rectangular scientific grid into hexagons or
+outline every cell in a way that implies unsupported spatial resolution.
 
 ## 6. Map rendering specification
 
@@ -445,10 +469,15 @@ graticule labels — is placed against the *fitted content*, not the viewport
 edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
 `contours::tests::a_circular_wavefront_renders_circular`.
 
-- **Product identity chip** (top-right, persistent): kind + measure +
+- **Product identity and scale key** (top-right, persistent): kind + measure +
   qualification, e.g. `OBSERVATION-UPDATED · PGA · DEV-UNQUALIFIED`. The
-  dominant surface is never ambiguous. A fixed width at the top right is kept
-  clear of graticule labels, which are skipped rather than drawn behind it.
+  dominant surface is never ambiguous. The compact key carries the generated
+  fixed-domain ramp and endpoints in the same backed card. A fixed width at the
+  top right is kept clear of graticule labels, which are skipped rather than
+  drawn behind it.
+- **Map controls** (top-left, persistent): north-up mark, zoom in/out, current
+  zoom-from-fit, and fit/follow-all. They dispatch the same declared actions as
+  the keyboard and own no camera or scientific state.
 - **Layer control** (inspector column, `Layers` tab — *not* a toolbar inside
   the map): one row per layer, each carrying the layer's **evidential basis**
   as a subtitle — `Model estimated`, `Measured at stations`,
@@ -477,9 +506,9 @@ edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
   most likely to misread as a measurement of zero.
 - **Scale bar** bottom-right of the content, drawn cased in the scene with its
   length label added by the windowing layer; length chosen from a round set
-  (1, 2, 5 × 10ⁿ km). Graticule `hairline` at 0.5°, drawn **over** the field
-  rather than under it — under an opaque field it was invisible, which is a
-  reference frame that references nothing.
+  (1, 2, 5 × 10ⁿ km). Graticule `hairline` at 0.5° is drawn below the field.
+  The field is 80% opaque, so the reference frame remains visible without
+  cutting a synthetic dark lattice through the dominant surface.
 - Corner watermark `EXPERIMENTAL` 10 px, on a translucent `canvas` backing.
   Bare `text-tertiary` over a hot field falls under every contrast floor in
   §5.1, and a claim boundary that cannot be read is not a claim boundary.
@@ -503,12 +532,14 @@ edge. Guarded by `map::tests::the_projection_uses_one_scale_on_both_axes` and
 
 ### 8.1 Status rail (left)
 
-Top-to-bottom: **Pipeline** (one row per stage — Acquisition, Admission,
-Continuity, DSP, Detection, Association, Products — light + name + last-event
-age; unimplemented stages honestly show `not implemented`, `text-tertiary`,
-no light) · **Events** (id, magnitude with state, lifecycle badge, age;
-selected row `selection-bg`) · **Products** (kind chip, revision, age) ·
-**Scenario** (replay mode: name, canonical hash 8-hex, fault-ledger count).
+Top-to-bottom grouped cards: **Run State** (mode, replay state, clock) ·
+**Input** (session/source and observation health) · **Science Pipeline**
+(Acquisition, Admission, Continuity, DSP, Detection, Association, Products;
+unimplemented stages honestly say `not implemented`) · **Event Hypotheses**
+(empty until association exists) · **Geographic Products** (published/missing
+spatial families) · **Dominant Surface** (kind, measure, qualification). The
+cards keep unlike claims separate and use fixed numeric columns so changing
+values do not reflow the rail.
 
 ### 8.2 Inspector (right)
 
@@ -543,10 +574,12 @@ Hover shows the same panel transiently with a `text-tertiary` header
 
 ### 8.3 App bar
 
-Event identity (or scenario name) left; center: dual clock (replay + UTC);
-right: global status chips (pipeline summary, decision count, `REPLAY` badge
-in info colors — a live-mode badge would be `fail`-colored and cannot exist
-until live mode exists).
+Forty logical pixels, with event identity (or scenario name) left; center: dual
+clock (replay + UTC); right: bounded caption-over-value metrics and global
+status chips (`REPLAY` in info colors — a live-mode badge would be
+`fail`-colored and cannot exist until live mode exists). Two-line stacks and
+fixed metric columns preserve legibility while returning vertical space to the
+map.
 
 ### 8.4 Decision banners
 
@@ -618,6 +651,9 @@ Bound today:
 | ← / → | step ±0.1 s |
 | Shift+← / → | step ±1 s |
 | Home / End | start / end of replay |
+| Ctrl+↑ / ↓ / ← / → | pan map north / south / west / east |
+| + / − | zoom map in / out around its center |
+| F | fit and follow all current map products |
 | P / S / R / U / O | toggle P front / S front / rupture / uncertainty / observations |
 | M | switch measure (PGA ⇄ PGV) |
 | L | switch Layers ⇄ Legend tab |
@@ -626,10 +662,8 @@ Bound today:
 | F1 | shortcut overlay |
 
 Deferred until the feature exists, and therefore not shown in the overlay:
-`Ctrl+←/→` (timeline marks — the timeline has no marks yet), `1–6` (speed
-presets — playback has one speed), `G` (cycle dominant kind — one kind is
-produced), `F` (fit — the projection always fits), `Ctrl+E` / `Ctrl+D`
-(exports — §12 is not built).
+`1–6` (speed presets — playback has one speed), `G` (cycle dominant kind — one
+kind is produced), `Ctrl+E` / `Ctrl+D` (exports — §12 is not built).
 
 Layer shortcuts are declared on the layer *and* in the keymap, because the
 layer owns its key and the keymap owns the dispatch. They are checked against
@@ -701,7 +735,8 @@ widget and lose its node.
 | Frame time | ≤ 8 ms at 1280×800 on integrated GPU |
 | Input → photon | < 50 ms |
 | Paused repaint | on input only (reactive; no idle burn) |
-| Field texture upload | on revision change only |
+| Field paint authority | live typed scene commands; no baked texture upload |
+| Context projection cache | one entry, replaced on package/camera/frame/avoidance/limit change |
 | New revision → on-screen | ≤ 250 ms |
 | Cold start → first frame (bundled scenario) | < 1.5 s |
 | RSS with bundled scenario | < 400 MB |
@@ -759,11 +794,12 @@ All of these are gates, not intentions:
    crossings joined cell centres instead of being interpolated along the edge
    between them. Headless tests remain necessary and are listed below, but they
    are not sufficient.
-1. **Golden frames.** `eew-viz` renders the frozen vector offscreen
+1. **Golden frames.** `eew-viz` renders the frozen scene offscreen
    (1280×800) at T ∈ {1.0, 3.0, 5.0, 7.5, 20.0} across four layer
    configurations, plus one desaturated variant. Committed references;
    comparison tolerance mean ΔE ≤ 1.0, max per-channel Δ ≤ 3. Reference
-   hashes recorded beside the fixture manifest.
+   hashes recorded beside the fixture manifest, and every committed binary PPM
+   is recomputed and checked against that manifest before acceptance.
 2. **Ramp law tests.** Monotonic L* for the continuous ramp; stepped MMI
    classes distinct by ΔE ≥ 8 between neighbors.
 3. **Contrast tests.** WCAG ratios computed from §5.1 tokens; the build fails
@@ -775,7 +811,7 @@ All of these are gates, not intentions:
 
 ### 14.1 What running it on a display has found
 
-Five passes so far. Each found defects that the unit suite had passed, which is
+Six passes so far. Each found defects that the unit suite had passed, which is
 why step 0 exists.
 
 **First pass** (704 tests green): no wgpu backend declared, so the console did
@@ -835,10 +871,26 @@ but the bundled regional replay retained zero place labels; real-window label-
 glyph acceptance therefore remains explicitly open rather than inferred from
 the deterministic layout hash.
 
-Every fixed defect from all five passes is now covered by a regression test that
-fails against it. The fifth pass also has exact on/off geometry and label-layout
-hashes plus AccessKit/physical evidence; the still-unobserved label glyph state
-is the next acceptance item. Where an earlier test existed and passed anyway,
+**Sixth pass**, after GIS-1 camera interaction and the reference-design polish
+review, used the real Windows console at approximately 1442×924 plus the exact
+western-North-America context-glyph harness. It exercised camera pan/zoom
+paths, visible zoom controls, fit/follow restoration, and complete right-
+column collapse/restore. Vancouver, San Francisco, Los Angeles, Denver, and
+Monterrey were visibly rendered from the exact admitted package. The first
+polish frame exposed a compressed upper-domain gradient, over-dense hatch
+texture, false dark seams between translucent cells, a tall app bar, a clipped
+scale, and excessive panel chrome. The final frame uses the current palette,
+14/13 px low-opacity hatches, shared half-open cell edges, a 40 px app bar,
+functional map furniture, a compact backed product/scale key, grouped status
+cards, and the 36 px restore rail. Context-off still leaves science legible.
+Waveform detection, pick, withdrawal, and uncertainty glyphs were also
+reviewed through the deterministic marker-output path.
+
+Every fixed defect from all six passes is now covered by a regression test that
+fails against it. The fifth and sixth passes also have exact on/off geometry and
+label-layout hashes plus AccessKit/physical evidence; the label-glyph gap left
+by the fifth pass is closed by the sixth pass. Where an earlier test existed
+and passed anyway,
 it was rewritten rather than left: the
 grayscale-distinctness test compared total painted pixels, which stayed valid
 while the front was visibly broken because casing pixels count as painted, and

@@ -50,8 +50,9 @@ It is still not a complete GIS subsystem:
 - one exact Natural Earth source/style/package profile is pinned, admitted,
   decoded by a cancellable client worker, and rendered below science through a
   pure bounded renderer and one-entry cache with attribution, context-off
-  fallback, and deterministic labels; keyboard/pointer pan/zoom/fit wiring and
-  full physical label acceptance remain;
+  fallback, and deterministic labels; bounded keyboard/pointer pan/zoom/fit,
+  follow suspension/restoration, visible controls, cache invalidation, and
+  physical label-glyph acceptance are complete;
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - no monitored-site or location privacy contract;
@@ -327,6 +328,49 @@ boundary, scientific, latency, warning-time, supported-platform, independent-
 review, or operational evidence. Full evidence and limitations are in
 `evidence/reports/2026-08-22-offline-context-renderer.{md,json}`.
 
+### 2.8 GIS-1 interaction and console-integration evidence
+
+Public implementation heads `1950d24`, `75ba66a`, `84282bd`, `d339ea6`, and
+`01b39d9`, integrated and merged through PR #78 as public main `980f430`, close
+the remaining GIS-1 interaction/acceptance slice and its bounded UI integration:
+
+- the declared keymap, pointer drag/wheel/double-click path, and visible
+  north/zoom/fit controls dispatch the same bounded presentation-only camera
+  commands; manual pan/zoom suspends follow and fit restores all-products
+  follow without writing a product, backend command, or journal entry;
+- camera changes deterministically replace the one-entry projected context
+  cache; exact tests cover interaction ordering, bounds, viewport exclusion,
+  resize, and science-state invariance;
+- the exact admitted package is physically exercised in a dedicated western-
+  North-America glyph harness, where Vancouver, San Francisco, Los Angeles,
+  Denver, and Monterrey render with the bundled face;
+- the field remains a live ordered scene of native regular-grid rectangles,
+  qualification primitives, contours, marks, and chrome. It is not a baked
+  image and is not cosmetically converted to another spatial topology;
+- the reference-design pass reduces chrome, adds a 40 px application bar and a
+  complete collapsible/restorable right column, keeps product identity and the
+  fixed-domain ramp together, restores visible map furniture, increases
+  upper-domain field separation, reduces hatch density, and removes
+  manufactured translucent-cell seams;
+- nine binary PPM scientific goldens are exact-SHA-256 checked, the context-on
+  geometry reference is refreshed while its label-layout hash remains exact,
+  and the waveform marker review output remains deterministic;
+- one uninterrupted local `cargo xtask ci` passes 1,358/1,358 tests, strict
+  Clippy, doctests, Rustdoc, both dependency-policy graphs, the 22-case
+  EarthScope libmseed verifier, 28,107 deterministic fuzz-smoke cases, and all
+  repository lints on Windows/Rust 1.97.0;
+- hosted run `32687124980` started zero steps in all 12 configured jobs because
+  GitHub reported failed recent payments or an Actions spending limit. It is no
+  code-test, sanitizer, coverage, hosted-platform, or independent evidence.
+
+This is class-6 component/conformance evidence plus class-7 physical visual and
+accessibility inspection on one maintainer machine. It closes the bounded GIS-1
+interaction/acceptance package, not the complete GIS subsystem. General CRS and
+spatial indexing, monitored sites/privacy, detailed local context, supported-
+platform review, independent assistive-technology review, cartographic
+accuracy, and every scientific/operational claim remain open. Full evidence is
+in `evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.{md,json}`.
+
 ## 3. Required separation
 
 ### Scientific plane
@@ -433,6 +477,12 @@ scientific map and graticule available with a typed context-unavailable state.
 
 Initial scientific grids remain bounded regular EPSG:4326 products. GIS work
 must not rewrite or resample them merely to fit a basemap.
+
+The production renderer draws their declared cells live through typed scene
+primitives and preserves their native topology. A hex display requires a
+separately versioned product contract with stable hex identity, polygon,
+adjacency, resolution, CRS, aggregation/resampling method, and provenance; a
+rectangular grid must not be cosmetically repainted as hexagons.
 
 Any later CRS declares identifier, axis order, datum/reference frame, bounds,
 antimeridian behavior, and transformation identity/accuracy.
@@ -724,9 +774,11 @@ cancellation, or unavailable state.
 - complete at `fba6036`: retain the byte-exact no-basemap fallback and add exact
   context-on/off geometry plus label-layout references and one-machine physical
   integration/performance review;
-- expose bounded pointer/keyboard pan, zoom, fit, and follow suspension through
-  the retained camera; prove deterministic cache invalidation and physically
-  review visible label glyphs.
+- complete at `01b39d9` (integrated PR #78, main `980f430`): expose bounded
+  pointer/keyboard pan, zoom, fit, and follow suspension/restoration through the
+  retained camera; prove deterministic cache invalidation and science
+  invariance; physically review exact admitted-package label glyphs; and finish
+  the bounded console-legibility integration without changing product topology.
 
 ### GIS-2 — monitored-site/privacy path
 
@@ -832,10 +884,12 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-Continue GIS-1 interaction and acceptance by exposing bounded pointer and
-keyboard pan/zoom/fit/follow suspension through the retained client camera.
-Prove deterministic cache invalidation, unchanged science, context-off/grayscale
-comprehension, and actual place-label glyph behavior in a physical window. Do
-not add a new CRS, network source, tile cache, geocoder, monitored site, or
-scientific authority in this interaction slice. In parallel, monitored-site
-and site-impact contracts may proceed without inventing missing products.
+GIS-1 interaction and acceptance are complete at public `01b39d9`, merged as
+main `980f430`. The next bounded package is GIS-2: define the monitored-site and
+location-privacy contracts, then implement a bounded backend site registry and
+language-neutral commands. Preserve the distinction between transient map
+inspection and explicit save; include persistence, edit/delete, reconnect,
+uncertainty/source, and diagnostic-redaction tests. Publish explicit
+unavailable site-impact state without inventing source, arrival, shaking, or
+decision science that does not yet exist. Do not add a new CRS, network source,
+tile cache, geocoder, or OS-location permission in that package.
