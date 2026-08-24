@@ -63,11 +63,12 @@ The merged scientific tree also contains:
   allowlisted local source/style/package profile; a cancellable client loader,
   bounded decoder/renderer, one-entry projected cache, persistent attribution,
   deterministic labels, and bounded camera interaction;
-- the GIS-2 backend/protocol/privacy foundation: strict v1/current v2 local
+- the complete current GIS-2 value-free site path: strict v1/current v2 local
   protocol readers, a bounded private monitored-site registry, explicit
   persistence, create/replace/delete/select commands, site-state and value-free
-  unavailable-impact products, aggregate diagnostics, and deletion stream
-  rotation.
+  unavailable-impact products, aggregate diagnostics, deletion stream
+  rotation, client-local draft/save interaction, typed projection, live marks,
+  inspector, and stale/reconnect/accessibility/privacy behavior.
 
 Remaining integration gaps:
 
@@ -76,8 +77,6 @@ Remaining integration gaps:
   is insufficient evidence;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
-- the console has no transient/save monitored-site interaction, typed site
-  projection, pins, inspector, or edit/delete/select controls;
 - no available site-impact product exists because authoritative source/arrival/
   shaking inputs and uncertainty propagation remain absent.
 
@@ -371,9 +370,11 @@ The renderer creates none of these values.
   file persistence, site-state and value-free site-impact-unavailable products,
   aggregate-only diagnostics, and reconnect/restart/stale-edit/deletion stream-
   rotation tests;
-- remaining: client-local transient manual/map-click draft and explicit save,
-  typed site projection, pins/inspector/edit/delete/select UI, accessibility and
-  physical acceptance;
+- complete at public `9f1e67f` plus corrective `3991edd` (merged by PRs #80/#81
+  as final main `8c46fea`): client-local transient manual/map-click draft and
+  explicit save, typed site/unavailable-impact projection, live non-colour
+  marks and backend-ID selection, inspector, persistence/edit/delete/select UI,
+  stale/reconnect refusal, accessibility, and two-pass physical acceptance;
 - available site impact remains deferred until authoritative source/arrival/
   shaking products and uncertainty propagation exist.
 

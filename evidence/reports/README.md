@@ -297,3 +297,17 @@ Current GIS-2 monitored-site backend evidence:
   local-gate, and zero-step hosted result for public PR #79; console site
   interaction, available site-impact science, hosted platforms, privacy
   certification, and independent review remain open
+
+Current GIS-2 monitored-site console evidence:
+
+- [`2026-08-24-gis2-site-console.md`](2026-08-24-gis2-site-console.md)
+  and [`2026-08-24-gis2-site-console.json`](2026-08-24-gis2-site-console.json),
+  the exact typed site/unavailable-impact projection, client-local draft,
+  one-shot map capture, explicit create/replace/delete/select and persistence
+  controls, live non-colour site marks, selection-gated exact accessibility,
+  stale/reconnect/privacy behavior, complete final local gate, two zero-step
+  hosted runs, and two-pass one-machine Windows interaction result for public
+  PRs #80/#81; the first pass found and the follow-up corrected fixed-decimal
+  map-click provenance loss. Available site-impact science, general CRS/spatial
+  indexing, hosted platforms, privacy certification, and independent review
+  remain open.
