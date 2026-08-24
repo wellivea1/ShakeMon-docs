@@ -1,8 +1,9 @@
 # EXP-0006 — Detailed local-context package format and parser-security comparison
 
-- Status: execution in progress — pre-timing package inventory complete;
-  exact PMTiles/MVT stack failed the real-fixture semantic gate and stopped;
-  GeoPackage fault/resource/timing gates remain
+- Status: execution in progress — exact PMTiles/MVT stack failed the
+  real-fixture semantic gate and stopped; GeoPackage deterministic and
+  standalone fault/resource gates pass on one Windows host; packaging/license
+  and timing gates remain
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: GIS-3, Iteration 3/4 product-reachability
@@ -473,18 +474,57 @@ stack therefore fails the registered real-fixture semantic invariant. Per the
 frozen stop rule, no PMTiles timing was run and none may be added to this
 lineage.
 
-GeoPackage may continue to its fresh-subprocess malformed-input/resource,
-packaging/license-inventory, and timing gates. No candidate-wide pass or format
-adoption exists, and the rights-cleared detailed-corpus need gate remains
-absent. Full partial evidence is in
+At that intermediate cursor, GeoPackage was permitted to continue to its
+fresh-subprocess malformed-input/resource, packaging/license-inventory, and
+timing gates. No candidate-wide pass or format adoption existed, and the
+rights-cleared detailed-corpus need gate remained absent. The package-stage
+evidence is in
 `../reports/2026-08-24-gis3-package-inventory.{md,json}` and the public
 `tools/gis-format-spike/evidence/package-inventory.json`.
+
+The registered GeoPackage-only malformed-input/resource stage then executed at
+public implementation `cfde1f2`, merged by PR #83 as main `3d0ee48`. Its 89
+independently deterministic fresh-subprocess cases all passed under a one-child
+Windows Job Object, 268,435,456-byte hard committed-memory cap, 2,000 ms wall
+limit, and 1 ms resident sampler. The deterministic corpus SHA-256 is
+`65ff96cc11fecef562404efb6a2e83aebf59386267eb34b8c928983f16722f40`;
+the 96,638-byte public machine report SHA-256 is
+`8d1340bc1f7df6051e8c241393849e0808d15a8ee31b9e11fa3b7091fe9d67c2`.
+
+The maximum case wall time was 500,729 microseconds, maximum sampled working
+set was 74,637,312 bytes, and maximum Job Object committed memory was
+69,537,792 bytes. The suite exercised three dangerous WKB allocation-count
+mutations, all 11 registered cancellation checkpoints, five prohibited SQLite
+policy actions, lock/busy, path traversal, and a replacement that was actually
+performed and ended in a typed rejection. There were no timeouts, unexpected
+writes, or sidecars. Requirement coverage is 37 pass, one insufficient evidence
+for application-cache/scientific-scene invariance, and one not applicable for a
+tile matrix absent from the registered vector-feature role.
+
+The isolated fault-harness graph adds exactly 16 locked packages with declared
+licenses recorded in the public report; its advisory, ban, license, and source
+policy gates pass. The feature and dependencies remain outside both the default
+candidate graph and production workspace graph, the production lock is
+unchanged, and all 11 default package outputs rebuilt byte-identically. The
+exact tree also passes 10/10 default and 14/14 all-feature release tests, strict
+all-feature Clippy, the minimal feature check, and a complete `cargo xtask ci`
+with 1,392/1,392 nextest and 28,107 fuzz-smoke cases. Hosted run `32709285456`
+executed zero steps in all 12 jobs and contributes no hosted evidence.
+
+This passes only the registered standalone GeoPackage malformed-input/resource/
+cancellation stage on one Windows host. Candidate PE/imported-DLL, compiler,
+package-count and license receipt, frozen performance measurements,
+application integration, detailed-corpus need, and adoption remain pending.
+Full evidence is in
+`../reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}` and the public
+`tools/gis-format-spike/evidence/geopackage-fault-report.json`.
 
 ## Decision
 
 Partial disposition: kill the exact registered PMTiles-0.24.0 plus
 MVT-reader-2.4.0 representation for this frozen role and retain its negative
-result; continue GeoPackage only to the still-pending registered gates. Overall
-decision remains pending. Do not rewrite these criteria after seeing execution
-output. A later pass cannot adopt a format without the separate need gate and
-ADR.
+result. The GeoPackage standalone safety/resource gate passes and permits only
+the registered Windows packaging/license and performance stages to proceed.
+Overall decision remains pending. Do not rewrite these criteria after seeing
+execution output. A later pass cannot adopt a format without the separate need
+gate and ADR.
