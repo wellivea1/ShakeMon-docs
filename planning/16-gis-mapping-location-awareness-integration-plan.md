@@ -56,9 +56,9 @@ It is still not a complete GIS subsystem:
 - only the regional fitted EPSG:4326 profile exists; there is no general
   CRS/spatial-index layer;
 - the bounded backend monitored-site registry, location-privacy contract, local
-  protocol commands, and value-free unavailable-impact product exist, but the
-  console has no transient/save interaction, typed site projection, pins,
-  inspector, or edit/delete/select controls;
+  protocol commands, value-free unavailable-impact product, and the complete
+  client-local transient/save interaction, typed projection, live marks,
+  inspector, persistence, and edit/delete/select path exist;
 - no available site-impact product exists because authoritative source/arrival/
   shaking inputs and uncertainty propagation remain absent.
 
@@ -792,9 +792,12 @@ cancellation, or unavailable state.
   session/local-file persistence, site-state and value-free site-impact-
   unavailable products, aggregate-only diagnostics, and restart/reconnect/
   stale-edit/privacy-deletion tests;
-- remaining: transient manual/map-click console draft followed by visibly
-  explicit save, typed site/unavailable-impact projection, deterministic pins,
-  inspector, edit/delete/select controls, and accessibility/physical review;
+- complete at public `9f1e67f` plus precision/provenance correction `3991edd`
+  (PRs #80/#81, final main `8c46fea`): transient manual/map-click console
+  draft followed by visibly explicit save, typed site/unavailable-impact
+  projection, live deterministic non-colour site marks, backend-ID hit testing,
+  inspector, persistence choice, edit/delete/select controls, stale/reconnect
+  refusal, selection-gated exact accessibility, and two-pass physical review;
 - available site impact remains deferred until authoritative scientific inputs
   and uncertainty propagation exist.
 
@@ -894,14 +897,19 @@ invent missing C2/C3 products.
 
 Do not block C1 or detection work on a basemap.
 
-The GIS-2 backend/protocol/privacy foundation is complete at public `2355f13`,
-merged by PR #79 as main `e654c63`, with evidence in
-`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}`. The next
-bounded package is the client half of GIS-2: decode exact site and unavailable-
-impact products; keep transient manual/map-click inspection client-local;
-mutate only through visibly explicit create/replace/delete actions; and add
-deterministic pins, an inspector, persistence choice, stale-revision/reconnect,
-accessibility, and privacy tests. Keep available site impact absent until
-authoritative source/arrival/shaking inputs and uncertainty propagation exist.
-Do not add a new CRS, network source, tile cache, geocoder, or OS-location
-permission in that package.
+GIS-2 is complete for the current value-free site-impact boundary at public
+`2355f13`, `9f1e67f`, and corrective `3991edd`, merged through PRs #79–#81 as
+final main `8c46fea`. Evidence is in
+`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}` and
+`evidence/reports/2026-08-24-gis2-site-console.{md,json}`. Available site impact
+remains absent until authoritative source/arrival/shaking inputs and uncertainty
+propagation exist.
+
+The next bounded GIS package is the registered GIS-3 comparison and parser-
+security spike. Compare PMTiles v3 and GeoPackage against the actual immutable
+local-context role: licensing/attribution, bounded offsets/directories/
+compression/geometry, deterministic cold open and lookup, memory/package size,
+pan/zoom latency, failure isolation, and Windows packaging. Adopt neither
+format without measured evidence. Do not add runtime network access, a public
+tile service, geocoding, OS-location permission, or a second renderer in that
+comparison.
