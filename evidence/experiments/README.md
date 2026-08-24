@@ -43,3 +43,11 @@ Current records:
   zero exact natural-record timestamp joins and no required physical-review
   artifact. EXP-0008 is complete at preregistered `insufficient_evidence`, with
   no detector/picker selection or warning claim).
+- `EXP-0009` — pre-access metadata-derived semantic production-grid reference
+  successor. It reuses only the exact verified EXP-0008 development corpus and
+  unchanged production/scientific limits, but replaces exact timestamp equality
+  with ADR-0047's value-independent one-to-one semantic sample identity while
+  retaining both timestamps and their precision-bounded residual. Registration
+  is frozen before implementation or private reaccess; interpolation, fitted
+  shifts, timestamp relabeling, old-artifact reuse, new objects, protected
+  access, and detector/latency/warning claims remain prohibited.

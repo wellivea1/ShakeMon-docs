@@ -1311,6 +1311,41 @@ and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-evaluation.{md,json}`.
 
+### Current-lineage supplement — EXP-0009 pre-access semantic reference registration
+
+ADR-0047 and EXP-0009 freeze a new development-only reference lineage
+**without changing any completion-row state and before implementation or
+private waveform/Stage-2 value reaccess**:
+
+- EXP-0008 remains complete at `insufficient_evidence`; none of its sealed
+  exports is reusable or reinterpretable. Its Stage-1 pass and zero exact-join
+  result remain predecessor evidence;
+- machine registration
+  `EXP-0009-metadata-derived-semantic-reference-registration.json`, SHA-256
+  `34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`,
+  reuses only the exact verified 33-object development receipt and authorizes no
+  listing, download, substitution, expansion, or protected access;
+- production waveform admission, coverage staging, response correction,
+  station-local integer resampling, orientation, sample floor, edge rule,
+  response and natural numerical limits, review classes, evidence class, and
+  claim limits are unchanged;
+- the sole changed scientific convention pairs exact FDSN/window/output-sample
+  identity with native semantic index `2*j`, retains both encoded timestamps
+  and the signed ADR-0036 precision residual, and requires a unique monotonic
+  mapping for every candidate target;
+- alignment is built and hash-bound before amplitudes are available. Waveform-
+  fitted lags, correlation-selected alignment, interpolation, fractional grid
+  shifting, timestamp relabeling, hidden residuals, and outcome-selected
+  exclusions are prohibited; and
+- public exporter/evaluator implementation must first pass the registered
+  synthetic/fault matrix and complete local gate, merge, and receive an exact
+  internal execution binding. Only then may one fresh no-clobber private
+  exporter/evaluator attempt run outside Git.
+
+This is pre-access configuration and an accepted architecture decision, not a
+scientific result, C1 pass, detector selection, latency result, warning claim,
+or operational qualification.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -1355,17 +1390,22 @@ publicly merged and replacement-bound before the seventh exporter/evaluator
 completes. All six response-grid comparisons pass, but both stations have zero
 exact natural-record timestamp joins and every required physical-review class
 is unavailable. EXP-0008 and C1 close at preregistered
-`insufficient_evidence`.
+`insufficient_evidence`. ADR-0047 and EXP-0009 now freeze a distinct, value-
+independent semantic-sample reference convention before implementation or
+private reaccess; no EXP-0009 scientific result exists yet.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
 1. retain EXP-0008 without a same-lineage retry or changed reference rule;
-2. register any scientific successor before new corpus/reference access and
-   preserve the no-fit/no-interpolation contradiction that closed EXP-0008;
-3. run continuous detector/picker evaluation and baseline selection only after
+2. implement and synthetically validate ADR-0047's registered semantic mapping
+   without private access, then merge and bind the exact public lineage;
+3. execute EXP-0009 only through a fresh no-clobber artifact set, preserving
+   both timestamps and prohibiting fit, interpolation, relabeling, or old-
+   artifact reuse;
+4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-4. implement association and the remaining scientific chain without inventing
+5. implement association and the remaining scientific chain without inventing
    the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or

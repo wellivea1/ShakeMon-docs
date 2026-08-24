@@ -52,3 +52,4 @@ Accepted decisions:
 - [`0044-a-detector-implementation-is-not-a-baseline-selection.md`](0044-a-detector-implementation-is-not-a-baseline-selection.md)
 - [`0045-landing-c0-on-local-evidence-while-hosted-ci-is-unavailable.md`](0045-landing-c0-on-local-evidence-while-hosted-ci-is-unavailable.md)
 - [`0046-monitored-sites-advance-the-local-protocol-with-privacy-erasing-stream-rotation.md`](0046-monitored-sites-advance-the-local-protocol-with-privacy-erasing-stream-rotation.md)
+- [`0047-independent-gate-a-reference-uses-bounded-semantic-sample-identity.md`](0047-independent-gate-a-reference-uses-bounded-semantic-sample-identity.md)

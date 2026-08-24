@@ -96,7 +96,11 @@ Remaining integration gaps:
   the frozen no-shift/no-interpolation rule. No physical-review artifact can be
   produced. EXP-0008 closes at `insufficient_evidence`; continuous detector/
   picker selection remains gated on a future registered C1-passing stream
-  class;
+  class. ADR-0047 and EXP-0009 are registered before implementation or private
+  reaccess to test bounded, value-independent semantic sample identity while
+  retaining both timestamps and their precision residual. They authorize no
+  interpolation, fitted shift, timestamp relabeling, new object, protected
+  access, or reuse of an EXP-0008 artifact;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
@@ -221,13 +225,23 @@ path unavailable reason.
 EXP-0005 remains closed with GSC at 83,700 candidate-valid 50 Hz samples and
 PASC at 14,300. EXP-0008 separately passes its four-run Stage-1 evaluator with
 GSC at 75,950 and PASC at 39,650. Both exact stations meet the frozen 30,000-
-sample floor and all registered equalities pass, so the frozen Stage-2
-ObsPy/evalresp comparison is authorized but remains unimplemented and unrun.
+sample floor and all registered equalities pass. Its completed Stage-2
+ObsPy/evalresp comparison passes all six response grids but obtains zero exact
+natural-record timestamp joins, so physical review is unavailable and C1 is
+`insufficient_evidence` under its frozen convention.
+
+ADR-0047 and EXP-0009 create a new pre-access development lineage. Production
+science, corpus, floor, edges, numerical limits, and review classes are
+unchanged. The new reference pairing must be built from exact stream/window/
+sample identity and timing precision before amplitudes are available, retain
+both timestamps and their signed residual, and fail closed on every nonunique
+or outside-precision mapping. Public implementation and an exact internal
+execution binding must merge before one fresh private attempt.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
-`excluded_with_reason` after Stage 2 and physical review. Only C1-passing stream
-classes support real detector selection/tuning. Do not promote EXP-0008 from
-Stage-1 authorization alone.
+`excluded_with_reason` after the bound Stage 2 and physical review. Only C1-
+passing stream classes support real detector selection/tuning. Do not promote
+EXP-0008 or EXP-0009 from Stage-1, response-grid, or synthetic evidence alone.
 
 ### 5.3 Detector/picker display before selection
 
@@ -503,7 +517,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. EXP-0008 complete: Stage 1 pass; Stage 2/C1 insufficient on zero exact joins
+A. EXP-0008 complete insufficient; ADR-0047/EXP-0009 registered pre-access
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
 D. H1 map-legibility and control-density physical review/focused fixes — complete
