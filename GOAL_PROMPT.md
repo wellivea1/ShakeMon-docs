@@ -99,21 +99,14 @@ Current scientific state:
   conventions;
 - EXP-0008 passes every response-grid comparison but produces zero exact natural-
   record reference joins and no required physical-review classes;
-- EXP-0009 registers a distinct value-independent semantic-sample mapping while
-  retaining both timestamps and their precision residual;
-- PR #100 corrects stale cross-station target selection and invalid warm-up
-  admission, and its exact replacement binding is merged;
-- the first corrected wrapper failed before the exporter binary started because
-  PowerShell promoted Cargo's ordinary stderr progress to a terminating error;
-- that output parent remained empty and no private value was inspected;
-- the next fresh exporter completed, but its evaluator stopped before metrics
-  because full amplitude decode disagreed with the header-only reference topology;
-- no aggregate, diagnostics, private value, or partial output was inspected;
-- PR #101 preserves immutable trace topology and makes overlaps explicitly
-  ambiguous without changing the registered scientific comparison; and
-- the exact topology-correction binding, SHA-256
-  `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
-  must merge before another fresh private execution.
+- EXP-0009 completed under its distinct value-independent semantic-sample
+  mapping after PRs #100/#101 and exact replacement binding;
+- all six response grids pass, but all 346,800 semantic targets have a constant
+  -93,000 ns residual outside the frozen 2,001 ns allowance;
+- natural comparisons have zero admissible samples and every required physical-
+  review class is unavailable;
+- EXP-0009 and C1 close at `insufficient_evidence`; and
+- no same-lineage retry, detector tuning, or stream-class promotion is authorized.
 
 Threshold provenance remains `Unselected`. There is no selected detector, event
 association, source location, magnitude authority, arrival producer, shaking or
@@ -125,7 +118,7 @@ active local alert delivery.
 The critical path is now linear enough to avoid another broad planning cycle:
 
 ```text
-S1. Finish EXP-0009 and issue the C1 disposition
+S1. Register a genuinely new Gate-A strategy and obtain a C1 disposition
 S2. Select and calibrate one transparent detector/picker baseline
 S3. Deliver one revisioned event/source vertical slice
 S4. Add ground-motion, intensity, and monitored-site impact products
@@ -138,59 +131,33 @@ Historical user testing and small high-impact UX fixes continue in parallel.
 No new detailed-map-format, broad GIS, or speculative UI campaign may pre-empt
 S1–S3.
 
-# S1 — Finish EXP-0009 and C1
+# S1 — Register a new C1 strategy
 
-## 5. Execute the topology-corrected bound attempt
+## 5. Preserve the closed lineages
 
-First place the exact topology-correction binding on internal `main`. Then use
-its unchanged scientific command in an entirely new private parent.
+EXP-0005, EXP-0008, and EXP-0009 are complete at `insufficient_evidence` under
+their separate frozen conventions. Preserve their registrations, artifacts,
+reports, and exact negative results. Do not reinterpret, reopen, or reuse a
+sealed artifact from any lineage.
 
-Required sequence:
+EXP-0009's concrete counterexample is frozen: all 346,800 semantic candidates
+carry -93,000 ns signed residual against a 2,001 ns allowance. Changing the
+allowance, timestamp interpretation, decoder convention, corpus, provider, or
+reference processing is a new strategy.
 
-1. verify the topology-correction binding is merged, then verify public/internal
-   commits, registrations, source/lock/package hashes, object receipts, limits,
-   and all prior retired parents;
-2. create a completely new private no-clobber output parent;
-3. verify that parent is empty in a separate operation;
-4. invoke the bound exporter exactly once with Cargo networking disabled;
-5. capture native stderr without converting ordinary Cargo progress into a
-   terminating wrapper error;
-6. after native success, inspect only output path containment, size, and SHA-256;
-7. invoke the bound offline evaluator exactly once, without network access;
-8. do not inspect partial output or waveform values before both steps complete;
-9. retain the result and issue the exact registered verdict.
+## 6. Register the successor before private access
 
-Prohibited:
+Select a genuinely new corpus or independent-reference strategy from public
+standards, source inspection, existing non-reconstructive reports, and explicit
+data-rights constraints. Before any private value or new provider request:
 
-- reuse of any sealed EXP-0008 or invalid EXP-0009 artifact;
-- fitted shifts, interpolation, timestamp relabeling, correlation-selected
-  alignment, or outcome-selected exclusions;
-- changing corpus, stations, days, intervals, floor, edge rule, thresholds,
-  response chain, or review classes;
-- adding another same-lineage representation patch after a valid scientific
-  failure merely to obtain a pass.
-
-## 6. Hard disposition after EXP-0009
-
-If every registered semantic mapping and physical-review requirement passes:
-
-```text
-issue per-stream C1 verdicts
-promote only exact passing stream classes
-continue to S2
-```
-
-If the mapping is missing, ambiguous, discontinuous, wrong-rate, outside
-precision, or the physical-review classes remain unavailable:
-
-```text
-close EXP-0009 at fail or insufficient_evidence
-preserve the result
-prohibit another same-lineage reinterpretation
-select a genuinely new registered corpus/reference strategy
-```
-
-Do not weaken a frozen criterion.
+- state the contradiction the new strategy addresses;
+- freeze its exact reference identity, timing semantics, criteria, slices,
+  rights, resource cap, and kill rule;
+- use an ADR if a durable timing, production, or reference boundary changes;
+- forbid outcome-selected shifts, exclusions, thresholds, or corpus changes;
+- merge registration, public implementation, and an additive exact binding in
+  that order.
 
 ## 7. Standing cross-language entry gate
 
@@ -440,12 +407,13 @@ file, command, and acceptance item.
 
 # 19. Begin now
 
-Merge and verify the topology-correction binding, then finish one entirely fresh
-EXP-0009 bound execution and issue its honest disposition.
+Preserve the closed EXP-0009 result and register a genuinely new Gate-A strategy
+with the public end-to-end cross-language entry gate. Do not access private data
+until its registration, implementation, and exact binding have merged.
 
-If C1 passes, immediately begin the registered detector/picker comparison. If it
-does not, close the lineage and register a genuinely new strategy rather than
-patching the same comparison again.
+If a future C1 passes, immediately begin the registered detector/picker
+comparison. Otherwise retain the next honest negative result without weakening
+its criteria.
 
 The first major product milestone after C1 is the revisioned association,
 point-source, and arrival-field vertical slice.

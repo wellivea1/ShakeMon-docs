@@ -1,7 +1,7 @@
 # EXP-0009 — Metadata-derived semantic production-grid reference
 
-- Status: two exact-bound attempts invalid before metrics; reference-topology
-  correction merged publicly; additive binding frozen before fresh execution
+- Status: complete — `insufficient_evidence` under the frozen semantic-sample
+  precision rule; no same-lineage retry authorized
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
@@ -462,15 +462,43 @@ SHA-256 `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
 15,676 bytes. It retains both invalid attempts and the wrapper miss, forbids
 sealed-artifact reuse, and freezes the exact corrected public tree, sources,
 locks, packages, unchanged criteria, commands, invocation limits, new-parent
-order, artifact cap, and claim boundary. It must merge before fresh private
-reaccess.
+order, artifact cap, and claim boundary. It merged internally at
+`7ea3fab8a8318893157dda54790721a87e03dbc0` before fresh private reaccess.
 
-No EXP-0009 attempt has reached an evaluable scientific result. EXP-0008 and
-Gate C1 therefore remain at `insufficient_evidence`.
+The exact-bound exporter and evaluator then completed once each with network
+disabled. The production export is 201,462,788 bytes, SHA-256
+`901f7da4228f95041dba854a8840c965a3bf875839c3cac2f1e6b5bd1755ff11`.
+The aggregate is 28,738,391 bytes, SHA-256
+`867c633da6e6283da801e84167b194f77bfbf4762487fb7419a852dd795db9cf`,
+with deterministic summary SHA-256
+`4af07a2883189a01d04843fce6f8ad77f6af34d39d798a281cfc6e705bc07880`.
+The combined 230,201,179 bytes remain under the frozen cap.
+
+All six response-grid comparisons pass. All 346,800 semantic targets instead
+have status `outside_representational_precision`: every signed residual is
+-93,000 ns against a 2,001 ns allowance. No natural-record comparison is
+admissible for any channel, canonical axis, or station aggregate. Quiet/noisy
+has zero eligible windows; all six catalog-context and all 20 reset/recovery
+selections are unavailable; neither instrument nor morphology class can be
+physically reviewed. No fitted shift, interpolation, relabeling, amplitude-
+dependent plan, or outcome-selected exclusion was used.
+
+The consolidated reports are
+`../reports/2026-08-25-exp0009-stage-2-evaluation.{md,json}`. Machine/human
+SHA-256 values are
+`bd83a2c6d1ec56a42d66ebb58f8b5dd0b6277e726d90f6c4c78111639239a805`
+and `5b30bcf39d403bf4daef7fc018e873afdae99e1a8843495685b75d530bdfb979`.
 
 ## Decision
 
-Pending execution. Do not fill this section from a synthetic test or partial
-artifact. The final decision must report all registered mappings, numerical
-slices, physical-review classes, failures, exclusions, evidence class, and
-claim limits without rewriting the criteria above.
+EXP-0009 is complete at preregistered `insufficient_evidence`. Stage 1 remains
+`pass` and every response grid passes, but the semantic mapping prerequisite,
+natural comparison, physical review, DSP Gate A, and scientific Gate C1 do not.
+The constant out-of-allowance residual is a valid counterexample under this
+lineage, not an implementation defect to patch after viewing.
+
+Another EXP-0009 retry is prohibited. A changed allowance, timestamp/decoder
+interpretation, corpus, provider, or reference method requires a genuinely new
+registration and, where durable, a new ADR. No detector/picker selection,
+protected comparison, latency, warning-time, warning-capability, or operational
+claim follows.
