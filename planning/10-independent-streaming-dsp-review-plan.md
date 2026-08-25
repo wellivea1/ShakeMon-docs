@@ -203,6 +203,13 @@ production DSP, corpus, response grids, natural limits, edges, review classes,
 and claims remain unchanged. A public cross-language gate and a later exact
 execution binding must merge before one wholly fresh private attempt.
 
+Public PR #104 completes that implementation and entry gate. All eighteen
+registered project-authored family/signal comparisons pass, the old-prefilter
+and response/target mutation controls fail, and Rust retains exact stage and
+record/sample bindings. The next boundary is the separately prepared exact
+execution binding; no private value or sealed prior artifact was accessed while
+it was authored.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing

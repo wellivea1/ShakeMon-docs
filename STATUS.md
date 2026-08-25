@@ -211,7 +211,7 @@ human SHA-256 values are respectively
 `e0a3033f42496cc6fff4891dc4e9170d6297c7ebebe3205bbad946317384c184`
 and `796150e73c6d6efd007377e2a21394cb71a8206a64cd94a305a47c6ed057349c`.
 
-### 3.4 ADR-0050 audit and EXP-0011 registration
+### 3.4 ADR-0050 audit, EXP-0011 registration, and public implementation
 
 Public PR #103 completes the required public-only audit at merged main
 `9811db1add2b7fa120771a869b2308d7f7ec783b`, tree
@@ -246,6 +246,25 @@ machine and human SHA-256 values are respectively
 `55ef051494821d610507c30c8fd24d1a1bd947aa10bf94463f6168b29b6f637d`
 and `b78a53cba0e1d6578c7c811377fa49ce175f1598d8fcc82ea01a8b5f8c74d116`.
 
+Public PR #104 implements and gates that exact oracle at merged main
+`d62e79f411a5596b35b157578c415d43e5b6ac02`, tree
+`da3dfdf8fc54c9cd62a6fde4e3577d3532d26939`. All eighteen public comparisons
+across the three registered root families and six signal classes pass the
+frozen limits; every retained old-prefilter low-transition control and every
+response/target mutation control fails. The exact local tree passes 1,402 Rust
+and 226 locked Python tests plus the complete aggregate gate. Hosted run
+`32905607499` created twelve jobs with zero executed steps and adds no evidence.
+
+The separate pre-access execution binding is
+`evidence/experiments/EXP-0011-bounded-target-reference-execution-binding.json`,
+SHA-256
+`3882d5e50f64969eb50ffb23f43801045dd00c14b5e53de6bd9a6cb1a0415ad5`,
+16,940 bytes. It binds the registration, inherited lineage, merged public
+commit/tree, sources, locks, tools, Stage-1 authorization, unchanged criteria,
+commands, resource caps, no-clobber order, and claims. At binding authorship no
+private EXP-0011 value, prior sealed artifact, provider request, or protected
+slice had been accessed.
+
 ### 3.5 Exact next scientific action
 
 ```text
@@ -253,8 +272,8 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain EXP-0010 as a distinct terminal numerical failure
 → retain the completed ADR-0050 public audit and its narrow claim boundary
 → retain merged ADR-0051 and the EXP-0011 pre-implementation registration
-→ implement and gate the combined-target evaluator on public fixtures only
-→ merge the public implementation and then a separate exact internal binding
+→ retain merged public PR #104 and its complete local entry gate
+→ merge the exact additive EXP-0011 binding before private access
 → run at most one wholly fresh no-clobber offline exporter/evaluator attempt
 → report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
@@ -272,8 +291,8 @@ Do not:
 ## 4. Software-completion critical path
 
 ```text
-S1. Implement, bind, and evaluate the registered EXP-0011 bounded combined-
-    target reference; keep C1 and real-data detector tuning closed until pass
+S1. Merge the prepared binding and evaluate the registered EXP-0011 bounded
+    combined-target reference once; keep C1 and detector tuning closed until pass
 S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,

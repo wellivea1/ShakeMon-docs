@@ -286,8 +286,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0050 public-code/project-fixture contract audit passes through PR #103
 → permanent finalized-reference spectral taper isolated as contract divergence
 → ADR-0051 accepted and EXP-0011 bounded combined-target oracle registered
-→ public combined-target implementation and fixture, without private access
-→ separate exact execution binding before one fresh offline attempt
+→ public combined-target implementation and fixture merged through PR #104
+→ separate exact execution binding prepared without private access
+→ merge that binding before one fresh offline attempt
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

@@ -175,12 +175,12 @@ excluded_with_reason
 
 Do not repeatedly reinterpret the same private corpus, reference convention,
 or threshold to manufacture a pass. ADR-0050's public audit is complete and
-ADR-0051/EXP-0011 register the justified successor. The current S1 action is to
-implement the independent evalresp-composed fourth-order 0.5–20 Hz target on
-public fixtures, preserving response correction, causal state, validity,
+ADR-0051/EXP-0011 register the justified successor. Public PR #104 now merges
+the independent evalresp-composed fourth-order 0.5–20 Hz target and passing
+entry audit while preserving response correction, causal state, validity,
 resampling, orientation, segmentation, raw-record/sample identity, limits, and
-reviews. A successor private comparison still requires the passing public entry
-fixture, public merge, and a separately merged exact pre-access binding.
+reviews. The current S1 action is to merge the separately prepared exact
+pre-access binding, then execute its one fresh no-clobber private attempt.
 
 ### S2 — transparent detector/picker selection
 
@@ -460,9 +460,9 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-With the EXP-0011 pre-implementation registration merged, implement and pass
-its public end-to-end combined-target entry gate, then freeze and merge its
-exact binding before any private access.
+With the EXP-0011 registration and public end-to-end combined-target entry gate
+merged, merge the prepared exact binding before any private access, then run its
+one fresh no-clobber exporter/evaluator attempt without partial inspection.
 
 If C1 passes, begin the registered transparent detector/picker comparison.
 If C1 does not pass, close the lineage and register a genuinely new scientific
