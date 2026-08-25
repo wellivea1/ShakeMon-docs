@@ -482,3 +482,15 @@ Current EXP-0009 execution evidence:
   class are unavailable. EXP-0009 and C1 close at preregistered
   `insufficient_evidence`; no same-lineage retry or detector, latency, warning,
   or operational claim is authorized.
+
+Current EXP-0010 pre-access evidence:
+
+- [`2026-08-25-public-miniseed-record-coalescing-counterexample.md`](2026-08-25-public-miniseed-record-coalescing-counterexample.md)
+  and
+  [`2026-08-25-public-miniseed-record-coalescing-counterexample.json`](2026-08-25-public-miniseed-record-coalescing-counterexample.json),
+  the project-authored two-record public counterexample. A precision-admissible
+  +93,000 ns fixed-header/Blockette-1001 boundary becomes one 12-sample default
+  ObsPy trace anchored at record A in both header-only and full modes. This
+  class-5 result justifies ADR-0048/EXP-0010 raw-record SHA/source-index
+  registration; it is not a C1, detector, latency, warning, or operational
+  result.

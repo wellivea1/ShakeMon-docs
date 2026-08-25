@@ -199,9 +199,13 @@ Current application gaps include:
   exporter/evaluator completes: all six response grids pass, but all 346,800
   targets have -93,000 ns residual against a 2,001 ns allowance. Natural
   comparison and every review class are unavailable, so EXP-0009 and C1 close
-  at `insufficient_evidence`. A genuinely new registration is required; no
-  interpolation, fitted shift, timestamp relabeling, old-artifact reuse, new
-  provider object, or protected access is authorized;
+  at `insufficient_evidence`. A public two-record fixture then reproduces the
+  exact 93,000 ns boundary while ObsPy coalesces both record headers under the
+  first trace start. ADR-0048 and EXP-0010 freeze a new interval/FDSN/raw-record-
+  SHA/source-index reference before implementation. Its actual Rust exporter
+  and Python evaluator must pass the public cross-language entry fixture before
+  any private access. No interpolation, fitted shift, timestamp relabeling,
+  old-artifact reuse, new provider object, or protected access is authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -255,7 +259,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → additive topology binding merged before another verified-empty parent
 → exporter/evaluator complete; all 346,800 targets outside frozen precision
 → natural comparison/review unavailable; C1 insufficient evidence; EXP-0009 closed
-→ register a genuinely new Gate-A strategy before private access
+→ public record-coalescing counterexample reproduced without private access
+→ ADR-0048 accepted and EXP-0010 raw-record/sample identity registered
+→ implement and merge the public two-station/multi-interval Rust/Python fixture
+→ merge an additive exact execution binding before private access
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

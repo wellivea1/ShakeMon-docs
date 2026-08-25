@@ -47,7 +47,7 @@ Read the minimum execution set:
 6. `planning/10-independent-streaming-dsp-review-plan.md`;
 7. `planning/12-live-wavefront-intensity-visualization-contract.md`;
 8. `planning/15-live-scientific-backend-console-integration-plan.md`;
-9. applicable accepted ADRs and the active EXP-0009 registration/binding;
+9. applicable accepted ADRs and the active ADR-0048/EXP-0010 registration;
 10. current source and tests for the exact package being changed.
 
 Do not reread the full historical record library. Frozen reports preserve
@@ -118,7 +118,7 @@ active local alert delivery.
 The critical path is now linear enough to avoid another broad planning cycle:
 
 ```text
-S1. Register a genuinely new Gate-A strategy and obtain a C1 disposition
+S1. Implement the registered EXP-0010 Gate-A strategy and obtain a C1 disposition
 S2. Select and calibrate one transparent detector/picker baseline
 S3. Deliver one revisioned event/source vertical slice
 S4. Add ground-motion, intensity, and monitored-site impact products
@@ -131,7 +131,7 @@ Historical user testing and small high-impact UX fixes continue in parallel.
 No new detailed-map-format, broad GIS, or speculative UI campaign may pre-empt
 S1–S3.
 
-# S1 — Register a new C1 strategy
+# S1 — Implement the registered EXP-0010 C1 strategy
 
 ## 5. Preserve the closed lineages
 
@@ -145,16 +145,16 @@ carry -93,000 ns signed residual against a 2,001 ns allowance. Changing the
 allowance, timestamp interpretation, decoder convention, corpus, provider, or
 reference processing is a new strategy.
 
-## 6. Register the successor before private access
+## 6. Preserve and implement the registered successor before private access
 
-Select a genuinely new corpus or independent-reference strategy from public
-standards, source inspection, existing non-reconstructive reports, and explicit
-data-rights constraints. Before any private value or new provider request:
+ADR-0048 and EXP-0010 now freeze raw-record SHA/source-sample identity from
+public standards, source inspection, and a project-authored 93-microsecond
+coalescing counterexample. Before any private value or new provider request:
 
-- state the contradiction the new strategy addresses;
-- freeze its exact reference identity, timing semantics, criteria, slices,
-  rights, resource cap, and kill rule;
-- use an ADR if a durable timing, production, or reference boundary changes;
+- preserve the exact registered reference identity, timing semantics, criteria,
+  slices, rights, resource cap, and kill rule;
+- implement the independent record walker, source-owner projection, and public
+  cross-language fixture without changing production science;
 - forbid outcome-selected shifts, exclusions, thresholds, or corpus changes;
 - merge registration, public implementation, and an additive exact binding in
   that order.
@@ -407,9 +407,10 @@ file, command, and acceptance item.
 
 # 19. Begin now
 
-Preserve the closed EXP-0009 result and register a genuinely new Gate-A strategy
-with the public end-to-end cross-language entry gate. Do not access private data
-until its registration, implementation, and exact binding have merged.
+Preserve the closed EXP-0009 result and implement the registered ADR-0048 /
+EXP-0010 raw-record/sample strategy with its public end-to-end cross-language
+entry gate. Do not access private data until the implementation and exact
+binding have merged.
 
 If a future C1 passes, immediately begin the registered detector/picker
 comparison. Otherwise retain the next honest negative result without weakening

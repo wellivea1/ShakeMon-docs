@@ -139,13 +139,29 @@ and `5b30bcf39d403bf4daef7fc018e873afdae99e1a8843495685b75d530bdfb979`.
 EXP-0009 and C1 close at `insufficient_evidence`; no same-lineage retry is
 authorized.
 
-### 3.3 Exact next scientific action
+### 3.3 EXP-0010 registration
+
+The exact -93,000 ns counterexample is reproducible without private data. A
+project-authored two-record miniSEED case independently decodes record B
+93,000 ns after record A's expected continuation, while ObsPy 1.5.0 returns one
+12-sample header-only/full trace anchored at record A. Whole-object trace
+topology therefore discards the record boundary needed by EXP-0009's residual.
+
+ADR-0048 and EXP-0010 freeze a genuinely new reference identity before
+implementation or private reaccess: interval, FDSN, raw-record SHA-256, and
+source sample index. Each record header and timing precision is independently
+verified before amplitudes; continuous signal processing does not reset at
+transport boundaries. Registration SHA-256 is
+`696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`.
+No completion row or scientific gate changes state.
+
+### 3.4 Exact next scientific action
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
-→ register a genuinely new corpus or independent-reference strategy
-→ resolve any durable timing/reference decision through an ADR
-→ pass a public end-to-end Rust-exporter/Python-evaluator fixture
+→ preserve ADR-0048 / EXP-0010 registration before implementation
+→ implement and pass its public two-station/multi-interval Rust/Python fixture
+→ merge the exact public implementation
 → merge an exact execution binding before any new private access
 → issue the next honest C1 disposition
 ```
@@ -161,7 +177,7 @@ Do not:
 ## 4. Software-completion critical path
 
 ```text
-S1. Register a genuinely new Gate-A strategy and obtain a C1 disposition
+S1. Implement the registered EXP-0010 reference and obtain a C1 disposition
 S2. Select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,
