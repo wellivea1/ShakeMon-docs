@@ -93,3 +93,17 @@ Current records:
   retry and requires a public-only stage-contract audit before any new private
   strategy. No detector selection, latency, warning, or operational claim is
   authorized.
+- `EXP-0011` — registered bounded combined-target successor. Public PR #103
+  completes ADR-0050's project-authored audit and isolates the existing
+  reference's permanent 0.25/0.4/22/25 Hz spectral taper as a specific
+  value-independent target mismatch: all low-transition registered cases fail,
+  while every no-extra-prefilter control passes. ADR-0051 selects a new
+  finalized reference that composes the ObsPy evalresp inverse atomically with
+  the independently designed fourth-order 0.5–20 Hz target and fixed declared
+  delay, without water level, prefilter, zero-mean, time taper, production
+  coefficients, or production values. Registration SHA-256 is
+  `08a086b47fd3700e5dfaf676796dc645a66349bde08b9b0413b412655e47f338`.
+  Corpus, production DSP, record/sample identity, thresholds, edges, review
+  classes, artifact cap, and claims are unchanged. No implementation or private
+  access is authorized until this registration, a public implementation, and a
+  separate exact execution binding merge in that order.

@@ -185,6 +185,24 @@ orientation, and segmentation at exact intermediate checkpoints for both
 registered response families. Do not choose production or the finalized
 reference as authoritative, relax a limit, or retry EXP-0010 from this outcome.
 
+Public PR #103 completes that prerequisite for all registered bounded-full root
+families. It binds the actual Rust cascade, residual FIR, state/reset, validity,
+resampling, and orientation to an independent SciPy fixture. Passband controls
+agree. The registered finalized reference's permanent 0.25/0.4/22/25 Hz taper
+alone produces a frozen low-transition failure in every family; removing only
+that spectral taper makes every control pass. This isolates a value-independent
+contract divergence without identifying physical authority or explaining any
+private EXP-0010 value.
+
+ADR-0051 and EXP-0011 register the successor before implementation. The new
+finalized oracle composes the full ObsPy evalresp inverse atomically with an
+independently designed fourth-order 0.5–20 Hz target and the fixed declared
+residual delay. It uses no water level, prefilter, zero-mean, time taper,
+production coefficient, or production value. Exact raw-record/sample identity,
+production DSP, corpus, response grids, natural limits, edges, review classes,
+and claims remain unchanged. A public cross-language gate and a later exact
+execution binding must merge before one wholly fresh private attempt.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing

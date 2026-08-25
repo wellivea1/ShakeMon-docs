@@ -1,0 +1,156 @@
+{
+  "schema_version": "eew.adr0050-public-stage-contract-audit-report/1",
+  "date": "2026-08-25",
+  "audit_identity": "eew-reference/adr0050-public-stage-contract-audit/1",
+  "related_gate": "DSP_Gate_A_C1_prerequisite_only",
+  "evidence_class": "registered_project_authored_synthetic_fault_injection",
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "pull_request": 103,
+    "implementation_commit": "8f0194e429e55ed39082d885724664c378e8513c",
+    "merged_main_commit": "9811db1add2b7fa120771a869b2308d7f7ec783b",
+    "merged_main_tree": "40ef352e7fa52e1d375aa45be08d137a91e095c9"
+  },
+  "machine_fixture": {
+    "path": "tests/fixtures/gate-a-contract-audit/v1/reference.json",
+    "bytes": 178659,
+    "sha256": "4e6555f8d2b819baeffbe7db1cab1d425b6b3465d94ebb9575c5ebc18a830a7c",
+    "deterministic_summary_sha256": "a8ae3bd3b6bd45189f29c4765bbc3ef981db34d506a2cd9f48edba45cebcf261",
+    "source_sha256": "7d0a6e212fe2d7caa2105b6eaabb6188fa0010a385887b833eedff434afc0960",
+    "test_sha256": "f2bd94cea557a96d0e4fad8ebf0b3aa5f5352c721e59e85e17d66b63fc27dc7f",
+    "generator_sha256": "eda5aa9ef491096dee9eafd8dc2dbe27886fbfcd928a4f3838b7147703c43588",
+    "requirements_sha256": "3e604e0af3ba6a452e817a5d7ae24a5c0bf6e4184ff5d313581c697546989ce8"
+  },
+  "runtime": {
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "rust": "1.97.0",
+    "platform": "x86_64-pc-windows-msvc",
+    "network_access": false
+  },
+  "scope": {
+    "root_families": ["0/4", "2/4", "4/6"],
+    "signals": [
+      "impulse_step_and_multitone_cross_language_vector",
+      "passband_sinusoids",
+      "low_transition_sinusoids",
+      "high_transition_sinusoids",
+      "both_transition_sinusoids",
+      "deterministic_broadband"
+    ],
+    "stage_boundaries": [
+      "bounded_response_initializer",
+      "fourth_order_target_passband",
+      "selected_residual_FIR",
+      "finalized_reference_time_preprocess",
+      "finalized_reference_permanent_spectral_prefilter",
+      "causal_100_to_50_Hz_resampling",
+      "transport_boundary_state_preservation",
+      "gap_and_overlap_zero_state_reset",
+      "response_and_resampling_validity_edges",
+      "oblique_StationXML_orientation"
+    ],
+    "private_exp0010_values_used": false,
+    "provider_payload_used": false,
+    "sealed_artifact_used": false,
+    "protected_slice_used": false
+  },
+  "frozen_natural_limits_used_as_diagnostic": {
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio": [0.98, 1.02],
+    "absolute_peak_ratio": [0.95, 1.05],
+    "zero_lag_pearson_minimum": 0.995,
+    "best_lag": 0
+  },
+  "family_results": [
+    {
+      "family": "0/4",
+      "passband_registered_normalized_rmse": 0.0003233982896537114,
+      "low_transition_registered_normalized_rmse": 0.13492471206881487,
+      "low_transition_registered_zero_lag_pearson": 0.9911456512381351,
+      "low_transition_registered_absolute_peak_ratio": 1.1295139569709596,
+      "low_transition_no_extra_prefilter_normalized_rmse": 0.0002976791815998665,
+      "registered_verdict": "fail",
+      "no_extra_prefilter_verdict": "pass"
+    },
+    {
+      "family": "2/4",
+      "passband_registered_normalized_rmse": 0.0003725493956059458,
+      "low_transition_registered_normalized_rmse": 0.13491314110381591,
+      "low_transition_registered_zero_lag_pearson": 0.9911478520721336,
+      "low_transition_registered_absolute_peak_ratio": 1.1295341554077425,
+      "low_transition_no_extra_prefilter_normalized_rmse": 0.0003420985120483476,
+      "registered_verdict": "fail",
+      "no_extra_prefilter_verdict": "pass"
+    },
+    {
+      "family": "4/6",
+      "passband_registered_normalized_rmse": 0.0003725483158480054,
+      "low_transition_registered_normalized_rmse": 0.13491314129316467,
+      "low_transition_registered_zero_lag_pearson": 0.9911478520317812,
+      "low_transition_registered_absolute_peak_ratio": 1.1295341550055398,
+      "low_transition_no_extra_prefilter_normalized_rmse": 0.00034209780508378553,
+      "registered_verdict": "fail",
+      "no_extra_prefilter_verdict": "pass"
+    }
+  ],
+  "stage_invariants": {
+    "all_passband_registered_comparisons_pass": true,
+    "all_low_transition_registered_comparisons_fail": true,
+    "all_low_transition_no_extra_prefilter_controls_pass": true,
+    "time_preprocess_alone_is_primary_divergence": false,
+    "maximum_python_chunked_vs_one_shot_correction_delta": 3.552713678800501e-14,
+    "maximum_python_chunked_vs_one_shot_resampling_delta": 2.353672812205332e-14,
+    "orientation_maximum_reconstruction_delta": 7.105427357601e-15,
+    "rust_cross_language_binding_pass": true,
+    "transport_boundary_state_preserved": true,
+    "gap_overlap_state_reset_explicit": true,
+    "warmup_and_resampling_validity_edges_explicit": true
+  },
+  "local_gate": {
+    "cargo_xtask_ci": "pass",
+    "rust_tests": 1401,
+    "rust_failures": 0,
+    "python_tests": 210,
+    "python_failures": 0,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "strict_rust_and_python_lints": "pass",
+    "doctests_rustdoc_dependency_policy_differential_context_and_repository_lints": "pass"
+  },
+  "hosted_run": {
+    "run_id": 32901249328,
+    "jobs": 12,
+    "jobs_with_executed_steps": 0,
+    "evidence": "none_runner_refusal"
+  },
+  "result": {
+    "audit_prerequisite_verdict": "pass",
+    "specific_value_independent_divergence": "the_finalized_reference_permanent_0.25_0.4_22_25_Hz_spectral_taper_removes_low_transition_energy_that_the_declared_causal_target_attenuates_but_retains",
+    "implementation_defect_proven": false,
+    "production_authority_proven": false,
+    "reference_authority_proven": false,
+    "private_exp0010_failure_causally_attributed": false,
+    "scientifically_justified_successor_strategy_available": true,
+    "successor_strategy": "independent_evalresp_inverse_composed_atomically_with_the_declared_target_transfer_without_extra_prefilter_or_time_preprocess"
+  },
+  "gate_effect": {
+    "EXP_0010": "remains_terminal_fail",
+    "DSP_Gate_A": "remains_failed",
+    "C1": "remains_failed",
+    "real_data_detector_tuning_authorized": false,
+    "new_private_access_authorized_by_this_report": false,
+    "new_registration_and_exact_execution_binding_required": true
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  }
+}

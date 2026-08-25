@@ -69,7 +69,11 @@ response grids pass, both station floors pass, and best lag is zero; every
 natural channel/axis/station comparison nevertheless fails the frozen NRMSE and
 Pearson limits. EXP-0010 and C1 close at `fail_stage_two_numerical_threshold`.
 ADR-0050 requires a public-only stage-contract audit before any successor
-private strategy.
+private strategy. Public PR #103 completes that audit and isolates the existing
+reference's permanent 0.25/0.4/22/25 Hz taper as a value-independent target
+mismatch. ADR-0051/EXP-0011 register a bounded combined-target finalized oracle
+before implementation; C1 remains failed and no private reaccess is authorized
+until the public implementation and a separate exact binding merge.
 
 Only a C1-passing stream class may support real detector comparison, threshold
 tuning, baseline selection, or performance claims.
@@ -170,13 +174,13 @@ excluded_with_reason
 ```
 
 Do not repeatedly reinterpret the same private corpus, reference convention,
-or threshold to manufacture a pass. Under ADR-0050, the current S1 action is a
-public-code/project-fixture stage audit covering both response families,
-response correction, preprocessing, causal state, validity edges, resampling,
-orientation, and segmentation. A successor private comparison requires a
-specific value-independent contradiction or scientifically justified new
-reference, an accepted ADR where needed, a new registration, a passing public
-entry fixture, and an exact pre-access binding.
+or threshold to manufacture a pass. ADR-0050's public audit is complete and
+ADR-0051/EXP-0011 register the justified successor. The current S1 action is to
+implement the independent evalresp-composed fourth-order 0.5–20 Hz target on
+public fixtures, preserving response correction, causal state, validity,
+resampling, orientation, segmentation, raw-record/sample identity, limits, and
+reviews. A successor private comparison still requires the passing public entry
+fixture, public merge, and a separately merged exact pre-access binding.
 
 ### S2 — transparent detector/picker selection
 
@@ -456,9 +460,9 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Register a genuinely new corpus or independent-reference strategy, pass the
-public end-to-end cross-language entry gate, and freeze its exact binding before
-any private access.
+With the EXP-0011 pre-implementation registration merged, implement and pass
+its public end-to-end combined-target entry gate, then freeze and merge its
+exact binding before any private access.
 
 If C1 passes, begin the registered transparent detector/picker comparison.
 If C1 does not pass, close the lineage and register a genuinely new scientific

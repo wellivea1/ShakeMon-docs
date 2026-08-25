@@ -494,3 +494,18 @@ Current EXP-0010 pre-access evidence:
   class-5 result justifies ADR-0048/EXP-0010 raw-record SHA/source-index
   registration; it is not a C1, detector, latency, warning, or operational
   result.
+
+Current ADR-0050 audit and EXP-0011 pre-access evidence:
+
+- [`2026-08-25-adr0050-public-stage-contract-audit.md`](2026-08-25-adr0050-public-stage-contract-audit.md)
+  and
+  [`2026-08-25-adr0050-public-stage-contract-audit.json`](2026-08-25-adr0050-public-stage-contract-audit.json),
+  the public-only project-authored response/preprocessing/state/validity/
+  resampling/orientation audit merged through public PR #103. All passband
+  controls pass; the permanent finalized-reference 0.25/0.4/22/25 Hz taper
+  makes every low-transition family fail, while every no-extra-prefilter
+  control passes. The audit prerequisite passes and justifies ADR-0051/
+  EXP-0011's bounded combined-target reference, but it does not identify either
+  side as physical truth, attribute any private EXP-0010 value, pass C1, or
+  authorize private access, detector selection, latency, warning, or
+  operational claims.
