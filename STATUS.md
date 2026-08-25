@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        9811db1add2b7fa120771a869b2308d7f7ec783b
-Exact public tree:  40ef352e7fa52e1d375aa45be08d137a91e095c9
+Public main:        7d8eb48bad28e07d78ce0e8579a846bd6a3e76f3
+Exact public tree:  51dc419a1995cfaf376dc8f59a808d1c2c1c0b6d
 Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
 ```
 
@@ -25,8 +25,8 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,401 Rust tests, zero failed
-210 locked Python tests, zero failed
+1,402 Rust tests, zero failed
+232 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -35,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32901249328
+environment evidence remain unobserved because GitHub Actions run 32910074313
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -282,7 +282,28 @@ odd RFFT grid ends at `49.904761904761905 Hz`. ADR-0052 therefore requires the
 first even default SciPy next-fast length at or above twice the segment. Additive
 correction 1 is SHA-256
 `999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`,
-4,429 bytes. No corrected implementation or private reaccess has occurred.
+4,429 bytes.
+
+Public PR #105 implements the correction at merged main
+`7d8eb48bad28e07d78ce0e8579a846bd6a3e76f3`, tree
+`51dc419a1995cfaf376dc8f59a808d1c2c1c0b6d`. The immutable v1 fixture remains
+byte-identical; corrected v2 is 40,604 bytes with SHA-256
+`e2922ebb8d6a9295ef1fcdc24c309a94429570a23f86ea88703d6980d540e5f6`
+and deterministic summary SHA-256
+`5a6770b428c3f55bd4af8eadc48fb8a2cae28f4bafa37120af4ec016718de30d`.
+The exact tree passes 1,402 Rust and 232 locked Python tests plus the complete
+aggregate gate. Hosted run `32910074313` created twelve jobs with zero executed
+steps and adds no evidence.
+
+The additive corrected execution binding is
+`evidence/experiments/EXP-0011-bounded-target-reference-execution-binding-2.json`,
+SHA-256
+`215b3ac3185c2772a5984fb10e2caa0969ebed4ee40dc5077956c59ef39bfdcc`,
+21,467 bytes. It binds both registration hashes, retains the first attempt and
+its production artifact as immutable and nonreusable, pins the corrected public
+commit/tree, sources, locks, tools, commands, resource caps, and no-clobber
+order, and records no corrected private reaccess. This binding must merge before
+the one wholly fresh corrected attempt.
 
 ### 3.5 Exact next scientific action
 
@@ -293,9 +314,9 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain merged ADR-0051 and the EXP-0011 pre-implementation registration
 → retain merged public PR #104 and its complete local entry gate
 → retain the first exact binding and pre-metric grid-refusal attempt
-→ retain ADR-0052 and correction 1 before corrected implementation
-→ implement/gate/merge the even-grid correction on public fixtures only
-→ merge a new additive binding before another wholly fresh attempt
+→ retain ADR-0052 and correction 1
+→ retain merged public PR #105 and its complete local gate
+→ merge corrected additive binding 2 before another wholly fresh attempt
 → report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
 
@@ -307,7 +328,8 @@ Do not:
   review class;
 - add another EXP-0009 interpretation after its valid scientific result.
 - retry EXP-0010, revise its thresholds, or reinterpret its completed result.
-- open private data before the EXP-0011 public merge and exact binding.
+- open private data before the corrected EXP-0011 public merge and additive
+  binding 2.
 
 ## 4. Software-completion critical path
 
