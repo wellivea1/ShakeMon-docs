@@ -1383,6 +1383,32 @@ ADR-0047 and EXP-0009 freeze a new development-only reference lineage
 The completed attempt is class-4 historical scientific replay, not a C1 pass,
 detector selection, latency result, warning claim, or operational qualification.
 
+### Registered successor supplement — EXP-0010 raw-record sample reference
+
+ADR-0048 and EXP-0010 add a new pre-implementation reference registration
+**without changing any completion-row state**:
+
+- a project-authored two-record miniSEED fixture reproduces a +93,000 ns record
+  boundary, while ObsPy 1.5.0 returns one 12-sample trace anchored to record A
+  in both header-only and full-decode modes;
+- the successor key is exact interval, FDSN, raw-record SHA-256, and source
+  sample index, all finalized from record headers before amplitudes;
+- independently decoded record timing must reproduce the exported ADR-0036
+  owner observation and residual exactly; a coalesced trace start cannot define
+  a later record's sample identity;
+- response/filter/resampling state remains continuous across admitted transport
+  records, and the production chain, corpus, floors, edges, limits, and review
+  classes remain unchanged; and
+- registration SHA-256
+  `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`
+  requires the actual Rust exporter and Python evaluator to pass the complete
+  public two-station/multi-interval cross-language fixture before any private
+  access, implementation binding, or scientific attempt.
+
+This is class-5 synthetic/fault evidence plus a frozen future class-4
+comparison protocol. It is not a C1 result, detector selection, latency result,
+warning claim, or operational qualification.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -1447,8 +1473,8 @@ acquisition. It is:
 
 1. retain EXP-0008 and EXP-0009 without same-lineage retries, changed reference
    rules, or old-artifact reuse;
-2. register a genuinely new Gate-A corpus or reference strategy, with a public
-   end-to-end cross-language fixture before any private access;
+2. implement the registered ADR-0048/EXP-0010 record-aware strategy and pass its
+   public end-to-end cross-language fixture before any private access;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

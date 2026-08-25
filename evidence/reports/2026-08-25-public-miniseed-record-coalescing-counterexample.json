@@ -1,0 +1,121 @@
+{
+  "schema_version": "eew.public-miniseed-record-coalescing-counterexample/1",
+  "date": "2026-08-25",
+  "gate_ids": [
+    "DSP-Gate-A-pre-access",
+    "EXP-0010-public-counterexample"
+  ],
+  "evidence_class": "registered_project_authored_synthetic_fault_injection",
+  "qualification": "public_value_free_record_topology_and_timing_evidence_only",
+  "code_provenance": {
+    "public_commit": "cf37a1df5f55a22473aa1a5d52aec181ed0141c0",
+    "public_tree": "65dbe28d650d688647d6a69a2c720951fab55ea4",
+    "base_fixture": "tests/fixtures/miniseed-differential/v1/records/v2-int32-little-corrected.mseed",
+    "base_fixture_sha256": "79a1d6f7d6ce26e682f135009f6a48663923c0c232bd35f65057cf188a1621b9",
+    "base_fixture_external_reference": "EarthScope_libmseed_3.5.4_committed_differential_observation"
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.14",
+    "obspy": "1.5.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "network_access": false
+  },
+  "registered_command_identity": "uv_run_offline_locked_python_in_memory_two_record_header_mutation/1",
+  "mutation_recipe": {
+    "record_a": {
+      "base_copy": true,
+      "blockette_count_byte_39": 1,
+      "blockette_1000_next_offset_bytes_50_51_big_endian": 0,
+      "fixed_time_correction_bytes_40_43_big_endian_signed": 0,
+      "byte_61_ignored_padding": 0,
+      "purpose": "miniSEED_2_fixed_header_100_microsecond_precision_record"
+    },
+    "record_b": {
+      "base_copy": true,
+      "fraction_bytes_28_29_big_endian_100_microsecond_units": 4600,
+      "fixed_time_correction_bytes_40_43_big_endian_signed": 0,
+      "blockette_1001_microsecond_offset_byte_61_signed": 93,
+      "purpose": "miniSEED_2_Blockette_1001_one_microsecond_precision_record"
+    },
+    "concatenation": "record_a_then_record_b",
+    "waveform_values_changed": false
+  },
+  "individual_record_observations": {
+    "record_a": {
+      "sha256": "446dccf6d4808e9459b863971508a511313d28c047d50c8c78c0cba5871d7c8f",
+      "start_unix_nanos": 1786669323400000000,
+      "sample_count": 6,
+      "sample_rate_hz": 100,
+      "timing_precision_basis": "mini_seed2_fixed_header",
+      "timing_quantum_nanos": 100000
+    },
+    "record_b": {
+      "sha256": "79b07ea78e6c48f290b15053e552c878b500cb0c71a342ee56318f8563a3cb15",
+      "start_unix_nanos": 1786669323460093000,
+      "sample_count": 6,
+      "sample_rate_hz": 100,
+      "timing_precision_basis": "mini_seed2_blockette1001",
+      "timing_quantum_nanos": 1000
+    },
+    "record_a_expected_next_unix_nanos": 1786669323460000000,
+    "signed_boundary_residual_nanos": 93000,
+    "adr0036_allowed_residual_nanos": 101001,
+    "inside_allowed_residual": true,
+    "strictly_below_half_period": true
+  },
+  "whole_object_observations": {
+    "default_details": false,
+    "headonly": {
+      "trace_count": 1,
+      "trace_start_unix_nanos": 1786669323400000000,
+      "trace_sample_count": 12,
+      "record_b_boundary_retained_as_trace_header": false
+    },
+    "full_decode": {
+      "trace_count": 1,
+      "trace_start_unix_nanos": 1786669323400000000,
+      "trace_sample_count": 12,
+      "record_b_boundary_retained_as_trace_header": false
+    },
+    "details_true_diagnostic": {
+      "trace_count": 2,
+      "first_trace_start_unix_nanos": 1786669323400000000,
+      "first_trace_sample_count": 6,
+      "second_trace_start_unix_nanos": 1786669323460093000,
+      "second_trace_sample_count": 6,
+      "interpretation": "this_quality_transition_splits_but_details_is_not_a_raw_record_sample_identity_contract"
+    }
+  },
+  "verdicts": {
+    "one_record_corrected_timestamps_retained": "pass",
+    "precision_bounded_93000_nanosecond_boundary_registered": "pass",
+    "default_headonly_and_full_topology_equal": "pass",
+    "default_whole_object_trace_retains_record_b_boundary_time": "fail",
+    "coalesced_trace_start_is_sufficient_sample_identity": "fail",
+    "raw_record_hash_and_source_index_strategy_justified_for_registration": "pass"
+  },
+  "reference_limitations": [
+    "synthetic_two_record_case_not_natural_waveform_evidence",
+    "default_ObsPy_1.5.0_behavior_only",
+    "details_true_happens_to_split_this_timing_quality_transition",
+    "does_not_establish_private_corpus_mapping_or_value_agreement",
+    "does_not_validate_detector_picker_latency_warning_or_operations"
+  ],
+  "rights_security_and_privacy": {
+    "provider_data_accessed": false,
+    "private_path_or_value_accessed": false,
+    "project_authored_fixture": true,
+    "new_dependency": false,
+    "public_redistribution_change": false
+  },
+  "claim_limits": {
+    "dsp_gate_a_pass": false,
+    "detector_or_picker_selection": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "freeze_ADR_0048_and_EXP_0010_then_implement_the_public_record_aware_cross_language_fixture_before_private_access"
+}

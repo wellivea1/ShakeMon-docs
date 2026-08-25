@@ -61,9 +61,10 @@ reference conventions. EXP-0009 also closes at `insufficient_evidence`: all six
 response grids pass, but all 346,800 semantic targets have a constant -93,000 ns
 residual outside the frozen 2,001 ns allowance. Natural comparison and every
 required physical-review class are unavailable. No same-lineage retry is
-authorized. S1 now requires a genuinely new registered corpus or independent-
-reference strategy with the public cross-language entry gate before private
-access.
+authorized. ADR-0048/EXP-0010 now register a raw-record SHA/source-sample
+reference after a public fixture reproduces the exact residual and ObsPy record
+coalescing. S1 requires its actual Rust-exporter/Python-evaluator public entry
+gate and exact implementation/binding sequence before private access.
 
 Only a C1-passing stream class may support real detector comparison, threshold
 tuning, baseline selection, or performance claims.
@@ -153,8 +154,9 @@ mode.
 
 ### S1 — C1 disposition
 
-Preserve the completed EXP-0005/0008/0009 lineages and register a genuinely new
-Gate-A strategy. Its eventual exact-bound execution must issue per-stream:
+Preserve the completed EXP-0005/0008/0009 lineages and implement the registered
+ADR-0048/EXP-0010 raw-record/sample strategy. Its eventual exact-bound execution
+must issue per-stream:
 
 ```text
 pass
@@ -166,8 +168,10 @@ excluded_with_reason
 Do not repeatedly reinterpret the same private corpus or timing convention to
 manufacture a pass.
 
-A future cross-language scientific lineage requires a public synthetic end-to-
-end Rust-exporter/Python-evaluator fixture before private access.
+EXP-0010 requires a public synthetic end-to-end Rust-exporter/Python-evaluator
+fixture with two stations, multiple intervals, phase differences, nonzero
+warm-up, boundary overlap, the 93-microsecond coalescing counterexample, exact
+sample owners, and a complete aggregate before private access.
 
 ### S2 — transparent detector/picker selection
 

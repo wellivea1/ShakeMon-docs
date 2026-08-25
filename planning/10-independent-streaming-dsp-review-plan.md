@@ -160,6 +160,16 @@ lag, relabel a timestamp, bridge a gap, or interpolate silently to make a
 comparison exist. ADR-0047 owns the first such development-only convention;
 its result cannot rewrite the earlier exact-join lineage.
 
+EXP-0009 showed that an independently decoded whole-object trace may itself be
+too coarse an identity: ObsPy/libmseed can coalesce finite-precision adjacent
+records under the first record's trace start. ADR-0048 owns the successor
+record-aware convention. It pairs only an independently hashed raw record and
+source sample index, validates that record's corrected timestamp and precision,
+and processes explicit uninterrupted segments without resetting at transport
+boundaries. A coalesced trace start cannot stand in for a later record header.
+This convention requires the registered public Rust-exporter/Python-evaluator
+fixture before any private execution and cannot rewrite EXP-0009's result.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing

@@ -72,3 +72,16 @@ Current records:
   and every physical-review class are unavailable. EXP-0009 is complete at
   `insufficient_evidence`; no same-lineage retry, detector selection, latency,
   warning, or operational claim is authorized.
+- `EXP-0010` — pre-access raw-record content/source-sample successor. A public
+  two-record miniSEED fixture reproduces the exact 93,000 ns boundary while
+  ObsPy 1.5.0 coalesces both records beneath the first record's trace start.
+  ADR-0048 therefore freezes exact interval/FDSN/raw-record-SHA/source-index
+  ownership, independent per-record header verification, and continuous
+  record-aware reference processing. The production chain, corpus, floors,
+  edges, response convention, numerical limits, and physical-review classes
+  remain unchanged. Registration SHA-256 is
+  `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`.
+  The actual Rust exporter and Python evaluator must first pass the registered
+  two-station/multi-interval public cross-language fixture; no private access,
+  old-artifact reuse, detector selection, latency, warning, or operational
+  claim is authorized.
