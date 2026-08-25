@@ -304,6 +304,17 @@ failed.
   `55ef051494821d610507c30c8fd24d1a1bd947aa10bf94463f6168b29b6f637d`
   and
   `b78a53cba0e1d6578c7c811377fa49ce175f1598d8fcc82ea01a8b5f8c74d116`.
+- Public EXP-0011 fixture: SHA-256
+  `b6567b0d0c7e0e230ce758cee7b6c1feb7cb0b2ea982862eb5f49020d125ba10`,
+  deterministic summary
+  `cc827b8b383203f3142d63d206a66f1aded3fbfffb3dc7e3c5a6d3b588d3757c`.
+- Public implementation: PR #104, implementation commit
+  `43098f5d092457b1f1cb3e19bd407672304b1199`, merged main
+  `d62e79f411a5596b35b157578c415d43e5b6ac02`, tree
+  `da3dfdf8fc54c9cd62a6fde4e3577d3532d26939`.
+- Exact execution binding: SHA-256
+  `3882d5e50f64969eb50ffb23f43801045dd00c14b5e53de6bd9a6cb1a0415ad5`,
+  16,940 bytes.
 - Runtime: Python 3.14, NumPy 2.5.2, SciPy 1.18.0, ObsPy 1.5.0.
 - Data/provider terms: unchanged `scedc-aws-direct-grant/2026-08-16`, SCEDC
   DOI `10.7909/C3WD3xH1`, CI DOI `10.7914/SN/CI`; exact local reuse only.
@@ -317,11 +328,23 @@ failed.
 
 ## Results
 
-Not executed. No implementation or private access is authorized until this
-registration merges, the public implementation and full gate merge, and a
-separate exact execution binding merges.
+The public implementation and entry audit are complete without private access.
+All eighteen bounded-target comparisons pass the frozen limits across `0/4`,
+`2/4`, and `4/6`; the old-prefilter low-transition controls and every deliberate
+response/target mutation fail. Actual ObsPy evalresp root-family tests, the
+Rust stage hash binding, and the Rust-generated raw-record fixture pass. The
+exact public tree passes 1,402 Rust and 226 locked Python tests, 28,107
+fuzz-smoke cases, and the complete local gate. Hosted run `32905607499` executes
+zero steps and adds no evidence.
+
+The additive exact execution binding is now prepared with private access still
+false. The provider natural-record attempt has not run. No EXP-0008/0009/0010
+sealed artifact has been opened or reused.
 
 ## Decision
 
-Registered only. EXP-0010 remains failed; DSP Gate A and C1 remain failed.
-Proceed to public synthetic implementation without private access.
+Public entry boundary accepted; natural execution pending the separately merged
+exact binding. EXP-0010 remains failed; DSP Gate A and C1 remain failed until a
+fresh EXP-0011 result supports a new verdict. Merge the binding, then perform at
+most one exact fresh no-clobber exporter/evaluator attempt without partial
+inspection.

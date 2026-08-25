@@ -251,9 +251,9 @@ coefficient reuse, or another hidden preprocessing target.
 
 **Mitigation:** keep C1 and real-data detector tuning closed; preserve distinct
 causal/finalized representations; do not relax thresholds, fit shifts, reuse
-sealed artifacts, or declare either implementation authoritative. Merge the
-EXP-0011 registration, public implementation, and exact execution binding in
-that order before one fresh offline attempt.
+sealed artifacts, or declare either implementation authoritative. The
+EXP-0011 registration and public implementation have merged in order; merge the
+prepared exact execution binding before one fresh offline attempt.
 
 ## 3. Open decisions requiring ADRs
 

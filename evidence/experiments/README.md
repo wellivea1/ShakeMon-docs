@@ -104,6 +104,10 @@ Current records:
   coefficients, or production values. Registration SHA-256 is
   `08a086b47fd3700e5dfaf676796dc645a66349bde08b9b0413b412655e47f338`.
   Corpus, production DSP, record/sample identity, thresholds, edges, review
-  classes, artifact cap, and claims are unchanged. No implementation or private
-  access is authorized until this registration, a public implementation, and a
-  separate exact execution binding merge in that order.
+  classes, artifact cap, and claims are unchanged. Public PR #104 merges the
+  exact evaluator and entry audit after 1,402 Rust and 226 locked Python tests.
+  Its 18 family/signal comparisons pass, while every retained old-prefilter and
+  response/target mutation control fails. The separate pre-access binding is
+  SHA-256
+  `3882d5e50f64969eb50ffb23f43801045dd00c14b5e53de6bd9a6cb1a0415ad5`;
+  no private or prior sealed artifact was accessed while it was authored.
