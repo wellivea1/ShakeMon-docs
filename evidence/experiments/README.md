@@ -51,7 +51,11 @@ Current records:
   is frozen before implementation or private reaccess; interpolation, fitted
   shifts, timestamp relabeling, old-artifact reuse, new objects, protected
   access, and detector/latency/warning claims remain prohibited. Public PR #99
-  and all registered local gates now pass; the exact additive execution binding
-  is frozen at SHA-256
-  `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`
-  before any private EXP-0009 attempt.
+  and its initial execution binding preceded one invalid target-set attempt:
+  the evaluator emitted no aggregate or diagnostic and no scientific outcome
+  was observed. Public PR #100 corrects stale cross-station candidate selection
+  and invalid warm-up-prefix admission with 24 focused tests and the complete
+  local gate. Its additive replacement binding is frozen at SHA-256
+  `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`;
+  it must merge before a fresh corrected no-clobber attempt, and the first
+  sealed production artifact is not reusable.

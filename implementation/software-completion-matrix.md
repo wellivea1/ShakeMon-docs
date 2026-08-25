@@ -1311,11 +1311,10 @@ and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-interval-scope-attempt.
 and `evidence/reports/2026-08-24-exp0008-stage-2-invalid-observation-time-attempt.{md,json}`
 and `evidence/reports/2026-08-24-exp0008-stage-2-evaluation.{md,json}`.
 
-### Current-lineage supplement — EXP-0009 pre-access semantic reference registration
+### Current-lineage supplement — EXP-0009 semantic reference correction
 
 ADR-0047 and EXP-0009 freeze a new development-only reference lineage
-**without changing any completion-row state and before implementation or
-private waveform/Stage-2 value reaccess**:
+**without changing any completion-row state**:
 
 - EXP-0008 remains complete at `insufficient_evidence`; none of its sealed
   exports is reusable or reinterpretable. Its Stage-1 pass and zero exact-join
@@ -1343,8 +1342,21 @@ private waveform/Stage-2 value reaccess**:
   fault matrix, focused gates, and complete local gate pass. The exact internal
   execution binding is frozen at SHA-256
   `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`;
-  only after that binding merges may one fresh no-clobber private exporter/
-  evaluator attempt run outside Git.
+- after that binding merged, the first exporter emitted one sealed artifact and
+  the evaluator failed before metrics or output because semantic targets for a
+  GSC stream were filtered through a stale PASC candidate set. No private value
+  or partial output was inspected and no scientific outcome exists;
+- the bounded audit also found that target extraction admitted invalid warm-up
+  values instead of the frozen valid suffix. Public PR #100 corrects both
+  target-set defects and passes 24 focused tests, all 193 Python tests, and the
+  complete 1,400-test local gate without changing any scientific convention;
+  and
+- the invalid attempt is retained in
+  `evidence/reports/2026-08-24-exp0009-invalid-semantic-target-set-attempt.{md,json}`.
+  The replacement binding, SHA-256
+  `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`,
+  forbids old-artifact reuse and must merge before an entirely new corrected
+  no-clobber private exporter/evaluator attempt.
 
 This is pre-access configuration and an accepted architecture decision, not a
 scientific result, C1 pass, detector selection, latency result, warning claim,
@@ -1394,17 +1406,20 @@ publicly merged and replacement-bound before the seventh exporter/evaluator
 completes. All six response-grid comparisons pass, but both stations have zero
 exact natural-record timestamp joins and every required physical-review class
 is unavailable. EXP-0008 and C1 close at preregistered
-`insufficient_evidence`. ADR-0047 and EXP-0009 now freeze a distinct, value-
-independent semantic-sample reference convention. Public implementation and
-local synthetic gates are complete and the exact internal execution binding is
-frozen before private reaccess; no EXP-0009 scientific result exists yet.
+`insufficient_evidence`. ADR-0047 and EXP-0009 freeze a distinct, value-
+independent semantic-sample reference convention. Its first exact-bound attempt
+is retained as invalid target-set harness evidence with one sealed, nonreusable
+production artifact and no aggregate result. Public PR #100 corrects station
+isolation and valid-suffix selection; its local gates pass and its exact
+replacement binding is frozen before corrected private reaccess. No EXP-0009
+scientific result exists yet.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
 1. retain EXP-0008 without a same-lineage retry or changed reference rule;
-2. execute EXP-0009 only after the frozen internal binding merges and only
-   through its one fresh no-clobber artifact set, preserving
+2. execute corrected EXP-0009 only after the replacement internal binding
+   merges and only through an entirely new no-clobber artifact set, preserving
    both timestamps and prohibiting fit, interpolation, relabeling, or old-
    artifact reuse;
 3. run continuous detector/picker evaluation and baseline selection only after

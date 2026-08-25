@@ -1,6 +1,7 @@
 # EXP-0009 — Metadata-derived semantic production-grid reference
 
-- Status: registered; implementation and private execution not started
+- Status: first exact-bound attempt invalid; target-set correction merged;
+  replacement binding frozen; corrected execution not started
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
@@ -377,29 +378,50 @@ evidence and leave C1 unpassed.
 
 ## Results
 
-Public implementation is complete and merged through PR #99 at public main
-commit `92eccf351b014752cdf861c30bc362092b0d4789`, tree
-`548ed1516efa7f5e58a45ce5661160e470c335c4`. The exact implementation commit is
-`ae1d1401a637a2e3cac636a0d261c67a44e6a292`. The value-free exporter/evaluator
-contract passed 22 Rust example tests in both debug and release, 22 focused
-EXP-0009 Python tests, the complete 191-test Python suite, Ruff, strict mypy,
-and `cargo xtask ci` with 1,400 Rust tests and 28,107 deterministic fuzz-smoke
-cases. Hosted PR run `32792090395` executed zero steps in all 12 jobs; it is
-infrastructure refusal evidence, not a code result.
-
-The additive path-free execution binding is
-`evidence/experiments/EXP-0009-metadata-derived-semantic-reference-execution-binding.json`,
-SHA-256 `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`,
-13,001 bytes. It freezes the merged public commit/tree, every relevant source
-and lock hash, exact package versions, the unchanged Stage-1/criteria lineage,
-new schema and method identities, exact commands, one-invocation limits,
-no-clobber ordering, artifact cap, and claim boundary. It must merge internally
+Initial public implementation merged through PR #99 at public main commit
+`92eccf351b014752cdf861c30bc362092b0d4789`, tree
+`548ed1516efa7f5e58a45ce5661160e470c335c4`, and received the path-free initial
+execution binding, SHA-256
+`da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`,
 before private reaccess.
 
-No EXP-0009 scientific attempt has run. No private waveform or Stage-2 value
-was accessed after registration while implementing, validating, publishing, or
-binding this lineage. EXP-0008 remains the current scientific result:
-`insufficient_evidence`.
+That exact-bound attempt is invalid engineering evidence, not a scientific
+result. The exporter completed once and emitted one sealed 201,462,788-byte
+private artifact, SHA-256
+`901f7da4228f95041dba854a8840c965a3bf875839c3cac2f1e6b5bd1755ff11`.
+One wrapper precheck failed before starting an evaluator process. The corrected
+wrapper then invoked the bound evaluator exactly once; it rejected the semantic
+target set for one GSC stream before any metric, aggregate, diagnostic, or
+reference-amplitude decode. No private value or partial output was inspected.
+The retained reports are
+`../reports/2026-08-24-exp0009-invalid-semantic-target-set-attempt.{md,json}`.
+
+Public inspection found that semantic extraction used a stale configured
+station when selecting candidate timestamps. The bounded correction audit also
+found that targets included invalid warm-up values rather than the production
+denominator's frozen valid suffix. Public PR #100 fixes both without changing
+the corpus, alignment identity, native-index rule, production science, packages,
+floor, edge, response convention, numerical limits, review classes, exclusions,
+or claims. Exact implementation commit
+`fdb547b0084495989f8332b2cc5f5223c7bef864`, merged public main
+`6c5d663d939edc496e641828f83bf1c276d218be`, and tree
+`673f220f9fee791c284cdaa5e8c2feab63511cf9` pass 24 focused EXP-0009 tests,
+all 193 Python tests, Ruff, strict mypy, and `cargo xtask ci` with 1,400 Rust
+tests and 28,107 deterministic fuzz-smoke cases. Hosted PR/main runs
+`32794667051` and `32794731213` executed zero steps in all 12 jobs; they are
+runner billing-refusal evidence, not code results.
+
+The additive path-free replacement binding is
+`EXP-0009-metadata-derived-semantic-reference-target-set-correction-binding.json`,
+SHA-256 `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`,
+14,372 bytes. It retains the invalid attempt, forbids reuse of its sealed
+artifact, and freezes the corrected public commit/tree, every relevant source
+and lock hash, package versions, unchanged Stage-1/criteria lineage, exact
+commands, one-invocation limits, new-parent order, artifact cap, and claim
+boundary. It must merge internally before any corrected private reaccess.
+
+No EXP-0009 attempt has reached an evaluable scientific result. EXP-0008 and
+Gate C1 therefore remain at `insufficient_evidence`.
 
 ## Decision
 

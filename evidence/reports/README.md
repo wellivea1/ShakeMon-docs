@@ -444,3 +444,15 @@ Current EXP-0008 Stage-1/Stage-2 execution evidence:
   required physical-review artifact can be produced. The preregistered verdict
   is `insufficient_evidence`; EXP-0008 is complete without a detector, latency,
   warning, or operational claim.
+
+Current EXP-0009 execution evidence:
+
+- [`2026-08-24-exp0009-invalid-semantic-target-set-attempt.md`](2026-08-24-exp0009-invalid-semantic-target-set-attempt.md)
+  and
+  [`2026-08-24-exp0009-invalid-semantic-target-set-attempt.json`](2026-08-24-exp0009-invalid-semantic-target-set-attempt.json),
+  the initial exact-bound semantic exporter/evaluator attempt. Its exporter
+  emitted one sealed private artifact, but stale cross-station candidate
+  selection caused the evaluator to fail before metrics, aggregate output, or
+  diagnostics. No private value or plot was inspected. Public PR #100 corrects
+  station isolation and frozen valid-suffix target selection; its exact
+  replacement binding must merge before a completely new no-clobber attempt.

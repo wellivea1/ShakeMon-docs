@@ -181,13 +181,17 @@ Current application gaps include:
   seventh exporter/evaluator completes. All response grids pass, but both
   stations have zero exact natural-record joins and no required review artifact
   under the frozen convention. EXP-0008 and C1 close at
-  `insufficient_evidence`. ADR-0047 and EXP-0009 are now frozen before
-  implementation or private reaccess. They reuse the exact development corpus
-  and unchanged production/numerical/review limits, but test one new value-
+  `insufficient_evidence`. ADR-0047 and EXP-0009 freeze one new value-
   independent reference convention: exact stream/window/sample identity with
-  both encoded timestamps and the ADR-0036 precision residual retained. No
-  interpolation, fitted shift, timestamp relabeling, old-artifact reuse, new
-  provider object, or protected access is authorized;
+  both encoded timestamps and the ADR-0036 precision residual retained. Public
+  PR #99 and its internal binding preceded one invalid attempt: the exporter
+  emitted a sealed artifact, but stale cross-station candidate selection caused
+  a pre-metric evaluator refusal. The bounded audit also found invalid warm-up
+  targets. PR #100 corrects station isolation and valid-suffix selection and
+  passes every local gate. Its replacement binding must merge before an
+  entirely new no-clobber attempt. No interpolation, fitted shift, timestamp
+  relabeling, old-artifact reuse, new provider object, or protected access is
+  authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -231,8 +235,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → required physical review unavailable; C1 insufficient evidence; EXP-0008 closed
 → ADR-0047 accepted and EXP-0009 registered before implementation/private reaccess
 → value-independent semantic exporter/evaluator passes every registered local gate
-→ public PR #99 merged; exact source/lock/package/command binding frozen internally
-→ only then run one fresh private export/evaluation; never reuse EXP-0008 artifacts
+→ public PR #99 and initial source/lock/package/command binding merged
+→ first exporter succeeds; evaluator rejects stale cross-station target set; sealed export
+→ station-isolation and valid-suffix correction gated and merged through PR #100
+→ exact replacement binding frozen; merge before any corrected private reaccess
+→ only then run one entirely new export/evaluation; never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
