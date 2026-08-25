@@ -13,6 +13,13 @@
 - Frozen machine registration:
   `EXP-0010-raw-record-sample-reference-registration.json`, SHA-256
   `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`
+- Required additive pre-access correction:
+  `EXP-0010-raw-record-sample-reference-registration-correction-1.json`,
+  SHA-256
+  `e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7`
+  (ADR-0049). The original registration remains immutable; the correction
+  restores only its claimed-unchanged response-grid cardinalities from
+  `20001/5001` to the frozen `16385/4097` values.
 
 ## Hypothesis
 
@@ -176,7 +183,7 @@ remaining count exceeds the floor.
 ### Response grids
 
 Freshly recompute all six EXP-0008/0009 response grids with the unchanged
-limits:
+limits and the exact inherited `16385`-point fine / `4097`-point coarse grids:
 
 - engine maximum magnitude difference `<= 1e-6`;
 - engine RMS magnitude difference `<= 1e-7`;
