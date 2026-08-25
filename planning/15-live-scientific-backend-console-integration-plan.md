@@ -179,8 +179,11 @@ ADR-0051/EXP-0011 register the justified successor. Public PR #104 now merges
 the independent evalresp-composed fourth-order 0.5–20 Hz target and passing
 entry audit while preserving response correction, causal state, validity,
 resampling, orientation, segmentation, raw-record/sample identity, limits, and
-reviews. The current S1 action is to merge the separately prepared exact
-pre-access binding, then execute its one fresh no-clobber private attempt.
+reviews. The first exact binding merged and one fresh exporter completed, but
+the evaluator refused before metrics on an odd FFT/evalresp grid mismatch.
+ADR-0052/correction 1 now require the current S1 action: implement and merge the
+even-grid correction publicly, merge a new binding, then use an entirely fresh
+no-clobber parent without reusing the first export.
 
 ### S2 — transparent detector/picker selection
 
@@ -460,9 +463,10 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-With the EXP-0011 registration and public end-to-end combined-target entry gate
-merged, merge the prepared exact binding before any private access, then run its
-one fresh no-clobber exporter/evaluator attempt without partial inspection.
+Retain the invalid first EXP-0011 attempt and nonreusable export. Implement and
+merge ADR-0052's even-grid correction on public fixtures, merge a new exact
+binding before private reaccess, then run another wholly fresh no-clobber
+exporter/evaluator attempt without partial inspection.
 
 If C1 passes, begin the registered transparent detector/picker comparison.
 If C1 does not pass, close the lineage and register a genuinely new scientific

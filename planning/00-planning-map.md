@@ -287,8 +287,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → permanent finalized-reference spectral taper isolated as contract divergence
 → ADR-0051 accepted and EXP-0011 bounded combined-target oracle registered
 → public combined-target implementation and fixture merged through PR #104
-→ separate exact execution binding prepared without private access
-→ merge that binding before one fresh offline attempt
+→ separate exact execution binding merged before one fresh attempt
+→ exporter succeeds; evaluator refuses pre-metric odd FFT/evalresp grid mismatch
+→ ADR-0052 and additive correction 1 require an even next-fast grid
+→ public correction, new binding, and entirely fresh attempt in that order
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
