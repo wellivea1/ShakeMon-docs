@@ -253,7 +253,10 @@ coefficient reuse, or another hidden preprocessing target.
 causal/finalized representations; do not relax thresholds, fit shifts, reuse
 sealed artifacts, or declare either implementation authoritative. The
 EXP-0011 registration and public implementation have merged in order; merge the
-prepared exact execution binding before one fresh offline attempt.
+exact execution binding before one fresh offline attempt. That attempt exposed
+a pre-metric odd-FFT/evalresp grid contradiction. ADR-0052 and additive
+correction 1 now require a public even-grid correction and new exact binding
+before any private reaccess; the first export is nonreusable.
 
 ## 3. Open decisions requiring ADRs
 

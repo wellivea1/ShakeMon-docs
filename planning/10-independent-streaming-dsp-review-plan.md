@@ -210,6 +210,13 @@ record/sample bindings. The next boundary is the separately prepared exact
 execution binding; no private value or sealed prior artifact was accessed while
 it was authored.
 
+After the first binding merged, the fresh exporter completed but the evaluator
+refused before metrics: default SciPy next-fast length can be odd, while ObsPy
+evalresp includes the sample-interval Nyquist and NumPy's odd RFFT does not.
+ADR-0052/correction 1 require the first even next-fast length. The correction
+must pass and merge publicly, then receive a new exact binding before another
+fresh parent; the first export is sealed and nonreusable.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing

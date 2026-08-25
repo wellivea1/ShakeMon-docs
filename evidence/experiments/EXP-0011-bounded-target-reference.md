@@ -315,6 +315,9 @@ failed.
 - Exact execution binding: SHA-256
   `3882d5e50f64969eb50ffb23f43801045dd00c14b5e53de6bd9a6cb1a0415ad5`,
   16,940 bytes.
+- Registration correction 1: SHA-256
+  `999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`,
+  4,429 bytes; durable decision ADR-0052.
 - Runtime: Python 3.14, NumPy 2.5.2, SciPy 1.18.0, ObsPy 1.5.0.
 - Data/provider terms: unchanged `scedc-aws-direct-grant/2026-08-16`, SCEDC
   DOI `10.7909/C3WD3xH1`, CI DOI `10.7914/SN/CI`; exact local reuse only.
@@ -337,14 +340,25 @@ exact public tree passes 1,402 Rust and 226 locked Python tests, 28,107
 fuzz-smoke cases, and the complete local gate. Hosted run `32905607499` executes
 zero steps and adds no evidence.
 
-The additive exact execution binding is now prepared with private access still
-false. The provider natural-record attempt has not run. No EXP-0008/0009/0010
-sealed artifact has been opened or reused.
+The additive exact binding merged at
+`692e74f6293623cfb8fa4357bb6246e96881d764`. The first fresh exporter invocation
+completed and emitted a sealed 201,274,192-byte artifact with SHA-256
+`6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713`.
+The sole evaluator invocation stopped before creating any aggregate,
+diagnostic directory, mapping report, or metric with `evalresp did not return
+the exact registered FFT grid`. That export is retained but nonreusable. No
+EXP-0008/0009/0010 sealed artifact or partial EXP-0011 value was opened.
+
+A public 257-sample counterexample reproduces the defect: the default SciPy
+next-fast length is odd 525, ObsPy evalresp ends at 50 Hz, and NumPy's odd RFFT
+grid ends at 49.904761904761905 Hz. ADR-0052 and correction 1 retain the original
+registration and require the first even next-fast length at or above twice the
+segment. No corrected code or private reaccess has occurred.
 
 ## Decision
 
-Public entry boundary accepted; natural execution pending the separately merged
-exact binding. EXP-0010 remains failed; DSP Gate A and C1 remain failed until a
-fresh EXP-0011 result supports a new verdict. Merge the binding, then perform at
-most one exact fresh no-clobber exporter/evaluator attempt without partial
-inspection.
+First private attempt invalid before metrics; no scientific verdict. EXP-0010
+remains failed, and DSP Gate A/C1 remain failed. Implement and merge the narrow
+ADR-0052 correction publicly, merge a new additive exact binding, then use an
+entirely new no-clobber parent for another exporter/evaluator attempt. Do not
+reuse the sealed first export.

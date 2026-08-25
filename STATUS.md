@@ -265,6 +265,25 @@ commands, resource caps, no-clobber order, and claims. At binding authorship no
 private EXP-0011 value, prior sealed artifact, provider request, or protected
 slice had been accessed.
 
+That binding merged internally at
+`692e74f6293623cfb8fa4357bb6246e96881d764`. One fresh parent then passed all
+receipt, Stage-1, and 33-object hash/size/placement checks. The unchanged
+exporter ran once, exited zero, and atomically emitted a sealed 201,274,192-byte
+artifact with SHA-256
+`6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713`.
+The evaluator ran once and refused before any aggregate, diagnostic, mapping
+report, or metric with `evalresp did not return the exact registered FFT grid`.
+The production artifact is retained but nonreusable; no partial value or prior
+sealed artifact was inspected.
+
+The contradiction is public and value-independent: default
+`next_fast_len(514)` is odd `525`; ObsPy evalresp includes 50 Hz while NumPy's
+odd RFFT grid ends at `49.904761904761905 Hz`. ADR-0052 therefore requires the
+first even default SciPy next-fast length at or above twice the segment. Additive
+correction 1 is SHA-256
+`999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`,
+4,429 bytes. No corrected implementation or private reaccess has occurred.
+
 ### 3.5 Exact next scientific action
 
 ```text
@@ -273,8 +292,10 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain the completed ADR-0050 public audit and its narrow claim boundary
 → retain merged ADR-0051 and the EXP-0011 pre-implementation registration
 → retain merged public PR #104 and its complete local entry gate
-→ merge the exact additive EXP-0011 binding before private access
-→ run at most one wholly fresh no-clobber offline exporter/evaluator attempt
+→ retain the first exact binding and pre-metric grid-refusal attempt
+→ retain ADR-0052 and correction 1 before corrected implementation
+→ implement/gate/merge the even-grid correction on public fixtures only
+→ merge a new additive binding before another wholly fresh attempt
 → report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
 
@@ -291,8 +312,8 @@ Do not:
 ## 4. Software-completion critical path
 
 ```text
-S1. Merge the prepared binding and evaluate the registered EXP-0011 bounded
-    combined-target reference once; keep C1 and detector tuning closed until pass
+S1. Implement, merge, rebind, and freshly evaluate the ADR-0052 even-grid
+    correction; keep C1 and detector tuning closed until a valid pass
 S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,

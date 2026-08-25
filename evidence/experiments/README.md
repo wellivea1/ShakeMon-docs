@@ -110,4 +110,11 @@ Current records:
   response/target mutation control fails. The separate pre-access binding is
   SHA-256
   `3882d5e50f64969eb50ffb23f43801045dd00c14b5e53de6bd9a6cb1a0415ad5`;
-  no private or prior sealed artifact was accessed while it was authored.
+  no private or prior sealed artifact was accessed while it was authored. After
+  that binding merged, one fresh exporter completed, but the evaluator refused
+  before aggregate or metrics because an odd default next-fast length makes
+  ObsPy's inclusive-Nyquist grid disagree with NumPy's odd RFFT grid. ADR-0052
+  and correction 1 (SHA-256
+  `999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`)
+  require the first even next-fast length. The first export is nonreusable; no
+  corrected implementation or private reaccess has occurred.
