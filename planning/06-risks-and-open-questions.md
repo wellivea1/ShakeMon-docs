@@ -26,7 +26,7 @@ A project of this scope is more likely to fail through hidden assumptions, unmea
 | R16 | Provider endpoints, protocols, and terms change during evaluation | High | provider monitoring and reproducible endpoint inventory |
 | R17 | Funding, staffing, or bus factor cannot sustain 24/7 shadow operation | High | operations/funding ADR and runbook ownership |
 | R18 | Legal/operator liability exceeds an open-source research project’s capacity | Critical | staged claims, counsel, operator model, no implicit safety promise |
-| R19 | Exact identity and response-grid agreement still hide whole-chain natural-signal disagreement | High | public stage-level causal/reference contract audit and a newly registered Gate-A strategy |
+| R19 | Exact identity and response-grid agreement still hide whole-chain natural-signal disagreement | High | ADR-0050 public audit, ADR-0051 bounded combined-target oracle, and a fresh registered C1 result |
 
 ## 2. Detailed risks
 
@@ -240,16 +240,20 @@ representation whose whole-chain relationship to an independent reference is
 unresolved, or a finalized reference could be incorrectly treated as causal
 truth.
 
-**Retirement evidence:** the ADR-0050 public-only stage audit isolates response
-correction, preprocessing, causal filter/FIR state, validity edges, resampling,
-orientation, and segmentation on project-authored fixtures for both registered
-response families. A later independently registered natural-record lineage must
-pass C1 without outcome-selected tolerance or private-data-dependent identity.
+**Retirement evidence:** the ADR-0050 public-only stage audit now isolates the
+permanent finalized-reference spectral prefilter as a value-independent target
+divergence while binding response correction, causal filter/FIR state, validity,
+resampling, orientation, and segmentation on project-authored fixtures. This
+diagnostic prerequisite passes but does not retire the risk. EXP-0011's
+independently registered bounded combined-target reference must pass C1 without
+outcome-selected tolerance, private-data-dependent identity, production
+coefficient reuse, or another hidden preprocessing target.
 
 **Mitigation:** keep C1 and real-data detector tuning closed; preserve distinct
 causal/finalized representations; do not relax thresholds, fit shifts, reuse
-sealed artifacts, or declare either implementation authoritative from the
-current result.
+sealed artifacts, or declare either implementation authoritative. Merge the
+EXP-0011 registration, public implementation, and exact execution binding in
+that order before one fresh offline attempt.
 
 ## 3. Open decisions requiring ADRs
 

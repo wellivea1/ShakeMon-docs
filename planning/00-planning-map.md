@@ -215,7 +215,12 @@ Current application gaps include:
   RMS-ratio band. EXP-0010 and C1 close at registered `fail`, with no same-
   lineage retry. No interpolation, fitted shift, timestamp relabeling, old-
   artifact reuse, new provider object, threshold revision, or protected access
-  is authorized;
+  is authorized. Public PR #103 then completes ADR-0050's stage audit. Every
+  passband control passes; a permanent 0.25/0.4/22/25 Hz reference taper makes
+  every low-transition family fail, while all no-extra-prefilter controls pass.
+  ADR-0051 and EXP-0011 pre-register an independent bounded combined-target
+  successor before implementation. It changes only the finalized reference;
+  no private access is yet authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -278,7 +283,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → all 346,800 targets map; topology and all six response grids pass
 → every natural channel/axis/station slice misses frozen NRMSE/Pearson limits
 → EXP-0010 and C1 close at fail; same-lineage retry prohibited
-→ ADR-0050 public-code/project-fixture contract audit before any new strategy
+→ ADR-0050 public-code/project-fixture contract audit passes through PR #103
+→ permanent finalized-reference spectral taper isolated as contract divergence
+→ ADR-0051 accepted and EXP-0011 bounded combined-target oracle registered
+→ public combined-target implementation and fixture, without private access
+→ separate exact execution binding before one fresh offline attempt
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

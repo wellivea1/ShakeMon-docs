@@ -1427,6 +1427,34 @@ detector selection, latency result, warning claim, or operational
 qualification. Full evidence is in
 `evidence/reports/2026-08-25-exp0010-stage-2-evaluation.{md,json}`.
 
+### Registered successor supplement — EXP-0011 bounded combined target
+
+ADR-0050's public audit, ADR-0051, and EXP-0011 add the next pre-implementation
+reference registration **without changing any completion-row state**:
+
+- public PR #103 binds all registered bounded-full root families, response/FIR,
+  state/reset, validity, resampling, and oblique orientation to project-authored
+  independent fixtures;
+- every passband control passes, while the existing permanent
+  0.25/0.4/22/25 Hz reference taper makes every low-transition family fail and
+  every no-extra-prefilter control passes;
+- the audit identifies a value-independent target mismatch but does not prove
+  physical authority or causally attribute any private EXP-0010 value;
+- ADR-0051 selects an independently evaluated finalized combined transfer:
+  ObsPy evalresp inverse times a separately designed fourth-order 0.5–20 Hz
+  target and fixed declared delay, with no water level, prefilter, zero-mean,
+  time taper, production coefficient, or production value; and
+- EXP-0011 registration SHA-256
+  `08a086b47fd3700e5dfaf676796dc645a66349bde08b9b0413b412655e47f338`
+  preserves the exact corpus, production DSP, raw-record/sample identity,
+  response grids, natural limits, edges, reviews, resource cap, and claims. It
+  requires a merged public implementation and separately merged exact binding
+  before any wholly fresh private attempt.
+
+The audit is class-5 synthetic/fault-injection evidence and passes only its
+diagnostic prerequisite. EXP-0010 and C1 remain failed; EXP-0011 has not run.
+No detector selection, latency, warning, or operational claim is authorized.
+
 ## Current conclusion
 
 The repository has product-reachable acquisition, exact capture, replay,
@@ -1492,18 +1520,20 @@ of 346,800 targets maps, topology agrees, transport boundaries do not reset
 signal state, and all response grids pass, but all 14 registered natural
 channel/axis/station slices miss the frozen NRMSE and Pearson criteria. EXP-0010
 and C1 therefore close at `fail_stage_two_numerical_threshold`; physical review
-remains incomplete and cannot change that terminal failure.
+remains incomplete and cannot change that terminal failure. Public PR #103 then
+completes ADR-0050's public-only audit and isolates the permanent finalized-
+reference spectral taper as a value-independent target mismatch. ADR-0051 and
+EXP-0011 register a bounded combined-target oracle before implementation;
+private access remains unauthorized.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
 1. retain EXP-0008, EXP-0009, and EXP-0010 without same-lineage retries,
    threshold changes, result reinterpretation, or old-artifact reuse;
-2. execute the ADR-0050 production/reference natural-signal contract audit
-   using only public code and project-authored fixtures;
-3. register a genuinely new scientific strategy before private access only if
-   that audit identifies a specific value-independent contradiction or a
-   scientifically justified independent reference;
+2. retain the completed ADR-0050 audit and merged EXP-0011 registration;
+3. implement and merge the public combined-target evaluator and entry fixture,
+   then merge a separate exact execution binding before one fresh attempt;
 4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 5. continue bounded dependency-permitted engineering without inventing the

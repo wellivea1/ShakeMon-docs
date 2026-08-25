@@ -56,3 +56,4 @@ Accepted decisions:
 - [`0048-gate-a-reference-preserves-raw-record-sample-identity.md`](0048-gate-a-reference-preserves-raw-record-sample-identity.md)
 - [`0049-exp0010-inherits-frozen-response-grid-cardinalities.md`](0049-exp0010-inherits-frozen-response-grid-cardinalities.md)
 - [`0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md`](0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md)
+- [`0051-use-a-bounded-combined-transfer-finalized-gate-a-oracle.md`](0051-use-a-bounded-combined-transfer-finalized-gate-a-oracle.md)

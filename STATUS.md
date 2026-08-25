@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        d871ea27c05369637ad7cffc93ecdfbd42cd41e5
-Exact public tree:  23d1cd95173a37902ce6e27664d238a67a550405
+Public main:        9811db1add2b7fa120771a869b2308d7f7ec783b
+Exact public tree:  40ef352e7fa52e1d375aa45be08d137a91e095c9
 Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
 ```
 
@@ -25,7 +25,8 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,400 tests, zero failed
+1,401 Rust tests, zero failed
+210 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -34,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32892572917
+environment evidence remain unobserved because GitHub Actions run 32901249328
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -210,17 +211,52 @@ human SHA-256 values are respectively
 `e0a3033f42496cc6fff4891dc4e9170d6297c7ebebe3205bbad946317384c184`
 and `796150e73c6d6efd007377e2a21394cb71a8206a64cd94a305a47c6ed057349c`.
 
-### 3.4 Exact next scientific action
+### 3.4 ADR-0050 audit and EXP-0011 registration
+
+Public PR #103 completes the required public-only audit at merged main
+`9811db1add2b7fa120771a869b2308d7f7ec783b`, tree
+`40ef352e7fa52e1d375aa45be08d137a91e095c9`. Its 178,659-byte machine fixture
+has SHA-256
+`4e6555f8d2b819baeffbe7db1cab1d425b6b3465d94ebb9575c5ebc18a830a7c`
+and deterministic summary SHA-256
+`a8ae3bd3b6bd45189f29c4765bbc3ef981db34d506a2cd9f48edba45cebcf261`.
+All 1,401 Rust and 210 locked Python tests pass locally. Hosted run
+`32901249328` executed zero steps and adds no evidence.
+
+Every passband control passes. The registered finalized reference's permanent
+0.25/0.4/22/25 Hz spectral taper causes every project-authored low-transition
+family to fail the frozen waveform limits, while every no-extra-prefilter
+control passes. State/reset, validity, resampling, and oblique orientation are
+also bound. This is a specific value-independent contract divergence; it does
+not identify physical authority or causally explain a private EXP-0010 value.
+
+ADR-0051 accepts a bounded combined-target successor. EXP-0011 is registered at
+machine SHA-256
+`08a086b47fd3700e5dfaf676796dc645a66349bde08b9b0413b412655e47f338`
+before implementation or private access. Its finalized reference composes the
+ObsPy evalresp inverse atomically with an independently designed fourth-order
+0.5–20 Hz target and fixed declared delay, without water level, prefilter,
+zero-mean, time taper, production coefficients, or production values. Corpus,
+production DSP, exact record/sample identity, response grids, natural limits,
+edges, review classes, artifact cap, and claims remain unchanged.
+
+The audit reports are
+`evidence/reports/2026-08-25-adr0050-public-stage-contract-audit.{md,json}`;
+machine and human SHA-256 values are respectively
+`55ef051494821d610507c30c8fd24d1a1bd947aa10bf94463f6168b29b6f637d`
+and `b78a53cba0e1d6578c7c811377fa49ce175f1598d8fcc82ea01a8b5f8c74d116`.
+
+### 3.5 Exact next scientific action
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain EXP-0010 as a distinct terminal numerical failure
-→ audit only public code and project-authored fixtures for a specific
-  production/reference natural-signal contract contradiction
-→ if justified, record the decision and register a genuinely new experiment
-  before any private comparison
-→ otherwise record C1 as the scientific dependency blocker and continue only
-  bounded engineering that the planning graph permits without C1
+→ retain the completed ADR-0050 public audit and its narrow claim boundary
+→ retain merged ADR-0051 and the EXP-0011 pre-implementation registration
+→ implement and gate the combined-target evaluator on public fixtures only
+→ merge the public implementation and then a separate exact internal binding
+→ run at most one wholly fresh no-clobber offline exporter/evaluator attempt
+→ report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
 
 Do not:
@@ -231,12 +267,13 @@ Do not:
   review class;
 - add another EXP-0009 interpretation after its valid scientific result.
 - retry EXP-0010, revise its thresholds, or reinterpret its completed result.
+- open private data before the EXP-0011 public merge and exact binding.
 
 ## 4. Software-completion critical path
 
 ```text
-S1. Resolve the EXP-0010 natural-signal counterexample through a public-only
-    contract audit and, only if justified, a newly registered strategy
+S1. Implement, bind, and evaluate the registered EXP-0011 bounded combined-
+    target reference; keep C1 and real-data detector tuning closed until pass
 S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,
