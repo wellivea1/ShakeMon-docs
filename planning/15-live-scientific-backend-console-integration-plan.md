@@ -96,11 +96,14 @@ Remaining integration gaps:
   the frozen no-shift/no-interpolation rule. No physical-review artifact can be
   produced. EXP-0008 closes at `insufficient_evidence`; continuous detector/
   picker selection remains gated on a future registered C1-passing stream
-  class. ADR-0047 and EXP-0009 are registered before implementation or private
-  reaccess to test bounded, value-independent semantic sample identity while
-  retaining both timestamps and their precision residual. They authorize no
-  interpolation, fitted shift, timestamp relabeling, new object, protected
-  access, or reuse of an EXP-0008 artifact;
+  class. ADR-0047 and EXP-0009 register bounded, value-independent semantic
+  sample identity while retaining both timestamps and their precision residual.
+  The first exact-bound attempt fails before metrics because semantic targets
+  cross station candidate sets; its sealed export is nonreusable. Public PR
+  #100 corrects station isolation and frozen valid-suffix selection. A
+  replacement binding must merge before a fresh corrected attempt. The lineage
+  authorizes no interpolation, fitted shift, timestamp relabeling, new object,
+  protected access, or reuse of an EXP-0008 or invalid EXP-0009 artifact;
 - no event association/source/arrival/shaking/decision producers exist;
 - the map still has no general CRS/spatial-index layer;
 - no available site-impact product exists because authoritative source/arrival/
@@ -235,13 +238,19 @@ science, corpus, floor, edges, numerical limits, and review classes are
 unchanged. The new reference pairing must be built from exact stream/window/
 sample identity and timing precision before amplitudes are available, retain
 both timestamps and their signed residual, and fail closed on every nonunique
-or outside-precision mapping. Public PR #99 is merged at
-`92eccf351b014752cdf861c30bc362092b0d4789`, tree
-`548ed1516efa7f5e58a45ce5661160e470c335c4`, after every registered synthetic
-and local repository gate passed. The exact additive execution binding is
-frozen at SHA-256
-`da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867` and
-must merge before one fresh private attempt.
+or outside-precision mapping. Public PR #99 and its exact additive execution
+binding merged before a first private attempt. That exporter emitted one sealed
+artifact, but the evaluator rejected a stale cross-station target set before
+metrics, aggregate output, or diagnostics. No private value was inspected.
+
+Public PR #100 is merged at
+`6c5d663d939edc496e641828f83bf1c276d218be`, tree
+`673f220f9fee791c284cdaa5e8c2feab63511cf9`, after direct station-isolation and
+valid-suffix regressions, all 193 Python tests, and the complete local gate
+passed. The exact replacement binding is frozen at SHA-256
+`2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24` and
+must merge before an entirely new corrected private attempt. The first sealed
+EXP-0009 artifact is not reusable.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
 `excluded_with_reason` after the bound Stage 2 and physical review. Only C1-
@@ -522,7 +531,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. EXP-0008 complete insufficient; ADR-0047/EXP-0009 registered pre-access
+A. EXP-0008 complete insufficient; EXP-0009 correction bound, fresh execution pending
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
 D. H1 map-legibility and control-density physical review/focused fixes — complete
