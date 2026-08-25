@@ -1361,8 +1361,19 @@ ADR-0047 and EXP-0009 freeze a new development-only reference lineage
   PowerShell capture wrapper promoted Cargo's normal progress stderr to a
   terminating error before an exporter-binary start was observed. Its new
   parent remains empty and is retired. This changes no row state, binding, argv,
-  or scientific boundary; the same bound command requires a different verified-
-  empty parent and nonterminating native stderr capture.
+  or scientific boundary;
+- a different-parent exporter then emits one new sealed artifact, but the
+  evaluator rejects a disagreement between the header-only plan and decoded
+  reference topology before metrics, aggregate output, or diagnostics. No
+  private value or partial output is inspected and no scientific outcome
+  exists; and
+- public PR #101 removes ObsPy's value-dependent cleanup merge, retains and
+  deterministically orders immutable trace segments, and reports overlapping
+  ownership as explicitly ambiguous. It passes 25 focused tests, all 194 Python
+  tests, and the complete 1,400-test local gate without changing any row or
+  scientific criterion. Its exact additive binding, SHA-256
+  `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
+  must merge before another entirely fresh no-clobber attempt.
 
 This is pre-access configuration and an accepted architecture decision, not a
 scientific result, C1 pass, detector selection, latency result, warning claim,
@@ -1417,9 +1428,13 @@ independent semantic-sample reference convention. Its first exact-bound attempt
 is retained as invalid target-set harness evidence with one sealed, nonreusable
 production artifact and no aggregate result. Public PR #100 corrects station
 isolation and valid-suffix selection; its local gates pass and its exact
-replacement binding is frozen before corrected private reaccess. No EXP-0009
-scientific result exists yet. Its first post-binding wrapper is separately
-retained as a pre-exporter orchestration failure with an empty parent.
+replacement binding is frozen before corrected private reaccess. Its first
+post-binding wrapper is separately retained as a pre-exporter orchestration
+failure with an empty parent. A different-parent exporter then emits a second
+sealed artifact, but the evaluator rejects value-dependent overlap topology
+before metrics or output. Public PR #101 preserves immutable reference topology,
+passes every local gate, and requires its exact additive binding on internal main
+before another fresh parent. No EXP-0009 scientific result exists yet.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:

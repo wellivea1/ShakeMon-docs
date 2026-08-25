@@ -1,0 +1,278 @@
+{
+  "schema_version": "eew.exp0009.semantic-gate-a-reference-topology-correction-binding/1",
+  "experiment_id": "EXP-0009",
+  "date_bound": "2026-08-25",
+  "binding_status": "pre_fresh_execution_no_private_reaccess",
+  "internal_state_before_binding": {
+    "commit": "ef4af498eed7784bc4ee54c4c53eb504612d994f",
+    "tree": "bbdfd35fe0e908ee4c9ff545a134e4177693a76f",
+    "worktree_clean_before_report_and_binding_edits": true
+  },
+  "predecessor_binding": {
+    "path": "evidence/experiments/EXP-0009-metadata-derived-semantic-reference-target-set-correction-binding.json",
+    "schema_version": "eew.exp0009.semantic-gate-a-target-set-correction-binding/1",
+    "sha256": "2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24",
+    "bytes": 14372,
+    "internal_merge_commit": "e772cad67c3ec5306c7862c4dfce6531bae88740",
+    "superseded_for_fresh_execution": true,
+    "retained_as_immutable_invalid_attempt_lineage": true
+  },
+  "retained_wrapper_evidence": {
+    "machine_report_path": "evidence/reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.json",
+    "machine_report_sha256": "1dffdeb646149ac558d94477df7cb57bbdc6b15575cdebfdb63f0dd91a78df3d",
+    "machine_report_bytes": 4113,
+    "human_report_path": "evidence/reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.md",
+    "human_report_sha256": "bd5826b0416b34c76cbaa5d8d3f064ea22f2b6a6842cc42d44348354bebe7e60",
+    "human_report_bytes": 2630,
+    "internal_merge_commit": "46f67e2c182882cbf6318df8b9e070de4f53e662",
+    "exporter_binary_started": false,
+    "parent_entries": 0,
+    "parent_reusable": false
+  },
+  "invalid_reference_topology_attempt": {
+    "machine_report_path": "evidence/reports/2026-08-25-exp0009-invalid-reference-topology-attempt.json",
+    "machine_report_sha256": "0ef6638d5ac10d719e8804d152dc6b5460d289a55cdfbfc764cd2bb655079330",
+    "machine_report_bytes": 6973,
+    "human_report_path": "evidence/reports/2026-08-25-exp0009-invalid-reference-topology-attempt.md",
+    "human_report_sha256": "db4049e08b19c8439a412144d69a5f6567f0372660d61a8dec2746a3cb420554",
+    "human_report_bytes": 4521,
+    "production_export_commands_completed": 1,
+    "production_exports_emitted": 1,
+    "production_export_bytes": 201462788,
+    "production_export_sha256": "901f7da4228f95041dba854a8840c965a3bf875839c3cac2f1e6b5bd1755ff11",
+    "offline_evaluator_process_invocations_failed": 1,
+    "typed_error": "EXP-0009 comparison failed: reference amplitude decode disagrees with header-only plan",
+    "aggregate_results_emitted": 0,
+    "diagnostic_directories_emitted": 0,
+    "partial_outputs_inspected": false,
+    "private_values_or_plots_inspected": false,
+    "scientific_outcomes_observed": false,
+    "production_artifact_reusable": false
+  },
+  "unchanged_authorization": {
+    "registration_internal_merge_commit": "0b8a4658721e684148be74d6dfc1707c88a553bc",
+    "registration_path": "evidence/experiments/EXP-0009-metadata-derived-semantic-reference-registration.json",
+    "registration_sha256": "34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b",
+    "registration_bytes": 12178,
+    "stage_one_internal_authorization_merge": "30e0a142f65a3cebfed922a1b16f27775bf7d727",
+    "configuration_path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "configuration_bytes": 11776,
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_binding_sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb",
+    "stage_one_deterministic_summary_sha256": "408aa595ed0615ba56b934ca755ee179c2facb7bfa1b24a7f7666515b7629eef",
+    "both_exact_stations_meet_floor": true,
+    "all_registered_stage_one_invariants_pass": true,
+    "stage_two_authorized": true
+  },
+  "corrected_public_implementation": {
+    "pull_request": 101,
+    "implementation_commit": "fa9ee892bfa63bdc61375126a85bb5d53f08955c",
+    "merged_main_commit": "cf37a1df5f55a22473aa1a5d52aec181ed0141c0",
+    "tree": "65dbe28d650d688647d6a69a2c720951fab55ea4",
+    "production_export_schema": "eew.gate-a-event-rich-stage-2-production/8",
+    "production_exporter_identity": "eew-core/exp0009-semantic-gate-a-stage-2-production-export/1",
+    "semantic_timing_schema": "eew.gate-a-semantic-alignment-timing/1",
+    "alignment_identity": "metadata-derived-semantic-sample-projection/1",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-2-evaluation/8",
+    "evaluator_identity": "eew-reference/exp0009-semantic-gate-a-stage-2/1",
+    "mapping_evidence_schema": "eew.exp0009.semantic-mapping-evidence/1",
+    "mapping_row_encoding": "canonical-json-array-string/1",
+    "maximum_combined_private_artifact_bytes": 268435456,
+    "trace_selection_boundary": "selected miniSEED traces are ordered from immutable header bounds without ObsPy cleanup merging",
+    "overlap_boundary": "overlapping traces remain distinct and therefore produce explicit ambiguous-reference-candidate evidence rather than value-selected topology",
+    "target_set_boundary_unchanged": true,
+    "alignment_or_scientific_boundary_changed": false,
+    "validation_document": {
+      "path": "research/eew-reference/VALIDATION.md",
+      "sha256": "1a1614104fc5cd6520d59642bf854b0527cf90905b183b7aca4296120a184d3a",
+      "bytes": 16397
+    },
+    "source_files": [
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage.rs",
+        "git_blob_sha256": "22a677d99c22ed125ad1d8b064330abc584c3e4359e717ea81a46b4ba0a9f05a",
+        "bytes": 57704
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+        "git_blob_sha256": "0f9cc18e27316d0b5e764246c89df901a46fd673b2c494e92c8294f97ed7ff09",
+        "bytes": 120128
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich/stage_two.rs",
+        "git_blob_sha256": "671828fdeeaf585ddc87b53f42bf31d6806046bda8e6afd27e20f0c75215bbb5",
+        "bytes": 33170
+      },
+      {
+        "path": "crates/eew-core/src/components.rs",
+        "git_blob_sha256": "60bc14c99f7680302655df2e112e0ae18a0f2065bb4e465693454f87bb121587",
+        "bytes": 196458
+      },
+      {
+        "path": "crates/eew-core/src/causal_resampling.rs",
+        "git_blob_sha256": "9f8a250411ad2b1de89dce6cfb461e7302f800f97e4b5de7e667537698fd2bd1",
+        "bytes": 117522
+      },
+      {
+        "path": "crates/eew-core/src/bounded_response_equalizer.rs",
+        "git_blob_sha256": "4b6c34f5e3baf9d61e5cd3150e9176b84cea7bec629fc485dd8d7f6f89cfc4ce",
+        "bytes": 53459
+      },
+      {
+        "path": "crates/eew-core/src/response_correction.rs",
+        "git_blob_sha256": "56ae554b60d62b6aa6ed4244a01a87ec3fd647b8d334189032342060df6fb264",
+        "bytes": 162962
+      },
+      {
+        "path": "crates/eew-core/src/lib.rs",
+        "git_blob_sha256": "29a6913aef192ea863b89075776fe0af934a89f16d4357d84a161b974b8c92cc",
+        "bytes": 16125
+      },
+      {
+        "path": "research/eew-reference/src/eew_reference/gate_a_semantic_reference.py",
+        "git_blob_sha256": "cb85cc3a3072e69789833e437ed41d51dd67293ab9b7e2e48661c4b9cbba8d6b",
+        "bytes": 75484
+      },
+      {
+        "path": "research/eew-reference/src/eew_reference/gate_a_stage_two.py",
+        "git_blob_sha256": "b99b920c5bf386ea80b975f9b2ace95373e16afa1ea4243ac969b776df038ee3",
+        "bytes": 124540
+      },
+      {
+        "path": "research/eew-reference/tests/test_gate_a_semantic_reference.py",
+        "git_blob_sha256": "6090a85f1debc17dceb2ce1ab3f2fce9b855339fc3d04a882f88cee74447a49d",
+        "bytes": 38697
+      },
+      {
+        "path": "research/eew-reference/tests/test_gate_a_stage_two.py",
+        "git_blob_sha256": "a1ce33b0fc077338a36ed66c6602f65aa0148134cb7a46fbb663cc376a85bea9",
+        "bytes": 42588
+      }
+    ]
+  },
+  "source_and_package_lock": {
+    "cargo_lock_git_blob_sha256": "eb4ff8a9e1660157d506e07ed88c47fa8d6397e930b58969aaaf9f3eebcfe900",
+    "cargo_lock_bytes": 132029,
+    "eew_core_cargo_toml_git_blob_sha256": "74c07084664ba4e3f8e6fb65937a323df28b13924ba65ef0c14a27385888825a",
+    "eew_core_cargo_toml_bytes": 636,
+    "rust_toolchain_toml_git_blob_sha256": "d5de56d1101f9e3ba0d694a777665be841781229b16408c262294e4de9d2ca85",
+    "rust_toolchain_toml_bytes": 86,
+    "python_pyproject_git_blob_sha256": "afd88d4b306f0e25987eaa8ed63d6b62c8cd4563a1630fe044dba9d72140235a",
+    "python_pyproject_bytes": 2106,
+    "python_uv_lock_git_blob_sha256": "405a77a0cef878f1b460f3ce47b41b47e8539cbf33b4798d48809b2e4544308f",
+    "python_uv_lock_bytes": 307312,
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "unchanged_criteria": {
+    "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-criteria.json",
+    "schema_version": "eew.gate-a-stage-2-comparison-configuration/1",
+    "sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "bytes": 4572,
+    "packages_or_thresholds_changed": false,
+    "corpus_or_review_slices_changed": false,
+    "alignment_identity_changed": false,
+    "production_science_changed": false,
+    "sample_floor_or_edge_changed": false,
+    "outcome_selected_exclusions_or_shifts": false
+  },
+  "commands": {
+    "public_working_tree": "public repository checked out at corrected merged main cf37a1df5f55a22473aa1a5d52aec181ed0141c0 and tree 65dbe28d650d688647d6a69a2c720951fab55ea4",
+    "python_working_directory": "research/eew-reference",
+    "private_placeholders": "object root, acquisition receipt, Stage-1 evaluation, new production export, new aggregate result, and new diagnostic paths remain absolute and outside every Git worktree and are never expanded in repository evidence",
+    "production_export": {
+      "invocations_per_bound_attempt": 1,
+      "environment": "EEW_GATE_A_EXP0009_PRODUCTION_PATH=<new-topology-corrected-absolute-no-clobber-production-export-outside-Git>",
+      "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich-stage-2-semantic-export <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd <private-stage-1-evaluation-json> 406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+    },
+    "offline_evaluation": {
+      "invocations_per_bound_attempt": 1,
+      "argv": "uv run --offline --locked --extra gate-a-stage-two eew-gate-a-semantic-reference --object-root <private-object-root> --receipt <private-acquisition-receipt> --receipt-sha256 8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185 --configuration <absolute-internal-run-configuration-json> --configuration-sha256 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd --stage-one-evaluation <private-stage-1-evaluation-json> --stage-one-evaluation-sha256 406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb --production-export <new-topology-corrected-private-production-export-json> --production-export-sha256 <computed-exact-sha256-of-new-topology-corrected-production-export> --criteria <absolute-internal-stage-2-criteria-json> --criteria-sha256 3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59 --registration <absolute-internal-exp0009-registration-json> --registration-sha256 34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b --diagnostic-directory <new-topology-corrected-absolute-no-clobber-diagnostic-directory-outside-Git> --output <new-topology-corrected-absolute-no-clobber-exp0009-result-outside-Git>"
+    },
+    "execution_order": [
+      "merge this exact topology-correction binding to internal main before any fresh private waveform or Stage-2 value reaccess",
+      "verify corrected public HEAD/main commit, tree, every source and lock hash, all package versions, and every unchanged internal registration/configuration/criteria hash",
+      "verify both invalid-attempt parents retain exactly their sealed nonreusable production exports and no aggregate result or diagnostic directory; verify the wrapper-failure parent remains empty",
+      "create and separately verify one entirely new empty private no-clobber parent outside every Git worktree",
+      "make no network request and do not open any EXP-0008 or invalid EXP-0009 private Stage-2 artifact during the fresh attempt",
+      "invoke the unchanged semantic production exporter exactly once and inspect no production value or partial output",
+      "verify only the completed production-export path boundary, byte cap, and SHA-256 before passing that hash to the evaluator",
+      "invoke the corrected offline evaluator exactly once with dependency networking disabled and inspect no partial result or diagnostic output",
+      "open the aggregate result and review artifacts only after both output targets are atomically complete"
+    ]
+  },
+  "validation": {
+    "exact_corrected_public_tree_local_ci": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "tests_passed": 1400,
+      "tests_skipped": 0,
+      "deterministic_fuzz_smoke_cases": 28107,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "offline_reference_package": {
+      "ruff_format_files": 25,
+      "ruff_check": "pass",
+      "strict_mypy_files": 23,
+      "pytest_tests_passed": 194,
+      "focused_exp0009_tests": 25,
+      "equal_and_unequal_overlap_topology_regression": "pass",
+      "header_only_and_full_decode_topology_regression": "pass",
+      "amplitude_independent_plan_hash_regression": "pass",
+      "verdict": "pass"
+    },
+    "completion_status": {
+      "expected_exit": 1,
+      "software_complete": false,
+      "implemented_rows": 20,
+      "partial_rows": 26,
+      "not_implemented_rows": 50,
+      "invalid_or_stale": 0
+    },
+    "github_actions": {
+      "pull_request_run": 32879202504,
+      "main_run": 32879279973,
+      "jobs_per_run": 12,
+      "jobs_with_executed_steps": 0,
+      "disposition": "infrastructure_refusal_recent_account_payments_failed_or_spending_limit_requires_increase",
+      "code_failure_observed": false
+    },
+    "independent_review": "unobserved"
+  },
+  "fresh_execution_state": {
+    "this_topology_correction_binding_must_be_merged_before_private_reaccess": true,
+    "new_private_output_parent_created": false,
+    "fresh_production_export_created": false,
+    "fresh_offline_evaluation_run": false,
+    "private_exp0009_values_inspected_after_invalid_attempt": false,
+    "physical_review_run": false,
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false
+  }
+}

@@ -1,7 +1,7 @@
 # EXP-0009 — Metadata-derived semantic production-grid reference
 
-- Status: first exact-bound attempt invalid; target-set correction merged;
-  replacement binding frozen; corrected execution not started
+- Status: two exact-bound attempts invalid before metrics; reference-topology
+  correction merged publicly; additive binding frozen before fresh execution
 - Owner: project maintainer
 - Date registered: 2026-08-24
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
@@ -432,6 +432,38 @@ as a pre-exporter orchestration failure. Machine/human SHA-256 values are
 and `bd5826b0416b34c76cbaa5d8d3f064ea22f2b6a6842cc42d44348354bebe7e60`.
 The exact bound argv and binding are unchanged; a different verified-empty
 parent is required for the fresh command.
+
+That fresh-parent exporter then completed once and emitted another sealed
+201,462,788-byte production artifact with the same SHA-256. The bound evaluator
+ran once but stopped before metrics with `reference amplitude decode disagrees
+with header-only plan`. It emitted no aggregate or diagnostic, and the operator
+inspected no private value, plot, or partial output. The retained reports are
+`../reports/2026-08-25-exp0009-invalid-reference-topology-attempt.{md,json}`;
+their machine/human SHA-256 values are
+`0ef6638d5ac10d719e8804d152dc6b5460d289a55cdfbfc764cd2bb655079330`
+and `db4049e08b19c8439a412144d69a5f6567f0372660d61a8dec2746a3cb420554`.
+
+Public inspection found that ObsPy cleanup merging made trace topology depend
+on decoded overlap-array equality, while the registered plan must be fixed from
+headers before amplitudes. Public PR #101 removes cleanup merging, preserves and
+orders immutable header segments, and leaves overlaps distinct so they produce
+the registered ambiguous-mapping verdict. Exact implementation commit
+`fa9ee892bfa63bdc61375126a85bb5d53f08955c`, merged public main
+`cf37a1df5f55a22473aa1a5d52aec181ed0141c0`, and tree
+`65dbe28d650d688647d6a69a2c720951fab55ea4` pass 25 focused EXP-0009 tests,
+all 194 Python tests, Ruff, strict mypy, and `cargo xtask ci` with 1,400 Rust
+tests and 28,107 deterministic fuzz-smoke cases. Hosted PR/main runs
+`32879202504` and `32879279973` executed zero steps in all 12 jobs and remain
+billing-refusal evidence only.
+
+The next additive path-free binding is
+`EXP-0009-metadata-derived-semantic-reference-topology-correction-binding.json`,
+SHA-256 `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
+15,676 bytes. It retains both invalid attempts and the wrapper miss, forbids
+sealed-artifact reuse, and freezes the exact corrected public tree, sources,
+locks, packages, unchanged criteria, commands, invocation limits, new-parent
+order, artifact cap, and claim boundary. It must merge before fresh private
+reaccess.
 
 No EXP-0009 attempt has reached an evaluable scientific result. EXP-0008 and
 Gate C1 therefore remain at `insufficient_evidence`.

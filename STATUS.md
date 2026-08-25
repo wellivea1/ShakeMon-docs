@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6c5d663d939edc496e641828f83bf1c276d218be
-Exact public tree:  673f220f9fee791c284cdaa5e8c2feab63511cf9
+Public main:        cf37a1df5f55a22473aa1a5d52aec181ed0141c0
+Exact public tree:  65dbe28d650d688647d6a69a2c720951fab55ea4
 Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
 ```
 
@@ -141,10 +141,35 @@ run and no private value was inspected. The orchestration miss is retained in:
 evidence/reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.{md,json}
 ```
 
+After that report merged, a different fresh-parent exporter completed and
+atomically emitted one new sealed production artifact. The offline evaluator
+then failed before metrics because full amplitude decode disagreed with the
+header-only reference-segment plan. It emitted no aggregate or diagnostics, and
+the operator inspected no private value or partial output. The retained report
+is:
+
+```text
+evidence/reports/2026-08-25-exp0009-invalid-reference-topology-attempt.{md,json}
+```
+
+Public PR #101 removes ObsPy's value-dependent overlap cleanup from reference
+trace selection. Immutable header segments remain distinct and overlaps fail
+explicitly as ambiguous. Public main `cf37a1df5f55a22473aa1a5d52aec181ed0141c0`,
+tree `65dbe28d650d688647d6a69a2c720951fab55ea4`, passes the complete local
+gate plus 194 Python and 25 focused EXP-0009 tests. Its additive binding is:
+
+```text
+evidence/experiments/EXP-0009-metadata-derived-semantic-reference-topology-correction-binding.json
+SHA-256 98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302
+```
+
+That exact binding must be present on internal `main` before fresh private
+reaccess. Neither sealed EXP-0009 artifact is reusable.
+
 ### 3.3 Exact next scientific action
 
 ```text
-verify the unchanged binding and all inputs
+merge and verify the topology-correction binding and all inputs
 → create and separately verify a new private empty no-clobber parent
 → run the unchanged exporter exactly once with Cargo networking disabled
 → capture native stderr without making ordinary progress fatal

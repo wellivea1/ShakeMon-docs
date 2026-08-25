@@ -191,9 +191,13 @@ Current application gaps include:
   passes every local gate. Its replacement binding merges before corrected
   reaccess. The first post-binding Cargo capture wrapper stops on normal native
   stderr before an exporter-binary start is observed and leaves its parent
-  empty; retain that miss and use a different verified-empty parent for the
-  unchanged bound command. No interpolation, fitted shift, timestamp relabeling,
-  old-artifact reuse, new provider object, or protected access is authorized;
+  empty. A different-parent exporter then completes, but the evaluator rejects
+  disagreement between the header-only plan and value-dependent decoded overlap
+  topology before metrics or output. PR #101 removes cleanup merging, preserves
+  immutable trace segments, and makes overlaps explicitly ambiguous. Its exact
+  additive binding must merge before another fresh no-clobber attempt. No
+  interpolation, fitted shift, timestamp relabeling, old-artifact reuse, new
+  provider object, or protected access is authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -242,7 +246,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → station-isolation and valid-suffix correction gated and merged through PR #100
 → exact replacement binding merged before corrected private reaccess
 → native-stderr capture wrapper fails before exporter start; distinct parent remains empty
-→ retain wrapper miss, then run unchanged command in another verified-empty parent
+→ different-parent exporter succeeds; evaluator rejects value-dependent overlap topology
+→ immutable reference-topology correction gated and merged through PR #101
+→ additive topology binding must merge before another verified-empty parent
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

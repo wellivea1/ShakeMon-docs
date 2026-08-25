@@ -31,8 +31,8 @@ Expected public state when this prompt was written:
 
 ```text
 repository:  wellivea1/seismic-code
-main:        6c5d663d939edc496e641828f83bf1c276d218be
-exact tree:  673f220f9fee791c284cdaa5e8c2feab63511cf9
+main:        cf37a1df5f55a22473aa1a5d52aec181ed0141c0
+exact tree:  65dbe28d650d688647d6a69a2c720951fab55ea4
 local gate:  1,400 tests; 28,107 deterministic fuzz-smoke cases
 hosted CI:   unobserved because jobs were refused before execution
 ```
@@ -102,11 +102,18 @@ Current scientific state:
 - EXP-0009 registers a distinct value-independent semantic-sample mapping while
   retaining both timestamps and their precision residual;
 - PR #100 corrects stale cross-station target selection and invalid warm-up
-  admission;
-- the exact replacement binding is merged;
+  admission, and its exact replacement binding is merged;
 - the first corrected wrapper failed before the exporter binary started because
   PowerShell promoted Cargo's ordinary stderr progress to a terminating error;
-- that output parent remained empty and no private value was inspected.
+- that output parent remained empty and no private value was inspected;
+- the next fresh exporter completed, but its evaluator stopped before metrics
+  because full amplitude decode disagreed with the header-only reference topology;
+- no aggregate, diagnostics, private value, or partial output was inspected;
+- PR #101 preserves immutable trace topology and makes overlaps explicitly
+  ambiguous without changing the registered scientific comparison; and
+- the exact topology-correction binding, SHA-256
+  `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
+  must merge before another fresh private execution.
 
 Threshold provenance remains `Unselected`. There is no selected detector, event
 association, source location, magnitude authority, arrival producer, shaking or
@@ -133,14 +140,16 @@ S1–S3.
 
 # S1 — Finish EXP-0009 and C1
 
-## 5. Execute the unchanged bound attempt
+## 5. Execute the topology-corrected bound attempt
 
-Use the already merged replacement binding and unchanged scientific command.
+First place the exact topology-correction binding on internal `main`. Then use
+its unchanged scientific command in an entirely new private parent.
 
 Required sequence:
 
-1. verify public/internal commits, registrations, source/lock/package hashes,
-   object receipts, limits, and prior retired parents;
+1. verify the topology-correction binding is merged, then verify public/internal
+   commits, registrations, source/lock/package hashes, object receipts, limits,
+   and all prior retired parents;
 2. create a completely new private no-clobber output parent;
 3. verify that parent is empty in a separate operation;
 4. invoke the bound exporter exactly once with Cargo networking disabled;
@@ -431,8 +440,8 @@ file, command, and acceptance item.
 
 # 19. Begin now
 
-Verify the current repositories and finish the unchanged EXP-0009 bound execution.
-Issue its honest disposition.
+Merge and verify the topology-correction binding, then finish one entirely fresh
+EXP-0009 bound execution and issue its honest disposition.
 
 If C1 passes, immediately begin the registered detector/picker comparison. If it
 does not, close the lineage and register a genuinely new strategy rather than
