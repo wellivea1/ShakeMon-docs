@@ -230,8 +230,8 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → seventh exporter/evaluator complete; all response grids pass; zero exact joins
 → required physical review unavailable; C1 insufficient evidence; EXP-0008 closed
 → ADR-0047 accepted and EXP-0009 registered before implementation/private reaccess
-→ implement and synthetically gate value-independent semantic reference mapping
-→ merge exact public implementation and freeze a new execution binding
+→ value-independent semantic exporter/evaluator passes every registered local gate
+→ public PR #99 merged; exact source/lock/package/command binding frozen internally
 → only then run one fresh private export/evaluation; never reuse EXP-0008 artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

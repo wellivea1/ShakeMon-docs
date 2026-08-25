@@ -235,8 +235,13 @@ science, corpus, floor, edges, numerical limits, and review classes are
 unchanged. The new reference pairing must be built from exact stream/window/
 sample identity and timing precision before amplitudes are available, retain
 both timestamps and their signed residual, and fail closed on every nonunique
-or outside-precision mapping. Public implementation and an exact internal
-execution binding must merge before one fresh private attempt.
+or outside-precision mapping. Public PR #99 is merged at
+`92eccf351b014752cdf861c30bc362092b0d4789`, tree
+`548ed1516efa7f5e58a45ce5661160e470c335c4`, after every registered synthetic
+and local repository gate passed. The exact additive execution binding is
+frozen at SHA-256
+`da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867` and
+must merge before one fresh private attempt.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
 `excluded_with_reason` after the bound Stage 2 and physical review. Only C1-

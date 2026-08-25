@@ -1337,10 +1337,14 @@ private waveform/Stage-2 value reaccess**:
   fitted lags, correlation-selected alignment, interpolation, fractional grid
   shifting, timestamp relabeling, hidden residuals, and outcome-selected
   exclusions are prohibited; and
-- public exporter/evaluator implementation must first pass the registered
-  synthetic/fault matrix and complete local gate, merge, and receive an exact
-  internal execution binding. Only then may one fresh no-clobber private
-  exporter/evaluator attempt run outside Git.
+- public PR #99 is merged at
+  `92eccf351b014752cdf861c30bc362092b0d4789`, tree
+  `548ed1516efa7f5e58a45ce5661160e470c335c4`, after the registered synthetic/
+  fault matrix, focused gates, and complete local gate pass. The exact internal
+  execution binding is frozen at SHA-256
+  `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`;
+  only after that binding merges may one fresh no-clobber private exporter/
+  evaluator attempt run outside Git.
 
 This is pre-access configuration and an accepted architecture decision, not a
 scientific result, C1 pass, detector selection, latency result, warning claim,
@@ -1391,21 +1395,21 @@ completes. All six response-grid comparisons pass, but both stations have zero
 exact natural-record timestamp joins and every required physical-review class
 is unavailable. EXP-0008 and C1 close at preregistered
 `insufficient_evidence`. ADR-0047 and EXP-0009 now freeze a distinct, value-
-independent semantic-sample reference convention before implementation or
-private reaccess; no EXP-0009 scientific result exists yet.
+independent semantic-sample reference convention. Public implementation and
+local synthetic gates are complete and the exact internal execution binding is
+frozen before private reaccess; no EXP-0009 scientific result exists yet.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
 1. retain EXP-0008 without a same-lineage retry or changed reference rule;
-2. implement and synthetically validate ADR-0047's registered semantic mapping
-   without private access, then merge and bind the exact public lineage;
-3. execute EXP-0009 only through a fresh no-clobber artifact set, preserving
+2. execute EXP-0009 only after the frozen internal binding merges and only
+   through its one fresh no-clobber artifact set, preserving
    both timestamps and prohibiting fit, interpolation, relabeling, or old-
    artifact reuse;
-4. run continuous detector/picker evaluation and baseline selection only after
+3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-5. implement association and the remaining scientific chain without inventing
+4. implement association and the remaining scientific chain without inventing
    the missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or

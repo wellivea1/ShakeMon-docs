@@ -15,13 +15,13 @@ Protective automation:      absent
 
 ```text
 Public repository:   wellivea1/seismic-code
-Public main:         eb39574eeda75d347456482cf38a6c14d3d9bff1
-Public milestone:    b11a944c20ea1c03f13675fa0efb1567b508fb77 (PR #98)
+Public main:         92eccf351b014752cdf861c30bc362092b0d4789
+Public milestone:    ae1d1401a637a2e3cac636a0d261c67a44e6a292 (PR #99)
 Predecessor Stage 2: 1de4cb9796bb2dff32593bcaad892130ac9f3a14 (PR #97)
 Internal repository: wellivea1/seismic-code-internal
 ```
 
-The exact final public tree `b488fc74c644b1164aa8a71fcac305b4e7033000` completed one
+The exact final public tree `548ed1516efa7f5e58a45ce5661160e470c335c4` completed one
 uninterrupted local aggregate gate in this environment:
 
 ```text
@@ -45,7 +45,7 @@ spelling, preserved its SHA-256, and the complete replacement aggregate gate
 passed.
 
 This is one maintainer environment, not independent review. The published PR
-series through #98 has no independent reviewer approval at this cursor; merge
+series through #99 has no independent reviewer approval at this cursor; merge
 status cannot substitute for review. Hosted runs `32695609163` and
 `32697423844` for PRs #80/#81, the preceding GIS-2 run `32691564900`, and the
 earlier GIS-1 runs each terminated all 12 jobs before any step executed. GIS-3
@@ -67,6 +67,8 @@ same.
 Registered-interval-scope PR/main runs `32780779817` and `32780815718` did the
 same.
 Observation-time PR/main runs `32783299506` and `32783330561` did the same.
+EXP-0009 semantic-reference PR run `32792090395` also started zero steps in all
+12 jobs.
 The recorded GitHub annotation states that recent account payments failed or the
 spending limit must be increased. ADR-0045
 records the temporary maintainer policy and the evidence still unobserved:
@@ -75,8 +77,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     ADR-0047 accepted; EXP-0009 frozen before implementation/reaccess
-Engineering gate:      Stage 1, harness, and all six response-grid comparisons pass
+Bounded milestone:     EXP-0009 public implementation merged; execution binding frozen
+Engineering gate:      EXP-0009 synthetic/public gates pass; private execution not started
 Scientific gate C1:    insufficient evidence — zero exact joins; review classes absent
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -123,11 +125,13 @@ The completed Stage-2 machine/human report SHA-256 values are respectively
 and `a6cfe480bdb74cc1031df0438e825f6275ce0b5d1d1b6786dc3cdc3ec930b0c0`.
 ADR-0047 and
 `evidence/experiments/EXP-0009-metadata-derived-semantic-reference.md`
-now freeze the distinct pre-access successor. Its machine registration SHA-256
-is `34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`.
+freeze the distinct pre-access successor. Its machine registration SHA-256 is
+`34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b`; its
+additive execution-binding SHA-256 is
+`da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`.
 It changes only independent pairing to exact semantic sample identity with both
-timestamps and their ADR-0036 precision residual retained; implementation and
-private execution have not begun.
+timestamps and their ADR-0036 precision residual retained. Public implementation
+and synthetic/local gates are complete; private execution has not begun.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -498,6 +502,25 @@ No private waveform or Stage-2 value was accessed after the EXP-0008 result and
 before this registration. Public implementation must now pass the registered
 synthetic/fault matrix and complete local gate, merge, and receive an additive
 exact internal execution binding before one fresh no-clobber private attempt.
+
+That pre-execution implementation boundary is now satisfied. Public PR #99
+merged at commit `92eccf351b014752cdf861c30bc362092b0d4789`, tree
+`548ed1516efa7f5e58a45ce5661160e470c335c4`; exact implementation commit is
+`ae1d1401a637a2e3cac636a0d261c67a44e6a292`. Both debug and release Rust
+example suites pass 22/22, the focused EXP-0009 Python suite passes 22/22, the
+full Python suite passes 191/191 with Ruff and strict mypy, and final
+`cargo xtask ci` passes 1,400 Rust tests plus 28,107 deterministic fuzz-smoke
+cases. GitHub run `32792090395` started zero steps in all 12 jobs and is retained
+only as hosted-runner billing refusal evidence.
+
+The additive execution binding is
+`evidence/experiments/EXP-0009-metadata-derived-semantic-reference-execution-binding.json`,
+SHA-256 `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`,
+13,001 bytes. It freezes exact source/lock/package hashes, commands, one-export/
+one-evaluator limits, no-clobber order, the 256 MiB combined artifact cap, and
+all unchanged claim limits. No private waveform or Stage-2 value was accessed
+during implementation or binding. This internal binding must merge before the
+single fresh EXP-0009 attempt.
 
 ### 3.6 Real detector selection remains prohibited
 
@@ -1016,16 +1039,17 @@ join and absent-review-class verdicts are `insufficient_evidence`. EXP-0008 and
 C1 close at `insufficient_evidence`; no detector/picker selection or warning
 claim follows.
 
-Exact next bounded action: implement the value-independent semantic alignment
-and bounded timing-evidence export using project-authored synthetic/fault cases
-only. Run focused Python/Rust gates and the complete local repository gate,
-publish and merge the public implementation, and freeze its exact internal
-execution binding before any private-value reaccess. Do not fit a shift,
-interpolate, relabel a timestamp, weaken a threshold, or retry EXP-0008.
+Exact next bounded action: merge the frozen EXP-0009 execution binding, verify
+the exact public commit/tree/source/lock/package hashes and internal registration/
+configuration/criteria hashes, then use one fresh verified-empty no-clobber
+parent for exactly one semantic exporter invocation and one atomic offline
+evaluator invocation without network access or partial-output inspection. Do
+not fit a shift, interpolate, relabel a timestamp, weaken a threshold, reuse an
+EXP-0008 artifact, or inspect a private value before both outputs are complete.
 Do not substitute an unplanned object, change a day/event/interval/floor, or
 reopen EXP-0005/EXP-0007. Stage 2 is authorized only for this exact binding and
-unchanged frozen comparison. Any future detailed-context
-attempt still requires a new need/candidate lineage and ADR; do not reopen
-EXP-0006 or revive either killed stack.
+unchanged frozen comparison. Any future detailed-context attempt still requires
+a new need/candidate lineage and ADR; do not reopen EXP-0006 or revive either
+killed stack.
 
 Do not activate live provider input or local protective notifications.
