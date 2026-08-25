@@ -455,7 +455,7 @@ Current EXP-0009 execution evidence:
   selection caused the evaluator to fail before metrics, aggregate output, or
   diagnostics. No private value or plot was inspected. Public PR #100 corrects
   station isolation and frozen valid-suffix target selection; its exact
-  replacement binding must merge before a completely new no-clobber attempt;
+  replacement binding merged before a completely new no-clobber attempt;
   and
 - [`2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.md`](2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.md)
   and
@@ -463,5 +463,22 @@ Current EXP-0009 execution evidence:
   the first post-binding wrapper. Windows PowerShell promoted Cargo's normal
   progress stderr to a terminating error before an exporter-binary start was
   observed. The new parent remained empty, the evaluator was not invoked, and
-  the exact bound command must run in a different verified-empty parent with
-  corrected native-output handling.
+  the exact bound command later ran in a different verified-empty parent with
+  corrected native-output handling; and
+- [`2026-08-25-exp0009-invalid-reference-topology-attempt.md`](2026-08-25-exp0009-invalid-reference-topology-attempt.md)
+  and
+  [`2026-08-25-exp0009-invalid-reference-topology-attempt.json`](2026-08-25-exp0009-invalid-reference-topology-attempt.json),
+  the next exact-bound attempt. Its exporter emitted a new sealed artifact, but
+  the evaluator rejected value-dependent disagreement between header-only and
+  decoded overlap topology before metrics or output. No private value or plot
+  was inspected; public PR #101 preserves immutable trace topology and is
+  additively rebound before another fresh attempt; and
+- [`2026-08-25-exp0009-stage-2-evaluation.md`](2026-08-25-exp0009-stage-2-evaluation.md)
+  and
+  [`2026-08-25-exp0009-stage-2-evaluation.json`](2026-08-25-exp0009-stage-2-evaluation.json),
+  the completed exact-bound Stage-2 execution. All six response grids pass, but
+  all 346,800 semantic targets have -93,000 ns residual against the frozen
+  2,001 ns allowance. Natural comparison and every required physical-review
+  class are unavailable. EXP-0009 and C1 close at preregistered
+  `insufficient_evidence`; no same-lineage retry or detector, latency, warning,
+  or operational claim is authorized.

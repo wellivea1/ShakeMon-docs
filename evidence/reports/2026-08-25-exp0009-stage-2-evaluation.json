@@ -1,0 +1,353 @@
+{
+  "schema_version": "eew.exp0009.stage-2-evaluation-report/1",
+  "date": "2026-08-25",
+  "experiment_id": "EXP-0009",
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "binding": {
+    "public_implementation_commit": "fa9ee892bfa63bdc61375126a85bb5d53f08955c",
+    "public_main_commit": "cf37a1df5f55a22473aa1a5d52aec181ed0141c0",
+    "public_tree": "65dbe28d650d688647d6a69a2c720951fab55ea4",
+    "internal_topology_binding_merge": "7ea3fab8a8318893157dda54790721a87e03dbc0",
+    "topology_binding_sha256": "98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302",
+    "registration_sha256": "34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "execution": {
+    "public_and_internal_worktrees_clean": true,
+    "public_commit_tree_and_binding_exact": true,
+    "source_files_verified": 12,
+    "lock_or_manifest_files_verified": 5,
+    "bound_internal_files_verified": 8,
+    "package_versions_verified": 7,
+    "receipt_objects_verified": 33,
+    "receipt_bytes_verified": 325935849,
+    "prior_nonreusable_sealed_parents_verified": 2,
+    "prior_retired_empty_wrapper_parents_verified": 1,
+    "fresh_no_clobber_parent_created": true,
+    "fresh_parent_verified_empty_in_separate_operation": true,
+    "private_inputs_and_outputs_outside_every_git_worktree": true,
+    "wrapper_parse_misses_before_evaluator_process_start": 1,
+    "wrapper_parse_miss_mutated_parent": false,
+    "production_export_invocations": 1,
+    "production_export_exit_code": 0,
+    "offline_evaluator_process_invocations": 1,
+    "offline_evaluator_exit_code": 0,
+    "network_access_used": false,
+    "partial_output_inspected": false,
+    "private_waveform_amplitude_or_plot_inspected": false,
+    "aggregate_opened_only_after_both_output_targets_completed": true
+  },
+  "artifacts": {
+    "production_export_schema": "eew.gate-a-event-rich-stage-2-production/8",
+    "production_export_bytes": 201462788,
+    "production_export_sha256": "901f7da4228f95041dba854a8840c965a3bf875839c3cac2f1e6b5bd1755ff11",
+    "aggregate_result_schema": "eew.gate-a-event-rich-stage-2-evaluation/8",
+    "aggregate_result_bytes": 28738391,
+    "aggregate_result_sha256": "867c633da6e6283da801e84167b194f77bfbf4762487fb7419a852dd795db9cf",
+    "deterministic_summary_sha256": "4af07a2883189a01d04843fce6f8ad77f6af34d39d798a281cfc6e705bc07880",
+    "private_review_directory_created": true,
+    "private_review_plot_files": 0,
+    "private_review_plot_bytes": 0,
+    "total_stage_two_artifact_bytes": 230201179,
+    "maximum_stage_two_artifact_bytes": 268435456,
+    "artifact_budget_pass": true
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "offline_wall_time_is_latency_evidence": false
+  },
+  "semantic_alignment": {
+    "identity": "metadata-derived-semantic-sample-projection/1",
+    "native_sample_period_nanos": 10000000,
+    "half_period_exclusive_nanos": 5000000,
+    "native_index_step": 2,
+    "candidate_targets": 346800,
+    "status_counts": {
+      "unique_mapped": 0,
+      "missing_reference_candidate": 0,
+      "ambiguous_reference_candidates": 0,
+      "duplicate_reference_ownership": 0,
+      "discontinuous_reference": 0,
+      "wrong_rate_or_ratio": 0,
+      "outside_representational_precision": 346800,
+      "half_period_ambiguity": 0
+    },
+    "all_targets_mapped_once": false,
+    "minimum_signed_residual_nanos": -93000,
+    "maximum_signed_residual_nanos": -93000,
+    "maximum_absolute_residual_nanos": 93000,
+    "minimum_allowed_residual_nanos": 2001,
+    "maximum_allowed_residual_nanos": 2001,
+    "fitted_shift_used": false,
+    "fractional_grid_shift_used": false,
+    "timestamp_relabeling_used": false,
+    "waveform_interpolation_used": false,
+    "outcome_selected_exclusion_used": false,
+    "waveform_amplitudes_used_to_build_plan": false,
+    "stations": {
+      "GSC": {
+        "instrument_class": "strong_motion",
+        "candidate_targets_per_stream": 75950,
+        "outside_precision_per_stream": 75950,
+        "intervals_per_stream": {
+          "2017_010_0000_0015": 30400,
+          "2017_011_0000_0015": 14950,
+          "2017_041_1005_1020": 19850,
+          "2017_046_0610_0625": 10750
+        },
+        "streams": [
+          {
+            "fdsn": "CI.GSC.--.HNE",
+            "plan_sha256": "af3f52594cfc84689814e716ed055bb76a09ad8cafa357afa4084a0711019940",
+            "mapping_rows_sha256": "83d636e6a468577f8f357edd2f3c387b9eea2f7bb92a1fd36ec7fbcb401d0e9e"
+          },
+          {
+            "fdsn": "CI.GSC.--.HNN",
+            "plan_sha256": "e4ce113f8cb607257dadd420537e6f64ab08f2f95efab2dd14db04b59a070c67",
+            "mapping_rows_sha256": "d8e81edb02e50cff84ed75d7790fec57506a1448ed5831f55394363276e101e9"
+          },
+          {
+            "fdsn": "CI.GSC.--.HNZ",
+            "plan_sha256": "841199ca9b727eb5064d795c539fbb83ff2d562ef206128f4dfee520ac2e8cac",
+            "mapping_rows_sha256": "6e6473dd833231aa24179eae2fa68737b1c13cc0bc10182396c6a5a7503909e2"
+          }
+        ]
+      },
+      "PASC": {
+        "instrument_class": "broadband",
+        "candidate_targets_per_stream": 39650,
+        "outside_precision_per_stream": 39650,
+        "intervals_per_stream": {
+          "2017_010_0000_0015": 14300,
+          "2017_011_0000_0015": 7950,
+          "2017_041_1005_1020": 15600,
+          "2017_046_0610_0625": 1800
+        },
+        "streams": [
+          {
+            "fdsn": "CI.PASC.00.HHE",
+            "plan_sha256": "11a5f7878aada898edd53adf0f168babf4a217fe127811a437560d8525da28dc",
+            "mapping_rows_sha256": "bcdd887f33fceae4c86ca3ef558c686e0fdf767fe5f127ab5af4d559deb847e8"
+          },
+          {
+            "fdsn": "CI.PASC.00.HHN",
+            "plan_sha256": "ea9a2562d4207a5784669085499860768629b76187117d8d62eb86cc7d7e2c85",
+            "mapping_rows_sha256": "5664a6776688d36e7a4d9fb9a45ed4153de65f5632eb29eab86fe1cc9184c1a3"
+          },
+          {
+            "fdsn": "CI.PASC.00.HHZ",
+            "plan_sha256": "3252c44ffc025fce96c42d0107165266fecaf354b672cf9acf3ba72b0e847aaf",
+            "mapping_rows_sha256": "6392dde93ec34381b6bb712f0522ac7cf54a3074a631df66e8da841aaf0ed967"
+          }
+        ]
+      }
+    },
+    "verdict": "insufficient_evidence_outside_representational_precision"
+  },
+  "response_grid": {
+    "streams_evaluated": 6,
+    "streams_passed": 6,
+    "stream_verdicts": {
+      "CI.GSC.--.HNE": "pass",
+      "CI.GSC.--.HNN": "pass",
+      "CI.GSC.--.HNZ": "pass",
+      "CI.PASC.00.HHE": "pass",
+      "CI.PASC.00.HHN": "pass",
+      "CI.PASC.00.HHZ": "pass"
+    },
+    "reference_warnings": 0,
+    "engine_limits": {
+      "maximum_magnitude_difference": 0.000001,
+      "rms_magnitude_difference": 0.0000001,
+      "absolute_mean_group_delay_difference_seconds": 0.000005,
+      "group_delay_difference_spread_seconds": 0.000005
+    },
+    "engine_worst_observed": {
+      "fine": {
+        "maximum_magnitude_error": 2.6645352591003757e-15,
+        "rms_magnitude_error": 5.166702858723123e-16,
+        "absolute_mean_delay_error_seconds": 8.008325939374986e-18,
+        "delay_error_spread_seconds": 3.410605131648481e-13
+      },
+      "coarse": {
+        "maximum_magnitude_error": 2.220446049250313e-15,
+        "rms_magnitude_error": 5.141750816450381e-16,
+        "absolute_mean_delay_error_seconds": 2.6028898952651022e-17,
+        "delay_error_spread_seconds": 7.815970093361102e-14
+      },
+      "resolution_delta": {
+        "maximum_magnitude_error": 8.881784197001252e-16,
+        "rms_magnitude_error": 1.1256693548626208e-17,
+        "absolute_mean_delay_error_seconds": 1.8020573013276036e-17,
+        "delay_error_spread_seconds": 2.7711166694643907e-13
+      }
+    },
+    "corrected_transfer_limits": {
+      "maximum_magnitude_error": 0.01,
+      "rms_magnitude_error": 0.005,
+      "absolute_mean_delay_error_seconds": 0.0005,
+      "delay_error_spread_seconds": 0.00025
+    },
+    "corrected_transfer_worst_observed": {
+      "fine": {
+        "maximum_magnitude_error": 0.0004890380641913161,
+        "rms_magnitude_error": 0.00006397127179075403,
+        "absolute_mean_delay_error_seconds": 8.65409908253384e-7,
+        "delay_error_spread_seconds": 0.00010242592321370263
+      },
+      "coarse": {
+        "maximum_magnitude_error": 0.0004890380641913161,
+        "rms_magnitude_error": 0.00006397314903806937,
+        "absolute_mean_delay_error_seconds": 8.654099082533814e-7,
+        "delay_error_spread_seconds": 0.00010145804957527976
+      },
+      "resolution_delta": {
+        "maximum_magnitude_error": 0.0,
+        "rms_magnitude_error": 1.8772473153326648e-9,
+        "absolute_mean_delay_error_seconds": 2.8587361969832636e-21,
+        "delay_error_spread_seconds": 9.678736392909214e-7
+      }
+    },
+    "verdict": "pass"
+  },
+  "natural_record_comparison": {
+    "alignment_identity": "metadata-derived-semantic-sample-projection/1",
+    "stations": {
+      "GSC": {
+        "instrument_class": "strong_motion",
+        "stage_one_candidate_samples": 75950,
+        "frozen_sample_floor": 30000,
+        "compared_samples_per_channel_or_axis": 0,
+        "missing_semantic_mappings_per_channel_or_axis": 75950,
+        "channels": [
+          "CI.GSC.--.HNE",
+          "CI.GSC.--.HNN",
+          "CI.GSC.--.HNZ"
+        ],
+        "canonical_axes": [
+          "east",
+          "north",
+          "z_up"
+        ],
+        "channel_verdicts": "all_insufficient_evidence_semantic_mapping_unavailable",
+        "canonical_verdicts": "all_insufficient_evidence_semantic_mapping_unavailable",
+        "station_output_scalar_components_compared": 0,
+        "station_verdict": "insufficient_evidence"
+      },
+      "PASC": {
+        "instrument_class": "broadband",
+        "stage_one_candidate_samples": 39650,
+        "frozen_sample_floor": 30000,
+        "compared_samples_per_channel_or_axis": 0,
+        "missing_semantic_mappings_per_channel_or_axis": 39650,
+        "channels": [
+          "CI.PASC.00.HHE",
+          "CI.PASC.00.HHN",
+          "CI.PASC.00.HHZ"
+        ],
+        "canonical_axes": [
+          "east",
+          "north",
+          "z_up"
+        ],
+        "channel_verdicts": "all_insufficient_evidence_semantic_mapping_unavailable",
+        "canonical_verdicts": "all_insufficient_evidence_semantic_mapping_unavailable",
+        "station_output_scalar_components_compared": 0,
+        "station_verdict": "insufficient_evidence"
+      }
+    },
+    "reference_warnings": 0,
+    "natural_metrics_available": false,
+    "verdict": "insufficient_evidence_semantic_mapping_unavailable"
+  },
+  "physical_review": {
+    "aggregate_result_status": "pending",
+    "post_run_disposition": "not_performable_absent_matched_production_reference_samples",
+    "quiet_noisy": {
+      "selection_identity": "five-percent-trimmed-vector-rms/1",
+      "GSC_eligible_sixty_second_windows": 0,
+      "PASC_eligible_sixty_second_windows": 0,
+      "lowest_and_highest_windows_reviewed": false
+    },
+    "catalog_contexts": [
+      {
+        "interval_id": "2017_041_1005_1020",
+        "event_id": "37580807",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      },
+      {
+        "interval_id": "2017_046_0610_0625",
+        "event_id": "37583871",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      },
+      {
+        "interval_id": "2017_073_0501_0516",
+        "event_id": "37828544",
+        "GSC_status": "unavailable_no_matched_production_reference_samples",
+        "PASC_status": "unavailable_no_matched_production_reference_samples"
+      }
+    ],
+    "continuity": {
+      "GSC_resets_selected": 12,
+      "GSC_first_recoveries_identified": 12,
+      "GSC_review_artifacts_available": 0,
+      "PASC_resets_selected": 8,
+      "PASC_first_recoveries_identified": 8,
+      "PASC_review_artifacts_available": 0
+    },
+    "instrument_classes_reviewed": 0,
+    "impulsive_examples_observed": 0,
+    "emergent_examples_observed": 0,
+    "required_review_class_absent": true,
+    "verdict": "insufficient_evidence_absent_review_class"
+  },
+  "comparison_with_predecessor": {
+    "predecessor_experiment": "EXP-0008",
+    "predecessor_alignment_identity": "exact-no-shift-no-interpolation/1",
+    "predecessor_verdict": "complete_insufficient_evidence_zero_exact_timestamp_joins",
+    "current_observation": "semantic candidates remain unusable because every signed timing residual exceeds the frozen representational-precision allowance",
+    "paired_accuracy_or_warning_improvement_claimed": false
+  },
+  "verdict": {
+    "stage_one": "pass",
+    "stage_two_response_grid": "pass",
+    "stage_two_semantic_alignment": "insufficient_evidence",
+    "stage_two_natural_record": "insufficient_evidence",
+    "stage_two_numerical": "insufficient_evidence",
+    "physical_review": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence",
+    "lineage_disposition": "complete_insufficient_evidence_under_frozen_outside_precision_rule",
+    "same_lineage_retry_authorized": false,
+    "reason": "all 346800 candidate targets are outside the preregistered 2001-nanosecond representational-precision allowance at a constant signed residual of minus 93000 nanoseconds, leaving zero natural comparisons and no performable physical-review class",
+    "next_action": "register_a_genuinely_new_corpus_or_reference_strategy_with_a_public_end_to_end_cross_language_fixture_before_any_private_access"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_reconstructive_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false
+  }
+}

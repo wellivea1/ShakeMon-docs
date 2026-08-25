@@ -1373,11 +1373,15 @@ ADR-0047 and EXP-0009 freeze a new development-only reference lineage
   tests, and the complete 1,400-test local gate without changing any row or
   scientific criterion. Its exact additive binding, SHA-256
   `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`,
-  must merge before another entirely fresh no-clobber attempt.
+  merges before another entirely fresh no-clobber attempt; and
+- the fresh exporter/evaluator completes once each. All six response grids pass,
+  but all 346,800 semantic targets carry -93,000 ns residual against the frozen
+  2,001 ns allowance. Zero natural comparisons and no required physical-review
+  class are available. EXP-0009 and C1 therefore close at preregistered
+  `insufficient_evidence`, with no same-lineage retry or completion-row change.
 
-This is pre-access configuration and an accepted architecture decision, not a
-scientific result, C1 pass, detector selection, latency result, warning claim,
-or operational qualification.
+The completed attempt is class-4 historical scientific replay, not a C1 pass,
+detector selection, latency result, warning claim, or operational qualification.
 
 ## Current conclusion
 
@@ -1433,17 +1437,18 @@ post-binding wrapper is separately retained as a pre-exporter orchestration
 failure with an empty parent. A different-parent exporter then emits a second
 sealed artifact, but the evaluator rejects value-dependent overlap topology
 before metrics or output. Public PR #101 preserves immutable reference topology,
-passes every local gate, and requires its exact additive binding on internal main
-before another fresh parent. No EXP-0009 scientific result exists yet.
+passes every local gate, and is exactly rebound before another fresh parent. The
+exporter/evaluator completes, but all 346,800 targets are outside the frozen
+precision allowance. All natural and physical-review slices are unavailable;
+EXP-0009 and C1 close at `insufficient_evidence` with no same-lineage retry.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. retain EXP-0008 without a same-lineage retry or changed reference rule;
-2. execute corrected EXP-0009 only after the replacement internal binding
-   merges and only through an entirely new no-clobber artifact set, preserving
-   both timestamps and prohibiting fit, interpolation, relabeling, or old-
-   artifact reuse;
+1. retain EXP-0008 and EXP-0009 without same-lineage retries, changed reference
+   rules, or old-artifact reuse;
+2. register a genuinely new Gate-A corpus or reference strategy, with a public
+   end-to-end cross-language fixture before any private access;
 3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 4. implement association and the remaining scientific chain without inventing

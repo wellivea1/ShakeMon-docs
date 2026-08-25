@@ -119,81 +119,49 @@ ADR-0047 and EXP-0009 register one distinct value-independent semantic-sample
 reference. It retains exact stream/window/sample identity, both timestamps, and
 their precision residual.
 
-The first bound attempt produced a sealed private export but the evaluator
-failed before metrics because the target set crossed station ownership and
-included invalid warm-up outputs. No aggregate, diagnostics, or private value was
-inspected.
+Two pre-metric implementation attempts and one pre-exporter wrapper miss are
+retained without private-value inspection. Public PRs #100 and #101 correct the
+target set and remove value-dependent overlap cleanup. The exact topology
+binding merged internally at `7ea3fab8a8318893157dda54790721a87e03dbc0`.
 
-Public PR #100 corrects both defects and passes the complete local gate. The
-exact replacement binding is merged:
+The fresh exact-bound exporter/evaluator then completed once each with network
+disabled. All six response grids pass, but every one of 346,800 semantic targets
+has a constant -93,000 ns residual against the frozen 2,001 ns allowance. Zero
+natural channel, canonical-axis, or station comparisons are therefore
+admissible. Quiet/noisy has zero eligible windows; all six catalog-context and
+all 20 reset-review selections are unavailable; no plot exists.
 
-```text
-binding SHA-256:
-2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24
-```
-
-The first post-binding wrapper stopped before the exporter binary started because
-PowerShell promoted Cargo's normal stderr progress to a terminating
-`NativeCommandError`. Its distinct parent remained empty. The evaluator did not
-run and no private value was inspected. The orchestration miss is retained in:
-
-```text
-evidence/reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.{md,json}
-```
-
-After that report merged, a different fresh-parent exporter completed and
-atomically emitted one new sealed production artifact. The offline evaluator
-then failed before metrics because full amplitude decode disagreed with the
-header-only reference-segment plan. It emitted no aggregate or diagnostics, and
-the operator inspected no private value or partial output. The retained report
-is:
-
-```text
-evidence/reports/2026-08-25-exp0009-invalid-reference-topology-attempt.{md,json}
-```
-
-Public PR #101 removes ObsPy's value-dependent overlap cleanup from reference
-trace selection. Immutable header segments remain distinct and overlaps fail
-explicitly as ambiguous. Public main `cf37a1df5f55a22473aa1a5d52aec181ed0141c0`,
-tree `65dbe28d650d688647d6a69a2c720951fab55ea4`, passes the complete local
-gate plus 194 Python and 25 focused EXP-0009 tests. Its additive binding is:
-
-```text
-evidence/experiments/EXP-0009-metadata-derived-semantic-reference-topology-correction-binding.json
-SHA-256 98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302
-```
-
-That exact binding must be present on internal `main` before fresh private
-reaccess. Neither sealed EXP-0009 artifact is reusable.
+The consolidated report is
+`evidence/reports/2026-08-25-exp0009-stage-2-evaluation.{md,json}`. Machine/human
+SHA-256 values are respectively
+`bd83a2c6d1ec56a42d66ebb58f8b5dd0b6277e726d90f6c4c78111639239a805`
+and `5b30bcf39d403bf4daef7fc018e873afdae99e1a8843495685b75d530bdfb979`.
+EXP-0009 and C1 close at `insufficient_evidence`; no same-lineage retry is
+authorized.
 
 ### 3.3 Exact next scientific action
 
 ```text
-merge and verify the topology-correction binding and all inputs
-→ create and separately verify a new private empty no-clobber parent
-→ run the unchanged exporter exactly once with Cargo networking disabled
-→ capture native stderr without making ordinary progress fatal
-→ inspect only completed output containment, size, and SHA-256
-→ run the bound offline evaluator exactly once
-→ issue the registered C1 disposition
+retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
+→ register a genuinely new corpus or independent-reference strategy
+→ resolve any durable timing/reference decision through an ADR
+→ pass a public end-to-end Rust-exporter/Python-evaluator fixture
+→ merge an exact execution binding before any new private access
+→ issue the next honest C1 disposition
 ```
 
 Do not:
 
-- reuse any EXP-0008 or invalid EXP-0009 sealed artifact;
+- reopen, reinterpret, or reuse any EXP-0008 or EXP-0009 sealed artifact;
 - fit a shift, interpolate, relabel a timestamp, or choose exclusions by outcome;
 - change corpus, station, interval, floor, edge, threshold, response chain, or
   review class;
-- add another same-lineage interpretation after an honest scientific failure.
-
-If EXP-0009 passes, promote only its exact passing stream classes and proceed to
-registered detector selection. If it fails or remains insufficient, close the
-lineage and register a genuinely new corpus/reference strategy.
+- add another EXP-0009 interpretation after its valid scientific result.
 
 ## 4. Software-completion critical path
 
 ```text
-S1. Finish EXP-0009 and C1
+S1. Register a genuinely new Gate-A strategy and obtain a C1 disposition
 S2. Select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,

@@ -195,7 +195,11 @@ Current application gaps include:
   disagreement between the header-only plan and value-dependent decoded overlap
   topology before metrics or output. PR #101 removes cleanup merging, preserves
   immutable trace segments, and makes overlaps explicitly ambiguous. Its exact
-  additive binding must merge before another fresh no-clobber attempt. No
+  additive binding merges before another fresh no-clobber attempt. That
+  exporter/evaluator completes: all six response grids pass, but all 346,800
+  targets have -93,000 ns residual against a 2,001 ns allowance. Natural
+  comparison and every review class are unavailable, so EXP-0009 and C1 close
+  at `insufficient_evidence`. A genuinely new registration is required; no
   interpolation, fitted shift, timestamp relabeling, old-artifact reuse, new
   provider object, or protected access is authorized;
 - association, location, arrival-field production, shaking/intensity production,
@@ -248,7 +252,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → native-stderr capture wrapper fails before exporter start; distinct parent remains empty
 → different-parent exporter succeeds; evaluator rejects value-dependent overlap topology
 → immutable reference-topology correction gated and merged through PR #101
-→ additive topology binding must merge before another verified-empty parent
+→ additive topology binding merged before another verified-empty parent
+→ exporter/evaluator complete; all 346,800 targets outside frozen precision
+→ natural comparison/review unavailable; C1 insufficient evidence; EXP-0009 closed
+→ register a genuinely new Gate-A strategy before private access
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

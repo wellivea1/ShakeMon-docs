@@ -66,5 +66,9 @@ Current records:
   immutable trace segments and leaves overlaps explicitly ambiguous; its new
   path-free binding is frozen at SHA-256
   `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`
-  before another entirely fresh private attempt. Neither sealed artifact is
-  reusable, and no EXP-0009 scientific result exists.
+  before another entirely fresh private attempt. That exporter/evaluator
+  completes: all six response grids pass, but all 346,800 semantic targets have
+  -93,000 ns residual against the frozen 2,001 ns allowance. Natural comparison
+  and every physical-review class are unavailable. EXP-0009 is complete at
+  `insufficient_evidence`; no same-lineage retry, detector selection, latency,
+  warning, or operational claim is authorized.
