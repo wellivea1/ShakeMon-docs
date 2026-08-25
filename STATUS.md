@@ -302,8 +302,33 @@ SHA-256
 21,467 bytes. It binds both registration hashes, retains the first attempt and
 its production artifact as immutable and nonreusable, pins the corrected public
 commit/tree, sources, locks, tools, commands, resource caps, and no-clobber
-order, and records no corrected private reaccess. This binding must merge before
-the one wholly fresh corrected attempt.
+order, and records no corrected private reaccess. It merged internally at
+`8eeedcbadfbc3125d876f09edefbb669c1ddd98a` before one wholly fresh corrected
+attempt.
+
+That attempt reverified the receipt, Stage-1 result, all 33 objects and
+325,935,849 bytes, every bound source/input, both repositories, the nonreusable
+first artifact, and an entirely new empty parent. The exporter ran once and
+freshly generated a 201,274,192-byte artifact with deterministic SHA-256
+`6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713`;
+the first artifact was not copied, opened, or reused. The evaluator ran once
+offline and again refused with `evalresp did not return the exact registered FFT
+grid` before any aggregate, diagnostic directory, mapping report, or metric.
+The second artifact is sealed and nonreusable; no private value or segment
+length was inspected.
+
+The second contradiction is also public and value-independent. ObsPy 1.5.0
+constructs `get_evalresp_response` frequencies with `linspace`; NumPy 2.5.2
+constructs RFFT frequencies with `rfftfreq`. Of 1,197 distinct even next-fast
+lengths reached by project-authored native lengths 1–100,000, 344 arrays differ
+by floating rounding. The first counterexample is native length 7 and `nfft=14`:
+six bins differ, beginning at `7.142857142857143` versus
+`7.142857142857142 Hz`. ADR-0053 selects one exact NumPy RFFT array passed
+directly to ObsPy's frequency-specific API and the independent target, with no
+tolerance, interpolation, or relabeling. Additive correction 2 is SHA-256
+`2adc3deb7770f9cd0e820527933d292474acfb138fd582eb8935f08400e5c09e`,
+6,079 bytes. No exact-frequency implementation or further private reaccess has
+occurred.
 
 ### 3.5 Exact next scientific action
 
@@ -316,7 +341,10 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain the first exact binding and pre-metric grid-refusal attempt
 → retain ADR-0052 and correction 1
 → retain merged public PR #105 and its complete local gate
-→ merge corrected additive binding 2 before another wholly fresh attempt
+→ retain merged additive binding 2 and the second pre-metric grid refusal
+→ retain ADR-0053 and correction 2 before implementation or private reaccess
+→ implement/gate/merge the exact-frequency correction on public fixtures only
+→ merge additive binding 3 before another wholly fresh attempt
 → report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
 
@@ -328,13 +356,13 @@ Do not:
   review class;
 - add another EXP-0009 interpretation after its valid scientific result.
 - retry EXP-0010, revise its thresholds, or reinterpret its completed result.
-- open private data before the corrected EXP-0011 public merge and additive
-  binding 2.
+- open private data before the exact-frequency EXP-0011 public merge and
+  additive binding 3.
 
 ## 4. Software-completion critical path
 
 ```text
-S1. Implement, merge, rebind, and freshly evaluate the ADR-0052 even-grid
+S1. Implement, merge, rebind, and freshly evaluate the ADR-0053 exact-frequency
     correction; keep C1 and detector tuning closed until a valid pass
 S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association

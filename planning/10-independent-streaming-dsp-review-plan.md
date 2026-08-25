@@ -214,8 +214,16 @@ After the first binding merged, the fresh exporter completed but the evaluator
 refused before metrics: default SciPy next-fast length can be odd, while ObsPy
 evalresp includes the sample-interval Nyquist and NumPy's odd RFFT does not.
 ADR-0052/correction 1 require the first even next-fast length. The correction
-must pass and merge publicly, then receive a new exact binding before another
-fresh parent; the first export is sealed and nonreusable.
+passes and merges publicly through PR #105, then additive binding 2 merges
+before an entirely fresh parent. Its exporter completes, but the evaluator
+again refuses before metrics. A public native-length 1–100,000 scan shows that
+ObsPy's `linspace` frequency constructor and NumPy's `rfftfreq` can differ by
+floating rounding for 344 of 1,197 distinct even fast lengths. ADR-0053 and
+correction 2 therefore require one exact NumPy RFFT array supplied directly to
+ObsPy's frequency-specific API and the independent target, with no tolerance,
+interpolation, or relabeling. Both exports are sealed and nonreusable. The new
+correction must pass and merge publicly, then receive additive binding 3 before
+any further private reaccess.
 
 ## 7. Differential test matrix
 
