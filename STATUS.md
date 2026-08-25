@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        cf37a1df5f55a22473aa1a5d52aec181ed0141c0
-Exact public tree:  65dbe28d650d688647d6a69a2c720951fab55ea4
+Public main:        d871ea27c05369637ad7cffc93ecdfbd42cd41e5
+Exact public tree:  23d1cd95173a37902ce6e27664d238a67a550405
 Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
 ```
 
@@ -34,10 +34,10 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions jobs have been
-refused before executing any step. ADR-0045 governs this temporary maintainer
-policy. Merge status and local test count do not substitute for independent
-review.
+environment evidence remain unobserved because GitHub Actions run 32892572917
+created 12 jobs but all were refused before executing any step. ADR-0045
+governs this temporary maintainer policy. Merge status and local test count do
+not substitute for independent review.
 
 The software-completion command currently reports:
 
@@ -139,7 +139,7 @@ and `5b30bcf39d403bf4daef7fc018e873afdae99e1a8843495685b75d530bdfb979`.
 EXP-0009 and C1 close at `insufficient_evidence`; no same-lineage retry is
 authorized.
 
-### 3.3 EXP-0010 registration
+### 3.3 EXP-0010 registration and public implementation
 
 The exact -93,000 ns counterexample is reproducible without private data. A
 project-authored two-record miniSEED case independently decodes record B
@@ -164,14 +164,33 @@ private EXP-0010 artifact or prior sealed artifact was accessed, and no
 threshold, production science, corpus, slice, or reference identity changed.
 No completion row or scientific gate changes state.
 
+Public PR #102 merged the exact record-aware Rust exporter, independent Python
+reference, schema readers, and public cross-language fixture at main
+`d871ea27c05369637ad7cffc93ecdfbd42cd41e5`, tree
+`23d1cd95173a37902ce6e27664d238a67a550405`. The fixture passes with two
+stations, two intervals, 24 records, 12 uninterrupted segments, 12 transport
+boundaries, zero boundary-induced resets, and 60/60 exact mappings. The merged
+tree passes the local aggregate Rust and locked Python gates. Hosted run
+32892572917 executed no repository step and adds no evidence.
+
+The required exact pre-access execution binding is
+`evidence/experiments/EXP-0010-raw-record-sample-reference-execution-binding.json`,
+SHA-256
+`50cd954ec12c3ceef8375863ffd0427e323fbbbfef9eb6820db07e902de3a9ba`,
+17,223 bytes. It binds both registration files, public commit/tree, sources,
+locks, tools, Stage-1 authorization, unchanged criteria, commands, resource
+caps, no-clobber order, and claim limits. No private EXP-0010 artifact or prior
+sealed Stage-2 artifact has been accessed.
+
 ### 3.4 Exact next scientific action
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → preserve ADR-0048 / EXP-0010 registration plus ADR-0049 correction 1
-→ implement and pass its public two-station/multi-interval Rust/Python fixture
-→ merge the exact public implementation
 → merge an exact execution binding before any new private access
+→ create one wholly fresh private no-clobber parent outside every Git worktree
+→ run the bound exporter once and the offline evaluator once with network off
+→ inspect no partial private output
 → issue the next honest C1 disposition
 ```
 
