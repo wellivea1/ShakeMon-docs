@@ -1464,7 +1464,19 @@ bounded combined-target lineage **without changing any completion-row state**:
   locked Python tests plus the complete local aggregate gate; and
 - additive execution binding 2, SHA-256
   `215b3ac3185c2772a5984fb10e2caa0969ebed4ee40dc5077956c59ef39bfdcc`,
-  pins the corrected lineage and must merge before one entirely new no-clobber
+  pins the corrected lineage and merges internally at
+  `8eeedcbadfbc3125d876f09edefbb669c1ddd98a` before one entirely new
+  no-clobber attempt;
+- that attempt freshly generates the deterministic production export without
+  reusing the first artifact, then again refuses before any metric or output
+  because ObsPy `linspace` and NumPy `rfftfreq` can represent the same even-grid
+  rational frequencies with different floating values; and
+- ADR-0053 correction 2, SHA-256
+  `2adc3deb7770f9cd0e820527933d292474acfb138fd582eb8935f08400e5c09e`,
+  requires one exact NumPy RFFT array supplied directly to ObsPy's
+  frequency-specific API and the independent target, with no tolerance,
+  interpolation, relabeling, threshold change, or private-length use. It must
+  pass and merge publicly, then receive additive binding 3 before another fresh
   attempt.
 
 The audit is class-5 synthetic/fault-injection evidence and passes only its
@@ -1544,8 +1556,11 @@ EXP-0011 register a bounded combined-target oracle; PR #104 implements it. Its
 first bound attempt refuses before metrics on a public-reproducible odd-grid
 contradiction, and the resulting artifact remains sealed and nonreusable.
 ADR-0052 and public PR #105 correct only that grid selection. Additive binding 2
-must merge before one wholly fresh corrected attempt; corrected private access
-remains unauthorized until then.
+merges before a wholly fresh corrected attempt, whose evaluator exposes the
+public-reproducible `linspace`/`rfftfreq` rounding contradiction before metrics.
+ADR-0053 and correction 2 select a single exact shared frequency array. The
+public implementation and additive binding 3 must merge before any further
+private reaccess.
 
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
@@ -1554,8 +1569,8 @@ acquisition. It is:
 1. retain EXP-0008, EXP-0009, and EXP-0010 without same-lineage retries,
    threshold changes, result reinterpretation, or old-artifact reuse;
 2. retain the completed ADR-0050 audit and merged EXP-0011 registration;
-3. merge corrected additive execution binding 2, run one wholly fresh
-   no-clobber EXP-0011 attempt, and report C1 honestly;
+3. implement, gate, merge, and rebind ADR-0053 correction 2, then run one wholly
+   fresh no-clobber EXP-0011 attempt and report C1 honestly;
 4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 5. continue bounded dependency-permitted engineering without inventing the

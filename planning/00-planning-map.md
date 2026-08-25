@@ -290,7 +290,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → separate exact execution binding merged before one fresh attempt
 → exporter succeeds; evaluator refuses pre-metric odd FFT/evalresp grid mismatch
 → ADR-0052 and additive correction 1 require an even next-fast grid
-→ public correction, new binding, and entirely fresh attempt in that order
+→ public correction merges through PR #105; additive binding 2 merges
+→ entirely fresh exporter succeeds; evaluator again refuses before metrics
+→ public scan isolates ObsPy linspace versus NumPy rfftfreq rounding mismatch
+→ ADR-0053 and additive correction 2 require one exact shared frequency array
+→ public exact-frequency correction, binding 3, and fresh attempt in that order
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
