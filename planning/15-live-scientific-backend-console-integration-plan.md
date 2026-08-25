@@ -61,10 +61,15 @@ reference conventions. EXP-0009 also closes at `insufficient_evidence`: all six
 response grids pass, but all 346,800 semantic targets have a constant -93,000 ns
 residual outside the frozen 2,001 ns allowance. Natural comparison and every
 required physical-review class are unavailable. No same-lineage retry is
-authorized. ADR-0048/EXP-0010 now register a raw-record SHA/source-sample
+authorized. ADR-0048/EXP-0010 then register a raw-record SHA/source-sample
 reference after a public fixture reproduces the exact residual and ObsPy record
-coalescing. S1 requires its actual Rust-exporter/Python-evaluator public entry
-gate and exact implementation/binding sequence before private access.
+coalescing. Public PR #102 passes the complete entry gate, and an exact binding
+merges before one fresh offline attempt. Every target maps, topology and all six
+response grids pass, both station floors pass, and best lag is zero; every
+natural channel/axis/station comparison nevertheless fails the frozen NRMSE and
+Pearson limits. EXP-0010 and C1 close at `fail_stage_two_numerical_threshold`.
+ADR-0050 requires a public-only stage-contract audit before any successor
+private strategy.
 
 Only a C1-passing stream class may support real detector comparison, threshold
 tuning, baseline selection, or performance claims.
@@ -154,9 +159,8 @@ mode.
 
 ### S1 — C1 disposition
 
-Preserve the completed EXP-0005/0008/0009 lineages and implement the registered
-ADR-0048/EXP-0010 raw-record/sample strategy. Its eventual exact-bound execution
-must issue per-stream:
+Preserve the completed EXP-0005/0008/0009/0010 lineages and their distinct
+verdicts. EXP-0010 has issued per-stream:
 
 ```text
 pass
@@ -165,13 +169,14 @@ insufficient_evidence
 excluded_with_reason
 ```
 
-Do not repeatedly reinterpret the same private corpus or timing convention to
-manufacture a pass.
-
-EXP-0010 requires a public synthetic end-to-end Rust-exporter/Python-evaluator
-fixture with two stations, multiple intervals, phase differences, nonzero
-warm-up, boundary overlap, the 93-microsecond coalescing counterexample, exact
-sample owners, and a complete aggregate before private access.
+Do not repeatedly reinterpret the same private corpus, reference convention,
+or threshold to manufacture a pass. Under ADR-0050, the current S1 action is a
+public-code/project-fixture stage audit covering both response families,
+response correction, preprocessing, causal state, validity edges, resampling,
+orientation, and segmentation. A successor private comparison requires a
+specific value-independent contradiction or scientifically justified new
+reference, an accepted ADR where needed, a new registration, a passing public
+entry fixture, and an exact pre-access binding.
 
 ### S2 — transparent detector/picker selection
 

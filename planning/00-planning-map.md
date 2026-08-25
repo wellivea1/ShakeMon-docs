@@ -204,8 +204,18 @@ Current application gaps include:
   first trace start. ADR-0048 and EXP-0010 freeze a new interval/FDSN/raw-record-
   SHA/source-index reference before implementation. Its actual Rust exporter
   and Python evaluator must pass the public cross-language entry fixture before
-  any private access. No interpolation, fitted shift, timestamp relabeling,
-  old-artifact reuse, new provider object, or protected access is authorized;
+  any private access. Public PR #102 passes that fixture and the complete local
+  gates. ADR-0049 additively corrects the registration's mistyped response-grid
+  cardinalities before access, and the exact execution binding merges before
+  one fresh no-clobber offline attempt. All 346,800 raw-record/sample targets
+  map exactly once; header/full topology agrees; 6,449 transport boundaries
+  cause zero resets; and all six response grids pass. Every natural channel,
+  canonical axis, and station-vector slice nevertheless misses the frozen
+  normalized-RMSE and zero-lag-Pearson limits; PASC HHE/east also misses the
+  RMS-ratio band. EXP-0010 and C1 close at registered `fail`, with no same-
+  lineage retry. No interpolation, fitted shift, timestamp relabeling, old-
+  artifact reuse, new provider object, threshold revision, or protected access
+  is authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -261,8 +271,14 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → natural comparison/review unavailable; C1 insufficient evidence; EXP-0009 closed
 → public record-coalescing counterexample reproduced without private access
 → ADR-0048 accepted and EXP-0010 raw-record/sample identity registered
-→ implement and merge the public two-station/multi-interval Rust/Python fixture
-→ merge an additive exact execution binding before private access
+→ ADR-0049 correction 1 restores unchanged response grids before access
+→ public two-station/multi-interval Rust/Python fixture passes and PR #102 merges
+→ additive exact execution binding merges before private access
+→ one fresh offline exporter/evaluator completes without partial inspection
+→ all 346,800 targets map; topology and all six response grids pass
+→ every natural channel/axis/station slice misses frozen NRMSE/Pearson limits
+→ EXP-0010 and C1 close at fail; same-lineage retry prohibited
+→ ADR-0050 public-code/project-fixture contract audit before any new strategy
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

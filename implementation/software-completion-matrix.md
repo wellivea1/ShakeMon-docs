@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-08-24.
+Status date: 2026-08-25.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -1403,11 +1403,29 @@ ADR-0048 and EXP-0010 add a new pre-implementation reference registration
   `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`
   requires the actual Rust exporter and Python evaluator to pass the complete
   public two-station/multi-interval cross-language fixture before any private
-  access, implementation binding, or scientific attempt.
+  access, implementation binding, or scientific attempt;
+- ADR-0049 and correction 1, SHA-256
+  `e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7`,
+  restore only the registration's claimed-unchanged response grids from
+  `20001/5001` to the frozen `16385/4097` before any private access;
+- public PR #102 passes the registered multi-station/multi-interval fixture,
+  all focused/locked Python gates, and the complete local Rust gate. Its exact
+  source/package/command binding, SHA-256
+  `50cd954ec12c3ceef8375863ffd0427e323fbbbfef9eb6820db07e902de3a9ba`,
+  merges before one fresh no-clobber attempt; and
+- the exporter/evaluator complete once each offline. All 346,800 targets map
+  exactly once across 6,479 records and 42 uninterrupted segments; header/full
+  topology agrees; 6,449 transport boundaries cause zero signal resets; and
+  all six response grids pass. Both station floors pass with zero missing
+  mappings and best lag zero, but every natural channel, canonical axis, and
+  station output misses the frozen normalized-RMSE and zero-lag-Pearson limits.
+  PASC HHE/east also misses the RMS-ratio band. EXP-0010 and C1 close at
+  registered `fail`, with no same-lineage retry or completion-row change.
 
-This is class-5 synthetic/fault evidence plus a frozen future class-4
-comparison protocol. It is not a C1 result, detector selection, latency result,
-warning claim, or operational qualification.
+The completed attempt is class-4 historical scientific replay. It is not a
+detector selection, latency result, warning claim, or operational
+qualification. Full evidence is in
+`evidence/reports/2026-08-25-exp0010-stage-2-evaluation.{md,json}`.
 
 ## Current conclusion
 
@@ -1467,18 +1485,29 @@ passes every local gate, and is exactly rebound before another fresh parent. The
 exporter/evaluator completes, but all 346,800 targets are outside the frozen
 precision allowance. All natural and physical-review slices are unavailable;
 EXP-0009 and C1 close at `insufficient_evidence` with no same-lineage retry.
+Public PR #102 then implements the distinct ADR-0048/EXP-0010 raw-record/sample
+reference after ADR-0049's pre-access correction and passes its synthetic entry
+gate. An exact binding merges before the sole fresh offline attempt. Every one
+of 346,800 targets maps, topology agrees, transport boundaries do not reset
+signal state, and all response grids pass, but all 14 registered natural
+channel/axis/station slices miss the frozen NRMSE and Pearson criteria. EXP-0010
+and C1 therefore close at `fail_stage_two_numerical_threshold`; physical review
+remains incomplete and cannot change that terminal failure.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. retain EXP-0008 and EXP-0009 without same-lineage retries, changed reference
-   rules, or old-artifact reuse;
-2. implement the registered ADR-0048/EXP-0010 record-aware strategy and pass its
-   public end-to-end cross-language fixture before any private access;
-3. run continuous detector/picker evaluation and baseline selection only after
+1. retain EXP-0008, EXP-0009, and EXP-0010 without same-lineage retries,
+   threshold changes, result reinterpretation, or old-artifact reuse;
+2. execute the ADR-0050 production/reference natural-signal contract audit
+   using only public code and project-authored fixtures;
+3. register a genuinely new scientific strategy before private access only if
+   that audit identifies a specific value-independent contradiction or a
+   scientifically justified independent reference;
+4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-4. implement association and the remaining scientific chain without inventing
-   the missing scientific evidence.
+5. continue bounded dependency-permitted engineering without inventing the
+   missing scientific evidence.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until

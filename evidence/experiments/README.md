@@ -72,7 +72,7 @@ Current records:
   and every physical-review class are unavailable. EXP-0009 is complete at
   `insufficient_evidence`; no same-lineage retry, detector selection, latency,
   warning, or operational claim is authorized.
-- `EXP-0010` — pre-access raw-record content/source-sample successor. A public
+- `EXP-0010` — completed raw-record content/source-sample successor. A public
   two-record miniSEED fixture reproduces the exact 93,000 ns boundary while
   ObsPy 1.5.0 coalesces both records beneath the first record's trace start.
   ADR-0048 therefore freezes exact interval/FDSN/raw-record-SHA/source-index
@@ -81,7 +81,15 @@ Current records:
   edges, response convention, numerical limits, and physical-review classes
   remain unchanged. Registration SHA-256 is
   `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`.
-  The actual Rust exporter and Python evaluator must first pass the registered
-  two-station/multi-interval public cross-language fixture; no private access,
-  old-artifact reuse, detector selection, latency, warning, or operational
-  claim is authorized.
+  ADR-0049 additively corrects only the registration's response-grid
+  cardinalities before access. The actual Rust exporter and Python evaluator
+  pass the registered two-station/multi-interval public cross-language fixture,
+  and their exact binding merges before one fresh offline attempt. All 346,800
+  targets map exactly once, topology agrees, transport boundaries cause zero
+  signal resets, and all six response grids pass. Every natural channel,
+  canonical axis, and station-vector slice nevertheless fails the frozen NRMSE
+  and Pearson limits; PASC HHE/east also fails RMS ratio. EXP-0010 and C1 close
+  at `fail_stage_two_numerical_threshold`. ADR-0050 prohibits same-lineage
+  retry and requires a public-only stage-contract audit before any new private
+  strategy. No detector selection, latency, warning, or operational claim is
+  authorized.

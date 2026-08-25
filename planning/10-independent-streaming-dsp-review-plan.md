@@ -170,6 +170,21 @@ boundaries. A coalesced trace start cannot stand in for a later record header.
 This convention requires the registered public Rust-exporter/Python-evaluator
 fixture before any private execution and cannot rewrite EXP-0009's result.
 
+EXP-0010 passes that entry fixture and then completes one exact-bound fresh
+offline comparison. All 346,800 targets map once, header/full topology agrees,
+transport records do not reset signal state, both station floors pass, best lag
+is zero everywhere, and all six response grids pass. Every natural channel,
+canonical axis, and station-vector slice still fails the frozen NRMSE and
+Pearson limits; PASC HHE/east additionally fails RMS ratio. The result closes
+EXP-0010 and C1 at `fail_stage_two_numerical_threshold`.
+
+ADR-0050 therefore adds a public-only prerequisite before any successor private
+lineage. Project-authored fixtures must isolate response-correction,
+preprocessing, causal filter/FIR state, validity edges, resampling,
+orientation, and segmentation at exact intermediate checkpoints for both
+registered response families. Do not choose production or the finalized
+reference as authoritative, relax a limit, or retry EXP-0010 from this outcome.
+
 ## 7. Differential test matrix
 
 ### 7.1 miniSEED and timing
