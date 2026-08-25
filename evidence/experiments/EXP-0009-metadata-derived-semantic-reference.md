@@ -377,8 +377,28 @@ evidence and leave C1 unpassed.
 
 ## Results
 
-Not run. Registration precedes implementation and every private waveform or
-Stage-2 value access. EXP-0008 remains the current scientific result:
+Public implementation is complete and merged through PR #99 at public main
+commit `92eccf351b014752cdf861c30bc362092b0d4789`, tree
+`548ed1516efa7f5e58a45ce5661160e470c335c4`. The exact implementation commit is
+`ae1d1401a637a2e3cac636a0d261c67a44e6a292`. The value-free exporter/evaluator
+contract passed 22 Rust example tests in both debug and release, 22 focused
+EXP-0009 Python tests, the complete 191-test Python suite, Ruff, strict mypy,
+and `cargo xtask ci` with 1,400 Rust tests and 28,107 deterministic fuzz-smoke
+cases. Hosted PR run `32792090395` executed zero steps in all 12 jobs; it is
+infrastructure refusal evidence, not a code result.
+
+The additive path-free execution binding is
+`evidence/experiments/EXP-0009-metadata-derived-semantic-reference-execution-binding.json`,
+SHA-256 `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`,
+13,001 bytes. It freezes the merged public commit/tree, every relevant source
+and lock hash, exact package versions, the unchanged Stage-1/criteria lineage,
+new schema and method identities, exact commands, one-invocation limits,
+no-clobber ordering, artifact cap, and claim boundary. It must merge internally
+before private reaccess.
+
+No EXP-0009 scientific attempt has run. No private waveform or Stage-2 value
+was accessed after registration while implementing, validating, publishing, or
+binding this lineage. EXP-0008 remains the current scientific result:
 `insufficient_evidence`.
 
 ## Decision

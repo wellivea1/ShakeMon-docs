@@ -50,4 +50,8 @@ Current records:
   retaining both timestamps and their precision-bounded residual. Registration
   is frozen before implementation or private reaccess; interpolation, fitted
   shifts, timestamp relabeling, old-artifact reuse, new objects, protected
-  access, and detector/latency/warning claims remain prohibited.
+  access, and detector/latency/warning claims remain prohibited. Public PR #99
+  and all registered local gates now pass; the exact additive execution binding
+  is frozen at SHA-256
+  `da45e31dceaa68e7d175f15d5c132d972b92ccaebd3819232579155289bce867`
+  before any private EXP-0009 attempt.
