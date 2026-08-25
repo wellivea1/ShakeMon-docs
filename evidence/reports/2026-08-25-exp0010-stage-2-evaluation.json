@@ -1,0 +1,498 @@
+{
+  "schema_version": "eew.exp0010-stage-2-evaluation-report/1",
+  "date": "2026-08-25",
+  "experiment_id": "EXP-0010",
+  "gate_ids": [
+    "DSP Gate A",
+    "scientific Gate C1"
+  ],
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "binding": {
+    "registration_sha256": "696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260",
+    "registration_correction_sha256": "e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7",
+    "execution_binding_sha256": "50cd954ec12c3ceef8375863ffd0427e323fbbbfef9eb6820db07e902de3a9ba",
+    "execution_binding_bytes": 17223,
+    "execution_binding_commit": "55bbdd8b8485a488aed22e52669d6a5ae24be2ce",
+    "execution_binding_merge_commit": "cf0616d81e68f0a8861b127effd269c44d7a9e81",
+    "execution_binding_merge_tree": "8989e441a5315500526d45fb8be53d6cb3aed118",
+    "public_implementation_commit": "dac0788973b674c97bb5daba85325c8349dd1720",
+    "public_main_commit": "d871ea27c05369637ad7cffc93ecdfbd42cd41e5",
+    "public_tree": "23d1cd95173a37902ce6e27664d238a67a550405",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+  },
+  "execution": {
+    "started_at_utc": "2026-08-25T20:12:28Z",
+    "production_completed_at_utc": "2026-08-25T20:14:09.5833227Z",
+    "evaluation_completed_at_utc": "2026-08-25T20:22:50.2086267Z",
+    "post_merge_preflight": "pass",
+    "fresh_parent_created": true,
+    "fresh_parent_verified_empty": true,
+    "fresh_parent_outside_every_git_worktree": true,
+    "production_export_invocations": 1,
+    "production_export_exit": 0,
+    "offline_evaluator_invocations": 1,
+    "offline_evaluator_exit": 0,
+    "network_access_used": false,
+    "partial_output_inspected": false,
+    "old_exp0008_or_exp0009_stage_two_artifact_opened_copied_or_reused": false,
+    "provider_listing_request_download_or_substitution": false,
+    "protected_access": false
+  },
+  "artifacts": {
+    "production_export": {
+      "schema_version": "eew.gate-a-event-rich-stage-2-production/9",
+      "sha256": "6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713",
+      "bytes": 201274192,
+      "committed": false
+    },
+    "aggregate_evaluation": {
+      "schema_version": "eew.gate-a-event-rich-stage-2-evaluation/9",
+      "evaluator_identity": "eew-reference/exp0010-record-sample-gate-a-stage-2/1",
+      "sha256": "d798985b8d66da5551ef44231dbea2e2be18746030b2f00403ed595ef8f2703c",
+      "bytes": 29744890,
+      "deterministic_summary_sha256": "8d238738ca19e54f4e8aeb44e85eec528b84a507ed9da32cd6159fafd07ac658",
+      "committed": false
+    },
+    "private_review": {
+      "file_count": 5,
+      "bytes": 1531467,
+      "committed": false
+    },
+    "total_private_artifact_bytes": 232550549,
+    "maximum_private_artifact_bytes": 268435456,
+    "within_bound": true
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "os_caption": "Microsoft Windows 11 Pro",
+    "os_version": "10.0.26200",
+    "os_build": "26200",
+    "host": "x86_64-pc-windows-msvc",
+    "cpu": "AMD Ryzen 5 6600U with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "ram_bytes": 21243588608,
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0"
+  },
+  "record_sample_alignment": {
+    "alignment_identity": "raw-record-content-sample-projection/1",
+    "segment_identity": "record-aware-precision-bounded-uninterrupted-segment/1",
+    "candidate_targets": 346800,
+    "status_counts": {
+      "mapped": 346800
+    },
+    "all_targets_mapped_once": true,
+    "record_count": 6479,
+    "segment_count": 42,
+    "transport_record_boundaries": 6449,
+    "signal_state_resets_at_transport_boundaries": 0,
+    "header_only_and_full_decode_topology_equal": true,
+    "waveform_amplitudes_used_to_build_plan": false,
+    "coalesced_trace_start_used_as_sample_identity": false,
+    "waveform_interpolation_used": false,
+    "fractional_grid_shift_used": false,
+    "fitted_shift_used": false,
+    "timestamp_relabeling_used": false,
+    "outcome_selected_exclusion_used": false,
+    "added_reference_signal_delay_nanos": 0,
+    "verdict": "pass"
+  },
+  "frozen_natural_limits": {
+    "candidate_samples_per_station": 30000,
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio_minimum": 0.98,
+    "rms_ratio_maximum": 1.02,
+    "absolute_peak_ratio_minimum": 0.95,
+    "absolute_peak_ratio_maximum": 1.05,
+    "zero_lag_pearson_minimum": 0.995,
+    "best_lag": 0,
+    "cross_correlation_lags": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ]
+  },
+  "response_grid": {
+    "fine_points": 16385,
+    "coarse_points": 4097,
+    "streams": [
+      {
+        "fdsn": "CI.GSC.--.HNE",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.GSC.--.HNN",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHE",
+        "unit": "VEL",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHN",
+        "unit": "VEL",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "unit": "VEL",
+        "verdict": "pass"
+      }
+    ],
+    "worst_fine_engine": {
+      "maximum_magnitude_error": 2.6645352591003757e-15,
+      "rms_magnitude_error": 5.166702858723123e-16,
+      "absolute_mean_delay_error_seconds": 8.008325939374986e-18,
+      "delay_error_spread_seconds": 3.410605131648481e-13
+    },
+    "worst_fine_corrected_transfer": {
+      "maximum_magnitude_error": 0.0004890380641913161,
+      "rms_magnitude_error": 0.00006397127179075403,
+      "absolute_mean_delay_error_seconds": 8.65409908253384e-7,
+      "delay_error_spread_seconds": 0.00010242592321370263
+    },
+    "reference_warning_count": 0,
+    "verdict": "pass"
+  },
+  "natural_record_comparison": {
+    "confidence_interval": "not_applicable_deterministic_full_registered_exposure",
+    "stations": [
+      {
+        "station": "GSC",
+        "instrument_class": "strong_motion",
+        "candidate_samples": 75950,
+        "sample_floor_pass": true,
+        "channels": [
+          {
+            "identity": "CI.GSC.--.HNE",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.10313101135404636,
+            "rms_ratio": 1.008057084508091,
+            "absolute_peak_ratio": 0.9993364953470599,
+            "zero_lag_pearson": 0.9947567013485449,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.GSC.--.HNN",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.10616798410977722,
+            "rms_ratio": 1.0061375148268608,
+            "absolute_peak_ratio": 1.0160753443760175,
+            "zero_lag_pearson": 0.9944172793962874,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.GSC.--.HNZ",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.14489293268018688,
+            "rms_ratio": 1.0155416150529737,
+            "absolute_peak_ratio": 1.0099773231073497,
+            "zero_lag_pearson": 0.9897825850622237,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          }
+        ],
+        "canonical_axes": [
+          {
+            "identity": "east",
+            "normalized_rmse": 0.10313101135404634,
+            "rms_ratio": 1.008057084508091,
+            "absolute_peak_ratio": 0.9993364953470598,
+            "zero_lag_pearson": 0.9947567013485448,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "north",
+            "normalized_rmse": 0.10616798410977722,
+            "rms_ratio": 1.0061375148268608,
+            "absolute_peak_ratio": 1.0160753443760175,
+            "zero_lag_pearson": 0.9944172793962874,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "z_up",
+            "normalized_rmse": 0.1448929326801869,
+            "rms_ratio": 1.0155416150529737,
+            "absolute_peak_ratio": 1.0099773231073497,
+            "zero_lag_pearson": 0.9897825850622237,
+            "best_lag": 0,
+            "verdict": "fail"
+          }
+        ],
+        "canonical_station_output": {
+          "compared_samples": 75950,
+          "scalar_components_compared": 227850,
+          "missing_mappings": 0,
+          "normalized_rmse": 0.11662133184194422,
+          "rms_ratio": 1.0091277708818367,
+          "absolute_peak_ratio": 0.9879111927938452,
+          "zero_lag_pearson": 0.9933025241951602,
+          "best_lag": 0,
+          "failures": [
+            "normalized_rmse",
+            "zero_lag_pearson"
+          ],
+          "verdict": "fail"
+        },
+        "verdict": "fail"
+      },
+      {
+        "station": "PASC",
+        "instrument_class": "broadband",
+        "candidate_samples": 39650,
+        "sample_floor_pass": true,
+        "channels": [
+          {
+            "identity": "CI.PASC.00.HHE",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.22452049347618727,
+            "rms_ratio": 1.0256236472986149,
+            "absolute_peak_ratio": 1.0320083144844214,
+            "zero_lag_pearson": 0.9757450599305348,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "rms_ratio",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.PASC.00.HHN",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.1294862293610168,
+            "rms_ratio": 1.0110194119854004,
+            "absolute_peak_ratio": 1.0300555497798245,
+            "zero_lag_pearson": 0.9917680829397058,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.PASC.00.HHZ",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.16044314999509862,
+            "rms_ratio": 1.0127442398828888,
+            "absolute_peak_ratio": 1.0193095499664575,
+            "zero_lag_pearson": 0.9873711511234142,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          }
+        ],
+        "canonical_axes": [
+          {
+            "identity": "east",
+            "normalized_rmse": 0.22452049347618727,
+            "rms_ratio": 1.0256236472986149,
+            "absolute_peak_ratio": 1.0320083144844214,
+            "zero_lag_pearson": 0.975745059930535,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "north",
+            "normalized_rmse": 0.1294862293610168,
+            "rms_ratio": 1.0110194119854004,
+            "absolute_peak_ratio": 1.0300555497798245,
+            "zero_lag_pearson": 0.9917680829397058,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "z_up",
+            "normalized_rmse": 0.16044314999509862,
+            "rms_ratio": 1.0127442398828888,
+            "absolute_peak_ratio": 1.0193095499664575,
+            "zero_lag_pearson": 0.9873711511234142,
+            "best_lag": 0,
+            "verdict": "fail"
+          }
+        ],
+        "canonical_station_output": {
+          "compared_samples": 39650,
+          "scalar_components_compared": 118950,
+          "missing_mappings": 0,
+          "normalized_rmse": 0.15649217563377654,
+          "rms_ratio": 1.0142217231514656,
+          "absolute_peak_ratio": 1.0429317904588291,
+          "zero_lag_pearson": 0.9880265119969567,
+          "best_lag": 0,
+          "failures": [
+            "normalized_rmse",
+            "zero_lag_pearson"
+          ],
+          "verdict": "fail"
+        },
+        "verdict": "fail"
+      }
+    ],
+    "every_channel_axis_and_station_output_passed_best_lag_zero": true,
+    "every_channel_axis_and_station_output_failed_normalized_rmse": true,
+    "every_channel_axis_and_station_output_failed_zero_lag_pearson": true,
+    "additional_rms_ratio_failure": "CI.PASC.00.HHE_and_canonical_east",
+    "verdict": "fail"
+  },
+  "physical_review": {
+    "automated_status": "pending",
+    "human_status": "not_performed_after_terminal_numerical_fail",
+    "review_could_change_gate_verdict": false,
+    "quiet_noisy": {
+      "GSC_eligible_windows": 0,
+      "PASC_eligible_windows": 0,
+      "status": "unavailable"
+    },
+    "catalog_context": {
+      "GSC_written": 2,
+      "GSC_unavailable": 1,
+      "PASC_written": 2,
+      "PASC_unavailable": 1
+    },
+    "continuity": {
+      "GSC_written": 1,
+      "GSC_unavailable": 11,
+      "PASC_written": 0,
+      "PASC_unavailable": 8
+    },
+    "morphology": {
+      "impulsive": "unreviewed",
+      "emergent": "unreviewed"
+    },
+    "instrument_classes": {
+      "GSC_strong_motion": "private_aids_generated_but_unreviewed",
+      "PASC_broadband": "private_aids_generated_but_unreviewed"
+    },
+    "private_artifacts": [
+      {
+        "station": "GSC",
+        "selection": "catalog_1",
+        "interval_id": "2017_041_1005_1020",
+        "matched_samples": 19850,
+        "bytes": 268321,
+        "sha256": "b85c86d6cfd649e12e40283c2f6a1907b899ae4494fc68b3f1c66a341b7b38fb"
+      },
+      {
+        "station": "GSC",
+        "selection": "catalog_2",
+        "interval_id": "2017_046_0610_0625",
+        "matched_samples": 10750,
+        "bytes": 130629,
+        "sha256": "5ce87716f0f799c638d635e75456a6cf649d4ded4fb4bb503a9fb6b111ea186f"
+      },
+      {
+        "station": "GSC",
+        "selection": "reset_12",
+        "interval_id": "2017_041_1005_1020",
+        "matched_samples": 582,
+        "bytes": 236444,
+        "sha256": "65738f293a7c3d7dc6acf2f9a1b556a5d9465f8c62bfa4d11ae9a596aebefcef"
+      },
+      {
+        "station": "PASC",
+        "selection": "catalog_1",
+        "interval_id": "2017_041_1005_1020",
+        "matched_samples": 15600,
+        "bytes": 192199,
+        "sha256": "62bf0c17a4fe6bec3553fbe178ba9f2277d41e4dfcc98846ce0b5a7beefadf99"
+      },
+      {
+        "station": "PASC",
+        "selection": "catalog_2",
+        "interval_id": "2017_046_0610_0625",
+        "matched_samples": 1800,
+        "bytes": 703874,
+        "sha256": "34be8b6e88a70c00d561d0b33db4b408b524a03dd2f3268dea08668294c6e6f2"
+      }
+    ],
+    "verdict": "incomplete_and_not_needed_to_distinguish_terminal_fail"
+  },
+  "validation": {
+    "public_cross_language_fixture": "pass",
+    "exact_public_tree_local_rust_gate": "pass_1400_tests_28107_fuzz_cases",
+    "exact_public_tree_locked_python_gate": "pass_205_tests",
+    "github_actions_run": 32892572917,
+    "github_actions_jobs": 12,
+    "github_actions_jobs_with_executed_steps": 0,
+    "github_actions_evidence": "none_infrastructure_refusal_before_checkout",
+    "independent_review": "unobserved"
+  },
+  "verdict": {
+    "stage_one": "pass",
+    "record_sample_alignment": "pass",
+    "response_grid": "pass",
+    "natural_record_comparison": "fail",
+    "physical_review": "pending_with_required_classes_unavailable",
+    "stage_two_numerical": "fail",
+    "dsp_gate_a": "fail",
+    "scientific_gate_c1": "fail_stage_two_numerical_threshold",
+    "experiment": "complete_fail",
+    "same_lineage_retry_authorized": false,
+    "real_data_detector_tuning_authorized": false,
+    "detector_or_picker_selection_authorized": false
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false
+  }
+}

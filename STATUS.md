@@ -139,7 +139,7 @@ and `5b30bcf39d403bf4daef7fc018e873afdae99e1a8843495685b75d530bdfb979`.
 EXP-0009 and C1 close at `insufficient_evidence`; no same-lineage retry is
 authorized.
 
-### 3.3 EXP-0010 registration and public implementation
+### 3.3 EXP-0010 complete failure
 
 The exact -93,000 ns counterexample is reproducible without private data. A
 project-authored two-record miniSEED case independently decodes record B
@@ -159,10 +159,10 @@ mistyped its claimed-unchanged response-grid cardinalities as `20001/5001`.
 ADR-0049 preserves the original registration and adds mandatory correction 1,
 SHA-256
 `e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7`,
-which restores only the frozen EXP-0008/0009 `16385/4097` cardinalities. No
-private EXP-0010 artifact or prior sealed artifact was accessed, and no
-threshold, production science, corpus, slice, or reference identity changed.
-No completion row or scientific gate changes state.
+which restores only the frozen EXP-0008/0009 `16385/4097` cardinalities. At
+correction time no private EXP-0010 artifact or prior sealed artifact had been
+accessed, and no threshold, production science, corpus, slice, or reference
+identity changed.
 
 Public PR #102 merged the exact record-aware Rust exporter, independent Python
 reference, schema readers, and public cross-language fixture at main
@@ -180,18 +180,47 @@ SHA-256
 17,223 bytes. It binds both registration files, public commit/tree, sources,
 locks, tools, Stage-1 authorization, unchanged criteria, commands, resource
 caps, no-clobber order, and claim limits. No private EXP-0010 artifact or prior
-sealed Stage-2 artifact has been accessed.
+sealed Stage-2 artifact had been accessed when the binding merged internally at
+`cf0616d81e68f0a8861b127effd269c44d7a9e81`.
+
+The exact-bound fresh exporter and evaluator then completed once each with
+network disabled and no partial inspection. All 346,800 raw-record/sample
+targets map exactly once across 6,479 records and 42 uninterrupted processing
+segments. Header-only/full-decode topology agrees; 6,449 transport boundaries
+cause zero signal-state resets. All six response grids pass. Both station
+sample floors pass, every channel/axis has zero missing mappings, and best lag
+is zero everywhere.
+
+Every natural channel, canonical axis, and station-vector comparison still
+misses the frozen normalized-RMSE and zero-lag-Pearson limits; PASC HHE/east
+also misses the RMS-ratio band. The registered numerical verdict is `fail`.
+Physical review remains pending with required classes unavailable and cannot
+change that terminal failure. EXP-0010, DSP Gate A, and C1 close at
+`fail_stage_two_numerical_threshold`; no same-lineage retry is authorized.
+
+ADR-0050 records the invalidated assumption and adds risk R19: exact sample
+identity plus response-grid agreement does not establish whole-chain natural-
+signal equivalence. It selects a public-code/project-fixture stage audit before
+any successor private strategy; neither implementation is declared physically
+authoritative.
+
+The consolidated report is
+`evidence/reports/2026-08-25-exp0010-stage-2-evaluation.{md,json}`. Machine and
+human SHA-256 values are respectively
+`e0a3033f42496cc6fff4891dc4e9170d6297c7ebebe3205bbad946317384c184`
+and `796150e73c6d6efd007377e2a21394cb71a8206a64cd94a305a47c6ed057349c`.
 
 ### 3.4 Exact next scientific action
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
-→ preserve ADR-0048 / EXP-0010 registration plus ADR-0049 correction 1
-→ merge an exact execution binding before any new private access
-→ create one wholly fresh private no-clobber parent outside every Git worktree
-→ run the bound exporter once and the offline evaluator once with network off
-→ inspect no partial private output
-→ issue the next honest C1 disposition
+→ retain EXP-0010 as a distinct terminal numerical failure
+→ audit only public code and project-authored fixtures for a specific
+  production/reference natural-signal contract contradiction
+→ if justified, record the decision and register a genuinely new experiment
+  before any private comparison
+→ otherwise record C1 as the scientific dependency blocker and continue only
+  bounded engineering that the planning graph permits without C1
 ```
 
 Do not:
@@ -201,12 +230,14 @@ Do not:
 - change corpus, station, interval, floor, edge, threshold, response chain, or
   review class;
 - add another EXP-0009 interpretation after its valid scientific result.
+- retry EXP-0010, revise its thresholds, or reinterpret its completed result.
 
 ## 4. Software-completion critical path
 
 ```text
-S1. Implement the registered EXP-0010 reference and obtain a C1 disposition
-S2. Select and calibrate one transparent detector/picker baseline
+S1. Resolve the EXP-0010 natural-signal counterexample through a public-only
+    contract audit and, only if justified, a newly registered strategy
+S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association
 S4. Produce point-source origin/location, explicit depth/magnitude state,
     uncertainty, and P/S arrival fields

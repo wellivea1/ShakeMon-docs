@@ -1,6 +1,6 @@
 # Risks and Open Questions
 
-_Last review: 2026-08-12._
+_Last review: 2026-08-25._
 
 A project of this scope is more likely to fail through hidden assumptions, unmeasurable claims, or unsustainable operations than through raw algorithmic difficulty. Review this register at every iteration boundary. Each risk should have an owner, current status, next evidence, and retirement criterion in the project tracker.
 
@@ -26,6 +26,7 @@ A project of this scope is more likely to fail through hidden assumptions, unmea
 | R16 | Provider endpoints, protocols, and terms change during evaluation | High | provider monitoring and reproducible endpoint inventory |
 | R17 | Funding, staffing, or bus factor cannot sustain 24/7 shadow operation | High | operations/funding ADR and runbook ownership |
 | R18 | Legal/operator liability exceeds an open-source research project’s capacity | Critical | staged claims, counsel, operator model, no implicit safety promise |
+| R19 | Exact identity and response-grid agreement still hide whole-chain natural-signal disagreement | High | public stage-level causal/reference contract audit and a newly registered Gate-A strategy |
 
 ## 2. Detailed risks
 
@@ -224,6 +225,31 @@ Open-source publication does not define who operates the feed, controls signing 
 **Retirement evidence:** legal review, operator entity/role, terms and limitations, incident responsibility, insurance/risk decision, and separate automation contracts.
 
 **Mitigation:** remain at research/shadow stages until responsibility is explicit; do not imply that users should substitute the system for official alerts.
+
+### R19 — Natural-signal contracts can disagree after identity and response gates pass
+
+EXP-0010 maps all 346,800 registered targets exactly once, preserves continuous
+state across transport records, and passes all six response grids, yet every
+natural channel, canonical axis, and station-vector comparison fails the frozen
+NRMSE and Pearson limits. Exact sample identity and frequency-domain agreement
+therefore do not by themselves establish whole-chain causal waveform
+equivalence.
+
+**Impact:** high. Detector development could be calibrated on a production
+representation whose whole-chain relationship to an independent reference is
+unresolved, or a finalized reference could be incorrectly treated as causal
+truth.
+
+**Retirement evidence:** the ADR-0050 public-only stage audit isolates response
+correction, preprocessing, causal filter/FIR state, validity edges, resampling,
+orientation, and segmentation on project-authored fixtures for both registered
+response families. A later independently registered natural-record lineage must
+pass C1 without outcome-selected tolerance or private-data-dependent identity.
+
+**Mitigation:** keep C1 and real-data detector tuning closed; preserve distinct
+causal/finalized representations; do not relax thresholds, fit shifts, reuse
+sealed artifacts, or declare either implementation authoritative from the
+current result.
 
 ## 3. Open decisions requiring ADRs
 

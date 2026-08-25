@@ -1,7 +1,6 @@
 # EXP-0010 — Raw-record content and source-sample Gate-A reference
 
-- Status: public implementation merged; exact execution binding frozen before
-  private reaccess
+- Status: complete — `fail_stage_two_numerical_threshold`
 - Owner: project maintainer
 - Date registered: 2026-08-25
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
@@ -25,6 +24,11 @@
   `EXP-0010-raw-record-sample-reference-execution-binding.json`, SHA-256
   `50cd954ec12c3ceef8375863ffd0427e323fbbbfef9eb6820db07e902de3a9ba`,
   17,223 bytes.
+- Consolidated result:
+  `../reports/2026-08-25-exp0010-stage-2-evaluation.{md,json}`. Machine and
+  human SHA-256 values are respectively
+  `e0a3033f42496cc6fff4891dc4e9170d6297c7ebebe3205bbad946317384c184`
+  and `796150e73c6d6efd007377e2a21394cb71a8206a64cd94a305a47c6ed057349c`.
 
 ## Hypothesis
 
@@ -344,36 +348,44 @@ C1 unpassed.
 
 ## Results
 
-Public PR #102 merged the registered implementation at public main
-`d871ea27c05369637ad7cffc93ecdfbd42cd41e5`, exact tree
-`23d1cd95173a37902ce6e27664d238a67a550405`. The project-authored
-cross-language fixture passes with two stations, two intervals, six streams,
-12 objects, 24 raw records, 12 uninterrupted processing segments, 12 transport
-record boundaries, zero transport-induced signal resets, and all 60 registered
-targets mapped. Header-only and full-decode topology agree. This is registered
-synthetic/fault-injection and component evidence, not a scientific Gate-A
-result.
+Public PR #102 merged the registered implementation at main
+`d871ea27c05369637ad7cffc93ecdfbd42cd41e5`, tree
+`23d1cd95173a37902ce6e27664d238a67a550405`. Its public cross-language fixture,
+complete local Rust gate, and locked Python gate pass. Hosted run 32892572917
+executed zero repository steps and supplies no evidence.
 
-The exact merged public tree passes the complete local Rust gate (1,400 tests
-and 28,107 deterministic fuzz-smoke cases) and the locked offline Python gate
-(205 tests, including 11 focused EXP-0010 tests). One unchanged full-gate retry
-was required after the fuzz-report test exceeded its existing 60-second limit
-by 0.084 seconds; the focused retry completed in 53.17 seconds and the complete
-retry in 51.811 seconds. No timeout or acceptance rule changed. GitHub Actions
-run 32892572917 created 12 jobs but executed zero steps, so it supplies no
-repository-execution evidence.
+After the exact binding merged internally at
+`cf0616d81e68f0a8861b127effd269c44d7a9e81`, one fresh no-clobber exporter and
+one offline evaluator completed with network disabled and no partial inspection.
+The 201,274,192-byte production export has SHA-256
+`6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713`.
+The 29,744,890-byte aggregate has SHA-256
+`d798985b8d66da5551ef44231dbea2e2be18746030b2f00403ed595ef8f2703c`
+and deterministic summary SHA-256
+`8d238738ca19e54f4e8aeb44e85eec528b84a507ed9da32cd6159fafd07ac658`.
 
-The exact additive execution binding is frozen at the hash above. It binds the
-two-file registration, merged public commit/tree, source and package hashes,
-tool versions, unchanged criteria, Stage-1 authorization, commands, resource
-caps, no-clobber order, and claim limits. No private EXP-0010 artifact or prior
-sealed Stage-2 artifact was accessed. The fresh private scientific comparison
-has not run; C1 remains `insufficient_evidence`.
+All 346,800 targets map exactly once across 6,479 records and 42 uninterrupted
+segments. Header-only and full-decode topology agree; 6,449 transport boundaries
+cause zero signal-state resets. All six response grids pass. GSC retains 75,950
+and PASC 39,650 mapped samples per channel/axis, both above the 30,000 floor,
+with zero missing mappings and best lag zero everywhere.
+
+Nevertheless, every channel, canonical axis, and station-vector comparison
+misses the frozen normalized-RMSE and zero-lag-Pearson limits. PASC HHE/east
+also misses the RMS-ratio band. The numerical verdict is `fail`. Five private
+review aids were completed, but quiet/noisy has zero eligible windows, one of
+three catalog contexts per station is unavailable, 19 of 20 continuity slices
+are unavailable, and morphology remains unreviewed. Physical review cannot
+change the terminal numerical failure and remains `pending`. See the
+consolidated reports for every registered slice and exact metric.
 
 ## Decision
 
-Public implementation entry gate passes. Merge this exact additive binding
-before any private access, then perform one wholly fresh no-clobber production
-export and one offline evaluation without inspecting partial outputs. Report
-the registered C1 verdict honestly; do not reuse or reinterpret EXP-0008 or
-EXP-0009 artifacts.
+EXP-0010, DSP Gate A, and scientific Gate C1 close at registered
+`fail_stage_two_numerical_threshold`. No same-lineage retry, threshold revision,
+fitted shift, result reinterpretation, detector/picker selection, or warning
+claim is authorized. Audit the production/reference natural-signal contract
+using public code and project-authored fixtures only. Register a genuinely new
+experiment before any future private comparison and only when a specific
+value-independent defect or scientifically justified new reference strategy is
+identified.

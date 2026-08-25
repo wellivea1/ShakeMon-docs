@@ -54,3 +54,5 @@ Accepted decisions:
 - [`0046-monitored-sites-advance-the-local-protocol-with-privacy-erasing-stream-rotation.md`](0046-monitored-sites-advance-the-local-protocol-with-privacy-erasing-stream-rotation.md)
 - [`0047-independent-gate-a-reference-uses-bounded-semantic-sample-identity.md`](0047-independent-gate-a-reference-uses-bounded-semantic-sample-identity.md)
 - [`0048-gate-a-reference-preserves-raw-record-sample-identity.md`](0048-gate-a-reference-preserves-raw-record-sample-identity.md)
+- [`0049-exp0010-inherits-frozen-response-grid-cardinalities.md`](0049-exp0010-inherits-frozen-response-grid-cardinalities.md)
+- [`0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md`](0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md)
