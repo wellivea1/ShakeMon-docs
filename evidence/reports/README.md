@@ -455,4 +455,13 @@ Current EXP-0009 execution evidence:
   selection caused the evaluator to fail before metrics, aggregate output, or
   diagnostics. No private value or plot was inspected. Public PR #100 corrects
   station isolation and frozen valid-suffix target selection; its exact
-  replacement binding must merge before a completely new no-clobber attempt.
+  replacement binding must merge before a completely new no-clobber attempt;
+  and
+- [`2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.md`](2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.md)
+  and
+  [`2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.json`](2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.json),
+  the first post-binding wrapper. Windows PowerShell promoted Cargo's normal
+  progress stderr to a terminating error before an exporter-binary start was
+  observed. The new parent remained empty, the evaluator was not invoked, and
+  the exact bound command must run in a different verified-empty parent with
+  corrected native-output handling.

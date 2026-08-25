@@ -1,0 +1,88 @@
+{
+  "schema_version": "eew.exp0009.invalid-exporter-stderr-wrapper-attempt/1",
+  "date": "2026-08-24",
+  "experiment_id": "EXP-0009",
+  "attempt": "corrected_exporter_stderr_capture_wrapper_1",
+  "evidence_class": "pre_execution_orchestration_failure_without_exporter_artifact_or_scientific_output",
+  "binding": {
+    "public_main_commit": "6c5d663d939edc496e641828f83bf1c276d218be",
+    "public_tree": "673f220f9fee791c284cdaa5e8c2feab63511cf9",
+    "internal_target_set_binding_merge": "e772cad67c3ec5306c7862c4dfce6531bae88740",
+    "target_set_binding_sha256": "2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24",
+    "registration_sha256": "34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59"
+  },
+  "preflight": {
+    "public_commit_and_tree_exact": true,
+    "internal_commit_and_tree_exact": true,
+    "bound_document_hashes_verified": 5,
+    "source_files_verified": 12,
+    "lock_or_manifest_files_verified": 5,
+    "package_set_exact": true,
+    "receipt_objects_verified": 33,
+    "receipt_bytes_verified": 325935849,
+    "first_invalid_parent_entries": 1,
+    "first_invalid_sealed_export_hash_exact": true,
+    "new_output_parent_created_and_verified_empty": true,
+    "private_values_inspected": false,
+    "network_access": false
+  },
+  "wrapper_failure": {
+    "purpose": "capture_native_cargo_output_without_exposing_private_paths",
+    "cargo_run_wrapper_invocations": 1,
+    "cargo_process_started": true,
+    "cargo_release_profile_completion_observed": true,
+    "exporter_binary_start_observed": false,
+    "registered_exporter_process_invocations_observed": 0,
+    "native_cargo_exit_code_observed": null,
+    "powershell_wrapper_exit_code": 1,
+    "wall_execution_seconds": 1.5,
+    "terminal_category": "NativeCommandError",
+    "root_cause": "Windows PowerShell converted Cargo's normal release-profile progress line on native stderr into a terminating error because ErrorActionPreference was Stop while stderr was captured",
+    "production_export_emitted": false,
+    "output_parent_entries_after_failure": 0,
+    "private_input_open_by_exporter_observed": false,
+    "evaluator_invoked": false,
+    "partial_output_inspected": false,
+    "scientific_outcome_observed": false,
+    "classification": "pre_exporter_orchestration_failure_not_a_registered_exporter_attempt"
+  },
+  "correction": {
+    "native_capture_error_action": "Continue_during_the_native_cargo_command_then_restore_Stop_for_postconditions",
+    "retain_exact_bound_argv": true,
+    "retain_cargo_network_offline": true,
+    "new_no_clobber_parent_required": true,
+    "failed_empty_parent_reusable": false,
+    "public_code_changed": false,
+    "internal_binding_changed": false,
+    "configuration_or_criteria_changed": false,
+    "scientific_boundary_changed": false,
+    "new_binding_required": false
+  },
+  "verdict": {
+    "attempt_valid_for_exp0009_stage_two": false,
+    "stage_one": "unchanged_pass",
+    "stage_two": "not_started",
+    "scientific_gate_c1": "unchanged_insufficient_evidence",
+    "next_action": "retain_this_wrapper_failure_then_invoke_the_unchanged_bound_exporter_once_in_a_different_verified_empty_private_parent"
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_stage_one_or_stage_two_results_recorded": false,
+    "private_plots_recorded": false
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}

@@ -57,5 +57,8 @@ Current records:
   and invalid warm-up-prefix admission with 24 focused tests and the complete
   local gate. Its additive replacement binding is frozen at SHA-256
   `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`;
-  it must merge before a fresh corrected no-clobber attempt, and the first
-  sealed production artifact is not reusable.
+  it merged before corrected reaccess, and the first sealed production artifact
+  is not reusable. The next Cargo wrapper stopped on a normal native stderr
+  progress line before an exporter-binary start was observed; its distinct
+  parent remains empty. That wrapper miss is retained before the unchanged
+  bound command is tried in a different verified-empty parent.
