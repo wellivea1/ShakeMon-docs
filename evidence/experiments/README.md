@@ -60,5 +60,11 @@ Current records:
   it merged before corrected reaccess, and the first sealed production artifact
   is not reusable. The next Cargo wrapper stopped on a normal native stderr
   progress line before an exporter-binary start was observed; its distinct
-  parent remains empty. That wrapper miss is retained before the unchanged
-  bound command is tried in a different verified-empty parent.
+  parent remains empty. A different-parent exporter then completed, but the
+  evaluator rejected value-dependent disagreement between header-only and
+  decoded overlap topology before metrics or output. Public PR #101 preserves
+  immutable trace segments and leaves overlaps explicitly ambiguous; its new
+  path-free binding is frozen at SHA-256
+  `98a9826d2ebb965913537d12aadab80c3aca14cb3583c8f688b3c8031c75f302`
+  before another entirely fresh private attempt. Neither sealed artifact is
+  reusable, and no EXP-0009 scientific result exists.

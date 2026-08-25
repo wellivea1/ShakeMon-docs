@@ -57,11 +57,14 @@ Do not rebuild these foundations. Extend them with authoritative new products.
 C1 has not passed for any natural waveform stream class.
 
 EXP-0005 and EXP-0008 close at `insufficient_evidence` under their frozen
-reference conventions. EXP-0009 is the current registered successor. Its exact
-replacement binding is merged; the next action is one unchanged exporter and one
-unchanged evaluator invocation in a new verified-empty private parent. The prior
-wrapper miss occurred before exporter-binary start and supplies no scientific
-result.
+reference conventions. EXP-0009 is the current registered successor. After its
+target-set correction and retained wrapper miss, a fresh exporter completed but
+the evaluator stopped before metrics because decoded overlap cleanup disagreed
+with the header-only reference topology. Public PR #101 now preserves immutable
+trace topology and reports overlaps as ambiguous without changing the registered
+comparison. Its exact additive binding must merge before one new exporter and
+one evaluator invocation in another verified-empty private parent. No attempt
+has produced an EXP-0009 scientific result.
 
 Only a C1-passing stream class may support real detector comparison, threshold
 tuning, baseline selection, or performance claims.
@@ -151,7 +154,8 @@ mode.
 
 ### S1 — C1 disposition
 
-Finish the exact EXP-0009 bound execution and issue per-stream:
+Merge and verify the exact topology-correction binding, then finish the fresh
+EXP-0009 bound execution and issue per-stream:
 
 ```text
 pass
@@ -445,8 +449,8 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Finish the unchanged EXP-0009 corrected execution and issue its honest C1
-disposition.
+Merge and verify the EXP-0009 topology-correction binding, then finish one fresh
+no-clobber execution and issue its honest C1 disposition.
 
 If C1 passes, begin the registered transparent detector/picker comparison.
 If C1 does not pass, close the lineage and register a genuinely new scientific
