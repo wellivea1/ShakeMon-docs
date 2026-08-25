@@ -418,7 +418,20 @@ SHA-256 `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`,
 artifact, and freezes the corrected public commit/tree, every relevant source
 and lock hash, package versions, unchanged Stage-1/criteria lineage, exact
 commands, one-invocation limits, new-parent order, artifact cap, and claim
-boundary. It must merge internally before any corrected private reaccess.
+boundary. It merged internally at
+`e772cad67c3ec5306c7862c4dfce6531bae88740` before corrected private
+reaccess.
+
+The complete corrected preflight then passed, but the first native-output
+wrapper stopped on Cargo's normal stderr progress line under PowerShell's
+terminating error preference. No exporter-binary start was observed and the
+distinct parent remained completely empty. This is retained in
+`../reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.{md,json}`
+as a pre-exporter orchestration failure. Machine/human SHA-256 values are
+`1dffdeb646149ac558d94477df7cb57bbdc6b15575cdebfdb63f0dd91a78df3d`
+and `bd5826b0416b34c76cbaa5d8d3f064ea22f2b6a6842cc42d44348354bebe7e60`.
+The exact bound argv and binding are unchanged; a different verified-empty
+parent is required for the fresh command.
 
 No EXP-0009 attempt has reached an evaluable scientific result. EXP-0008 and
 Gate C1 therefore remain at `insufficient_evidence`.

@@ -249,8 +249,11 @@ Public PR #100 is merged at
 valid-suffix regressions, all 193 Python tests, and the complete local gate
 passed. The exact replacement binding is frozen at SHA-256
 `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24` and
-must merge before an entirely new corrected private attempt. The first sealed
-EXP-0009 artifact is not reusable.
+merges before corrected private reaccess. The first post-binding Cargo capture
+wrapper then stops on normal native stderr before an exporter-binary start is
+observed and leaves its distinct parent empty. Retain that orchestration miss
+and use a different verified-empty parent for the unchanged bound command. The
+first sealed EXP-0009 artifact is not reusable.
 
 Issue per-stream `pass`, `fail`, `insufficient_evidence`, or
 `excluded_with_reason` after the bound Stage 2 and physical review. Only C1-
@@ -531,7 +534,7 @@ Archive timing cannot substitute for live measurements.
 ## 12. Current parallel packages
 
 ```text
-A. EXP-0008 complete insufficient; EXP-0009 correction bound, fresh execution pending
+A. EXP-0008 complete insufficient; EXP-0009 bound, wrapper miss retained, fresh execution pending
 B. detection/pick console rendering and exact waveform alignment — complete
 C. GIS-1/2 complete at their current boundaries; GIS-3 complete negative, no adoption
 D. H1 map-legibility and control-density physical review/focused fixes — complete

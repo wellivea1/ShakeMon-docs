@@ -79,8 +79,8 @@ and a second independent environment.
 
 ```text
 Current iteration:     Iteration 3 DSP Gate-A closure
-Bounded milestone:     EXP-0009 first attempt invalid; correction merged/binding frozen
-Engineering gate:      corrected synthetic/public gates pass; corrected execution not started
+Bounded milestone:     EXP-0009 correction bound; empty-parent wrapper miss retained
+Engineering gate:      corrected synthetic/public gates pass; exporter not started
 Scientific gate C1:    insufficient evidence — zero exact joins; review classes absent
 Completion status:     20 implemented / 26 partial / 50 not implemented / 0 blocked
 ```
@@ -140,7 +140,12 @@ admission. Its additive replacement binding SHA-256 is
 `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`.
 It changes no alignment identity, production science, corpus, floor, edge,
 threshold, review class, or claim boundary and must merge before corrected
-private reaccess.
+private reaccess. That binding has now merged. The first post-binding native-
+output wrapper stopped on Cargo's normal stderr progress before an exporter-
+binary start was observed and left its distinct parent empty. Reports
+`evidence/reports/2026-08-24-exp0009-invalid-exporter-stderr-wrapper-attempt.{md,json}`
+retain the environment-only orchestration failure; the exact binding and argv
+remain unchanged.
 Planning 15 classifies these as routine engineering. GIS-3 is package,
 registered-synthetic/fault-injection, and one-host component/performance
 evidence. H1 adds registered synthetic/golden, component, one-host performance,
@@ -546,7 +551,20 @@ SHA-256 `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`,
 14,372 bytes. It freezes exact corrected source/lock/package hashes, unchanged
 authorization and criteria, exact commands, one-export/one-evaluator limits,
 new-parent order, the 256 MiB cap, and claim limits. It must merge before any
-corrected private reaccess; the first sealed artifact is not reusable.
+corrected private reaccess; it merged at
+`e772cad67c3ec5306c7862c4dfce6531bae88740`. The first sealed artifact is not
+reusable.
+
+The complete corrected preflight then passed: exact public/internal trees, five
+bound documents, 12 sources, five locks, package versions, all 33 objects and
+325,935,849 bytes, and the prior sealed parent. A different private parent was
+created and verified empty. Its first Cargo capture wrapper returned 1 in about
+1.5 seconds because Windows PowerShell promoted Cargo's normal release-profile
+stderr to terminating `NativeCommandError`. No exporter-binary start or native
+exit code was observed, the parent remained empty, and the evaluator was not
+invoked. This environment-only miss is not a registered exporter or scientific
+attempt. It requires the unchanged bound command in another fresh parent with
+nonterminating native stderr capture; no public code or new binding is needed.
 
 ### 3.6 Real detector selection remains prohibited
 
@@ -640,8 +658,9 @@ A1 descriptor registry                         complete at 5f51e805
 → A40 initial public merge/internal binding    complete before first private access
 → A41 first EXP-0009 execution                 invalid target-set harness; sealed export
 → A42 station/suffix correction public merge   complete through PR #100
-→ A43 exact replacement internal binding       frozen; merge before private reaccess
-→ A44 fresh corrected EXP-0009 execution       prohibited until A43 merges
+→ A43 exact replacement internal binding       merged before private reaccess
+→ A44 first corrected exporter wrapper         invalid pre-exporter; empty parent
+→ A45 fresh corrected EXP-0009 execution       unchanged binding; new parent required
 ```
 
 Below the sample floor remains `insufficient_evidence`; it is not permission to
@@ -1087,17 +1106,25 @@ restricts targets to the frozen valid suffix. Corrected commit `fdb547b`, tree
 cases pass locally. The sealed first artifact is not reusable, and no EXP-0009
 scientific result exists.
 
-Exact next bounded action: merge the frozen EXP-0009 target-set-correction
-binding, verify the corrected public commit/tree/source/lock/package hashes and
-unchanged internal registration/configuration/criteria hashes, verify the first
-attempt parent still retains only its sealed nonreusable export, then use one
-entirely new verified-empty no-clobber parent for exactly one semantic exporter
-invocation and one atomic offline evaluator invocation without network access
-or partial-output inspection. Do not fit a shift, interpolate, relabel a
-timestamp, weaken a threshold, reuse any EXP-0008 or invalid EXP-0009 artifact,
-or inspect a private value before both corrected outputs are complete. Do not
+The correction binding merged before a complete value-free preflight. A new
+parent was created and verified empty, but its first Cargo capture wrapper
+stopped on normal release-profile stderr under terminating PowerShell error
+handling before an exporter-binary start was observed. The parent remains empty
+and is retired; the evaluator was not invoked and no private value was
+inspected. This is retained as an environment-only orchestration miss, with no
+change to the bound command or scientific boundary.
+
+Exact next bounded action: merge the wrapper-failure report, create and
+separately verify another entirely new private no-clobber parent, then invoke
+the unchanged bound semantic exporter exactly once with Cargo networking
+disabled and native stderr capture nonterminating only for that process. Inspect
+only the completed export's path boundary, size, and hash before exactly one
+atomic offline evaluator invocation without network access or partial-output
+inspection. Do not fit a shift, interpolate, relabel a timestamp, weaken a
+threshold, reuse any EXP-0008 or invalid/empty-parent EXP-0009 artifact, or
+inspect a private value before both corrected outputs are complete. Do not
 substitute an unplanned object, change a day/event/interval/floor, or reopen
-EXP-0005/EXP-0007. Stage 2 is authorized only for this exact replacement binding
+EXP-0005/EXP-0007. Stage 2 is authorized only for the exact replacement binding
 and unchanged frozen comparison. Any future detailed-context attempt still
 requires a new need/candidate lineage and ADR; do not reopen EXP-0006 or revive
 either killed stack.

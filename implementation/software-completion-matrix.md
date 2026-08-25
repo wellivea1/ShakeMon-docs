@@ -1356,7 +1356,13 @@ ADR-0047 and EXP-0009 freeze a new development-only reference lineage
   The replacement binding, SHA-256
   `2152585c2b80f867449365adfbb62e12352001028ded6cd7dab15238e5c4cb24`,
   forbids old-artifact reuse and must merge before an entirely new corrected
-  no-clobber private exporter/evaluator attempt.
+  no-clobber private exporter/evaluator attempt; and
+- that binding merged before a complete value-free preflight. The subsequent
+  PowerShell capture wrapper promoted Cargo's normal progress stderr to a
+  terminating error before an exporter-binary start was observed. Its new
+  parent remains empty and is retired. This changes no row state, binding, argv,
+  or scientific boundary; the same bound command requires a different verified-
+  empty parent and nonterminating native stderr capture.
 
 This is pre-access configuration and an accepted architecture decision, not a
 scientific result, C1 pass, detector selection, latency result, warning claim,
@@ -1412,7 +1418,8 @@ is retained as invalid target-set harness evidence with one sealed, nonreusable
 production artifact and no aggregate result. Public PR #100 corrects station
 isolation and valid-suffix selection; its local gates pass and its exact
 replacement binding is frozen before corrected private reaccess. No EXP-0009
-scientific result exists yet.
+scientific result exists yet. Its first post-binding wrapper is separately
+retained as a pre-exporter orchestration failure with an empty parent.
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
