@@ -153,13 +153,22 @@ source sample index. Each record header and timing precision is independently
 verified before amplitudes; continuous signal processing does not reset at
 transport boundaries. Registration SHA-256 is
 `696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260`.
+
+A fail-closed pre-access consistency check found that the original registration
+mistyped its claimed-unchanged response-grid cardinalities as `20001/5001`.
+ADR-0049 preserves the original registration and adds mandatory correction 1,
+SHA-256
+`e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7`,
+which restores only the frozen EXP-0008/0009 `16385/4097` cardinalities. No
+private EXP-0010 artifact or prior sealed artifact was accessed, and no
+threshold, production science, corpus, slice, or reference identity changed.
 No completion row or scientific gate changes state.
 
 ### 3.4 Exact next scientific action
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
-→ preserve ADR-0048 / EXP-0010 registration before implementation
+→ preserve ADR-0048 / EXP-0010 registration plus ADR-0049 correction 1
 → implement and pass its public two-station/multi-interval Rust/Python fixture
 → merge the exact public implementation
 → merge an exact execution binding before any new private access

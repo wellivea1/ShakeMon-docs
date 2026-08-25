@@ -1,0 +1,68 @@
+{
+  "schema_version": "eew.exp0010-record-sample-reference-registration-correction/1",
+  "experiment_id": "EXP-0010",
+  "date_registered": "2026-08-25",
+  "status": "registered_before_implementation_completion_or_private_reaccess",
+  "durable_decision": "ADR-0049",
+  "source_registration": {
+    "schema_version": "eew.exp0010-record-sample-reference-registration/1",
+    "sha256": "696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260",
+    "immutable": true
+  },
+  "contradiction": {
+    "field_paths": [
+      "response_grid_limits.fine_points",
+      "response_grid_limits.coarse_points"
+    ],
+    "original_values": {
+      "fine_points": 20001,
+      "coarse_points": 5001
+    },
+    "effective_values": {
+      "fine_points": 16385,
+      "coarse_points": 4097
+    },
+    "reason": "restore_the_explicitly_unchanged_EXP_0008_and_EXP_0009_response_grid_cardinalities",
+    "thresholds_changed": false,
+    "production_science_changed": false,
+    "corpus_or_slice_changed": false,
+    "reference_identity_changed": false
+  },
+  "pre_access_state": {
+    "public_implementation_complete": false,
+    "public_cross_language_gate_completed": false,
+    "private_exp0010_artifact_access": false,
+    "old_exp0008_or_exp0009_artifact_reuse": false,
+    "provider_listing_request_download_or_substitution": false,
+    "protected_access": false,
+    "allowed_evidence": "committed_public_source_frozen_EXP_0008_criteria_EXP_0009_registration_and_EXP_0010_registration_only"
+  },
+  "controlling_evidence": {
+    "exp0008_criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "exp0009_registration_sha256": "34bea8e8bb074b8976b7a5fab36095ed7dd2f489c108db1b77ea29cb12670f2b",
+    "public_commit": "cf37a1df5f55a22473aa1a5d52aec181ed0141c0",
+    "public_tree": "65dbe28d650d688647d6a69a2c720951fab55ea4",
+    "rust_fine_points": 16385,
+    "rust_coarse_points": 4097,
+    "python_fine_points": 16385,
+    "python_coarse_points": 4097
+  },
+  "execution_rule": {
+    "original_registration_and_correction_both_required": true,
+    "exact_hash_binding_required": true,
+    "unlisted_field_change_authorized": false,
+    "private_access_before_public_merge_and_binding": false,
+    "same_exp0010_identity_retained": true
+  },
+  "claim_limits": {
+    "scientific_result": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  }
+}
