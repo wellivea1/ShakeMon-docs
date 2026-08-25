@@ -1429,8 +1429,8 @@ qualification. Full evidence is in
 
 ### Registered successor supplement — EXP-0011 bounded combined target
 
-ADR-0050's public audit, ADR-0051, and EXP-0011 add the next pre-implementation
-reference registration **without changing any completion-row state**:
+ADR-0050's public audit, ADR-0051, ADR-0052, and EXP-0011 define the current
+bounded combined-target lineage **without changing any completion-row state**:
 
 - public PR #103 binds all registered bounded-full root families, response/FIR,
   state/reset, validity, resampling, and oblique orientation to project-authored
@@ -1449,11 +1449,28 @@ reference registration **without changing any completion-row state**:
   preserves the exact corpus, production DSP, raw-record/sample identity,
   response grids, natural limits, edges, reviews, resource cap, and claims. It
   requires a merged public implementation and separately merged exact binding
-  before any wholly fresh private attempt.
+  before any wholly fresh private attempt;
+- the first exact attempt retained one sealed nonreusable production export but
+  refused before any metric or output because the registered default fast
+  length could be odd while ObsPy evalresp always included Nyquist;
+- ADR-0052 correction 1, SHA-256
+  `999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`,
+  changes only the FFT-grid selection to the first even default SciPy fast
+  length at or above twice the native segment, retains the original
+  registration and thresholds, and prohibits reuse of the invalid artifact;
+- public PR #105 merges that correction at
+  `7d8eb48bad28e07d78ce0e8579a846bd6a3e76f3`, tree
+  `51dc419a1995cfaf376dc8f59a808d1c2c1c0b6d`, after 1,402 Rust and 232
+  locked Python tests plus the complete local aggregate gate; and
+- additive execution binding 2, SHA-256
+  `215b3ac3185c2772a5984fb10e2caa0969ebed4ee40dc5077956c59ef39bfdcc`,
+  pins the corrected lineage and must merge before one entirely new no-clobber
+  attempt.
 
 The audit is class-5 synthetic/fault-injection evidence and passes only its
-diagnostic prerequisite. EXP-0010 and C1 remain failed; EXP-0011 has not run.
-No detector selection, latency, warning, or operational claim is authorized.
+diagnostic prerequisite. EXP-0010 and C1 remain failed; EXP-0011 has not
+completed a valid scientific run. No detector selection, latency, warning, or
+operational claim is authorized.
 
 ## Current conclusion
 
@@ -1523,8 +1540,13 @@ and C1 therefore close at `fail_stage_two_numerical_threshold`; physical review
 remains incomplete and cannot change that terminal failure. Public PR #103 then
 completes ADR-0050's public-only audit and isolates the permanent finalized-
 reference spectral taper as a value-independent target mismatch. ADR-0051 and
-EXP-0011 register a bounded combined-target oracle before implementation;
-private access remains unauthorized.
+EXP-0011 register a bounded combined-target oracle; PR #104 implements it. Its
+first bound attempt refuses before metrics on a public-reproducible odd-grid
+contradiction, and the resulting artifact remains sealed and nonreusable.
+ADR-0052 and public PR #105 correct only that grid selection. Additive binding 2
+must merge before one wholly fresh corrected attempt; corrected private access
+remains unauthorized until then.
+
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
@@ -1532,8 +1554,8 @@ acquisition. It is:
 1. retain EXP-0008, EXP-0009, and EXP-0010 without same-lineage retries,
    threshold changes, result reinterpretation, or old-artifact reuse;
 2. retain the completed ADR-0050 audit and merged EXP-0011 registration;
-3. implement and merge the public combined-target evaluator and entry fixture,
-   then merge a separate exact execution binding before one fresh attempt;
+3. merge corrected additive execution binding 2, run one wholly fresh
+   no-clobber EXP-0011 attempt, and report C1 honestly;
 4. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
 5. continue bounded dependency-permitted engineering without inventing the
