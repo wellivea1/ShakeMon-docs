@@ -1,6 +1,7 @@
 # EXP-0010 — Raw-record content and source-sample Gate-A reference
 
-- Status: registered before implementation or private reaccess
+- Status: public implementation merged; exact execution binding frozen before
+  private reaccess
 - Owner: project maintainer
 - Date registered: 2026-08-25
 - Related iteration/gates/risks: Iteration 3, DSP Gate A, C1, ADR-0036,
@@ -20,6 +21,10 @@
   (ADR-0049). The original registration remains immutable; the correction
   restores only its claimed-unchanged response-grid cardinalities from
   `20001/5001` to the frozen `16385/4097` values.
+- Exact pre-access execution binding:
+  `EXP-0010-raw-record-sample-reference-execution-binding.json`, SHA-256
+  `50cd954ec12c3ceef8375863ffd0427e323fbbbfef9eb6820db07e902de3a9ba`,
+  17,223 bytes.
 
 ## Hypothesis
 
@@ -339,10 +344,36 @@ C1 unpassed.
 
 ## Results
 
-Not run. Registration precedes implementation and any new private access.
+Public PR #102 merged the registered implementation at public main
+`d871ea27c05369637ad7cffc93ecdfbd42cd41e5`, exact tree
+`23d1cd95173a37902ce6e27664d238a67a550405`. The project-authored
+cross-language fixture passes with two stations, two intervals, six streams,
+12 objects, 24 raw records, 12 uninterrupted processing segments, 12 transport
+record boundaries, zero transport-induced signal resets, and all 60 registered
+targets mapped. Header-only and full-decode topology agree. This is registered
+synthetic/fault-injection and component evidence, not a scientific Gate-A
+result.
+
+The exact merged public tree passes the complete local Rust gate (1,400 tests
+and 28,107 deterministic fuzz-smoke cases) and the locked offline Python gate
+(205 tests, including 11 focused EXP-0010 tests). One unchanged full-gate retry
+was required after the fuzz-report test exceeded its existing 60-second limit
+by 0.084 seconds; the focused retry completed in 53.17 seconds and the complete
+retry in 51.811 seconds. No timeout or acceptance rule changed. GitHub Actions
+run 32892572917 created 12 jobs but executed zero steps, so it supplies no
+repository-execution evidence.
+
+The exact additive execution binding is frozen at the hash above. It binds the
+two-file registration, merged public commit/tree, source and package hashes,
+tool versions, unchanged criteria, Stage-1 authorization, commands, resource
+caps, no-clobber order, and claim limits. No private EXP-0010 artifact or prior
+sealed Stage-2 artifact was accessed. The fresh private scientific comparison
+has not run; C1 remains `insufficient_evidence`.
 
 ## Decision
 
-Registered. Implement the public cross-language entry gate, merge the public
-change, then merge an exact additive execution binding before any private
-scientific attempt.
+Public implementation entry gate passes. Merge this exact additive binding
+before any private access, then perform one wholly fresh no-clobber production
+export and one offline evaluation without inspecting partial outputs. Report
+the registered C1 verdict honestly; do not reuse or reinterpret EXP-0008 or
+EXP-0009 artifacts.

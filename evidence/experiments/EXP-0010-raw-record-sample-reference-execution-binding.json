@@ -1,0 +1,333 @@
+{
+  "schema_version": "eew.exp0010-raw-record-sample-gate-a-execution-binding/1",
+  "experiment_id": "EXP-0010",
+  "date_bound": "2026-08-25",
+  "binding_status": "pre_fresh_execution_no_private_reaccess",
+  "internal_state_before_binding": {
+    "commit": "e1834733712dfb37efbd9177cea1a7b6d4893f9a",
+    "tree": "ce154413d051a54cb7ba66adecae67be776b0deb",
+    "worktree_clean_before_binding_edits": true
+  },
+  "registration_pair": {
+    "original": {
+      "internal_merge_commit": "aa6c8d25962a8ae49c06487bec6ffc1ce4481270",
+      "path": "evidence/experiments/EXP-0010-raw-record-sample-reference-registration.json",
+      "schema_version": "eew.exp0010-record-sample-reference-registration/1",
+      "sha256": "696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260",
+      "bytes": 15045,
+      "immutable": true
+    },
+    "correction_1": {
+      "internal_merge_commit": "e1834733712dfb37efbd9177cea1a7b6d4893f9a",
+      "path": "evidence/experiments/EXP-0010-raw-record-sample-reference-registration-correction-1.json",
+      "schema_version": "eew.exp0010-record-sample-reference-registration-correction/1",
+      "sha256": "e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7",
+      "bytes": 2625,
+      "durable_decision": "ADR-0049",
+      "effective_fine_points": 16385,
+      "effective_coarse_points": 4097,
+      "all_other_original_fields_unchanged": true
+    },
+    "both_exact_hash_bound_inputs_required": true,
+    "registered_before_public_implementation_or_private_reaccess": true
+  },
+  "predecessor": {
+    "experiment_id": "EXP-0009",
+    "disposition": "complete_insufficient_evidence_under_frozen_semantic_window_reference",
+    "machine_report_sha256": "bd83a2c6d1ec56a42d66ebb58f8b5dd0b6277e726d90f6c4c78111639239a805",
+    "aggregate_sha256": "867c633da6e6283da801e84167b194f77bfbf4762487fb7419a852dd795db9cf",
+    "deterministic_summary_sha256": "4af07a2883189a01d04843fce6f8ad77f6af34d39d798a281cfc6e705bc07880",
+    "candidate_targets": 346800,
+    "sole_mapping_status": "outside_representational_precision",
+    "constant_signed_residual_nanos": -93000,
+    "frozen_allowed_residual_nanos": 2001,
+    "same_lineage_retry_authorized": false,
+    "sealed_artifact_reuse_authorized": false,
+    "result_reinterpretation_authorized": false
+  },
+  "stage_one_authorization": {
+    "configuration": {
+      "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json",
+      "schema_version": "eew.gate-a-event-rich-run-configuration/1",
+      "sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+      "bytes": 11776
+    },
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_binding_sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "evaluation": {
+      "schema_version": "eew.gate-a-event-rich-stage-1-evaluation/1",
+      "evaluator_identity": "eew-core/event-rich-coverage-watermark-gate-a-evaluator/1",
+      "sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb",
+      "deterministic_summary_sha256": "408aa595ed0615ba56b934ca755ee179c2facb7bfa1b24a7f7666515b7629eef",
+      "all_registered_stage_one_invariants_pass": true,
+      "both_exact_stations_meet_floor": true,
+      "stage_two_authorized": true
+    }
+  },
+  "public_implementation": {
+    "pull_request": 102,
+    "implementation_commit": "dac0788973b674c97bb5daba85325c8349dd1720",
+    "merged_main_commit": "d871ea27c05369637ad7cffc93ecdfbd42cd41e5",
+    "tree": "23d1cd95173a37902ce6e27664d238a67a550405",
+    "public_implementation_merge_satisfied": true,
+    "production_export_schema": "eew.gate-a-event-rich-stage-2-production/9",
+    "production_exporter_identity": "eew-core/exp0010-record-sample-gate-a-stage-2-production-export/1",
+    "semantic_timing_schema": "eew.gate-a-semantic-alignment-timing/1",
+    "alignment_identity": "raw-record-content-sample-projection/1",
+    "segment_identity": "record-aware-precision-bounded-uninterrupted-segment/1",
+    "evaluation_schema": "eew.gate-a-event-rich-stage-2-evaluation/9",
+    "evaluator_identity": "eew-reference/exp0010-record-sample-gate-a-stage-2/1",
+    "mapping_evidence_schema": "eew.exp0010.record-sample-mapping-evidence/1",
+    "mapping_row_encoding": "canonical-json-array-string/1",
+    "maximum_combined_private_artifact_bytes": 268435456,
+    "legacy_schema_7_and_8_readers_preserved": true,
+    "production_science_changed": false,
+    "source_files": [
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage.rs",
+        "sha256": "37a3ae835ead257809ac3c8319bc266c0e805929a6f71b4de15866b5687af64c",
+        "bytes": 58001
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+        "sha256": "693343838dad17878b96a9135bb710c0c66492f5dbc4d137e829e3bb89bfab8a",
+        "bytes": 121922
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich/stage_two.rs",
+        "sha256": "e262983e68d5d150fccf27b81abf236e24d2da63eabf3d4e6de99c58f1bd3264",
+        "bytes": 34998
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich/public_record_fixture.rs",
+        "sha256": "746358c2c9ead22d075e697d433d4015f7b71602655b7e3418301482af95bbc9",
+        "bytes": 21710
+      },
+      {
+        "path": "crates/eew-core/src/components.rs",
+        "sha256": "60bc14c99f7680302655df2e112e0ae18a0f2065bb4e465693454f87bb121587",
+        "bytes": 196458
+      },
+      {
+        "path": "crates/eew-core/src/causal_resampling.rs",
+        "sha256": "9f8a250411ad2b1de89dce6cfb461e7302f800f97e4b5de7e667537698fd2bd1",
+        "bytes": 117522
+      },
+      {
+        "path": "crates/eew-core/src/bounded_response_equalizer.rs",
+        "sha256": "4b6c34f5e3baf9d61e5cd3150e9176b84cea7bec629fc485dd8d7f6f89cfc4ce",
+        "bytes": 53459
+      },
+      {
+        "path": "crates/eew-core/src/response_correction.rs",
+        "sha256": "56ae554b60d62b6aa6ed4244a01a87ec3fd647b8d334189032342060df6fb264",
+        "bytes": 162962
+      },
+      {
+        "path": "crates/eew-core/src/lib.rs",
+        "sha256": "29a6913aef192ea863b89075776fe0af934a89f16d4357d84a161b974b8c92cc",
+        "bytes": 16125
+      },
+      {
+        "path": "research/eew-reference/src/eew_reference/gate_a_record_reference.py",
+        "sha256": "732175f12416575b3a78d20875537672d9721a5835a3998162ef8abab5c1cbad",
+        "bytes": 124479
+      },
+      {
+        "path": "research/eew-reference/src/eew_reference/gate_a_stage_two.py",
+        "sha256": "b99b920c5bf386ea80b975f9b2ace95373e16afa1ea4243ac969b776df038ee3",
+        "bytes": 124540
+      },
+      {
+        "path": "research/eew-reference/tests/test_gate_a_record_reference.py",
+        "sha256": "eb7e5b1812ff9d3b9bcba66d37ea009a99be96c8a4da18049e4c6996e9ef1a10",
+        "bytes": 14287
+      },
+      {
+        "path": "research/eew-reference/tests/test_gate_a_stage_two.py",
+        "sha256": "a1ce33b0fc077338a36ed66c6602f65aa0148134cb7a46fbb663cc376a85bea9",
+        "bytes": 42588
+      }
+    ]
+  },
+  "source_and_package_lock": {
+    "cargo_lock_sha256": "eb4ff8a9e1660157d506e07ed88c47fa8d6397e930b58969aaaf9f3eebcfe900",
+    "cargo_lock_bytes": 132029,
+    "eew_core_cargo_toml_sha256": "74c07084664ba4e3f8e6fb65937a323df28b13924ba65ef0c14a27385888825a",
+    "eew_core_cargo_toml_bytes": 636,
+    "rust_toolchain_toml_sha256": "d5de56d1101f9e3ba0d694a777665be841781229b16408c262294e4de9d2ca85",
+    "rust_toolchain_toml_bytes": 86,
+    "python_pyproject_sha256": "64115baba41d0170f5ff8ab97325b1b9bec31d7488960a28b24c14a6471cd3a9",
+    "python_pyproject_bytes": 2416,
+    "python_uv_lock_sha256": "405a77a0cef878f1b460f3ce47b41b47e8539cbf33b4798d48809b2e4544308f",
+    "python_uv_lock_bytes": 307312,
+    "validation_document_path": "research/eew-reference/VALIDATION.md",
+    "validation_document_sha256": "653140a2a037e6fad27d2c39dbfc9f477c4587e61e46b0661ff1d479d98466d7",
+    "validation_document_bytes": 20190,
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "public_cross_language_gate": {
+    "generator_identity": "eew-core/exp0010-public-cross-language-fixture/1",
+    "fixture_schema": "eew.exp0010-public-cross-language-production/1",
+    "expected_schema": "eew.exp0010-public-cross-language-expected/1",
+    "manifest_schema": "eew.exp0010-public-cross-language-manifest/1",
+    "evaluator_identity": "eew-reference/exp0010-public-cross-language-evaluator/1",
+    "result_schema": "eew.exp0010-public-cross-language-evaluation/1",
+    "deterministic_summary_sha256": "8014b27a6598a9bcfb285e3550d730ae4a21c9058a60b847a6b1920c21c20325",
+    "base_fixture_path": "tests/fixtures/miniseed-differential/v1/records/v2-int32-little-corrected.mseed",
+    "base_fixture_sha256": "79a1d6f7d6ce26e682f135009f6a48663923c0c232bd35f65057cf188a1621b9",
+    "base_fixture_bytes": 512,
+    "station_count": 2,
+    "interval_count": 2,
+    "unique_stream_count": 6,
+    "object_count": 12,
+    "record_count": 24,
+    "uninterrupted_segment_count": 12,
+    "transport_record_boundaries": 12,
+    "transport_boundary_signal_resets": 0,
+    "candidate_targets": 60,
+    "mapped_targets": 60,
+    "positive_record_boundary_residual_nanos": 93000,
+    "header_only_and_full_decode_topology_equal": true,
+    "provider_data": false,
+    "scientific_gate_result": false
+  },
+  "unchanged_criteria": {
+    "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-criteria.json",
+    "schema_version": "eew.gate-a-stage-2-comparison-configuration/1",
+    "sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "bytes": 4572,
+    "fine_points": 16385,
+    "coarse_points": 4097,
+    "thresholds_changed": false,
+    "corpus_or_review_slices_changed": false,
+    "production_science_changed": false,
+    "sample_floor_or_edge_changed": false,
+    "outcome_selected_exclusions_or_shifts": false
+  },
+  "commands": {
+    "public_working_tree": "public repository checked out at merged main d871ea27c05369637ad7cffc93ecdfbd42cd41e5 and tree 23d1cd95173a37902ce6e27664d238a67a550405",
+    "python_working_directory": "research/eew-reference",
+    "private_placeholders": "object root, acquisition receipt, Stage-1 evaluation, production export, aggregate result, diagnostic directory, and fresh parent remain absolute and outside every Git worktree and are never expanded in repository evidence",
+    "production_export": {
+      "invocations_per_bound_attempt": 1,
+      "environment": "EEW_GATE_A_EXP0010_PRODUCTION_PATH=<new-absolute-no-clobber-exp0010-production-export-outside-Git>",
+      "argv": "cargo run --locked --release -p eew-core --example gate_a_coverage -- event-rich-stage-2-record-sample-export <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd <private-stage-1-evaluation-json> 406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb"
+    },
+    "offline_evaluation": {
+      "invocations_per_bound_attempt": 1,
+      "argv": "uv run --offline --locked --extra gate-a-stage-two eew-gate-a-record-reference --object-root <private-object-root> --receipt <private-acquisition-receipt> --receipt-sha256 8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185 --configuration <absolute-internal-run-configuration-json> --configuration-sha256 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd --stage-one-evaluation <private-stage-1-evaluation-json> --stage-one-evaluation-sha256 406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb --production-export <new-private-exp0010-production-export-json> --production-export-sha256 <computed-exact-sha256-of-new-exp0010-production-export> --criteria <absolute-internal-stage-2-criteria-json> --criteria-sha256 3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59 --registration <absolute-internal-exp0010-registration-json> --registration-sha256 696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260 --registration-correction <absolute-internal-exp0010-registration-correction-1-json> --registration-correction-sha256 e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7 --diagnostic-directory <new-absolute-no-clobber-exp0010-diagnostic-directory-outside-Git> --output <new-absolute-no-clobber-exp0010-result-outside-Git>"
+    },
+    "execution_order": [
+      "merge this exact binding to internal main before any private waveform or Stage-2 value access",
+      "verify public main commit and tree, every source and lock hash, package version, registration-pair hash, configuration hash, criteria hash, and Stage-1 authorization hash",
+      "verify no EXP-0008 or EXP-0009 sealed Stage-2 artifact is opened, copied, or used",
+      "create and separately verify one entirely new empty private no-clobber parent outside every Git worktree",
+      "disable network access for the scientific execution",
+      "invoke the record-sample production exporter exactly once and inspect no production value or partial output",
+      "verify only the completed production-export path boundary, byte cap, and SHA-256 before supplying its hash to the evaluator",
+      "invoke the record-aware offline evaluator exactly once and inspect no partial result, mapping row, waveform value, plot, or diagnostic output",
+      "open the aggregate and review artifacts only after both output targets are atomically complete"
+    ]
+  },
+  "validation": {
+    "exact_public_tree_local_ci": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "tests_passed": 1400,
+      "tests_skipped": 0,
+      "gate_a_coverage_example_tests": 23,
+      "deterministic_fuzz_smoke_cases": 28107,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "offline_reference_package": {
+      "uv_sync_locked_extra": "pass",
+      "ruff_format_files": 25,
+      "ruff_check": "pass",
+      "strict_mypy_files": 25,
+      "pytest_tests_passed": 205,
+      "focused_exp0010_tests": 11,
+      "actual_rust_python_fixture": "pass",
+      "uninterrupted_segment_processing_regression": "pass",
+      "amplitude_independent_plan_hash_regression": "pass",
+      "verdict": "pass"
+    },
+    "transient_local_timeout": {
+      "one_full_gate_attempt_other_tests_passed": 1399,
+      "nextest_limit_seconds": 60,
+      "observed_timeout_seconds": 60.084,
+      "unchanged_focused_retry_seconds": 53.17,
+      "unchanged_full_retry_seconds": 51.811,
+      "timeout_or_acceptance_rule_changed": false,
+      "final_disposition": "environmental_timing_retry_pass"
+    },
+    "completion_status": {
+      "expected_exit": 1,
+      "software_complete": false,
+      "implemented_rows": 20,
+      "partial_rows": 26,
+      "not_implemented_rows": 50,
+      "externally_blocked_rows": 0,
+      "invalid_or_stale": 0
+    },
+    "github_actions": {
+      "pull_request_run": 32892572917,
+      "jobs": 12,
+      "jobs_with_executed_steps": 0,
+      "disposition": "infrastructure_refusal_before_checkout_or_repository_code",
+      "code_failure_observed": false
+    },
+    "independent_review": "unobserved"
+  },
+  "resource_and_execution_boundary": {
+    "maximum_total_private_artifact_bytes": 268435456,
+    "maximum_reference_object_bytes": 268435456,
+    "maximum_records_per_object": 1000000,
+    "exact_record_bytes": 512,
+    "production_export_invocations_per_bound_attempt": 1,
+    "offline_evaluator_invocations_per_bound_attempt": 1,
+    "network_access_during_scientific_execution": false,
+    "partial_output_inspection": false,
+    "private_outputs_outside_every_git_worktree": true,
+    "provider_payload_or_reconstructive_derivative_in_git": false
+  },
+  "fresh_execution_state": {
+    "this_binding_must_merge_before_private_reaccess": true,
+    "new_private_output_parent_created": false,
+    "fresh_production_export_created": false,
+    "fresh_offline_evaluation_run": false,
+    "private_exp0010_artifact_access": false,
+    "old_exp0008_or_exp0009_artifact_reuse": false,
+    "provider_listing_request_download_or_substitution": false,
+    "protected_access": false,
+    "physical_review_run": false,
+    "scientific_gate_c1": "unchanged_insufficient_evidence"
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false
+  }
+}
