@@ -1,6 +1,6 @@
 # Iterative Implementation Plan
 
-_Last technical review: 2026-08-14._
+_Last technical review: 2026-08-26._
 
 ## 1. Purpose
 
@@ -143,6 +143,14 @@ Required outcomes:
 - operator-controlled retention and provider-rights boundary.
 
 Captured bytes are evidence, not a semantic event stream.
+
+A priority/persistence tee enters acquisition in dependency order: first prove
+the durable acquisition commit point with exactly one unresolved record; then
+add reservation-aware multi-inflight byte/file accounting, active temporary-
+object ownership, ordered contiguous resume, and downstream invalidation; only
+then add strict production configuration and application wiring. A local-mock
+composition or component throughput demo cannot substitute for the later
+capacity, recovery, exposure, provider-rights, and independent-review gates.
 
 ## 8. Iteration 1 — replay and ledger
 

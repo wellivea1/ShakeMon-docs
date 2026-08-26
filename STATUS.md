@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        dbcfb385eed8592057e5db70632962a77cf80498
-Exact public tree:  74a01b186899f0975ced41293ce710b003bf371a
+Public main:        6636fc57b390b4f8f3901cc0b42e7d770c322299
+Exact public tree:  aa2c01b58928ab541275a972af6e1def7dae8522
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0061 single-unresolved local-mock acquisition/tee composition accepted; implementation next
+Current bounded milestone: ADR-0061 single-unresolved local-mock acquisition/tee composition merged; reservation-aware multi-inflight capture contract next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -26,7 +26,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,506 Rust tests, zero failed or skipped
+1,518 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -39,9 +39,9 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions runs 32975400886
-and 32975556574 each created 13 jobs but all were refused before executing any
-step. ADR-0045
+environment evidence remain unobserved because GitHub Actions runs 32975400886,
+32975556574, and 32980937732 each created 13 jobs but all were refused before
+executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
 
@@ -68,7 +68,12 @@ The integrated public tree contains:
 - strict capture-run-ledger v1 plus a separately exposed component-only
   priority-first exact-verifier/off-path-persistence tee with bounded zero-wait
   queues, durable terminal dispositions, cancellation-safe admission, and
-  non-guessing recovery; the live SeedLink path remains serial and separate;
+  non-guessing recovery;
+- a separately constructible local-mock one-unresolved acquisition composition
+  that keeps resume, sequence commitment, `Captured`, and metadata behind
+  verified-plus-persisted durable resolution, stops on branch loss, and requires
+  normal final/capture cross-check; the live SeedLink path remains serial and
+  separate;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
 - exact bounded StationXML retrieval composition with fresh per-attempt
@@ -718,21 +723,51 @@ created 13 zero-step jobs under the account billing refusal and supply no
 hosted evidence. SC-RA-05, SC-RA-06, and SC-RS-09 remain implemented;
 SC-CR-09 and SC-RS-03 remain partial; completion counts stay 21/25/50.
 
-The protocol-3 clock/writer, locked Python quality, finite capture-run, and
-component tee/ledger packages are ready for independent external review.
-ADR-0061 selects the next dependency-ordered slice: refactor the internal
-acquisition submission seam and compose it with the tee under local mocks while
-requiring exactly one unresolved record. Resume, sequence commitment,
-`Captured`, and metadata ownership remain behind verified+persisted durable
-resolution. Production configuration and application wiring remain unchanged;
-reservation-aware multi-in-flight capacity and active temporary-object
-ownership require the following decision/package. Provider rights, retention
-tiers/deletion, reference-host capacity, abrupt-process-exit and long-run
-clock/continuity drills, format 2, incident ownership, and independent review
-remain no-go. Detector selection, association, and downstream science remain
-closed until a genuinely new stream class passes the frozen C1 prerequisite.
+ADR-0061 is implemented by exact public commit
+`30af8710fa08e7cb523d0846705308548f3dd1f0`, merged through PR #118 at
+`6636fc57b390b4f8f3901cc0b42e7d770c322299`, exact tree
+`aa2c01b58928ab541275a972af6e1def7dae8522`. The private acquisition seam now
+accepts either the unchanged released serial client or a separately constructed
+one-unresolved local-mock tee. Only a verified priority fingerprint plus a
+persisted raw receipt may advance sequence, resume, counters, waveform
+observation, `Captured`, or metadata. Priority loss retains raw-only evidence;
+persistence loss retains no raw; either loss stops intake without retry or
+reconnect. Overlap and capacity refusal before submission create no admission.
+Cancellation after admission drains without acquisition commit; cancellation
+during admission requires explicit non-guessing recovery. Successful shutdown
+requires a normal final and exact ledger/capture cross-check.
+
+The canonical execution report is
+`evidence/reports/2026-08-26-single-unresolved-capture-tee.{md,json}`; its human
+and machine SHA-256 values are respectively
+`b7462c9d65b51e763d6a559220b56333e9461da990bff22e789855a38419e16f` and
+`146a979984d47d89135924d6ee164bfd0816a51da8ae90ef6df8b7659f70db91`.
+The fresh 568-record provenance inventory SHA-256 is
+`fef9ea7dfe0d5792372ecb6b1d77460ac9b7e41578104d83bac388dca759f0d6`.
+The exact local 1,518-Rust/251-Python/29,955-fuzz aggregate passes at evidence
+classes 5 and 6. GitHub Actions run `32980937732` created 13 zero-step jobs
+under the account billing refusal and supplies no hosted evidence. SC-RA-05,
+SC-RA-06, and SC-RS-09 remain implemented; SC-CR-09 and SC-RS-03 remain
+partial; completion counts stay 21/25/50.
+
+The protocol-3 clock/writer, locked Python quality, finite capture-run,
+component tee/ledger, and one-unresolved composition packages are ready for
+independent external review. The next dependency-ordered capture package must
+register and implement reservation-aware multi-inflight original/finalized/file
+accounting, active temporary-object ownership, ordered contiguous resume, and
+downstream invalidation under local fixtures before production configuration or
+application wiring. Provider rights, retention tiers/deletion, reference-host
+capacity, abrupt-process-exit and long-run clock/continuity drills, format 2,
+incident ownership, and independent review remain no-go. Detector selection,
+association, and downstream science remain closed until a genuinely new stream
+class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
+
+Immediate unblocked standing-lane action: register the reservation-aware
+multi-inflight capture contract, then implement its local-fixture byte/file/
+temporary-object reservations, ordered contiguous completion/resume, and
+recovery evidence without production provider wiring.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -774,8 +809,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: finite run guard merged; provider disabled; no exposure counted
-CI/replay/corpus: Rust/local/Python gates healthy; hosted run remains pre-runner refused
+Raw capture/integrity: one-unresolved local composition merged; provider disabled; no exposure counted
+CI/replay/corpus: 1,518 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

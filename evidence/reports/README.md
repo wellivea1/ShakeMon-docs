@@ -568,3 +568,18 @@ Current Python quality-gate execution evidence:
   explicitly unknown pending separate review. SC-QG-03 is `implemented` at
   evidence class 6; no scientific, latency, warning, or operational claim
   follows.
+
+Current single-unresolved acquisition/capture-tee evidence:
+
+- [`2026-08-26-single-unresolved-capture-tee.md`](2026-08-26-single-unresolved-capture-tee.md)
+  and
+  [`2026-08-26-single-unresolved-capture-tee.json`](2026-08-26-single-unresolved-capture-tee.json),
+  the ADR-0061 local-mock acquisition composition merged through public PR
+  #118. It proves that sequence, resume, `Captured`, and metadata ownership stay
+  behind one verified-plus-persisted durable ordered resolution; priority loss
+  retains raw-only evidence, persistence loss creates no raw, either loss stops
+  intake, and cancellation/recovery never guesses success. Production
+  configuration and application wiring remain serial and unchanged; SC-CR-09
+  remains `partial` and G08-G10 remain no-go; and
+- [`2026-08-26-single-unresolved-capture-tee-provenance.json`](2026-08-26-single-unresolved-capture-tee-provenance.json),
+  the fresh schema-2 568-record inventory for the exact merged public tree.
