@@ -15,19 +15,21 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        d27e065b760911cadd4cee7e3783741c2714d117
-Exact public tree:  aa3bd1ef95812357c614387d32f6d933c0d48fc6
+Public main:        6d7b6404478cc95a0e41aee73d89431ba90282c6
+Exact public tree:  df605c3bc1386fe70c2b2f550e0779d239eaee5c
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-QG-03 locked Python quality-gate implementation
+Current bounded milestone: SC-QG-03 complete; external-review handoff before SC-CR-09 audit
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
 Windows maintainer environment:
 
 ```text
-cargo xtask ci: pass (`CARGO_BUILD_JOBS=1`; Nextest scheduling unchanged)
-1,468 Rust tests, zero failed or skipped
-252 locked Python tests, zero failed or skipped
+cargo xtask ci: pass
+1,470 Rust tests, zero failed or skipped
+251 self-contained locked Python tests, zero failed or skipped, one explicit
+external-XSD marker deselected
+separate exact caller-supplied-XSD gate: 252 Python tests, zero failed or skipped
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -36,16 +38,16 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32955526490
-created 12 jobs but all were refused before executing any step. ADR-0045
+environment evidence remain unobserved because GitHub Actions run 32959834289
+created 13 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
 
 The software-completion command currently reports:
 
 ```text
-20 implemented
-26 partial
+21 implemented
+25 partial
 50 not implemented
 completion command remains nonzero
 ```
@@ -630,24 +632,40 @@ The bounded SC-RA-07 engineering verdict is `pass` at evidence classes 5 and 6,
 but the row remains `partial` and the 20/26/50 completion counts do not change.
 No latency-performance, warning-time, scientific, or operational claim follows.
 
-ADR-0058 is accepted before public integration. Its pre-integration provenance
-inventory validates 532 records and adds exact CPython 3.14.7, uv 0.11.17,
-setup-python v7.0.0, and setup-uv v10.0.1 records with license hashes and the
-Linux uv archive checksum. The canonical registration report is
-`evidence/reports/2026-08-26-python-quality-gate-preintegration-provenance.{md,json}`;
-its human and machine SHA-256 values are respectively
-`d22fe487b75d8ff82dcdaeebec30893030791896d8bf45319161604d6b207d06` and
-`3e83e59712eeef2927591cc075dbf514878722f64e7f754beb846b6f94d4581d`.
-This registration changes no completion row.
+ADR-0058 is implemented by exact public commit
+`e2156a0a55a510ef0e48a4828314b59a825908b8`, merged through PR #114 at
+`6d7b6404478cc95a0e41aee73d89431ba90282c6`, exact tree
+`df605c3bc1386fe70c2b2f550e0779d239eaee5c`. CPython 3.14.7, uv 0.11.17,
+both setup actions, and every lock artifact are pinned. `cargo xtask python`
+and the aggregate run locked/offline Ruff format and lint, strict mypy, and the
+explicit 251-test self-contained selection with zero skips; the separate exact
+caller-supplied-XSD gate passes all 252 tests with zero skips. No Python package
+enters production.
 
-The protocol-3 clock/writer package remains ready for independent external
-review. The next dependency-permitted implementation action is ADR-0058: pin
-CPython/uv and both setup actions, add one zero-skip self-contained Python
-quality gate to `cargo xtask ci` and hosted CI, retain the caller-supplied XSD
-test as a separate 252-test boundary, and advance provenance to cover every
-locked Python package. Detector selection, association, and downstream science
-remain closed until a genuinely new stream class passes the frozen C1
-prerequisite.
+Provenance schema 2 validates 567 records: 504 Cargo packages, 35 Python
+packages, 22 curated records, and six internal references. Each Python record
+binds its exact PyPI sdist URL, size, and SHA-256; license expression and
+redistribution remain unknown pending separate review. GitHub Actions run
+`32959834289` created 13 jobs, but each had runner ID 0 and zero steps under the
+account billing/spending-limit refusal, so it supplies no hosted evidence.
+
+The canonical execution report is
+`evidence/reports/2026-08-26-python-quality-gate.{md,json}`; its human and
+machine SHA-256 values are respectively
+`8f50b298437f43bb75ab543d228209b9c1c9abad0386f6798bf04be9ebdb3f71` and
+`551f5d426a99531672682775ad953460b9973dcc9837687649c9e2463db5adf9`.
+The immutable provenance inventory SHA-256 is
+`d8bff0650f66990defc3b352c8899a66878e1cdd0f17844cc22009db60aaf2dc`.
+SC-QG-03 passes at evidence class 6 and moves from `partial` to `implemented`;
+completion counts are now 21/25/50.
+
+The protocol-3 clock/writer and locked Python quality packages are ready for
+independent external review. After that review, the next dependency-permitted
+action is a bounded SC-CR-09 gap audit for the smallest software-only retention,
+capacity-alarm, excluded-exposure, and scheduled-stop milestone. Do not begin a
+live capture campaign without separately current authorization and
+registration. Detector selection, association, and downstream science remain
+closed until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
@@ -692,7 +710,7 @@ format, or broad UI polish before that transparent vertical slice exists.
 
 ```text
 Raw capture/integrity: idle by disabled provider configuration; no exposure counted
-CI/replay/corpus: Rust/local gates healthy; locked Python automation is the active quality slice
+CI/replay/corpus: Rust/local/Python gates healthy; hosted run remains pre-runner refused
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

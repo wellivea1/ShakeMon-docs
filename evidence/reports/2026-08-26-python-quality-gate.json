@@ -1,0 +1,154 @@
+{
+  "schema_version": "eew.python-quality-gate-report/1",
+  "date": "2026-08-26",
+  "gate_ids": [
+    "SC-QG-03"
+  ],
+  "evidence_classes": [
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "pull_request": 114,
+    "implementation_commit": "e2156a0a55a510ef0e48a4828314b59a825908b8",
+    "merged_main_commit": "6d7b6404478cc95a0e41aee73d89431ba90282c6",
+    "merged_main_tree": "df605c3bc1386fe70c2b2f550e0779d239eaee5c",
+    "source_and_merge_trees_equal": true
+  },
+  "governing_decisions": [
+    "ADR-0058",
+    "ADR-0056",
+    "ADR-0045",
+    "ADR-0010",
+    "ADR-0012"
+  ],
+  "automated_contract": {
+    "python_version": "3.14.7",
+    "python_version_file": {
+      "path": "research/eew-reference/.python-version",
+      "bytes": 8,
+      "sha256": "eec784960b01d8cd8d46c9c4f943d0a5bbdce8f2a861d5a6478b1034bc6e14ad"
+    },
+    "uv_version": "0.11.17",
+    "uv_linux_x86_64_archive_sha256": "0017ccecaeb4d431d7f93b583ebff0c5c38e00eb734fcf13d05f72ca419125fe",
+    "uv_lock": {
+      "path": "research/eew-reference/uv.lock",
+      "bytes": 306182,
+      "sha256": "0ca05cc5d853500a252079911f32881550722d250b6d5f290c8631d476126ce0",
+      "format_version": 1,
+      "revision": 3,
+      "registry_packages": 35,
+      "editable_workspace_packages": 1
+    },
+    "local_command": "cargo xtask python",
+    "aggregate_command": "cargo xtask ci",
+    "dependency_acquisition": "explicit prior uv sync --locked --all-extras",
+    "test_execution_network_mode": "offline",
+    "python_downloads_during_local_gate": "forbidden",
+    "all_extras": true,
+    "format": "ruff format --check .",
+    "lint": "ruff check .",
+    "typing": "mypy --strict src/eew_reference tests",
+    "self_contained_test_selection": "pytest -m not requires_fdsn_stationxml_xsd",
+    "excluded_marker": "requires_fdsn_stationxml_xsd",
+    "production_runtime_linkage": false
+  },
+  "hosted_workflow": {
+    "path": ".github/workflows/ci.yml",
+    "bytes": 8416,
+    "sha256": "4f3fda7911658d5c1b47898250973534af41c3ee8689cd91da4da524f19f7cca",
+    "job": "python-quality-linux",
+    "runner": "ubuntu-latest",
+    "permissions": "contents_read",
+    "cache_persistence": false,
+    "actions_setup_python": {
+      "version": "7.0.0",
+      "commit": "5fda3b95a4ea91299a34e894583c3862153e4b97"
+    },
+    "astral_sh_setup_uv": {
+      "version": "10.0.1",
+      "commit": "20cfd1bf945f4377ade1205e4dbc17946fc9a30d"
+    },
+    "provider_or_private_input": false,
+    "stationxml_xsd_fetched_or_uploaded": false
+  },
+  "provenance_inventory": {
+    "path": "internal/evidence/reports/2026-08-26-python-quality-gate-provenance.json",
+    "bytes": 1209041,
+    "sha256": "d8bff0650f66990defc3b352c8899a66878e1cdd0f17844cc22009db60aaf2dc",
+    "schema_version": "eew.provenance-inventory/2",
+    "workspace_components": 15,
+    "cargo_packages": 504,
+    "python_packages": 35,
+    "curated_records": 22,
+    "internal_reference_records": 6,
+    "total_records": 567,
+    "python_package_license_expressions": "unknown_pending_separate_review",
+    "python_package_redistribution": "unknown_pending_separate_review",
+    "strict_failures_tested": [
+      "unsupported_registry",
+      "missing_source_distribution",
+      "invalid_source_distribution_sha256"
+    ]
+  },
+  "local_gate": {
+    "exact_tree": "df605c3bc1386fe70c2b2f550e0779d239eaee5c",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "cargo_xtask_ci": "pass",
+    "rust_tests": 1470,
+    "rust_failures": 0,
+    "rust_skips": 0,
+    "python_self_contained_tests": 251,
+    "python_self_contained_failures": 0,
+    "python_self_contained_skips": 0,
+    "python_explicitly_deselected_external_boundary_tests": 1,
+    "python_exact_xsd_tests": 252,
+    "python_exact_xsd_failures": 0,
+    "python_exact_xsd_skips": 0,
+    "python_formatted_files": 35,
+    "python_mypy_files": 33,
+    "libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "fuzz_corpus_set_sha256": "f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8",
+    "stationxml_xsd_bytes": 86162,
+    "stationxml_xsd_sha256": "5d5ce5e6fd26510f87a15bce194894bfaacd3e38a8d04ee26123e8a07da56096",
+    "format_lint_type_docs_dependency_and_repository_checks": "pass"
+  },
+  "hosted_run": {
+    "run_id": 32959834289,
+    "jobs": 13,
+    "python_quality_jobs": 1,
+    "jobs_with_executed_steps": 0,
+    "jobs_with_runner_assignment": 0,
+    "jobs_with_billing_annotation": 13,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "evidence": "none_pre_runner_billing_refusal"
+  },
+  "verdict": {
+    "engineering_gate": "pass",
+    "scientific_gate": "not_applicable",
+    "public_candidate_gate": "not_satisfied",
+    "matrix_state_change": true,
+    "SC_QG_03": "implemented",
+    "completion_counts": {
+      "implemented": 21,
+      "partial": 25,
+      "not_implemented": 50
+    }
+  },
+  "claim_limits": {
+    "hosted_python_execution_observed": false,
+    "cross_platform_python_equivalence": false,
+    "python_package_licenses_reviewed": false,
+    "scientific_performance": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "provider_contacted": false,
+  "external_payload_used": true,
+  "external_payload_scope": "caller-supplied exact FDSN StationXML 1.2 XSD used only by the separate local conformance test; bytes and path are not retained",
+  "next_bounded_action": "external review of ADR-0058, the pinned hosted workflow, zero-skip marker boundary, offline local gate, and provenance schema 2; after review audit SC-CR-09 for the smallest software-only retention, capacity-alarm, excluded-exposure, and scheduled-stop milestone without starting a live campaign"
+}
