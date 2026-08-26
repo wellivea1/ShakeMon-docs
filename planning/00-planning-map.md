@@ -312,7 +312,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → SC-RA-07 engineering invariant passes locally; row remains partial for live boundaries
 → ADR-0055 registers one atomically active StationXML snapshot, record pinning,
   confirmation, staleness, and explicit forward-only rollback
-→ implement the first deterministic SC-RA-08 registry/pin/normalization slice
+→ deterministic SC-RA-08 registry/pin/single-snapshot normalization slice merges through PR #108
+→ persist exact snapshots and transition records with create-only verified storage
+  before provider retrieval or live daemon integration
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
