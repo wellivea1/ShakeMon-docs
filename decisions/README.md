@@ -67,3 +67,4 @@ Accepted decisions:
 - [`0059-require-finite-capacity-guarded-capture-runs.md`](0059-require-finite-capacity-guarded-capture-runs.md)
 - [`0060-version-the-priority-capture-tee-and-run-ledger.md`](0060-version-the-priority-capture-tee-and-run-ledger.md)
 - [`0061-compose-acquisition-with-one-unresolved-capture-tee-record.md`](0061-compose-acquisition-with-one-unresolved-capture-tee-record.md)
+- [`0062-require-target-bound-reservations-before-multi-inflight-capture.md`](0062-require-target-bound-reservations-before-multi-inflight-capture.md)

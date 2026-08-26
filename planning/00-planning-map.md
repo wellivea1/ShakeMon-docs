@@ -358,9 +358,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → the typed composition, branch-loss/cancellation/recovery evidence, exact
   final/capture cross-check, and unchanged serial production adapter merge
   through PR #118; SC-CR-09 remains partial and G08-G10 remain no-go
-→ register reservation-aware multi-in-flight capacity and active-temporary
-  ownership plus ordered contiguous resume and downstream invalidation before
-  production application wiring
+→ ADR-0062 requires shared exact format-1 object plans, target-bound temporary
+  identity, bounded exact inventory, a blocking-worker-owned activity lease,
+  conservative multi-inflight reservations, and an ordered loss barrier
+→ implement and gate that local-fixture component without production
+  application wiring, provider contact, or capacity/latency qualification
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

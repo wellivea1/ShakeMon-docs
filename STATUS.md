@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        6636fc57b390b4f8f3901cc0b42e7d770c322299
 Exact public tree:  aa2c01b58928ab541275a972af6e1def7dae8522
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0061 single-unresolved local-mock acquisition/tee composition merged; reservation-aware multi-inflight capture contract next
+Current bounded milestone: ADR-0062 target-bound reservation-aware multi-inflight capture contract accepted; implementation next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -752,11 +752,13 @@ partial; completion counts stay 21/25/50.
 
 The protocol-3 clock/writer, locked Python quality, finite capture-run,
 component tee/ledger, and one-unresolved composition packages are ready for
-independent external review. The next dependency-ordered capture package must
-register and implement reservation-aware multi-inflight original/finalized/file
-accounting, active temporary-object ownership, ordered contiguous resume, and
-downstream invalidation under local fixtures before production configuration or
-application wiring. Provider rights, retention tiers/deletion, reference-host
+independent external review. ADR-0062 now fixes the next dependency-ordered
+capture package: one shared exact format-1 object plan, target-bound temporary
+identity, bounded exact inventory, a blocking-worker-owned activity lease,
+conservative original/finalized/file/available-space reservations, and an
+ordered loss barrier under local fixtures. Implementation is next; production
+configuration and application wiring remain unchanged. Provider rights,
+retention tiers/deletion, reference-host
 capacity, abrupt-process-exit and long-run clock/continuity drills, format 2,
 incident ownership, and independent review remain no-go. Detector selection,
 association, and downstream science remain closed until a genuinely new stream
@@ -764,10 +766,9 @@ class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate unblocked standing-lane action: register the reservation-aware
-multi-inflight capture contract, then implement its local-fixture byte/file/
-temporary-object reservations, ordered contiguous completion/resume, and
-recovery evidence without production provider wiring.
+Immediate unblocked standing-lane action: implement ADR-0062's shared object
+plan, bounded exact inventory, activity lease, reservation guard, ordered loss
+barrier, and recovery evidence without production provider wiring.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
