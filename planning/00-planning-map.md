@@ -314,8 +314,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   confirmation, staleness, and explicit forward-only rollback
 → deterministic SC-RA-08 registry/pin/single-snapshot normalization slice merges through PR #108
 → exact snapshot/manifest and hash-chained transition persistence merges through PR #109
-→ compose bounded StationXML response/admission/storage/transition handling with
-  local transport fixtures before provider retrieval or live daemon integration
+→ bounded StationXML response/admission/storage/transition composition with local
+  transport fixtures merges through PR #110
+→ wire disabled-by-default metadata ownership and pin-before-normalization into
+  `eewd` with local fixtures before any provider contact or live qualification
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

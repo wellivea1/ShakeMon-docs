@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        646e2c853892c35a3ff9463b42a955011621134f
-Exact public tree:  b05f7470267b617409d9a990e528c5740ceb241c
+Public main:        c5a0905c945e3195409e404286172e549241d503
+Exact public tree:  f8f971c41fa145083ae42e3671a8615e6508bb0f
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
 ```
 
@@ -24,8 +24,8 @@ The exact public tree completed one uninterrupted local aggregate gate on one
 Windows maintainer environment:
 
 ```text
-cargo xtask ci: pass
-1,437 Rust tests, zero failed
+cargo xtask ci: pass (`CARGO_BUILD_JOBS=1`; Nextest scheduling unchanged)
+1,449 Rust tests, zero failed
 241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -35,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32929737732
+environment evidence remain unobserved because GitHub Actions run 32936426761
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -61,6 +61,9 @@ The integrated public tree contains:
 - immutable capture, hashes, read-back verification, and deterministic replay;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
+- exact bounded StationXML retrieval composition with fresh per-attempt
+  deadlines, strict HTTP/media/admission policy, and durable schema-2 redacted
+  attempt evidence, exercised only through injected local fixtures;
 - exact metadata-epoch joins, typed units and response lineage;
 - sample-coverage component windows and shared immutable record ownership;
 - station-local incomplete-coverage barriers;
@@ -470,21 +473,59 @@ conflicts. Whole-store verification retains only streaming per-session state
 rather than every decoded transition. Restart still begins metadata-unavailable
 until a fresh candidate is admitted.
 
-The exact tree passes the uninterrupted local aggregate gate: 1,437 Rust tests,
-241 locked Python tests, and 28,107 deterministic offline fuzz-smoke cases.
-GitHub Actions run 32929737732 created 12 jobs; all completed with zero steps and
-the account payment/spending-limit refusal, so no hosted repository code
-executed. The SC-RA-08/SC-AD-02 engineering verdict is `pass` at evidence
-classes 5 and 6 without changing either `partial` row state. No provider was
-contacted and no provider data, detector, threshold, coefficient, scientific
-result, latency claim, completion count, or warning capability changed.
+ADR-0055's third deterministic slice is implemented by exact public commit
+`18e1a47328f67fb67942c4d0b6b2061614e6df00`, merged through PR #110 at
+`c5a0905c945e3195409e404286172e549241d503`, exact tree
+`f8f971c41fa145083ae42e3671a8615e6508bb0f`. One explicit retrieval profile binds
+provider, endpoint, source URL, required-source/registry identity, exact DNS
+host and origin-form target, user agent, parser/resource bounds, and
+caller-selected refresh interval and timeout budgets. Every attempt builds
+fresh absolute deadlines in the transport's monotonic domain and requires one
+HTTP/1.1 200 `application/xml` response with identity coding and no redirect,
+authentication challenge, cookie, upgrade, compression, retry, proxy, or
+plaintext fallback. ETags remain hashed opaque header evidence, never content
+identity.
 
-The next bounded action is a network-free SC-AD-02 retrieval-composition slice:
-bind the existing bounded direct-HTTPS response boundary to exact StationXML
-request identity, media/status policy, retrieval-attempt evidence, strict
-admission, storage ordering, and typed failure transitions using injected local
-transport fixtures. It must select no polling default, contact no provider, and
-perform no `eewd` activation until that adapter is independently reviewable.
+The controller proposes each registry change on a clone, stores and reads back
+exact admitted content, atomically appends one canonical schema-2 redacted
+attempt/transition record, and only then replaces visible in-memory state. A
+failed snapshot write records a typed storage failure when transition storage
+remains available; a failed transition write leaves the prior registry visible.
+Identical content preserves its first-admission manifest and records new
+retrieval provenance in the confirmation transition. Strict readers retain
+schema-1 compatibility, verify mixed schema-2 retrieval/schema-1 rollback
+chains, and require every registry-processed candidate snapshot to remain in the
+store, including candidates rejected by registry selection.
+
+The exact tree passes the uninterrupted local aggregate gate: 1,449 Rust tests,
+241 locked Python tests, 22 libmseed differential cases, and 28,107 deterministic
+offline fuzz-smoke cases with corpus-set SHA-256
+`f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8`.
+The initial aggregate exposed the pre-existing two-pass fuzz determinism test
+above its unchanged 60-second timeout. Reusing one exact mutation buffer and
+running the same two complete 28,107-case passes on exactly two scoped threads
+preserved case bytes, order, count, and threshold while reducing that test to
+about 29.6 seconds. Windows Defender separately refused one generated parallel
+rustdoc JavaScript file with OS error 225; the final exact gate passed with one
+Cargo build job and no security-setting or source change.
+
+GitHub Actions run 32936426761 created 12 jobs; all completed with zero steps,
+no logs, and the account payment/spending-limit refusal, so no hosted repository
+code executed. The SC-RA-08/SC-AD-02 engineering verdict is `pass` at evidence
+classes 5 and 6 without changing either `partial` row state or the 20/26/50
+completion counts. No provider was contacted and no provider data, detector,
+threshold, coefficient, scientific result, latency claim, completion claim, or
+warning capability changed.
+
+The next bounded action is a network-free live-daemon ownership slice. Add an
+explicit disabled-by-default `eewd` metadata profile, construct the retrieval
+controller only from exact validated configuration, and pin one durable active
+snapshot after capture read-back but before normalization. Inject local
+transport and clock fixtures to prove capture continues through refresh,
+failure, and staleness; no stale or unavailable metadata can create normalized
+or scientific products. It must contact no provider, select no polling default,
+restore no process-monotonic freshness after restart, and enable no warning
+behavior.
 
 ## 4. Software-completion critical path
 
@@ -495,8 +536,8 @@ S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
     publication/delivery states without a latency-performance claim
 S3. PERSISTENCE SLICE COMPLETE — exact snapshots and transition records are
     create-only, read back, bounded, and strictly verified
-S4. Compose bounded StationXML retrieval attempts and refresh transitions, then
-    wire pin-before-normalization into the live daemon without blocking capture
+S4. RETRIEVAL COMPOSITION COMPLETE — wire disabled-by-default metadata ownership
+    and pin-before-normalization into the live daemon without blocking capture
 S5. After a future C1 pass, select and calibrate one transparent detector/picker baseline
 S6. Build bounded multi-hypothesis association
 S7. Produce point-source origin/location, explicit depth/magnitude state,
