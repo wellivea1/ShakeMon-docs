@@ -88,6 +88,30 @@ per record. Filesystem allocation units, directory metadata, temporary writes,
 logs, and caches are additional. This one-record/two-file layout is not approved
 for continuous high-rate capture.
 
+## Finite run wrapper
+
+ADR-0059 and public PR #115 add a strict execution wrapper without changing any
+format-1 byte, version, name, or reader rule. An enabled provider requires
+configuration schema 2 with finite duration, record, original-byte, finalized-
+byte, temporary-byte, file-count, staging, warning, stop, reserve, and reconnect
+bounds. Schema 1 remains readable only with provider execution disabled.
+
+Before provider contact, the wrapper requires an empty capture root and caller-
+available space for all authorized finalized output plus worst-case staging and
+operator reserve. During a run it probes capacity and flat inventory on an
+independent monotonic interval, before each candidate record, and after each
+durable receipt. It requires exactly two finalized files per accepted record and
+no temporary object outside the active serial write. Unknown capacity,
+threshold crossing, projected budget exhaustion, abandoned temporary state, or
+inventory disagreement stops intake before another write.
+
+One received frame refused at the pre-write boundary is counted as excluded but
+not persisted. Summary schema `eew.seedlink.capture.summary/2` retains the exact
+registered policy and run accounting. It always withholds complete-exposure
+status because format 1 has no priority tee or durable ordered loss ledger. The
+wrapper is component-tested safety evidence; it does not qualify a filesystem,
+authorize a provider, or make format 1 suitable for a live campaign.
+
 ## Finalization and platform guarantees
 
 The filesystem implementation creates a temporary file in the destination

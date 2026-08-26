@@ -1,0 +1,183 @@
+{
+  "schema_version": "eew.capture-run-safety-report/1",
+  "date": "2026-08-26",
+  "gate_ids": [
+    "SC-CR-09",
+    "G07",
+    "G08",
+    "G10"
+  ],
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "pull_request": 115,
+    "implementation_commit": "055a112134e75ae1ed87b1a00e59fbd303c1567f",
+    "merged_main_commit": "fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e",
+    "merged_main_tree": "9e4c750845706a19fbcc867a450aad2ecb5cf174",
+    "source_and_merge_trees_equal": true
+  },
+  "governing_decisions": [
+    "ADR-0059",
+    "ADR-0028",
+    "ADR-0026",
+    "ADR-0002",
+    "ADR-0045"
+  ],
+  "implemented_boundary": {
+    "configuration_schema": 2,
+    "schema_1_enabled_provider_permitted": false,
+    "schema_1_disabled_provider_reader_retained": true,
+    "enabled_provider_requires_strict_run_safety": true,
+    "registered_finite_limits": [
+      "process_monotonic_duration",
+      "capacity_check_interval",
+      "accepted_records",
+      "original_payload_bytes",
+      "finalized_logical_bytes",
+      "temporary_logical_bytes",
+      "total_file_count",
+      "staging_bytes",
+      "warning_free_bytes",
+      "stop_free_bytes",
+      "reserved_operator_bytes",
+      "reconnects"
+    ],
+    "pre_provider_contact_checks": [
+      "empty_capture_root",
+      "caller_available_bytes",
+      "complete_authorized_space_inequality",
+      "stop_threshold_not_crossed"
+    ],
+    "runtime_checks": [
+      "independent_periodic_quiet_wait_capacity_probe",
+      "prewrite_capacity_and_inventory_probe",
+      "projected_original_finalized_and_file_budget",
+      "postreceipt_capacity_and_inventory_probe",
+      "temporary_object_absence",
+      "two_finalized_files_per_format_1_record"
+    ],
+    "fail_closed_stops": [
+      "duration_limit",
+      "registered_record_limit",
+      "total_reconnect_limit",
+      "capacity_threshold",
+      "capacity_probe_failure",
+      "temporary_object_observed",
+      "finalized_byte_limit",
+      "file_count_limit",
+      "original_payload_byte_limit",
+      "storage_inventory_mismatch"
+    ],
+    "accepted_persistence_cancellation": false,
+    "capture_format_changed": false,
+    "released_format_1_readers_retained": true,
+    "summary_schema": "eew.seedlink.capture.summary/2",
+    "preflight_schema": "eew.capture-run.preflight/1",
+    "complete_exposure_claimed": false
+  },
+  "dependency_change": {
+    "name": "fs4",
+    "version": "1.1.0",
+    "exact_pinned": true,
+    "default_features": false,
+    "features": [
+      "sync"
+    ],
+    "crates_io_archive_sha256": "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5",
+    "packaged_vcs_commit": "df476ee1de2926ae4599607c325a5aa1d334501d",
+    "release_tag_commit": "5f81cf254d3e1db4a98a9a49723b7405a4d3e383",
+    "source_tree": "6a0abb374ecc8abddb459cecf5c346ad49ed3f07",
+    "license_expression": "MIT OR Apache-2.0",
+    "mit_license_sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+    "apache_2_0_license_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "dependency_specific_patent_fto_opinion": false
+  },
+  "provenance_inventory": {
+    "path": "internal/evidence/reports/2026-08-26-capture-run-safety-provenance.json",
+    "bytes": 1211169,
+    "sha256": "6600406a7ca5ea4ad41f1b127f67bf6943da07a1db9a22b2940d0a83c655c160",
+    "schema_version": "eew.provenance-inventory/2",
+    "workspace_components": 15,
+    "cargo_packages": 505,
+    "python_packages": 35,
+    "curated_records": 22,
+    "internal_reference_records": 6,
+    "total_records": 568
+  },
+  "local_gate": {
+    "exact_tree": "9e4c750845706a19fbcc867a450aad2ecb5cf174",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "cargo_xtask_ci": "pass",
+    "rust_tests": 1483,
+    "rust_failures": 0,
+    "rust_skips": 0,
+    "all_target_test_inventory": 1506,
+    "python_self_contained_tests": 251,
+    "python_self_contained_failures": 0,
+    "python_self_contained_skips": 0,
+    "python_explicitly_deselected_external_boundary_tests": 1,
+    "python_formatted_files": 35,
+    "python_mypy_files": 33,
+    "libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "fuzz_corpus_files": 125,
+    "fuzz_corpus_set_sha256": "f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8",
+    "format_check_strict_clippy_doctest_rustdoc_dependency_and_repository_checks": "pass",
+    "network_access_for_tests": false,
+    "provider_contacted": false,
+    "raw_provider_data_used": false
+  },
+  "hosted_run": {
+    "run_id": 32967083037,
+    "head_sha": "055a112134e75ae1ed87b1a00e59fbd303c1567f",
+    "jobs": 13,
+    "jobs_with_executed_steps": 0,
+    "jobs_with_runner_assignment": 0,
+    "jobs_with_billing_annotation": 13,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "evidence": "none_pre_runner_billing_refusal",
+    "interpreted_as_code_test_failure": false
+  },
+  "verdict": {
+    "engineering_slice": "pass",
+    "scientific_gate": "not_applicable",
+    "public_candidate_gate": "not_satisfied",
+    "matrix_state_change": false,
+    "SC_CR_09": "partial",
+    "completion_counts": {
+      "implemented": 21,
+      "partial": 25,
+      "not_implemented": 50
+    },
+    "remaining_required_rows": 75
+  },
+  "unmet_sc_cr_09_boundaries": [
+    "provider_rights_and_redistribution_review",
+    "registered_retention_tiers_and_deletion",
+    "priority_capture_tee",
+    "durable_ordered_loss_ledger",
+    "reference_host_and_filesystem_capacity_drill",
+    "long_run_clock_and_continuity_evidence",
+    "format_2_multi_record_storage",
+    "abrupt_exit_recovery_drill",
+    "incident_response_ownership",
+    "independent_review"
+  ],
+  "claim_limits": {
+    "live_capture_campaign_authorized": false,
+    "complete_exposure": false,
+    "cross_platform_execution_observed": false,
+    "storage_capacity_qualified": false,
+    "provider_permissions_established": false,
+    "scientific_performance": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_bounded_action": "implement the next dependency-ordered SC-CR-09 software slice: a bounded priority raw-capture tee with a durable ordered loss/exclusion ledger and deterministic overload, shutdown, recovery, and replay evidence, without contacting a provider or claiming complete exposure"
+}

@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6d7b6404478cc95a0e41aee73d89431ba90282c6
-Exact public tree:  df605c3bc1386fe70c2b2f550e0779d239eaee5c
+Public main:        fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e
+Exact public tree:  9e4c750845706a19fbcc867a450aad2ecb5cf174
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-CR-09 finite capacity-guarded capture-run contract accepted; implementation next
+Current bounded milestone: SC-CR-09 finite capacity-guarded run merged; priority tee/loss ledger next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -26,10 +26,11 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,470 Rust tests, zero failed or skipped
+1,483 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
-separate exact caller-supplied-XSD gate: 252 Python tests, zero failed or skipped
+the prior separate exact caller-supplied-XSD reference gate remains 252/252;
+it was not rerun for this Rust-only tree and is not counted in this aggregate
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -38,7 +39,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32959834289
+environment evidence remain unobserved because GitHub Actions run 32967083037
 created 13 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -61,7 +62,8 @@ The integrated public tree contains:
 ### Data and processing foundation
 
 - bounded SeedLink 3/4, miniSEED 2/3, and exact StationXML admission;
-- immutable capture, hashes, read-back verification, and deterministic replay;
+- immutable capture, hashes, read-back verification, deterministic replay, and
+  schema-2 finite duration/storage/capacity guards with excluded-frame evidence;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
 - exact bounded StationXML retrieval composition with fresh per-attempt
@@ -659,16 +661,39 @@ The immutable provenance inventory SHA-256 is
 SC-QG-03 passes at evidence class 6 and moves from `partial` to `implemented`;
 completion counts are now 21/25/50.
 
-The protocol-3 clock/writer and locked Python quality packages remain ready for
-independent external review. ADR-0059 closes the SC-CR-09 design audit and
-registers the next software-only implementation slice: strict finite capture
-run bounds, a real quota-aware capacity probe, warning/stop health, scheduled
-intake stop, and excluded-frame accounting. It does not change the row's
-`partial` verdict or authorize a live capture campaign; provider rights,
-retention tiers/deletion, the priority tee/loss ledger, reference host and clock,
-recovery drills, incident ownership, and independent review remain no-go.
-Detector selection, association, and downstream science remain closed until a
-genuinely new stream class passes the frozen C1 prerequisite.
+ADR-0059 is implemented by exact public commit
+`055a112134e75ae1ed87b1a00e59fbd303c1567f`, merged through PR #115 at
+`fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e`, exact tree
+`9e4c750845706a19fbcc867a450aad2ecb5cf174`. Every enabled SeedLink run now
+requires strict schema-2 finite duration, record, byte, file, staging, reserve,
+capacity-warning, and capacity-stop bounds. The shared path performs empty-root
+and complete-capacity preflight before provider contact, independently probes
+quiet waits, checks projected budgets before each write, verifies inventory
+after each durable receipt, and records an already received refused frame as
+excluded without persisting it. Format 1 and all released readers are unchanged;
+summary schema 2 explicitly withholds complete-exposure status.
+
+The canonical execution report is
+`evidence/reports/2026-08-26-capture-run-safety.{md,json}`; its human and machine
+SHA-256 values are respectively
+`8d079acdf5bc47de79395fffae26860a581bc1c6e69c812297f6f087cc63bde0` and
+`7cd386364a2e49f89018589bbacc06b2f1ca6c8c7f75bb152fc99ad9e0e36411`.
+The fresh 568-record provenance inventory SHA-256 is
+`6600406a7ca5ea4ad41f1b127f67bf6943da07a1db9a22b2940d0a83c655c160`.
+The software slice passes at evidence classes 5 and 6, but SC-CR-09 remains
+`partial` and completion counts stay 21/25/50. GitHub Actions run `32967083037`
+created 13 jobs with zero steps under the account billing/spending-limit
+refusal, so it supplies no hosted evidence.
+
+The protocol-3 clock/writer, locked Python quality, and finite capture-run
+packages are ready for independent external review. The next unblocked
+dependency-ordered SC-CR-09 slice is a bounded priority raw-capture tee with a
+durable ordered loss/exclusion ledger and deterministic overload, shutdown,
+recovery, and replay evidence. It must not contact a provider or claim complete
+exposure. Provider rights, retention tiers/deletion, reference-host capacity,
+long-run clock/continuity, format 2, incident ownership, and independent review
+remain no-go. Detector selection, association, and downstream science remain
+closed until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
@@ -712,7 +737,7 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: idle by disabled provider configuration; no exposure counted
+Raw capture/integrity: finite run guard merged; provider disabled; no exposure counted
 CI/replay/corpus: Rust/local/Python gates healthy; hosted run remains pre-runner refused
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
@@ -758,6 +783,8 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
+- priority raw-capture tee, durable ordered loss/exclusion ledger, retention
+  tiers/deletion, capacity/clock campaigns, and abrupt-exit recovery;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;

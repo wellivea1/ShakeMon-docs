@@ -343,8 +343,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   PR #114; SC-QG-03 is implemented, while hosted execution remains unobserved
 → independent external review of protocol-3 clock/writer and locked Python
   quality evidence
-→ bounded SC-CR-09 audit for the smallest software-only retention,
-  capacity-alarm, excluded-exposure, and scheduled-stop milestone
+→ ADR-0059 finite capacity-guarded capture-run implementation merges through
+  PR #115 with explicit excluded exposure and scheduled stop; SC-CR-09 remains
+  partial
+→ bounded priority raw-capture tee and durable ordered loss/exclusion ledger,
+  with overload, shutdown, recovery, and replay evidence but no provider contact
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

@@ -245,6 +245,25 @@ No dependency-specific patent/FTO opinion was obtained.
   schema 2 is additive and strict. Capture envelope/manifest version 1 is
   unchanged. The new summary uses a distinct schema identifier.
 
+## Implementation record — 2026-08-26
+
+Public commit `055a112134e75ae1ed87b1a00e59fbd303c1567f` implements this
+decision and merged through PR #115 at
+`fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e`, exact tree
+`9e4c750845706a19fbcc867a450aad2ecb5cf174`. The exact tree passes the
+complete local aggregate gate with 1,483 registered Rust tests, 251
+self-contained locked Python tests plus one explicit external-XSD deselection,
+and 28,107 deterministic fuzz-smoke cases. GitHub Actions run `32967083037`
+executed zero steps because all 13 jobs were refused before runner assignment
+under the account payment/spending-limit condition; it adds no hosted evidence.
+
+The canonical evidence is
+`../evidence/reports/2026-08-26-capture-run-safety.{md,json}` with provenance at
+`../evidence/reports/2026-08-26-capture-run-safety-provenance.json`. The bounded
+engineering slice passes at evidence classes 5 and 6. SC-CR-09 remains
+`partial`; no live campaign, complete-exposure, scientific, warning-time, or
+operational claim follows.
+
 ## Provenance
 
 - [`../audits/raw-capture-feasibility-spike-plan-v1.md`](../audits/raw-capture-feasibility-spike-plan-v1.md)
