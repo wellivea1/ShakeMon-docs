@@ -432,10 +432,17 @@ clock relation, external delivery, and device render/audio boundaries do not
 exist. No detector, threshold, corpus, coefficient, scientific verdict,
 latency-performance claim, or warning capability changed.
 
-The next bounded action is an SC-RA-08 live-metadata selection/refresh audit:
-trace the current StationXML snapshot/epoch ownership path, register refresh,
-staleness, rollback, and no-silent-epoch-substitution behavior before changing
-acquisition code.
+The SC-RA-08 source audit found that live `eewd` has no StationXML owner while
+offline normalization union-scans an arbitrary caller slice. ADR-0055 therefore
+registers one atomically active immutable snapshot, pin-before-normalization,
+identical-content freshness confirmation without a DSP reset, exact staleness,
+failure retention, and explicit forward-only rollback. It authorizes no provider
+request and makes no live metadata claim.
+
+The next bounded action is the first deterministic ADR-0055 implementation
+slice: add the bounded registry/pin state machine, a single-snapshot live
+normalization seam, fixed-size summaries, and injected-clock fault tests before
+adding retrieval or daemon integration.
 
 ## 4. Software-completion critical path
 
@@ -444,8 +451,8 @@ S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
 S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
     publication/delivery states without a latency-performance claim
-S3. Audit and register SC-RA-08 live StationXML selection/refresh, staleness,
-    rollback, and epoch-substitution behavior before implementation
+S3. ADR-0055 ACCEPTED — implement the deterministic SC-RA-08 active-snapshot
+    registry, record pinning, staleness, and explicit rollback slice
 S4. After a future C1 pass, select and calibrate one transparent detector/picker baseline
 S5. Build bounded multi-hypothesis association
 S6. Produce point-source origin/location, explicit depth/magnitude state,

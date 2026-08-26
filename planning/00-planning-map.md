@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-24._
+_Last reviewed: 2026-08-25._
 
 ## 1. Purpose
 
@@ -310,7 +310,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0054 versions disjoint station-product timing without inventing delivery
 → public schema-3 timing and explicit local transit unavailability merge through PR #107
 → SC-RA-07 engineering invariant passes locally; row remains partial for live boundaries
-→ audit/register SC-RA-08 live StationXML selection, refresh, staleness, and rollback
+→ ADR-0055 registers one atomically active StationXML snapshot, record pinning,
+  confirmation, staleness, and explicit forward-only rollback
+→ implement the first deterministic SC-RA-08 registry/pin/normalization slice
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
