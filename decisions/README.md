@@ -66,3 +66,4 @@ Accepted decisions:
 - [`0058-automate-the-locked-python-reference-quality-gate.md`](0058-automate-the-locked-python-reference-quality-gate.md)
 - [`0059-require-finite-capacity-guarded-capture-runs.md`](0059-require-finite-capacity-guarded-capture-runs.md)
 - [`0060-version-the-priority-capture-tee-and-run-ledger.md`](0060-version-the-priority-capture-tee-and-run-ledger.md)
+- [`0061-compose-acquisition-with-one-unresolved-capture-tee-record.md`](0061-compose-acquisition-with-one-unresolved-capture-tee-record.md)

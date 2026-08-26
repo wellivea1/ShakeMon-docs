@@ -353,8 +353,12 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → register the successor live-integration contract for in-flight capacity,
   temporary objects, reconnect/resume dispositions, metadata ownership, and
   downstream invalidation before changing the provider path
-→ implement and gate that integration only with synthetic/local mocks before
-  any provider contact or complete-exposure claim
+→ ADR-0061 selects a one-unresolved local-mock acquisition/tee composition so
+  resume, sequence, `Captured`, and metadata stay behind durable branch success
+→ implement and gate that composition without production configuration,
+  provider contact, or a complete-exposure claim
+→ register reservation-aware multi-in-flight capacity and active-temporary
+  ownership before production application wiring
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
