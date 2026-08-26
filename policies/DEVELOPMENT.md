@@ -9,6 +9,8 @@ accepted ADRs before changing code.
 - Rust 1.97.0, installed through `rust-toolchain.toml`;
 - nightly-2026-08-11 and cargo-fuzz 0.13.2 only for the separately locked
   sanitizer target;
+- CPython 3.14.7 from `research/eew-reference/.python-version` and uv 0.11.17
+  for the offline reference-quality gate; and
 - Go only to install the pinned GitHub Actions linter.
 
 Install the reviewed quality tools:
@@ -37,7 +39,18 @@ cargo xtask test
 cargo xtask docs
 cargo xtask deny
 cargo xtask check
+cargo xtask python
 cargo xtask ci
+```
+
+On a fresh machine, explicitly populate the exact Python package cache while
+network access is available before running the otherwise network-free local
+gate:
+
+```text
+cd research/eew-reference
+uv sync --locked --all-extras
+cd ../..
 ```
 
 Generate a new immutable, machine-readable dependency/provenance observation
@@ -48,8 +61,10 @@ cargo xtask provenance --output internal/evidence/reports/<new-file>.json
 ```
 
 The command merges the reviewed records under
-[`../provenance/`](../provenance/README.md) with the exact `Cargo.lock` graph. It
-does not choose a project license or replace legal review.
+[`../provenance/`](../provenance/README.md) with the exact `Cargo.lock` and
+`research/eew-reference/uv.lock` graphs. Python lock records bind exact sdists
+but retain unknown license/redistribution status until separate review. The
+command does not choose a project license or replace legal review.
 
 Generate a new immutable synthetic workload estimate only from a reviewed
 registration:
@@ -84,10 +99,22 @@ RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps
 cargo deny check
 cargo deny --manifest-path fuzz/Cargo.toml check
 cargo xtask fuzz smoke
+UV_PYTHON_DOWNLOADS=never uv sync --offline --locked --all-extras
+uv run --offline --locked --all-extras ruff format --check .
+uv run --offline --locked --all-extras ruff check .
+uv run --offline --locked --all-extras mypy --strict src/eew_reference tests
+uv run --offline --locked --all-extras pytest -m "not requires_fdsn_stationxml_xsd"
 typos --format brief
 actionlint .github/workflows/ci.yml
 taplo format --check --diff
 ```
+
+Those Python commands run from `research/eew-reference`; the task runner sets
+`UV_PYTHON_DOWNLOADS=never`. The self-contained selection is exactly 251 tests
+with zero skips. For the separate exact-XSD boundary, set
+`EEW_FDSN_STATIONXML_1_2_XSD` to the caller-supplied exact FDSN StationXML 1.2
+XSD and run `uv run --offline --locked --all-extras pytest`; all 252 tests must
+pass with zero skips.
 
 Internal Markdown is maintained by review. There is no generated plan,
 documentation-link validator, Python documentation environment, or Markdown-only

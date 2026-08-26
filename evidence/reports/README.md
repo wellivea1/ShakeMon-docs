@@ -548,3 +548,23 @@ Current Python quality-gate registration evidence:
   checksum before the public workflow uses them. The schema-1 inventory validates
   532 records; it intentionally does not yet claim uv-lock package coverage or
   SC-QG-03 completion.
+
+Current Python quality-gate execution evidence:
+
+- [`2026-08-26-python-quality-gate.md`](2026-08-26-python-quality-gate.md) and
+  [`2026-08-26-python-quality-gate.json`](2026-08-26-python-quality-gate.json),
+  the ADR-0058 implementation merged through public PR #114. The exact local
+  aggregate passes 1,470 Rust tests, 28,107 deterministic fuzz-smoke
+  executions, Ruff, strict mypy, and 251 self-contained Python tests with zero
+  skips and one explicit external-XSD deselection. A separate caller-supplied
+  exact-XSD run passes all 252 Python tests with zero skips. Hosted run
+  `32959834289` created 13 jobs but executed zero steps under the account
+  billing/spending-limit refusal, so no hosted result is claimed; and
+- [`2026-08-26-python-quality-gate-provenance.json`](2026-08-26-python-quality-gate-provenance.json),
+  the immutable schema-2 inventory for the merged tree. It validates 567
+  records: 504 locked Cargo packages, 35 locked Python packages, 22 curated
+  records, and six internal references. Each Python record binds an exact PyPI
+  sdist URL, size, and SHA-256 while license and redistribution status remain
+  explicitly unknown pending separate review. SC-QG-03 is `implemented` at
+  evidence class 6; no scientific, latency, warning, or operational claim
+  follows.

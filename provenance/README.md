@@ -49,6 +49,13 @@ The output is an observation of the current lockfile and local package cache. A
 package `retrieved_at` value is the observation time, not a fabricated original
 download time. Absolute cache paths are never emitted.
 
+The current merged-tree observation is
+[`../evidence/reports/2026-08-26-python-quality-gate-provenance.json`](../evidence/reports/2026-08-26-python-quality-gate-provenance.json),
+schema `eew.provenance-inventory/2`. It validates 567 records: 504 locked Cargo
+packages, 35 locked Python packages, 22 curated records, and six internal
+references. Its SHA-256 is
+`d8bff0650f66990defc3b352c8899a66878e1cdd0f17844cc22009db60aaf2dc`.
+
 ## Maintenance rule
 
 For every dependency, model, weight bundle, dataset, provider, coefficient

@@ -134,6 +134,10 @@ At the last review, the public tree already contains:
 - hash-pinned, caller-supplied offline StationXML 1.2 XSD evidence over bounded
   project-authored fixtures, with zero XSD-invalid semantic admissions and no
   redistributed schema or production XSD dependency;
+- a pinned CPython/uv offline reference-quality gate in `cargo xtask ci` and a
+  pinned Linux hosted job, with 251 self-contained zero-skip tests, a separate
+  252-test caller-supplied-XSD boundary, and schema-2 inventory records for all
+  35 locked PyPI packages;
 - inert live-state and local-notification presentation seams.
 
 Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
@@ -333,11 +337,14 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   host UTC/process-monotonic evidence and no cross-process delivery claim
 → authoritative boundary, strict prior readers, fault recovery, and client
   clock separation merge through PR #113; SC-RA-07 remains partial
-→ independent external review of protocol-3 clock/writer evidence, then resume
-  the next dependency-permitted completion-matrix audit
 → ADR-0058 registers pinned CPython/uv/actions, a zero-skip self-contained
   Python gate, separate caller-supplied-XSD execution, and uv-lock provenance
-→ implement, locally verify, publish, and merge that standing quality slice
+→ locked local/hosted quality integration and provenance schema 2 merge through
+  PR #114; SC-QG-03 is implemented, while hosted execution remains unobserved
+→ independent external review of protocol-3 clock/writer and locked Python
+  quality evidence
+→ bounded SC-CR-09 audit for the smallest software-only retention,
+  capacity-alarm, excluded-exposure, and scheduled-stop milestone
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
