@@ -326,7 +326,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   because the official release contains no redistribution license
 → network-free caller-supplied XSD oracle and project-authored cross-language
   fixtures merge through PR #112 with zero XSD-invalid semantic admissions
-→ audit and register one authoritative backend publication boundary while
+→ ADR-0057 registers protocol-3 state-message writer admission with coherent
+  host UTC/process-monotonic evidence and no cross-process delivery claim
+→ implement and verify that authoritative backend publication boundary while
   retaining cross-process delivery and device presentation as unavailable
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

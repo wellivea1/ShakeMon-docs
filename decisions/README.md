@@ -62,3 +62,4 @@ Accepted decisions:
 - [`0054-version-station-processing-timing-without-inventing-delivery.md`](0054-version-station-processing-timing-without-inventing-delivery.md)
 - [`0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md`](0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md)
 - [`0056-hash-pin-stationxml-xsd-as-an-offline-reference.md`](0056-hash-pin-stationxml-xsd-as-an-offline-reference.md)
+- [`0057-advance-the-local-protocol-with-a-backend-publication-boundary.md`](0057-advance-the-local-protocol-with-a-backend-publication-boundary.md)
