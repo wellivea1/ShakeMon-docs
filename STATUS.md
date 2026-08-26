@@ -1,4 +1,4 @@
-# Project status — 2026-08-25
+# Project status — 2026-08-26
 
 This file is the current execution cursor. Git history, ADRs, experiment records,
 and reports preserve milestone history.
@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        94f946331bea00352e331a7d0f5b0f0b68813921
-Exact public tree:  3b55dc6e7fc41bfa1f06867b076cb766e7fdde10
+Public main:        646e2c853892c35a3ff9463b42a955011621134f
+Exact public tree:  b05f7470267b617409d9a990e528c5740ceb241c
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
 ```
 
@@ -25,7 +25,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,426 Rust tests, zero failed
+1,437 Rust tests, zero failed
 241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -35,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32922335453
+environment evidence remain unobserved because GitHub Actions run 32929737732
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -59,6 +59,8 @@ The integrated public tree contains:
 
 - bounded SeedLink 3/4, miniSEED 2/3, and exact StationXML admission;
 - immutable capture, hashes, read-back verification, and deterministic replay;
+- content-addressed StationXML bytes and first-admission manifests plus strict
+  create-only, hash-chained live-registry transition storage;
 - exact metadata-epoch joins, typed units and response lineage;
 - sample-coverage component windows and shared immutable record ownership;
 - station-local incomplete-coverage barriers;
@@ -452,19 +454,37 @@ strictly increasing versions. Equality at the stale cutoff refuses a new pin
 while already pinned work keeps its exact snapshot. The verified-capture test
 drives the registry pin through the single-snapshot normalizer with no fallback.
 
-The exact tree passes the uninterrupted local aggregate gate: 1,426 Rust tests,
-241 locked Python tests, and 28,107 deterministic offline fuzz-smoke cases.
-GitHub Actions run 32925918386 created 12 zero-step jobs with the same account
-billing/spending-limit refusal, so no hosted code executed. This remains class-5
-and class-6 engineering evidence. Provider retrieval, durable immutable snapshot
-and transition storage, restart recovery, live `eewd` normalization, XSD
-conformance, and operational metadata evidence remain absent.
+ADR-0055's second deterministic slice is implemented by exact public commit
+`4893f3a98031f40926f34575564d902d1f249786`, merged through PR #109 at
+`646e2c853892c35a3ff9463b42a955011621134f`, exact tree
+`b05f7470267b617409d9a990e528c5740ceb241c`. The network-free filesystem
+boundary stores exact StationXML bytes under their raw SHA-256, writes one
+strict first-admission provenance manifest without rewriting it on later
+confirmation, and appends canonical per-registry-session transition records
+under deterministic ordinal names. Every write is create-only and read back;
+successful transitions require a verified stored snapshot. Strict readers
+re-admit original bytes and reject noncanonical or unknown JSON, tampering,
+unsafe names, temporary or orphan entries, count overruns, missing predecessors,
+record-hash discontinuity, active-version/content discontinuity, and immutable
+conflicts. Whole-store verification retains only streaming per-session state
+rather than every decoded transition. Restart still begins metadata-unavailable
+until a fresh candidate is admitted.
 
-The next bounded action is a network-free SC-AD-02/SC-RA-08 persistence slice:
-store exact StationXML bytes content-addressably with create-only/read-back
-verification and append strict activation/confirmation/failure/rollback records
-before adding a provider retriever or daemon wiring. Restart must remain
-metadata-unavailable until a fresh confirmation.
+The exact tree passes the uninterrupted local aggregate gate: 1,437 Rust tests,
+241 locked Python tests, and 28,107 deterministic offline fuzz-smoke cases.
+GitHub Actions run 32929737732 created 12 jobs; all completed with zero steps and
+the account payment/spending-limit refusal, so no hosted repository code
+executed. The SC-RA-08/SC-AD-02 engineering verdict is `pass` at evidence
+classes 5 and 6 without changing either `partial` row state. No provider was
+contacted and no provider data, detector, threshold, coefficient, scientific
+result, latency claim, completion count, or warning capability changed.
+
+The next bounded action is a network-free SC-AD-02 retrieval-composition slice:
+bind the existing bounded direct-HTTPS response boundary to exact StationXML
+request identity, media/status policy, retrieval-attempt evidence, strict
+admission, storage ordering, and typed failure transitions using injected local
+transport fixtures. It must select no polling default, contact no provider, and
+perform no `eewd` activation until that adapter is independently reviewable.
 
 ## 4. Software-completion critical path
 
@@ -473,18 +493,20 @@ S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
 S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
     publication/delivery states without a latency-performance claim
-S3. FIRST SLICE COMPLETE — persist ADR-0055 exact snapshots and transition
-    records before provider retrieval or live daemon integration
-S4. After a future C1 pass, select and calibrate one transparent detector/picker baseline
-S5. Build bounded multi-hypothesis association
-S6. Produce point-source origin/location, explicit depth/magnitude state,
+S3. PERSISTENCE SLICE COMPLETE — exact snapshots and transition records are
+    create-only, read back, bounded, and strictly verified
+S4. Compose bounded StationXML retrieval attempts and refresh transitions, then
+    wire pin-before-normalization into the live daemon without blocking capture
+S5. After a future C1 pass, select and calibrate one transparent detector/picker baseline
+S6. Build bounded multi-hypothesis association
+S7. Produce point-source origin/location, explicit depth/magnitude state,
     uncertainty, and P/S arrival fields
-S7. Publish the revisioned event/source slice through backend and console
-S8. Add station ground motion, source prediction, direct nowcast,
+S8. Publish the revisioned event/source slice through backend and console
+S9. Add station ground motion, source prediction, direct nowcast,
     observation update, intensity, and monitored-site impact
-S9. Add separate event and local experimental decision lifecycles
-S10. Measure one live provider profile and run live shadow
-S11. Complete reliability, signing, packaging, cross-platform, and release work
+S10. Add separate event and local experimental decision lifecycles
+S11. Measure one live provider profile and run live shadow
+S12. Complete reliability, signing, packaging, cross-platform, and release work
 ```
 
 The first major product milestone after C1 is:

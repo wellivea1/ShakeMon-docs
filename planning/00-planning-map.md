@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-25._
+_Last reviewed: 2026-08-26._
 
 ## 1. Purpose
 
@@ -313,8 +313,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0055 registers one atomically active StationXML snapshot, record pinning,
   confirmation, staleness, and explicit forward-only rollback
 → deterministic SC-RA-08 registry/pin/single-snapshot normalization slice merges through PR #108
-→ persist exact snapshots and transition records with create-only verified storage
-  before provider retrieval or live daemon integration
+→ exact snapshot/manifest and hash-chained transition persistence merges through PR #109
+→ compose bounded StationXML response/admission/storage/transition handling with
+  local transport fixtures before provider retrieval or live daemon integration
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
