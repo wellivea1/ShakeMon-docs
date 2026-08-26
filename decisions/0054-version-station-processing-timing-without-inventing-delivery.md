@@ -228,3 +228,26 @@ claim.
 
 No provider data, external implementation code, model, scientific coefficient,
 or protected outcome is used by this decision.
+
+## Implementation evidence
+
+- Public implementation commit:
+  `d709c264d928fcdc5d1498ca705c78512c19f12d`
+- Public merge commit / PR: PR #107,
+  `5a4b5e87a11093859c5006d605511e3fd2e79fbf`
+- Exact public tree: `e05106d2c181716bcdc81560c79b46d4bc3880a6`
+- Complete local aggregate gate: pass; 1,416 Rust tests, 241 locked Python
+  tests, and 28,107 deterministic offline fuzz-smoke cases, plus formatting,
+  all-target checks, strict Clippy, doctests, rustdoc, dependency policy,
+  EarthScope libmseed differential verification, bundled-context verification,
+  typos, actionlint, and Taplo.
+- Hosted run 32922335453: infrastructure unavailable. All 12 jobs contain zero
+  steps and the account billing/spending-limit annotation; no hosted repository
+  code executed.
+- Engineering verdict: `pass` at evidence classes 5 and 6. SC-RA-07 remains
+  `partial` because instrumented backend publication, monitored cross-process
+  clocks, external delivery, and device render/audio boundaries remain absent.
+
+The implementation preserves the decision's claim boundary: no detector,
+threshold, corpus, coefficient, scientific verdict, performance claim, or
+warning capability changed.
