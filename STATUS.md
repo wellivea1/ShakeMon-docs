@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        7d8eb48bad28e07d78ce0e8579a846bd6a3e76f3
-Exact public tree:  51dc419a1995cfaf376dc8f59a808d1c2c1c0b6d
+Public main:        e860e9eaaf28c3cb4beae242614fb2a5fe13e6e2
+Exact public tree:  f3c88c7fe5a5683908db6235a2167ecc6ad5c817
 Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
 ```
 
@@ -26,7 +26,7 @@ Windows maintainer environment:
 ```text
 cargo xtask ci: pass
 1,402 Rust tests, zero failed
-232 locked Python tests, zero failed
+241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -35,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32910074313
+environment evidence remain unobserved because GitHub Actions run 32915211275
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -327,8 +327,28 @@ six bins differ, beginning at `7.142857142857143` versus
 directly to ObsPy's frequency-specific API and the independent target, with no
 tolerance, interpolation, or relabeling. Additive correction 2 is SHA-256
 `2adc3deb7770f9cd0e820527933d292474acfb138fd582eb8935f08400e5c09e`,
-6,079 bytes. No exact-frequency implementation or further private reaccess has
-occurred.
+6,079 bytes.
+
+Public PR #106 implements the exact-frequency contract at merged main
+`e860e9eaaf28c3cb4beae242614fb2a5fe13e6e2`, tree
+`f3c88c7fe5a5683908db6235a2167ecc6ad5c817`. Immutable v1 and v2 remain
+byte-identical; v3 is 41,567 bytes with SHA-256
+`13c24835e8e86c710c91a1ef4f65c2eac59297970cde57baaa4ec0a4aadcffce`
+and deterministic summary SHA-256
+`6229643d8451584224b312d1bba8ac89ee03446fc743b1e65d5411c8a720fbd8`.
+The exact tree passes 1,402 Rust and 241 locked Python tests plus the complete
+aggregate gate. Hosted run `32915211275` created twelve jobs with zero executed
+steps and adds no evidence.
+
+Additive execution binding 3 is
+`evidence/experiments/EXP-0011-bounded-target-reference-execution-binding-3.json`,
+SHA-256
+`bf3f26b17b9b19962f5c8e9920ca4ce6516816d88feab7e626443e481e7ce5ea`,
+24,205 bytes. It binds the original registration, both corrections, both
+invalid attempts and nonreuse rules, the exact public commit/tree, all source
+and lock hashes, the three public fixtures, commands, resource caps, and claim
+limits. It must merge before another wholly fresh private attempt; no private
+reaccess has occurred after correction 2.
 
 ### 3.5 Exact next scientific action
 
@@ -342,8 +362,8 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain ADR-0052 and correction 1
 → retain merged public PR #105 and its complete local gate
 → retain merged additive binding 2 and the second pre-metric grid refusal
-→ retain ADR-0053 and correction 2 before implementation or private reaccess
-→ implement/gate/merge the exact-frequency correction on public fixtures only
+→ retain ADR-0053 and correction 2
+→ retain merged public PR #106 and its complete local gate
 → merge additive binding 3 before another wholly fresh attempt
 → report EXP-0011 and C1 honestly without same-lineage outcome selection
 ```
@@ -362,7 +382,7 @@ Do not:
 ## 4. Software-completion critical path
 
 ```text
-S1. Implement, merge, rebind, and freshly evaluate the ADR-0053 exact-frequency
+S1. Merge binding 3 and freshly evaluate the ADR-0053 exact-frequency
     correction; keep C1 and detector tuning closed until a valid pass
 S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
 S3. Build bounded multi-hypothesis association

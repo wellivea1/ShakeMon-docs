@@ -222,8 +222,8 @@ floating rounding for 344 of 1,197 distinct even fast lengths. ADR-0053 and
 correction 2 therefore require one exact NumPy RFFT array supplied directly to
 ObsPy's frequency-specific API and the independent target, with no tolerance,
 interpolation, or relabeling. Both exports are sealed and nonreusable. The new
-correction must pass and merge publicly, then receive additive binding 3 before
-any further private reaccess.
+correction passes and merges publicly through PR #106. Additive binding 3 must
+merge before any further private reaccess.
 
 ## 7. Differential test matrix
 
