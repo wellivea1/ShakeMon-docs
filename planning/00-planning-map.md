@@ -308,7 +308,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → every natural channel/axis/station slice still fails frozen NRMSE/Pearson
 → EXP-0011 and C1 close at fail; no same-lineage retry or artifact reuse
 → ADR-0054 versions disjoint station-product timing without inventing delivery
-→ implement schema-3 candidate/pick timing and explicit local transit unavailability
+→ public schema-3 timing and explicit local transit unavailability merge through PR #107
+→ SC-RA-07 engineering invariant passes locally; row remains partial for live boundaries
+→ audit/register SC-RA-08 live StationXML selection, refresh, staleness, and rollback
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

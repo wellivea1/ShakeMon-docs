@@ -15,9 +15,9 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        e860e9eaaf28c3cb4beae242614fb2a5fe13e6e2
-Exact public tree:  f3c88c7fe5a5683908db6235a2167ecc6ad5c817
-Current iteration:  Iteration 3 — DSP Gate-A / C1 closure
+Public main:        5a4b5e87a11093859c5006d605511e3fd2e79fbf
+Exact public tree:  e05106d2c181716bcdc81560c79b46d4bc3880a6
+Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -25,7 +25,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,402 Rust tests, zero failed
+1,416 Rust tests, zero failed
 241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -35,7 +35,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32915211275
+environment evidence remain unobserved because GitHub Actions run 32922335453
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -90,7 +90,11 @@ The integrated public tree contains:
 - `eew-station` adapter from detector-input frames to neutral detection/pick
   product contracts;
 - backend publication and replay scheduling of station detections and picks;
-- Products and Stations rendering plus exact schema-2 waveform markers;
+- strict schema-1/2 readers plus schema-3 disjoint observation,
+  preprocessing, handoff, adapter-compute, and total station-product timing;
+- Products and Stations rendering plus exact current-schema waveform markers;
+- client-local validation UTC with backend publication and one-way delivery
+  explicitly unavailable rather than inferred from replay time;
 - no inferred channel, station, event, source, magnitude, or warning;
 - external reviewed references remain distinct from system station products.
 
@@ -397,36 +401,61 @@ Do not:
 - retry EXP-0011, revise its thresholds or target, reuse any of its three
   production artifacts, or reinterpret its completed result.
 
-### 3.6 Next dependency-permitted engineering boundary
+### 3.6 SC-RA-07 typed station-product timing
 
-ADR-0054 accepts the next bounded SC-RA-07 slice. Detection-candidate and
-phase-pick schema 3 will carry one disjoint station-processing timeline derived
-from the existing validated detector-input boundaries and the injected station
-clock. Versions 1 and 2 remain readable. The current local protocol remains
-version 2: its replay `generated_utc` is not relabeled as publication time, and
-the client records backend publication and one-way delivery as explicitly
-unavailable until the required boundary and monitored clock relation exist.
-This is class-5/6 engineering work only and cannot reopen C1 or authorize real-
-data detector tuning.
+ADR-0054 is implemented by public commit
+`d709c264d928fcdc5d1498ca705c78512c19f12d`, merged through PR #107 at
+`5a4b5e87a11093859c5006d605511e3fd2e79fbf`, exact tree
+`e05106d2c181716bcdc81560c79b46d4bc3880a6`. Detection-candidate and phase-pick
+schema 3 now require one contiguous process-monotonic timeline derived from the
+validated detector-input boundaries and injected station clock. It separates
+observation accumulation, preprocessing compute, adapter handoff, adapter
+compute through completed refinement, and arrival-to-product total; separate
+UTC creation boundaries are never used for duration arithmetic. Strict
+versions 1 and 2 remain readable and cannot carry the schema-3 timing field.
+
+The local protocol remains version 2. A versioned client-local sidecar retains
+message identity, replay `generated_utc`, and client validation UTC while
+recording backend publication and one-way delivery as explicitly unavailable.
+It refuses a measured duration without an observed publication boundary,
+disciplined endpoint clocks, uncertainty bounds, and exact UTC agreement. The
+console shows the typed disjoint intervals or clearly labelled legacy fields;
+it displays no invented latency.
+
+The final exact tree passes the complete local gate: 1,416 Rust tests, 241
+locked Python tests, and 28,107 deterministic offline fuzz-smoke cases. GitHub
+Actions run 32922335453 created 12 jobs, each with zero steps and the account
+billing/spending-limit annotation; no hosted repository code executed. The
+engineering verdict is `pass` at evidence classes 5 and 6. SC-RA-07 remains
+`partial` because instrumented backend publication, a monitored cross-process
+clock relation, external delivery, and device render/audio boundaries do not
+exist. No detector, threshold, corpus, coefficient, scientific verdict,
+latency-performance claim, or warning capability changed.
+
+The next bounded action is an SC-RA-08 live-metadata selection/refresh audit:
+trace the current StationXML snapshot/epoch ownership path, register refresh,
+staleness, rollback, and no-silent-epoch-substitution behavior before changing
+acquisition code.
 
 ## 4. Software-completion critical path
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
-S2. Add versioned typed observation-wait, adapter-compute, backend-publication,
-    and delivery timing boundaries to the existing synthetic detection/pick path
-    for SC-RA-07, without tuning or a latency-performance claim
-S3. After a future C1 pass, select and calibrate one transparent detector/picker baseline
-S4. Build bounded multi-hypothesis association
-S5. Produce point-source origin/location, explicit depth/magnitude state,
+S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
+    publication/delivery states without a latency-performance claim
+S3. Audit and register SC-RA-08 live StationXML selection/refresh, staleness,
+    rollback, and epoch-substitution behavior before implementation
+S4. After a future C1 pass, select and calibrate one transparent detector/picker baseline
+S5. Build bounded multi-hypothesis association
+S6. Produce point-source origin/location, explicit depth/magnitude state,
     uncertainty, and P/S arrival fields
-S6. Publish the revisioned event/source slice through backend and console
-S7. Add station ground motion, source prediction, direct nowcast,
+S7. Publish the revisioned event/source slice through backend and console
+S8. Add station ground motion, source prediction, direct nowcast,
     observation update, intensity, and monitored-site impact
-S8. Add separate event and local experimental decision lifecycles
-S9. Measure one live provider profile and run live shadow
-S10. Complete reliability, signing, packaging, cross-platform, and release work
+S9. Add separate event and local experimental decision lifecycles
+S10. Measure one live provider profile and run live shadow
+S11. Complete reliability, signing, packaging, cross-platform, and release work
 ```
 
 The first major product milestone after C1 is:
