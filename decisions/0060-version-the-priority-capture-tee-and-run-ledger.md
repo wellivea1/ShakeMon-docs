@@ -255,6 +255,44 @@ complete exposure under the full G01-G11 contract.
   retain the capture-run-ledger-v1 reader after any successor; never rewrite a
   raw object, admission, resolution, final object, or prior evidence.
 
+## Implementation record
+
+Implemented in two bounded public review units on 2026-08-26:
+
+- ledger and storage identity: exact commit
+  `62cf272118a8c3dad2bbfe1fd1d9c62c4453194b`, public PR #116, merge
+  `565094552a5c0c5137461d5718391ac8ea398704`, tree
+  `7947369bf7266957ba8563244c939d361b2e143a`; and
+- tee, fault tests, fuzz target, corpus, and public boundary documentation:
+  exact commits `3e65aa891965d6eb26eb3033bf130fb9af0b02c6` and
+  `bf342b935dc866f18ae6c41d887476fca1350169`, public PR #117, merge
+  `dbcfb385eed8592057e5db70632962a77cf80498`, final tree
+  `74a01b186899f0975ced41293ce710b003bf371a`.
+
+Implementation review made four fail-closed clarifications without widening the
+decision:
+
+1. version 1 accepts only synthetic fault-injection or component-only evidence
+   and rejects stronger labels;
+2. both storage backends must expose stable unequal opaque root identities, so
+   separate handles to one filesystem root cannot evade the separation rule;
+3. `unresolved_count` is the count of records with at least one
+   `shutdown_incomplete` branch in a recovered chain, not a value erased merely
+   because recovery appended a terminal resolution; and
+4. a canceled or timed-out admission closes later intake while the pending
+   blocking task remains owned, and dropping the component aborts async workers.
+   Already-started blocking filesystem work remains explicitly non-cancellable.
+
+The exact final tree passed the complete local aggregate: 1,506 Rust tests,
+251 selected offline Python tests, and 29,955 deterministic fuzz-smoke cases,
+plus all strict repository gates. GitHub Actions runs `32975400886` and
+`32975556574` assigned no runners and executed zero steps under the account
+billing refusal. The canonical evidence is
+[`../evidence/reports/2026-08-26-priority-capture-tee.md`](../evidence/reports/2026-08-26-priority-capture-tee.md)
+and its machine-readable peer. The component slice passes at evidence classes
+5 and 6; live G08/G09/G10 and SC-CR-09 remain unsatisfied/partial exactly as
+limited above.
+
 ## Provenance
 
 - [`../planning/01-direction-and-architecture.md`](../planning/01-direction-and-architecture.md)
