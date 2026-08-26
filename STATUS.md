@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        6d7b6404478cc95a0e41aee73d89431ba90282c6
 Exact public tree:  df605c3bc1386fe70c2b2f550e0779d239eaee5c
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-QG-03 complete; external-review handoff before SC-CR-09 audit
+Current bounded milestone: SC-CR-09 finite capacity-guarded capture-run contract accepted; implementation next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -659,13 +659,16 @@ The immutable provenance inventory SHA-256 is
 SC-QG-03 passes at evidence class 6 and moves from `partial` to `implemented`;
 completion counts are now 21/25/50.
 
-The protocol-3 clock/writer and locked Python quality packages are ready for
-independent external review. After that review, the next dependency-permitted
-action is a bounded SC-CR-09 gap audit for the smallest software-only retention,
-capacity-alarm, excluded-exposure, and scheduled-stop milestone. Do not begin a
-live capture campaign without separately current authorization and
-registration. Detector selection, association, and downstream science remain
-closed until a genuinely new stream class passes the frozen C1 prerequisite.
+The protocol-3 clock/writer and locked Python quality packages remain ready for
+independent external review. ADR-0059 closes the SC-CR-09 design audit and
+registers the next software-only implementation slice: strict finite capture
+run bounds, a real quota-aware capacity probe, warning/stop health, scheduled
+intake stop, and excluded-frame accounting. It does not change the row's
+`partial` verdict or authorize a live capture campaign; provider rights,
+retention tiers/deletion, the priority tee/loss ledger, reference host and clock,
+recovery drills, incident ownership, and independent review remain no-go.
+Detector selection, association, and downstream science remain closed until a
+genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
