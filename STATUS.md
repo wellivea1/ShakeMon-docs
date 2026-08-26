@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        dbcfb385eed8592057e5db70632962a77cf80498
 Exact public tree:  74a01b186899f0975ced41293ce710b003bf371a
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0060 component tee/run-ledger merged and evidenced; successor live-integration decision next
+Current bounded milestone: ADR-0061 single-unresolved local-mock acquisition/tee composition accepted; implementation next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -719,16 +719,18 @@ hosted evidence. SC-RA-05, SC-RA-06, and SC-RS-09 remain implemented;
 SC-CR-09 and SC-RS-03 remain partial; completion counts stay 21/25/50.
 
 The protocol-3 clock/writer, locked Python quality, finite capture-run, and
-component tee/ledger packages are ready for independent external review. The
-next dependency-ordered action is a successor live-integration decision for
-in-flight capacity and temporary objects, reconnect/resume dispositions,
-metadata ownership, and downstream invalidation before the provider path may
-change. Its first implementation remains synthetic/local-mock only. Provider
-rights, retention tiers/deletion, reference-host capacity, abrupt-process-exit
-and long-run clock/continuity drills, format 2, incident ownership, and
-independent review remain no-go. Detector selection, association, and
-downstream science remain closed until a genuinely new stream class passes the
-frozen C1 prerequisite.
+component tee/ledger packages are ready for independent external review.
+ADR-0061 selects the next dependency-ordered slice: refactor the internal
+acquisition submission seam and compose it with the tee under local mocks while
+requiring exactly one unresolved record. Resume, sequence commitment,
+`Captured`, and metadata ownership remain behind verified+persisted durable
+resolution. Production configuration and application wiring remain unchanged;
+reservation-aware multi-in-flight capacity and active temporary-object
+ownership require the following decision/package. Provider rights, retention
+tiers/deletion, reference-host capacity, abrupt-process-exit and long-run
+clock/continuity drills, format 2, incident ownership, and independent review
+remain no-go. Detector selection, association, and downstream science remain
+closed until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
