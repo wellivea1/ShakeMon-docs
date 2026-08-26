@@ -112,7 +112,7 @@ are not permission to begin them before Iteration 0 exits.
 | SC-RA-04 | Modular monolith until measurement justifies separation | implemented | ADR-0005 fixes one single-host process, two async workers, one serial capture consumer, and at most one capture blocking job; no broker or service topology. |
 | SC-RA-05 | All internal queues bounded | implemented | Tokio channel capacity is validated, queue slots times maximum payload cannot exceed 256 MiB, and full queues reject explicitly. Exact commit `beb5ae110219ce4be267309183dfcff1e68db1b1` separately bounds component-assembler pending records, pending windows, per-record window fan-out, groups, streams, recent IDs, and per-window slices. Every future queue or retained-state collection must repeat this evidence. |
 | SC-RA-06 | Explicit backpressure, overflow, shutdown, and failure behavior | implemented | Tests cover full/closed channels and draining accepted work; exact commit `beb5ae110219ce4be267309183dfcff1e68db1b1` adds typed component record-fan-out and pending-window overload, preflights every target window before mutation, and retains unique pending-record accounting until the last window reference releases. Future priority forwarding and persistence tee remain unimplemented. |
-| SC-RA-07 | Clock domains cannot be conflated | partial | UTC and monotonic types are distinct with compile-fail evidence. Exact commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` distinguishes the selected window UTC basis, each slice's observed UTC grid/phase/residual/precision, and monotonic assembly observation/deadline; finalization compares semantic window ordinals rather than phase-shifted instants. Exact public commit `d709c264d928fcdc5d1498ca705c78512c19f12d`, merged through PR #107 at `5a4b5e87a11093859c5006d605511e3fd2e79fbf`, tree `e05106d2c181716bcdc81560c79b46d4bc3880a6`, adds strict schema-3 station-product timing with contiguous process-monotonic observation accumulation, preprocessing compute, adapter handoff, adapter compute through completed refinement, and arrival-to-product total plus separately typed UTC boundaries. Legacy scalars must agree exactly, schema-1/2 readers remain available and cannot smuggle current timing, and a behind-frame adapter clock fails before station state advances. A versioned client-local transit record preserves replay generation and client validation UTC while making backend publication and one-way delivery explicitly unavailable; it refuses a measured duration without observed publication, disciplined endpoint clocks, uncertainty bounds, and exact UTC agreement. The complete local 1,416-test/241-Python/28,107-fuzz gate passes. Instrumented backend publication, monitored cross-process clocks, external delivery, and device render/audio boundaries remain unimplemented, so no live latency claim exists. |
+| SC-RA-07 | Clock domains cannot be conflated | partial | UTC and monotonic types are distinct with compile-fail evidence. Exact commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` distinguishes the selected window UTC basis, each slice's observed UTC grid/phase/residual/precision, and monotonic assembly observation/deadline; finalization compares semantic window ordinals rather than phase-shifted instants. Exact public commit `d709c264d928fcdc5d1498ca705c78512c19f12d`, merged through PR #107 at `5a4b5e87a11093859c5006d605511e3fd2e79fbf`, tree `e05106d2c181716bcdc81560c79b46d4bc3880a6`, adds strict schema-3 station-product timing with contiguous process-monotonic observation accumulation, preprocessing compute, adapter handoff, adapter compute through completed refinement, and arrival-to-product total plus separately typed UTC boundaries. Legacy scalars must agree exactly, schema-1/2 readers remain available and cannot smuggle current timing, and a behind-frame adapter clock fails before station state advances. A versioned client-local transit record preserves replay generation and client validation UTC and refuses a measured duration without observed publication, disciplined endpoint clocks, uncertainty bounds, and exact UTC agreement. Exact public commit `6030720f5af8ce14743282c5399a8ecb2470d65a`, merged through PR #113 at `d27e065b760911cadd4cee7e3783741c2714d117`, tree `aa3bd1ef95812357c614387d32f6d933c0d48fc6`, advances the local protocol to version 3 and requires a typed state-message writer-admission record on snapshots and deltas while retaining strict protocol-1/2 readers. Draft preflight precedes the clock read; clock failure or monotonic backstep writes no state frame; writer timeout remains distinct from delivery; and committed state reconnects through a publication-stamped snapshot. The console retains replay generation, host-unqualified backend publication, and client validation as separate boundaries and reports one-way delivery as unavailable. The complete exact-tree 1,468-test/252-Python/28,107-fuzz gate passes. Backend/client clock discipline, monitored cross-process delivery, external signed publication, and device render/audio boundaries remain unimplemented, so no live latency claim exists. |
 | SC-RA-08 | Typed source identity, units, calibration, orientation, provenance, provider | partial | Exact commit `c13ac35a298db305156ef63579d607c003417255` cross-checks capture, SeedLink, decoded miniSEED, canonical FDSN source, exact complete-record epoch, rate, StationXML snapshot, response, unit, calibration, and retrieval provenance while preserving digital samples and typing supported scalar-sensitivity physical series. Exact commit `ad8423fa10e1279b6404bbc6048dbb3b5cf077d9` adds provider/endpoint-bound instrument-group identity, preserves every component's exact epoch/provenance, and validates StationXML orientation geometry. Exact commit `ec1c6b7a8ab5ce60d62c460a0fe8b5c8dfd9787b` retains the bounded project-owned response-stage model with parser, snapshot, decoded-response, full-model, and stage hashes plus units, sensitivity, gains, transfer parameters, and decimation. Exact commit `5faf60669584d40b37f36527d18ce6fd6ebf9f5c` makes one exact analog two-origin-zero/two-stable-pole subset causally correctable with sensitivity/epoch/response/coefficient/value lineage and explicit unavailable reasons. Exact commit `02058bac2c52173b7f1946801bd906fe0613b33c` retains the corrected-input hash, FIR hash, exact input/target rates and ratio, UTC grid, group delay, validity, unit/response/epoch basis, and resampled-value hash for supported integer downsampling. Exact commit `bbcd6783a4b8378bf5324fde9d084a2e227cecc9` retains each sorted input source and channel label, exact StationXML azimuth/dip and metadata epoch, direction row, response/correction/resampling basis, unit, rate, grid, group delay, intersected validity, determinant, condition number, uncertainty availability, geometry/input/output hashes, and separately typed canonical-axis values. Exact commit `3a4397f971b20e14efd96875cf9d9c30b68f2f1a` retains each component slice's observed grid/phase/precision/residual and every internal sample, metadata snapshot/epoch, response, rate, session, and encoding boundary; no rejected processing-basis transition can silently materialize under the representative record. Exact commit `177f2cf98d1c6bb7306ea1a70376ff3161dee4a8` joins a named waveform source/rate/UTC instant to exactly one half-open StationXML epoch and retains acquisition, snapshot, epoch, decoded/retained response, decoded-stage, evaluated-coefficient, and cumulative-chain hashes. Exact commit `e2f062815b7392f7f45d637e310b3ee9ae28f025` retains registered full-response target/root/SOS/FIR identities, coefficient hashes, validation metrics, exact native unit, startup, declared correction, equalization delay, and signed residual timing for `0/4`, `2/4`, and `4/6` families. ADR-0055 registers one atomically active immutable live snapshot, per-record pinning, identical-content freshness confirmation, exact staleness, failure retention, and explicit forward-only rollback without authorizing provider access. Exact public commit `363c33632ad5f9e30d471ca42c29ca981f3ec0e9`, merged through PR #108 at `94f946331bea00352e331a7d0f5b0f0b68813921`, tree `3b55dc6e7fc41bfa1f06867b076cb766e7fdde10`, implements the bounded process-local registry, binds provenance UTC to retrieval monotonic time, rejects mismatched/out-of-order/stale/incomplete/capacity candidates atomically, retains fixed-size state/transition/pin evidence, and drives a verified capture through exactly one pinned snapshot with no fallback. Exact public commit `4893f3a98031f40926f34575564d902d1f249786`, merged through PR #109 at `646e2c853892c35a3ff9463b42a955011621134f`, tree `b05f7470267b617409d9a990e528c5740ceb241c`, adds create-only content-addressed StationXML bytes, strict first-admission manifests, read-back re-admission, deterministic hash-chained transition records, streaming active-version/content continuity verification, explicit count bounds, and rejection of tampering, incomplete stores, absent successful snapshots, gaps, and immutable conflicts. Exact public commit `18e1a47328f67fb67942c4d0b6b2061614e6df00`, merged through PR #110 at `c5a0905c945e3195409e404286172e549241d503`, tree `f8f971c41fa145083ae42e3671a8615e6508bb0f`, composes the accepted bounded HTTPS transport with exact request/profile identities, fresh deadlines, strict response/admission rules, durable schema-2 attempt/transition evidence, and visibility only after snapshot/transition read-back; injected local fixtures cover typed transport, HTTP, media, bounds, parser, registry, and storage failures plus mixed schema-2 retrieval/schema-1 rollback chains. Exact public commit `38b9bd4835941125f959ab02db638f8afd135b37`, merged through PR #111 at `688ce0ab1695440a36d71cf7299d4d24c8850842`, tree `5299df88c9b52b1dd5fa56fc8e4d49e2c100b3f6`, adds disabled-by-default `eewd` ownership of a separately bounded pin-before-normalization queue after durable capture, exact manifest and pin re-verification, typed staleness/overload/failure state, draining shutdown, forward-only rollback for future pins, restart-unavailable behavior, and refusal of network-labelled transport before execution. Eight injected fixture tests preserve every raw capture through metadata failure and overload; no provider was contacted. Exact public commit `b5acef794b0645a9eb2e9650c31230d735aa4360`, merged through PR #112 at `c06f1c84d4cec2dda29329e2ca57681342220ef6`, tree `584ab9c76ddb1000c7631312347ebcdd56656785`, adds the caller-supplied hash-pinned StationXML 1.2 XSD reference without redistributing schema bytes or adding a production dependency. Thirteen project-authored cases cross-check the Rust semantic boundary: 2 XSD-valid/admitted, 2 XSD-valid/project-rejected, 9 XSD-invalid/rejected, and zero XSD-invalid/admitted. The first cross-check exposed and corrected root `Source`/`Created` sequence and undeclared-child admission, advancing the parser identity to `stationxml-rs/0.2.4+eew-preflight/2`. The complete exact-tree 1,460-test/252-Python/28,107-fuzz gate passes. Provider authorization and live retrieval evidence, downstream scientific product integration, broader unregistered response support, and complete station health remain unimplemented. |
 | SC-RA-09 | Unsafe code confined to reviewed boundary | implemented | Workspace forbids unsafe code; no FFI crate exists. |
 | SC-RA-10 | No global mutable state or undocumented singleton | implemented | Ownership and explicit handles are used in current code. |
@@ -1602,10 +1602,11 @@ acquisition. It is:
    retrieval-composition, and disabled-by-default daemon-ownership slices are
    complete. The network-free StationXML 1.2 XSD conformance slice also passes
    with a caller-supplied hash-pinned reference and zero invalid semantic
-   admissions. ADR-0057 now registers the next bounded action: advance the
-   local protocol with one authoritative state-message writer-admission
-   timestamp while retaining cross-process delivery and device presentation as
-   explicitly unavailable.
+   admissions. ADR-0057's authoritative protocol-3 state-message writer-
+   admission slice is now implemented and locally verified while cross-process
+   delivery and device presentation remain explicitly unavailable. The next
+   bounded action is independent external review of that clock/protocol
+   evidence, followed by the next dependency-permitted matrix audit.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
@@ -1785,6 +1786,75 @@ jobs; every job has no steps, no runner, and the account billing/spending-limit
 annotation, so no hosted repository code executed. The engineering verdict is
 `pass` at evidence classes 5 and 6. No provider was contacted and no external
 data was captured. Provider authorization and live retrieval evidence,
-StationXML XSD conformance, downstream scientific product integration,
-operational metadata qualification, and every scientific, latency, warning,
-and completion claim remain absent.
+downstream scientific product integration, operational metadata qualification,
+and every scientific, latency, warning, and completion claim remain absent.
+
+### Current-lineage supplement — StationXML 1.2 XSD conformance
+
+ADR-0056's bounded SC-RA-08/SC-AD-02 slice is implemented by exact public
+commit `b5acef794b0645a9eb2e9650c31230d735aa4360`, merged through PR #112 at
+`c06f1c84d4cec2dda29329e2ca57681342220ef6`, tree
+`584ab9c76ddb1000c7631312347ebcdd56656785`, without changing either `partial`
+row state or the 20 implemented / 26 partial / 50 not-implemented counts. The
+caller supplies the exact 86,162-byte official StationXML 1.2 XSD, which is
+accepted only at SHA-256
+`5d5ce5e6fd26510f87a15bce194894bfaacd3e38a8d04ee26123e8a07da56096`.
+No XSD bytes are committed because an affirmative redistribution grant was not
+observed. Locked lxml/libxml2 is an offline research reference only and cannot
+enter or serve as a fallback for the Rust production runtime.
+
+Thirteen bounded project-authored cases cross-check the exact XSD verdict
+against production semantic admission: 2 are XSD-valid/admitted, 2 are XSD-
+valid/project-rejected, 9 are XSD-invalid/rejected, and zero are XSD-invalid/
+admitted. The initial cross-check exposed root `Source`/`Created` ordering and
+undeclared-root-child divergences; production preflight now rejects both, and
+the parser identity advances to `stationxml-rs/0.2.4+eew-preflight/2`. The
+network-free reader bounds and verifies schema, manifest, fixture, and output
+bytes and disables network, DTD, entity, recovery, and huge-tree behavior.
+
+The exact tree passes 1,460 Rust tests, 252 locked Python tests, 22 libmseed
+differential cases, and 28,107 deterministic offline fuzz-smoke cases, with
+zero skips. GitHub Actions run 32947248324 created 12 zero-step, runnerless jobs
+under the account billing/spending-limit refusal, so it adds no hosted evidence.
+The canonical evidence is
+`evidence/reports/2026-08-26-stationxml-xsd-conformance.{md,json}`. No provider
+was contacted and no provider payload, calibration, latency, scientific,
+warning, or operational claim follows.
+
+### Current-lineage supplement — authoritative backend publication boundary
+
+ADR-0057's bounded SC-RA-07 slice is implemented by exact public commit
+`6030720f5af8ce14743282c5399a8ecb2470d65a`, merged through PR #113 at
+`d27e065b760911cadd4cee7e3783741c2714d117`, tree
+`aa3bd1ef95812357c614387d32f6d933c0d48fc6`, without changing the `partial`
+row state or the 20 implemented / 26 partial / 50 not-implemented counts. Local
+protocol 3 requires `eew.local-client.backend-publication/1` on every current
+snapshot and delta at `local_state_message_writer_admission`. Strict protocol-
+1/2 schemas, readers, vectors, and reducers remain executable and refuse the
+new field. Runtime publication evidence never enters product envelopes, the
+product store, or the semantic journal.
+
+The IO-free backend creates an unstamped draft. Session preflight precedes one
+injected backend UTC/process-monotonic reading; a failed or backward clock
+writes no state-frame bytes. The session stamps, fully validates, and enters the
+bounded writer. A writer timeout can follow admission and is not delivery;
+already committed state remains recoverable through a fresh publication-
+stamped reconnect snapshot. Framed integration proves actual bundled detection
+and phase-pick products traverse the boundary.
+
+The current UTC clock is explicitly `host_unqualified`, with no measured
+offset, uncertainty, or synchronization source. The console retains replay
+generation, backend publication, and client validation as separate boundaries
+and reports one-way delivery as unavailable under an unmonitored clock
+relation. External signed publication, delivery, UI-frame presentation, audio,
+and protective action remain unavailable.
+
+The exact merged tree passes 1,468 Rust tests, 252 locked Python tests, 22
+libmseed differential cases, and 28,107 deterministic offline fuzz-smoke cases,
+with zero skips. GitHub Actions run 32955526490 created 12 jobs, all with zero
+steps, runner ID 0, and the account billing/spending-limit annotation; no hosted
+repository code executed. The canonical evidence is
+`evidence/reports/2026-08-26-backend-publication-boundary.{md,json}`. The
+engineering verdict is `pass` at evidence classes 5 and 6, but no measured
+latency, warning time, scientific result, public-candidate qualification, or
+operational claim follows.

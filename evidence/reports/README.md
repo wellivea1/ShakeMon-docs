@@ -522,3 +522,18 @@ Current StationXML XSD-conformance evidence:
   complete local gate; no schema bytes or provider payload are redistributed,
   and no provider, calibration, latency, scientific, warning, or operational
   claim follows.
+
+Current backend-publication-boundary evidence:
+
+- [`2026-08-26-backend-publication-boundary.md`](2026-08-26-backend-publication-boundary.md)
+  and
+  [`2026-08-26-backend-publication-boundary.json`](2026-08-26-backend-publication-boundary.json),
+  the ADR-0057 protocol-3 local state-message writer-admission contract and
+  fault evidence. Strict protocol-1/2 readers remain executable; protocol 3
+  requires typed host-unqualified backend publication on snapshots and deltas;
+  replay generation, client validation, cross-process delivery, external
+  publication, and device presentation remain separate. The exact public tree
+  passes the complete local gate, while the hosted run executed zero steps
+  because of the account billing/spending-limit refusal. SC-RA-07 passes this
+  bounded engineering invariant at evidence classes 5 and 6 but remains
+  `partial`; no latency, warning-time, scientific, or operational claim follows.

@@ -124,6 +124,9 @@ At the last review, the public tree already contains:
 - shared record ownership and incomplete-window station barriers;
 - bounded detection/pick records and station adapter;
 - backend publication of detections and picks from verified sessions;
+- strict local protocol-1/2 readers plus protocol-3 snapshot/delta writer-
+  admission evidence with backend UTC explicitly host-unqualified and
+  cross-process delivery unavailable;
 - historical-session schema 2 with an explicit required/optional stream-role,
   exact metadata snapshot/epoch, sample-grid, phase, and timing-basis registry;
 - verified schema-2 backend science through ADR-0041 coverage-watermark release,
@@ -328,8 +331,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   fixtures merge through PR #112 with zero XSD-invalid semantic admissions
 → ADR-0057 registers protocol-3 state-message writer admission with coherent
   host UTC/process-monotonic evidence and no cross-process delivery claim
-→ implement and verify that authoritative backend publication boundary while
-  retaining cross-process delivery and device presentation as unavailable
+→ authoritative boundary, strict prior readers, fault recovery, and client
+  clock separation merge through PR #113; SC-RA-07 remains partial
+→ independent external review of protocol-3 clock/writer evidence, then resume
+  the next dependency-permitted completion-matrix audit
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
