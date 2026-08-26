@@ -348,6 +348,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   partial
 → bounded priority raw-capture tee and durable ordered loss/exclusion ledger,
   with overload, shutdown, recovery, and replay evidence but no provider contact
+→ ADR-0060 component-first shared-record tee and separate run-ledger decision
+→ implement and gate the non-scientific verifier/persistence component before
+  any live-path schema or reconnect change
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

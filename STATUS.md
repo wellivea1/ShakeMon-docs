@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e
 Exact public tree:  9e4c750845706a19fbcc867a450aad2ecb5cf174
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-CR-09 finite capacity-guarded run merged; priority tee/loss ledger next
+Current bounded milestone: ADR-0060 priority capture tee/run-ledger decision accepted; component implementation next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -686,14 +686,19 @@ created 13 jobs with zero steps under the account billing/spending-limit
 refusal, so it supplies no hosted evidence.
 
 The protocol-3 clock/writer, locked Python quality, and finite capture-run
-packages are ready for independent external review. The next unblocked
-dependency-ordered SC-CR-09 slice is a bounded priority raw-capture tee with a
-durable ordered loss/exclusion ledger and deterministic overload, shutdown,
-recovery, and replay evidence. It must not contact a provider or claim complete
-exposure. Provider rights, retention tiers/deletion, reference-host capacity,
-long-run clock/continuity, format 2, incident ownership, and independent review
-remain no-go. Detector selection, association, and downstream science remain
-closed until a genuinely new stream class passes the frozen C1 prerequisite.
+packages are ready for independent external review. ADR-0060 registers the next
+unblocked dependency-ordered SC-CR-09 component slice: one stamped immutable
+record, a bounded non-scientific priority verifier, off-path format-1
+persistence, and a separate durable admission/resolution ledger with
+deterministic overload, shutdown, recovery, and capture-cross-check evidence.
+The first package deliberately leaves the live provider path unchanged until
+its in-flight capacity, temporary-object, reconnect, metadata, and product-
+invalidation rules are separately resolved. It must not contact a provider or
+claim complete exposure. Provider rights, retention tiers/deletion, reference-
+host capacity, long-run clock/continuity, format 2, incident ownership, and
+independent review remain no-go. Detector selection, association, and downstream
+science remain closed until a genuinely new stream class passes the frozen C1
+prerequisite.
 
 ## 4. Software-completion critical path
 
