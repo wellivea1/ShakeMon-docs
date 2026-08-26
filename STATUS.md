@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        688ce0ab1695440a36d71cf7299d4d24c8850842
-Exact public tree:  5299df88c9b52b1dd5fa56fc8e4d49e2c100b3f6
+Public main:        c06f1c84d4cec2dda29329e2ca57681342220ef6
+Exact public tree:  584ab9c76ddb1000c7631312347ebcdd56656785
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-AD-02 network-free StationXML 1.2 XSD conformance
+Current bounded milestone: SC-RA-07 authoritative backend publication-boundary audit
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -26,8 +26,8 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass (`CARGO_BUILD_JOBS=1`; Nextest scheduling unchanged)
-1,458 Rust tests, zero failed
-241 locked Python tests, zero failed
+1,460 Rust tests, zero failed or skipped
+252 locked Python tests, zero failed or skipped
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
@@ -36,7 +36,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32941653107
+environment evidence remain unobserved because GitHub Actions run 32947248324
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -553,27 +553,67 @@ or the 20/26/50 completion counts. No provider was contacted and no external
 data, detector, threshold, coefficient, scientific result, latency claim,
 completion claim, or warning capability changed.
 
-The next bounded action is a network-free StationXML 1.2 XSD-conformance slice.
-Audit and pin the exact schema artifact plus its provenance and redistribution
-terms before adding a bounded offline conformance harness and registered
-project-authored valid/invalid fixtures. Compare XSD verdicts with the existing
-strict semantic admission boundary without weakening either validator. This
-slice must contact no provider, enable no live profile, ingest no external
-waveform or operational metadata, and make no scientific or warning claim.
+ADR-0056's network-free XSD slice is implemented by exact public commit
+`b5acef794b0645a9eb2e9650c31230d735aa4360`, merged through PR #112 at
+`c06f1c84d4cec2dda29329e2ca57681342220ef6`, exact tree
+`584ab9c76ddb1000c7631312347ebcdd56656785`. The public tree pins the official
+FDSN StationXML 1.2 schema at tag `v1.2`, commit
+`0f948e2a665e183ad2171e0c0efa8daa84e0b0dd`, 86,162 bytes, and SHA-256
+`5d5ce5e6fd26510f87a15bce194894bfaacd3e38a8d04ee26123e8a07da56096`,
+but commits no XSD because upstream redistribution rights remain unknown.
+
+The caller-supplied exact schema is checked before fixture access. Locked lxml
+6.1.2/libxml2 2.11.9 runs only in the offline research package with network,
+DTD loading, entity resolution, recovery, and huge-tree mode disabled. Thirteen
+project-authored cases and one value-free oracle are bounded, hash-bound,
+strictly inventoried, deterministic, and atomically written without clobber.
+Their final quadrants are 2 XSD-valid/semantically admitted, 2 XSD-valid/
+project-rejected, 9 XSD-invalid/semantically rejected, and zero XSD-invalid/
+semantically admitted.
+
+The first Rust cross-check exposed two real divergences: production admitted
+`Created` before required `Source` and an undeclared FDSN-namespace root child.
+The project preflight now enforces required root cardinality and sequence before
+the reviewed decoder, advancing its identity to
+`stationxml-rs/0.2.4+eew-preflight/2`; the final cross-language gate has zero
+registered mismatch.
+
+The exact merged tree passes 1,460 Rust tests, 252 locked Python tests, 22
+libmseed differential cases, and 28,107 deterministic offline fuzz-smoke cases,
+with zero test skips. GitHub Actions run 32947248324 created 12 jobs, all with
+zero steps and no runner assignment under the account billing/spending-limit
+refusal; no hosted repository code executed. The canonical report is
+`evidence/reports/2026-08-26-stationxml-xsd-conformance.{md,json}`; its human
+and machine SHA-256 values are respectively
+`a4a1c22e7543788e714351d2b023f9bed60d132692179dccfa0888cfeeb20bea` and
+`32acaed5ac0ba2438dfba9e999c59b63851cba9037624ad23fb029902f255a17`. The
+SC-RA-08/SC-AD-02 engineering verdict is `pass` at evidence classes 5 and 6,
+but both rows remain `partial`: provider authorization/live evidence,
+operational metadata qualification, and downstream scientific integration are
+still absent. No provider, external payload, detector, threshold, coefficient,
+latency claim, scientific claim, warning capability, or completion count
+changed.
+
+The next bounded action returns to SC-RA-07. Audit and register one
+authoritative backend publication boundary for current station products, then
+instrument it without treating replay generation or client validation as
+delivery. Cross-process delivery and device presentation must remain explicitly
+unavailable until disciplined clocks and uncertainty exist; this slice makes no
+latency-performance claim.
 
 ## 4. Software-completion critical path
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
-S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
-    publication/delivery states without a latency-performance claim
+S2. TIMING PARTIAL / NEXT — add an authoritative backend publication boundary
+    while preserving cross-process delivery and device presentation as unavailable
 S3. PERSISTENCE SLICE COMPLETE — exact snapshots and transition records are
     create-only, read back, bounded, and strictly verified
 S4. DAEMON OWNERSHIP SLICE COMPLETE — disabled-by-default metadata ownership
     pins after durable capture and before bounded normalization without blocking capture
-S4a. NEXT — add network-free StationXML 1.2 XSD conformance evidence
-S5. After a future C1 pass, select and calibrate one transparent detector/picker baseline
+S4a. XSD CONFORMANCE SLICE COMPLETE — hash-pinned offline reference, no schema redistribution
+S5. BLOCKED UNTIL A FUTURE C1 PASS — select/calibrate a transparent detector/picker baseline
 S6. Build bounded multi-hypothesis association
 S7. Produce point-source origin/location, explicit depth/magnitude state,
     uncertainty, and P/S arrival fields
@@ -648,7 +688,7 @@ contract wiring.
 Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
-- StationXML 1.2 XSD conformance plus authorized provider/live metadata evidence;
+- authorized provider/live metadata evidence and operational metadata qualification;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;

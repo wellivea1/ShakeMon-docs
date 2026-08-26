@@ -509,3 +509,16 @@ Current ADR-0050 audit and EXP-0011 pre-access evidence:
   side as physical truth, attribute any private EXP-0010 value, pass C1, or
   authorize private access, detector selection, latency, warning, or
   operational claims.
+
+Current StationXML XSD-conformance evidence:
+
+- [`2026-08-26-stationxml-xsd-conformance.md`](2026-08-26-stationxml-xsd-conformance.md)
+  and
+  [`2026-08-26-stationxml-xsd-conformance.json`](2026-08-26-stationxml-xsd-conformance.json),
+  the ADR-0056 caller-supplied, hash-pinned, network-free StationXML 1.2 XSD
+  reference over 13 project-authored fixtures. The final cross-language
+  quadrants contain zero XSD-invalid semantic admissions after correcting two
+  exposed production root-grammar divergences. The exact public tree passes the
+  complete local gate; no schema bytes or provider payload are redistributed,
+  and no provider, calibration, latency, scientific, warning, or operational
+  claim follows.
