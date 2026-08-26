@@ -65,3 +65,4 @@ Accepted decisions:
 - [`0057-advance-the-local-protocol-with-a-backend-publication-boundary.md`](0057-advance-the-local-protocol-with-a-backend-publication-boundary.md)
 - [`0058-automate-the-locked-python-reference-quality-gate.md`](0058-automate-the-locked-python-reference-quality-gate.md)
 - [`0059-require-finite-capacity-guarded-capture-runs.md`](0059-require-finite-capacity-guarded-capture-runs.md)
+- [`0060-version-the-priority-capture-tee-and-run-ledger.md`](0060-version-the-priority-capture-tee-and-run-ledger.md)
