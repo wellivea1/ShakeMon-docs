@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        d27e065b760911cadd4cee7e3783741c2714d117
 Exact public tree:  aa3bd1ef95812357c614387d32f6d933c0d48fc6
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-RA-07 backend publication evidence ready for external review
+Current bounded milestone: SC-QG-03 locked Python quality-gate implementation
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -630,11 +630,24 @@ The bounded SC-RA-07 engineering verdict is `pass` at evidence classes 5 and 6,
 but the row remains `partial` and the 20/26/50 completion counts do not change.
 No latency-performance, warning-time, scientific, or operational claim follows.
 
-The next bounded action is independent external review of the protocol-3
-schema, clock-domain contract, writer ordering, and fault evidence. After that
-review, resume the next dependency-permitted completion-matrix audit. Detector
-selection, association, and downstream science remain closed until a genuinely
-new stream class passes the frozen C1 prerequisite.
+ADR-0058 is accepted before public integration. Its pre-integration provenance
+inventory validates 532 records and adds exact CPython 3.14.7, uv 0.11.17,
+setup-python v7.0.0, and setup-uv v10.0.1 records with license hashes and the
+Linux uv archive checksum. The canonical registration report is
+`evidence/reports/2026-08-26-python-quality-gate-preintegration-provenance.{md,json}`;
+its human and machine SHA-256 values are respectively
+`d22fe487b75d8ff82dcdaeebec30893030791896d8bf45319161604d6b207d06` and
+`3e83e59712eeef2927591cc075dbf514878722f64e7f754beb846b6f94d4581d`.
+This registration changes no completion row.
+
+The protocol-3 clock/writer package remains ready for independent external
+review. The next dependency-permitted implementation action is ADR-0058: pin
+CPython/uv and both setup actions, add one zero-skip self-contained Python
+quality gate to `cargo xtask ci` and hosted CI, retain the caller-supplied XSD
+test as a separate 252-test boundary, and advance provenance to cover every
+locked Python package. Detector selection, association, and downstream science
+remain closed until a genuinely new stream class passes the frozen C1
+prerequisite.
 
 ## 4. Software-completion critical path
 
@@ -679,7 +692,7 @@ format, or broad UI polish before that transparent vertical slice exists.
 
 ```text
 Raw capture/integrity: idle by disabled provider configuration; no exposure counted
-CI/replay/corpus: complete local gates healthy; hosted execution externally unavailable
+CI/replay/corpus: Rust/local gates healthy; locked Python automation is the active quality slice
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

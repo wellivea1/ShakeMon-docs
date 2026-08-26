@@ -335,6 +335,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   clock separation merge through PR #113; SC-RA-07 remains partial
 → independent external review of protocol-3 clock/writer evidence, then resume
   the next dependency-permitted completion-matrix audit
+→ ADR-0058 registers pinned CPython/uv/actions, a zero-skip self-contained
+  Python gate, separate caller-supplied-XSD execution, and uv-lock provenance
+→ implement, locally verify, publish, and merge that standing quality slice
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
