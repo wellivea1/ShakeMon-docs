@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        c06f1c84d4cec2dda29329e2ca57681342220ef6
 Exact public tree:  584ab9c76ddb1000c7631312347ebcdd56656785
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-RA-07 authoritative backend publication-boundary audit
+Current bounded milestone: SC-RA-07 authoritative backend publication-boundary implementation
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -594,12 +594,20 @@ still absent. No provider, external payload, detector, threshold, coefficient,
 latency claim, scientific claim, warning capability, or completion count
 changed.
 
-The next bounded action returns to SC-RA-07. Audit and register one
-authoritative backend publication boundary for current station products, then
-instrument it without treating replay generation or client validation as
-delivery. Cross-process delivery and device presentation must remain explicitly
-unavailable until disciplined clocks and uncertainty exist; this slice makes no
-latency-performance claim.
+ADR-0057 registers protocol version 3 and one exact local state-message writer-
+admission boundary for current snapshots and deltas. The boundary carries a
+coherent backend host UTC/process-monotonic reading while explicitly recording
+that UTC offset, uncertainty, and synchronization source are unmonitored. It is
+not external `t_pub`, completed delivery, client presentation, or a latency
+claim.
+
+The next bounded action is to implement ADR-0057 on public fixtures: retain
+strict protocol-1/2 readers, require the typed boundary in protocol-3 snapshots
+and deltas, stamp it only after draft preflight and before bounded framing,
+refuse clock failure/backstep before frame output, and retain observed backend
+publication plus client validation with one-way delivery explicitly
+unavailable. Cross-process delivery and device presentation remain unavailable
+until disciplined clocks and uncertainty exist.
 
 ## 4. Software-completion critical path
 

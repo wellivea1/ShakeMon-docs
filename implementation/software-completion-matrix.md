@@ -1600,11 +1600,12 @@ acquisition. It is:
    missing scientific evidence. SC-RA-07's first typed station-product timing
    slice plus SC-RA-08's active-snapshot/pin, immutable-persistence, bounded
    retrieval-composition, and disabled-by-default daemon-ownership slices are
-   complete. The next bounded action is network-free StationXML 1.2 XSD
-   conformance: first audit and pin the exact schema artifact and its rights,
-   then compare bounded XSD verdicts with strict semantic admission over
-   registered project-authored fixtures without provider contact or live
-   enablement.
+   complete. The network-free StationXML 1.2 XSD conformance slice also passes
+   with a caller-supplied hash-pinned reference and zero invalid semantic
+   admissions. ADR-0057 now registers the next bounded action: advance the
+   local protocol with one authoritative state-message writer-admission
+   timestamp while retaining cross-process delivery and device presentation as
+   explicitly unavailable.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
