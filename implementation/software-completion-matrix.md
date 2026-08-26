@@ -1604,3 +1604,18 @@ acquisition. It is:
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
 all required rows are implemented and reachable from product binaries.
+
+### Current-lineage supplement — typed station-product timing
+
+ADR-0054 selects the next bounded SC-RA-07 engineering slice without changing
+row state. The current detector-input frame already validates disjoint
+preprocessing wait and compute intervals, but schema-2 candidates collapse that
+structure into nested optional scalars and stamp product creation before the
+station adapter/refinement call completes. The accepted compatibility boundary
+requires schema-3 detection and pick readers/writers to retain contiguous
+process-monotonic observation, preprocessing, handoff, adapter-compute, and
+total intervals plus separate UTC boundaries while preserving schema-1/2
+readers. It also prohibits treating local protocol replay `generated_utc` or a
+client `Instant` as backend publication/one-way delivery evidence: current
+client transit state must say those boundaries are unavailable. No detector,
+threshold, scientific result, latency claim, or completion count changes.

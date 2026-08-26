@@ -397,6 +397,18 @@ Do not:
 - retry EXP-0011, revise its thresholds or target, reuse any of its three
   production artifacts, or reinterpret its completed result.
 
+### 3.6 Next dependency-permitted engineering boundary
+
+ADR-0054 accepts the next bounded SC-RA-07 slice. Detection-candidate and
+phase-pick schema 3 will carry one disjoint station-processing timeline derived
+from the existing validated detector-input boundaries and the injected station
+clock. Versions 1 and 2 remain readable. The current local protocol remains
+version 2: its replay `generated_utc` is not relabeled as publication time, and
+the client records backend publication and one-way delivery as explicitly
+unavailable until the required boundary and monitored clock relation exist.
+This is class-5/6 engineering work only and cannot reopen C1 or authorize real-
+data detector tuning.
+
 ## 4. Software-completion critical path
 
 ```text

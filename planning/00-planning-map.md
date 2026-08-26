@@ -307,6 +307,8 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → all targets map; topology, processor-call invariant, and six response grids pass
 → every natural channel/axis/station slice still fails frozen NRMSE/Pearson
 → EXP-0011 and C1 close at fail; no same-lineage retry or artifact reuse
+→ ADR-0054 versions disjoint station-product timing without inventing delivery
+→ implement schema-3 candidate/pick timing and explicit local transit unavailability
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
