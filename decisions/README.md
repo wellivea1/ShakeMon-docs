@@ -58,3 +58,6 @@ Accepted decisions:
 - [`0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md`](0050-natural-signal-gate-a-failure-requires-a-value-independent-contract-audit.md)
 - [`0051-use-a-bounded-combined-transfer-finalized-gate-a-oracle.md`](0051-use-a-bounded-combined-transfer-finalized-gate-a-oracle.md)
 - [`0052-require-an-even-exp0011-evalresp-fft-grid.md`](0052-require-an-even-exp0011-evalresp-fft-grid.md)
+- [`0053-supply-the-exact-exp0011-rfft-grid-to-evalresp.md`](0053-supply-the-exact-exp0011-rfft-grid-to-evalresp.md)
+- [`0054-version-station-processing-timing-without-inventing-delivery.md`](0054-version-station-processing-timing-without-inventing-delivery.md)
+- [`0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md`](0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md)
