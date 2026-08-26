@@ -15,9 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        c5a0905c945e3195409e404286172e549241d503
-Exact public tree:  f8f971c41fa145083ae42e3671a8615e6508bb0f
+Public main:        688ce0ab1695440a36d71cf7299d4d24c8850842
+Exact public tree:  5299df88c9b52b1dd5fa56fc8e4d49e2c100b3f6
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
+Current bounded milestone: SC-AD-02 network-free StationXML 1.2 XSD conformance
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -25,7 +26,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass (`CARGO_BUILD_JOBS=1`; Nextest scheduling unchanged)
-1,449 Rust tests, zero failed
+1,458 Rust tests, zero failed
 241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -35,7 +36,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32936426761
+environment evidence remain unobserved because GitHub Actions run 32941653107
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -64,6 +65,10 @@ The integrated public tree contains:
 - exact bounded StationXML retrieval composition with fresh per-attempt
   deadlines, strict HTTP/media/admission policy, and durable schema-2 redacted
   attempt evidence, exercised only through injected local fixtures;
+- disabled-by-default `eewd` ownership of a separately bounded metadata
+  pin-before-normalization queue with exact durable-receipt re-verification,
+  typed staleness/overload/failure state, draining shutdown, and fixed-size
+  diagnostics; provider execution remains rejected before runtime;
 - exact metadata-epoch joins, typed units and response lineage;
 - sample-coverage component windows and shared immutable record ownership;
 - station-local incomplete-coverage barriers;
@@ -517,15 +522,44 @@ completion counts. No provider was contacted and no provider data, detector,
 threshold, coefficient, scientific result, latency claim, completion claim, or
 warning capability changed.
 
-The next bounded action is a network-free live-daemon ownership slice. Add an
-explicit disabled-by-default `eewd` metadata profile, construct the retrieval
-controller only from exact validated configuration, and pin one durable active
-snapshot after capture read-back but before normalization. Inject local
-transport and clock fixtures to prove capture continues through refresh,
-failure, and staleness; no stale or unavailable metadata can create normalized
-or scientific products. It must contact no provider, select no polling default,
-restore no process-monotonic freshness after restart, and enable no warning
-behavior.
+ADR-0055's fourth deterministic slice is implemented by exact public commit
+`38b9bd4835941125f959ab02db638f8afd135b37`, merged through PR #111 at
+`688ce0ab1695440a36d71cf7299d4d24c8850842`, exact tree
+`5299df88c9b52b1dd5fa56fc8e4d49e2c100b3f6`. The backward-compatible
+configuration defaults live StationXML execution to disabled and rejects
+`enabled = true` before runtime. `eewd` owns a separate bounded metadata queue,
+pins one active snapshot synchronously only after a durable capture receipt,
+and then reopens and verifies that exact manifest before normalizing solely
+through the retained pin. Queue pressure, missing/stale metadata, clock or
+registry failure, and a closed worker remain typed metadata-path outcomes and
+cannot undo or suppress raw capture.
+
+Only injected local-fixture transport may execute. A network-labelled transport
+is refused before its executor is called. The worker drains accepted records on
+shutdown, retains no payload or StationXML body in its fixed-size summary, and
+does not restore process-monotonic freshness after restart. Explicit rollback
+is durable and forward-only; already queued records keep their earlier pin.
+Eight deterministic ownership tests cover disabled production configuration,
+pin/activation races, refresh failure and exact staleness, queue saturation with
+capture continuity, rollback, restart, bounds, and the network execution lock.
+
+The exact merged tree passes 1,458 Rust tests, 241 locked Python tests, 22
+libmseed differential cases, and 28,107 deterministic offline fuzz-smoke cases.
+GitHub Actions run 32941653107 created 12 jobs; every job has an empty step list,
+no runner assignment, and the account billing/spending-limit annotation, so no
+hosted repository code executed. The SC-RA-08/SC-AD-02 engineering verdict is
+`pass` at evidence classes 5 and 6 without changing either `partial` row state
+or the 20/26/50 completion counts. No provider was contacted and no external
+data, detector, threshold, coefficient, scientific result, latency claim,
+completion claim, or warning capability changed.
+
+The next bounded action is a network-free StationXML 1.2 XSD-conformance slice.
+Audit and pin the exact schema artifact plus its provenance and redistribution
+terms before adding a bounded offline conformance harness and registered
+project-authored valid/invalid fixtures. Compare XSD verdicts with the existing
+strict semantic admission boundary without weakening either validator. This
+slice must contact no provider, enable no live profile, ingest no external
+waveform or operational metadata, and make no scientific or warning claim.
 
 ## 4. Software-completion critical path
 
@@ -536,8 +570,9 @@ S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
     publication/delivery states without a latency-performance claim
 S3. PERSISTENCE SLICE COMPLETE — exact snapshots and transition records are
     create-only, read back, bounded, and strictly verified
-S4. RETRIEVAL COMPOSITION COMPLETE — wire disabled-by-default metadata ownership
-    and pin-before-normalization into the live daemon without blocking capture
+S4. DAEMON OWNERSHIP SLICE COMPLETE — disabled-by-default metadata ownership
+    pins after durable capture and before bounded normalization without blocking capture
+S4a. NEXT — add network-free StationXML 1.2 XSD conformance evidence
 S5. After a future C1 pass, select and calibrate one transparent detector/picker baseline
 S6. Build bounded multi-hypothesis association
 S7. Produce point-source origin/location, explicit depth/magnitude state,
@@ -566,6 +601,12 @@ Do not divert into learned models, finite-fault inversion, another detailed-map
 format, or broad UI polish before that transparent vertical slice exists.
 
 ## 5. Standing lanes
+
+```text
+Raw capture/integrity: idle by disabled provider configuration; no exposure counted
+CI/replay/corpus: complete local gates healthy; hosted execution externally unavailable
+Security/remediation: live StationXML provider execution remains rejected before runtime
+```
 
 ### H1 user testing
 
@@ -607,6 +648,7 @@ contract wiring.
 Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
+- StationXML 1.2 XSD conformance plus authorized provider/live metadata evidence;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;

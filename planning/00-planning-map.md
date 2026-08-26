@@ -316,8 +316,11 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → exact snapshot/manifest and hash-chained transition persistence merges through PR #109
 → bounded StationXML response/admission/storage/transition composition with local
   transport fixtures merges through PR #110
-→ wire disabled-by-default metadata ownership and pin-before-normalization into
-  `eewd` with local fixtures before any provider contact or live qualification
+→ disabled-by-default metadata ownership and pin-before-normalization merge into
+  `eewd` through PR #111 with local fixtures, capture continuity, rollback,
+  restart-unavailable state, and refusal before network-labelled execution
+→ add network-free StationXML 1.2 XSD conformance evidence after exact schema
+  provenance and redistribution review, without provider contact or live enablement
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
