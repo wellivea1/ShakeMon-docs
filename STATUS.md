@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        c06f1c84d4cec2dda29329e2ca57681342220ef6
-Exact public tree:  584ab9c76ddb1000c7631312347ebcdd56656785
+Public main:        d27e065b760911cadd4cee7e3783741c2714d117
+Exact public tree:  aa3bd1ef95812357c614387d32f6d933c0d48fc6
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: SC-RA-07 authoritative backend publication-boundary implementation
+Current bounded milestone: SC-RA-07 backend publication evidence ready for external review
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -26,7 +26,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass (`CARGO_BUILD_JOBS=1`; Nextest scheduling unchanged)
-1,460 Rust tests, zero failed or skipped
+1,468 Rust tests, zero failed or skipped
 252 locked Python tests, zero failed or skipped
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -36,7 +36,7 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32947248324
+environment evidence remain unobserved because GitHub Actions run 32955526490
 created 12 jobs but all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
@@ -80,7 +80,8 @@ The integrated public tree contains:
 ### Backend and historical application
 
 - authoritative headless backend, bounded product store, journal, snapshots,
-  deltas, reconnect, catch-up, and resnapshot;
+  deltas, reconnect, catch-up, and resnapshot, plus protocol-3 typed local
+  state-message writer-admission evidence;
 - verified historical sessions and backend-owned replay clock;
 - native console with real waveform viewports, Map, Products, Stations,
   Lineage, diagnostics, accessibility, and one-command launch;
@@ -103,8 +104,9 @@ The integrated public tree contains:
 - strict schema-1/2 readers plus schema-3 disjoint observation,
   preprocessing, handoff, adapter-compute, and total station-product timing;
 - Products and Stations rendering plus exact current-schema waveform markers;
-- client-local validation UTC with backend publication and one-way delivery
-  explicitly unavailable rather than inferred from replay time;
+- client-local validation UTC with backend publication observed as
+  host-unqualified and one-way delivery explicitly unavailable rather than
+  inferred from replay time;
 - no inferred channel, station, event, source, magnitude, or warning;
 - external reviewed references remain distinct from system station products.
 
@@ -424,15 +426,15 @@ compute through completed refinement, and arrival-to-product total; separate
 UTC creation boundaries are never used for duration arithmetic. Strict
 versions 1 and 2 remain readable and cannot carry the schema-3 timing field.
 
-The local protocol remains version 2. A versioned client-local sidecar retains
-message identity, replay `generated_utc`, and client validation UTC while
-recording backend publication and one-way delivery as explicitly unavailable.
-It refuses a measured duration without an observed publication boundary,
-disciplined endpoint clocks, uncertainty bounds, and exact UTC agreement. The
-console shows the typed disjoint intervals or clearly labelled legacy fields;
-it displays no invented latency.
+At the PR #107 tree, the local protocol remained version 2. Its versioned
+client-local sidecar retained message identity, replay `generated_utc`, and
+client validation UTC while recording backend publication and one-way delivery
+as explicitly unavailable. It refused a measured duration without an observed
+publication boundary, disciplined endpoint clocks, uncertainty bounds, and
+exact UTC agreement. The console showed the typed disjoint intervals or clearly
+labelled legacy fields and displayed no invented latency.
 
-The final exact tree passes the complete local gate: 1,416 Rust tests, 241
+That exact tree passed the complete local gate: 1,416 Rust tests, 241
 locked Python tests, and 28,107 deterministic offline fuzz-smoke cases. GitHub
 Actions run 32922335453 created 12 jobs, each with zero steps and the account
 billing/spending-limit annotation; no hosted repository code executed. The
@@ -594,28 +596,53 @@ still absent. No provider, external payload, detector, threshold, coefficient,
 latency claim, scientific claim, warning capability, or completion count
 changed.
 
-ADR-0057 registers protocol version 3 and one exact local state-message writer-
-admission boundary for current snapshots and deltas. The boundary carries a
-coherent backend host UTC/process-monotonic reading while explicitly recording
-that UTC offset, uncertainty, and synchronization source are unmonitored. It is
-not external `t_pub`, completed delivery, client presentation, or a latency
-claim.
+ADR-0057 is implemented by exact public commit
+`6030720f5af8ce14743282c5399a8ecb2470d65a`, merged through PR #113 at
+`d27e065b760911cadd4cee7e3783741c2714d117`, exact tree
+`aa3bd1ef95812357c614387d32f6d933c0d48fc6`. Protocol version 3 requires one
+typed `local_state_message_writer_admission` record on every current snapshot
+and delta while strict protocol-1/2 readers remain executable and reject the new
+field. The IO-free backend creates unstamped drafts; the session preflights,
+obtains one injected host UTC/process-monotonic reading, stamps, validates, and
+then enters the bounded frame writer. Clock failure or monotonic backstep writes
+no state frame; timeout after admission does not become delivery, and committed
+state remains recoverable by reconnect snapshot.
 
-The next bounded action is to implement ADR-0057 on public fixtures: retain
-strict protocol-1/2 readers, require the typed boundary in protocol-3 snapshots
-and deltas, stamp it only after draft preflight and before bounded framing,
-refuse clock failure/backstep before frame output, and retain observed backend
-publication plus client validation with one-way delivery explicitly
-unavailable. Cross-process delivery and device presentation remain unavailable
-until disciplined clocks and uncertainty exist.
+The current daemon honestly publishes `host_unqualified`: UTC offset,
+uncertainty, and synchronization source are absent. The console retains replay
+generation, observed backend publication, and client validation as separate
+boundaries and reports one-way delivery as unavailable under an unmonitored
+clock relation. Runtime publication evidence does not enter product envelopes,
+the product store, or the semantic journal. External signed publication,
+delivery, UI-frame presentation, audio, and protective action remain
+unavailable.
+
+The exact merged tree passes 1,468 Rust tests, 252 locked Python tests, 22
+libmseed differential cases, and 28,107 deterministic offline fuzz-smoke cases,
+with zero test skips. GitHub Actions run 32955526490 created 12 jobs; every job
+has zero steps, runner ID 0, and the account billing/spending-limit annotation,
+so no hosted repository code executed. The canonical report is
+`evidence/reports/2026-08-26-backend-publication-boundary.{md,json}`; its human
+and machine SHA-256 values are respectively
+`e927aaece072f80287ba7abc91e6a8cee6a91cebf9e88fb96cc4b7d67dcdd424` and
+`7f97bf42d022f42c0aebd3eb52048e0a04388f47e799afdac818f475f786881a`.
+The bounded SC-RA-07 engineering verdict is `pass` at evidence classes 5 and 6,
+but the row remains `partial` and the 20/26/50 completion counts do not change.
+No latency-performance, warning-time, scientific, or operational claim follows.
+
+The next bounded action is independent external review of the protocol-3
+schema, clock-domain contract, writer ordering, and fault evidence. After that
+review, resume the next dependency-permitted completion-matrix audit. Detector
+selection, association, and downstream science remain closed until a genuinely
+new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
-S2. TIMING PARTIAL / NEXT — add an authoritative backend publication boundary
-    while preserving cross-process delivery and device presentation as unavailable
+S2. PUBLICATION SLICE COMPLETE / TIMING PARTIAL — authoritative backend writer
+    admission is typed; cross-process delivery and device presentation remain unavailable
 S3. PERSISTENCE SLICE COMPLETE — exact snapshots and transition records are
     create-only, read back, bounded, and strictly verified
 S4. DAEMON OWNERSHIP SLICE COMPLETE — disabled-by-default metadata ownership
