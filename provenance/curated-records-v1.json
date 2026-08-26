@@ -451,6 +451,161 @@
       ]
     },
     {
+      "id": "tool:cpython-reference",
+      "name": "CPython reference-environment interpreter",
+      "kind": "code",
+      "version": "3.14.7; source commit 823f0323ee6ec1402088b73bce1a38473cac36dc",
+      "source": "https://github.com/python/cpython/tree/823f0323ee6ec1402088b73bce1a38473cac36dc",
+      "retrieved_at": "2026-08-26T10:12:17.8313623Z",
+      "license_expression": "Python-2.0",
+      "license_files": [
+        {
+          "path": "https://github.com/python/cpython/blob/v3.14.7/LICENSE",
+          "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No interpreter-specific patent/FTO opinion was obtained; the interpreter authors no scientific decision and enters no production binary.",
+      "model_weight_terms": "",
+      "data_terms": "The interpreter executes only public offline reference source and project-authored fixtures in the ordinary quality gate; provider data, private corpora, and the unredistributed StationXML XSD are absent.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Comply with the Python Software Foundation License and retained third-party notices for any redistributed interpreter bundle.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "none; offline reference tooling only",
+      "generated_method": "Exact .python-version pin, official CPython tag/commit resolution, and SHA-256 over the official license bytes.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-26",
+      "known_limitations": [
+        "The hosted binary is supplied through actions/setup-python and actions/python-versions; its build graph and bundled third-party notices are not expanded here.",
+        "This record does not qualify cross-platform numerical equivalence or scientific results."
+      ],
+      "canonical_repository": "https://github.com/python/cpython",
+      "package_source": "https://github.com/actions/python-versions",
+      "dependency_roles": [
+        "python-reference-interpreter",
+        "python-quality-tool"
+      ]
+    },
+    {
+      "id": "tool:uv",
+      "name": "uv Python environment and package manager",
+      "kind": "code",
+      "version": "0.11.17; commit a33a629d66753e9722a0040212c004ba66ad04b4",
+      "source": "https://github.com/astral-sh/uv/tree/a33a629d66753e9722a0040212c004ba66ad04b4",
+      "retrieved_at": "2026-08-26T10:12:17.8313623Z",
+      "license_expression": "MIT OR Apache-2.0",
+      "license_files": [
+        {
+          "path": "https://github.com/astral-sh/uv/blob/0.11.17/LICENSE-MIT",
+          "sha256": "860e3d7a86b84e6a7012c7a635fc64df475cebc6cce34dfeb73a5982ec58176c"
+        },
+        {
+          "path": "https://github.com/astral-sh/uv/blob/0.11.17/LICENSE-APACHE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "Apache-2.0 includes its stated patent terms; no separate tool-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "uv resolves only the public research package's exact lock; the ordinary gate receives no provider data, private corpus, or StationXML XSD.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain a permitted branch of the MIT OR Apache-2.0 license and applicable notices if redistributed.",
+      "citation": "",
+      "integration_mode": "subprocess",
+      "clean_room_record": null,
+      "region_and_instruments": "none; offline reference tooling only",
+      "generated_method": "Exact workflow/development version pin, official tag resolution, official release checksum, and SHA-256 over both license files.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-26",
+      "known_limitations": [
+        "The Linux x86-64 workflow archive is pinned at SHA-256 0017ccecaeb4d431d7f93b583ebff0c5c38e00eb734fcf13d05f72ca419125fe; other platform archives are not inventoried by this record.",
+        "uv's own Cargo dependency graph and release-build attestation are not expanded here."
+      ],
+      "canonical_repository": "https://github.com/astral-sh/uv",
+      "package_source": "https://github.com/astral-sh/uv/releases/download/0.11.17/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "package_checksum_sha256": "0017ccecaeb4d431d7f93b583ebff0c5c38e00eb734fcf13d05f72ca419125fe",
+      "dependency_roles": [
+        "python-lock-manager",
+        "python-quality-tool"
+      ]
+    },
+    {
+      "id": "github-action:actions-setup-python",
+      "name": "actions/setup-python",
+      "kind": "code",
+      "version": "5fda3b95a4ea91299a34e894583c3862153e4b97 (v7.0.0)",
+      "source": "https://github.com/actions/setup-python/tree/5fda3b95a4ea91299a34e894583c3862153e4b97",
+      "retrieved_at": "2026-08-26T10:12:17.8313623Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/actions/setup-python/blob/5fda3b95a4ea91299a34e894583c3862153e4b97/LICENSE",
+          "sha256": "7d070f6b64d9bcc530fe99cc21eaaa4b3c364e0b2d367d7735671fa202a03b32"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No action-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "The action reads the public .python-version and installs an interpreter for public offline quality checks; it receives no provider data, private corpus, XSD, or repository secret.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "none; hosted quality tooling only",
+      "generated_method": "Full release-commit pin selected before workflow integration; license bytes retrieved and hashed from that exact commit.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-26",
+      "known_limitations": [
+        "Bundled JavaScript dependencies and generated license material are not expanded into individual records.",
+        "Interpreter artifacts and mutable hosted-runner behavior remain separate supply-chain boundaries."
+      ],
+      "canonical_repository": "https://github.com/actions/setup-python",
+      "dependency_roles": [
+        "ci-action",
+        "python-quality-action"
+      ]
+    },
+    {
+      "id": "github-action:astral-sh-setup-uv",
+      "name": "astral-sh/setup-uv",
+      "kind": "code",
+      "version": "20cfd1bf945f4377ade1205e4dbc17946fc9a30d (v10.0.1)",
+      "source": "https://github.com/astral-sh/setup-uv/tree/20cfd1bf945f4377ade1205e4dbc17946fc9a30d",
+      "retrieved_at": "2026-08-26T10:12:17.8313623Z",
+      "license_expression": "MIT",
+      "license_files": [
+        {
+          "path": "https://github.com/astral-sh/setup-uv/blob/20cfd1bf945f4377ade1205e4dbc17946fc9a30d/LICENSE",
+          "sha256": "933c6b13611b145de8fc8016281b2733e4a38c66f431de5bf48ed89b42af164b"
+        }
+      ],
+      "copyright_holders": [],
+      "patent_or_fto_notes": "No action-specific patent/FTO opinion was obtained.",
+      "model_weight_terms": "",
+      "data_terms": "The action downloads only the pinned uv tool for public offline quality checks; cache persistence is disabled and no provider data, private corpus, XSD, or secret is supplied.",
+      "redistribution_allowed": "conditional",
+      "attribution_required": "Retain the MIT notice if redistributed.",
+      "citation": "",
+      "integration_mode": "api",
+      "clean_room_record": null,
+      "region_and_instruments": "none; hosted quality tooling only",
+      "generated_method": "Full release-commit pin selected before workflow integration; license bytes retrieved and hashed from that exact commit.",
+      "reviewer": "Codex implementation session (non-legal metadata review)",
+      "review_date": "2026-08-26",
+      "known_limitations": [
+        "Bundled JavaScript dependencies and generated license material are not expanded into individual records.",
+        "The action and uv archive still depend on GitHub release availability and the mutable hosted-runner service."
+      ],
+      "canonical_repository": "https://github.com/astral-sh/setup-uv",
+      "dependency_roles": [
+        "ci-action",
+        "python-quality-action"
+      ]
+    },
+    {
       "id": "github-action:actions-checkout",
       "name": "actions/checkout",
       "kind": "code",

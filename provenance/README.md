@@ -11,7 +11,9 @@ project-authored material; the inventory retains external rights separately.
 tools, GitHub Actions, the hosted-runner boundary, the synthetic fixture, and the
 only provider endpoint observed in this iteration. It also records the pinned
 nightly, cargo-fuzz, and direct libfuzzer-sys boundary; `fuzz/Cargo.lock` pins its
-tool-only transitive graph and receives a separate `cargo deny` check. The root
+tool-only transitive graph and receives a separate `cargo deny` check. ADR-0058
+adds the exact CPython 3.14.7 and uv 0.11.17 reference tools plus the pinned
+setup-python/setup-uv actions before workflow integration. The root
 locked Rust package graph is not copied into the curated file. User-supplied Markdown catalogs under
 `internal/user sources/` are discovered separately and represented as
 reference-only records with unknown redistribution rights. Generate a complete
@@ -27,6 +29,10 @@ The command:
 - parses `Cargo.lock` and records each registry package's archive checksum;
 - records all locked third-party packages, including target-specific and
   development-only packages;
+- beginning with inventory schema 2, parses the bounded
+  `research/eew-reference/uv.lock` graph and records each exact PyPI sdist URL,
+  size, and SHA-256 while leaving unavailable package-license expressions
+  explicitly unknown;
 - hashes each internal user-source Markdown catalog in the repository's
   canonical LF text form without embedding its contents or treating any listed
   item as adopted;

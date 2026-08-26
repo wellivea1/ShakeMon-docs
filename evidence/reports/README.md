@@ -537,3 +537,14 @@ Current backend-publication-boundary evidence:
   because of the account billing/spending-limit refusal. SC-RA-07 passes this
   bounded engineering invariant at evidence classes 5 and 6 but remains
   `partial`; no latency, warning-time, scientific, or operational claim follows.
+
+Current Python quality-gate registration evidence:
+
+- [`2026-08-26-python-quality-gate-preintegration-provenance.md`](2026-08-26-python-quality-gate-preintegration-provenance.md)
+  and
+  [`2026-08-26-python-quality-gate-preintegration-provenance.json`](2026-08-26-python-quality-gate-preintegration-provenance.json),
+  the ADR-0058 pre-integration inventory. It registers exact CPython, uv,
+  setup-python, and setup-uv identities, license hashes, and the uv Linux archive
+  checksum before the public workflow uses them. The schema-1 inventory validates
+  532 records; it intentionally does not yet claim uv-lock package coverage or
+  SC-QG-03 completion.

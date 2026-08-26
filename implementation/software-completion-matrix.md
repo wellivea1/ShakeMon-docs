@@ -1605,8 +1605,10 @@ acquisition. It is:
    admissions. ADR-0057's authoritative protocol-3 state-message writer-
    admission slice is now implemented and locally verified while cross-process
    delivery and device presentation remain explicitly unavailable. The next
-   bounded action is independent external review of that clock/protocol
-   evidence, followed by the next dependency-permitted matrix audit.
+   clock/protocol evidence remains ready for independent review. ADR-0058
+   registers the next dependency-permitted standing quality slice: automate the
+   locked Python reference gate locally and in hosted CI, retain the caller-
+   supplied XSD boundary separately, and inventory the uv lock graph.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until

@@ -63,3 +63,4 @@ Accepted decisions:
 - [`0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md`](0055-pin-live-waveforms-to-one-atomically-active-stationxml-snapshot.md)
 - [`0056-hash-pin-stationxml-xsd-as-an-offline-reference.md`](0056-hash-pin-stationxml-xsd-as-an-offline-reference.md)
 - [`0057-advance-the-local-protocol-with-a-backend-publication-boundary.md`](0057-advance-the-local-protocol-with-a-backend-publication-boundary.md)
+- [`0058-automate-the-locked-python-reference-quality-gate.md`](0058-automate-the-locked-python-reference-quality-gate.md)
