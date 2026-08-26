@@ -15,8 +15,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        5a4b5e87a11093859c5006d605511e3fd2e79fbf
-Exact public tree:  e05106d2c181716bcdc81560c79b46d4bc3880a6
+Public main:        94f946331bea00352e331a7d0f5b0f0b68813921
+Exact public tree:  3b55dc6e7fc41bfa1f06867b076cb766e7fdde10
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
 ```
 
@@ -25,7 +25,7 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,416 Rust tests, zero failed
+1,426 Rust tests, zero failed
 241 locked Python tests, zero failed
 28,107 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
@@ -439,10 +439,32 @@ identical-content freshness confirmation without a DSP reset, exact staleness,
 failure retention, and explicit forward-only rollback. It authorizes no provider
 request and makes no live metadata claim.
 
-The next bounded action is the first deterministic ADR-0055 implementation
-slice: add the bounded registry/pin state machine, a single-snapshot live
-normalization seam, fixed-size summaries, and injected-clock fault tests before
-adding retrieval or daemon integration.
+ADR-0055's first deterministic slice is implemented by exact public commit
+`363c33632ad5f9e30d471ca42c29ca981f3ec0e9`, merged through PR #108 at
+`94f946331bea00352e331a7d0f5b0f0b68813921`, exact tree
+`3b55dc6e7fc41bfa1f06867b076cb766e7fdde10`. The bounded process-local registry
+binds immutable snapshot provenance UTC to an injected retrieval-monotonic
+boundary, rejects mismatched, out-of-order, stale-at-activation, incomplete,
+wrong-profile, and over-capacity candidates before activation, and pins one
+exact active version before normalization. Identical bytes confirm freshness
+without changing the content version; changed bytes and explicit rollback create
+strictly increasing versions. Equality at the stale cutoff refuses a new pin
+while already pinned work keeps its exact snapshot. The verified-capture test
+drives the registry pin through the single-snapshot normalizer with no fallback.
+
+The exact tree passes the uninterrupted local aggregate gate: 1,426 Rust tests,
+241 locked Python tests, and 28,107 deterministic offline fuzz-smoke cases.
+GitHub Actions run 32925918386 created 12 zero-step jobs with the same account
+billing/spending-limit refusal, so no hosted code executed. This remains class-5
+and class-6 engineering evidence. Provider retrieval, durable immutable snapshot
+and transition storage, restart recovery, live `eewd` normalization, XSD
+conformance, and operational metadata evidence remain absent.
+
+The next bounded action is a network-free SC-AD-02/SC-RA-08 persistence slice:
+store exact StationXML bytes content-addressably with create-only/read-back
+verification and append strict activation/confirmation/failure/rollback records
+before adding a provider retriever or daemon wiring. Restart must remain
+metadata-unavailable until a fresh confirmation.
 
 ## 4. Software-completion critical path
 
@@ -451,8 +473,8 @@ S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
     and selection closed until a genuinely new C1-passing stream class exists
 S2. COMPLETE — add schema-3 disjoint station timing and explicit unavailable
     publication/delivery states without a latency-performance claim
-S3. ADR-0055 ACCEPTED — implement the deterministic SC-RA-08 active-snapshot
-    registry, record pinning, staleness, and explicit rollback slice
+S3. FIRST SLICE COMPLETE — persist ADR-0055 exact snapshots and transition
+    records before provider retrieval or live daemon integration
 S4. After a future C1 pass, select and calibrate one transparent detector/picker baseline
 S5. Build bounded multi-hypothesis association
 S6. Produce point-source origin/location, explicit depth/magnitude state,
