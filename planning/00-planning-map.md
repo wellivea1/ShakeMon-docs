@@ -128,6 +128,9 @@ At the last review, the public tree already contains:
   exact metadata snapshot/epoch, sample-grid, phase, and timing-basis registry;
 - verified schema-2 backend science through ADR-0041 coverage-watermark release,
   with legacy/invalid registries preserved as explicit raw-only playback;
+- hash-pinned, caller-supplied offline StationXML 1.2 XSD evidence over bounded
+  project-authored fixtures, with zero XSD-invalid semantic admissions and no
+  redistributed schema or production XSD dependency;
 - inert live-state and local-notification presentation seams.
 
 Do not rebuild B0, U0, B1, H1, packages 0A/0B, or the detector adapter.
@@ -321,8 +324,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   restart-unavailable state, and refusal before network-labelled execution
 → ADR-0056 pins the exact StationXML 1.2 XSD identity but withholds its bytes
   because the official release contains no redistribution license
-→ add a network-free caller-supplied XSD oracle plus project-authored
-  cross-language fixtures, without provider contact or live enablement
+→ network-free caller-supplied XSD oracle and project-authored cross-language
+  fixtures merge through PR #112 with zero XSD-invalid semantic admissions
+→ audit and register one authoritative backend publication boundary while
+  retaining cross-process delivery and device presentation as unavailable
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

@@ -1,0 +1,142 @@
+{
+  "schema_version": "eew.stationxml-xsd-conformance-report/1",
+  "date": "2026-08-26",
+  "gate_ids": [
+    "SC-AD-02",
+    "SC-RA-08"
+  ],
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "pull_request": 112,
+    "implementation_commit": "b5acef794b0645a9eb2e9650c31230d735aa4360",
+    "merged_main_commit": "c06f1c84d4cec2dda29329e2ca57681342220ef6",
+    "merged_main_tree": "584ab9c76ddb1000c7631312347ebcdd56656785"
+  },
+  "schema_reference": {
+    "standard": "FDSN StationXML",
+    "version": "1.2",
+    "release_date": "2022-02-25",
+    "official_url": "https://www.fdsn.org/xml/station/fdsn-station-1.2.xsd",
+    "repository": "https://github.com/FDSN/StationXML",
+    "git_tag": "v1.2",
+    "git_commit": "0f948e2a665e183ad2171e0c0efa8daa84e0b0dd",
+    "git_blob_sha1": "38778f825dd2b390176e047af9420265885c4d5d",
+    "bytes": 86162,
+    "sha256": "5d5ce5e6fd26510f87a15bce194894bfaacd3e38a8d04ee26123e8a07da56096",
+    "license_expression": "UNKNOWN",
+    "redistribution_allowed": "unknown",
+    "caller_supplied_exact_local_file": true,
+    "schema_bytes_committed": false
+  },
+  "public_artifacts": {
+    "fixture_manifest": {
+      "path": "tests/fixtures/stationxml-xsd-reference/v1/manifest.json",
+      "bytes": 7885,
+      "sha256": "ede551ac0f4df4f5f59cc6a8aef3a4c4d781ae6470ecf52da6d63a167d389282"
+    },
+    "value_free_reference": {
+      "path": "tests/fixtures/stationxml-xsd-reference/v1/reference.json",
+      "bytes": 7500,
+      "sha256": "80319cfdbbc6789448378789aeb3b1c191f23d21e54a0d446ce1db5538bf907a"
+    },
+    "fixture_documents": 13,
+    "tracked_xsd_files": 0,
+    "provider_payloads": 0
+  },
+  "runtime": {
+    "rust": "1.97.0",
+    "rust_host": "x86_64-pc-windows-msvc",
+    "lxml": "6.1.2",
+    "lxml_license": "BSD-3-Clause",
+    "libxml2_runtime": "2.11.9",
+    "libxml2_compiled": "2.11.9",
+    "libxml2_license": "MIT",
+    "platform": "Microsoft Windows NT 10.0.26200.0",
+    "network_access": false,
+    "production_dependency_added": false
+  },
+  "registered_results": {
+    "case_count": 13,
+    "all_registered_xsd_verdicts_match": true,
+    "quadrants": {
+      "xsd_valid_semantic_admitted": 2,
+      "xsd_valid_semantic_rejected": 2,
+      "xsd_invalid_semantic_rejected": 9,
+      "xsd_invalid_semantic_admitted": 0
+    },
+    "xsd_invalid_semantic_admitted_count": 0,
+    "diagnostic_text_retained": false,
+    "schema_bytes_retained": false
+  },
+  "counterexamples_and_corrections": {
+    "initial_xsd_invalid_semantic_admissions": [
+      "Created_before_Source",
+      "unknown_FDSN_namespace_root_child"
+    ],
+    "production_correction": "project preflight now enforces required root-child cardinality and StationXML schema sequence before the reviewed decoder",
+    "parser_identity_before": "stationxml-rs/0.2.4+eew-preflight/1",
+    "parser_identity_after": "stationxml-rs/0.2.4+eew-preflight/2",
+    "registered_mismatch_count_after_correction": 0
+  },
+  "security_and_failure_behavior": {
+    "schema_identity_checked_before_fixture_access": true,
+    "network_and_entity_resolution_disabled": true,
+    "dtd_loading_disabled": true,
+    "parser_recovery_disabled": true,
+    "huge_tree_disabled": true,
+    "manifest_case_and_total_byte_bounds": true,
+    "bounded_nonrecursive_package_inventory": true,
+    "strict_duplicate_key_json": true,
+    "fixture_hash_and_inventory_verification": true,
+    "atomic_no_clobber_output": true,
+    "partial_output_cleanup_tested": true,
+    "production_xsd_runtime_fallback": false
+  },
+  "local_gate": {
+    "exact_tree": "584ab9c76ddb1000c7631312347ebcdd56656785",
+    "cargo_xtask_ci": "pass",
+    "rust_tests": 1460,
+    "rust_failures": 0,
+    "rust_skips": 0,
+    "python_tests": 252,
+    "python_failures": 0,
+    "python_skips": 0,
+    "stationxml_reference_python_tests": 11,
+    "libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 28107,
+    "format_lint_type_docs_dependency_and_repository_checks": "pass"
+  },
+  "hosted_run": {
+    "run_id": 32947248324,
+    "jobs": 12,
+    "jobs_with_executed_steps": 0,
+    "jobs_with_runner_assignment": 0,
+    "annotation": "recent account payments have failed or the spending limit needs to be increased",
+    "evidence": "none_pre_runner_billing_refusal"
+  },
+  "verdict": {
+    "engineering_gate": "pass",
+    "scientific_gate": "not_applicable",
+    "public_candidate_gate": "not_satisfied",
+    "matrix_state_change": false,
+    "SC_AD_02": "remains_partial",
+    "SC_RA_08": "remains_partial"
+  },
+  "claim_limits": {
+    "provider_metadata_correctness": false,
+    "inventory_completeness": false,
+    "response_calibration": false,
+    "provider_authorization": false,
+    "live_retrieval": false,
+    "latency_performance": false,
+    "scientific_performance": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_bounded_action": "audit and register an authoritative backend publication-boundary timestamp for current station products while preserving cross-process delivery as unavailable and making no latency-performance claim"
+}
