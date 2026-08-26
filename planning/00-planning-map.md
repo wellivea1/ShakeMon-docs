@@ -294,7 +294,8 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → entirely fresh exporter succeeds; evaluator again refuses before metrics
 → public scan isolates ObsPy linspace versus NumPy rfftfreq rounding mismatch
 → ADR-0053 and additive correction 2 require one exact shared frequency array
-→ public exact-frequency correction, binding 3, and fresh attempt in that order
+→ public exact-frequency correction merges through PR #106
+→ additive binding 3 and fresh attempt in that order
 → never reuse sealed artifacts
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
