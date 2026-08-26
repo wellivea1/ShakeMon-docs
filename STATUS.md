@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        fa27d1c85f2448d6864c4f33cc5899e8e3d36c0e
-Exact public tree:  9e4c750845706a19fbcc867a450aad2ecb5cf174
+Public main:        dbcfb385eed8592057e5db70632962a77cf80498
+Exact public tree:  74a01b186899f0975ced41293ce710b003bf371a
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0060 priority capture tee/run-ledger decision accepted; component implementation next
+Current bounded milestone: ADR-0060 component tee/run-ledger merged and evidenced; successor live-integration decision next
 ```
 
 The exact public tree completed one uninterrupted local aggregate gate on one
@@ -26,12 +26,12 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,483 Rust tests, zero failed or skipped
+1,506 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-28,107 deterministic offline fuzz-smoke cases
+29,955 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
@@ -39,8 +39,9 @@ x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment evidence remain unobserved because GitHub Actions run 32967083037
-created 13 jobs but all were refused before executing any step. ADR-0045
+environment evidence remain unobserved because GitHub Actions runs 32975400886
+and 32975556574 each created 13 jobs but all were refused before executing any
+step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
 
@@ -64,6 +65,10 @@ The integrated public tree contains:
 - bounded SeedLink 3/4, miniSEED 2/3, and exact StationXML admission;
 - immutable capture, hashes, read-back verification, deterministic replay, and
   schema-2 finite duration/storage/capacity guards with excluded-frame evidence;
+- strict capture-run-ledger v1 plus a separately exposed component-only
+  priority-first exact-verifier/off-path-persistence tee with bounded zero-wait
+  queues, durable terminal dispositions, cancellation-safe admission, and
+  non-guessing recovery; the live SeedLink path remains serial and separate;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
 - exact bounded StationXML retrieval composition with fresh per-attempt
@@ -685,20 +690,45 @@ The software slice passes at evidence classes 5 and 6, but SC-CR-09 remains
 created 13 jobs with zero steps under the account billing/spending-limit
 refusal, so it supplies no hosted evidence.
 
-The protocol-3 clock/writer, locked Python quality, and finite capture-run
-packages are ready for independent external review. ADR-0060 registers the next
-unblocked dependency-ordered SC-CR-09 component slice: one stamped immutable
-record, a bounded non-scientific priority verifier, off-path format-1
-persistence, and a separate durable admission/resolution ledger with
-deterministic overload, shutdown, recovery, and capture-cross-check evidence.
-The first package deliberately leaves the live provider path unchanged until
-its in-flight capacity, temporary-object, reconnect, metadata, and product-
-invalidation rules are separately resolved. It must not contact a provider or
-claim complete exposure. Provider rights, retention tiers/deletion, reference-
-host capacity, long-run clock/continuity, format 2, incident ownership, and
-independent review remain no-go. Detector selection, association, and downstream
-science remain closed until a genuinely new stream class passes the frozen C1
-prerequisite.
+ADR-0060 is implemented by exact public ledger commit
+`62cf272118a8c3dad2bbfe1fd1d9c62c4453194b`, merged through PR #116 at
+`565094552a5c0c5137461d5718391ac8ea398704`, and exact tee/fuzz commits
+`3e65aa891965d6eb26eb3033bf130fb9af0b02c6` and
+`bf342b935dc866f18ae6c41d887476fca1350169`, merged through PR #117 at
+`dbcfb385eed8592057e5db70632962a77cf80498`, final tree
+`74a01b186899f0975ced41293ce710b003bf371a`. The separate component durably
+admits one stamped record, offers the same allocation first to a bounded non-
+scientific verifier and then to off-path format-1 persistence, retains every
+terminal branch outcome in strict ordered hash chains, closes on canceled
+admission, and recovers unknown shutdown state without guessing success. The
+strong verifier cross-checks persisted capture against all stamped transport
+metadata. Version 1 rejects stronger-than-class-5/6 evidence and always
+withholds complete exposure.
+
+The canonical execution report is
+`evidence/reports/2026-08-26-priority-capture-tee.{md,json}`; its human and
+machine SHA-256 values are respectively
+`92241a8a963e8d566752b5c4446b9a17a2752add46c62cfc49a1fa433479e94f` and
+`3b9cd8d6964cb24b0bf0262c12d385beedad4fe80f7e78bff85ee9bdcbd8afbe`.
+The fresh 568-record provenance inventory SHA-256 is
+`50dbe34a4557a427a96a09116a1898ca30b842449647b8bf7e7588597837acd1`.
+The exact local 1,506-Rust/251-Python/29,955-fuzz aggregate passes at evidence
+classes 5 and 6. GitHub Actions runs `32975400886` and `32975556574` each
+created 13 zero-step jobs under the account billing refusal and supply no
+hosted evidence. SC-RA-05, SC-RA-06, and SC-RS-09 remain implemented;
+SC-CR-09 and SC-RS-03 remain partial; completion counts stay 21/25/50.
+
+The protocol-3 clock/writer, locked Python quality, finite capture-run, and
+component tee/ledger packages are ready for independent external review. The
+next dependency-ordered action is a successor live-integration decision for
+in-flight capacity and temporary objects, reconnect/resume dispositions,
+metadata ownership, and downstream invalidation before the provider path may
+change. Its first implementation remains synthetic/local-mock only. Provider
+rights, retention tiers/deletion, reference-host capacity, abrupt-process-exit
+and long-run clock/continuity drills, format 2, incident ownership, and
+independent review remain no-go. Detector selection, association, and
+downstream science remain closed until a genuinely new stream class passes the
+frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
@@ -788,8 +818,9 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- priority raw-capture tee, durable ordered loss/exclusion ledger, retention
-  tiers/deletion, capacity/clock campaigns, and abrupt-exit recovery;
+- live integration of the component priority tee, complete pre-admission/
+  duplicate/gap/reconnect/resume loss dispositions, retention tiers/deletion,
+  capacity/clock campaigns, and abrupt-process-exit recovery;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;

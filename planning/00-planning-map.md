@@ -346,11 +346,15 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0059 finite capacity-guarded capture-run implementation merges through
   PR #115 with explicit excluded exposure and scheduled stop; SC-CR-09 remains
   partial
-→ bounded priority raw-capture tee and durable ordered loss/exclusion ledger,
-  with overload, shutdown, recovery, and replay evidence but no provider contact
 → ADR-0060 component-first shared-record tee and separate run-ledger decision
-→ implement and gate the non-scientific verifier/persistence component before
-  any live-path schema or reconnect change
+→ strict capture-run-ledger v1 merges through PR #116 and the bounded
+  non-scientific priority-verifier/off-path-persistence tee plus object fuzzing
+  merge through PR #117; SC-CR-09 remains partial and G08-G10 remain no-go
+→ register the successor live-integration contract for in-flight capacity,
+  temporary objects, reconnect/resume dispositions, metadata ownership, and
+  downstream invalidation before changing the provider path
+→ implement and gate that integration only with synthetic/local mocks before
+  any provider contact or complete-exposure claim
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
