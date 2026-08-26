@@ -1483,13 +1483,26 @@ bounded combined-target lineage **without changing any completion-row state**:
 - additive execution binding 3, SHA-256
   `bf3f26b17b9b19962f5c8e9920ca4ce6516816d88feab7e626443e481e7ce5ea`,
   pins all three registration inputs, both invalid attempts, the public v1–v3
-  fixtures, exact sources/locks/commands, and nonreuse boundaries. It must merge
-  before another fresh attempt.
+  fixtures, exact sources/locks/commands, and nonreuse boundaries. It merges at
+  `8e70d099073b98f28c23145b32e71420c9022b27`, tree
+  `b933232c14fef1a7bf19caf1b6687a0051bf99c5`, before another fresh attempt;
+  and
+- the sole post-binding attempt passes the complete preflight, invokes a fresh
+  offline exporter and evaluator once each without partial inspection or prior-
+  artifact reuse, maps all 346,800 targets, retains identical header/full
+  topology and zero state resets across 6,449 transport boundaries, runs the
+  target processor once for each of 42 segments, and passes all six response
+  grids. Every one of the 14 registered natural channel/axis/station slices
+  still fails normalized RMSE and zero-lag Pearson; PASC HHE/east also fails RMS
+  ratio. EXP-0011, DSP Gate A, and C1 close at registered
+  `fail_stage_two_numerical_threshold`, with no same-lineage retry and no row-
+  state change. Full class-4 evidence is in
+  `evidence/reports/2026-08-25-exp0011-stage-2-evaluation.{md,json}`.
 
 The audit is class-5 synthetic/fault-injection evidence and passes only its
-diagnostic prerequisite. EXP-0010 and C1 remain failed; EXP-0011 has not
-completed a valid scientific run. No detector selection, latency, warning, or
-operational claim is authorized.
+diagnostic prerequisite. EXP-0010 and EXP-0011 are distinct terminal failures;
+C1 remains failed. No detector selection, latency, warning, or operational
+claim is authorized.
 
 ## Current conclusion
 
@@ -1566,22 +1579,27 @@ ADR-0052 and public PR #105 correct only that grid selection. Additive binding 2
 merges before a wholly fresh corrected attempt, whose evaluator exposes the
 public-reproducible `linspace`/`rfftfreq` rounding contradiction before metrics.
 ADR-0053 and correction 2 select a single exact shared frequency array. Public
-PR #106 implements it; additive binding 3 must merge before any further private
-reaccess.
+PR #106 implements it and additive binding 3 merges before the sole final
+attempt. That fresh execution maps all targets, preserves topology, invokes the
+new reference once for each segment, and passes every response grid, but all 14
+natural comparison slices still fail the frozen NRMSE and Pearson limits.
+EXP-0011 and C1 close at `fail_stage_two_numerical_threshold`; no same-lineage
+retry or reinterpretation is authorized.
 
 The critical path is no longer additional synthetic health categories, further
 cosmetic renderer work, revision of either closed lineage, or partial EXP-0007
 acquisition. It is:
 
-1. retain EXP-0008, EXP-0009, and EXP-0010 without same-lineage retries,
+1. retain EXP-0008, EXP-0009, EXP-0010, and EXP-0011 without same-lineage retries,
    threshold changes, result reinterpretation, or old-artifact reuse;
-2. retain the completed ADR-0050 audit and merged EXP-0011 registration;
-3. merge additive binding 3, then run one wholly fresh no-clobber EXP-0011
-   attempt and report C1 honestly;
-4. run continuous detector/picker evaluation and baseline selection only after
+2. retain the completed ADR-0050 audit, registration, both corrections, all
+   three exact bindings, and the terminal EXP-0011 report;
+3. run continuous detector/picker evaluation and baseline selection only after
    a future C1-passing stream class exists; and
-5. continue bounded dependency-permitted engineering without inventing the
-   missing scientific evidence.
+4. continue bounded dependency-permitted engineering without inventing the
+   missing scientific evidence. The next bounded item is SC-RA-07's typed
+   observation-wait, compute, backend-publication, and delivery timing boundary
+   on the existing synthetic detection/pick path.
 
 Synthetic, component, and provider-seam evidence cannot satisfy scientific or
 warning gates. The machine-readable completion command must remain nonzero until
