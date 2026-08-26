@@ -1,0 +1,567 @@
+{
+  "schema_version": "eew.exp0011-stage-2-evaluation-report/1",
+  "date": "2026-08-25",
+  "experiment_id": "EXP-0011",
+  "gate_ids": [
+    "DSP Gate A",
+    "scientific Gate C1"
+  ],
+  "evidence_class": "historical_scientific_replay_without_latency_claim",
+  "binding": {
+    "registration_sha256": "08a086b47fd3700e5dfaf676796dc645a66349bde08b9b0413b412655e47f338",
+    "registration_correction_1_sha256": "999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17",
+    "registration_correction_2_sha256": "2adc3deb7770f9cd0e820527933d292474acfb138fd582eb8935f08400e5c09e",
+    "execution_binding_sha256": "bf3f26b17b9b19962f5c8e9920ca4ce6516816d88feab7e626443e481e7ce5ea",
+    "execution_binding_bytes": 24205,
+    "execution_binding_commit": "075c7ae3a5d5bb15a5410f0b0810e2313bebe26e",
+    "execution_binding_merge_commit": "8e70d099073b98f28c23145b32e71420c9022b27",
+    "execution_binding_merge_tree": "b933232c14fef1a7bf19caf1b6687a0051bf99c5",
+    "public_implementation_commit": "7b3e5bfec48a0e7554e7d8d9fd71ec93eb21b9db",
+    "public_main_commit": "e860e9eaaf28c3cb4beae242614fb2a5fe13e6e2",
+    "public_tree": "f3c88c7fe5a5683908db6235a2167ecc6ad5c817",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "stage_one_evaluation_sha256": "406018ef0047edfb724434592aede274ab25f7e43649c85c7c51ec0d1fbdb5cb",
+    "exp0010_registration_sha256": "696d15cdc04d4210573bfd783e6eff3d6c61153b2c77694b15de837ccef4b260",
+    "exp0010_registration_correction_sha256": "e034cd936c1022fb1f466578e8733c9af9cc28cd3e686f0fad30a5c97d8c82d7"
+  },
+  "execution": {
+    "started_at_utc": "2026-08-26T00:39:00.2332966Z",
+    "production_completed_at_utc": "2026-08-26T00:41:21.0624354Z",
+    "evaluation_completed_at_utc": "2026-08-26T00:51:16.5281167Z",
+    "post_merge_preflight": "pass",
+    "preflight_source_files_verified": 15,
+    "preflight_immutable_contract_files_verified": 7,
+    "preflight_receipt_objects_verified": 33,
+    "preflight_receipt_object_bytes": 325935849,
+    "preflight_sealed_prior_attempts_verified": 2,
+    "setup_only_directory_creation_error_before_parent_creation": true,
+    "setup_only_error_started_scientific_attempt": false,
+    "fresh_parent_created": true,
+    "fresh_parent_verified_empty": true,
+    "fresh_parent_outside_every_git_worktree": true,
+    "production_export_invocations": 1,
+    "production_export_exit": 0,
+    "offline_evaluator_invocations": 1,
+    "offline_evaluator_exit": 0,
+    "network_access_used": false,
+    "console_output_held_until_terminal_exit": true,
+    "partial_output_inspected": false,
+    "prior_exp0011_artifact_opened_copied_or_reused": false,
+    "old_exp0008_exp0009_or_exp0010_stage_two_artifact_opened_copied_or_reused": false,
+    "provider_listing_request_download_or_substitution": false,
+    "protected_access": false,
+    "private_review_plots_opened": false
+  },
+  "artifacts": {
+    "production_export": {
+      "schema_version": "eew.gate-a-event-rich-stage-2-production/9",
+      "sha256": "6db387b1c8d52ce34c9ccbc69609fc79170cf65b391b692dd21256ed2d1fa713",
+      "bytes": 201274192,
+      "freshly_generated": true,
+      "matches_prior_deterministic_hash": true,
+      "prior_artifact_reused": false,
+      "committed": false
+    },
+    "aggregate_evaluation": {
+      "schema_version": "eew.gate-a-record-target-reference-result/1",
+      "evaluator_identity": "eew-reference/gate-a-record-target-reference/1",
+      "sha256": "015279747e8c636156850665948487f16ade02b5dfd5bd34982c59828f6344df",
+      "bytes": 29746582,
+      "deterministic_summary_sha256": "caaf0a0c002f0eac2ff38e211d47a279ff231bab1b4361f4079c8c0e2d2ffe71",
+      "committed": false
+    },
+    "private_review": {
+      "file_count": 5,
+      "bytes": 1521783,
+      "committed": false,
+      "files": [
+        {
+          "station": "GSC",
+          "selection": "catalog_1",
+          "interval_id": "2017_041_1005_1020",
+          "matched_samples": 19850,
+          "bytes": 268430,
+          "sha256": "ecd1ca18c2c7841344f23d040a85f0ccfc6588dd7bcd437fbde8cc74e2231756"
+        },
+        {
+          "station": "GSC",
+          "selection": "catalog_2",
+          "interval_id": "2017_046_0610_0625",
+          "matched_samples": 10750,
+          "bytes": 130619,
+          "sha256": "a04f3aa027d8011258b3ea25f2f393cea75aa922e2dec7cefa77b66bea95d4c6"
+        },
+        {
+          "station": "GSC",
+          "selection": "reset_12",
+          "interval_id": "2017_041_1005_1020",
+          "matched_samples": 582,
+          "bytes": 235838,
+          "sha256": "c9dd495b7e792744ef7e6fd02e4e9647c775cdfa29b6bbc52ea1f47e12148269"
+        },
+        {
+          "station": "PASC",
+          "selection": "catalog_1",
+          "interval_id": "2017_041_1005_1020",
+          "matched_samples": 15600,
+          "bytes": 192144,
+          "sha256": "2c48d69f7c0d6cca31d00a24e2a00649abdba5a77c5fab16760442c6924d71d3"
+        },
+        {
+          "station": "PASC",
+          "selection": "catalog_2",
+          "interval_id": "2017_046_0610_0625",
+          "matched_samples": 1800,
+          "bytes": 694752,
+          "sha256": "59d199e0d2c94c97ba591e0cf11dd32334c0b91508f4a4f0669583a51845f85b"
+        }
+      ]
+    },
+    "sealed_console": {
+      "stdout_bytes": 367,
+      "stdout_sha256": "a87832b4f7cc7121e8ceb3b98761e21a3f192d670899a97ff17ae94fcb3e4046",
+      "stderr_bytes": 412,
+      "stderr_sha256": "451065748cc3fc17f0080d653d39ae7c04a4c905b8c237340f5592595523ebdc",
+      "committed": false
+    },
+    "registered_scientific_artifact_bytes": 232542557,
+    "retained_attempt_bytes_including_console": 232543336,
+    "maximum_private_artifact_bytes": 268435456,
+    "within_bound": true
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "os_caption": "Microsoft Windows 11 Pro",
+    "os_version": "10.0.26200",
+    "os_build": "26200",
+    "host": "x86_64-pc-windows-msvc",
+    "cpu": "AMD Ryzen 5 6600U with Radeon Graphics",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "ram_bytes": 21243588608,
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.5",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0"
+  },
+  "reference_processing": {
+    "identity": "evalresp-composed-bounded-target/1",
+    "fft_identity": "scipy.fft.first-even-next-fast-len-at-or-above-twice-native-segment/2",
+    "evalresp_identity": "ObsPy-1.5.0-Response.get_evalresp_response_for_frequencies-on-exact-numpy-rfftfreq/2",
+    "target_design_identity": "scipy.signal.butter+sosfreqz/1.18.0",
+    "target_high_pass_hz": 0.5,
+    "target_high_pass_order": 4,
+    "target_low_pass_hz": 20.0,
+    "target_low_pass_order": 4,
+    "anti_alias_identity": "scipy.signal.firwin+lfilter/1.18.0",
+    "anti_alias_cutoff_hz": 20.0,
+    "anti_alias_taps": 65,
+    "anti_alias_window": "hamming",
+    "decimation_identity": "causal_100_to_50_semantic_index_factor_two/1",
+    "processor_invocations": 42,
+    "processed_native_samples": 2713048,
+    "minimum_fft_length": 98,
+    "maximum_fft_length": 183708,
+    "processor_invocations_equal_segment_count": true,
+    "fft_lengths_even": true,
+    "one_exact_frequency_array_for_evalresp_and_target": true,
+    "frequency_tolerance_or_interpolation": false,
+    "response_inverse_materialized_before_target": false,
+    "production_coefficients_used": false,
+    "production_values_used": false,
+    "production_runtime_fallback": false,
+    "water_level": null,
+    "frequency_taper": false,
+    "zero_mean": false,
+    "time_taper": false
+  },
+  "record_sample_alignment": {
+    "alignment_identity": "raw-record-content-sample-projection/1",
+    "segment_identity": "record-aware-precision-bounded-uninterrupted-segment/1",
+    "candidate_targets": 346800,
+    "status_counts": {
+      "mapped": 346800
+    },
+    "all_targets_mapped_once": true,
+    "record_count": 6479,
+    "segment_count": 42,
+    "transport_record_boundaries": 6449,
+    "signal_state_resets_at_transport_boundaries": 0,
+    "header_only_and_full_decode_topology_equal": true,
+    "waveform_amplitudes_used_to_build_plan": false,
+    "coalesced_trace_start_used_as_sample_identity": false,
+    "waveform_interpolation_used": false,
+    "fractional_grid_shift_used": false,
+    "fitted_shift_used": false,
+    "timestamp_relabeling_used": false,
+    "outcome_selected_exclusion_used": false,
+    "added_reference_signal_delay_nanos": 0,
+    "verdict": "pass"
+  },
+  "frozen_natural_limits": {
+    "candidate_samples_per_station": 30000,
+    "normalized_rmse_maximum": 0.02,
+    "rms_ratio_minimum": 0.98,
+    "rms_ratio_maximum": 1.02,
+    "absolute_peak_ratio_minimum": 0.95,
+    "absolute_peak_ratio_maximum": 1.05,
+    "zero_lag_pearson_minimum": 0.995,
+    "best_lag": 0,
+    "cross_correlation_lags": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ]
+  },
+  "response_grid": {
+    "fine_points": 16385,
+    "coarse_points": 4097,
+    "streams": [
+      {
+        "fdsn": "CI.GSC.--.HNE",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.GSC.--.HNN",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "unit": "ACC",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHE",
+        "unit": "VEL",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHN",
+        "unit": "VEL",
+        "verdict": "pass"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "unit": "VEL",
+        "verdict": "pass"
+      }
+    ],
+    "worst_fine_engine": {
+      "maximum_magnitude_error": 2.6645352591003757e-15,
+      "rms_magnitude_error": 5.166702858723123e-16,
+      "absolute_mean_delay_error_seconds": 8.008325939374986e-18,
+      "delay_error_spread_seconds": 3.410605131648481e-13
+    },
+    "worst_fine_corrected_transfer": {
+      "maximum_magnitude_error": 0.0004890380641913161,
+      "rms_magnitude_error": 0.00006397127179075403,
+      "absolute_mean_delay_error_seconds": 8.65409908253384e-7,
+      "delay_error_spread_seconds": 0.00010242592321370263
+    },
+    "reference_warning_count": 0,
+    "verdict": "pass"
+  },
+  "natural_record_comparison": {
+    "confidence_interval": "not_applicable_deterministic_full_registered_exposure",
+    "stations": [
+      {
+        "station": "GSC",
+        "instrument_class": "strong_motion",
+        "candidate_samples": 75950,
+        "sample_floor_pass": true,
+        "channels": [
+          {
+            "identity": "CI.GSC.--.HNE",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.10311625336764298,
+            "rms_ratio": 1.0080568882004686,
+            "absolute_peak_ratio": 0.9993238206645612,
+            "zero_lag_pearson": 0.9947582085016995,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.GSC.--.HNN",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.10617247818876008,
+            "rms_ratio": 1.006137234494303,
+            "absolute_peak_ratio": 1.0160887307709792,
+            "zero_lag_pearson": 0.9944168018829806,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.GSC.--.HNZ",
+            "compared_samples": 75950,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.14488945200304823,
+            "rms_ratio": 1.0155412937874082,
+            "absolute_peak_ratio": 1.0099808658312135,
+            "zero_lag_pearson": 0.98978307351504,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          }
+        ],
+        "canonical_axes": [
+          {
+            "identity": "east",
+            "normalized_rmse": 0.10311625336764298,
+            "rms_ratio": 1.0080568882004686,
+            "absolute_peak_ratio": 0.999323820664561,
+            "zero_lag_pearson": 0.9947582085016995,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "north",
+            "normalized_rmse": 0.10617247818876008,
+            "rms_ratio": 1.006137234494303,
+            "absolute_peak_ratio": 1.0160887307709792,
+            "zero_lag_pearson": 0.9944168018829806,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "z_up",
+            "normalized_rmse": 0.1448894520030482,
+            "rms_ratio": 1.0155412937874082,
+            "absolute_peak_ratio": 1.0099808658312135,
+            "zero_lag_pearson": 0.98978307351504,
+            "best_lag": 0,
+            "verdict": "fail"
+          }
+        ],
+        "canonical_station_output": {
+          "compared_samples": 75950,
+          "scalar_components_compared": 227850,
+          "missing_mappings": 0,
+          "normalized_rmse": 0.1166183116254442,
+          "rms_ratio": 1.0091275042666883,
+          "absolute_peak_ratio": 0.9878982912892834,
+          "zero_lag_pearson": 0.9933028690388254,
+          "best_lag": 0,
+          "failures": [
+            "normalized_rmse",
+            "zero_lag_pearson"
+          ],
+          "verdict": "fail"
+        },
+        "verdict": "fail"
+      },
+      {
+        "station": "PASC",
+        "instrument_class": "broadband",
+        "candidate_samples": 39650,
+        "sample_floor_pass": true,
+        "channels": [
+          {
+            "identity": "CI.PASC.00.HHE",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.2243462949604198,
+            "rms_ratio": 1.0255738318528598,
+            "absolute_peak_ratio": 1.0319621374667682,
+            "zero_lag_pearson": 0.9757807592444397,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "rms_ratio",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.PASC.00.HHN",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.12938841151037528,
+            "rms_ratio": 1.0110012834233446,
+            "absolute_peak_ratio": 1.0298653433780223,
+            "zero_lag_pearson": 0.9917802613419242,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          },
+          {
+            "identity": "CI.PASC.00.HHZ",
+            "compared_samples": 39650,
+            "missing_mappings": 0,
+            "normalized_rmse": 0.1598210671998753,
+            "rms_ratio": 1.0125788657205195,
+            "absolute_peak_ratio": 1.0189885060034918,
+            "zero_lag_pearson": 0.9874653984397728,
+            "best_lag": 0,
+            "failures": [
+              "normalized_rmse",
+              "zero_lag_pearson"
+            ],
+            "verdict": "fail"
+          }
+        ],
+        "canonical_axes": [
+          {
+            "identity": "east",
+            "normalized_rmse": 0.2243462949604198,
+            "rms_ratio": 1.0255738318528598,
+            "absolute_peak_ratio": 1.0319621374667682,
+            "zero_lag_pearson": 0.9757807592444397,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "north",
+            "normalized_rmse": 0.12938841151037528,
+            "rms_ratio": 1.0110012834233446,
+            "absolute_peak_ratio": 1.0298653433780223,
+            "zero_lag_pearson": 0.9917802613419242,
+            "best_lag": 0,
+            "verdict": "fail"
+          },
+          {
+            "identity": "z_up",
+            "normalized_rmse": 0.1598210671998753,
+            "rms_ratio": 1.0125788657205195,
+            "absolute_peak_ratio": 1.0189885060034918,
+            "zero_lag_pearson": 0.9874653984397728,
+            "best_lag": 0,
+            "verdict": "fail"
+          }
+        ],
+        "canonical_station_output": {
+          "compared_samples": 39650,
+          "scalar_components_compared": 118950,
+          "missing_mappings": 0,
+          "normalized_rmse": 0.15633419573925006,
+          "rms_ratio": 1.0141856766135384,
+          "absolute_peak_ratio": 1.0427532782909181,
+          "zero_lag_pearson": 0.9880499460067522,
+          "best_lag": 0,
+          "failures": [
+            "normalized_rmse",
+            "zero_lag_pearson"
+          ],
+          "verdict": "fail"
+        },
+        "verdict": "fail"
+      }
+    ],
+    "every_channel_axis_and_station_output_best_lag_zero": true,
+    "every_channel_axis_and_station_output_failed_normalized_rmse": true,
+    "every_channel_axis_and_station_output_failed_zero_lag_pearson": true,
+    "additional_rms_ratio_failure": "CI.PASC.00.HHE_and_canonical_east",
+    "verdict": "fail"
+  },
+  "physical_review": {
+    "automated_status": "pending",
+    "human_status": "not_performed_after_terminal_numerical_fail",
+    "review_could_change_gate_verdict": false,
+    "quiet_noisy": {
+      "GSC_eligible_windows": 0,
+      "PASC_eligible_windows": 0,
+      "status": "unavailable"
+    },
+    "catalog_context": {
+      "GSC_written": 2,
+      "GSC_unavailable": 1,
+      "PASC_written": 2,
+      "PASC_unavailable": 1
+    },
+    "continuity": {
+      "GSC_written": 1,
+      "GSC_unavailable": 11,
+      "PASC_written": 0,
+      "PASC_unavailable": 8
+    },
+    "morphology": {
+      "impulsive": "unreviewed",
+      "emergent": "unreviewed"
+    },
+    "instrument_classes": {
+      "GSC_strong_motion": "private_aids_generated_but_unreviewed",
+      "PASC_broadband": "private_aids_generated_but_unreviewed"
+    },
+    "verdict": "incomplete_and_not_needed_to_distinguish_terminal_fail"
+  },
+  "paired_predecessor_comparison": {
+    "predecessor": "EXP-0010",
+    "common_registered_slices": 14,
+    "predecessor_failed_slices": 14,
+    "exp0011_failed_slices": 14,
+    "maximum_absolute_normalized_rmse_delta": 0.0006220827952233277,
+    "maximum_absolute_rms_ratio_delta": 0.0001653741623692806,
+    "maximum_absolute_peak_ratio_delta": 0.000321043962965728,
+    "maximum_absolute_zero_lag_pearson_delta": 0.00009424731635854222,
+    "accuracy_or_authority_claim": false,
+    "interpretation": "descriptive same-exposure metric deltas only; both lineages fail every registered channel/axis/station slice"
+  },
+  "validation": {
+    "public_bounded_target_audit_v3": "pass",
+    "public_bounded_target_audit_v1_v2_reproduction": "pass",
+    "exact_public_tree_local_rust_gate": "pass_1402_tests_28107_fuzz_cases",
+    "exact_public_tree_locked_python_gate": "pass_241_tests",
+    "github_actions_run": 32915211275,
+    "github_actions_jobs": 12,
+    "github_actions_jobs_with_executed_steps": 0,
+    "github_actions_evidence": "none_infrastructure_refusal_before_checkout",
+    "independent_review": "unobserved"
+  },
+  "verdict": {
+    "stage_one": "pass",
+    "record_sample_alignment": "pass",
+    "response_grid": "pass",
+    "natural_record_comparison": "fail",
+    "physical_review": "pending_with_required_classes_unavailable",
+    "stage_two_numerical": "fail",
+    "dsp_gate_a": "fail",
+    "scientific_gate_c1": "fail_stage_two_numerical_threshold",
+    "experiment": "complete_fail",
+    "same_lineage_retry_authorized": false,
+    "real_data_detector_tuning_authorized": false,
+    "detector_or_picker_selection_authorized": false
+  },
+  "claim_limits": {
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_reconstructive_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_stage_one_or_stage_two_results_committed": false,
+    "private_plots_committed": false,
+    "console_logs_committed": false
+  }
+}

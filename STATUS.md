@@ -347,10 +347,26 @@ SHA-256
 24,205 bytes. It binds the original registration, both corrections, both
 invalid attempts and nonreuse rules, the exact public commit/tree, all source
 and lock hashes, the three public fixtures, commands, resource caps, and claim
-limits. It must merge before another wholly fresh private attempt; no private
-reaccess has occurred after correction 2.
+limits. It merged at
+`8e70d099073b98f28c23145b32e71420c9022b27`, tree
+`b933232c14fef1a7bf19caf1b6687a0051bf99c5`, before any further private
+access.
 
-### 3.5 Exact next scientific action
+The one post-binding attempt passes every value-free preflight, freshly
+generates the deterministic 201,274,192-byte production export without reusing
+either prior artifact, and completes the exact-frequency evaluator once while
+offline and without partial inspection. All 346,800 targets map exactly once,
+header/full topology agrees, 6,449 transport boundaries cause zero signal-state
+resets, the bounded-target processor runs once for each of 42 segments, and all
+six response grids pass. Every one of the 14 registered natural
+channel/axis/station slices nevertheless fails the frozen normalized-RMSE and
+zero-lag-Pearson limits; PASC HHE/east also fails the RMS-ratio band. EXP-0011,
+DSP Gate A, and C1 therefore close at registered
+`fail_stage_two_numerical_threshold`, with no same-lineage retry and no
+completion-row change. Full class-4 evidence is in
+`evidence/reports/2026-08-25-exp0011-stage-2-evaluation.{md,json}`.
+
+### 3.5 Terminal scientific disposition
 
 ```text
 retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
@@ -364,8 +380,10 @@ retain EXP-0005, EXP-0008, and EXP-0009 as distinct insufficient lineages
 → retain merged additive binding 2 and the second pre-metric grid refusal
 → retain ADR-0053 and correction 2
 → retain merged public PR #106 and its complete local gate
-→ merge additive binding 3 before another wholly fresh attempt
-→ report EXP-0011 and C1 honestly without same-lineage outcome selection
+→ retain merged additive binding 3 and the sole valid fresh execution
+→ retain EXP-0011 as a distinct terminal numerical failure
+→ keep C1-dependent detector tuning and selection closed
+→ require a genuinely new pre-registered strategy for any scientific successor
 ```
 
 Do not:
@@ -376,24 +394,27 @@ Do not:
   review class;
 - add another EXP-0009 interpretation after its valid scientific result.
 - retry EXP-0010, revise its thresholds, or reinterpret its completed result.
-- open private data before the exact-frequency EXP-0011 public merge and
-  additive binding 3.
+- retry EXP-0011, revise its thresholds or target, reuse any of its three
+  production artifacts, or reinterpret its completed result.
 
 ## 4. Software-completion critical path
 
 ```text
-S1. Merge binding 3 and freshly evaluate the ADR-0053 exact-frequency
-    correction; keep C1 and detector tuning closed until a valid pass
-S2. After a C1 pass, select and calibrate one transparent detector/picker baseline
-S3. Build bounded multi-hypothesis association
-S4. Produce point-source origin/location, explicit depth/magnitude state,
+S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
+    and selection closed until a genuinely new C1-passing stream class exists
+S2. Add versioned typed observation-wait, adapter-compute, backend-publication,
+    and delivery timing boundaries to the existing synthetic detection/pick path
+    for SC-RA-07, without tuning or a latency-performance claim
+S3. After a future C1 pass, select and calibrate one transparent detector/picker baseline
+S4. Build bounded multi-hypothesis association
+S5. Produce point-source origin/location, explicit depth/magnitude state,
     uncertainty, and P/S arrival fields
-S5. Publish the revisioned event/source slice through backend and console
-S6. Add station ground motion, source prediction, direct nowcast,
+S6. Publish the revisioned event/source slice through backend and console
+S7. Add station ground motion, source prediction, direct nowcast,
     observation update, intensity, and monitored-site impact
-S7. Add separate event and local experimental decision lifecycles
-S8. Measure one live provider profile and run live shadow
-S9. Complete reliability, signing, packaging, cross-platform, and release work
+S8. Add separate event and local experimental decision lifecycles
+S9. Measure one live provider profile and run live shadow
+S10. Complete reliability, signing, packaging, cross-platform, and release work
 ```
 
 The first major product milestone after C1 is:

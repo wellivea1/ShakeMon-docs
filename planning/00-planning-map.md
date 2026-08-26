@@ -219,8 +219,16 @@ Current application gaps include:
   passband control passes; a permanent 0.25/0.4/22/25 Hz reference taper makes
   every low-transition family fail, while all no-extra-prefilter controls pass.
   ADR-0051 and EXP-0011 pre-register an independent bounded combined-target
-  successor before implementation. It changes only the finalized reference;
-  no private access is yet authorized;
+  successor before implementation. ADR-0052 and ADR-0053 correct two
+  value-independent FFT/evalresp grid contradictions without changing the
+  corpus, production DSP, thresholds, or private values. Public PRs #104–#106
+  and three additive bindings merge in order before their respective attempts.
+  The final fresh offline attempt maps all 346,800 targets, preserves topology,
+  processes all 42 segments on the exact shared frequency grid, and passes all
+  six response grids, but every natural channel/axis/station slice still fails
+  frozen normalized RMSE and zero-lag Pearson. EXP-0011 and C1 therefore close
+  at registered `fail_stage_two_numerical_threshold`; no same-lineage retry,
+  target revision, threshold change, or old-artifact reuse is authorized;
 - association, location, arrival-field production, shaking/intensity production,
   and scientific decision production remain absent;
 - the map has bounded low-detail GIS context and a value-free monitored-site
@@ -295,8 +303,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → public scan isolates ObsPy linspace versus NumPy rfftfreq rounding mismatch
 → ADR-0053 and additive correction 2 require one exact shared frequency array
 → public exact-frequency correction merges through PR #106
-→ additive binding 3 and fresh attempt in that order
-→ never reuse sealed artifacts
+→ additive binding 3 merges before one entirely fresh offline attempt
+→ all targets map; topology, processor-call invariant, and six response grids pass
+→ every natural channel/axis/station slice still fails frozen NRMSE/Pearson
+→ EXP-0011 and C1 close at fail; no same-lineage retry or artifact reuse
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
