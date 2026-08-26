@@ -319,8 +319,10 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → disabled-by-default metadata ownership and pin-before-normalization merge into
   `eewd` through PR #111 with local fixtures, capture continuity, rollback,
   restart-unavailable state, and refusal before network-labelled execution
-→ add network-free StationXML 1.2 XSD conformance evidence after exact schema
-  provenance and redistribution review, without provider contact or live enablement
+→ ADR-0056 pins the exact StationXML 1.2 XSD identity but withholds its bytes
+  because the official release contains no redistribution license
+→ add a network-free caller-supplied XSD oracle plus project-authored
+  cross-language fixtures, without provider contact or live enablement
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
