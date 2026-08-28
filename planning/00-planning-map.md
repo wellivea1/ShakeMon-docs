@@ -376,8 +376,15 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   through public PR #120 at exact tree
   `767d7532e5e35099884fe00d465743346c8a6ad2`; no provider was contacted and no
   exposure, science, warning, or operational claim changed
-→ implement the bounded acquisition-exposure ledger and local capture-tee
-  composition next, then strict application/continuity ownership; no external
+→ the bounded acquisition-exposure ledger and local claim-aware capture-tee
+  composition are complete and locally verified as candidate
+  `f2753aa64cd3d0f745fc630b2dbd38905a927505`, exact tree
+  `efec2d1cbb658d664167d13e42da9810130b7e09`, merged without tree change through
+  public PR #121 at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`; hosted run
+  `33144376094` executed zero steps and the external review supplies source/
+  contract but not independent execution evidence
+→ publish the original exact local execution evidence, then implement ADR-0064
+  Package A configuration schema 3 and strict storage-root topology; no external
   provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

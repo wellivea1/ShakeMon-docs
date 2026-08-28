@@ -160,9 +160,16 @@ The claim-aware capture-run-ledger v2 portion of the first review unit is
 complete through public PR #120. It preserves version-1 readers and claims,
 binds execution mode/evidence/activation facts through every new object and
 result, and keeps complete exposure false. The capture-tee/acquisition seam is
-still unchanged. The next bounded unit is therefore the separate bounded
-acquisition-exposure ledger and local capture-tee composition; configuration
-schema 3 and application/continuity ownership remain later serial units.
+unchanged in that merged tree. The separate bounded acquisition-exposure ledger
+and local capture-tee composition are now complete and locally verified as
+candidate `f2753aa64cd3d0f745fc630b2dbd38905a927505`, exact tree
+`efec2d1cbb658d664167d13e42da9810130b7e09`, merged without tree change through
+public PR #121 at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`. Hosted run
+`33144376094` executed zero steps under the account-payment/spending-limit
+refusal; the external source/contract review adds no execution evidence. After
+the original local execution evidence merges, configuration schema 3 and strict
+storage-root topology are Package A, followed serially by application/
+continuity ownership.
 
 ## 8. Iteration 1 — replay and ledger
 
