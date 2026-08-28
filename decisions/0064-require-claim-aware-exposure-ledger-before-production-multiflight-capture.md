@@ -466,3 +466,9 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   `33144376094` executed zero steps under the account-payment/spending-limit
   refusal, and the separately recorded external review adds source/contract but
   not independent execution evidence
+- Package A configuration schema 3 and strict empty storage-root topology
+  implementation commit `dbee69d810a167f03fe73a4f92c69009327e407e`, merged
+  through public PR #122 at `52cb216210e9bed991983251e78ef9ac4437d525`, exact
+  tree `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`; the full local class-5/6
+  gate passes while hosted run `33153583336` executes zero steps, no provider
+  is contacted, and Package B application ownership remains separate

@@ -166,10 +166,18 @@ candidate `f2753aa64cd3d0f745fc630b2dbd38905a927505`, exact tree
 `efec2d1cbb658d664167d13e42da9810130b7e09`, merged without tree change through
 public PR #121 at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`. Hosted run
 `33144376094` executed zero steps under the account-payment/spending-limit
-refusal; the external source/contract review adds no execution evidence. After
-the original local execution evidence merges, configuration schema 3 and strict
-storage-root topology are Package A, followed serially by application/
-continuity ownership.
+refusal; the external source/contract review adds no execution evidence. The
+original local report is now published through internal PR #110. Package A
+configuration schema 3 and strict empty storage-root topology are implemented
+by public commit `dbee69d810a167f03fe73a4f92c69009327e407e`, merged through PR
+#122 at `52cb216210e9bed991983251e78ef9ac4437d525`, exact tree
+`d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`. The full local gate passes 1,590
+Rust tests, 251 selected Python tests, 22 differential cases, and 34,696
+deterministic fuzz-smoke cases. Hosted run `33153583336` executed zero steps.
+No provider was contacted and no row state or scientific/operational claim
+changed. Package B's single injected application/session/sequence/resume owner
+is next, followed serially by Package C continuity and Package D shutdown/
+recovery ownership.
 
 ## 8. Iteration 1 — replay and ledger
 

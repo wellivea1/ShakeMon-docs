@@ -383,9 +383,12 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   public PR #121 at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`; hosted run
   `33144376094` executed zero steps and the external review supplies source/
   contract but not independent execution evidence
-→ publish the original exact local execution evidence, then implement ADR-0064
-  Package A configuration schema 3 and strict storage-root topology; no external
-  provider contact or live/complete-exposure claim is authorized
+→ the original execution evidence and ADR-0064 Package A schema/topology are
+  merged through internal PR #110 and public PR #122 respectively; exact public
+  Package-A tree `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4` passes the full local
+  class-5/6 gate while hosted run `33153583336` executes zero steps
+→ implement Package B as one injected acquisition/session/sequence/resume owner;
+  no external provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
