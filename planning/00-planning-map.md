@@ -361,6 +361,9 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0062 requires shared exact format-1 object plans, target-bound temporary
   identity, bounded exact inventory, a blocking-worker-owned activity lease,
   conservative multi-inflight reservations, and an ordered loss barrier
+→ ADR-0063 corrects the unreleased authorization contract so caller cancellation
+  and pre-return storage-integrity withholding cannot be mislabeled as branch
+  loss, prior loss, or acquisition commitment
 → implement and gate that local-fixture component without production
   application wiring, provider contact, or capacity/latency qualification
 → continuous detector/picker evaluation only after a C1-passing stream class
