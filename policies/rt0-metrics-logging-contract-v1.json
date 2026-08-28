@@ -1,0 +1,197 @@
+{
+  "schema_version": "eew.rt0-metrics-logging-contract/1",
+  "contract_id": "rt0-non-scientific-observability-v1",
+  "date": "2026-08-28",
+  "status": "accepted_as_activation_input_not_implemented_result_schema",
+  "lineage": {
+    "decision": "ADR-0065",
+    "rights_retention_policy": "rt0-epos-france-local-v1"
+  },
+  "result": {
+    "machine_schema": "eew.rt0-result/1",
+    "metrics_schema": "eew.rt0-metrics/1",
+    "human_report_required": true,
+    "machine_report_required": true,
+    "create_new_no_clobber": true,
+    "canonical_json_required": true,
+    "registration_and_result_hash_binding_required": true,
+    "raw_payload_bytes_permitted": false,
+    "local_paths_permitted": false,
+    "free_form_provider_errors_permitted": false
+  },
+  "counter_metrics": [
+    "accepted_records",
+    "accounting_failures",
+    "alarms",
+    "complete_frames",
+    "connection_attempts",
+    "duplicate_conflicting_records",
+    "duplicate_identical_records",
+    "excluded_complete_frames",
+    "exposure_events",
+    "finalized_files",
+    "forwarded_records",
+    "framing_or_identity_rejections",
+    "gaps_or_discontinuities",
+    "incomplete_objects",
+    "lost_or_withheld_records",
+    "manifest_or_readback_failures",
+    "original_payload_bytes",
+    "persisted_records",
+    "reconnects",
+    "recovery_required_outcomes",
+    "rejected_records",
+    "requested_streams",
+    "resume_advances",
+    "resume_resets_or_unavailable",
+    "sessions",
+    "temporary_peak_bytes",
+    "verified_records"
+  ],
+  "scalar_metrics": [
+    {
+      "id": "actual_start_utc_unix_nanos",
+      "unit": "unix_nanoseconds",
+      "availability": "always_after_contact_attempt"
+    },
+    {
+      "id": "actual_stop_utc_unix_nanos",
+      "unit": "unix_nanoseconds",
+      "availability": "always_after_finalization_or_recovery_classification"
+    },
+    {
+      "id": "monotonic_run_duration_nanos",
+      "unit": "nanoseconds",
+      "availability": "when_monotonic_start_and_stop_exist"
+    },
+    {
+      "id": "maximum_observed_queue_depth",
+      "unit": "records",
+      "availability": "always"
+    },
+    {
+      "id": "minimum_observed_free_bytes",
+      "unit": "bytes",
+      "availability": "when_capacity_probe_valid"
+    },
+    {
+      "id": "raw_objects_remaining_at_report",
+      "unit": "objects",
+      "availability": "always"
+    }
+  ],
+  "duration_histogram_metrics": [
+    "clock_valid_holdover_interval_micros",
+    "enqueue_wait_micros",
+    "inter_arrival_micros",
+    "local_frame_read_micros",
+    "manifest_finalize_micros",
+    "persistence_micros",
+    "readback_verify_micros",
+    "storage_sync_micros",
+    "tee_resolution_micros"
+  ],
+  "duration_histogram_upper_bounds_micros": [
+    10,
+    25,
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2500,
+    5000,
+    10000,
+    25000,
+    50000,
+    100000,
+    250000,
+    500000,
+    1000000,
+    5000000
+  ],
+  "byte_histogram_metrics": [
+    "compressed_chunk_bytes",
+    "original_record_bytes"
+  ],
+  "byte_histogram_upper_bounds": [
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216
+  ],
+  "clock_metrics": {
+    "states": [
+      "degraded",
+      "invalid_stop",
+      "monitor_lost_stop",
+      "sleep_resume_stop",
+      "valid"
+    ],
+    "offset_and_uncertainty_unit": "microseconds",
+    "offset_and_uncertainty_reported_only_when_observed": true,
+    "invalid_intervals_retained": true
+  },
+  "data_age_metric": {
+    "id": "provider_record_end_to_local_receipt_age_micros",
+    "reported_only_when_provider_time_and_local_clock_are_valid": true,
+    "called_network_latency": false,
+    "negative_or_uncertain_values_suppressed": true,
+    "suppressed_sample_count_reported": true
+  },
+  "histogram_rules": {
+    "buckets_are_upper_bound_inclusive": true,
+    "overflow_bucket_required": true,
+    "missing_sample_count_required": true,
+    "sample_count_required": true,
+    "units_required": true,
+    "floating_point_mean_required": false,
+    "percentiles_invented_from_empty_or_sparse_data": false
+  },
+  "ordinary_logging": {
+    "structured_only": true,
+    "redacted_logging_required": true,
+    "maximum_local_retention_seconds": 86400,
+    "automatic_upload": false,
+    "allowed_fields": [
+      "bounded_count_or_size",
+      "clock_health_enum",
+      "continuity_generation",
+      "event_ordinal",
+      "failure_category_enum",
+      "registration_id",
+      "run_id",
+      "schema_id",
+      "stop_reason_enum"
+    ],
+    "forbidden_fields": [
+      "credential_or_secret",
+      "dns_address_or_peer_ip",
+      "free_form_provider_error",
+      "local_absolute_or_relative_path",
+      "provider_response_body",
+      "raw_payload_bytes",
+      "raw_payload_excerpt",
+      "restricted_metadata",
+      "user_or_machine_account_name"
+    ],
+    "payload_hash_in_ordinary_log": false,
+    "exact_evidence_hashes_remain_in_immutable_ledgers_not_ordinary_logs": true
+  },
+  "claim_limits": {
+    "transport_measurements_are_not_one_way_network_latency": true,
+    "local_component_timing_is_not_end_to_end_warning_latency": true,
+    "finite_exposure_is_not_availability_or_reliability_qualification": true,
+    "no_scientific_or_warning_metric": true
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": "eew.rt0-local-policy-freeze-report/1",
+  "date": "2026-08-28",
+  "evidence_class": 6,
+  "scope": "conservative_rt0_local_policy_inputs_without_activation_or_contact",
+  "lineage": {
+    "internal_base_commit": "ac551559cb2f85a283f30dc17d4f8c1890de3240",
+    "internal_base_tree": "aa5652ffcfbe0b46ffa1624e8afa42eff02bdde7",
+    "public_main_commit": "fb63e366c34b43a92431f468700cd6230b184dde",
+    "public_tree": "f366e117fd0fb0c13968500745cfd00696b1fecc",
+    "decision": "ADR-0065"
+  },
+  "artifacts": {
+    "adr_sha256": "aa4a618596e8a19d8fc8f3c9e7c6411dbf755528ffcc9eb4b36636a1b972571e",
+    "rights_retention_policy": {
+      "schema_version": "eew.rt0-rights-retention-policy/1",
+      "policy_id": "rt0-epos-france-local-v1",
+      "sha256": "38ee2ed14dc74122df29e4f547998112b074a5877e025194de89db7d61e4a6cb"
+    },
+    "metrics_logging_contract": {
+      "schema_version": "eew.rt0-metrics-logging-contract/1",
+      "contract_id": "rt0-non-scientific-observability-v1",
+      "sha256": "c0863cee680a65007a6fc0cfc9171e9ebdd123d44ea4c9eaacda200b4b98b759"
+    },
+    "incident_revocation_procedure": {
+      "schema_version": "eew.rt0-incident-revocation-procedure/1",
+      "procedure_id": "rt0-stop-incident-revocation-v1",
+      "sha256": "2e0815e8af8dda9204574a27a8d6c7b1dcadcf002fcdabb21f9d850de7d523fe"
+    }
+  },
+  "provider_scope": {
+    "provider_id": "epos-france-direct",
+    "network": "FR",
+    "permanent_open_only": true,
+    "restricted_or_temporary_networks": false,
+    "credential": false,
+    "failover_or_selector_widening": false,
+    "maximum_connections": 1,
+    "rights_recheck_maximum_age_seconds": 86400,
+    "attribution": "Data source: EPOS-France FR network, DOI 10.15778/RESIF.FR, licensed CC BY 4.0.",
+    "raw_redistribution": false,
+    "legal_certification": false
+  },
+  "maximum_run_limits": {
+    "duration_millis": 300000,
+    "records": 4096,
+    "original_payload_bytes": 67108864,
+    "finalized_bytes": 100663296,
+    "temporary_bytes": 33554432,
+    "raw_files": 64,
+    "payload_bytes": 16777216,
+    "in_flight_records": 8,
+    "priority_queue": 8,
+    "persistence_queue": 8,
+    "each_queue_wait_millis": 10,
+    "shutdown_drain_millis": 30000,
+    "exposure_events": 65536,
+    "exposure_object_bytes": 65536,
+    "reconnects": 1,
+    "retries": 0,
+    "capacity_check_millis": 1000,
+    "staging_bytes": 33554432,
+    "operator_reserve_bytes": 67108864,
+    "stop_free_bytes": 100663296,
+    "warning_free_bytes": 201326592,
+    "required_available_bytes": 201326592
+  },
+  "retention": {
+    "tier": "hot_local",
+    "start_deadline_after_freeze_seconds": 900,
+    "raw_expiry_after_freeze_seconds": 86400,
+    "deletion_grace_seconds": 14400,
+    "backup": "prohibited",
+    "encryption": "not_required_approved",
+    "automatic_deletion": false,
+    "secure_erasure_claimed": false,
+    "cloud_sync_indexing_upload_or_repository_storage": false,
+    "manual_registered_whole_object_deletion": true,
+    "intent_and_final_tombstone_required": true
+  },
+  "observability": {
+    "machine_result_schema": "eew.rt0-result/1",
+    "metrics_schema": "eew.rt0-metrics/1",
+    "fixed_histogram_buckets": true,
+    "ordinary_log_retention_seconds": 86400,
+    "ordinary_logs_structured_and_redacted": true,
+    "raw_credentials_paths_peer_addresses_restricted_metadata_and_free_form_errors_in_logs": false,
+    "data_age_called_network_latency": false,
+    "scientific_or_warning_metrics": false
+  },
+  "incident_and_revocation": {
+    "mandatory_stop_triggers": 8,
+    "automatic_retry": false,
+    "same_registration_reuse": false,
+    "new_contact_requires_new_registration_and_approvals": true,
+    "named_role_assignments_complete": false,
+    "independent_reviews_complete": false,
+    "deletion_implementation_present": false,
+    "revocation_enforcement_present": false
+  },
+  "validation": {
+    "json_objects_parsed": 3,
+    "sorted_unique_arrays": "pass",
+    "histogram_bounds_strictly_increasing": "pass",
+    "capacity_arithmetic": "pass",
+    "exposure_event_arithmetic": "pass",
+    "stop_trigger_count": "pass",
+    "sha256_binding": "pass",
+    "spelling_and_diff_check": "pass"
+  },
+  "contact_accounting": {
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "raw_provider_bytes_retained": false
+  },
+  "gate_dispositions": {
+    "local_policy_subcheck": "pass",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "format_two": false,
+    "recovery": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Create ADR-0066 and implement bounded compressed capture format 2 with strict format-1 compatibility",
+  "authorizes_waveform_request_by_itself": false
+}

@@ -70,6 +70,11 @@ response parser, and both existing format-1 capture readers now share their
 production byte boundaries with unit tests, a deterministic cross-platform
 smoke runner, and pinned cargo-fuzz AddressSanitizer targets. All five current
 parser sub-scopes have passing local sanitizer evidence.
+The strict `eew.raw-capture.activation/1` reader is a sixth separately registered
+untrusted-input boundary with unit tests, six reviewed corpus seeds, 1,098
+deterministic smoke cases, and a pinned 100,000-run hosted AddressSanitizer job.
+Hosted run `33186024171` executed zero steps under account billing/spending-limit
+refusal, so this reader has no sanitizer evidence yet.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a
