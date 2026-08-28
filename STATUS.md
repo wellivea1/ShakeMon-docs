@@ -19,7 +19,7 @@ Public main:        e787defb7b7af702895d2090e2d7be33eb1c8978
 Reviewed PR head:   77d71299e60d4f1f97f3c1f468c54a6739a6ff38
 Exact public tree:  613136986a79590d55ce81ea91088c193b4bcfab
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 Package E no-go disposition complete; RT0 externally blocked on explicit authority
+Current bounded milestone: RT0 authority recorded and EPOS-France rights refreshed; activation reader next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -1082,19 +1082,33 @@ SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. It establishes no
 provider rights, complete exposure, recovery, latency, throughput, science,
 warning, public-candidate, or operational claim.
 
-Package E is complete only as an activation no-go disposition. RT0 provider-
-contact/start authority is absent, RT0 was not started, and no provider was
-contacted. Detector selection, association, and downstream science also remain
-closed until a genuinely new stream class passes the frozen C1 prerequisite.
+On 2026-08-28 the user explicitly authorized RT0. The canonical follow-up is
+`evidence/reports/2026-08-28-rt0-epos-france-rights-refresh.{md,json}`; its
+human and machine SHA-256 values are respectively
+`5b2a365e4d28410ea51d3b0bca28b7439bf78f2e7cbb6b3fcd30df6835950ffa`
+and `6563df09807e337b6a47167424f6066b56801bc14eff327878e405357386c504`.
+Five official EPOS-France pages, the CC BY 4.0 legal code, and the FR DataCite
+record were fetched as exact bytes, hashed in memory, and discarded. The
+refresh confirms the open-data/attribution basis, permanent `FR` SeedLink
+service, DOI `10.15778/RESIF.FR`, and the provisional exact ABJF/AGO/ARGR
+`00HH?.D` set. No SeedLink endpoint was contacted and no payload was requested.
+
+User contact/start authority is now present, but all G01-G11 activation gates
+remain `no_go`: the accountable local rights/retention decision, current no-
+retention preflight, activation reader/instance, format 2, reference host/clock,
+recovery/long-run evidence, named owners, stop/revocation approval, and
+independent security/operations review remain absent. Detector selection,
+association, and downstream science also remain closed until a genuinely new
+stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: do not begin RT0. A future campaign must first obtain
-separate explicit provider-contact/start authority and complete the frozen
-rights artifact, activation registration/instance, retention/deletion/tombstone
-rules, reference-host/clock/capacity profile, recovery and long-duration drills,
-named ownership, stop/revocation approval, and independent security/operations
-review. Authority alone does not satisfy the other G01-G11 gates.
+Immediate bounded action: implement and locally gate the strict
+`eew.raw-capture.activation/1` reader/validator without enabling provider
+execution. Then freeze the remaining rights/retention policy and continue the
+format-2, reference-host, recovery/clock, ownership, stop/revocation, and
+independent-review units. The authorized no-retention preflight remains
+separate; no waveform payload request may occur until every G01-G11 gate passes.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -1136,9 +1150,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: Packages A-D merged; Package E activation no-go disposition complete; RT0 not authorized
+Raw capture/integrity: RT0 authority present; official rights refresh recorded; all payload activation gates still no-go
 CI/replay/corpus: 1,626 Rust/local and 251 Python gates healthy; run 33172747794 had zero executed steps
-Security/remediation: all G01-G11 live gates remain no-go; provider execution remains rejected before runtime
+Security/remediation: no SeedLink contact/payload; activation reader, host evidence, named owners, and independent review remain
 ```
 
 ### H1 user testing

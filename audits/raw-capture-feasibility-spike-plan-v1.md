@@ -15,13 +15,17 @@ payload is requested or retained. It does not select a region or provider,
 grant data rights, authorize Iteration 0.5, implement an ingress adapter, or
 permit scientific waveform processing.
 
-The current disposition is **no-go**. No provider-specific raw-retention right,
-selected-region ADR, reference host, clock-quality profile, continuous-capture
-format, retention-tier/deletion policy, priority tee/loss ledger, owned long-
-running fuzz operation, incident owner, or activation ADR exists. ADR-0059 and
-public PR #115 add finite software bounds, a quota-aware capacity guard,
-scheduled stop, and received-frame exclusion accounting to format 1, but those
-component results cannot satisfy the missing live gates.
+The current disposition is **no-go**. ADR-0026 selects metropolitan France and
+direct EPOS-France for development; ADR-0064 Packages A-D implement the bounded
+injected ownership/loss/finalization path; and the user explicitly authorized
+provider contact and a conditional RT0 start on 2026-08-28. The fresh official-
+source rights observation is bound in
+`../evidence/reports/2026-08-28-rt0-epos-france-rights-refresh.{md,json}`.
+Those facts do not supply an accountable run-specific rights/retention
+decision, immutable activation registration, qualified format 2, reference
+host/clock profile, host recovery and long-run campaigns, named owners,
+stop/revocation approval, or independent security/operations review. No
+SeedLink contact or waveform payload request occurred during the refresh.
 
 An eventual spike remains experimental research. It must not claim earthquake
 detection, warning capability, provider qualification, service availability,
@@ -53,8 +57,8 @@ gate stops the run; it does not merely downgrade a dashboard.
 
 | Gate | Required evidence before activation | Current disposition |
 |---|---|---|
-| G01 - provider rights | Provider/network-specific terms or written permission separately cover access, local raw-byte retention, duration, attribution, access controls, deletion, backup, derived statistics, and redistribution. Redistribution defaults to prohibited. The evidence records source URL/document, retrieval date, content hash, reviewer, expiry/recheck date, and any rate or credential conditions. | `no_go`: dated provider-policy observations and the ADR-0026 development rationale exist, but no frozen run-specific artifact separately binds raw retention, duration, attribution, access, deletion, backup, derived statistics, redistribution, recheck, and accountable approval. |
-| G02 - selected region and exact feeds | The Iteration 0 audit compares at least two plausible regions, then an accepted region ADR names the exact provider, endpoint, protocol version, selectors, instrument classes, metadata source, expected recordization, known dependencies, and unsupported scientific tracks. | `no_go`: ADR-0026 accepts metropolitan France and direct EPOS-France as the initial development path, but no final activation registration fixes the exact current endpoint, protocol, selectors, stream set, metadata dependency, recordization, and unsupported tracks for RT0. |
+| G01 - provider rights | Provider/network-specific terms or written permission separately cover access, local raw-byte retention, duration, attribution, access controls, deletion, backup, derived statistics, and redistribution. Redistribution defaults to prohibited. The evidence records source URL/document, retrieval date, content hash, reviewer, expiry/recheck date, and any rate or credential conditions. | `no_go`: the 2026-08-28 refresh hash-binds current EPOS-France open-data, restricted-data, SeedLink, citation, DOI, CC BY 4.0, and DataCite sources and records user contact/start authority. The provider-source refresh passes its bounded class-6 check, but no accountable reviewer has frozen the exact local retention duration, access, deletion/tombstone, backup, derived-statistics, redistribution, attribution, and recheck policy in an activation registration. |
+| G02 - selected region and exact feeds | The Iteration 0 audit compares at least two plausible regions, then an accepted region ADR names the exact provider, endpoint, protocol version, selectors, instrument classes, metadata source, expected recordization, known dependencies, and unsupported scientific tracks. | `no_go`: ADR-0026 accepts metropolitan France/direct EPOS-France, and the prior observation supplies the provisional exact set `FR_ABJF:00HH?.D`, `FR_AGO:00HH?.D`, and `FR_ARGR:00HH?.D` at `rtserve.resif.fr:18000` over plaintext SeedLink 3.1. No current no-retention preflight or final activation registration yet proves and freezes that exact open permanent-network set. |
 | G03 - inventory and protocol compatibility | A no-retention preflight demonstrates that the registered client and provider advertise the exact intended streams and protocol behavior. Negative or ambiguous inventory evidence is not silently reinterpreted, retried, or widened. | `no_go`: bounded historical development and negative observations exist, but no current no-retention preflight is bound to an immutable activation registration and its exact intended streams. |
 | G04 - untrusted-input security | SEC-001 is closed for the exact transport/framing parser through bounded-allocation tests, malformed and oversized cases, version negotiation tests, a fuzz target with retained regression cases, and security review. Transport authentication or its absence has an accepted threat disposition. | `no_go`: stable/component parser, malformed-input, conformance, and deterministic/cargo-fuzz evidence exists, but remote Linux observation, longer owned sanitizer campaigns, named triage ownership, an exact provider transport/authentication disposition, and independent security review remain absent. |
 | G05 - clock quality | The reference host exposes monitored UTC synchronization state, estimated offset/uncertainty, source, last successful update, holdover state, and sleep/resume discontinuities. The registration fixes valid/degraded/invalid thresholds. UTC stamps cross-system receipt; injected monotonic time measures local ordering and durations. Invalid clock intervals remain recorded but cannot support data-age or latency claims. | `no_go`: UTC and monotonic types exist, but no registered reference-host clock monitor, uncertainty/holdover/sleep-resume profile, valid/degraded/invalid thresholds, or long-run clock evidence exists. |
@@ -63,7 +67,7 @@ gate stops the run; it does not merely downgrade a dashboard.
 | G08 - forwarding, backpressure, and loss accounting | One stamped immutable record is the source for both the bounded priority-forwarding branch and off-path persistence. Every queue has a fixed capacity and monotonic wait budget. Persistence cannot silently stall forwarding; full/closed queues, disk pressure, shutdown timeout, and rejected records create an ordered loss/gap disposition. No record is silently dropped, and any loss invalidates complete-exposure claims. | `no_go`: ADR-0064 Packages A-D now integrate the injected acquisition/session owner, bounded priority/persistence tee, acquisition-exposure ledger, continuity acknowledgements, and application finalization with explicit loss and final cross-checks. Registered-live execution remains disabled; no qualified provider path or live complete-exposure evidence exists. |
 | G09 - platform and recovery evidence | The selected OS, filesystem, mount options, storage device, runtime identity, CPU/RAM, and toolchain are recorded. Tests cover restart/resume, duplicate identity, stale resume state, incomplete/orphan temporary files, no-clobber finalization, permission loss, disk full, abrupt termination, read-back, and recovery. Atomicity and durability claims are limited to measured platform guarantees. | `no_go`: Package D adds injected owner-drop/open-ledger, tamper, raw-loss, mixed-root, and repeated inspect-only restart evidence. No registered reference host/filesystem, real abrupt process exit, disk-full/quota, permission-loss, durability, or live restart/resume campaign exists; recovery mutation remains unauthorized. |
 | G10 - bounded run and measured report contract | A strict versioned registration and result schema bind code/build/config hashes, provider-rights evidence, region/feed identity, host/filesystem/clock profile, all limits, commands, start/stop rules, and report paths. The result reports every registered measure and failure without replacing prior evidence. | `no_go`: strict component configuration, preflight, ledger, exposure, summary, and application-diagnostic schemas exist, including a structural activation path/hash requirement. No released provider-specific activation reader or immutable instance binds rights, exact feed, reference host/filesystem/clock, binaries, commands, owners, and report paths, so no live result instance is authorized. |
-| G11 - accountable activation | Named data/provenance, security, engineering, and operations reviewers sign an accepted activation ADR. It records rollback, deletion, incident response, provider contact, and who may start/stop the run. Ordinary CI remains network-free and credential-free. | `no_go`: no accepted activation ADR names the required reviewers or grants exact provider-contact, start, stop, rollback, deletion, and incident authority. The prior component external review does not satisfy independent activation security or operations review. |
+| G11 - accountable activation | Named data/provenance, security, engineering, and operations reviewers sign an accepted activation ADR. It records rollback, deletion, incident response, provider contact, and who may start/stop the run. Ordinary CI remains network-free and credential-free. | `no_go`: the user now grants provider-contact and conditional RT0-start authority, but no accepted activation ADR names the required data/provenance, security, engineering, and operations reviewers or freezes exact stop, rollback, deletion, and incident ownership. Independent activation security and operations review remain absent. |
 
 ## Required activation registration
 
@@ -261,12 +265,13 @@ Capture-feasibility verdict: `no_go` / `insufficient_evidence` for every live
 execution claim. No provider was contacted and no raw payload was requested,
 received, retained, or redistributed while producing this plan.
 
-The next bounded action is to implement and locally test the single-purpose Rust
-executor and strict result validator for the frozen GeoNet `NZ` and GEOFON `CX`
-metadata-only comparison. It must use local fixtures/mocks only and must not
-execute either request, retry the frozen EarthScope registration, request
-waveform payloads, retain provider bytes, authorize Iteration 0.5, or begin
-scientific processing.
+The next bounded action is to implement and locally test the strict
+`eew.raw-capture.activation/1` reader and validator. It must bind every rights,
+feed, software, host, clock, format, limit, retention, operations, reviewer, and
+claim field required above while leaving provider execution disabled. A later
+separately registered no-retention INFO/inventory preflight may contact only the
+authorized EPOS-France endpoint; no waveform payload request may occur until
+every G01-G11 gate passes in one committed activation registration.
 
 ## Provenance
 

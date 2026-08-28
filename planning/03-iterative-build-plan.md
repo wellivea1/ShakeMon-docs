@@ -230,6 +230,20 @@ contacted, and the campaign has reached the explicit external provider-contact/
 start-authority blocker. A later RT0 attempt requires a separate prompt and
 every other hard gate must still pass.
 
+That external authority changed on 2026-08-28 when the user explicitly
+authorized RT0. The official-source refresh is now recorded in
+`evidence/reports/2026-08-28-rt0-epos-france-rights-refresh.{md,json}`. It
+hash-binds the current EPOS-France open/restricted-data, SeedLink, citation,
+network-DOI, CC BY 4.0, and DataCite sources without retaining their bodies. It
+also carries forward the provisional exact permanent-`FR` ABJF/AGO/ARGR
+`00HH?.D` set. No SeedLink contact or payload request occurred. Authority alone
+does not pass G01-G11: the next dependency is the strict public
+`eew.raw-capture.activation/1` reader, followed by the remaining local policy,
+format-2, host/clock/recovery, long-run, ownership, stop/revocation, and
+independent-review evidence. Only a registered no-retention preflight may
+contact the SeedLink service before all-pass activation, and it may send no data
+command.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:
