@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        95054e933fae627ce1607bc17eb2cd7611c26252
-Reviewed PR head:   352ba7b89b4a3ce58770c3ad6be15391e76a0528
-Exact public tree:  efcd8b6035af329a121d88664e12b07efeea7a72
+Public main:        e787defb7b7af702895d2090e2d7be33eb1c8978
+Reviewed PR head:   77d71299e60d4f1f97f3c1f468c54a6739a6ff38
+Exact public tree:  613136986a79590d55ce81ea91088c193b4bcfab
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 Package D application finalization merged; Package E prerequisite disposition next
+Current bounded milestone: ADR-0064 Package E no-go disposition complete; RT0 externally blocked on explicit authority
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -39,11 +39,11 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative Package-D aggregate was one full `cargo xtask ci` command
-with ordinary access to the existing advisory cache and exit 0. A first exact-
-tree sandboxed invocation completed code, test, documentation, and conformance
-phases but could not acquire the read-only shared advisory lock; no source
-changed before the authoritative rerun.
+The authoritative Package-E aggregate was one full `cargo xtask ci` command
+with ordinary access to the existing advisory and Python caches and exit 0. It
+reruns the unchanged Package-D software after the README-only public no-go
+disposition; it does not strengthen provider-rights, host, activation, or
+operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -91,6 +91,15 @@ maintainer review added explicit capture-run-ledger tamper, mixed-root, stale
 registered-live, and topology-binding coverage before publication. No
 actionable finding remained. This is still not independent or cross-platform
 execution evidence.
+
+Package-E run `33172747794` targeted exact README-only disposition commit
+`77d71299e60d4f1f97f3c1f468c54a6739a6ff38` and likewise created 13 jobs with
+runner ID 0, empty runner names, and zero executed steps under the same billing/
+spending-limit annotation. Public PR #126 is merged at
+`e787defb7b7af702895d2090e2d7be33eb1c8978` with exact tree
+`613136986a79590d55ce81ea91088c193b4bcfab`. The complete local aggregate passed
+on that tree. The hosted run supplies no test evidence and the disposition is
+not independent activation review.
 
 The software-completion command currently reports:
 
@@ -1047,19 +1056,45 @@ SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50 with zero
 stale rows. Hosted run `33170642009` executed zero steps and supplies no test
 evidence.
 
-Package E provider rights, retention tiers/deletion, reference-host capacity,
-abrupt-process-exit and long-run clock/continuity drills, format 2, secret and
-incident ownership, stop/revocation procedures, and independent review remain
-no-go or insufficient. Detector selection, association, and downstream science
-remain closed until a genuinely new stream class passes the frozen C1
-prerequisite.
+ADR-0064 Package E is dispositioned by exact public README commit
+`77d71299e60d4f1f97f3c1f468c54a6739a6ff38`, merged through PR #126 at
+`e787defb7b7af702895d2090e2d7be33eb1c8978`, exact tree
+`613136986a79590d55ce81ea91088c193b4bcfab`. The canonical evidence is
+`evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.{md,json}`;
+its human and machine SHA-256 values are respectively
+`ebeaaec6fd3b7225561fc535a66e3a15d75c091b320e41555b87c8ca50dbf1d5` and
+`c7a9bc6f49218198e9e8d8cc29189a29f83f2da4ad3f48dfc9f27ed25065331a`.
+
+The class-6 record corrects the old region-selection status: ADR-0026 accepts
+metropolitan France/direct EPOS-France as a development path. That selection
+does not supply an exact RT0 activation. No frozen run-specific provider-rights
+artifact, immutable activation reader/instance, retention/deletion/tombstone
+policy, reference-host/clock/capacity profile, host abrupt-exit/recovery and
+long-duration drills, named secret/incident/operations owners, exact stop/
+revocation approval, or independent activation security/operations review
+exists. Every G01-G11 hard gate remains `no_go`.
+
+The exact public tree passes 1,626 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
+over 152 reviewed corpus files. Hosted run `33172747794` executed zero steps and
+supplies no test evidence. The disposition changes no matrix state: SC-CR-09,
+SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. It establishes no
+provider rights, complete exposure, recovery, latency, throughput, science,
+warning, public-candidate, or operational claim.
+
+Package E is complete only as an activation no-go disposition. RT0 provider-
+contact/start authority is absent, RT0 was not started, and no provider was
+contacted. Detector selection, association, and downstream science also remain
+closed until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: disposition every ADR-0064 Package E provider-rights,
-activation, retention/deletion, reference-host, recovery/clock, secret/incident,
-stop/revocation, and independent-review prerequisite from existing evidence.
-Do not contact an external provider or begin RT0 without separate authority.
+Immediate bounded action: do not begin RT0. A future campaign must first obtain
+separate explicit provider-contact/start authority and complete the frozen
+rights artifact, activation registration/instance, retention/deletion/tombstone
+rules, reference-host/clock/capacity profile, recovery and long-duration drills,
+named ownership, stop/revocation approval, and independent security/operations
+review. Authority alone does not satisfy the other G01-G11 gates.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -1101,9 +1136,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: Packages A-D merged; Package E disposition next; no complete/live exposure counted
-CI/replay/corpus: 1,626 Rust/local and 251 Python gates healthy; run 33170642009 had zero executed steps
-Security/remediation: live StationXML provider execution remains rejected before runtime
+Raw capture/integrity: Packages A-D merged; Package E activation no-go disposition complete; RT0 not authorized
+CI/replay/corpus: 1,626 Rust/local and 251 Python gates healthy; run 33172747794 had zero executed steps
+Security/remediation: all G01-G11 live gates remain no-go; provider execution remains rejected before runtime
 ```
 
 ### H1 user testing
