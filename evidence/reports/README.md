@@ -672,4 +672,21 @@ Current ADR-0064 Package-B injected acquisition-owner evidence:
   local class-5/6 gate passes; hosted run `33161576552` executed zero steps;
   no provider was contacted; all live, exposure, science, warning, latency,
   throughput, and operational claims remain false. Package C's acknowledged
-  downstream continuity barrier remains next.
+  downstream continuity barrier is recorded below.
+
+Current ADR-0064 Package-C downstream-continuity evidence:
+
+- [`2026-08-28-adr0064-package-c-continuity.md`](2026-08-28-adr0064-package-c-continuity.md)
+  and
+  [`2026-08-28-adr0064-package-c-continuity.json`](2026-08-28-adr0064-package-c-continuity.json),
+  the bounded continuity hub and existing `eewd` StationXML consumer merged
+  through public PR #124 at exact tree
+  `732026e1ef357c3ec232cbf59b467695581fe92f`. Exact versioned commit and
+  invalidation acknowledgements now precede later-generation visibility;
+  timeout, mismatch, or consumer failure poisons the hub and stops acquisition.
+  Queued or active stale StationXML work becomes explicitly unavailable while
+  immutable raw and metadata remain. Seven future consumer kinds are inert
+  contract slots. The exact local class-5/6 gate passes; hosted run
+  `33165826659` executed zero steps; no provider was contacted; all live,
+  exposure, science, warning, latency, throughput, and operational claims remain
+  false. Package D shutdown/restart ownership remains next.

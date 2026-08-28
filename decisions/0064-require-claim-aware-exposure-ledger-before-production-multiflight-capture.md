@@ -479,3 +479,10 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   passes while hosted run `33161576552` executes zero steps, no provider is
   contacted, and Package C downstream continuity acknowledgement remains
   separate
+- Package C bounded downstream continuity hub and StationXML consumer commit
+  `c70b1bb34337477f51f9f6b9ae611ce1432e9ea0`, merged through public PR #124 at
+  `fbe699e60cbd7b72f3c5af8721cf1b5036e595d4`, exact tree
+  `732026e1ef357c3ec232cbf59b467695581fe92f`; the full local class-5/6 gate
+  passes while hosted run `33165826659` executes zero steps, no provider is
+  contacted, and Package D application shutdown/restart ownership remains
+  separate

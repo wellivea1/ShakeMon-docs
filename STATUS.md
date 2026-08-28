@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        800c44d02216abcc298e98f107f501fc45ceeaf3
-Reviewed PR head:   175b259c3f8788efccf2538298c142cf93dffc5b
-Exact public tree:  aba7a60fe12f3e280fef83a3b495d8797e0d7789
+Public main:        fbe699e60cbd7b72f3c5af8721cf1b5036e595d4
+Reviewed PR head:   c70b1bb34337477f51f9f6b9ae611ce1432e9ea0
+Exact public tree:  732026e1ef357c3ec232cbf59b467695581fe92f
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 Package B injected acquisition owner merged; Package C continuity barrier next
+Current bounded milestone: ADR-0064 Package C continuity barrier merged; Package D shutdown/recovery ownership next
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,7 +27,7 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,607 Rust tests, zero failed or skipped
+1,614 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -39,7 +39,7 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative Package-B aggregate was one full `cargo xtask ci` command
+The authoritative Package-C aggregate was one full `cargo xtask ci` command
 with ordinary access to the existing advisory cache and exit 0. Earlier
 provisional-tree and sandboxed scoped executions are not counted as the exact
 merged-tree result.
@@ -70,6 +70,16 @@ spending-limit annotation. Public PR #123 is merged at
 maintainer review corrected the initially unbounded retained session-identity
 history before the final exact-tree gate; no actionable finding remained. This
 is still not independent or cross-platform execution evidence.
+
+Package-C run `33165826659` targeted exact source commit
+`c70b1bb34337477f51f9f6b9ae611ce1432e9ea0` and likewise created 13 jobs with
+runner ID 0, empty runner names, and zero executed steps under the same billing/
+spending-limit annotation. Public PR #124 is merged at
+`fbe699e60cbd7b72f3c5af8721cf1b5036e595d4` without a source-tree change. The
+maintainer review required the runtime continuity handoff to remain absent from
+released acquisition-exposure `/1` serialization and added an exact canonical-
+JSON regression before the final gate. No actionable finding remained. This is
+still not independent or cross-platform execution evidence.
 
 The software-completion command currently reports:
 
@@ -970,8 +980,37 @@ over 152 reviewed corpus files. This class-5/6 slice changes no matrix state:
 SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. Hosted
 run `33161576552` executed zero steps and supplies no test evidence.
 
-ADR-0064 now requires Package C downstream continuity acknowledgement and
-Package D shutdown/restart inspection ownership. Provider rights, retention tiers and
+ADR-0064 Package C is implemented by exact public commit
+`c70b1bb34337477f51f9f6b9ae611ce1432e9ea0`, merged through PR #124 at
+`fbe699e60cbd7b72f3c5af8721cf1b5036e595d4`, exact tree
+`732026e1ef357c3ec232cbf59b467695581fe92f`. One bounded
+`AcquisitionContinuityHub` now delivers versioned commit and invalidation
+commands to a nonempty, unique consumer set under a finite acknowledgement
+deadline equal to capture admission. Mismatch, consumer error, or timeout
+poisons the hub and stops acquisition before later-generation visibility.
+
+The existing `eewd` StationXML owner is the sole active consumer. Its FIFO
+barrier turns queued or active older-generation work into explicit unavailable
+outcomes, clears stale current-result state, rejects later old-generation
+commits, retains immutable raw and metadata objects, and acknowledges before
+acquisition continues. Waveform, station, detector, event, ground-motion,
+policy, and alert names remain inert contract slots. Acquisition-exposure
+capture-admission JSON remains schema `/1` and excludes the runtime continuity
+field by regression test.
+
+The canonical reports are
+`evidence/reports/2026-08-28-adr0064-package-c-continuity.{md,json}`.
+Their human and machine SHA-256 values are respectively
+`29e3ac6b697d44a2bad1e9919f61442c09442e0676f8fe4762f767646cd72450` and
+`aee4d77f2872a58abcada33e5631ed62227ffba3fdfc01a9e621d1c1ee6c04a0`.
+The exact local aggregate passes 1,614 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
+over 152 reviewed corpus files. This class-5/6 slice changes no matrix state:
+SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. Hosted
+run `33165826659` executed zero steps and supplies no test evidence.
+
+ADR-0064 now requires Package D shutdown/restart inspection ownership. Package
+E provider rights, retention tiers and
 deletion, reference-host capacity, abrupt-process-exit and long-run clock/
 continuity drills, format 2, incident ownership, and independent review remain
 no-go. Detector selection, association, and downstream science remain closed
@@ -979,9 +1018,9 @@ until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement ADR-0064 Package C as one versioned,
-acknowledged downstream continuity barrier through the existing `eewd`
-StationXML owner. Do not contact an external provider.
+Immediate bounded action: implement ADR-0064 Package D as one application
+shutdown/finalization owner plus inspect-only restart classification and typed
+recovery-required results. Do not contact an external provider.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -1023,8 +1062,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: Packages A/B merged; Package C downstream continuity next; no complete/live exposure counted
-CI/replay/corpus: 1,607 Rust/local and 251 Python gates healthy; run 33161576552 had zero executed steps
+Raw capture/integrity: Packages A/B/C merged; Package D shutdown/recovery next; no complete/live exposure counted
+CI/replay/corpus: 1,614 Rust/local and 251 Python gates healthy; run 33165826659 had zero executed steps
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

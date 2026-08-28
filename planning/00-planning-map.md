@@ -392,8 +392,15 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   tree `aba7a60fe12f3e280fef83a3b495d8797e0d7789`; only the ordered durable
   commit prefix advances resume/downstream state, the full local class-5/6 gate
   passes, and hosted run `33161576552` executes zero steps
-→ implement Package C as one acknowledged downstream continuity-generation
-  barrier through the existing `eewd` StationXML owner;
+→ Package C's bounded downstream continuity hub and `eewd` StationXML consumer
+  are merged through public PR #124 at
+  `fbe699e60cbd7b72f3c5af8721cf1b5036e595d4`, exact tree
+  `732026e1ef357c3ec232cbf59b467695581fe92f`; exact acknowledgements precede
+  later-generation visibility, stale StationXML work becomes explicitly
+  unavailable, the full local class-5/6 gate passes, and hosted run
+  `33165826659` executes zero steps
+→ implement Package D as one fixed application shutdown/finalization owner plus
+  inspect-only restart classification and recovery-required results;
   no external provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
