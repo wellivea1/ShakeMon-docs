@@ -689,4 +689,48 @@ Current ADR-0064 Package-C downstream-continuity evidence:
   contract slots. The exact local class-5/6 gate passes; hosted run
   `33165826659` executed zero steps; no provider was contacted; all live,
   exposure, science, warning, latency, throughput, and operational claims remain
-  false. Package D shutdown/restart ownership remains next.
+  false.
+
+Current ADR-0064 Package-D and Package-E evidence:
+
+- [`2026-08-28-adr0064-package-d-application-finalization.md`](2026-08-28-adr0064-package-d-application-finalization.md)
+  and its [machine report](2026-08-28-adr0064-package-d-application-finalization.json),
+  the injected application finalization and inspect-only restart owner merged
+  through public PR #125. It requires ordered shutdown, exact terminal cross-
+  checks, downstream drain, and no-guess inspection while retaining provider,
+  recovery-mutation, exposure, science, warning, and operational claims as
+  false; and
+- [`2026-08-28-adr0064-package-e-activation-disposition.md`](2026-08-28-adr0064-package-e-activation-disposition.md)
+  and its [machine report](2026-08-28-adr0064-package-e-activation-disposition.json),
+  the class-6 prerequisite audit merged through public PR #126. It records all
+  G01-G11 gates as `no_go` and supplies no activation or provider evidence.
+
+Current RT0 authority, reader, and local-policy evidence:
+
+- [`2026-08-28-rt0-epos-france-rights-refresh.md`](2026-08-28-rt0-epos-france-rights-refresh.md)
+  and its [machine report](2026-08-28-rt0-epos-france-rights-refresh.json), the
+  current official-source rights refresh and explicit user contact/conditional-
+  start authority, with no SeedLink contact or retained source bodies;
+- [`2026-08-28-rt0-activation-reader.md`](2026-08-28-rt0-activation-reader.md)
+  and its [machine report](2026-08-28-rt0-activation-reader.json), the strict
+  canonical/hash-bound activation reader merged through public PR #127 while
+  provider execution remains disabled; and
+- [`2026-08-28-rt0-local-policy-freeze.md`](2026-08-28-rt0-local-policy-freeze.md)
+  and its [machine report](2026-08-28-rt0-local-policy-freeze.json), ADR-0065's
+  exact conservative rights/retention, observability, incident, revocation, and
+  manual-deletion inputs. It assigns no person and passes no hard activation
+  gate.
+
+Current RT0 format and control-artifact evidence:
+
+- [`2026-08-28-capture-format-v2.md`](2026-08-28-capture-format-v2.md) and its
+  [machine report](2026-08-28-capture-format-v2.json), the bounded compressed
+  closed-chunk writer/readers merged through public PR #128. It preserves exact
+  opaque payloads and format-1 compatibility but has no incremental live owner;
+  and
+- [`2026-08-28-rt0-control-artifacts.md`](2026-08-28-rt0-control-artifacts.md)
+  and its [machine report](2026-08-28-rt0-control-artifacts.json), ADR-0067's
+  activation-bound canonical result/metrics/revocation/deletion/tombstone
+  contracts and output/retention-only immutable writer merged through public PR
+  #129. It has no deletion executor, raw/ledger mutation, provider path, or hard-
+  gate pass. The individually addressed deletion executor is next.

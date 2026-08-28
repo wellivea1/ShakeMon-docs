@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        656b6da4d19742e08c2746171fbc5f0fc81fda05
-Reviewed PR head:   f490d4cd2006725d133bd7f1fdae55a7fae283ed
-Exact public tree:  00a440c9ffe0e28de3f851de92797a8a8716dec3
+Public main:        09ad527a63bfbd1bf93844dc81f69b075db49392
+Reviewed PR head:   e02805cc039669b672f8fdd0df95b3d2cda37ccc
+Exact public tree:  b5352e6690cb9feabd0a855d3ede5be0a5a68846
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: format-2 closed-chunk component merged; registered-live ownership/enforcement next, payload still gated
+Current bounded milestone: activation-bound RT0 control artifacts merged; individually addressed deletion executor next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,23 +27,24 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,655 Rust tests, zero failed or skipped
+1,662 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-37,059 deterministic offline fuzz-smoke cases over 165 reviewed corpus files
+38,362 deterministic offline fuzz-smoke cases over 174 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative format-2 aggregate was one full `cargo xtask ci` command with
+The authoritative RT0-control aggregate was one full `cargo xtask ci` command with
 ordinary access to the existing advisory and Python caches and exit 0. It locally
-validates the bounded closed-chunk writer/readers and deterministic corpus; it
-does not create an activation instance, incremental live owner, reference-host
-qualification, or operational evidence.
+validates the activation-bound control/result/revocation/deletion/tombstone byte
+contracts, immutable output/retention writers, and deterministic corpus; it does
+not create an activation instance, deletion executor, incremental live owner,
+reference-host qualification, or operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -63,6 +64,14 @@ new `capture_v2` AddressSanitizer job. Every job executed zero steps under the
 same account-payment/spending-limit refusal. Public PR #128 is merged at
 `656b6da4d19742e08c2746171fbc5f0fc81fda05`, exact tree
 `00a440c9ffe0e28de3f851de92797a8a8716dec3`. No hosted, sanitizer,
+cross-platform, coverage, or independent execution evidence follows.
+
+RT0-control run `33203579153` targeted exact source commit
+`e02805cc039669b672f8fdd0df95b3d2cda37ccc` and created 16 jobs, including the
+new `rt0_control` AddressSanitizer job. Every job completed in two to four seconds
+with zero steps and no log under the same account-payment/spending-limit refusal.
+Public PR #129 is merged at `09ad527a63bfbd1bf93844dc81f69b075db49392`,
+exact tree `b5352e6690cb9feabd0a855d3ede5be0a5a68846`. No hosted, sanitizer,
 cross-platform, coverage, or independent execution evidence follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -1090,8 +1099,11 @@ reference-host/clock/capacity profile, host
 abrupt-exit/recovery and long-duration drills, named secret/incident/operations
 owners, exact stop/revocation approval, or independent activation security/
 operations review existed. The reader and closed-chunk format-2 component are
-now present as recorded below; the instance, registered-live owner, and every
-other listed dependency remain absent. Every G01-G11 hard gate remains `no_go`.
+now present together with the ADR-0065 local policy and ADR-0067 control
+artifacts as recorded below. The immutable activation instance, deletion
+executor, incremental registered-live owner, reference-host/clock/capacity and
+recovery/long-run evidence, named owners/approvals, owned sanitizer result, and
+independent reviews remain absent. Every G01-G11 hard gate remains `no_go`.
 
 The exact public tree passes 1,626 Rust tests, 251 selected offline Python
 tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
@@ -1113,10 +1125,10 @@ service, DOI `10.15778/RESIF.FR`, and the provisional exact ABJF/AGO/ARGR
 `00HH?.D` set. No SeedLink endpoint was contacted and no payload was requested.
 
 User contact/start authority is now present, but all G01-G11 activation gates
-remain `no_go`: the accountable local rights/retention decision, current no-
-retention preflight, immutable activation instance, registered-live format-2
-ownership, reference host/clock, recovery/long-run evidence, named owners,
-stop/revocation approval, and
+remain `no_go`: named accountable acceptance of the frozen rights/retention
+policy, the current no-retention preflight, immutable activation instance,
+deletion executor, registered-live format-2 ownership, reference host/clock,
+recovery/long-run evidence, named owners/approvals, owned sanitizer result, and
 independent security/operations review remain absent. Detector selection,
 association, and downstream science also remain closed until a genuinely new
 stream class passes the frozen C1 prerequisite.
@@ -1191,13 +1203,46 @@ execution, reference-host campaign, owned sanitizer campaign, or independent
 review. G06 and every other G01-G11 gate therefore remain `no_go`; counts stay
 21/25/50. No provider contact or payload request occurred.
 
+### Current-lineage supplement — ADR-0067 RT0 control artifacts
+
+ADR-0067 is implemented by exact public source commit
+`e02805cc039669b672f8fdd0df95b3d2cda37ccc`, merged through PR #129 at
+`09ad527a63bfbd1bf93844dc81f69b075db49392`, exact tree
+`b5352e6690cb9feabd0a855d3ede5be0a5a68846`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-control-artifacts.{md,json}`; its human and
+machine SHA-256 values are respectively
+`74b49088957b85e619ba30ec933623b2cd8c7a1b38facf3b4ea406e6849fe3d3` and
+`1fb79f7a5de2233a2f7aef8673c9ec91db0fd7eef344d2154672f755cfcc06e3`.
+
+The component adds nine canonical activation-bound schemas, exact fixed metrics,
+immediate-prior result revisions, single-use revocation, retry-chained deletion
+registrations/intents/tombstones, registered storage-digest matching, and
+output/retention-only create-new/read-back writers. It has no raw/ledger handle,
+deletion executor, application selection, registered-live owner, transport, or
+provider path.
+
+The exact local aggregate passes 1,662 Rust tests, 251 selected Python tests, 22
+differential cases, and 38,362 deterministic fuzz-smoke cases over 174 files.
+The RT0 target contributes 1,303 cases over nine project-authored seeds. Hosted
+run `33203579153` created 16 jobs, including the RT0-control sanitizer target,
+but every job executed zero steps.
+
+The control-artifact subchecks pass at evidence classes 5 and 6. G07 remains
+`no_go` without the deletion executor, reference-host ACL/capacity facts, named
+incident owner, and destructive/recovery drills. G10 remains `no_go` without an
+immutable provider-specific activation, incremental live owner, and actual run
+result. G04/G11 and all other gates remain `no_go`; counts stay 21/25/50. No
+SeedLink endpoint was contacted, no INFO or data command was sent, and no
+provider, exposure, deletion/recovery, latency, throughput, availability,
+science, warning, public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement registered-live incremental format-2
-ownership and strict activation/result/revocation/deletion/tombstone execution
-without constructing a provider path. Then continue reference-host capacity,
-filesystem/ACL, recovery/clock, long-run, owned sanitizer, and independent-
-review units in dependency order.
+Immediate bounded action: implement an activation-bound deletion executor that
+can address only individually registered objects, without constructing a
+provider path. Then implement incremental registered-live format-2 ownership and
+continue reference-host capacity, filesystem/ACL, recovery/clock, long-run,
+owned sanitizer, and independent-review units in dependency order.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1241,9 +1286,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, activation reader, local policy, and closed format 2 present; all payload gates still no-go
-CI/replay/corpus: 1,655 Rust/local and 251 Python gates healthy; run 33193801415 had zero executed steps
-Security/remediation: no SeedLink contact/payload; live ownership, enforcement, host evidence, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, reader, local policy, closed format 2, and control artifacts present; all payload gates still no-go
+CI/replay/corpus: 1,662 Rust/local and 251 Python gates healthy; run 33203579153 had zero executed steps
+Security/remediation: no SeedLink contact/payload; deletion executor, live ownership, host evidence, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing
@@ -1287,9 +1332,9 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- provider-authorized activation instance plus registered-live format-2
-  ownership, retention/deletion enforcement, reference-host capacity/clock
-  campaigns, abrupt-process-exit recovery qualification, secret
+- provider-authorized activation instance plus the deletion executor,
+  registered-live format-2 ownership, application logging, reference-host
+  capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;

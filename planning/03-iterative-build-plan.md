@@ -289,9 +289,27 @@ This evidence passes only the format-2 closed-chunk subcheck at classes 5 and 6.
 It has no incremental/open-chunk owner, application selection, provider path,
 activation instance, reference-host campaign, sanitizer result, or independent
 review. G06 and every G01-G11 gate remain `no_go`; no provider was contacted.
-The next dependency-ordered unit is registered-live format-2 ownership plus
-strict activation/result/revocation/deletion/tombstone enforcement, still with
-provider construction unreachable.
+
+ADR-0067 and the strict control-artifact component are now implemented by public
+source commit `e02805cc039669b672f8fdd0df95b3d2cda37ccc`, merged through PR #129
+at `09ad527a63bfbd1bf93844dc81f69b075db49392`, exact tree
+`b5352e6690cb9feabd0a855d3ede5be0a5a68846`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-control-artifacts.{md,json}`. Nine canonical
+schemas bind activation, exact metrics, immediate-prior result revisions,
+single-use revocation, retry-chained deletion intents/tombstones, registered
+storage digests, and output/retention-only no-clobber/read-back writes. The
+complete local aggregate passes 1,662 Rust, 251 selected Python, 22 differential,
+and 38,362 deterministic fuzz-smoke cases. Hosted run `33203579153` created 16
+jobs and executed zero steps.
+
+This evidence passes only the ADR-0067 component subchecks at classes 5 and 6.
+It has no deletion executor, incremental registered-live owner, application or
+provider selection, activation instance, reference-host campaign, sanitizer
+result, named approvals, or independent review. Every G01-G11 gate remains
+`no_go`; no provider was contacted. The next dependency-ordered unit is the
+individually addressed activation-bound deletion executor, followed by
+incremental registered-live format-2 ownership, still with provider construction
+unreachable.
 
 ## 8. Iteration 1 — replay and ledger
 

@@ -70,3 +70,6 @@ Accepted decisions:
 - [`0062-require-target-bound-reservations-before-multi-inflight-capture.md`](0062-require-target-bound-reservations-before-multi-inflight-capture.md)
 - [`0063-distinguish-cancellation-and-storage-integrity-withholding.md`](0063-distinguish-cancellation-and-storage-integrity-withholding.md)
 - [`0064-require-claim-aware-exposure-ledger-before-production-multiflight-capture.md`](0064-require-claim-aware-exposure-ledger-before-production-multiflight-capture.md)
+- [`0065-freeze-conservative-rt0-local-data-lifecycle-and-observability.md`](0065-freeze-conservative-rt0-local-data-lifecycle-and-observability.md)
+- [`0066-adopt-bounded-zlib-compressed-capture-format-2.md`](0066-adopt-bounded-zlib-compressed-capture-format-2.md)
+- [`0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md`](0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md)

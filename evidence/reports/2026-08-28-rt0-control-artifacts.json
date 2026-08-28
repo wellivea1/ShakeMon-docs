@@ -1,0 +1,190 @@
+{
+  "schema_version": "eew.rt0-control-artifact-report/1",
+  "date": "2026-08-28",
+  "scope": "activation_bound_control_artifacts_without_provider_or_deletion_execution",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "656b6da4d19742e08c2746171fbc5f0fc81fda05",
+    "source_commit": "e02805cc039669b672f8fdd0df95b3d2cda37ccc",
+    "pull_request": 129,
+    "merge_commit": "09ad527a63bfbd1bf93844dc81f69b075db49392",
+    "exact_tree": "b5352e6690cb9feabd0a855d3ede5be0a5a68846",
+    "changed_files": 20,
+    "additions": 5498,
+    "deletions": 12
+  },
+  "internal_evidence_base": {
+    "commit": "436ccffbfe82e3d067b5a7bc8019dbc695f73521",
+    "tree": "b117c542b57a4dd978bd2d8cdd14413a7b89c1cb"
+  },
+  "schemas": [
+    "eew.rt0-control-registration/1",
+    "eew.rt0-result/1",
+    "eew.rt0-metrics/1",
+    "eew.rt0-revocation/1",
+    "eew.rt0-deletion-registration/1",
+    "eew.rt0-deletion-intent/1",
+    "eew.capture-retention-tombstone/1",
+    "eew.rt0-control-reader/1",
+    "eew.rt0-control-receipt/1"
+  ],
+  "artifact_sha256": {
+    "adr_0067": "eaca2640c21cc57caf8545e940499c15370b6153fcda57e540a1dc3b9bd4ed2e",
+    "implementation_contract": "8d9127962a9a2505878dc301149629c57225a3453f60a74d2426cc94eceefe0d",
+    "public_rt0_control_source": "01bf09a8e35bd241864e2c23b9e41d1e5cb7f58a8dfe3c06f1f944decbc4f342",
+    "public_rt0_control_tests": "594d9c91afa97dcf634bb9e172ff69a30d132c496ef19630ece2fd6452d9b2e7",
+    "capture_storage_source": "a750e41d662e8f49416fd4e6502e972559c51dfaf89225e1dd6c945b98ddaf20",
+    "deterministic_fuzz_harness": "30d433b69c0ab31d1f50a1ee7a2ba09d81a51d25fa799ba110a1fb77855a798e",
+    "cargo_fuzz_target": "63a19881a482a0f65a4b473f3ea41027d8b4e79400d08aeab5fa4d3dd419674b",
+    "public_workflow": "dbe6b63174dde18ca48333ce060fd71cd1214a557b23877b93710e7e82776878",
+    "root_cargo_lock": "5676ed29bbd5f521aa355b8e85799e16bf58ba66725211f7952054d975c4cdb9",
+    "fuzz_cargo_lock": "adca5ae8e1b129fc27819819bfe73d6e2054caec8c9ee40d713035ff5a848045",
+    "public_readme": "7711fc64a82c8b4849ff0c1c002774b6ac3eed128c7188b05afd9e8092308a26"
+  },
+  "golden_chain_sha256": {
+    "control": "6e3a60e81c29b860fe027195ac6063d8965af1c12bccbbc4e1f51c0398258721",
+    "initial_result": "ff2bf3fff50de3d73d3b0fdba9987eed6e1bc353d26d001491836ddd13b18f61",
+    "revocation": "ce9606bbcfec822cd416cc7b8c92862b22f3174ecd2d93e4517fb401f2252b1c",
+    "deletion_registration": "795be45d25a8564445583fd4209e928501aa8d60e999687db7d8fb114ef7df72",
+    "deletion_intent": "88dd482a652dcf9ca7f37ee1fc6f543539f13d7d7be6b19d419b096676e5568e",
+    "retention_tombstone": "70892acf30f741a2e1251c4656a9da08317e245a79e36a9ca1e575436b89c4d5",
+    "successor_result": "4f02ae631f4a3cb2aee1031ac2bab66e9569e41f1cc2465abb574be7dd7a461b"
+  },
+  "implemented_contract": {
+    "maximum_artifact_bytes": 262144,
+    "maximum_raw_objects": 64,
+    "canonical_compact_json": true,
+    "unknown_fields_rejected": true,
+    "validated_wrappers_required": true,
+    "runtime_handles_match_registered_digests": true,
+    "pairwise_distinct_storage_handles": true,
+    "provider_construction_enabled": false,
+    "registered_live_context_constructible": false,
+    "raw_or_ledger_handle_owned_by_writer": false,
+    "deletion_executor_present": false,
+    "create_new_no_clobber_and_readback": true,
+    "secure_erasure_claimed": false
+  },
+  "metrics_contract": {
+    "counter_ids": 27,
+    "scalar_ids": 6,
+    "duration_histogram_ids": 9,
+    "byte_histogram_ids": 2,
+    "clock_state_ids": 5,
+    "histogram_sample_count_checked": true,
+    "clock_observed_missing_partition_checked": true,
+    "percentiles_reported": false,
+    "floating_point_means_reported": false,
+    "data_age_called_network_latency": false
+  },
+  "deterministic_fuzz_smoke": {
+    "schema_version": "eew.fuzz-smoke/14",
+    "total_corpus_files": 174,
+    "total_corpus_bytes": 74187,
+    "total_executed_cases": 38362,
+    "corpus_set_sha256": "764202610c882ffe09e3d4d17147fc624768b07dac8eb3bb9393634446401c1f",
+    "rt0_target": {
+      "corpus_files": 9,
+      "corpus_bytes": 146,
+      "executed_cases": 1303,
+      "corpus_sha256": "423842beace7feb1ec5d3338fd9229852ba185aff8d3853ae9ac992156f3cb4b",
+      "hosted_sanitizer_registered": true,
+      "hosted_sanitizer_executed": false
+    },
+    "network_access": false,
+    "raw_provider_data": false,
+    "external_capture_data": false,
+    "sanitizer_instrumented": false
+  },
+  "local_validation": {
+    "command": "cargo xtask ci",
+    "exit_code": 0,
+    "platform": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "rust_nextest": {
+      "passed": 1662,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_selected": {
+      "passed": 251,
+      "failed": 0,
+      "deselected_external_xsd": 1
+    },
+    "libmseed_differential": {
+      "cases": 22,
+      "equivalent_accept": 12,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1
+    },
+    "format_check_clippy_doctest_rustdoc_dependency_policy_context_ruff_mypy_spelling_actionlint_toml": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33203579153,
+    "source_commit": "e02805cc039669b672f8fdd0df95b3d2cda37ccc",
+    "jobs_created": 16,
+    "jobs_with_zero_steps": 16,
+    "rt0_control_sanitizer_job_created": true,
+    "rt0_control_sanitizer_job_steps": 0,
+    "logs_available": false,
+    "account_billing_or_spending_limit_refusal": true,
+    "supplies_test_evidence": false,
+    "supplies_sanitizer_evidence": false,
+    "supplies_cross_platform_evidence": false
+  },
+  "contact_accounting": {
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "rt0_control_artifact_component": "pass",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "experimental": true,
+    "control_artifact_component": true,
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "live_format_two_qualified": false,
+    "deletion_qualified": false,
+    "recovery_qualified": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Implement an activation-bound deletion executor limited to individually registered objects, with local fault and recovery evidence and no provider construction",
+  "no_retention_info_preflight_authorized_by_this_artifact": false,
+  "waveform_payload_request_authorized_by_this_artifact": false
+}
