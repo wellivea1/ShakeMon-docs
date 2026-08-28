@@ -68,3 +68,4 @@ Accepted decisions:
 - [`0060-version-the-priority-capture-tee-and-run-ledger.md`](0060-version-the-priority-capture-tee-and-run-ledger.md)
 - [`0061-compose-acquisition-with-one-unresolved-capture-tee-record.md`](0061-compose-acquisition-with-one-unresolved-capture-tee-record.md)
 - [`0062-require-target-bound-reservations-before-multi-inflight-capture.md`](0062-require-target-bound-reservations-before-multi-inflight-capture.md)
+- [`0063-distinguish-cancellation-and-storage-integrity-withholding.md`](0063-distinguish-cancellation-and-storage-integrity-withholding.md)
