@@ -184,8 +184,21 @@ precedes pending drain and reconnect uses only the durable cursor. The full
 local gate passes 1,607 Rust tests, 251 selected Python tests, 22 differential
 cases, and 34,696 deterministic fuzz-smoke cases. Hosted run `33161576552`
 executed zero steps. No provider was contacted and no row state or scientific/
-operational claim changed. Package C continuity acknowledgement is next,
-followed serially by Package D shutdown/recovery ownership.
+operational claim changed. Package C continuity acknowledgement is recorded
+below.
+
+Package C's bounded downstream continuity hub and existing `eewd` StationXML
+consumer are implemented by public commit
+`c70b1bb34337477f51f9f6b9ae611ce1432e9ea0`, merged through PR #124 at
+`fbe699e60cbd7b72f3c5af8721cf1b5036e595d4`, exact tree
+`732026e1ef357c3ec232cbf59b467695581fe92f`. Every invalidation is acknowledged
+before later-generation visibility; timeout, mismatch, or consumer failure
+stops acquisition; stale StationXML work becomes explicitly unavailable while
+immutable raw and metadata remain. The full local gate passes 1,614 Rust tests,
+251 selected Python tests, 22 differential cases, and 34,696 deterministic
+fuzz-smoke cases. Hosted run `33165826659` executed zero steps. No provider was
+contacted and no row state or scientific/operational claim changed. Package D
+shutdown/finalization and restart-inspection ownership is next.
 
 ## 8. Iteration 1 — replay and ledger
 
