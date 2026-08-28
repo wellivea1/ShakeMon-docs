@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        fbe699e60cbd7b72f3c5af8721cf1b5036e595d4
-Reviewed PR head:   c70b1bb34337477f51f9f6b9ae611ce1432e9ea0
-Exact public tree:  732026e1ef357c3ec232cbf59b467695581fe92f
+Public main:        95054e933fae627ce1607bc17eb2cd7611c26252
+Reviewed PR head:   352ba7b89b4a3ce58770c3ad6be15391e76a0528
+Exact public tree:  efcd8b6035af329a121d88664e12b07efeea7a72
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 Package C continuity barrier merged; Package D shutdown/recovery ownership next
+Current bounded milestone: ADR-0064 Package D application finalization merged; Package E prerequisite disposition next
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,7 +27,7 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,614 Rust tests, zero failed or skipped
+1,626 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -39,10 +39,11 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative Package-C aggregate was one full `cargo xtask ci` command
-with ordinary access to the existing advisory cache and exit 0. Earlier
-provisional-tree and sandboxed scoped executions are not counted as the exact
-merged-tree result.
+The authoritative Package-D aggregate was one full `cargo xtask ci` command
+with ordinary access to the existing advisory cache and exit 0. A first exact-
+tree sandboxed invocation completed code, test, documentation, and conformance
+phases but could not acquire the read-only shared advisory lock; no source
+changed before the authoritative rerun.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -80,6 +81,16 @@ maintainer review required the runtime continuity handoff to remain absent from
 released acquisition-exposure `/1` serialization and added an exact canonical-
 JSON regression before the final gate. No actionable finding remained. This is
 still not independent or cross-platform execution evidence.
+
+Package-D run `33170642009` targeted exact source commit
+`352ba7b89b4a3ce58770c3ad6be15391e76a0528` and likewise created 13 jobs with
+runner ID 0, empty runner names, and zero executed steps under the same billing/
+spending-limit annotation. Public PR #125 is merged at
+`95054e933fae627ce1607bc17eb2cd7611c26252` without a source-tree change. The
+maintainer review added explicit capture-run-ledger tamper, mixed-root, stale
+registered-live, and topology-binding coverage before publication. No
+actionable finding remained. This is still not independent or cross-platform
+execution evidence.
 
 The software-completion command currently reports:
 
@@ -1009,18 +1020,46 @@ over 152 reviewed corpus files. This class-5/6 slice changes no matrix state:
 SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. Hosted
 run `33165826659` executed zero steps and supplies no test evidence.
 
-ADR-0064 now requires Package D shutdown/restart inspection ownership. Package
-E provider rights, retention tiers and
-deletion, reference-host capacity, abrupt-process-exit and long-run clock/
-continuity drills, format 2, incident ownership, and independent review remain
-no-go. Detector selection, association, and downstream science remain closed
-until a genuinely new stream class passes the frozen C1 prerequisite.
+ADR-0064 Package D is implemented by exact public commit
+`352ba7b89b4a3ce58770c3ad6be15391e76a0528`, merged through PR #125 at
+`95054e933fae627ce1607bc17eb2cd7611c26252`, exact tree
+`efcd8b6035af329a121d88664e12b07efeea7a72`. One injected application owner
+closes intake, reconciles and drains admitted work, verifies the capture-run and
+exposure ledgers plus raw references, finalizes every continuity consumer, and
+persists one immutable topology-bound final diagnostic before clean return.
+
+Restart opens existing roots only and classifies clean finalized, recoverable
+incomplete, conflicting/corrupt, or unknown/unregistered state. Repeated
+inspection performs no mutation, chooses no newest object, invents no
+resolution, and contacts no provider. `eewctl provider inspect` exposes the
+versioned classification; `eewctl provider capture` and `eewd` inspect before
+any storage preparation and still refuse registered-live execution.
+
+The canonical reports are
+`evidence/reports/2026-08-28-adr0064-package-d-application-finalization.{md,json}`.
+Their human and machine SHA-256 values are respectively
+`a15ce93384e10db578b4b0cf4feb1d0a7766b71600e94ec71782dcf337353d49` and
+`0d0ccbfcc4ff7ae2f418711413b3c390eb86823820b1b41209549a6097195474`.
+The exact local aggregate passes 1,626 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
+over 152 reviewed corpus files. This class-5/6 slice changes no matrix state:
+SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50 with zero
+stale rows. Hosted run `33170642009` executed zero steps and supplies no test
+evidence.
+
+Package E provider rights, retention tiers/deletion, reference-host capacity,
+abrupt-process-exit and long-run clock/continuity drills, format 2, secret and
+incident ownership, stop/revocation procedures, and independent review remain
+no-go or insufficient. Detector selection, association, and downstream science
+remain closed until a genuinely new stream class passes the frozen C1
+prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement ADR-0064 Package D as one application
-shutdown/finalization owner plus inspect-only restart classification and typed
-recovery-required results. Do not contact an external provider.
+Immediate bounded action: disposition every ADR-0064 Package E provider-rights,
+activation, retention/deletion, reference-host, recovery/clock, secret/incident,
+stop/revocation, and independent-review prerequisite from existing evidence.
+Do not contact an external provider or begin RT0 without separate authority.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -1062,8 +1101,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: Packages A/B/C merged; Package D shutdown/recovery next; no complete/live exposure counted
-CI/replay/corpus: 1,614 Rust/local and 251 Python gates healthy; run 33165826659 had zero executed steps
+Raw capture/integrity: Packages A-D merged; Package E disposition next; no complete/live exposure counted
+CI/replay/corpus: 1,626 Rust/local and 251 Python gates healthy; run 33170642009 had zero executed steps
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 
@@ -1108,10 +1147,9 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- one application owner for the component priority tee, complete pre-admission/
-  duplicate/gap/reconnect/resume loss dispositions, continuity generation,
-  shutdown/restart inspection, retention tiers/deletion, capacity/clock
-  campaigns, and abrupt-process-exit recovery;
+- provider-authorized activation plus retention tiers/deletion, reference-host
+  capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
+  and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;

@@ -486,3 +486,10 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   passes while hosted run `33165826659` executes zero steps, no provider is
   contacted, and Package D application shutdown/restart ownership remains
   separate
+- Package D injected application finalization and inspect-only restart commit
+  `352ba7b89b4a3ce58770c3ad6be15391e76a0528`, merged through public PR #125 at
+  `95054e933fae627ce1607bc17eb2cd7611c26252`, exact tree
+  `efcd8b6035af329a121d88664e12b07efeea7a72`; the full local class-5/6 gate
+  passes 1,626 Rust tests while hosted run `33170642009` executes zero steps,
+  no provider is contacted, restart remains inspect-only, and Package E
+  activation/retention/reference-host prerequisites remain separate

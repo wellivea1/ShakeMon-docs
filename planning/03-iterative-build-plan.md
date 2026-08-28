@@ -197,8 +197,21 @@ stops acquisition; stale StationXML work becomes explicitly unavailable while
 immutable raw and metadata remain. The full local gate passes 1,614 Rust tests,
 251 selected Python tests, 22 differential cases, and 34,696 deterministic
 fuzz-smoke cases. Hosted run `33165826659` executed zero steps. No provider was
-contacted and no row state or scientific/operational claim changed. Package D
-shutdown/finalization and restart-inspection ownership is next.
+contacted and no row state or scientific/operational claim changed.
+
+Package D's injected application finalization and inspect-only restart owner is
+implemented by public commit `352ba7b89b4a3ce58770c3ad6be15391e76a0528`,
+merged through PR #125 at `95054e933fae627ce1607bc17eb2cd7611c26252`, exact
+tree `efcd8b6035af329a121d88664e12b07efeea7a72`. Clean shutdown drains and
+cross-checks capture/exposure state, closes downstream continuity and the
+StationXML worker, then persists one immutable topology-bound diagnostic.
+Restart strictly classifies clean, recoverable, corrupt/conflicting, or
+unknown/unregistered state without mutation. The full local gate passes 1,626
+Rust tests, 251 selected Python tests, 22 differential cases, and 34,696
+deterministic fuzz-smoke cases. Hosted run `33170642009` executed zero steps.
+No provider was contacted and no row state or scientific/operational claim
+changed. Package E prerequisites must now be explicitly dispositioned before
+any separately authorized RT0 raw acquisition shadow.
 
 ## 8. Iteration 1 — replay and ledger
 
