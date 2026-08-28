@@ -176,8 +176,16 @@ Rust tests, 251 selected Python tests, 22 differential cases, and 34,696
 deterministic fuzz-smoke cases. Hosted run `33153583336` executed zero steps.
 No provider was contacted and no row state or scientific/operational claim
 changed. Package B's single injected application/session/sequence/resume owner
-is next, followed serially by Package C continuity and Package D shutdown/
-recovery ownership.
+is implemented by public commit `175b259c3f8788efccf2538298c142cf93dffc5b`,
+merged through PR #123 at `800c44d02216abcc298e98f107f501fc45ceeaf3`,
+exact tree `aba7a60fe12f3e280fef83a3b495d8797e0d7789`. Only ordered acquisition
+commit advances durable sequence/resume/downstream state; transport failure
+precedes pending drain and reconnect uses only the durable cursor. The full
+local gate passes 1,607 Rust tests, 251 selected Python tests, 22 differential
+cases, and 34,696 deterministic fuzz-smoke cases. Hosted run `33161576552`
+executed zero steps. No provider was contacted and no row state or scientific/
+operational claim changed. Package C continuity acknowledgement is next,
+followed serially by Package D shutdown/recovery ownership.
 
 ## 8. Iteration 1 — replay and ledger
 

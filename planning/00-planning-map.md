@@ -387,7 +387,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   merged through internal PR #110 and public PR #122 respectively; exact public
   Package-A tree `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4` passes the full local
   class-5/6 gate while hosted run `33153583336` executes zero steps
-→ implement Package B as one injected acquisition/session/sequence/resume owner;
+→ Package B's one injected acquisition/session/sequence/resume owner is merged
+  through public PR #123 at `800c44d02216abcc298e98f107f501fc45ceeaf3`, exact
+  tree `aba7a60fe12f3e280fef83a3b495d8797e0d7789`; only the ordered durable
+  commit prefix advances resume/downstream state, the full local class-5/6 gate
+  passes, and hosted run `33161576552` executes zero steps
+→ implement Package C as one acknowledged downstream continuity-generation
+  barrier through the existing `eewd` StationXML owner;
   no external provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

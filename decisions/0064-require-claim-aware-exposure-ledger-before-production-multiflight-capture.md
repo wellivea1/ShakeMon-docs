@@ -472,3 +472,10 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   tree `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`; the full local class-5/6
   gate passes while hosted run `33153583336` executes zero steps, no provider
   is contacted, and Package B application ownership remains separate
+- Package B single injected acquisition/session/sequence/resume owner commit
+  `175b259c3f8788efccf2538298c142cf93dffc5b`, merged through public PR #123 at
+  `800c44d02216abcc298e98f107f501fc45ceeaf3`, exact tree
+  `aba7a60fe12f3e280fef83a3b495d8797e0d7789`; the full local class-5/6 gate
+  passes while hosted run `33161576552` executes zero steps, no provider is
+  contacted, and Package C downstream continuity acknowledgement remains
+  separate

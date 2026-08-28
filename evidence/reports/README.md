@@ -657,3 +657,19 @@ Current ADR-0064 Package-A configuration and topology evidence:
 - [`2026-08-28-adr0064-package-a-topology-provenance.json`](2026-08-28-adr0064-package-a-topology-provenance.json),
   the fresh schema-2 568-record inventory for exact public tree
   `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`.
+
+Current ADR-0064 Package-B injected acquisition-owner evidence:
+
+- [`2026-08-28-adr0064-package-b-acquisition-owner.md`](2026-08-28-adr0064-package-b-acquisition-owner.md)
+  and
+  [`2026-08-28-adr0064-package-b-acquisition-owner.json`](2026-08-28-adr0064-package-b-acquisition-owner.json),
+  the single injected transport/session/sequence/resume owner merged through
+  public PR #123 at exact tree
+  `aba7a60fe12f3e280fef83a3b495d8797e0d7789`. Every complete frame is
+  terminally accounted, only the ordered durable commit prefix advances resume
+  or downstream publication, retained pending/wire/session state is bounded,
+  and reconnect uses only the durable cursor after pending drain. The exact
+  local class-5/6 gate passes; hosted run `33161576552` executed zero steps;
+  no provider was contacted; all live, exposure, science, warning, latency,
+  throughput, and operational claims remain false. Package C's acknowledged
+  downstream continuity barrier remains next.

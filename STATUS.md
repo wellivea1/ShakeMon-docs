@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        52cb216210e9bed991983251e78ef9ac4437d525
-Reviewed PR head:   dbee69d810a167f03fe73a4f92c69009327e407e
-Exact public tree:  d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4
+Public main:        800c44d02216abcc298e98f107f501fc45ceeaf3
+Reviewed PR head:   175b259c3f8788efccf2538298c142cf93dffc5b
+Exact public tree:  aba7a60fe12f3e280fef83a3b495d8797e0d7789
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 Package A schema/topology merged; Package B single acquisition owner next
+Current bounded milestone: ADR-0064 Package B injected acquisition owner merged; Package C continuity barrier next
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,7 +27,7 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,590 Rust tests, zero failed or skipped
+1,607 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -39,7 +39,7 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative Package-A aggregate was one full `cargo xtask ci` command
+The authoritative Package-B aggregate was one full `cargo xtask ci` command
 with ordinary access to the existing advisory cache and exit 0. Earlier
 provisional-tree and sandboxed scoped executions are not counted as the exact
 merged-tree result.
@@ -61,6 +61,15 @@ executed steps under the same billing/spending-limit annotation. Public PR #122
 is merged at `52cb216210e9bed991983251e78ef9ac4437d525` without a source-tree
 change. Its exact maintainer source/gate review found no actionable issue, but
 it is not independent or cross-platform execution evidence.
+
+Package-B run `33161576552` targeted exact source commit
+`175b259c3f8788efccf2538298c142cf93dffc5b` and likewise created 13 jobs with
+runner ID 0, empty runner names, and zero executed steps under the same billing/
+spending-limit annotation. Public PR #123 is merged at
+`800c44d02216abcc298e98f107f501fc45ceeaf3` without a source-tree change. The
+maintainer review corrected the initially unbounded retained session-identity
+history before the final exact-tree gate; no actionable finding remained. This
+is still not independent or cross-platform execution evidence.
 
 The software-completion command currently reports:
 
@@ -930,9 +939,39 @@ cases over 152 reviewed corpus files. The new seven-seed configuration target
 contributes 1,793 cases. This class-5/6 slice changes no matrix state:
 SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50.
 
-ADR-0064 now requires Package B's one injected application/session/sequence/
-resume owner, then Package C downstream continuity acknowledgement and Package
-D shutdown/restart inspection ownership. Provider rights, retention tiers and
+ADR-0064 Package B is implemented by exact public commit
+`175b259c3f8788efccf2538298c142cf93dffc5b`, merged through PR #123 at
+`800c44d02216abcc298e98f107f501fc45ceeaf3`, exact tree
+`aba7a60fe12f3e280fef83a3b495d8797e0d7789`. One injected owner now holds the
+transport/session, acquisition-exposure writer, claim-aware reservation tee,
+speculative and durable sequence state, durable resume state, bounded pending,
+wire-identity, and session-identity state, continuity generation, downstream
+commit boundary, and shutdown state. Network-labelled and registered-live
+execution remain rejected before ledger construction; no provider was
+contacted.
+
+Every complete injected frame is serially received and terminally refused or
+admitted before another can become unaccounted. Only the ordered
+`acquisition_committed` prefix advances durable sequence, resume, capture
+counters, or downstream commit publication. Transport failure is durable before
+pending drain; reconnect occurs only after that drain and only from the last
+durable cursor. Branch loss cannot advance resume or reconnect. Committed
+discontinuity, reset, and legacy wrap invalidate before publication; duplicate,
+conflict, overlap, bound, capacity, and event-write outcomes remain explicit.
+
+The canonical reports are
+`evidence/reports/2026-08-28-adr0064-package-b-acquisition-owner.{md,json}`.
+Their human and machine SHA-256 values are respectively
+`893662985e11af8973016fd7ceecf64e08e6e32f4f45159e3133bcdbf3f46849` and
+`7695401e64d2bb37871b0af302c6f10d535e2846acdd1170d4e929d05680a95c`.
+The exact local aggregate passes 1,607 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
+over 152 reviewed corpus files. This class-5/6 slice changes no matrix state:
+SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50. Hosted
+run `33161576552` executed zero steps and supplies no test evidence.
+
+ADR-0064 now requires Package C downstream continuity acknowledgement and
+Package D shutdown/restart inspection ownership. Provider rights, retention tiers and
 deletion, reference-host capacity, abrupt-process-exit and long-run clock/
 continuity drills, format 2, incident ownership, and independent review remain
 no-go. Detector selection, association, and downstream science remain closed
@@ -940,9 +979,9 @@ until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement ADR-0064 Package B as one injected
-acquisition/session/sequence/resume owner using the merged claim-aware tee and
-exposure ledgers. Do not contact an external provider.
+Immediate bounded action: implement ADR-0064 Package C as one versioned,
+acknowledged downstream continuity barrier through the existing `eewd`
+StationXML owner. Do not contact an external provider.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -984,8 +1023,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: Package A schema/topology merged; Package B application ownership next; no complete/live exposure counted
-CI/replay/corpus: 1,590 Rust/local and 251 Python gates healthy; run 33153583336 had zero executed steps
+Raw capture/integrity: Packages A/B merged; Package C downstream continuity next; no complete/live exposure counted
+CI/replay/corpus: 1,607 Rust/local and 251 Python gates healthy; run 33161576552 had zero executed steps
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 
