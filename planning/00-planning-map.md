@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-08-26._
+_Last reviewed: 2026-08-27._
 
 ## 1. Purpose
 
@@ -367,10 +367,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → the local-fixture component and exact class-5/6 evidence merge through public
   PR #119; production wiring remains serial, SC-CR-09 remains partial, and
   G08-G10 remain no-go
-→ register the production multi-inflight integration contract for strict raw
-  and ledger roots, complete pre-admission/transport-loss exposure, ordered
-  resume, metadata invalidation, retention, and application shutdown before
-  changing the released provider path
+→ ADR-0064 requires claim-aware capture-tee/run-ledger successor schemas before
+  provider use, a separate bounded acquisition-exposure ledger, strict raw and
+  ledger roots, ordered durable resume, continuity-generation invalidation,
+  retention registration, and one application shutdown owner
+→ implement the claim-aware ledger successor first under local fixtures, then
+  the exposure ledger/composition and strict application ownership; no external
+  provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

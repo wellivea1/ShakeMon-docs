@@ -18,7 +18,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        957124bc6b7f3e571f0bc7103847d449cb22e344
 Exact public tree:  a77dc60ef605adeb9571ad5583fa544d996d56e8
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0062/0063 local reservation-aware multi-inflight capture component complete; production integration contract next
+Current bounded milestone: ADR-0064 production multi-inflight integration contract registered; claim-aware ledger successor next
 ```
 
 The exact public tree completed the authoritative local aggregate gate on one
@@ -807,23 +807,25 @@ partial; completion counts stay 21/25/50.
 
 The protocol-3 clock/writer, locked Python quality, finite capture-run,
 component tee/ledger, one-unresolved composition, and reservation-aware local
-multi-inflight packages are ready for independent external review. The next
-dependency-ordered capture package is the production integration contract for
-strict raw/ledger roots, complete pre-admission and transport-loss exposure,
-ordered resume consumption, metadata/product invalidation, retention, and
-application shutdown. Provider rights, retention tiers/deletion, reference-
-host capacity, abrupt-process-exit and long-run clock/continuity drills, format
-2, incident ownership, and independent review remain no-go. Detector
-selection, association, and downstream science remain closed until a genuinely
-new stream class passes the frozen C1 prerequisite.
+multi-inflight packages are ready for independent external review. Source audit
+showed that direct application wiring would be invalid: capture-run-ledger 1
+admits only class-5/6 evidence, and every reservation result fixes
+`provider_contacted = false`. ADR-0064 therefore requires claim-aware successor
+schemas, a bounded acquisition-exposure ledger, strict raw/ledger topology,
+ordered durable resume, a downstream continuity generation, retention
+registration, and one application shutdown owner before the provider path can
+change. The first implementation unit is the claim-aware tee/run-ledger
+successor under local fixtures. Provider rights, retention tiers/deletion,
+reference-host capacity, abrupt-process-exit and long-run clock/continuity
+drills, format 2, incident ownership, and independent review remain no-go.
+Detector selection, association, and downstream science remain closed until a
+genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate unblocked standing-lane action: register the production multi-
-inflight acquisition integration contract for strict raw/ledger roots,
-complete pre-admission and transport-loss exposure, ordered resume, metadata
-invalidation, retention, and application shutdown before changing the released
-provider path.
+Immediate unblocked standing-lane action: implement ADR-0064's claim-aware
+capture-tee/run-ledger successor schemas and strict version-1 compatibility
+under local fixtures, without application wiring or external provider contact.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -865,8 +867,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: one-unresolved local composition merged; provider disabled; no exposure counted
-CI/replay/corpus: 1,518 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
+Raw capture/integrity: reservation-aware local multi-inflight component merged; claim-aware production ledger successor next; no exposure counted
+CI/replay/corpus: 1,542 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 
