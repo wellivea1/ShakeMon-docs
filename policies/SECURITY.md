@@ -82,6 +82,15 @@ seeds, and 1,265 deterministic smoke cases. Hosted run `33193801415` scheduled
 its AddressSanitizer target but executed zero steps, so it likewise has no
 sanitizer evidence. Format 2 adds no application or provider selection and is not
 registered-live authority.
+The activation-bound RT0 control/result/revocation/deletion/tombstone byte
+readers, including embedded metrics validation, are an eighth boundary with a
+256-KiB pre-deserialization limit,
+canonical JSON, strict lifecycle/hash/root/name/metric relations, nine reviewed
+synthetic seeds, and 1,303 deterministic smoke cases. Hosted run `33203579153`
+scheduled its AddressSanitizer target but executed zero steps, so it has no
+sanitizer evidence. The writer owns only output and retention handles and
+contains no deletion executor, raw/ledger mutation, application selection, or
+provider construction.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a
