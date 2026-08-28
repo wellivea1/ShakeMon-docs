@@ -89,8 +89,18 @@ canonical JSON, strict lifecycle/hash/root/name/metric relations, nine reviewed
 synthetic seeds, and 1,303 deterministic smoke cases. Hosted run `33203579153`
 scheduled its AddressSanitizer target but executed zero steps, so it has no
 sanitizer evidence. The writer owns only output and retention handles and
-contains no deletion executor, raw/ledger mutation, application selection, or
-provider construction.
+the ADR-0067 boundary itself contains no deletion executor, raw/ledger
+mutation, application selection, or provider construction.
+ADR-0068 adds a separate exact-object destructive capability and local attempt
+owner rather than widening the immutable storage writer. The deletion trait
+object exposes no raw write method, accepts only one validated name/length/hash,
+rejects symlink/nonregular and detectable Unix hard-link topology, compares
+opened-file/path identity, verifies exact bytes before removal, observes
+absence, stops after the first missing/failure, re-inventories after mutation,
+and requires durable intent plus tombstone read-back. Portable path APIs do not
+prove administrator-resistant race freedom; Windows hard-link detection,
+filesystem/ACL/durability qualification, real abrupt-exit recovery, and secure
+erasure remain explicitly unclaimed. No application constructs the capability.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a

@@ -303,12 +303,28 @@ and 38,362 deterministic fuzz-smoke cases. Hosted run `33203579153` created 16
 jobs and executed zero steps.
 
 This evidence passes only the ADR-0067 component subchecks at classes 5 and 6.
-It has no deletion executor, incremental registered-live owner, application or
-provider selection, activation instance, reference-host campaign, sanitizer
-result, named approvals, or independent review. Every G01-G11 gate remains
-`no_go`; no provider was contacted. The next dependency-ordered unit is the
-individually addressed activation-bound deletion executor, followed by
-incremental registered-live format-2 ownership, still with provider construction
+At that tree it had no deletion executor, incremental registered-live owner,
+application/provider selection, activation instance, reference-host campaign,
+sanitizer result, named approvals, or independent review.
+
+ADR-0068 and the intent-bound deletion component are now implemented by exact
+public source commit `cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d`, merged through
+PR #130 at `7ae078ef2763b76315e050e127e3f702d1047fea`, exact tree
+`496d4d0847b92f766fff05ef1eacfd44c42b58bb`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-deletion-executor.{md,json}`. The deletion-only
+trait exposes no raw writer; the executor requires the exact durable intent and
+control chain, deletes one registered object at a time in order, stops on the
+first missing/failure, verifies post-mutation inventory, and read-backs the
+schema-1 tombstone before returning. It has no application, automatic expiry,
+ledger mutation, provider, transport, timer, recursive API, or secure-erasure
+claim.
+
+The exact local aggregate passes 1,671 Rust tests, 251 selected Python tests, 22
+differential cases, and 38,362 deterministic fuzz-smoke cases. Hosted run
+`33210446852` created 16 jobs and executed zero steps. Only the ADR-0068 local
+component subcheck passes at evidence classes 5 and 6. Every G01-G11 gate remains
+`no_go`; no provider was contacted. The next dependency-ordered unit is
+incremental registered-live format-2 ownership with provider construction still
 unreachable.
 
 ## 8. Iteration 1 — replay and ledger

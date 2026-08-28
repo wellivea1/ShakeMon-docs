@@ -732,5 +732,12 @@ Current RT0 format and control-artifact evidence:
   and its [machine report](2026-08-28-rt0-control-artifacts.json), ADR-0067's
   activation-bound canonical result/metrics/revocation/deletion/tombstone
   contracts and output/retention-only immutable writer merged through public PR
-  #129. It has no deletion executor, raw/ledger mutation, provider path, or hard-
-  gate pass. The individually addressed deletion executor is next.
+  #129. At that lineage it has no deletion executor, raw/ledger mutation,
+  provider path, or hard-gate pass; ADR-0068 below is its exact component
+  successor.
+- [`2026-08-28-rt0-deletion-executor.md`](2026-08-28-rt0-deletion-executor.md)
+  and its [machine report](2026-08-28-rt0-deletion-executor.json), ADR-0068's
+  deletion-only exact-object capability and ordered intent/tombstone owner merged
+  through public PR #130. It passes only the local component subcheck and has no
+  application, automatic expiry, reference-host qualification, provider path,
+  or hard-gate pass. Incremental registered-live format-2 ownership is next.
