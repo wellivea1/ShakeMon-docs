@@ -15,10 +15,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        957124bc6b7f3e571f0bc7103847d449cb22e344
-Exact public tree:  a77dc60ef605adeb9571ad5583fa544d996d56e8
+Public main:        6a02eb03ed1baa14866078fdf2192da1af8d6b22
+Exact public tree:  767d7532e5e35099884fe00d465743346c8a6ad2
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 production multi-inflight integration contract registered; claim-aware ledger successor next
+Current bounded milestone: ADR-0064 claim-aware run-ledger v2 merged; acquisition-exposure ledger composition next
 ```
 
 The exact public tree completed the authoritative local aggregate gate on one
@@ -26,12 +26,12 @@ Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,542 Rust tests, zero failed or skipped
+1,552 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-29,955 deterministic offline fuzz-smoke cases
+31,039 deterministic offline fuzz-smoke cases
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
@@ -46,8 +46,8 @@ the interrupted attempt is not counted as a code result.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
-32975556574, 32980937732, and 33131843678 each created 13 jobs but all were
-refused before executing any step. ADR-0045
+32975556574, 32980937732, 33131843678, and 33135244624 each created 13 jobs but
+all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
 
@@ -805,17 +805,48 @@ under the account billing refusal and supplies no hosted evidence. SC-RA-05,
 SC-RA-06, and SC-RS-09 remain implemented; SC-CR-09 and SC-RS-03 remain
 partial; completion counts stay 21/25/50.
 
+ADR-0064's first implementation unit is merged as exact public commit
+`86faddf241a7de0bb6a97b35c4dec5b046989b00`, PR #120, merge
+`6a02eb03ed1baa14866078fdf2192da1af8d6b22`, exact tree
+`767d7532e5e35099884fe00d465743346c8a6ad2`. Capture-run-ledger version 2
+adds mutually exclusive injected-local-fixture and structurally registered-
+live execution contexts. Local fixtures admit only class-5/6 evidence; the
+registered-live shape requires prospective evidence plus one canonical
+activation-registration ID and hash. `provider_contacted` is derived from the
+mode. Structural construction does not establish provider rights or prove
+contact, and every test remained local.
+
+The exact context is bound through start, admission, resolution, final,
+verification, recovery, and raw-capture cross-check objects. Complete exposure,
+all-observed-boundaries-accounted, science, and warning claims remain false.
+The released version-1 reader remains strict and version-1-only; new version-
+dispatching full and standalone readers preserve the original version-1 types
+and claims. Four reviewed seeds reach every version-2 object success path
+through the production dispatching reader. Production configuration, the
+capture-tee/acquisition seam, `eewd`, `eewctl`, and the released serial adapter
+remain unchanged.
+
+The canonical execution report is
+`evidence/reports/2026-08-27-claim-aware-capture-ledger-v2.{md,json}`; its human
+and machine SHA-256 values are respectively
+`ca87b32de051bd2b08aac2724a425a0fbd3a018d11e291f4fe00c9286717cb5c` and
+`bdbf55014de492ed6643ca8faa6a00943a0f44966d9ba55b89b480bf5ad0b80e`.
+The fresh 568-record provenance inventory SHA-256 is
+`c5d6d3592eaeb0a8ab367bf506aa6f4e7a2d65369c46b08233ca8385b8ece2e2`.
+The exact local 1,552-Rust/251-Python/31,039-fuzz aggregate passes at evidence
+classes 5 and 6. GitHub Actions run `33135244624` created 13 zero-step jobs
+under the account billing refusal and supplies no hosted evidence. SC-RS-09
+remains implemented; SC-CR-09 and SC-RS-10 remain partial; completion counts
+stay 21/25/50.
+
 The protocol-3 clock/writer, locked Python quality, finite capture-run,
 component tee/ledger, one-unresolved composition, and reservation-aware local
-multi-inflight packages are ready for independent external review. Source audit
-showed that direct application wiring would be invalid: capture-run-ledger 1
-admits only class-5/6 evidence, and every reservation result fixes
-`provider_contacted = false`. ADR-0064 therefore requires claim-aware successor
-schemas, a bounded acquisition-exposure ledger, strict raw/ledger topology,
-ordered durable resume, a downstream continuity generation, retention
-registration, and one application shutdown owner before the provider path can
-change. The first implementation unit is the claim-aware tee/run-ledger
-successor under local fixtures. Provider rights, retention tiers/deletion,
+multi-inflight packages are ready for independent external review. The claim-
+aware run-ledger successor is now also merged. ADR-0064 still requires the
+bounded acquisition-exposure ledger and local capture-tee composition, then
+strict raw/ledger topology, ordered durable resume, a downstream continuity
+generation, retention registration, and one application shutdown owner before
+the provider path can change. Provider rights, retention tiers/deletion,
 reference-host capacity, abrupt-process-exit and long-run clock/continuity
 drills, format 2, incident ownership, and independent review remain no-go.
 Detector selection, association, and downstream science remain closed until a
@@ -823,9 +854,9 @@ genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate unblocked standing-lane action: implement ADR-0064's claim-aware
-capture-tee/run-ledger successor schemas and strict version-1 compatibility
-under local fixtures, without application wiring or external provider contact.
+Immediate unblocked standing-lane action: implement ADR-0064's bounded claim-
+aware acquisition-exposure ledger and local capture-tee composition, without
+application wiring or external provider contact.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -867,8 +898,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: reservation-aware local multi-inflight component merged; claim-aware production ledger successor next; no exposure counted
-CI/replay/corpus: 1,542 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
+Raw capture/integrity: claim-aware run-ledger v2 merged; exposure-ledger composition next; no exposure counted
+CI/replay/corpus: 1,552 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

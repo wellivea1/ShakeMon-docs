@@ -148,15 +148,21 @@ A priority/persistence tee enters acquisition in dependency order: first prove
 the durable acquisition commit point with exactly one unresolved record; then
 prove reservation-aware multi-inflight byte/file accounting, active temporary-
 object ownership, and the ordered authorization frontier under local fixtures.
-Those component slices are complete through public PR #119. Next register and
-implement strict production configuration and application wiring together with
-complete exposure, ordered contiguous resume, and downstream invalidation.
-ADR-0064 now registers that successor as staged review units: claim-aware tee/
+Those reservation component slices are complete through public PR #119.
+ADR-0064 registers the production successor as staged review units: claim-aware tee/
 run-ledger schemas first, then the bounded acquisition-exposure ledger and local
 composition, then strict application/continuity ownership. A local-mock
 composition or component throughput demo cannot substitute for the later
 capacity, recovery, exposure, provider-rights, retention/deletion, and
 independent-review gates.
+
+The claim-aware capture-run-ledger v2 portion of the first review unit is
+complete through public PR #120. It preserves version-1 readers and claims,
+binds execution mode/evidence/activation facts through every new object and
+result, and keeps complete exposure false. The capture-tee/acquisition seam is
+still unchanged. The next bounded unit is therefore the separate bounded
+acquisition-exposure ledger and local capture-tee composition; configuration
+schema 3 and application/continuity ownership remain later serial units.
 
 ## 8. Iteration 1 — replay and ledger
 
