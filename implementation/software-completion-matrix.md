@@ -2194,3 +2194,47 @@ SC-RS-03, and SC-RS-10 remain `partial`; counts remain 21/25/50. No provider
 contact, complete-exposure, deletion/recovery, latency, throughput, availability,
 scientific, warning, public-candidate, or operational claim follows. The
 individually addressed activation-bound deletion executor is next.
+
+### Current-lineage supplement — ADR-0068 RT0 deletion executor
+
+This supplement supersedes the deletion-executor-absent/current-next wording in
+the cumulative SC-CR-09 and SC-RS-03 row narratives above; their row states do
+not change.
+
+ADR-0068 is implemented by exact public source commit
+`cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d`, merged through PR #130 at
+`7ae078ef2763b76315e050e127e3f702d1047fea`, exact tree
+`496d4d0847b92f766fff05ef1eacfd44c42b58bb`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-28-rt0-deletion-executor.{md,json}`.
+
+The component adds a separate deletion trait that exposes bounded inventory,
+one opaque destructive-root identity, exact verification, and one exact-object
+removal operation, but no raw writer, directory, path pattern, recursive flag,
+timer, or automatic cleanup. The executor consumes the prepared authority,
+revalidates the exact durable result/revocation/deletion/intent chain and
+receipt, preflights all evidence and raw inventory, stops after the first
+missing/failure, checks post-mutation inventory, and returns only after the
+schema-1 tombstone is created without clobber and read back. It claims neither
+Windows hard-link detection nor administrator-resistant race freedom,
+filesystem crash durability, recovery qualification, or secure erasure.
+
+Nine additional Windows-host tests cover exact storage deletion and the success,
+preflight, ordered-failure, false-success, post-mutation inconsistency, retry-
+chain, tombstone-durability, time, and incident paths. One Unix-only link-
+topology test is registered but did not execute on the authoritative Windows
+host. The exact local aggregate passes 1,671 Rust tests, 251 selected Python
+tests, 22 libmseed differential cases, and 38,362 deterministic fuzz-smoke cases
+over 174 files. Hosted run `33210446852` created 16 jobs but every job executed
+zero steps.
+
+The local deletion-executor subcheck passes at evidence classes 5 and 6.
+SC-CR-09 and SC-RS-03 remain `partial`; SC-RS-10 is unchanged and remains
+`partial`; counts remain 21 implemented, 25 partial, and 50 not implemented.
+G07 remains `no_go` without named ownership, reference-host ACL/capacity/
+filesystem evidence, application emission, and expiry/destructive drills. G09
+remains `no_go` without real abrupt-process-exit and recovery evidence. G04,
+G10, G11, every other G01-G11 gate, and aggregate activation remain `no_go`.
+No provider contact, complete exposure, reference-host deletion/recovery,
+latency, throughput, availability, scientific, warning, public-candidate, or
+operational claim follows. Incremental registered-live format-2 ownership is
+next while provider construction remains unreachable.

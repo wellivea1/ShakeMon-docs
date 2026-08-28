@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        09ad527a63bfbd1bf93844dc81f69b075db49392
-Reviewed PR head:   e02805cc039669b672f8fdd0df95b3d2cda37ccc
-Exact public tree:  b5352e6690cb9feabd0a855d3ede5be0a5a68846
+Public main:        7ae078ef2763b76315e050e127e3f702d1047fea
+Reviewed PR head:   cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d
+Exact public tree:  496d4d0847b92f766fff05ef1eacfd44c42b58bb
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: activation-bound RT0 control artifacts merged; individually addressed deletion executor next, payload still gated
+Current bounded milestone: intent-bound RT0 deletion executor merged; incremental registered-live format-2 owner next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,7 +27,7 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,662 Rust tests, zero failed or skipped
+1,671 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -39,12 +39,12 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-control aggregate was one full `cargo xtask ci` command with
+The authoritative RT0-deletion aggregate was one full `cargo xtask ci` command with
 ordinary access to the existing advisory and Python caches and exit 0. It locally
-validates the activation-bound control/result/revocation/deletion/tombstone byte
-contracts, immutable output/retention writers, and deterministic corpus; it does
-not create an activation instance, deletion executor, incremental live owner,
-reference-host qualification, or operational evidence.
+validates the activation-bound control chain, exact-object storage capability,
+ordered deletion/recovery owner, tombstone read-back, and deterministic corpus;
+it does not create an activation instance, incremental live owner, reference-
+host qualification, or operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -72,6 +72,14 @@ new `rt0_control` AddressSanitizer job. Every job completed in two to four secon
 with zero steps and no log under the same account-payment/spending-limit refusal.
 Public PR #129 is merged at `09ad527a63bfbd1bf93844dc81f69b075db49392`,
 exact tree `b5352e6690cb9feabd0a855d3ede5be0a5a68846`. No hosted, sanitizer,
+cross-platform, coverage, or independent execution evidence follows.
+
+RT0-deletion run `33210446852` targeted exact source commit
+`cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d` and created 16 jobs. Every job
+completed in two to three seconds with an empty `steps` array under the same
+account-payment/spending-limit refusal. Public PR #130 is merged at
+`7ae078ef2763b76315e050e127e3f702d1047fea`, exact tree
+`496d4d0847b92f766fff05ef1eacfd44c42b58bb`. No hosted, sanitizer,
 cross-platform, coverage, or independent execution evidence follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -1127,9 +1135,10 @@ service, DOI `10.15778/RESIF.FR`, and the provisional exact ABJF/AGO/ARGR
 User contact/start authority is now present, but all G01-G11 activation gates
 remain `no_go`: named accountable acceptance of the frozen rights/retention
 policy, the current no-retention preflight, immutable activation instance,
-deletion executor, registered-live format-2 ownership, reference host/clock,
-recovery/long-run evidence, named owners/approvals, owned sanitizer result, and
-independent security/operations review remain absent. Detector selection,
+registered-live format-2 ownership, reference host/clock/filesystem,
+recovery/long-run evidence, named owners/approvals, application expiry/logging,
+owned sanitizer result, and independent security/operations review remain
+absent. Detector selection,
 association, and downstream science also remain closed until a genuinely new
 stream class passes the frozen C1 prerequisite.
 
@@ -1236,13 +1245,44 @@ SeedLink endpoint was contacted, no INFO or data command was sent, and no
 provider, exposure, deletion/recovery, latency, throughput, availability,
 science, warning, public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0068 RT0 deletion executor
+
+ADR-0068 is implemented by exact public source commit
+`cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d`, merged through PR #130 at
+`7ae078ef2763b76315e050e127e3f702d1047fea`, exact tree
+`496d4d0847b92f766fff05ef1eacfd44c42b58bb`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-deletion-executor.{md,json}`.
+Its human and machine SHA-256 values are respectively
+`1d9ada9b7900bb744a7c23f89deda1d86c8e11f6bb48627a25daf9f3681b9051`
+and `731a93d183e997b6b4ab7a5351ee553db40513a9b44dbb8913fa166bb51f357f`.
+
+The component adds a deletion-only trait object that exposes no raw writer,
+bounded exact length/hash verification and one-name removal, stable file/path
+identity checks, ordered stop-on-missing/failure behavior, post-mutation
+inventory verification, and read-back-durable schema-1 tombstones. It has no
+application constructor, automatic expiry service, ledger mutation, provider,
+transport, timer, recursive API, or secure-erasure claim.
+
+The exact local aggregate passes 1,671 Rust tests, 251 selected Python tests, 22
+differential cases, and 38,362 deterministic fuzz-smoke cases over 174 files.
+Hosted run `33210446852` created 16 jobs but every job executed zero steps.
+
+The deletion-executor component subcheck passes at evidence classes 5 and 6.
+G07 remains `no_go` without named ownership, reference-host ACL/capacity/
+filesystem facts, application emission, and expiry/destructive drills. G09
+remains `no_go` without a real abrupt-process-exit/recovery campaign on the exact
+filesystem. G04/G10/G11 and every other gate remain `no_go`; counts stay
+21/25/50. No SeedLink endpoint was contacted, no INFO or data command was sent,
+and no provider, complete-exposure, reference-host deletion/recovery, latency,
+throughput, availability, science, warning, public-candidate, or operational
+claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement an activation-bound deletion executor that
-can address only individually registered objects, without constructing a
-provider path. Then implement incremental registered-live format-2 ownership and
-continue reference-host capacity, filesystem/ACL, recovery/clock, long-run,
-owned sanitizer, and independent-review units in dependency order.
+Immediate bounded action: implement incremental registered-live format-2
+ownership without constructing a provider path. Then continue reference-host
+capacity, filesystem/ACL, recovery/clock, long-run, owned sanitizer, and
+independent-review units in dependency order.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1286,9 +1326,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, reader, local policy, closed format 2, and control artifacts present; all payload gates still no-go
-CI/replay/corpus: 1,662 Rust/local and 251 Python gates healthy; run 33203579153 had zero executed steps
-Security/remediation: no SeedLink contact/payload; deletion executor, live ownership, host evidence, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, reader, local policy, closed format 2, control artifacts, and deletion component present; all payload gates still no-go
+CI/replay/corpus: 1,671 Rust/local and 251 Python gates healthy; run 33210446852 had zero executed steps
+Security/remediation: no SeedLink contact/payload; live ownership, host evidence, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing
@@ -1332,8 +1372,8 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- provider-authorized activation instance plus the deletion executor,
-  registered-live format-2 ownership, application logging, reference-host
+- provider-authorized activation instance plus registered-live format-2
+  ownership, application logging, reference-host
   capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;

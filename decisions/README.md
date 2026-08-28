@@ -73,3 +73,4 @@ Accepted decisions:
 - [`0065-freeze-conservative-rt0-local-data-lifecycle-and-observability.md`](0065-freeze-conservative-rt0-local-data-lifecycle-and-observability.md)
 - [`0066-adopt-bounded-zlib-compressed-capture-format-2.md`](0066-adopt-bounded-zlib-compressed-capture-format-2.md)
 - [`0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md`](0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md)
+- [`0068-require-an-intent-bound-single-object-deletion-capability.md`](0068-require-an-intent-bound-single-object-deletion-capability.md)

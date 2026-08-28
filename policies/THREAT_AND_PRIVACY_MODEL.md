@@ -297,18 +297,22 @@ but future feature implementation reopens those surfaces.
 ADR-0008's metadata-audit HTTPS/TLS boundary, bounded framing, local adversarial
 TLS tests, explicit dependency/trust-root decision, and pinned local HTTP-parser
 sanitizer campaign are implemented. The strict activation reader, ADR-0065 local
-policy, ADR-0066 closed-chunk format 2, and ADR-0067 control artifacts are also
-present. Format 2 uses a bounded pure-Rust zlib backend and retains exact opaque
-payloads plus causal metadata. The RT0 control boundary adds strict canonical
-result/revocation/deletion/tombstone lifecycles and output/retention-only writers;
-it has no deletion executor or raw/ledger mutation. Application/provider
-selection remains disabled, and both new hosted sanitizer targets executed zero
-steps.
-The next security evidence is the individually addressed deletion executor,
-owned activation/format/control/parser fuzzing, exact registered-live ownership,
-application redaction/logging, reference-host controls, and transport-threat
-tests. Provider bytes remain outside the production capture path while global
-SEC-001, named ownership, production transport review, and activation are open.
+policy, ADR-0066 closed-chunk format 2, ADR-0067 control artifacts, and ADR-0068
+intent-bound deletion component are also present. Format 2 uses a bounded pure-
+Rust zlib backend and retains exact opaque payloads plus causal metadata. The RT0
+control boundary adds strict canonical result/revocation/deletion/tombstone
+lifecycles and output/retention-only writers. The deletion component separately
+exposes no raw writer, accepts one registered exact object, stops after missing/
+failure, checks post-mutation inventory, and requires tombstone read-back. It has
+no application constructor and does not prove Windows hard-link detection,
+administrator-resistant race freedom, crash durability, or secure erasure.
+Application/provider selection remains disabled, and the applicable hosted jobs
+executed zero steps.
+The next security evidence is owned activation/format/control/parser fuzzing,
+exact registered-live ownership, application redaction/logging, reference-host
+ACL/filesystem and abrupt-exit controls, and transport-threat tests. Provider
+bytes remain outside the production capture path while global SEC-001, named
+ownership, production transport review, and activation are open.
 
 ## Provenance
 
