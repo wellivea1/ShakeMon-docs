@@ -583,3 +583,19 @@ Current single-unresolved acquisition/capture-tee evidence:
   remains `partial` and G08-G10 remain no-go; and
 - [`2026-08-26-single-unresolved-capture-tee-provenance.json`](2026-08-26-single-unresolved-capture-tee-provenance.json),
   the fresh schema-2 568-record inventory for the exact merged public tree.
+
+Current reservation-aware multi-inflight capture evidence:
+
+- [`2026-08-27-reservation-aware-multiflight-capture.md`](2026-08-27-reservation-aware-multiflight-capture.md)
+  and
+  [`2026-08-27-reservation-aware-multiflight-capture.json`](2026-08-27-reservation-aware-multiflight-capture.json),
+  the ADR-0062/0063 local-fixture component merged through public PR #119. It
+  binds each admitted record to one shared exact format-1 object plan, bounded
+  exact inventory, target-owned temporary, blocking-worker activity lease,
+  conservative record/byte/file/space reservations, and an ordered loss
+  frontier. Cancellation and pre-return storage-integrity withholding cannot
+  be mislabeled or committed. Production configuration and applications remain
+  serial and unchanged; SC-CR-09 remains `partial` and G08-G10 remain no-go;
+  and
+- [`2026-08-27-reservation-aware-multiflight-capture-provenance.json`](2026-08-27-reservation-aware-multiflight-capture-provenance.json),
+  the fresh schema-2 568-record inventory for the exact merged public tree.

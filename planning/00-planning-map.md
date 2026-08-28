@@ -364,8 +364,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
 → ADR-0063 corrects the unreleased authorization contract so caller cancellation
   and pre-return storage-integrity withholding cannot be mislabeled as branch
   loss, prior loss, or acquisition commitment
-→ implement and gate that local-fixture component without production
-  application wiring, provider contact, or capacity/latency qualification
+→ the local-fixture component and exact class-5/6 evidence merge through public
+  PR #119; production wiring remains serial, SC-CR-09 remains partial, and
+  G08-G10 remain no-go
+→ register the production multi-inflight integration contract for strict raw
+  and ledger roots, complete pre-admission/transport-loss exposure, ordered
+  resume, metadata invalidation, retention, and application shutdown before
+  changing the released provider path
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
