@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        e787defb7b7af702895d2090e2d7be33eb1c8978
-Reviewed PR head:   77d71299e60d4f1f97f3c1f468c54a6739a6ff38
-Exact public tree:  613136986a79590d55ce81ea91088c193b4bcfab
+Public main:        fb63e366c34b43a92431f468700cd6230b184dde
+Reviewed PR head:   3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4
+Exact public tree:  f366e117fd0fb0c13968500745cfd00696b1fecc
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: RT0 authority recorded and EPOS-France rights refreshed; activation reader next, payload still gated
+Current bounded milestone: RT0 activation reader merged; local policy and format 2 next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,23 +27,23 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,626 Rust tests, zero failed or skipped
+1,641 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-34,696 deterministic offline fuzz-smoke cases over 152 reviewed corpus files
+35,794 deterministic offline fuzz-smoke cases over 158 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative Package-E aggregate was one full `cargo xtask ci` command
+The authoritative activation-reader aggregate was one full `cargo xtask ci` command
 with ordinary access to the existing advisory and Python caches and exit 0. It
-reruns the unchanged Package-D software after the README-only public no-go
-disposition; it does not strengthen provider-rights, host, activation, or
-operational evidence.
+locally validates the canonical registration reader and its deterministic corpus;
+it does not create an activation instance or strengthen provider-rights, host,
+format-2, or operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -100,6 +100,14 @@ spending-limit annotation. Public PR #126 is merged at
 `613136986a79590d55ce81ea91088c193b4bcfab`. The complete local aggregate passed
 on that tree. The hosted run supplies no test evidence and the disposition is
 not independent activation review.
+
+Activation-reader run `33186024171` targeted exact source commit
+`3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4` and created 14 jobs, including the
+new bounded AddressSanitizer target. Every job executed zero steps under the same
+account-payment/spending-limit annotation and produced no log. Public PR #127 is
+merged at `fb63e366c34b43a92431f468700cd6230b184dde`, exact tree
+`f366e117fd0fb0c13968500745cfd00696b1fecc`. The complete local aggregate passed;
+the hosted run supplies no test, sanitizer, coverage, or cross-platform evidence.
 
 The software-completion command currently reports:
 
@@ -1067,12 +1075,14 @@ its human and machine SHA-256 values are respectively
 
 The class-6 record corrects the old region-selection status: ADR-0026 accepts
 metropolitan France/direct EPOS-France as a development path. That selection
-does not supply an exact RT0 activation. No frozen run-specific provider-rights
-artifact, immutable activation reader/instance, retention/deletion/tombstone
-policy, reference-host/clock/capacity profile, host abrupt-exit/recovery and
-long-duration drills, named secret/incident/operations owners, exact stop/
-revocation approval, or independent activation security/operations review
-exists. Every G01-G11 hard gate remains `no_go`.
+does not supply an exact RT0 activation. At the Package-E disposition point no
+frozen run-specific provider-rights artifact, activation reader or instance,
+retention/deletion/tombstone policy, reference-host/clock/capacity profile, host
+abrupt-exit/recovery and long-duration drills, named secret/incident/operations
+owners, exact stop/revocation approval, or independent activation security/
+operations review existed. The reader is now present as recorded below; the
+instance and every other listed dependency remain absent. Every G01-G11 hard
+gate remains `no_go`.
 
 The exact public tree passes 1,626 Rust tests, 251 selected offline Python
 tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke cases
@@ -1095,19 +1105,39 @@ service, DOI `10.15778/RESIF.FR`, and the provisional exact ABJF/AGO/ARGR
 
 User contact/start authority is now present, but all G01-G11 activation gates
 remain `no_go`: the accountable local rights/retention decision, current no-
-retention preflight, activation reader/instance, format 2, reference host/clock,
+retention preflight, immutable activation instance, format 2, reference host/clock,
 recovery/long-run evidence, named owners, stop/revocation approval, and
 independent security/operations review remain absent. Detector selection,
 association, and downstream science also remain closed until a genuinely new
 stream class passes the frozen C1 prerequisite.
 
+The strict activation reader is implemented by public source commit
+`3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4`, merged through PR #127 at
+`fb63e366c34b43a92431f468700cd6230b184dde`, exact tree
+`f366e117fd0fb0c13968500745cfd00696b1fecc`. The canonical evidence is
+`evidence/reports/2026-08-28-rt0-activation-reader.{md,json}`; its human and
+machine SHA-256 values are respectively
+`6374bd313915b23ca9b0be6806cffb518efd8725e3d9fdd2969da88efb769d24` and
+`cc1e5f3560900bf9c97dc1a651528825141106d0a7abdf4036d2442133a80371`.
+
+The reader strictly binds canonical/hash-verified rights, feed, software, host,
+clock, format, limit, retention, operations, metrics/logging, review, G01-G11,
+and conservative claim fields. Cross-field checks cover station/selector pairs,
+storage and output identities, tombstone format, capacity arithmetic, access/
+backup/encryption, owners, and redaction. It validates structure only and does
+not prove evidence or enable execution. The exact local aggregate passes 1,641
+Rust tests, 251 selected Python tests, 22 differential cases, and 35,794 fuzz-
+smoke cases over 158 files. Hosted run `33186024171` executed zero steps. No
+matrix row changes state, every hard activation gate remains `no_go`, and no
+provider contact or payload request occurred.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement and locally gate the strict
-`eew.raw-capture.activation/1` reader/validator without enabling provider
-execution. Then freeze the remaining rights/retention policy and continue the
-format-2, reference-host, recovery/clock, ownership, stop/revocation, and
-independent-review units. The authorized no-retention preflight remains
+Immediate bounded action: freeze the exact local rights, retention, deletion/
+tombstone, access, backup/encryption, metrics/logging, incident, and revocation
+contracts, then implement and qualify bounded compressed format 2. Continue with
+the reference-host, recovery/clock, ownership, stop/revocation, and independent-
+review units in dependency order. The authorized no-retention preflight remains
 separate; no waveform payload request may occur until every G01-G11 gate passes.
 
 ```text
@@ -1150,9 +1180,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: RT0 authority present; official rights refresh recorded; all payload activation gates still no-go
-CI/replay/corpus: 1,626 Rust/local and 251 Python gates healthy; run 33172747794 had zero executed steps
-Security/remediation: no SeedLink contact/payload; activation reader, host evidence, named owners, and independent review remain
+Raw capture/integrity: RT0 authority and activation reader present; all payload activation gates still no-go
+CI/replay/corpus: 1,641 Rust/local and 251 Python gates healthy; run 33186024171 had zero executed steps
+Security/remediation: no SeedLink contact/payload; policy, format 2, host evidence, named owners, and independent review remain
 ```
 
 ### H1 user testing
@@ -1196,7 +1226,7 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- provider-authorized activation plus retention tiers/deletion, reference-host
+- provider-authorized activation instance plus retention tiers/deletion, format 2, reference-host
   capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;

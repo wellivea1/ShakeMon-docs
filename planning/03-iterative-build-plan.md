@@ -237,12 +237,29 @@ hash-binds the current EPOS-France open/restricted-data, SeedLink, citation,
 network-DOI, CC BY 4.0, and DataCite sources without retaining their bodies. It
 also carries forward the provisional exact permanent-`FR` ABJF/AGO/ARGR
 `00HH?.D` set. No SeedLink contact or payload request occurred. Authority alone
-does not pass G01-G11: the next dependency is the strict public
+did not pass G01-G11; at that point the next dependency was the strict public
 `eew.raw-capture.activation/1` reader, followed by the remaining local policy,
 format-2, host/clock/recovery, long-run, ownership, stop/revocation, and
 independent-review evidence. Only a registered no-retention preflight may
 contact the SeedLink service before all-pass activation, and it may send no data
 command.
+
+That reader dependency is complete through public PR #127: exact source commit
+`3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4`, merged at
+`fb63e366c34b43a92431f468700cd6230b184dde`, tree
+`f366e117fd0fb0c13968500745cfd00696b1fecc`. The canonical report is
+`evidence/reports/2026-08-28-rt0-activation-reader.{md,json}`. It adds a strict
+canonical/hash-bound G01-G11 registration parser plus deterministic and hosted-
+scheduled fuzz boundaries while leaving application and provider execution
+disabled. The exact local aggregate passes 1,641 Rust, 251 selected Python, 22
+differential, and 35,794 deterministic fuzz-smoke cases; hosted run
+`33186024171` executed zero steps and supplies no evidence.
+
+The reader does not create or approve an activation instance, so every hard gate
+remains `no_go`. The next dependency-ordered unit is to freeze exact local rights,
+retention, deletion/tombstone, access, backup/encryption, metrics/logging,
+incident, and revocation contracts, then implement and qualify bounded
+compressed format 2 before reference-host and payload work.
 
 ## 8. Iteration 1 — replay and ledger
 
