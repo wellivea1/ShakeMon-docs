@@ -19,7 +19,7 @@ Public main:        fb63e366c34b43a92431f468700cd6230b184dde
 Reviewed PR head:   3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4
 Exact public tree:  f366e117fd0fb0c13968500745cfd00696b1fecc
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: RT0 activation reader merged; local policy and format 2 next, payload still gated
+Current bounded milestone: RT0 local policy frozen; ADR-0066 and format 2 next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -1131,14 +1131,40 @@ smoke cases over 158 files. Hosted run `33186024171` executed zero steps. No
 matrix row changes state, every hard activation gate remains `no_go`, and no
 provider contact or payload request occurred.
 
+ADR-0065 now freezes the conservative RT0 local data-lifecycle and observability
+ceiling without creating live authority. The canonical evidence is
+`evidence/reports/2026-08-28-rt0-local-policy-freeze.{md,json}`; its human and
+machine SHA-256 values are respectively
+`f521064c6ff798b3fb058b35a50395ca7ef3588347c434bb64a2e9cc9c14b5a2` and
+`ab1fa4faf98a7ccaf82794221070d22c6e057542eb60e85e47bc25cf2b81a58d`.
+Exact machine artifacts bind rights/retention
+`38ee2ed14dc74122df29e4f547998112b074a5877e025194de89db7d61e4a6cb`,
+metrics/logging
+`c0863cee680a65007a6fc0cfc9171e9ebdd123d44ea4c9eaacda200b4b98b759`,
+and incident/revocation/deletion
+`2e0815e8af8dda9204574a27a8d6c7b1dcadcf002fcdabb21f9d850de7d523fe`.
+
+The selected ceiling is one five-minute-or-shorter, 4,096-record, 64-MiB-
+original run in one ACL-restricted hot-local tier; raw expiry is 24 hours after
+activation freeze and manual whole-object deletion is due within a four-hour
+grace. Backup, sync, upload, automatic deletion, secure-erasure claims, raw
+redistribution, raw/path/credential logging, retry, and same-registration reuse
+are prohibited. Fixed metrics, histogram buckets, attribution, role IDs, eight
+stop triggers, revocation, and intent/tombstone ordering are hash-bound.
+
+The policy deliberately assigns no person, selects no host, and implements no
+format, result, logging, revocation, or destructive path. Its local-policy
+subcheck passes, but every G01-G11 gate remains `no_go`; counts stay 21/25/50.
+No provider contact or payload request occurred.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: freeze the exact local rights, retention, deletion/
-tombstone, access, backup/encryption, metrics/logging, incident, and revocation
-contracts, then implement and qualify bounded compressed format 2. Continue with
-the reference-host, recovery/clock, ownership, stop/revocation, and independent-
-review units in dependency order. The authorized no-retention preflight remains
-separate; no waveform payload request may occur until every G01-G11 gate passes.
+Immediate bounded action: create ADR-0066 and implement/qualify bounded
+compressed format 2 with strict format-1 compatibility and the ADR-0065 ceilings.
+Then continue the result/tombstone/revocation execution, reference-host,
+recovery/clock, ownership, and independent-review units in dependency order.
+The authorized no-retention preflight remains separate; no waveform payload
+request may occur until every G01-G11 gate passes.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -1180,9 +1206,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: RT0 authority and activation reader present; all payload activation gates still no-go
+Raw capture/integrity: authority, activation reader, and local policy present; all payload gates still no-go
 CI/replay/corpus: 1,641 Rust/local and 251 Python gates healthy; run 33186024171 had zero executed steps
-Security/remediation: no SeedLink contact/payload; policy, format 2, host evidence, named owners, and independent review remain
+Security/remediation: no SeedLink contact/payload; format 2, enforcement, host evidence, named owners, and review remain
 ```
 
 ### H1 user testing
@@ -1226,7 +1252,7 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- provider-authorized activation instance plus retention tiers/deletion, format 2, reference-host
+- provider-authorized activation instance plus retention/deletion enforcement, format 2, reference-host
   capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;

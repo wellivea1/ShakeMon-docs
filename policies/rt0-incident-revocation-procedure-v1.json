@@ -1,0 +1,134 @@
+{
+  "schema_version": "eew.rt0-incident-revocation-procedure/1",
+  "procedure_id": "rt0-stop-incident-revocation-v1",
+  "date": "2026-08-28",
+  "status": "accepted_as_activation_input_role_assignments_pending",
+  "lineage": {
+    "decision": "ADR-0065",
+    "rights_retention_policy": "rt0-epos-france-local-v1",
+    "metrics_logging_contract": "rt0-non-scientific-observability-v1"
+  },
+  "required_role_assignments_in_activation": {
+    "start_owner": "named_accountable_research_operator",
+    "stop_owner": "named_operations_reviewer",
+    "incident_owner": "named_security_reviewer",
+    "data_provenance_owner": "named_data_provenance_reviewer",
+    "engineering_owner": "named_engineering_reviewer",
+    "independent_security_reviewer": "named_person_distinct_from_all_owners",
+    "independent_operations_reviewer": "named_person_distinct_from_all_owners_and_independent_security_reviewer",
+    "assignments_complete": false
+  },
+  "mandatory_stop_triggers": [
+    "accounting_or_finalization_failure",
+    "any_registered_duration_record_byte_file_queue_reconnect_retry_or_capacity_limit_reached",
+    "clock_invalid_monitor_lost_or_sleep_resume",
+    "credential_raw_payload_restricted_metadata_or_local_path_leak",
+    "endpoint_protocol_security_network_station_or_selector_mismatch",
+    "framing_hash_manifest_readback_no_clobber_or_storage_integrity_failure",
+    "provider_requests_stop_rate_limits_or_signals_maintenance",
+    "terms_rights_attribution_retention_access_backup_redistribution_or_recheck_change"
+  ],
+  "stop_sequence": [
+    "atomically_mark_activation_stopping_and_refuse_new_contact_or_scope",
+    "close_transport_intake_without_reconnect",
+    "durably_record_stop_trigger_and_strongest_observed_exposure_boundary",
+    "reconcile_any_complete_frame_already_received",
+    "resolve_or_withhold_every_admitted_record_within_registered_monotonic_deadline",
+    "finalize_or_classify_raw_ledger_exposure_and_consumer_state",
+    "write_create_new_redacted_machine_and_human_result_or_recovery_required_record",
+    "notify_named_operations_security_and_data_provenance_owners",
+    "revoke_the_exact_activation_registration_id_and_hash_before_any_retry"
+  ],
+  "revocation": {
+    "automatic_retry_permitted": false,
+    "same_registration_reuse_after_stop_permitted": false,
+    "selector_endpoint_limit_or_duration_change_in_place_permitted": false,
+    "revocation_record_fields": [
+      "activation_registration_id",
+      "activation_sha256",
+      "actor_role_and_named_identity",
+      "effective_utc_unix_nanos",
+      "last_durable_event_and_record_hashes_when_available",
+      "reason_enum",
+      "result_or_recovery_record_sha256"
+    ],
+    "revocation_record_contains_raw_payload_or_local_path": false,
+    "new_contact_requires_new_registration_and_all_approvals": true
+  },
+  "incident_classes": [
+    {
+      "id": "rt0_data_exposure",
+      "triggers": "raw_or_restricted_bytes_credentials_paths_or_unapproved_sync_backup_upload",
+      "minimum_severity": "high"
+    },
+    {
+      "id": "rt0_evidence_integrity",
+      "triggers": "hash_manifest_ledger_readback_no_clobber_accounting_or_finalization_failure",
+      "minimum_severity": "high"
+    },
+    {
+      "id": "rt0_provider_or_scope",
+      "triggers": "provider_stop_rate_limit_terms_drift_endpoint_or_selector_mismatch",
+      "minimum_severity": "high"
+    },
+    {
+      "id": "rt0_clock_or_platform",
+      "triggers": "clock_stop_state_monitor_loss_sleep_resume_permission_loss_disk_full_or_abrupt_exit",
+      "minimum_severity": "high"
+    },
+    {
+      "id": "rt0_retention_failure",
+      "triggers": "raw_object_remains_after_deletion_deadline_or_tombstone_cannot_be_finalized",
+      "minimum_severity": "high"
+    }
+  ],
+  "incident_record": {
+    "template": "templates/INCIDENT_REPORT_TEMPLATE.md",
+    "required_fields": [
+      "affected_commit_build_config_and_activation_hashes",
+      "containment_and_recovery",
+      "discovery_utc",
+      "excluded_exposure",
+      "exposure_and_evidence_loss",
+      "first_event_utc_and_receipt_utc_when_known",
+      "owner_assignments_and_notifications",
+      "prospective_lineage_validity",
+      "provider_contact_and_raw_retention_accounting",
+      "root_cause_and_corrective_actions"
+    ],
+    "preserve_malicious_or_failed_input_when_legal": true,
+    "otherwise_preserve_hash_and_generator": true,
+    "immutable_evidence_rewritten_in_place": false,
+    "public_disclosure_automatic": false,
+    "private_security_channel_required_before_safe_disclosure": true
+  },
+  "retention_deletion_procedure": {
+    "deletion_is_automatic": false,
+    "preconditions": [
+      "activation_is_stopped_or_finalized",
+      "absolute_expiry_reached_or_separately_approved_early_deletion",
+      "named_operations_and_data_provenance_owners_confirm_exact_inventory",
+      "raw_and_ledger_root_identities_match_activation",
+      "every_object_and_manifest_hash_verifies",
+      "target_is_non_repository_non_sync_local_storage"
+    ],
+    "ordered_actions": [
+      "append_create_new_deletion_intent_with_inventory_and_manifest_hashes_to_identity_distinct_retention_evidence_root",
+      "delete_only_registered_whole_raw_chunk_and_manifest_objects_without_glob_or_directory_recursion",
+      "record_per_object_deleted_missing_or_failed_outcome",
+      "reverify_no_unregistered_object_was_touched",
+      "append_create_new_final_tombstone_with_actor_reason_utc_outcomes_and_prior_intent_hash",
+      "verify_tombstone_and_update_redacted_result_raw_objects_remaining_count"
+    ],
+    "on_any_failure": "stop_without_retry_mark_incident_preserve_remaining_objects_and_require_new_deletion_registration",
+    "secure_erasure_claimed": false,
+    "raw_payload_or_local_path_in_intent_or_tombstone": false
+  },
+  "activation_effect": {
+    "assigns_named_people": false,
+    "independent_review_complete": false,
+    "implements_destructive_operation": false,
+    "passes_g11": false,
+    "authorizes_provider_contact_by_itself": false
+  }
+}

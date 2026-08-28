@@ -261,6 +261,19 @@ retention, deletion/tombstone, access, backup/encryption, metrics/logging,
 incident, and revocation contracts, then implement and qualify bounded
 compressed format 2 before reference-host and payload work.
 
+ADR-0065 completes that local-policy freeze through three exact machine inputs
+and `evidence/reports/2026-08-28-rt0-local-policy-freeze.{md,json}`. It selects a
+five-minute-or-shorter/4,096-record/64-MiB-original ceiling, one short-lived
+hot-local tier, no backup/sync/upload, role-based least privilege, manual
+intent/tombstone deletion, fixed metrics/log redaction, eight stop triggers, and
+no retry or activation reuse. It assigns no person, implements no destructive or
+provider path, and passes no hard gate.
+
+The next bounded implementation dependency is ADR-0066 plus compressed format 2
+with immutable exact payload preservation and strict format-1 compatibility.
+Result/tombstone/revocation execution, reference-host qualification, and the no-
+retention preflight remain later distinct units.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

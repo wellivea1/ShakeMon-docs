@@ -206,7 +206,7 @@ work.
 | Category | R0/R1 collection | Storage/retention | Disclosure |
 |---|---|---|---|
 | Synthetic fixtures and results | allowed | Repository fixture and local temporary/capture directory | Public source export may include synthetic fixture only. |
-| Raw provider waveform/metadata | not authorized yet | None until rights and retention decision | Never commit; redistribution requires explicit evidence. |
+| Raw provider waveform/metadata | not activated; one exact EPOS-France RT0 local policy exists but every G01-G11 gate remains no-go | None until one immutable all-pass activation; then one ACL-restricted hot-local tier under ADR-0065 | Never commit or log; raw redistribution remains prohibited by project policy. |
 | Provider inventory observation | one registered structured result retained | Append-only internal evidence | Internal working repository; cite provider when used. |
 | Local configuration/path | local only | Operator-controlled file; no secrets in TOML | Redact paths before public reports when identifying. |
 | Logs and doctor output | local only | Operator-controlled, bounded retention to be defined for R1 | No automatic upload; redact sensitive path/endpoint context as needed. |
@@ -260,6 +260,12 @@ values remain linkable and must be treated as personal data.
   and named R1 operations owner;
 - accepted R1 activation ADR. No public call to action is permitted.
 
+ADR-0065 now fixes the maximum RT0 local rights/retention, capacity, metrics,
+logging, incident, revocation, and manual deletion/tombstone policy. It selects
+no named person or reference host and implements no format, result, logging,
+revocation, deletion, or provider path. The policy is activation input, not an
+R1 entry decision; every G01-G11 gate remains no-go.
+
 ### R2 and later
 
 ADR-0004 and the canonical release stages remain authoritative. Signed messages,
@@ -290,10 +296,12 @@ but future feature implementation reopens those surfaces.
 
 ADR-0008's metadata-audit HTTPS/TLS boundary, bounded framing, local adversarial
 TLS tests, explicit dependency/trust-root decision, and pinned local HTTP-parser
-sanitizer campaign are implemented. The next security evidence is the exact
-registered source recheck and one-shot metadata result.
-Provider bytes remain outside the production capture path while global SEC-001,
-rights, region selection, production transport review, and activation are open.
+sanitizer campaign are implemented. The strict activation reader and ADR-0065
+local policy are also present, but its hosted sanitizer executed zero steps.
+The next security evidence is owned activation-reader/parser fuzzing plus exact
+format-2, redaction, revocation, deletion, reference-host, and transport-threat
+tests. Provider bytes remain outside the production capture path while global
+SEC-001, named ownership, production transport review, and activation are open.
 
 ## Provenance
 
