@@ -210,8 +210,25 @@ unknown/unregistered state without mutation. The full local gate passes 1,626
 Rust tests, 251 selected Python tests, 22 differential cases, and 34,696
 deterministic fuzz-smoke cases. Hosted run `33170642009` executed zero steps.
 No provider was contacted and no row state or scientific/operational claim
-changed. Package E prerequisites must now be explicitly dispositioned before
-any separately authorized RT0 raw acquisition shadow.
+changed.
+
+Package E is explicitly dispositioned by the canonical
+`evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.{md,json}`
+record and public PR #126, merged at
+`e787defb7b7af702895d2090e2d7be33eb1c8978`, exact tree
+`613136986a79590d55ce81ea91088c193b4bcfab`. ADR-0026's development-region
+selection and Packages A-D software evidence do not supply a frozen provider-
+rights artifact, immutable activation instance, retention/deletion/tombstone
+policy, reference-host/clock/capacity profile, host recovery and long-duration
+drills, named incident/operations authority, exact stop/revocation approval, or
+independent security/operations review. G01-G11 therefore all remain `no_go`.
+The full local aggregate retains 1,626 Rust, 251 selected Python, 22
+differential, and 34,696 deterministic fuzz-smoke passes; hosted run
+`33172747794` executed zero steps and supplies no test evidence. Package E is
+complete only as a no-go disposition. RT0 was not started, no provider was
+contacted, and the campaign has reached the explicit external provider-contact/
+start-authority blocker. A later RT0 attempt requires a separate prompt and
+every other hard gate must still pass.
 
 ## 8. Iteration 1 — replay and ledger
 

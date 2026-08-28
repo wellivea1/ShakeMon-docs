@@ -1,0 +1,310 @@
+{
+  "schema_version": "eew.adr0064-package-e-activation-disposition-report/1",
+  "date": "2026-08-28",
+  "purpose": "disposition_package_e_prerequisites_without_provider_contact",
+  "evidence_classes": [
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "publication_status": "merged_public_pr_126",
+    "pull_request": 126,
+    "disposition_commit": "77d71299e60d4f1f97f3c1f468c54a6739a6ff38",
+    "merged_main_commit": "e787defb7b7af702895d2090e2d7be33eb1c8978",
+    "exact_tree": "613136986a79590d55ce81ea91088c193b4bcfab",
+    "source_and_merge_trees_equal": true,
+    "base_main_commit": "95054e933fae627ce1607bc17eb2cd7611c26252",
+    "base_tree": "efcd8b6035af329a121d88664e12b07efeea7a72",
+    "public_files_changed": 1,
+    "public_change_scope": "readme_only_activation_no_go_disposition"
+  },
+  "governing_decisions": [
+    "ADR-0064",
+    "ADR-0063",
+    "ADR-0062",
+    "ADR-0061",
+    "ADR-0060",
+    "ADR-0059",
+    "ADR-0028",
+    "ADR-0026",
+    "ADR-0002",
+    "ADR-0045"
+  ],
+  "canonical_records_reviewed": [
+    "GOAL_PROMPT.md",
+    "audits/raw-capture-feasibility-spike-plan-v1.md",
+    "decisions/0026-initial-region-and-provider.md",
+    "decisions/0064-require-claim-aware-exposure-ledger-before-production-multiflight-capture.md",
+    "evidence/reports/2026-08-13-current-region-provider-selection.md",
+    "evidence/reports/2026-08-13-current-region-provider-selection.json",
+    "evidence/reports/2026-08-16-earthscope-scedc-terms-review.md",
+    "evidence/reports/2026-08-28-adr0064-package-a-topology.md",
+    "evidence/reports/2026-08-28-adr0064-package-b-acquisition-owner.md",
+    "evidence/reports/2026-08-28-adr0064-package-c-continuity.md",
+    "evidence/reports/2026-08-28-adr0064-package-d-application-finalization.md",
+    "planning/03-iterative-build-plan.md",
+    "planning/05-licensing-and-governance.md",
+    "policies/SECURITY.md",
+    "policies/THREAT_AND_PRIVACY_MODEL.md",
+    "policies/PUBLISHING.md",
+    "implementation/software-completion-matrix.md",
+    "STATUS.md"
+  ],
+  "package_e": {
+    "disposition_complete": true,
+    "activation_verdict": "no_go",
+    "live_activation_implemented": false,
+    "provider_execution_enabled": false,
+    "provider_contact_authority_present": false,
+    "provider_contacted": false,
+    "rt0_started": false,
+    "raw_provider_data_retained": false,
+    "structural_schema_fields_create_authority": false,
+    "component_fixture_success_satisfies_activation": false
+  },
+  "prerequisite_dispositions": [
+    {
+      "id": "E01",
+      "name": "provider_rights_and_accountable_activation_authority",
+      "verdict": "no_go",
+      "existing_evidence": "accepted_development_region_and_dated_policy_observations",
+      "missing": [
+        "frozen_run_specific_provider_rights_artifact",
+        "raw_retention_duration_access_deletion_backup_derived_statistics_and_redistribution_terms",
+        "recheck_date_and_accountable_owner",
+        "explicit_provider_contact_and_start_authority"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E02",
+      "name": "immutable_activation_registration",
+      "verdict": "no_go",
+      "existing_evidence": "structural_activation_path_and_hash_required_by_configuration_schema_three",
+      "missing": [
+        "released_activation_registration_reader",
+        "immutable_activation_instance",
+        "exact_config_binary_rights_feed_host_clock_limits_commands_owners_and_report_bindings"
+      ],
+      "external_input_required": false
+    },
+    {
+      "id": "E03",
+      "name": "retention_deletion_tombstone_and_destructive_safeguards",
+      "verdict": "no_go",
+      "existing_evidence": "finite_bounds_create_only_objects_no_clobber_and_inspect_only_restart",
+      "missing": [
+        "retention_tiers",
+        "expiry_deletion_and_evidence_tombstone_procedure",
+        "backup_access_identity_encryption_and_authorized_reader_rules",
+        "destructive_operation_approval_and_tests"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E04",
+      "name": "reference_host_filesystem_and_capacity_envelope",
+      "verdict": "no_go_insufficient_evidence",
+      "existing_evidence": "local_topology_and_bounded_capacity_component_tests",
+      "missing": [
+        "registered_host_os_filesystem_mount_and_storage_identity",
+        "least_privilege_runtime_identity",
+        "capacity_and_reserved_space_drill",
+        "qualified_workload_envelope"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E05",
+      "name": "reference_host_abrupt_exit_and_recovery_campaigns",
+      "verdict": "no_go_insufficient_evidence",
+      "existing_evidence": "injected_owner_drop_tamper_loss_and_inspect_only_classification",
+      "missing": [
+        "real_process_abort",
+        "disk_full_quota_and_permission_loss",
+        "restart_resume_and_durability_drill",
+        "authorized_recovery_mutation_if_needed"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E06",
+      "name": "long_duration_clock_sequence_continuity_and_exposure_drills",
+      "verdict": "no_go_insufficient_evidence",
+      "existing_evidence": "typed_clocks_and_injected_sequence_resume_continuity_exposure_tests",
+      "missing": [
+        "reference_host_clock_monitor_and_thresholds",
+        "sleep_resume_holdover_and_uncertainty_observation",
+        "long_duration_workload",
+        "live_continuity_and_exposure_campaign"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E07",
+      "name": "secret_handling_and_incident_ownership",
+      "verdict": "no_go",
+      "existing_evidence": "credentials_absent_and_secret_free_fail_closed_policy",
+      "missing": [
+        "selected_secret_source_if_required",
+        "least_privilege_secret_owner_and_rotation_revocation_drill",
+        "named_incident_owner_and_support_channel",
+        "approved_incident_procedure"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E08",
+      "name": "exact_stop_and_revocation_procedures",
+      "verdict": "no_go",
+      "existing_evidence": "finite_software_stop_bounds_and_typed_fail_closed_errors",
+      "missing": [
+        "activation_specific_start_stop_authority",
+        "provider_request_and_terms_drift_stop_procedure",
+        "credential_and_rights_revocation",
+        "evidence_finalization_deletion_tombstone_and_reauthorization_procedure"
+      ],
+      "external_input_required": true
+    },
+    {
+      "id": "E09",
+      "name": "independent_security_and_operations_review",
+      "verdict": "no_go",
+      "existing_evidence": "prior_component_source_contract_review_only",
+      "missing": [
+        "independent_exact_transport_parser_host_and_secret_security_review",
+        "independent_exact_activation_package_and_drill_operations_review"
+      ],
+      "external_input_required": true
+    }
+  ],
+  "hard_gate_dispositions": {
+    "G01": {
+      "verdict": "no_go",
+      "reason": "run_specific_provider_rights_and_accountable_review_artifact_absent"
+    },
+    "G02": {
+      "verdict": "no_go",
+      "progress": "metropolitan_france_direct_epos_france_accepted_for_development",
+      "reason": "exact_current_rt0_feed_and_activation_registration_absent"
+    },
+    "G03": {
+      "verdict": "no_go",
+      "reason": "no_current_no_retention_preflight_bound_to_exact_activation_and_streams"
+    },
+    "G04": {
+      "verdict": "no_go",
+      "progress": "stable_component_conformance_and_fuzz_evidence_exists",
+      "reason": "remote_long_campaign_triage_transport_and_independent_security_evidence_absent"
+    },
+    "G05": {
+      "verdict": "no_go",
+      "reason": "reference_host_clock_monitor_thresholds_and_long_run_evidence_absent"
+    },
+    "G06": {
+      "verdict": "no_go",
+      "progress": "bounded_exact_raw_format_one_and_released_readers_exist",
+      "reason": "qualified_continuous_format_clock_quality_and_full_boundary_evidence_absent"
+    },
+    "G07": {
+      "verdict": "no_go",
+      "progress": "finite_software_bounds_and_topology_checks_exist",
+      "reason": "retention_deletion_tombstone_access_encryption_host_drill_and_owner_absent"
+    },
+    "G08": {
+      "verdict": "no_go",
+      "progress": "packages_a_through_d_integrate_injected_loss_accounting_and_finalization",
+      "reason": "registered_live_execution_and_qualified_provider_exposure_absent"
+    },
+    "G09": {
+      "verdict": "no_go",
+      "progress": "injected_fault_and_inspect_only_restart_evidence_exists",
+      "reason": "reference_host_abrupt_exit_disk_full_permission_durability_and_live_recovery_absent"
+    },
+    "G10": {
+      "verdict": "no_go",
+      "progress": "strict_component_config_ledger_exposure_summary_and_diagnostic_schemas_exist",
+      "reason": "provider_specific_activation_registration_and_result_instance_absent"
+    },
+    "G11": {
+      "verdict": "no_go",
+      "reason": "named_reviewers_and_accepted_contact_start_stop_rollback_deletion_incident_authority_absent"
+    }
+  },
+  "local_aggregate": {
+    "command": "cargo xtask ci",
+    "exit_code": 0,
+    "exact_tree": "613136986a79590d55ce81ea91088c193b4bcfab",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "rust_tests_total": 1626,
+    "rust_tests_passed": 1626,
+    "rust_tests_failed": 0,
+    "rust_tests_skipped": 0,
+    "python_tests_selected": 251,
+    "python_tests_passed": 251,
+    "python_tests_deselected": 1,
+    "python_tests_failed": 0,
+    "libmseed_differential_cases": 22,
+    "fuzz_smoke_cases": 34696,
+    "fuzz_corpus_files": 152,
+    "fuzz_corpus_bytes": 61592,
+    "fuzz_corpus_set_sha256": "45e96fe36dc5e48bc099db6ae9cabad21a36887776bd50cfc7d3a1e8bcd96ca6",
+    "full_repository_gate_passed": true,
+    "provider_network_access": false,
+    "provider_raw_data": false,
+    "interpretation": "retains_component_software_evidence_only_and_does_not_qualify_activation"
+  },
+  "hosted_observation": {
+    "workflow_run": 33172747794,
+    "head_commit": "77d71299e60d4f1f97f3c1f468c54a6739a6ff38",
+    "jobs_created": 13,
+    "jobs_with_runner_id_zero": 13,
+    "jobs_with_empty_runner_name": 13,
+    "executed_steps": 0,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "code_test_failure_evidence": false,
+    "hosted_test_evidence": false,
+    "independent_execution_evidence": false
+  },
+  "completion_status": {
+    "command": "cargo xtask completion-status --json",
+    "expected_exit_code": 1,
+    "terminal_status": "Checkpoint — continuation required",
+    "invalid_or_stale": 0,
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "matrix_state_changed": false
+  },
+  "claims": {
+    "complete_exposure": false,
+    "provider_rights_established": false,
+    "retention_policy_approved": false,
+    "reference_host_qualified": false,
+    "recovery_qualified": false,
+    "latency_claim": false,
+    "throughput_claim": false,
+    "scientific_processing_qualified": false,
+    "warning_capability": false,
+    "public_candidate_gate_changed": false,
+    "operationally_qualified": false
+  },
+  "rt0": {
+    "provider_contact_authority_present": false,
+    "provider_contacted": false,
+    "run_started": false,
+    "immediate_blocker": "explicit_external_provider_contact_and_start_authority_absent",
+    "authority_alone_would_satisfy_other_gates": false,
+    "future_contact_requires_separate_explicit_prompt": true
+  },
+  "verdict": {
+    "package_e_prerequisite_disposition": "complete",
+    "live_activation": "no_go",
+    "g01_through_g11_all_passed": false,
+    "rt0": "not_authorized_not_started",
+    "provider_contacted": false
+  },
+  "next_bounded_action": "Do not begin RT0. Obtain separate explicit provider-contact authority and complete every missing G01-G11 artifact and review before reconsidering activation."
+}

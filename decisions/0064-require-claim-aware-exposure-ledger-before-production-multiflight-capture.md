@@ -493,3 +493,12 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   passes 1,626 Rust tests while hosted run `33170642009` executes zero steps,
   no provider is contacted, restart remains inspect-only, and Package E
   activation/retention/reference-host prerequisites remain separate
+- Package E public activation no-go disposition commit
+  `77d71299e60d4f1f97f3c1f468c54a6739a6ff38`, merged through public PR #126 at
+  `e787defb7b7af702895d2090e2d7be33eb1c8978`, exact tree
+  `613136986a79590d55ce81ea91088c193b4bcfab`; the full local aggregate retains
+  1,626 Rust, 251 selected Python, 22 differential, and 34,696 deterministic
+  fuzz-smoke passes while hosted run `33172747794` executes zero steps. The
+  canonical Package-E disposition keeps every G01-G11 activation gate no-go,
+  records that RT0 authority is absent, and confirms that no provider was
+  contacted
