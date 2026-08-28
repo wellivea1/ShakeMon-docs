@@ -1,0 +1,202 @@
+{
+  "schema_version": "eew.capture-format-v2-report/1",
+  "date": "2026-08-28",
+  "scope": "bounded_compressed_closed_chunk_component_without_provider_execution",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_main_commit": "fb63e366c34b43a92431f468700cd6230b184dde",
+    "source_commit": "f490d4cd2006725d133bd7f1fdae55a7fae283ed",
+    "pull_request": 128,
+    "merged_main_commit": "656b6da4d19742e08c2746171fbc5f0fc81fda05",
+    "exact_tree": "00a440c9ffe0e28de3f851de92797a8a8716dec3",
+    "source_and_merge_trees_equal": true,
+    "files_changed": 22,
+    "github_additions": 3363,
+    "github_deletions": 7
+  },
+  "internal_evidence_base": {
+    "commit": "9b8e7be0eb9edca075611f48900c215e66aac5d3",
+    "tree": "ea727f4f6fc16f95ca6eb137d1d37b609fd99287"
+  },
+  "artifacts": {
+    "adr_0066_sha256": "0c76615f0ca70394981077fb821705eec6a01700b370b060597cccd7ce047267",
+    "implementation_contract_sha256": "bce6d50c662a445a4960fac77807fa6425745df8d8b955ba1f0191d70e0c7b99",
+    "format_v2_source_sha256": "da62c6b9571625552c714728436640ffcf8671611a5901676e69fd45e363d54c",
+    "fuzz_harness_sha256": "5cf5707de6489de894cff56da1e621dc938d9ef8c7870748ddc598b9b12f2f6e",
+    "workflow_sha256": "4a5f7bc30a785b2807915182e1abc3b1849122bb1288ac6690eb8dd11261f87f",
+    "cargo_lock_sha256": "5676ed29bbd5f521aa355b8e85799e16bf58ba66725211f7952054d975c4cdb9",
+    "fuzz_cargo_lock_sha256": "adca5ae8e1b129fc27819819bfe73d6e2054caec8c9ee40d713035ff5a848045",
+    "readme_sha256": "c6f2a426eac5e44e8b3a522d1df6db0f7aaed9637cd6377b31453dbec08d11a0",
+    "golden_chunk_sha256": "22c4dc018756d0927f6fac1bd1c26b9a127cb9db7c1611a426717a9124175e00",
+    "golden_manifest_sha256": "ab5a69f8c3278d33f78fc39afe05ab463cafddf836659f849cf6005311702d5b"
+  },
+  "format": {
+    "record_schema": "eew.capture-envelope/2",
+    "chunk_schema": "eew.capture-chunk/2",
+    "manifest_schema": "eew.capture-manifest/2",
+    "reader_schema": "eew.capture-reader/2",
+    "receipt_schema": "eew.capture-receipt/2",
+    "compression_profile": "eew.capture-compression.zlib-deflate/1",
+    "compression_level": 6,
+    "preset_dictionary": false,
+    "concatenated_members": false,
+    "trailing_compressed_bytes": false,
+    "checksum": "sha256",
+    "canonical_json_required": true,
+    "unknown_fields_rejected": true,
+    "exact_original_payload_preserved": true,
+    "waveform_samples_decoded": false,
+    "format_one_readers_changed": false,
+    "immutable_migration": false,
+    "application_selects_writer": false,
+    "registered_live_owner_present": false
+  },
+  "bounds": {
+    "records_per_chunk": 256,
+    "payload_bytes_per_record": 16777216,
+    "original_payload_bytes_per_chunk": 16777216,
+    "record_header_bytes": 4096,
+    "chunk_header_bytes": 16384,
+    "manifest_bytes": 131072,
+    "record_frame_prefix_bytes": 12,
+    "compression_expansion_divisor": 8,
+    "compression_fixed_reserve_bytes": 65536,
+    "run_records": 4096,
+    "run_original_payload_bytes": 67108864
+  },
+  "adr_0065_maximum_arithmetic": {
+    "conservative_chunks": 20,
+    "uncompressed_framed_body_bytes": 83935232,
+    "compressed_body_reserved_bytes": 95737856,
+    "chunk_prefix_and_header_bytes": 328280,
+    "manifest_bytes": 2621440,
+    "finalized_reserved_bytes": 98687576,
+    "finalized_limit_bytes": 100663296,
+    "finalized_headroom_bytes": 1975720,
+    "largest_temporary_object_bytes": 20139422,
+    "temporary_limit_bytes": 33554432,
+    "finalized_files": 40,
+    "file_limit": 64,
+    "passes": true
+  },
+  "dependency_profile": {
+    "flate2_version": "1.1.9",
+    "flate2_default_features": false,
+    "flate2_selected_features": [
+      "miniz_oxide"
+    ],
+    "miniz_oxide_version": "0.8.9",
+    "native_or_ffi_backend": false,
+    "unsafe_rust_added": false,
+    "dependency_policy": "pass"
+  },
+  "fuzz": {
+    "smoke_schema": "eew.fuzz-smoke/13",
+    "total_targets": 14,
+    "total_corpus_files": 165,
+    "total_corpus_bytes": 74041,
+    "total_executed_cases": 37059,
+    "corpus_set_sha256": "edec26b154adfeb50663f27e532f004bf737da6b53abcb31f975c917b9ab3c77",
+    "capture_v2_target": {
+      "corpus_files": 7,
+      "corpus_bytes": 150,
+      "executed_cases": 1265,
+      "corpus_sha256": "fd405dc978376843b1e9e95765ace6936d1784bac1f345c9af5768fb3dfe5e21",
+      "hosted_sanitizer_registered": true,
+      "hosted_sanitizer_executed": false
+    },
+    "network_access": false,
+    "raw_provider_data": false,
+    "external_capture_data": false,
+    "sanitizer_instrumented": false
+  },
+  "local_validation": {
+    "command": "cargo xtask ci",
+    "exit_code": 0,
+    "platform": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "rust_nextest": {
+      "passed": 1655,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_selected": {
+      "passed": 251,
+      "failed": 0,
+      "deselected_external_xsd": 1
+    },
+    "libmseed_differential": {
+      "cases": 22,
+      "equivalent_accept": 12,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1
+    },
+    "format_check_clippy_doctest_rustdoc_dependency_policy_context_ruff_mypy_spelling_actionlint_toml": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33193801415,
+    "source_commit": "f490d4cd2006725d133bd7f1fdae55a7fae283ed",
+    "jobs_created": 15,
+    "jobs_with_zero_steps": 15,
+    "format_v2_sanitizer_job_created": true,
+    "format_v2_sanitizer_job_steps": 0,
+    "logs_available": false,
+    "account_billing_or_spending_limit_annotation": true,
+    "supplies_test_evidence": false,
+    "supplies_sanitizer_evidence": false,
+    "supplies_cross_platform_evidence": false
+  },
+  "contact_accounting": {
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "closed_chunk_format_v2_component": "pass",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "experimental": true,
+    "closed_chunk_format_two_component": true,
+    "live_format_two_qualified": false,
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "recovery_qualified": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Implement registered-live incremental format-2 ownership and strict activation/result/revocation/deletion/tombstone enforcement without constructing a provider path",
+  "waveform_payload_request_authorized_by_this_artifact": false
+}

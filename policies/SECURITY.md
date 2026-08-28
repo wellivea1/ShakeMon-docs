@@ -75,6 +75,13 @@ untrusted-input boundary with unit tests, six reviewed corpus seeds, 1,098
 deterministic smoke cases, and a pinned 100,000-run hosted AddressSanitizer job.
 Hosted run `33186024171` executed zero steps under account billing/spending-limit
 refusal, so this reader has no sanitizer evidence yet.
+The bounded compressed format-2 chunk/manifest/version-dispatch reader is a
+seventh boundary with exact pre-allocation limits, one-member/no-trailing zlib
+enforcement, canonical JSON and content-address checks, seven reviewed synthetic
+seeds, and 1,265 deterministic smoke cases. Hosted run `33193801415` scheduled
+its AddressSanitizer target but executed zero steps, so it likewise has no
+sanitizer evidence. Format 2 adds no application or provider selection and is not
+registered-live authority.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a
