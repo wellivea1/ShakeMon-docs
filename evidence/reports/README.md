@@ -599,3 +599,20 @@ Current reservation-aware multi-inflight capture evidence:
   and
 - [`2026-08-27-reservation-aware-multiflight-capture-provenance.json`](2026-08-27-reservation-aware-multiflight-capture-provenance.json),
   the fresh schema-2 568-record inventory for the exact merged public tree.
+
+Current claim-aware capture-run-ledger version-2 evidence:
+
+- [`2026-08-27-claim-aware-capture-ledger-v2.md`](2026-08-27-claim-aware-capture-ledger-v2.md)
+  and
+  [`2026-08-27-claim-aware-capture-ledger-v2.json`](2026-08-27-claim-aware-capture-ledger-v2.json),
+  the first ADR-0064 implementation unit merged through public PR #120. It
+  binds execution mode, evidence class, and optional activation registration
+  through strict version-2 start/admission/resolution/final chains, recovery,
+  verification, and raw-capture cross-checks while preserving version-1 bytes,
+  types, and claims. Complete exposure, science, warning, and operational
+  qualification remain false. Production configuration, acquisition/tee
+  composition, applications, and the released serial provider path remain
+  unchanged; SC-CR-09 and SC-RS-10 remain `partial`, and G08-G10 remain no-go;
+  and
+- [`2026-08-27-claim-aware-capture-ledger-v2-provenance.json`](2026-08-27-claim-aware-capture-ledger-v2-provenance.json),
+  the fresh schema-2 568-record inventory for the exact merged public tree.

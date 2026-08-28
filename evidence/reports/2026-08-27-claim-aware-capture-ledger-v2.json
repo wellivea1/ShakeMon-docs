@@ -1,0 +1,226 @@
+{
+  "schema_version": "eew.claim-aware-capture-ledger-v2-report/1",
+  "date": "2026-08-27",
+  "gate_ids": [
+    "SC-CR-09",
+    "SC-RS-09",
+    "SC-RS-10",
+    "G08",
+    "G09",
+    "G10"
+  ],
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "pull_request": 120,
+    "implementation_commit": "86faddf241a7de0bb6a97b35c4dec5b046989b00",
+    "merged_main_commit": "6a02eb03ed1baa14866078fdf2192da1af8d6b22",
+    "exact_tree": "767d7532e5e35099884fe00d465743346c8a6ad2",
+    "source_and_merge_trees_equal": true
+  },
+  "internal_decision_lineage": {
+    "ADR_0064": {
+      "decision_commit": "457689684e1b4463bf4315b0f133b06422130eee",
+      "merged_main_commit": "145c964fa3a2ef75ba44bffc320ad2cef103dbb9",
+      "pull_request": 106
+    }
+  },
+  "governing_decisions": [
+    "ADR-0064",
+    "ADR-0063",
+    "ADR-0062",
+    "ADR-0061",
+    "ADR-0060",
+    "ADR-0059",
+    "ADR-0028",
+    "ADR-0026",
+    "ADR-0002",
+    "ADR-0045"
+  ],
+  "implemented_boundary": {
+    "release_scope": "claim_aware_capture_run_ledger_v2_component",
+    "schemas": [
+      "eew.capture-run-ledger.start/2",
+      "eew.capture-run-ledger.admission/2",
+      "eew.capture-run-ledger.resolution/2",
+      "eew.capture-run-ledger.final/2",
+      "eew.capture-run-ledger.verification/2",
+      "eew.capture-run-ledger.capture-cross-check/2"
+    ],
+    "execution_modes": [
+      "injected_local_fixture",
+      "registered_live"
+    ],
+    "injected_evidence_classes": [
+      "synthetic_fault_injection",
+      "component_only"
+    ],
+    "registered_live_evidence_class": "prospective",
+    "registered_live_requires_activation_id": true,
+    "registered_live_requires_canonical_activation_sha256": true,
+    "provider_contacted_derived_from_execution_mode": true,
+    "execution_context_bound_to_start_sha256": true,
+    "execution_context_repeated_and_verified_at_final": true,
+    "admission_evidence_must_match_context": true,
+    "strict_writer_reader_recovery_and_capture_cross_check": true,
+    "version_dispatching_full_reader": true,
+    "version_dispatching_standalone_object_reader": true,
+    "version_1_bytes_or_claims_upgraded": false,
+    "released_version_1_reader_changed_to_accept_v2": false,
+    "ledger_retains_raw_payload": false,
+    "all_observed_boundaries_accounted": false,
+    "complete_exposure": false,
+    "experimental": true,
+    "warning_capability": false,
+    "scientific_processing": false,
+    "public_run_seedlink_capture_signature_changed": false,
+    "eewd_wiring_changed": false,
+    "eewctl_wiring_changed": false,
+    "production_configuration_changed": false,
+    "provider_contacted_by_implementation_or_tests": false
+  },
+  "compatibility_and_failure_behavior": {
+    "v1_reader_remains_v1_only": true,
+    "v1_reader_rejects_v2_as_unsupported_schema": true,
+    "versioned_reader_returns_original_v1_verified_type": true,
+    "unknown_fields_rejected": true,
+    "noncanonical_activation_hash_rejected": true,
+    "false_provider_contacted_fact_rejected": true,
+    "local_activation_identity_rejected": true,
+    "live_nonprospective_evidence_rejected": true,
+    "admission_evidence_mismatch_writes_admission": false,
+    "open_recovery_guesses_branch_success": false,
+    "recovery_preserves_execution_context": true,
+    "repeated_runs_byte_identical": true,
+    "unreferenced_capture_accepted_by_successful_cross_check": false
+  },
+  "deterministic_tests": {
+    "new_rust_tests": 10,
+    "new_eew_capture_tests": 9,
+    "new_xtask_tests": 1,
+    "eew_capture_tests": 46,
+    "reviewed_new_fuzz_seeds": 4,
+    "v2_object_success_paths_reached": [
+      "start",
+      "admission",
+      "resolution",
+      "final"
+    ],
+    "cases": [
+      "execution_mode_evidence_and_activation_shape_refusal",
+      "local_v2_round_trip_and_exact_capture_cross_check",
+      "registered_live_context_copy_without_scientific_or_exposure_claim",
+      "admission_evidence_mismatch_before_write",
+      "v1_versioned_reader_claim_and_byte_compatibility",
+      "context_and_claim_tamper_refusal",
+      "open_v2_non_guessing_recovery",
+      "byte_determinism_and_raw_payload_exclusion",
+      "all_v2_standalone_object_kinds",
+      "all_reviewed_v2_fuzz_seed_success_paths"
+    ]
+  },
+  "dependency_change": {
+    "third_party_dependencies_added": 0,
+    "broker_or_service_added": false,
+    "provider_terms_boundary_changed": false,
+    "redistribution_boundary_changed": false,
+    "privacy_or_credential_boundary_changed": false,
+    "model_or_coefficient_changed": false,
+    "public_source_boundary_changed": false
+  },
+  "provenance_inventory": {
+    "path": "internal/evidence/reports/2026-08-27-claim-aware-capture-ledger-v2-provenance.json",
+    "bytes": 1211169,
+    "sha256": "c5d6d3592eaeb0a8ab367bf506aa6f4e7a2d65369c46b08233ca8385b8ece2e2",
+    "schema_version": "eew.provenance-inventory/2",
+    "workspace_components": 15,
+    "cargo_packages": 505,
+    "python_packages": 35,
+    "curated_records": 22,
+    "internal_reference_records": 6,
+    "total_records": 568
+  },
+  "local_gate": {
+    "exact_tree": "767d7532e5e35099884fe00d465743346c8a6ad2",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "cargo_xtask_ci": "pass",
+    "rust_tests": 1552,
+    "rust_failures": 0,
+    "rust_skips": 0,
+    "new_rust_tests_since_prior_tree": 10,
+    "python_self_contained_tests": 251,
+    "python_self_contained_failures": 0,
+    "python_self_contained_skips": 0,
+    "python_explicitly_deselected_external_boundary_tests": 1,
+    "python_formatted_files": 35,
+    "python_mypy_files": 33,
+    "libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke_cases": 31039,
+    "fuzz_corpus_files": 137,
+    "fuzz_corpus_bytes": 55090,
+    "fuzz_corpus_set_sha256": "1f695c472bd552e45bd451e9aa35fd2acce6d8d6d6bde38a3bc0453eb06b1f62",
+    "capture_run_ledger_corpus_files": 12,
+    "capture_run_ledger_corpus_bytes": 7150,
+    "capture_run_ledger_cases": 2932,
+    "capture_run_ledger_corpus_sha256": "1abcfad24dace25c9c0adc5939c5952af8d88d2e59ac5d74af9cabfaaac24a5a",
+    "format_check_strict_clippy_doctest_rustdoc_dependency_and_repository_checks": "pass",
+    "network_access_for_tests": false,
+    "provider_contacted": false,
+    "raw_provider_data_used": false
+  },
+  "hosted_run": {
+    "pull_request": 120,
+    "run_id": 33135244624,
+    "head_sha": "86faddf241a7de0bb6a97b35c4dec5b046989b00",
+    "jobs": 13,
+    "jobs_with_executed_steps": 0,
+    "representative_annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "evidence": "none_pre_runner_billing_refusal",
+    "interpreted_as_code_test_failure": false
+  },
+  "verdict": {
+    "engineering_claim_aware_ledger_slice": "pass",
+    "scientific_gate": "not_applicable",
+    "public_candidate_gate": "not_satisfied",
+    "G08": "no_go_exposure_ledger_application_wiring_transport_dispositions_and_provider_rights_absent",
+    "G09": "no_go_reference_filesystem_abrupt_exit_and_long_run_continuity_drills_absent",
+    "G10": "no_go_independent_security_and_operations_review_absent",
+    "matrix_state_change": false,
+    "SC_CR_09": "partial",
+    "SC_RS_09": "implemented",
+    "SC_RS_10": "partial",
+    "completion_counts": {
+      "implemented": 21,
+      "partial": 25,
+      "not_implemented": 50,
+      "externally_blocked": 0,
+      "invalid_or_stale": 0
+    },
+    "remaining_required_rows": 75
+  },
+  "unmet_sc_cr_09_boundaries": [
+    "claim_aware_capture_tee_and_acquisition_exposure_ledger_composition",
+    "schema_3_configuration_and_strict_raw_ledger_topology",
+    "complete_pre_admission_duplicate_conflict_gap_reconnect_and_resume_reset_dispositions",
+    "ordered_durable_resume_consumption",
+    "continuity_generation_metadata_and_downstream_product_invalidation",
+    "retention_tiers_and_deletion",
+    "reference_host_capacity_clock_continuity_and_abrupt_exit_drills",
+    "provider_rights_and_activation",
+    "application_shutdown_and_incident_ownership",
+    "independent_review"
+  ],
+  "claim_limits": {
+    "live_campaign_executed": false,
+    "provider_contacted": false,
+    "complete_exposure_claimed": false,
+    "latency_or_throughput_improvement_claimed": false,
+    "scientific_accuracy_claimed": false,
+    "warning_or_operational_qualification_claimed": false
+  },
+  "next_bounded_action": "implement the bounded claim-aware acquisition-exposure ledger and local capture-tee composition while retaining serial production wiring and making no provider contact"
+}

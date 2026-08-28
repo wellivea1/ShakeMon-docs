@@ -371,8 +371,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   provider use, a separate bounded acquisition-exposure ledger, strict raw and
   ledger roots, ordered durable resume, continuity-generation invalidation,
   retention registration, and one application shutdown owner
-→ implement the claim-aware ledger successor first under local fixtures, then
-  the exposure ledger/composition and strict application ownership; no external
+→ the claim-aware capture-run-ledger v2 successor, strict version-1-preserving
+  dispatch, deterministic recovery/cross-check, and reviewed object seeds merge
+  through public PR #120 at exact tree
+  `767d7532e5e35099884fe00d465743346c8a6ad2`; no provider was contacted and no
+  exposure, science, warning, or operational claim changed
+→ implement the bounded acquisition-exposure ledger and local capture-tee
+  composition next, then strict application/continuity ownership; no external
   provider contact or live/complete-exposure claim is authorized
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location

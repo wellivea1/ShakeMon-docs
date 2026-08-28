@@ -455,3 +455,7 @@ be inferred from local format-1 component tests. Deferred in dependency order.
 - public ADR-0062/0063 implementation merge
   `957124bc6b7f3e571f0bc7103847d449cb22e344`, exact tree
   `a77dc60ef605adeb9571ad5583fa544d996d56e8`
+- public claim-aware capture-run-ledger v2 implementation commit
+  `86faddf241a7de0bb6a97b35c4dec5b046989b00`, merged through PR #120 at
+  `6a02eb03ed1baa14866078fdf2192da1af8d6b22`, exact tree
+  `767d7532e5e35099884fe00d465743346c8a6ad2`
