@@ -1,0 +1,266 @@
+{
+  "schema_version": "eew.rt0-rights-refresh/1",
+  "date": "2026-08-28",
+  "evidence_class": 6,
+  "scope": "authorized_rt0_preparation_epos_france_direct_seedlink",
+  "lineage": {
+    "public_commit": "e787defb7b7af702895d2090e2d7be33eb1c8978",
+    "public_tree": "613136986a79590d55ce81ea91088c193b4bcfab",
+    "internal_commit": "a1225fc0a28048ae6cad2219ef892ac1abe76684",
+    "internal_tree": "82d2017610aa5feb21fb7433e1d5c3f3b0449d15"
+  },
+  "authority": {
+    "user_statement": "RT0 is authorized",
+    "statement_date": "2026-08-28",
+    "provider_contact_authority_present": true,
+    "rt0_start_authority_present": true,
+    "rt0_start_is_conditional_on_all_g01_g11": true,
+    "named_data_provenance_reviewer_present": false,
+    "named_security_reviewer_present": false,
+    "named_engineering_reviewer_present": false,
+    "named_operations_reviewer_present": false,
+    "independent_security_review_present": false,
+    "independent_operations_review_present": false,
+    "g11_passed": false
+  },
+  "canonical_inputs": [
+    {
+      "path": "GOAL_PROMPT.md",
+      "sha256": "02ac7b0e5e6b9821379bb0264496f337b3a840a90cc1cce41ef2691921f92db9"
+    },
+    {
+      "path": "audits/raw-capture-feasibility-spike-plan-v1.md",
+      "sha256": "efacc2a4723419e74690e1ff2716c0229a28e7a19a4b72231a246d6be374ab6d"
+    },
+    {
+      "path": "decisions/0026-initial-region-and-provider.md",
+      "sha256": "ea5c5fc2f7a19656807924cd8748aac3caa9bbe89e3926e2e7e2e6713f095b17"
+    },
+    {
+      "path": "evidence/reports/2026-08-13-current-region-provider-selection.md",
+      "sha256": "0660f41b6cdbf0ce53d92097b121e592fcc524648fad100b45a7de83fe337bdd"
+    },
+    {
+      "path": "evidence/reports/2026-08-13-current-region-provider-selection.json",
+      "sha256": "2c2d95ffcf39a546fec2b26fb3bd1a469b91f6078b7dd4c2e20d61515729a75b"
+    },
+    {
+      "path": "evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md",
+      "sha256": "ebeaaec6fd3b7225561fc535a66e3a15d75c091b320e41555b87c8ca50dbf1d5"
+    },
+    {
+      "path": "evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.json",
+      "sha256": "c7a9bc6f49218198e9e8d8cc29189a29f83f2da4ad3f48dfc9f27ed25065331a"
+    }
+  ],
+  "official_sources": [
+    {
+      "id": "epos_france_data_policy",
+      "requested_url": "https://seismology.epos-france.fr/data-policy/",
+      "final_url": "https://seismology.epos-france.fr/data-policy/",
+      "retrieved_utc": "2026-08-28T14:13:16.821Z",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 56053,
+      "body_sha256": "872c5053acee8bb725cf1fef7257dbac8ba687045e1ae74cfbed5d1d0b58fa9e",
+      "body_retained": false
+    },
+    {
+      "id": "epos_france_restricted_data",
+      "requested_url": "https://seismology.epos-france.fr/restricted-data/",
+      "final_url": "https://seismology.epos-france.fr/restricted-data/",
+      "retrieved_utc": "2026-08-28T14:13:17.406Z",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 51378,
+      "body_sha256": "5b47908f2eb008aa55d1b42cb1b290b311b57ecd03c32e03e4113e89258784ed",
+      "body_retained": false
+    },
+    {
+      "id": "epos_france_seedlink",
+      "requested_url": "https://seismology.epos-france.fr/real-time-seedlink/",
+      "final_url": "https://seismology.epos-france.fr/real-time-seedlink/",
+      "retrieved_utc": "2026-08-28T14:13:18.047Z",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 61129,
+      "body_sha256": "48d344224ae9379e1fb4c516b8fc06acff54b059c339e7ca079264c16873fdbb",
+      "body_retained": false
+    },
+    {
+      "id": "epos_france_citation_guidelines",
+      "requested_url": "https://seismology.epos-france.fr/citation-guidelines/",
+      "final_url": "https://seismology.epos-france.fr/citation-guidelines/",
+      "retrieved_utc": "2026-08-28T14:13:18.691Z",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 55270,
+      "body_sha256": "99b605758c272521c73ba193cc487b9d9564aa4d3a0041bdd3d8724c34a6d2ed",
+      "body_retained": false
+    },
+    {
+      "id": "epos_france_network_dois",
+      "requested_url": "https://seismology.epos-france.fr/doi-for-networks/",
+      "final_url": "https://seismology.epos-france.fr/doi-for-networks/",
+      "retrieved_utc": "2026-08-28T14:15:37.318Z",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 120658,
+      "body_sha256": "a067398ca1225bb06892f209c52c80f2cb37e420b6c3c407ce26e4eed340c695",
+      "body_retained": false
+    },
+    {
+      "id": "cc_by_4_legalcode_en",
+      "requested_url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "final_url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "retrieved_utc": "2026-08-28T14:13:18.867Z",
+      "status": 200,
+      "content_type": "text/html",
+      "etag": null,
+      "last_modified": "Tue, 09 Jun 2026 14:26:12 GMT",
+      "body_bytes": 48970,
+      "body_sha256": "6d55b998ed5c54f43426d059a8c549ed58a3321e5463e6a6af1c6b56ab78c333",
+      "body_retained": false
+    },
+    {
+      "id": "datacite_resif_fr",
+      "requested_url": "https://api.datacite.org/dois/10.15778/RESIF.FR",
+      "final_url": "https://api.datacite.org/dois/10.15778/RESIF.FR",
+      "retrieved_utc": "2026-08-28T14:16:43.323Z",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "etag": null,
+      "last_modified": null,
+      "body_bytes": 56409,
+      "body_sha256": "c768b92ed2db6d58c3a0905443693fb905562d4db3da970ec4a41ff584e9a2b5",
+      "body_retained": false,
+      "selected_fields": {
+        "doi": "10.15778/resif.fr",
+        "titles": [
+          "Epos-France Broad-band network (RLBP)",
+          "Epos-France Strong motion network (RAP)"
+        ],
+        "creators": [
+          "Epos-France"
+        ],
+        "publisher": "Epos-France Seismological Data Center",
+        "publication_year": 1995,
+        "rights": [
+          {
+            "name": "Creative Commons Attribution 4.0 International",
+            "uri": "https://creativecommons.org/licenses/by/4.0/legalcode"
+          },
+          {
+            "name": "Open access",
+            "uri": "http://purl.org/eprint/accessRights/OpenAccess"
+          }
+        ],
+        "landing_url": "https://seismology.epos-france.fr/networks/#/FR"
+      }
+    }
+  ],
+  "bounded_interpretation": {
+    "open_data_available_via_seedlink": true,
+    "license": "CC-BY-4.0",
+    "use_reuse_and_redistribution_with_attribution_stated": true,
+    "fair_use_policy_stated": true,
+    "restricted_temporary_networks_exist": true,
+    "restricted_networks_permitted_for_rt0": false,
+    "permanent_fr_network_listed_for_realtime": true,
+    "local_retention_explicitly_stated_by_provider": false,
+    "local_retention_reasonably_inferred_from_license": true,
+    "inference_is_legal_conclusion": false,
+    "accountable_project_rights_review_complete": false,
+    "provider_qualified": false
+  },
+  "attribution_candidate": {
+    "network": "FR",
+    "doi": "10.15778/RESIF.FR",
+    "creator": "Epos-France",
+    "publisher": "Epos-France Seismological Data Center",
+    "license": "CC-BY-4.0",
+    "exact_final_text_frozen": false
+  },
+  "provisional_feed": {
+    "provider_id": "epos-france-direct",
+    "region": "metropolitan-france",
+    "endpoint_host": "rtserve.resif.fr",
+    "endpoint_port": 18000,
+    "protocol": "seedlink-3.1",
+    "transport_security": "plaintext",
+    "credential_permitted": false,
+    "network": "FR",
+    "network_class": "permanent_open_only",
+    "stations": [
+      "ABJF",
+      "AGO",
+      "ARGR"
+    ],
+    "selectors": [
+      "FR_ABJF:00HH?.D",
+      "FR_AGO:00HH?.D",
+      "FR_ARGR:00HH?.D"
+    ],
+    "maximum_sources": 9,
+    "current_no_retention_preflight_complete": false,
+    "activation_feed_frozen": false
+  },
+  "required_local_policy": {
+    "retention_duration_frozen": false,
+    "deletion_and_tombstone_procedure_frozen": false,
+    "backup_rule_frozen": false,
+    "authorized_readers_frozen": false,
+    "runtime_identity_frozen": false,
+    "encryption_requirement_frozen": false,
+    "derived_statistics_verdict_frozen": false,
+    "redistribution_verdict_frozen": false,
+    "exact_attribution_text_frozen": false,
+    "maximum_rights_evidence_age_before_payload_hours": 24,
+    "one_provider_connection_maximum": true,
+    "selector_widening_permitted": false,
+    "automatic_scope_expansion_permitted": false
+  },
+  "contact_accounting": {
+    "official_https_source_gets": 9,
+    "epos_france_document_gets": 5,
+    "creative_commons_gets": 1,
+    "datacite_gets": 3,
+    "all_status_200": true,
+    "source_bodies_written_to_disk": false,
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "user_provider_contact_and_conditional_start_authority": "present",
+    "g01_provider_source_refresh": "pass",
+    "g01_overall": "no_go",
+    "g02_development_selection": "retained",
+    "g02_exact_activation_feed": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go"
+  },
+  "next_public_unit": "Implement and locally gate the strict eew.raw-capture.activation/1 reader and validator without enabling provider execution",
+  "waveform_payload_request_authorized_by_this_artifact": false
+}
