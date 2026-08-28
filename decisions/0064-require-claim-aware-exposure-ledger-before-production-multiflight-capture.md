@@ -459,3 +459,10 @@ be inferred from local format-1 component tests. Deferred in dependency order.
   `86faddf241a7de0bb6a97b35c4dec5b046989b00`, merged through PR #120 at
   `6a02eb03ed1baa14866078fdf2192da1af8d6b22`, exact tree
   `767d7532e5e35099884fe00d465743346c8a6ad2`
+- locally verified acquisition-exposure-ledger and capture-tee composition
+  candidate `f2753aa64cd3d0f745fc630b2dbd38905a927505`, exact tree
+  `efec2d1cbb658d664167d13e42da9810130b7e09`, merged without tree change through
+  public PR #121 at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`; hosted run
+  `33144376094` executed zero steps under the account-payment/spending-limit
+  refusal, and the separately recorded external review adds source/contract but
+  not independent execution evidence

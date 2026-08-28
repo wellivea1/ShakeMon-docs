@@ -1,4 +1,4 @@
-# Project status — 2026-08-27
+# Project status — 2026-08-28
 
 This file is the current execution cursor. Git history, ADRs, experiment records,
 and reports preserve milestone history.
@@ -15,23 +15,24 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6a02eb03ed1baa14866078fdf2192da1af8d6b22
-Exact public tree:  767d7532e5e35099884fe00d465743346c8a6ad2
+Public main:        925e9b926db2e8d0cb850925cb3d5506dc3ed5ca
+Reviewed PR head:   f2753aa64cd3d0f745fc630b2dbd38905a927505
+Exact public tree:  efec2d1cbb658d664167d13e42da9810130b7e09
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 claim-aware run-ledger v2 merged; acquisition-exposure ledger composition next
+Current bounded milestone: ADR-0064 acquisition-exposure unit merged; original local execution evidence publication in progress
 ```
 
-The exact public tree completed the authoritative local aggregate gate on one
-Windows maintainer environment:
+The exact merged tree completed the authoritative local aggregate gate on one
+Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,552 Rust tests, zero failed or skipped
+1,575 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-31,039 deterministic offline fuzz-smoke cases
+32,903 deterministic offline fuzz-smoke cases over 145 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
@@ -49,7 +50,12 @@ environment evidence remain unobserved because GitHub Actions runs 32975400886,
 32975556574, 32980937732, 33131843678, and 33135244624 each created 13 jobs but
 all were refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
-not substitute for independent review.
+not substitute for independent review. Candidate run `33144376094` likewise
+created 13 jobs with zero executed steps under the same account-payment/
+spending-limit refusal and supplies no hosted test evidence. Public PR #121 is
+merged at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca` without a source-tree change.
+The external review accepted the component-only scope but did not rerun the
+gate, so hosted and independent execution remain unobserved.
 
 The software-completion command currently reports:
 
@@ -839,14 +845,63 @@ under the account billing refusal and supplies no hosted evidence. SC-RS-09
 remains implemented; SC-CR-09 and SC-RS-10 remain partial; completion counts
 stay 21/25/50.
 
+ADR-0064's second bounded implementation unit is merged as exact public-source
+commit `f2753aa64cd3d0f745fc630b2dbd38905a927505` through PR #121 at
+`925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`, tree
+`efec2d1cbb658d664167d13e42da9810130b7e09`. It adds strict bounded
+`eew.acquisition-exposure.start/1`, `event/1`, `final/1`, and
+`verification/1` objects with canonical bytes, immutable create-only storage,
+read-back, a hash chain, fixed-width contiguous events, and non-guessing
+recovery. Complete received frames receive an explicit sequence classification
+and terminal or tee-admission disposition; duplicates and conflicts reference
+the earlier exact fingerprint; and no acquisition commit crosses an earlier
+branch or storage-integrity withholding.
+
+The local `ExposureTrackedCaptureTeeIngress` composes identity-distinct empty
+raw, claim-aware capture-run-ledger-v2, and exposure roots. It reserves exposure
+headroom before reading another frame, links every admitted ordinal to exact tee
+admission and resolution facts, invalidates continuity before returning a
+committed discontinuity/reset/wrap, stops after the first branch/storage loss,
+and performs an independent three-way normal-final cross-check. Complete
+oversized frames and pre-admission refusals are terminally accounted. The
+released configuration, `eewd`, `eewctl`, and serial provider path remain
+unchanged; all tests use injected local fixtures, no provider is contacted, and
+complete exposure plus every science, warning, latency, throughput, and
+operational claim remain false.
+
+The canonical execution reports are
+`evidence/reports/2026-08-28-acquisition-exposure-ledger.{md,json}` with fresh
+schema-2 provenance at
+`evidence/reports/2026-08-28-acquisition-exposure-ledger-provenance.json`.
+The exact local aggregate passes 1,575 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 32,903 deterministic fuzz-smoke cases
+over 145 reviewed corpus files. The new eight-seed `acquisition_exposure`
+target contributes 1,864 cases and has corpus SHA-256
+`557c950cb2f695a37d6d5b9841fae5673edeb8b1e9789a73e360fb67e3761753`;
+the complete corpus-set SHA-256 is
+`70b7234223efb6183521ce132f039f36b7b6df2fbfa68de8dec3b410bb98128e`.
+The fresh 568-record provenance inventory SHA-256 is
+`5ae96c45873be1d2ca80a7306c0cb28098d8310ca97a61ac90bb364c69794b38`.
+The human and machine report SHA-256 values are respectively
+`c8378b88b25d8a9365951a891682a4c355f084eb1cbe14f32bd07e1182226e0f` and
+`bab653d6e357882a452c87b2679e92fb6b6827deea52966c527e670dd23b3cde`.
+This class-5/6 slice changes no matrix state: SC-CR-09, SC-RS-03, and SC-RS-10
+remain partial; SC-RS-09 remains implemented; counts stay 21/25/50. Run
+`33144376094` created 13 zero-step jobs under GitHub's billing/spending-limit
+refusal, so no hosted test evidence is claimed. The separately merged external
+report accepts the unit within its component-only scope and adds no independent
+execution evidence.
+
 The protocol-3 clock/writer, locked Python quality, finite capture-run,
 component tee/ledger, one-unresolved composition, and reservation-aware local
 multi-inflight packages are ready for independent external review. The claim-
-aware run-ledger successor is now also merged. ADR-0064 still requires the
-bounded acquisition-exposure ledger and local capture-tee composition, then
-strict raw/ledger topology, ordered durable resume, a downstream continuity
-generation, retention registration, and one application shutdown owner before
-the provider path can change. Provider rights, retention tiers/deletion,
+aware run-ledger successor is now also merged, and the acquisition-exposure
+composition is merged through public PR #121. After this exact internal evidence
+update merges, ADR-0064 still requires Package A configuration schema 3 and
+strict storage-root topology, followed by one application owner,
+ordered durable resume, downstream continuity acknowledgement, retention
+registration, and one application shutdown owner before the provider path can
+change. Provider rights, retention tiers/deletion,
 reference-host capacity, abrupt-process-exit and long-run clock/continuity
 drills, format 2, incident ownership, and independent review remain no-go.
 Detector selection, association, and downstream science remain closed until a
@@ -854,9 +909,10 @@ genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate unblocked standing-lane action: implement ADR-0064's bounded claim-
-aware acquisition-exposure ledger and local capture-tee composition, without
-application wiring or external provider contact.
+Immediate bounded action: publish and merge the original exact local execution
+evidence bound to public merge `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`.
+Then implement ADR-0064 Package A configuration schema 3 and strict storage-root
+topology without external provider contact.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -898,8 +954,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: claim-aware run-ledger v2 merged; exposure-ledger composition next; no exposure counted
-CI/replay/corpus: 1,552 Rust/local and 251 Python gates healthy; hosted run remains pre-runner refused
+Raw capture/integrity: exposure-ledger composition merged; exact execution evidence publication in progress; no complete/live exposure counted
+CI/replay/corpus: 1,575 Rust/local and 251 Python gates healthy; run 33144376094 had zero executed steps
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 

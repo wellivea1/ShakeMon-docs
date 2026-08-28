@@ -616,3 +616,30 @@ Current claim-aware capture-run-ledger version-2 evidence:
   and
 - [`2026-08-27-claim-aware-capture-ledger-v2-provenance.json`](2026-08-27-claim-aware-capture-ledger-v2-provenance.json),
   the fresh schema-2 568-record inventory for the exact merged public tree.
+
+Current acquisition-exposure-ledger and local capture-tee evidence:
+
+- [`2026-08-28-acquisition-exposure-ledger.md`](2026-08-28-acquisition-exposure-ledger.md)
+  and
+  [`2026-08-28-acquisition-exposure-ledger.json`](2026-08-28-acquisition-exposure-ledger.json),
+  the second ADR-0064 implementation unit, verified locally as exact candidate
+  `f2753aa64cd3d0f745fc630b2dbd38905a927505`, tree
+  `efec2d1cbb658d664167d13e42da9810130b7e09`. It adds a bounded immutable
+  acquisition-exposure chain and locally composes claim-aware tee/run-ledger v2
+  with raw capture, exact per-ordinal authorization, recovery, continuity
+  invalidation, and three-way final cross-check. Production configuration and
+  applications remain unchanged; no provider was contacted; every exposure,
+  science, warning, latency, throughput, and operational claim remains false.
+  Public PR #121 merged without tree change at
+  `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`; run `33144376094` executed zero
+  steps under the account-payment/spending-limit refusal and supplies no hosted
+  test evidence; and
+- [`2026-08-28-acquisition-exposure-ledger-provenance.json`](2026-08-28-acquisition-exposure-ledger-provenance.json),
+  the fresh schema-2 568-record inventory for the exact candidate tree.
+
+External source-review evidence for the same unit:
+
+- [`2026-08-28-pr121-acquisition-exposure-external-review.md`](2026-08-28-pr121-acquisition-exposure-external-review.md),
+  the merged source and contract review accepting PR #121 within its component-
+  only scope. It did not rerun the local gate and is not independent execution
+  evidence.
