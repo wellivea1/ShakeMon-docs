@@ -1,4 +1,4 @@
-# Project status — 2026-08-26
+# Project status — 2026-08-27
 
 This file is the current execution cursor. Git history, ADRs, experiment records,
 and reports preserve milestone history.
@@ -15,18 +15,18 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6636fc57b390b4f8f3901cc0b42e7d770c322299
-Exact public tree:  aa2c01b58928ab541275a972af6e1def7dae8522
+Public main:        957124bc6b7f3e571f0bc7103847d449cb22e344
+Exact public tree:  a77dc60ef605adeb9571ad5583fa544d996d56e8
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0062 target-bound reservation-aware multi-inflight capture contract accepted; implementation next
+Current bounded milestone: ADR-0062/0063 local reservation-aware multi-inflight capture component complete; production integration contract next
 ```
 
-The exact public tree completed one uninterrupted local aggregate gate on one
+The exact public tree completed the authoritative local aggregate gate on one
 Windows maintainer environment:
 
 ```text
 cargo xtask ci: pass
-1,518 Rust tests, zero failed or skipped
+1,542 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -38,10 +38,16 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
+The first sandboxed invocation reached `cargo deny` only after all Rust tests,
+doctests, differential/context checks, and rustdoc passed, then could not create
+the advisory-database lock under the read-only Cargo home. The authoritative
+same-tree rerun with access to that existing cache passed the complete command;
+the interrupted attempt is not counted as a code result.
+
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
-32975556574, and 32980937732 each created 13 jobs but all were refused before
-executing any step. ADR-0045
+32975556574, 32980937732, and 33131843678 each created 13 jobs but all were
+refused before executing any step. ADR-0045
 governs this temporary maintainer policy. Merge status and local test count do
 not substitute for independent review.
 
@@ -74,6 +80,12 @@ The integrated public tree contains:
   verified-plus-persisted durable resolution, stops on branch loss, and requires
   normal final/capture cross-check; the live SeedLink path remains serial and
   separate;
+- a separately constructible local-fixture reservation-aware multi-inflight
+  component with shared exact format-1 plans, target-bound temporary identity,
+  bounded exact inventory, blocking-worker activity ownership, conservative
+  record/byte/file/available-space reservations, and ordered branch-loss,
+  caller-cancellation, and storage-integrity withholding; production
+  configuration and applications remain serial and do not construct it;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
 - exact bounded StationXML retrieval composition with fresh per-attempt
@@ -750,25 +762,68 @@ under the account billing refusal and supplies no hosted evidence. SC-RA-05,
 SC-RA-06, and SC-RS-09 remain implemented; SC-CR-09 and SC-RS-03 remain
 partial; completion counts stay 21/25/50.
 
+ADR-0062 and the pre-release ADR-0063 correction are implemented by exact
+public commit `4258be51cb0426d22fb22a2db90eb1a173b472c1`, merged through PR
+#119 at `957124bc6b7f3e571f0bc7103847d449cb22e344`, exact tree
+`a77dc60ef605adeb9571ad5583fa544d996d56e8`. Format-1 planning and writing use
+one path; final names/bytes and released readers remain unchanged. New
+temporary names bind the complete intended-final-name SHA-256 while legacy and
+new abandoned names remain recognized incomplete state. A bounded exact raw-
+root inventory rejects unknown, wrong-size, impossible, unowned, wrong-target,
+multiple, or overbound objects.
+
+The serial persistence worker now gives the blocking closure ownership of an
+exact ordinal/plan activity lease, so async abort cannot falsely declare the
+filesystem idle. The local-only multi-inflight wrapper requires matching
+finite record bounds, at least two in flight, branch queues equal to that
+bound, at most 4,096 records/8,193 inventory objects, the existing 256-MiB
+queued-payload ceiling, and a maximum payload covered by every storage-policy
+minimum. It reserves cumulative original, conservative finalized, final-file,
+pending-payload, staging, operator, and remaining-space budgets before durable
+admission.
+
+Completions remain contiguous. The first branch loss closes intake and
+withholds every later success. ADR-0063 makes caller-cancelled success and
+pre-return storage-integrity withholding distinct from branch loss and prior
+loss; a post-completion inventory failure revokes any tentative, unreturned
+commit. Normal shutdown drains every admission and requires an idle exact
+inventory, normal ledger final, and exact capture cross-check. Cancellation
+during admission requires recovery, and a mid-write orphan remains retained
+and prevents successful shutdown. Production configuration, `eewd`, `eewctl`,
+and the released SeedLink adapter remain serial and unchanged.
+
+The canonical execution report is
+`evidence/reports/2026-08-27-reservation-aware-multiflight-capture.{md,json}`;
+its human and machine SHA-256 values are respectively
+`3bf503f95215abb688e6ecb503445093a789aa4bc5e876af619c3205a6279d6c` and
+`755e5d01e40e8298143c10a7b9b5d1e1c3afcef324fd625396bb55db6a173280`.
+The fresh 568-record provenance inventory SHA-256 is
+`fd533b13f944bf6db439d1c38ca59dd3b164dd3dd316e95f623082cd8dfb8292`.
+The exact local 1,542-Rust/251-Python/29,955-fuzz aggregate passes at evidence
+classes 5 and 6. GitHub Actions run `33131843678` created 13 zero-step jobs
+under the account billing refusal and supplies no hosted evidence. SC-RA-05,
+SC-RA-06, and SC-RS-09 remain implemented; SC-CR-09 and SC-RS-03 remain
+partial; completion counts stay 21/25/50.
+
 The protocol-3 clock/writer, locked Python quality, finite capture-run,
-component tee/ledger, and one-unresolved composition packages are ready for
-independent external review. ADR-0062 now fixes the next dependency-ordered
-capture package: one shared exact format-1 object plan, target-bound temporary
-identity, bounded exact inventory, a blocking-worker-owned activity lease,
-conservative original/finalized/file/available-space reservations, and an
-ordered loss barrier under local fixtures. Implementation is next; production
-configuration and application wiring remain unchanged. Provider rights,
-retention tiers/deletion, reference-host
-capacity, abrupt-process-exit and long-run clock/continuity drills, format 2,
-incident ownership, and independent review remain no-go. Detector selection,
-association, and downstream science remain closed until a genuinely new stream
-class passes the frozen C1 prerequisite.
+component tee/ledger, one-unresolved composition, and reservation-aware local
+multi-inflight packages are ready for independent external review. The next
+dependency-ordered capture package is the production integration contract for
+strict raw/ledger roots, complete pre-admission and transport-loss exposure,
+ordered resume consumption, metadata/product invalidation, retention, and
+application shutdown. Provider rights, retention tiers/deletion, reference-
+host capacity, abrupt-process-exit and long-run clock/continuity drills, format
+2, incident ownership, and independent review remain no-go. Detector
+selection, association, and downstream science remain closed until a genuinely
+new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate unblocked standing-lane action: implement ADR-0062's shared object
-plan, bounded exact inventory, activity lease, reservation guard, ordered loss
-barrier, and recovery evidence without production provider wiring.
+Immediate unblocked standing-lane action: register the production multi-
+inflight acquisition integration contract for strict raw/ledger roots,
+complete pre-admission and transport-loss exposure, ordered resume, metadata
+invalidation, retention, and application shutdown before changing the released
+provider path.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning

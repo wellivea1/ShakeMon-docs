@@ -146,11 +146,14 @@ Captured bytes are evidence, not a semantic event stream.
 
 A priority/persistence tee enters acquisition in dependency order: first prove
 the durable acquisition commit point with exactly one unresolved record; then
-add reservation-aware multi-inflight byte/file accounting, active temporary-
-object ownership, ordered contiguous resume, and downstream invalidation; only
-then add strict production configuration and application wiring. A local-mock
-composition or component throughput demo cannot substitute for the later
-capacity, recovery, exposure, provider-rights, and independent-review gates.
+prove reservation-aware multi-inflight byte/file accounting, active temporary-
+object ownership, and the ordered authorization frontier under local fixtures.
+Those component slices are complete through public PR #119. Next register and
+implement strict production configuration and application wiring together with
+complete exposure, ordered contiguous resume, and downstream invalidation. A
+local-mock composition or component throughput demo cannot substitute for the
+later capacity, recovery, exposure, provider-rights, and independent-review
+gates.
 
 ## 8. Iteration 1 — replay and ledger
 
