@@ -296,12 +296,16 @@ but future feature implementation reopens those surfaces.
 
 ADR-0008's metadata-audit HTTPS/TLS boundary, bounded framing, local adversarial
 TLS tests, explicit dependency/trust-root decision, and pinned local HTTP-parser
-sanitizer campaign are implemented. The strict activation reader and ADR-0065
-local policy are also present, but its hosted sanitizer executed zero steps.
-The next security evidence is owned activation-reader/parser fuzzing plus exact
-format-2, redaction, revocation, deletion, reference-host, and transport-threat
-tests. Provider bytes remain outside the production capture path while global
-SEC-001, named ownership, production transport review, and activation are open.
+sanitizer campaign are implemented. The strict activation reader, ADR-0065 local
+policy, and ADR-0066 closed-chunk format 2 are also present. Format 2 uses a
+bounded pure-Rust zlib backend, rejects extra/trailing/over-expanding streams,
+retains exact opaque payloads and causal metadata, and leaves provider/application
+selection disabled. Its hosted sanitizer executed zero steps.
+The next security evidence is owned activation/format/parser fuzzing plus exact
+registered-live ownership, redaction, revocation, deletion, reference-host, and
+transport-threat tests. Provider bytes remain outside the production capture
+path while global SEC-001, named ownership, production transport review, and
+activation are open.
 
 ## Provenance
 

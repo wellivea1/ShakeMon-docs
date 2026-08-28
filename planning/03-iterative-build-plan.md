@@ -274,6 +274,25 @@ with immutable exact payload preservation and strict format-1 compatibility.
 Result/tombstone/revocation execution, reference-host qualification, and the no-
 retention preflight remain later distinct units.
 
+ADR-0066 and that closed-chunk component are now implemented by public source
+commit `f490d4cd2006725d133bd7f1fdae55a7fae283ed`, merged through PR #128 at
+`656b6da4d19742e08c2746171fbc5f0fc81fda05`, exact tree
+`00a440c9ffe0e28de3f851de92797a8a8716dec3`. Canonical evidence is
+`evidence/reports/2026-08-28-capture-format-v2.{md,json}`. The component stores
+exact opaque payloads plus causal operational observations in bounded zlib-
+compressed content-addressed chunks, preserves strict format-1 readers, and
+passes checked ADR-0065 capacity arithmetic. The complete local aggregate passes
+1,655 Rust, 251 selected Python, 22 differential, and 37,059 deterministic fuzz-
+smoke cases. Hosted run `33193801415` created 15 jobs and executed zero steps.
+
+This evidence passes only the format-2 closed-chunk subcheck at classes 5 and 6.
+It has no incremental/open-chunk owner, application selection, provider path,
+activation instance, reference-host campaign, sanitizer result, or independent
+review. G06 and every G01-G11 gate remain `no_go`; no provider was contacted.
+The next dependency-ordered unit is registered-live format-2 ownership plus
+strict activation/result/revocation/deletion/tombstone enforcement, still with
+provider construction unreachable.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

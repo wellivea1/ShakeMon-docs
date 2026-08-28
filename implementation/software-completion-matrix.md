@@ -2134,3 +2134,33 @@ The local-policy subcheck passes, but G01, G07, G10, G11, and aggregate
 activation remain `no_go`; SC-CR-09 remains `partial`; counts remain 21/25/50.
 No provider request or qualification/performance/scientific/warning claim is
 authorized. ADR-0066 and bounded compressed format 2 are next.
+
+### Current-lineage supplement — ADR-0066 bounded compressed format 2
+
+ADR-0066 is implemented by exact public source commit
+`f490d4cd2006725d133bd7f1fdae55a7fae283ed`, merged through PR #128 at
+`656b6da4d19742e08c2746171fbc5f0fc81fda05`, tree
+`00a440c9ffe0e28de3f851de92797a8a8716dec3`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-28-capture-format-v2.{md,json}`. The closed-chunk
+component preserves exact ordered opaque payloads plus causal clock, transport,
+parser, continuity, and exposure observations in bounded zlib-compressed chunks
+and content-addressed manifests. It enforces strict canonicality, hash/length/
+ordinal/offset bindings, conservative claims, no-clobber/read-back, checked
+ADR-0065 run arithmetic, and unchanged format-1 readers.
+
+The exact local aggregate passes 1,655 Rust tests, 251 selected Python tests, 22
+libmseed differential cases, and 37,059 deterministic fuzz-smoke cases over 165
+files. The format-2 target contributes 1,265 cases over seven project-authored
+seeds. Hosted run `33193801415` created 15 jobs, including the format-2
+AddressSanitizer target, but every job executed zero steps under the account
+billing/spending-limit refusal. It supplies no hosted, sanitizer, coverage,
+cross-platform, or independent execution evidence.
+
+The format-2 closed-chunk subcheck passes at evidence classes 5 and 6. There is
+no incremental registered-live owner, application/provider selection, activation
+instance, reference-host campaign, owned sanitizer campaign, or independent
+review. G04, G06, and every G01-G11 activation gate remain `no_go`; SC-CR-09 and
+SC-RS-10 remain `partial`; counts remain 21/25/50. No provider contact, complete-
+exposure, recovery, latency, throughput, availability, scientific, warning,
+public-candidate, or operational claim follows. Registered-live ownership and
+result/revocation/deletion/tombstone enforcement are next.
