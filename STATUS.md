@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        7ae078ef2763b76315e050e127e3f702d1047fea
-Reviewed PR head:   cbce9d6a5f0ff057613df8b4bebb00168a4b3a1d
-Exact public tree:  496d4d0847b92f766fff05ef1eacfd44c42b58bb
+Public main:        9811118cf322246913e9f67bd84a6fb23881c4d9
+Reviewed PR head:   5fa107fb43324d1c8aecee9d813e0e409198493d
+Exact public tree:  fe43ba43528cea5971da80be6a9b7c684f682986
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: intent-bound RT0 deletion executor merged; incremental registered-live format-2 owner next, payload still gated
+Current bounded milestone: durable incremental format-2 owner merged; reference-host capacity/filesystem/ACL/clock preparation next, payload still gated
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,24 +27,25 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,671 Rust tests, zero failed or skipped
+1,686 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-38,362 deterministic offline fuzz-smoke cases over 174 reviewed corpus files
+38,975 deterministic offline fuzz-smoke cases over 177 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-deletion aggregate was one full `cargo xtask ci` command with
-ordinary access to the existing advisory and Python caches and exit 0. It locally
-validates the activation-bound control chain, exact-object storage capability,
-ordered deletion/recovery owner, tombstone read-back, and deterministic corpus;
-it does not create an activation instance, incremental live owner, reference-
-host qualification, or operational evidence.
+The authoritative RT0-format-2-owner aggregate was one full `cargo xtask ci`
+command on exact committed source with ordinary access to the existing advisory
+and Python caches and exit 0. It locally validates the activation-bound control
+chain, durable provisional-to-final format-2 mapping, exact inventory binding,
+ordered acquisition-commit release, read-only recovery classification, and the
+deterministic corpus. It does not create an application/provider composition,
+activation instance, reference-host qualification, or operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -80,6 +81,14 @@ completed in two to three seconds with an empty `steps` array under the same
 account-payment/spending-limit refusal. Public PR #130 is merged at
 `7ae078ef2763b76315e050e127e3f702d1047fea`, exact tree
 `496d4d0847b92f766fff05ef1eacfd44c42b58bb`. No hosted, sanitizer,
+cross-platform, coverage, or independent execution evidence follows.
+
+RT0-format-2-owner run `33219029894` targeted exact source commit
+`5fa107fb43324d1c8aecee9d813e0e409198493d` and created 16 jobs. Every job
+completed in two to four seconds with zero executed workflow steps under the
+same account-payment/spending-limit refusal. Public PR #131 is merged at
+`9811118cf322246913e9f67bd84a6fb23881c4d9`, exact tree
+`fe43ba43528cea5971da80be6a9b7c684f682986`. No hosted, sanitizer,
 cross-platform, coverage, or independent execution evidence follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -169,6 +178,11 @@ The integrated public tree contains:
   record/byte/file/available-space reservations, and ordered branch-loss,
   caller-cancellation, and storage-integrity withholding; production
   configuration and applications remain serial and do not construct it;
+- a separately constructible durable incremental format-2 owner with exact
+  provisional read-back, released chunk/manifest verification, exact staging
+  removal, chained owner commits before acquisition commitment, bounded exact
+  inventory, and inspect-only recovery classification; no application or
+  provider path constructs it;
 - content-addressed StationXML bytes and first-admission manifests plus strict
   create-only, hash-chained live-registry transition storage;
 - exact bounded StationXML retrieval composition with fresh per-attempt
@@ -1277,12 +1291,53 @@ and no provider, complete-exposure, reference-host deletion/recovery, latency,
 throughput, availability, science, warning, public-candidate, or operational
 claim changed.
 
+### Current-lineage supplement — ADR-0069 durable incremental format-2 owner
+
+ADR-0069 is implemented by exact public source commit
+`5fa107fb43324d1c8aecee9d813e0e409198493d`, merged through PR #131 at
+`9811118cf322246913e9f67bd84a6fb23881c4d9`, exact tree
+`fe43ba43528cea5971da80be6a9b7c684f682986`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-format2-live-owner.{md,json}`. Its human and
+machine SHA-256 values are respectively
+`4019a42773633cf21a3368861d9126006abeb2747d186507f1dd0b70f7f792ce`
+and `9283c12d32e204a7d90183ed0cb0971250edc31207af05580833c7d565221927`.
+ADR-0069 and the implementation contract have SHA-256 values
+`0b563cd8de4cb4d9cd8ee6e510231c4e590e30406087f467ff259dda86ea2f0a`
+and `ffdb605698619c2adb1d8201c194071041620fefc6e40d2dee598dc730090147`.
+
+The component shares the exact closed-format record codec, durably appends and
+reads back one target-bound provisional prefix, verifies and finalizes the
+released chunk/manifest, removes only the exact verified staging object, and
+reads back a chained owner commit before returning ordered acquisition commits.
+Raw/staging/inventory identities are bound, raw and ledger identities are
+distinct, exact inventory names/kinds/lengths are compared, and same-size
+substitution is detected. Any ambiguous or failed transition poisons the owner
+and remains `recovery_required`; inspection never repairs, resumes, truncates,
+promotes, deletes, or finalizes.
+
+The exact local aggregate passes 1,686 Rust tests, 251 selected Python tests, 22
+libmseed differential cases, and 38,975 deterministic fuzz-smoke cases over 177
+reviewed files. The shared `capture_v2` target now contributes 1,878 cases over
+10 reviewed files. Hosted run `33219029894` created 16 jobs but every job
+executed zero steps.
+
+The ADR-0069 incremental-owner subcheck passes at evidence classes 5 and 6.
+SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`; counts stay 21/25/50. Every
+G01-G11 gate and aggregate activation remain `no_go` without reference-host
+filesystem/ACL/capacity/clock and recovery/long-run evidence, owned sanitizer
+and independent review, named authority, application/provider composition, and
+one immutable all-pass activation. No SeedLink endpoint was contacted; no INFO
+or data command was sent; and no provider, complete-exposure, reference-host
+durability/recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement incremental registered-live format-2
-ownership without constructing a provider path. Then continue reference-host
-capacity, filesystem/ACL, recovery/clock, long-run, owned sanitizer, and
-independent-review units in dependency order.
+Immediate bounded action: prepare and qualify the exact reference host's
+capacity, filesystem semantics, ACL/runtime identity, and clock observations
+without constructing a provider path. Then continue registered abrupt-exit/
+recovery, long-run, owned sanitizer, application/logging, and independent-review
+units in dependency order.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1372,8 +1427,8 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- provider-authorized activation instance plus registered-live format-2
-  ownership, application logging, reference-host
+- provider-authorized activation instance plus end-to-end application/provider
+  composition, application logging, reference-host
   capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;

@@ -101,6 +101,18 @@ and requires durable intent plus tombstone read-back. Portable path APIs do not
 prove administrator-resistant race freedom; Windows hard-link detection,
 filesystem/ACL/durability qualification, real abrupt-exit recovery, and secure
 erasure remain explicitly unclaimed. No application constructs the capability.
+ADR-0069 adds a durable incremental format-2 owner without widening the
+application/provider boundary. Exact provisional frame bytes are appended,
+flushed/synced, identity-checked, and range-read back; final chunk/manifest and
+exact staging removal are verified; and one chained no-clobber owner commit is
+read back before acquisition commits return. Exact inventory name/kind/length
+comparison detects same-size substitution. Any incomplete, corrupt, foreign,
+or ambiguous state is inspect-only `recovery_required`; the reader never
+repairs or deletes it. The shared `capture_v2` target has 10 reviewed files and
+1,878 deterministic cases, but hosted run `33219029894` executed zero steps and
+supplies no sanitizer evidence. The nested filesystem source may contain a
+local path, so any future application must log only the bounded top-level
+category/operation. No application or provider constructs this owner.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a

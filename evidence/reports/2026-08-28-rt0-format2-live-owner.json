@@ -1,0 +1,208 @@
+{
+  "schema_version": "eew.rt0-format2-live-owner-report/1",
+  "date": "2026-08-28",
+  "scope": "durable_incremental_format2_owner_component_without_application_or_provider",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "7ae078ef2763b76315e050e127e3f702d1047fea",
+    "source_commit": "5fa107fb43324d1c8aecee9d813e0e409198493d",
+    "pull_request": 131,
+    "merge_commit": "9811118cf322246913e9f67bd84a6fb23881c4d9",
+    "exact_tree": "fe43ba43528cea5971da80be6a9b7c684f682986",
+    "changed_files": 14,
+    "additions": 4913,
+    "deletions": 57
+  },
+  "internal_evidence_base": {
+    "commit": "221f80313faf3a06220daa52f08b8d2f36c9457b",
+    "tree": "9f8a904dacb68a483bff67bcecace6c3b5ff4087"
+  },
+  "identities": {
+    "owner_start": "eew.capture-format2-owner.start/1",
+    "owner_chunk_commit": "eew.capture-format2-owner.chunk-commit/1",
+    "owner_final": "eew.capture-format2-owner.final/1",
+    "provisional": "eew.capture-format2-provisional/1",
+    "inspection": "eew.capture-format2-owner.inspection/1"
+  },
+  "artifact_sha256": {
+    "adr_0069": "0b563cd8de4cb4d9cd8ee6e510231c4e590e30406087f467ff259dda86ea2f0a",
+    "implementation_contract": "ffdb605698619c2adb1d8201c194071041620fefc6e40d2dee598dc730090147",
+    "public_format2_source": "24e768698a6996a3bd7b6df8f80693411341b89b2399508b9d64b8282bd83c09",
+    "public_format2_owner_source": "4939328875387885907772d12c0c73aa45e05f55e347644a2c1acdda6afd9878",
+    "capture_public_api": "ae8ec78985efe55281e990d3c8158a1de4a40a865fa7805dcb3732fefcba36ae",
+    "capture_storage_source": "6dbbb52b924d015cf7dbfe3e9bee8bbb63cf79a357b93e584b71b3e717935b5e",
+    "public_rt0_owner_wrapper": "15c8c8f765193f598dad9a654e2e59a04c6bfef3aeb10e4be19cb17ecc747749",
+    "public_rt0_control_tests": "26a5859871d9aa700d7083a8556177c3949ac9e054541fb92d7ca9755866887c",
+    "core_public_api": "91d516284be21ada4a1e7e30ec3e1875930bb2e13ea9f6327350c4e49999ded9",
+    "capture_v2_fuzz_source": "18849888f106a1a734643e483294fe0eaa9bdf515562d4ffda1ac28e050f29a2",
+    "fuzz_smoke_registry": "c904bb8d103e8b891a83de6e5584eace9a3f39185888c062b0c0ad418b38a573",
+    "fuzz_manifest": "c83859aeb026ca534776a8931bcc12cb52bc5db11561b2950db2d35b2d7cd038",
+    "fuzz_lockfile": "b104a3b018580106d93eb0711425ea17aff85386d91b94cdca03e6587b360e21"
+  },
+  "limits": {
+    "maximum_records": 4096,
+    "maximum_original_payload_bytes": 67108864,
+    "maximum_payload_and_chunk_original_bytes": 8388608,
+    "maximum_finalized_bytes": 100663296,
+    "maximum_temporary_bytes": 33554432,
+    "maximum_staging_bytes": 33554432,
+    "maximum_file_count": 64,
+    "maximum_flush_interval_millis": 1000,
+    "derived_maximum_chunks": 24,
+    "derived_worst_case_finalized_bytes": 99539664,
+    "derived_maximum_provisional_bytes": 9464846,
+    "derived_maximum_closed_chunk_temporary_bytes": 10702238,
+    "derived_worst_case_concurrent_temporary_bytes": 20167084
+  },
+  "implemented_contract": {
+    "provisional_frame_bytes_equal_final_uncompressed_frame_bytes": true,
+    "append_flush_sync_and_exact_range_readback_before_provisional_receipt": true,
+    "sha256_chain_per_provisional_frame": true,
+    "provisional_receipt_is_acquisition_commit": false,
+    "final_chunk_and_manifest_verified_before_staging_removal": true,
+    "staging_exact_size_hash_and_absence_verified": true,
+    "owner_commit_create_new_and_read_back_before_acquisition_commit": true,
+    "final_raw_failure_preserves_provisional": true,
+    "owner_commit_failure_leaves_unreferenced_final_raw": true,
+    "owner_poisoned_after_flush_failure": true,
+    "raw_staging_monitor_identity_bound": true,
+    "raw_and_ledger_identities_distinct": true,
+    "exact_inventory_name_kind_and_size_compared": true,
+    "same_size_foreign_substitution_detected": true,
+    "read_only_inspection_only": true,
+    "inspection_resumes_or_repairs": false,
+    "all_released_format1_and_format2_readers_preserved": true,
+    "application_or_provider_constructor_present": false,
+    "dns_socket_command_credential_timer_or_retry_present": false
+  },
+  "focused_evidence": {
+    "new_rust_tests": 15,
+    "owner_tests": 12,
+    "core_rt0_binding_tests": 1,
+    "fuzz_harness_success_path_tests": 2,
+    "success_paths": [
+      "exact_frame_codec_and_final_frame_equivalence",
+      "durable_provisional_to_verified_chunk_mapping_before_commit",
+      "monotonic_deadline_and_maximum_record_flush",
+      "exact_normal_final_and_read_only_finalized_inspection",
+      "activation_control_endpoint_and_duplicate_start_binding"
+    ],
+    "failure_paths": [
+      "capacity_and_inventory_drift",
+      "same_size_finalized_object_substitution",
+      "abrupt_exit_complete_prefix_with_partial_tail",
+      "corrupt_temporary_preserved_and_classified",
+      "final_raw_write_failure_preserves_provisional",
+      "owner_commit_failure_leaves_unreferenced_final_raw",
+      "noncanonical_overbound_or_inexact_mapping_reader_input"
+    ]
+  },
+  "deterministic_fuzz_smoke": {
+    "schema_version": "eew.fuzz-smoke/14",
+    "total_corpus_files": 177,
+    "total_corpus_bytes": 74258,
+    "total_executed_cases": 38975,
+    "corpus_set_sha256": "de7c1abfa0f46ec3edda2460a4636160554af33c4199806190394975e028dda5",
+    "capture_v2": {
+      "corpus_files": 10,
+      "corpus_bytes": 221,
+      "executed_cases": 1878,
+      "corpus_sha256": "4702394ace196c73d50b74b27683d8c51b2ad5d3515e68d810cc2bba0f463b7f"
+    },
+    "network_access": false,
+    "raw_provider_data": false,
+    "sanitizer_instrumented": false
+  },
+  "local_validation": {
+    "command": "cargo xtask ci",
+    "source_commit": "5fa107fb43324d1c8aecee9d813e0e409198493d",
+    "exit_code": 0,
+    "platform": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "rust_nextest": {
+      "passed": 1686,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_selected": {
+      "passed": 251,
+      "failed": 0,
+      "deselected_external_xsd": 1
+    },
+    "libmseed_differential": {
+      "cases": 22,
+      "equivalent_accept": 12,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1
+    },
+    "format_check_clippy_doctest_rustdoc_dependency_policy_context_ruff_mypy_spelling_actionlint_toml": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33219029894,
+    "source_commit": "5fa107fb43324d1c8aecee9d813e0e409198493d",
+    "jobs_created": 16,
+    "jobs_with_zero_steps": 16,
+    "job_duration_seconds_min": 2,
+    "job_duration_seconds_max": 4,
+    "account_billing_or_spending_limit_refusal": true,
+    "supplies_test_evidence": false,
+    "supplies_sanitizer_evidence": false,
+    "supplies_cross_platform_evidence": false,
+    "supplies_coverage_evidence": false
+  },
+  "contact_accounting": {
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "rt0_incremental_format2_owner_component": "pass",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "experimental": true,
+    "incremental_format2_owner_component": true,
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "registered_live_end_to_end_qualified": false,
+    "reference_host_qualified": false,
+    "recovery_qualified": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Implement reference-host capacity filesystem ACL and clock preparation before registered abrupt-exit recovery and long-duration drills",
+  "no_retention_info_preflight_authorized_by_this_artifact": false,
+  "waveform_payload_request_authorized_by_this_artifact": false
+}
