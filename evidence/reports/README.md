@@ -643,3 +643,17 @@ External source-review evidence for the same unit:
   the merged source and contract review accepting PR #121 within its component-
   only scope. It did not rerun the local gate and is not independent execution
   evidence.
+
+Current ADR-0064 Package-A configuration and topology evidence:
+
+- [`2026-08-28-adr0064-package-a-topology.md`](2026-08-28-adr0064-package-a-topology.md)
+  and
+  [`2026-08-28-adr0064-package-a-topology.json`](2026-08-28-adr0064-package-a-topology.json),
+  the strict 64-KiB schema-3 `reserved_multi_inflight` contract and empty-root
+  preparation boundary merged through public PR #122. Schemas 1 and 2 remain
+  provider-disabled readers; applications refuse transport construction; no
+  provider was contacted; no completion row or scientific/operational claim
+  changes; and
+- [`2026-08-28-adr0064-package-a-topology-provenance.json`](2026-08-28-adr0064-package-a-topology-provenance.json),
+  the fresh schema-2 568-record inventory for exact public tree
+  `d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`.

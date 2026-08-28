@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        925e9b926db2e8d0cb850925cb3d5506dc3ed5ca
-Reviewed PR head:   f2753aa64cd3d0f745fc630b2dbd38905a927505
-Exact public tree:  efec2d1cbb658d664167d13e42da9810130b7e09
+Public main:        52cb216210e9bed991983251e78ef9ac4437d525
+Reviewed PR head:   dbee69d810a167f03fe73a4f92c69009327e407e
+Exact public tree:  d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0064 acquisition-exposure unit merged; original local execution evidence publication in progress
+Current bounded milestone: ADR-0064 Package A schema/topology merged; Package B single acquisition owner next
 ```
 
 The exact merged tree completed the authoritative local aggregate gate on one
@@ -27,23 +27,22 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,575 Rust tests, zero failed or skipped
+1,590 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-32,903 deterministic offline fuzz-smoke cases over 145 reviewed corpus files
+34,696 deterministic offline fuzz-smoke cases over 152 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The first sandboxed invocation reached `cargo deny` only after all Rust tests,
-doctests, differential/context checks, and rustdoc passed, then could not create
-the advisory-database lock under the read-only Cargo home. The authoritative
-same-tree rerun with access to that existing cache passed the complete command;
-the interrupted attempt is not counted as a code result.
+The authoritative Package-A aggregate was one full `cargo xtask ci` command
+with ordinary access to the existing advisory cache and exit 0. Earlier
+provisional-tree and sandboxed scoped executions are not counted as the exact
+merged-tree result.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -56,6 +55,12 @@ spending-limit refusal and supplies no hosted test evidence. Public PR #121 is
 merged at `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca` without a source-tree change.
 The external review accepted the component-only scope but did not rerun the
 gate, so hosted and independent execution remain unobserved.
+
+Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
+executed steps under the same billing/spending-limit annotation. Public PR #122
+is merged at `52cb216210e9bed991983251e78ef9ac4437d525` without a source-tree
+change. Its exact maintainer source/gate review found no actionable issue, but
+it is not independent or cross-platform execution evidence.
 
 The software-completion command currently reports:
 
@@ -892,27 +897,52 @@ refusal, so no hosted test evidence is claimed. The separately merged external
 report accepts the unit within its component-only scope and adds no independent
 execution evidence.
 
-The protocol-3 clock/writer, locked Python quality, finite capture-run,
-component tee/ledger, one-unresolved composition, and reservation-aware local
-multi-inflight packages are ready for independent external review. The claim-
-aware run-ledger successor is now also merged, and the acquisition-exposure
-composition is merged through public PR #121. After this exact internal evidence
-update merges, ADR-0064 still requires Package A configuration schema 3 and
-strict storage-root topology, followed by one application owner,
-ordered durable resume, downstream continuity acknowledgement, retention
-registration, and one application shutdown owner before the provider path can
-change. Provider rights, retention tiers/deletion,
-reference-host capacity, abrupt-process-exit and long-run clock/continuity
-drills, format 2, incident ownership, and independent review remain no-go.
-Detector selection, association, and downstream science remain closed until a
-genuinely new stream class passes the frozen C1 prerequisite.
+ADR-0064 Package A is implemented by exact public commit
+`dbee69d810a167f03fe73a4f92c69009327e407e`, merged through PR #122 at
+`52cb216210e9bed991983251e78ef9ac4437d525`, exact tree
+`d6eaaf515e0beea2940a1dde4ea2dc4fcacb56b4`. Configuration schema 3 binds the
+accepted `reserved_multi_inflight` mode, equal branch queues, finite
+admission/shutdown and exposure bounds, raw and ledger-parent roots, fixed
+ledger children, execution/evidence mode, and structural registered-live
+activation identity. Schemas 1 and 2 remain provider-disabled compatibility
+readers; schema 3 rejects legacy permission assertions and raw-only overrides.
+
+The strict empty-root topology rejects path overlap, filesystem aliases,
+repository containment, symlink/junction/reparse ancestry, read-only roots,
+identity replacement, partial children, and nonempty or unexpected state. It
+never selects, deletes, rewrites, moves, truncates, or promotes retained data.
+`eewd` and `eewctl` refuse Package-A provider execution before transport
+construction; schema-3 dry-run/doctor may only create or reverify the empty
+topology. The configuration parser and structural activation fields create no
+provider-rights or contact authority.
+
+The canonical reports are
+`evidence/reports/2026-08-28-adr0064-package-a-topology.{md,json}` with fresh
+schema-2 provenance at
+`evidence/reports/2026-08-28-adr0064-package-a-topology-provenance.json`.
+Human, machine, and provenance SHA-256 values are respectively
+`de32dc6c7798dc213e52d42e0d69f291d9b3a099f22977152798c0daa4483d72`,
+`355cde55f4a75671ae340c30f5bf7bc5a4a7d51ef0459d9ff3c6599d59d72063`, and
+`66a3202ad3ea08c98c9c69408aa8869c9c1187799d52668949d2cafd55209eaa`.
+The exact local aggregate passes 1,590 Rust tests, 251 selected offline Python
+tests, 22 libmseed differential cases, and 34,696 deterministic fuzz-smoke
+cases over 152 reviewed corpus files. The new seven-seed configuration target
+contributes 1,793 cases. This class-5/6 slice changes no matrix state:
+SC-CR-09, SC-RS-03, and SC-RS-10 remain partial; counts stay 21/25/50.
+
+ADR-0064 now requires Package B's one injected application/session/sequence/
+resume owner, then Package C downstream continuity acknowledgement and Package
+D shutdown/restart inspection ownership. Provider rights, retention tiers and
+deletion, reference-host capacity, abrupt-process-exit and long-run clock/
+continuity drills, format 2, incident ownership, and independent review remain
+no-go. Detector selection, association, and downstream science remain closed
+until a genuinely new stream class passes the frozen C1 prerequisite.
 
 ## 4. Software-completion critical path
 
-Immediate bounded action: publish and merge the original exact local execution
-evidence bound to public merge `925e9b926db2e8d0cb850925cb3d5506dc3ed5ca`.
-Then implement ADR-0064 Package A configuration schema 3 and strict storage-root
-topology without external provider contact.
+Immediate bounded action: implement ADR-0064 Package B as one injected
+acquisition/session/sequence/resume owner using the merged claim-aware tee and
+exposure ledgers. Do not contact an external provider.
 
 ```text
 S1. Retain the terminal EXP-0011/C1 failure and keep real-data detector tuning
@@ -954,8 +984,8 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: exposure-ledger composition merged; exact execution evidence publication in progress; no complete/live exposure counted
-CI/replay/corpus: 1,575 Rust/local and 251 Python gates healthy; run 33144376094 had zero executed steps
+Raw capture/integrity: Package A schema/topology merged; Package B application ownership next; no complete/live exposure counted
+CI/replay/corpus: 1,590 Rust/local and 251 Python gates healthy; run 33153583336 had zero executed steps
 Security/remediation: live StationXML provider execution remains rejected before runtime
 ```
 
@@ -1000,9 +1030,10 @@ Still absent or incomplete:
 
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
-- live integration of the component priority tee, complete pre-admission/
-  duplicate/gap/reconnect/resume loss dispositions, retention tiers/deletion,
-  capacity/clock campaigns, and abrupt-process-exit recovery;
+- one application owner for the component priority tee, complete pre-admission/
+  duplicate/gap/reconnect/resume loss dispositions, continuity generation,
+  shutdown/restart inspection, retention tiers/deletion, capacity/clock
+  campaigns, and abrupt-process-exit recovery;
 - selected and calibrated detector/picker baseline;
 - continuous false-pick and timing evaluation;
 - multi-station association and event-hypothesis lifecycle;
