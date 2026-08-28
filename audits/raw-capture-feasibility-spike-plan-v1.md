@@ -21,11 +21,13 @@ injected ownership/loss/finalization path; and the user explicitly authorized
 provider contact and a conditional RT0 start on 2026-08-28. The fresh official-
 source rights observation is bound in
 `../evidence/reports/2026-08-28-rt0-epos-france-rights-refresh.{md,json}`.
-Those facts do not supply an accountable run-specific rights/retention
-decision, immutable activation registration, qualified format 2, reference
-host/clock profile, host recovery and long-run campaigns, named owners,
-stop/revocation approval, or independent security/operations review. No
-SeedLink contact or waveform payload request occurred during the refresh.
+The strict activation-registration reader is implemented and recorded in
+`../evidence/reports/2026-08-28-rt0-activation-reader.{md,json}`. Those facts do
+not supply an accountable run-specific rights/retention decision, immutable
+activation instance, qualified format 2, reference host/clock profile, host
+recovery and long-run campaigns, named owners, stop/revocation approval, or
+independent security/operations review. No SeedLink contact or waveform payload
+request occurred while producing either record.
 
 An eventual spike remains experimental research. It must not claim earthquake
 detection, warning capability, provider qualification, service availability,
@@ -66,7 +68,7 @@ gate stops the run; it does not merely downgrade a dashboard.
 | G07 - retention, access, and storage safety | The registration fixes maximum duration, records, payload bytes, finalized bytes, temporary bytes, file count, and reconnects; hot/warm/cold disposition; deletion and evidence-tombstone procedure; backup rule; least-privilege identity; authorized readers; encryption requirement; non-repository path; and incident owner. Numeric warning, stop, and reserved-free-space thresholds are validated against the filesystem and worst-case staging allocation. | `no_go`: finite software bounds, staging/reserve relationships, strict non-repository topology, capacity preflight, and typed stop health exist. Provider rights, retention tiers, deletion/tombstones, backup/access/encryption rules, a reference-host storage drill, and incident ownership remain unselected. |
 | G08 - forwarding, backpressure, and loss accounting | One stamped immutable record is the source for both the bounded priority-forwarding branch and off-path persistence. Every queue has a fixed capacity and monotonic wait budget. Persistence cannot silently stall forwarding; full/closed queues, disk pressure, shutdown timeout, and rejected records create an ordered loss/gap disposition. No record is silently dropped, and any loss invalidates complete-exposure claims. | `no_go`: ADR-0064 Packages A-D now integrate the injected acquisition/session owner, bounded priority/persistence tee, acquisition-exposure ledger, continuity acknowledgements, and application finalization with explicit loss and final cross-checks. Registered-live execution remains disabled; no qualified provider path or live complete-exposure evidence exists. |
 | G09 - platform and recovery evidence | The selected OS, filesystem, mount options, storage device, runtime identity, CPU/RAM, and toolchain are recorded. Tests cover restart/resume, duplicate identity, stale resume state, incomplete/orphan temporary files, no-clobber finalization, permission loss, disk full, abrupt termination, read-back, and recovery. Atomicity and durability claims are limited to measured platform guarantees. | `no_go`: Package D adds injected owner-drop/open-ledger, tamper, raw-loss, mixed-root, and repeated inspect-only restart evidence. No registered reference host/filesystem, real abrupt process exit, disk-full/quota, permission-loss, durability, or live restart/resume campaign exists; recovery mutation remains unauthorized. |
-| G10 - bounded run and measured report contract | A strict versioned registration and result schema bind code/build/config hashes, provider-rights evidence, region/feed identity, host/filesystem/clock profile, all limits, commands, start/stop rules, and report paths. The result reports every registered measure and failure without replacing prior evidence. | `no_go`: strict component configuration, preflight, ledger, exposure, summary, and application-diagnostic schemas exist, including a structural activation path/hash requirement. No released provider-specific activation reader or immutable instance binds rights, exact feed, reference host/filesystem/clock, binaries, commands, owners, and report paths, so no live result instance is authorized. |
+| G10 - bounded run and measured report contract | A strict versioned registration and result schema bind code/build/config hashes, provider-rights evidence, region/feed identity, host/filesystem/clock profile, all limits, commands, start/stop rules, and report paths. The result reports every registered measure and failure without replacing prior evidence. | `no_go`: public PR #127 adds the strict canonical `eew.raw-capture.activation/1` reader, exact G01-G11 ordering, SHA-256 binding, finite bounds, cross-field invariants, metrics/logging contract references, and conservative claims. No immutable provider-specific activation instance or result instance exists, applications do not consume the reader, and exact rights/feed/format/host/clock/owners/reviews remain unapproved. |
 | G11 - accountable activation | Named data/provenance, security, engineering, and operations reviewers sign an accepted activation ADR. It records rollback, deletion, incident response, provider contact, and who may start/stop the run. Ordinary CI remains network-free and credential-free. | `no_go`: the user now grants provider-contact and conditional RT0-start authority, but no accepted activation ADR names the required data/provenance, security, engineering, and operations reviewers or freezes exact stop, rollback, deletion, and incident ownership. Independent activation security and operations review remain absent. |
 
 ## Required activation registration
@@ -265,13 +267,14 @@ Capture-feasibility verdict: `no_go` / `insufficient_evidence` for every live
 execution claim. No provider was contacted and no raw payload was requested,
 received, retained, or redistributed while producing this plan.
 
-The next bounded action is to implement and locally test the strict
-`eew.raw-capture.activation/1` reader and validator. It must bind every rights,
-feed, software, host, clock, format, limit, retention, operations, reviewer, and
-claim field required above while leaving provider execution disabled. A later
-separately registered no-retention INFO/inventory preflight may contact only the
-authorized EPOS-France endpoint; no waveform payload request may occur until
-every G01-G11 gate passes in one committed activation registration.
+The strict `eew.raw-capture.activation/1` reader is implemented and locally
+gated without provider execution. The next bounded action is to freeze the exact
+local rights, retention, deletion/tombstone, access, backup/encryption, metrics,
+logging, incident, and revocation contracts, then implement and qualify bounded
+compressed format 2. A later separately registered no-retention INFO/inventory
+preflight may contact only the authorized EPOS-France endpoint; no waveform
+payload request may occur until every G01-G11 gate passes in one committed
+activation registration.
 
 ## Provenance
 

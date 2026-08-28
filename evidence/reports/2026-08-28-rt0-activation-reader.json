@@ -1,0 +1,166 @@
+{
+  "schema_version": "eew.rt0-activation-reader-report/1",
+  "date": "2026-08-28",
+  "scope": "strict_activation_registration_reader_without_provider_execution",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_main_commit": "e787defb7b7af702895d2090e2d7be33eb1c8978",
+    "source_commit": "3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4",
+    "pull_request": 127,
+    "merged_main_commit": "fb63e366c34b43a92431f468700cd6230b184dde",
+    "exact_tree": "f366e117fd0fb0c13968500745cfd00696b1fecc",
+    "source_and_merge_trees_equal": true,
+    "files_changed": 15,
+    "insertions": 2190,
+    "deletions": 3
+  },
+  "internal_evidence_base": {
+    "commit": "0ef7c65f87e1199d83bc60d3ceb146f072e6b742",
+    "tree": "f801573970848d22e7a4337983a91a2b0167bd42"
+  },
+  "artifact_hashes": {
+    "reader_source_sha256": "8d38c525a8d9aaeafff92810a1fc5e2901893817363f2030eaf86b2b7d950535",
+    "valid_corpus_seed_sha256": "10e26ce0ee2e466beda562887629c6e3b1f187d654b6ee194feae82bb936051e",
+    "workflow_sha256": "e14e561fbd8125b732145fb82d08d880142f0f6d37972fcd9b41c6ac294a548e",
+    "cargo_lock_sha256": "b4c349d8d857c572ed3fec215c7d8f7541c2174c8e5426897865283719f41a8f",
+    "fuzz_cargo_lock_sha256": "169e891ccc77aa101977dbd950aedbbf3726f94e50f9f22934159f675875b7bd",
+    "lockfiles_changed": false
+  },
+  "reader_contract": {
+    "schema_version": "eew.raw-capture.activation/1",
+    "maximum_input_bytes": 262144,
+    "canonical_json_required": true,
+    "unknown_fields_rejected": true,
+    "canonical_sha256_returned": true,
+    "validated_wrapper_fields_private": true,
+    "all_g01_g11_passes_required_in_exact_order": true,
+    "review_roles": 6,
+    "independent_security_and_operations_reviewers_distinct": true,
+    "official_source_bodies_must_not_be_retained": true,
+    "plaintext_credentials_rejected": true,
+    "restricted_data_prohibited": true,
+    "failover_substitution_prohibited": true,
+    "selectors_paired_to_network_and_station": true,
+    "format_one_rejected_for_rt0": true,
+    "compressed_successor_required": true,
+    "capacity_arithmetic_checked": true,
+    "retention_access_backup_encryption_and_tombstone_cross_checked": true,
+    "metrics_contract_hash_bound": true,
+    "logging_contract_hash_bound": true,
+    "raw_payload_credential_restricted_metadata_and_local_path_logging_prohibited": true,
+    "stop_and_incident_owners_cross_bound": true,
+    "report_output_identity_distinct_from_raw_and_ledger": true,
+    "experimental_required": true,
+    "provider_exposure_science_warning_latency_availability_qualification_distribution_and_automation_claims_false": true,
+    "referenced_evidence_truth_proven_by_reader": false,
+    "provider_execution_enabled": false
+  },
+  "fuzz": {
+    "smoke_schema": "eew.fuzz-smoke/12",
+    "total_targets": 13,
+    "total_corpus_files": 158,
+    "total_corpus_bytes": 73891,
+    "total_executed_cases": 35794,
+    "corpus_set_sha256": "b13fd9cfe2d054874fd76999063b2d486113514f94570a3b685e2b80a1b82de2",
+    "activation_target": {
+      "corpus_files": 6,
+      "corpus_bytes": 12299,
+      "executed_cases": 1098,
+      "corpus_sha256": "34226bd224ae703df4b1016cf1fdedf5e8aeee15697d53896b8cfe95cd7af988",
+      "hosted_sanitizer_runs_registered": 100000,
+      "hosted_sanitizer_executed": false
+    },
+    "network_access": false,
+    "raw_provider_data": false,
+    "external_capture_data": false,
+    "external_context_data": true,
+    "sanitizer_instrumented": false
+  },
+  "local_validation": {
+    "command": "cargo xtask ci",
+    "exit_code": 0,
+    "platform": "x86_64-pc-windows-msvc",
+    "os_description": "Microsoft Windows 10.0.26200",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "rust_nextest": {
+      "passed": 1641,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_selected": {
+      "passed": 251,
+      "failed": 0,
+      "deselected_external_xsd": 1
+    },
+    "libmseed_differential": {
+      "cases": 22,
+      "equivalent_accept": 12,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1
+    },
+    "format_check_clippy_doctest_rustdoc_dependency_policy_context_ruff_mypy_spelling_actionlint_toml": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33186024171,
+    "source_commit": "3eb7bbbb1fa49b164b3eb990717f55bb0d126ff4",
+    "jobs_created": 14,
+    "jobs_with_zero_steps": 14,
+    "logs_available": false,
+    "account_billing_or_spending_limit_annotation": true,
+    "supplies_test_evidence": false,
+    "supplies_sanitizer_evidence": false,
+    "supplies_cross_platform_evidence": false
+  },
+  "contact_accounting": {
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "activation_reader_component": "pass",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "experimental": true,
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "format_two_qualified": false,
+    "recovery_qualified": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Freeze the exact local rights, retention, deletion/tombstone, access, backup/encryption, metrics, logging, incident, and revocation contracts, then implement and qualify bounded compressed capture format 2",
+  "waveform_payload_request_authorized_by_this_artifact": false
+}
