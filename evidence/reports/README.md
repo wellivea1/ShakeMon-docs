@@ -747,4 +747,13 @@ Current RT0 format and control-artifact evidence:
   exact provisional-to-final mapping and commit ordering only at evidence
   classes 5/6. It has no application/provider composition, reference-host
   qualification, owned sanitizer result, independent review, or hard-gate pass.
-  Reference-host capacity/filesystem/ACL/clock preparation is next.
+  ADR-0070 below is its exact reference-host preparation successor; and
+- [`2026-08-29-rt0-reference-host-foundation.md`](2026-08-29-rt0-reference-host-foundation.md)
+  and its [machine report](2026-08-29-rt0-reference-host-foundation.json),
+  ADR-0070's path-free host/clock profile and observation schemas,
+  deterministic no-go assessment, ready-only token, and mandatory pre-contact
+  binding merged through public PR #132. The component passes only evidence-
+  class-5/6 schema/assessment/binding subchecks. No actual platform probe,
+  selected-host profile, long-duration/recovery campaign, provider contact, or
+  hard-gate pass exists. A protected negative-first Windows host observation is
+  next.

@@ -298,8 +298,9 @@ ADR-0008's metadata-audit HTTPS/TLS boundary, bounded framing, local adversarial
 TLS tests, explicit dependency/trust-root decision, and pinned local HTTP-parser
 sanitizer campaign are implemented. The strict activation reader, ADR-0065 local
 policy, ADR-0066 closed-chunk format 2, ADR-0067 control artifacts, ADR-0068
-intent-bound deletion component, and ADR-0069 durable incremental owner are also
-present. Format 2 uses a bounded pure-
+intent-bound deletion component, ADR-0069 durable incremental owner, and
+ADR-0070 reference-host schema/assessment/binding foundation are also present.
+Format 2 uses a bounded pure-
 Rust zlib backend and retains exact opaque payloads plus causal metadata. The RT0
 control boundary adds strict canonical result/revocation/deletion/tombstone
 lifecycles and output/retention-only writers. The deletion component separately
@@ -312,8 +313,11 @@ chunks and one read-back owner commit before acquisition commitment, binds exact
 storage identities/inventory, and classifies ambiguity without mutation. It has
 no application/provider constructor; application/provider selection remains
 disabled, and the applicable hosted jobs executed zero steps.
-The next security evidence is reference-host ACL/filesystem/runtime-identity and
-clock qualification, abrupt-exit/recovery controls, owned activation/format/
+The reference-host component makes exact redacted profile/observation facts and
+a fresh ready-only token mandatory before pre-contact authority, but it neither
+collects nor qualifies those facts. The next security evidence is a narrow
+Windows probe and protected negative-first ACL/filesystem/runtime-identity/clock
+record, followed by abrupt-exit/recovery controls, owned activation/format/
 control/parser fuzzing, application redaction/logging, and transport-threat
 tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
