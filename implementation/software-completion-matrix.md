@@ -2283,3 +2283,59 @@ provider contact, complete exposure, reference-host durability/recovery,
 latency, throughput, availability, scientific, warning, public-candidate, or
 operational claim follows. Reference-host qualification is next while provider
 construction remains unreachable.
+
+### Current-lineage supplement — ADR-0070 reference-host readiness foundation
+
+This supplement supersedes the reference-host-schema/preparation-absent and
+current-next wording in the cumulative SC-CR-09, SC-RS-03, and SC-RS-10
+narratives above; their row states do not change.
+
+ADR-0070 is implemented by exact public source commit
+`7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7`, merged through PR #132 at
+`daa79d20f8dd802082160f3db09d24b2fb1f168b`, exact tree
+`b5ad6b0402849c2df79741ba7055c6d294c41b59`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-29-rt0-reference-host-foundation.{md,json}`.
+
+Three strict canonical, 64-KiB-bounded schemas describe a path-free host
+profile, clock profile, and repeated point observation. The host profile binds
+OS/architecture/filesystem/mount/device/runtime/resource facts, checked
+capacity, safety capabilities, and exact identity/ACL facts for distinct raw,
+ledger, output, and retention roots. The clock profile binds exact sources,
+ordered offset/uncertainty/holdover/interval thresholds, and fail-closed monitor-
+loss/sleep rules. Observations bind both profile hashes and exact re-observed
+facts without publishing paths, machine/user names, ACL text, or free-form
+platform errors.
+
+A deterministic assessment requires at least two contiguous observations and
+retains typed reasons for probe failure, host/storage/ACL drift, unsafe
+filesystem/ACL, insufficient capacity, clock monitor/source/offset/uncertainty/
+holdover failure, sequence/time regression, interval gap, cross-domain
+discontinuity, and sleep/resume. Only an empty reason set creates the ready-only
+token. RT0 pre-contact authority now requires that token and exact profile,
+activation, runtime, control, four-root, threshold, time-order, and freshness
+binding while remaining provider-contact false.
+
+Twelve additional Rust cases cover the new readers, ready/no-go assessment,
+fault categories, and control-chain integration. The exact local aggregate
+passes 1,698 Rust tests, 251 selected Python tests, 22 libmseed differential
+cases, and 39,748 deterministic fuzz-smoke cases over 180 reviewed files. The
+shared `rt0_control` target now has 12 reviewed files and 2,076 cases. Hosted
+run `33281373395` created 16 jobs but every job executed zero steps, so no
+sanitizer, hosted, cross-platform, coverage, or independent execution evidence
+follows.
+
+The ADR-0070 schema/assessment/binding subcheck passes at evidence classes 5 and
+6. No actual platform probe, frozen host/clock profile, protected observation
+campaign, or reference-host qualification exists. SC-CR-09, SC-RS-03, and
+SC-RS-10 remain `partial`; counts remain 21 implemented, 25 partial, and 50 not
+implemented. G05 remains `no_go` without an actual clock monitor and long-run
+evidence. G06/G07/G09 remain `no_go` without exact reference-host filesystem/
+ACL/capacity/durability, destructive, abrupt-exit, and recovery evidence. G04
+remains `no_go` without owned sanitizer and independent security review.
+G08/G10 remain `no_go` without application/provider composition and one
+immutable all-pass activation. G11, every other G01-G11 gate, and aggregate
+activation remain `no_go`. No provider contact, INFO or waveform command,
+complete exposure, host qualification, durability/recovery, latency, throughput,
+availability, scientific, warning, public-candidate, or operational claim
+follows. A narrow protected negative-first Windows host probe is next while
+provider construction remains unreachable.

@@ -412,8 +412,15 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   at exact tree `fe43ba43528cea5971da80be6a9b7c684f682986`; the full local
   class-5/6 gate passes, hosted run `33219029894` executes zero steps, and no
   application/provider composition or live evidence exists
-→ qualify reference-host capacity, filesystem semantics, ACL/runtime identity,
-  and clock before abrupt-exit/recovery and long-duration drills
+→ ADR-0070's path-free host/clock profile and observation readers,
+  deterministic no-go assessment, ready-only token, and mandatory pre-contact
+  binding merge through public PR #132 at exact tree
+  `b5ad6b0402849c2df79741ba7055c6d294c41b59`; the full local class-5/6 gate
+  passes, hosted run `33281373395` executes zero steps, and no actual host is
+  qualified
+→ implement the narrow Windows reference-host probe and retain one protected
+  negative-first capacity/filesystem/ACL/runtime/clock profile and observation
+  record before abrupt-exit/recovery and long-duration drills
 → complete owned sanitizer, application/logging, named independent review, and
   one separately registered no-retention preflight before any all-pass
   activation can authorize exactly one RT0 waveform acquisition

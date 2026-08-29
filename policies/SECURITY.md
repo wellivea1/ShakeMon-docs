@@ -113,6 +113,17 @@ repairs or deletes it. The shared `capture_v2` target has 10 reviewed files and
 supplies no sanitizer evidence. The nested filesystem source may contain a
 local path, so any future application must log only the bounded top-level
 category/operation. No application or provider constructs this owner.
+ADR-0070 adds three 64-KiB-bounded path-free reference-host/clock/observation
+readers to the existing `rt0_control` untrusted boundary. Canonical artifacts
+deny unknown fields and retain hashes while excluding paths, machine/user names,
+ACL and mount text, provider bytes, credentials, and free-form probe errors.
+The deterministic assessment preserves typed host/storage/ACL/capacity/clock/
+sequence/sleep no-go reasons; only a reason-free sequence of at least two
+observations creates a token, and pre-contact authority now requires that token
+plus exact activation/runtime/control/root/freshness binding. The target has 12
+reviewed files and 2,076 deterministic cases, but hosted run `33281373395`
+executed zero steps and supplies no sanitizer evidence. No platform probe or
+actual host profile exists, and no application or provider consumes the token.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a

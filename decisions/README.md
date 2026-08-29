@@ -75,3 +75,4 @@ Accepted decisions:
 - [`0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md`](0067-require-activation-bound-rt0-control-artifacts-before-live-ownership.md)
 - [`0068-require-an-intent-bound-single-object-deletion-capability.md`](0068-require-an-intent-bound-single-object-deletion-capability.md)
 - [`0069-require-durable-provisional-mapping-before-format-2-acquisition-commit.md`](0069-require-durable-provisional-mapping-before-format-2-acquisition-commit.md)
+- [`0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md`](0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md)

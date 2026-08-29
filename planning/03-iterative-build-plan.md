@@ -348,11 +348,33 @@ qualification, owned sanitizer campaign, named independent review, or live
 execution. Every G01-G11 gate remains `no_go`; no provider was contacted and no
 INFO or waveform command was sent.
 
-The next dependency-ordered unit is reference-host capacity, filesystem
-semantics, ACL/runtime identity, and clock preparation. Registered abrupt-exit/
-recovery and long-duration drills follow before owned sanitizer, application/
-logging, independent review, the separate no-retention preflight, and any
-immutable all-pass activation.
+ADR-0070 and the reference-host readiness foundation are now implemented by
+exact public source commit `7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7`,
+merged through PR #132 at
+`daa79d20f8dd802082160f3db09d24b2fb1f168b`, exact tree
+`b5ad6b0402849c2df79741ba7055c6d294c41b59`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-reference-host-foundation.{md,json}`. Three
+strict path-free schemas bind host/clock profiles and point observations; a
+deterministic assessment retains typed no-go reasons; a ready-only token needs
+at least two contiguous observations; and pre-contact authority now requires
+that token plus exact activation/runtime/control/root binding and freshness.
+
+The exact local aggregate passes 1,698 Rust tests, 251 selected Python tests, 22
+differential cases, and 39,748 deterministic fuzz-smoke cases over 180 reviewed
+files. Hosted run `33281373395` created 16 jobs and executed zero steps. Only
+the schema/assessment/binding subcheck passes at evidence classes 5 and 6.
+There is no platform probe, actual host or clock profile, protected observation
+campaign, recovery/long-run evidence, application/provider composition, owned
+sanitizer campaign, named independent review, or live execution. Every G01-G11
+gate remains `no_go`; no provider was contacted and no INFO or waveform command
+was sent.
+
+The next dependency-ordered unit is a narrow Windows reference-host probe and
+protected negative-first capacity/filesystem/ACL/runtime/clock record. A ready
+disposition may be recorded only from the exact observed facts; a no-go result
+is retained otherwise. Registered abrupt-exit/recovery and long-duration drills
+follow before owned sanitizer, application/logging, independent review, the
+separate no-retention preflight, and any immutable all-pass activation.
 
 ## 8. Iteration 1 — replay and ledger
 

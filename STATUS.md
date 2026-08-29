@@ -1,4 +1,4 @@
-# Project status — 2026-08-28
+# Project status — 2026-08-29
 
 This file is the current execution cursor. Git history, ADRs, experiment records,
 and reports preserve milestone history.
@@ -15,37 +15,47 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        9811118cf322246913e9f67bd84a6fb23881c4d9
-Reviewed PR head:   5fa107fb43324d1c8aecee9d813e0e409198493d
-Exact public tree:  fe43ba43528cea5971da80be6a9b7c684f682986
+Public main:        daa79d20f8dd802082160f3db09d24b2fb1f168b
+Reviewed PR head:   7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7
+Exact public tree:  b5ad6b0402849c2df79741ba7055c6d294c41b59
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: durable incremental format-2 owner merged; reference-host capacity/filesystem/ACL/clock preparation next, payload still gated
+Current bounded milestone: reference-host schema/assessment/binding foundation merged; protected negative-first Windows probe next, payload still gated
 ```
+
+On 2026-08-29 the user confirmed standing authority to push and merge reviewed
+changes to both current private GitHub repositories without a separate
+publication-approval stop. This does not authorize making either repository
+public, publishing a release/archive, widening the export boundary, or placing
+internal/provider artifacts in the source repository; `policies/PUBLISHING.md`
+remains authoritative for those actions.
 
 The exact merged tree completed the authoritative local aggregate gate on one
 Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,686 Rust tests, zero failed or skipped
+1,698 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-38,975 deterministic offline fuzz-smoke cases over 177 reviewed corpus files
+39,748 deterministic offline fuzz-smoke cases over 180 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-format-2-owner aggregate was one full `cargo xtask ci`
+The authoritative RT0-reference-host-foundation aggregate was one full
+`cargo xtask ci`
 command on exact committed source with ordinary access to the existing advisory
 and Python caches and exit 0. It locally validates the activation-bound control
-chain, durable provisional-to-final format-2 mapping, exact inventory binding,
-ordered acquisition-commit release, read-only recovery classification, and the
-deterministic corpus. It does not create an application/provider composition,
-activation instance, reference-host qualification, or operational evidence.
+chain's new mandatory path-free host/clock profile and observation readers,
+deterministic ready/no-go assessment, exact four-root and activation/runtime
+binding, observation freshness, and the deterministic corpus. It does not
+implement a platform probe, qualify an actual reference host, create an
+application/provider composition or activation instance, or supply operational
+evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -90,6 +100,15 @@ same account-payment/spending-limit refusal. Public PR #131 is merged at
 `9811118cf322246913e9f67bd84a6fb23881c4d9`, exact tree
 `fe43ba43528cea5971da80be6a9b7c684f682986`. No hosted, sanitizer,
 cross-platform, coverage, or independent execution evidence follows.
+
+RT0-reference-host run `33281373395` targeted exact source commit
+`7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7` and created 16 jobs. Every job
+completed in two to three seconds with an empty `steps` array under the same
+account-payment/spending-limit refusal. Public PR #132 is merged at
+`daa79d20f8dd802082160f3db09d24b2fb1f168b`, exact tree
+`b5ad6b0402849c2df79741ba7055c6d294c41b59`. No hosted, sanitizer,
+cross-platform, coverage, actual-host, or independent execution evidence
+follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
 executed steps under the same billing/spending-limit annotation. Public PR #122
@@ -1331,11 +1350,55 @@ or data command was sent; and no provider, complete-exposure, reference-host
 durability/recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0070 reference-host readiness foundation
+
+ADR-0070 is implemented by exact public source commit
+`7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7`, merged through PR #132 at
+`daa79d20f8dd802082160f3db09d24b2fb1f168b`, exact tree
+`b5ad6b0402849c2df79741ba7055c6d294c41b59`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-reference-host-foundation.{md,json}`. Its human
+and machine SHA-256 values are respectively
+`7e4af617b80a31d90c5f7b21db77066ccdc653f2ea1f3d98ca4f544c8440047c`
+and `a391709fdb6b9ccaec6ef87cc9a2234bfca8d082b0dfab2d615234c4cd16248f`.
+ADR-0070 and the implementation contract have SHA-256 values
+`d7afc6c19843d07ae70e3d513a846987ff411a9d2570cba3c7d0d7e035f6287c`
+and `c367d6e8c7bf83eaa7080349c5f2a37bd7542b1065afbd8206ca5583db761485`.
+
+Three strict path-free 64-KiB schemas bind exact host, four-root ACL/capacity,
+clock-threshold, and repeated observation facts while excluding paths,
+machine/user names, ACL/mount text, provider bytes, credentials, and free-form
+probe errors. A deterministic assessment retains typed host/storage/ACL/
+filesystem/capacity/clock/sequence/time/sleep no-go reasons. Only a reason-free
+sequence of at least two observations creates the ready token. RT0 pre-contact
+authority now requires that token and exact activation/runtime/control/four-root
+binding, profile time order, latest-observation freshness, and fail-closed clock
+rules.
+
+The exact local aggregate passes 1,698 Rust tests, 251 selected Python tests, 22
+libmseed differential cases, and 39,748 deterministic fuzz-smoke cases over 180
+reviewed files. The shared `rt0_control` target now contributes 2,076 cases over
+12 reviewed files. Hosted run `33281373395` created 16 jobs but every job
+executed zero steps.
+
+The ADR-0070 schema/assessment/binding subcheck passes at evidence classes 5
+and 6. It does not implement a platform probe or qualify an actual host. SC-CR-
+09, SC-RS-03, and SC-RS-10 remain `partial`; counts stay 21/25/50. Every
+G01-G11 gate and aggregate activation remain `no_go` without an exact protected
+host/clock profile and observation campaign, filesystem/ACL/capacity/durability
+and recovery/long-run evidence, owned sanitizer and independent review, named
+authority, application/provider composition, and one immutable all-pass
+activation. No SeedLink endpoint was contacted; no INFO or data command was
+sent; and no provider, complete-exposure, actual-host qualification,
+durability/recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: prepare and qualify the exact reference host's
-capacity, filesystem semantics, ACL/runtime identity, and clock observations
-without constructing a provider path. Then continue registered abrupt-exit/
+Immediate bounded action: implement the narrow Windows reference-host probe and
+retain one protected negative-first capacity/filesystem/ACL/runtime/clock
+profile and observation record without constructing a provider path. A ready
+disposition is permitted only if exact observed facts pass; otherwise retain
+the no-go result. Then continue registered abrupt-exit/
 recovery, long-run, owned sanitizer, application/logging, and independent-review
 units in dependency order.
 The authorized no-retention preflight remains separate; no waveform payload
@@ -1381,9 +1444,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, reader, local policy, closed format 2, control artifacts, and deletion component present; all payload gates still no-go
-CI/replay/corpus: 1,671 Rust/local and 251 Python gates healthy; run 33210446852 had zero executed steps
-Security/remediation: no SeedLink contact/payload; live ownership, host evidence, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, and reference-host binding components present; all payload gates still no-go
+CI/replay/corpus: 1,698 Rust/local and 251 Python gates healthy; run 33281373395 had zero executed steps
+Security/remediation: no SeedLink contact/payload; actual host evidence, recovery/long-run drills, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing
