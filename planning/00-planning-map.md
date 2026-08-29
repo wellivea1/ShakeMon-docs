@@ -399,9 +399,24 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   later-generation visibility, stale StationXML work becomes explicitly
   unavailable, the full local class-5/6 gate passes, and hosted run
   `33165826659` executes zero steps
-→ implement Package D as one fixed application shutdown/finalization owner plus
-  inspect-only restart classification and recovery-required results;
-  no external provider contact or live/complete-exposure claim is authorized
+→ Package D's fixed application shutdown/finalization owner and inspect-only
+  recovery classification merge through public PR #125; Package E's exact
+  prerequisite audit merges through PR #126 with every G01-G11 gate `no_go`
+→ explicit 2026-08-28 authority permits EPOS-France contact and a conditional
+  RT0 start, but does not pass a gate or authorize waveform payload before one
+  immutable all-pass activation
+→ the strict activation reader, ADR-0065 local policy, ADR-0066 closed format 2,
+  ADR-0067 control artifacts, and ADR-0068 deletion executor merge through
+  public PRs #127-#130 without provider contact or hard-gate pass
+→ ADR-0069's durable incremental format-2 owner merges through public PR #131
+  at exact tree `fe43ba43528cea5971da80be6a9b7c684f682986`; the full local
+  class-5/6 gate passes, hosted run `33219029894` executes zero steps, and no
+  application/provider composition or live evidence exists
+→ qualify reference-host capacity, filesystem semantics, ACL/runtime identity,
+  and clock before abrupt-exit/recovery and long-duration drills
+→ complete owned sanitizer, application/logging, named independent review, and
+  one separately registered no-retention preflight before any all-pass
+  activation can authorize exactly one RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

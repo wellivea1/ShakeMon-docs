@@ -2238,3 +2238,48 @@ No provider contact, complete exposure, reference-host deletion/recovery,
 latency, throughput, availability, scientific, warning, public-candidate, or
 operational claim follows. Incremental registered-live format-2 ownership is
 next while provider construction remains unreachable.
+
+### Current-lineage supplement — ADR-0069 durable incremental format-2 owner
+
+This supplement supersedes the incremental-owner-absent/current-next wording in
+the cumulative SC-CR-09, SC-RS-03, and SC-RS-10 narratives above; their row
+states do not change.
+
+ADR-0069 is implemented by exact public source commit
+`5fa107fb43324d1c8aecee9d813e0e409198493d`, merged through PR #131 at
+`9811118cf322246913e9f67bd84a6fb23881c4d9`, exact tree
+`fe43ba43528cea5971da80be6a9b7c684f682986`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-28-rt0-format2-live-owner.{md,json}`.
+
+The component uses the exact released format-2 frame codec in one target-bound
+append-only provisional object. It returns a provisional receipt only after
+append, flush/sync, stable identity checks, and exact-range read-back. Before
+returning ordered acquisition commits it verifies and finalizes released
+chunk/manifest bytes, removes and observes absence of only the exact staging
+object, and creates and reads back one chained no-clobber owner commit. Exact
+raw/staging/inventory identity binding, raw/ledger separation, bounded
+name/kind/length inventory comparison, and same-size substitution detection are
+enforced. Final-raw or owner-commit failure preserves diagnosable state,
+poisons the owner, and requires read-only recovery classification; inspection
+never mutates, repairs, resumes, truncates, promotes, deletes, or finalizes.
+
+Fifteen additional Rust cases cover the owner, core RT0 binding seam, and shared
+fuzz-harness success paths. The exact local aggregate passes 1,686 Rust tests,
+251 selected Python tests, 22 libmseed differential cases, and 38,975
+deterministic fuzz-smoke cases over 177 reviewed files. The shared `capture_v2`
+target now has 10 reviewed files and 1,878 cases. Hosted run `33219029894`
+created 16 jobs but every job executed zero steps, so no sanitizer, hosted,
+cross-platform, coverage, or independent execution evidence follows.
+
+The ADR-0069 incremental-owner subcheck passes at evidence classes 5 and 6.
+SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`; counts remain 21
+implemented, 25 partial, and 50 not implemented. G04 remains `no_go` without
+owned sanitizer and independent security review. G06/G07/G09 remain `no_go`
+without exact reference-host capacity/filesystem/ACL/clock, destructive,
+abrupt-exit, recovery, and long-duration evidence. G08/G10 remain `no_go`
+without application/provider composition and one immutable all-pass activation.
+G11, every other G01-G11 gate, and aggregate activation remain `no_go`. No
+provider contact, complete exposure, reference-host durability/recovery,
+latency, throughput, availability, scientific, warning, public-candidate, or
+operational claim follows. Reference-host qualification is next while provider
+construction remains unreachable.

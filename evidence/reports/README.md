@@ -740,4 +740,11 @@ Current RT0 format and control-artifact evidence:
   deletion-only exact-object capability and ordered intent/tombstone owner merged
   through public PR #130. It passes only the local component subcheck and has no
   application, automatic expiry, reference-host qualification, provider path,
-  or hard-gate pass. Incremental registered-live format-2 ownership is next.
+  or hard-gate pass; and
+- [`2026-08-28-rt0-format2-live-owner.md`](2026-08-28-rt0-format2-live-owner.md)
+  and its [machine report](2026-08-28-rt0-format2-live-owner.json), ADR-0069's
+  durable incremental format-2 owner merged through public PR #131. It proves
+  exact provisional-to-final mapping and commit ordering only at evidence
+  classes 5/6. It has no application/provider composition, reference-host
+  qualification, owned sanitizer result, independent review, or hard-gate pass.
+  Reference-host capacity/filesystem/ACL/clock preparation is next.

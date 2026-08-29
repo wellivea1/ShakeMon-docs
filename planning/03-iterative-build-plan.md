@@ -327,6 +327,33 @@ component subcheck passes at evidence classes 5 and 6. Every G01-G11 gate remain
 incremental registered-live format-2 ownership with provider construction still
 unreachable.
 
+ADR-0069 and the durable incremental format-2 owner are now implemented by
+exact public source commit `5fa107fb43324d1c8aecee9d813e0e409198493d`,
+merged through PR #131 at
+`9811118cf322246913e9f67bd84a6fb23881c4d9`, exact tree
+`fe43ba43528cea5971da80be6a9b7c684f682986`. Canonical evidence is
+`evidence/reports/2026-08-28-rt0-format2-live-owner.{md,json}`. Exact
+provisional frame bytes are flushed, synced, and read back; released
+chunk/manifest bytes and exact staging removal are verified; and one chained
+owner commit is read back before ordered acquisition commits are returned.
+Failure preserves either provisional or unreferenced final raw state, poisons
+the owner, and requires non-mutating recovery inspection.
+
+The exact local aggregate passes 1,686 Rust tests, 251 selected Python tests, 22
+differential cases, and 38,975 deterministic fuzz-smoke cases over 177 reviewed
+files. Hosted run `33219029894` created 16 jobs and executed zero steps. Only
+the incremental-owner subcheck passes at evidence classes 5 and 6. There is no
+application/provider composition, provider-specific activation, reference-host
+qualification, owned sanitizer campaign, named independent review, or live
+execution. Every G01-G11 gate remains `no_go`; no provider was contacted and no
+INFO or waveform command was sent.
+
+The next dependency-ordered unit is reference-host capacity, filesystem
+semantics, ACL/runtime identity, and clock preparation. Registered abrupt-exit/
+recovery and long-duration drills follow before owned sanitizer, application/
+logging, independent review, the separate no-retention preflight, and any
+immutable all-pass activation.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:
