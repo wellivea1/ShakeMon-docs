@@ -1,0 +1,226 @@
+{
+  "schema_version": "eew.configuration-windows-sanitizer-report/1",
+  "date": "2026-08-30",
+  "scope": "strict_application_configuration_parser_owned_windows_address_sanitizer_campaign",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "0f1c906934ab275467dac809075cf0a631ee0cf2",
+    "reviewed_source_commit": "6740cae81049a015025b18838086a671d0aa383d",
+    "pull_request": 139,
+    "merge_commit": "f6825643450dbcd7eb41d0e4a2e672f9ecbd2b04",
+    "exact_tree": "17995376cff77d16da5e584762793246f6b9ea44",
+    "changed_files": 3,
+    "additions": 23,
+    "deletions": 9
+  },
+  "internal_evidence_base": {
+    "repository": "wellivea1/seismic-code-internal",
+    "base_commit": "811c08a8057a0b2c96e0d21371bfa26bd989e795",
+    "base_tree": "20688020e82a4190079875185a518f842f2ff47d"
+  },
+  "artifact_sha256": {
+    "ci_workflow": "160e1a18f4ae405391ed9cb710ef402c243110fc969e65944fa30df959b061c2",
+    "readme": "0b6a4dbf86b27644ea2b5937ac15d36fdf60394ef5eb0e1715b084a7716387e8",
+    "windows_runner": "ccdd093f89840e6899359a6741a213f260a6d8e876306559d3ad56c0ce40ae61",
+    "cargo_fuzz_target": "73948ec354ab355362847b15bbb17d69dbd48d4c22dab51fa1e14dbdfb1fc6fb",
+    "deterministic_harness": "7872bd0f285404e72544d2e3bcc045144405a7e564454956605007d89e3d7c9a",
+    "production_configuration_parser": "c1b6eaca54682b817023ffc214ef71b0e2bcaa62ecdc0b89ecc048b7d0c36b49",
+    "configuration_corpus_set": "1a840544cd332b165a3d0f611393f5d9d0cc54f9c886704a7d3ca7bd77af52bf",
+    "configuration_executable": "1a5bdaf1d098e4ede33dd671ecdc2e8efc40e0bc691aca9344b2d130ae2068a2",
+    "asan_runtime": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f"
+  },
+  "artifact_bytes": {
+    "ci_workflow": 8742,
+    "readme": 73016,
+    "windows_runner": 7521,
+    "cargo_fuzz_target": 489,
+    "deterministic_harness": 462,
+    "production_configuration_parser": 83254,
+    "configuration_corpus_set": 3432,
+    "configuration_executable": 3412480
+  },
+  "implementation": {
+    "production_decoder": "eew_core::ValidatedConfig::from_toml_bytes",
+    "strict_configuration_ceiling_bytes": 65536,
+    "sanitizer_max_len_bytes": 65537,
+    "max_len_rationale": "exact_64_kib_configuration_ceiling_plus_one_pre_deserialization_refusal_byte",
+    "hosted_matrix_target_registered": true,
+    "clean_tree_windows_runner_target_registered": true,
+    "readme_command_and_bound_registered": true,
+    "existing_cargo_fuzz_target_reused": true,
+    "existing_reviewed_corpus_unchanged": true,
+    "parser_semantics_changed": false,
+    "provider_or_application_network_path": false
+  },
+  "toolchain": {
+    "host_target": "x86_64-pc-windows-msvc",
+    "rustc": "rustc 1.99.0-nightly (12c36e253 2026-08-10)",
+    "rustup_toolchain": "nightly-2026-08-11",
+    "cargo_fuzz": "cargo-fuzz 0.13.2",
+    "asan_runtime_file": "clang_rt.asan_dynamic-x86_64.dll",
+    "asan_runtime_sha256": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f",
+    "stable_rustc_and_cargo": "1.97.0"
+  },
+  "campaign_policy": {
+    "command": "pwsh -NoProfile -File .\\tools\\run-windows-rt0-sanitizers.ps1 -Target configuration",
+    "runs": 100000,
+    "max_len": 65537,
+    "timeout_seconds": 5,
+    "rss_limit_mib": 1024,
+    "libfuzzer_seed_explicitly_fixed": false,
+    "reviewed_corpus_copied_under_ignored_target": true,
+    "requires_exact_clean_committed_tree": true
+  },
+  "campaign": {
+    "target": "configuration",
+    "corpus_files": 7,
+    "corpus_bytes": 3432,
+    "corpus_sha256": "1a840544cd332b165a3d0f611393f5d9d0cc54f9c886704a7d3ca7bd77af52bf",
+    "executed_units": 100000,
+    "new_units_added": 3209,
+    "average_executions_per_second": 5882,
+    "slowest_unit_seconds": 0,
+    "peak_rss_mib": 482,
+    "crashes": 0,
+    "timeouts": 0,
+    "sanitizer_findings": 0,
+    "failure_artifact_files": 0,
+    "wrapper_exit_code": 0,
+    "result": "pass"
+  },
+  "cleanup": {
+    "copied_campaign_corpus_removed": true,
+    "campaign_parent_removed_when_empty": true,
+    "tracked_corpus_unchanged": true,
+    "worktree_clean_after_campaign": true,
+    "empty_cargo_fuzz_artifact_directory_present": true,
+    "failure_artifact_files": 0
+  },
+  "focused_validation": {
+    "git_diff_check": "pass",
+    "powershell_parser": "pass",
+    "actionlint": "pass",
+    "offline_fuzz_package_configuration_check": "pass",
+    "exact_configuration_overbound_and_non_utf8_unit_test": "pass",
+    "deterministic_fuzz_smoke": "pass",
+    "pinned_nightly_configuration_fuzz_build": "pass"
+  },
+  "deterministic_fuzz_smoke": {
+    "schema_version": "eew.fuzz-smoke/15",
+    "total_corpus_files": 188,
+    "total_corpus_bytes": 74542,
+    "total_executed_cases": 41132,
+    "corpus_set_sha256": "1074dfb6e4c644bdf5a880fa9c1d56b03ad9f6153a043fb6160deb6f4cb24f6e",
+    "configuration_files": 7,
+    "configuration_bytes": 3432,
+    "configuration_cases": 1793,
+    "configuration_sha256": "1a840544cd332b165a3d0f611393f5d9d0cc54f9c886704a7d3ca7bd77af52bf",
+    "sanitizer_instrumented": false
+  },
+  "authoritative_local_ci": {
+    "command": "cargo xtask ci",
+    "exact_source_commit": "6740cae81049a015025b18838086a671d0aa383d",
+    "exact_source_tree": "17995376cff77d16da5e584762793246f6b9ea44",
+    "exit_code": 0,
+    "rust_nextest_passed": 1731,
+    "rust_nextest_failed": 0,
+    "rust_nextest_skipped": 0,
+    "selected_python_passed": 251,
+    "selected_python_failed": 0,
+    "external_xsd_deselected": 1,
+    "libmseed_differential_total": 22,
+    "libmseed_equivalent_accept": 12,
+    "libmseed_both_reject": 3,
+    "libmseed_project_stricter": 6,
+    "libmseed_reference_crash_project_reject": 1,
+    "deterministic_fuzz_cases": 41132,
+    "format_check": "pass",
+    "workspace_and_fuzz_check": "pass",
+    "workspace_all_feature_and_fuzz_clippy": "pass",
+    "doctest_and_rustdoc": "pass",
+    "root_and_fuzz_dependency_policy": "pass_with_configured_warnings",
+    "bundled_natural_earth": "pass",
+    "ruff_mypy_typos_actionlint_taplo_repository_lints": "pass"
+  },
+  "excluded_attempts": [
+    {
+      "attempt": "sandboxed_cargo_xtask_ci",
+      "disposition": "excluded_environment_failure",
+      "detail": "passed every reached code, test, differential, and rustdoc gate, then could not acquire the external Cargo advisory database lock because the sandbox exposed that path read-only; the same command was rerun on the same commit with ordinary local filesystem access and exited zero"
+    }
+  ],
+  "hosted_observation": {
+    "run_id": 33302666539,
+    "head_sha": "6740cae81049a015025b18838086a671d0aa383d",
+    "jobs_created": 18,
+    "jobs_with_runner_id_zero": 18,
+    "jobs_with_empty_steps": 18,
+    "configuration_job_id": 99233556155,
+    "configuration_job_steps": 0,
+    "configuration_job_annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "hosted_test_evidence": false,
+    "hosted_sanitizer_evidence": false,
+    "hosted_coverage_evidence": false,
+    "cross_platform_evidence": false,
+    "independent_execution_evidence": false
+  },
+  "contact_and_mutation_accounting": {
+    "target_provider_endpoint": false,
+    "target_dns_lookup": false,
+    "target_socket": false,
+    "provider_payload": false,
+    "credential": false,
+    "host_acl_sync_backup_clock_change": false,
+    "system_path_change": false,
+    "execution_policy_change": false,
+    "process_path_temporarily_prepended_with_asan_runtime": true,
+    "build_tool_network_not_instrumented": true
+  },
+  "gate_verdicts": {
+    "configuration_owned_windows_sanitizer_subcheck": "pass",
+    "sc_rs_10_untrusted_parser_fuzz_boundaries": "partial",
+    "g04_untrusted_input_security": "no_go",
+    "global_sec_001": "open",
+    "aggregate_activation": "no_go"
+  },
+  "remaining_security_gaps": [
+    "acquisition_exposure_owned_sanitizer_campaign",
+    "capture_run_ledger_owned_sanitizer_campaign",
+    "stationxml_owned_sanitizer_campaign",
+    "context_manifest_owned_sanitizer_campaign",
+    "context_source_inventory_owned_sanitizer_campaign",
+    "context_package_owned_sanitizer_campaign",
+    "observed_remote_and_longer_campaigns",
+    "named_parser_triage_owner",
+    "production_transport_authentication_disposition",
+    "independent_security_review",
+    "future_parser_coverage"
+  ],
+  "completion_status": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false
+  },
+  "claims": {
+    "configuration_parser_defect_absence": false,
+    "provider_contact": false,
+    "host_qualification": false,
+    "complete_exposure": false,
+    "durability_or_recovery": false,
+    "latency_or_throughput": false,
+    "availability": false,
+    "scientific_performance": false,
+    "warning_capability": false,
+    "public_candidate_qualification": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "register_and_run_the_owned_windows_address_sanitizer_campaign_for_the_acquisition_exposure_parser_target"
+}

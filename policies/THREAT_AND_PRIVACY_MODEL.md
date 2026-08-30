@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, and the strict 1-MiB Windows-verifier private-input decoder, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, RT0-control including the post-ADR-0074 reader, and Windows-verifier targets | Global SEC-001 remains open for configuration and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, the strict 1-MiB Windows-verifier private-input decoder, and the strict 64-KiB application-configuration parser, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, RT0-control including the post-ADR-0074 reader, Windows-verifier, and configuration targets | Global SEC-001 remains open for acquisition-exposure and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -349,14 +349,21 @@ target through the same strict Windows-verifier production decoder, binds its
 AddressSanitizer pass with zero crash, timeout, finding, or artifact. The
 refactored RT0-control target completed a second 100,000-unit exact-source
 regression with the same disposition. This is bounded local class-5 evidence,
-not proof of defect absence; configuration and the remaining registered
-targets, remote/longer campaigns, named triage, transport disposition, and
-independent review remain absent.
+not proof of defect absence; the remaining registered targets, remote/longer
+campaigns, named triage, transport disposition, and independent review remain
+absent.
+Exact public PR #139 registers the existing production configuration parser at
+its strict 64-KiB ceiling plus one refusal byte. Its unchanged seven-seed corpus
+completed 100,000 owned Windows AddressSanitizer units with zero crash, timeout,
+sanitizer finding, or failure artifact file. This closes only that bounded
+local class-5 gap. Acquisition-exposure and the other registered targets,
+remote/longer campaigns, named triage, transport disposition, and independent
+review remain absent.
 The next host security evidence requires separately
 authorized rollback-bound remediation followed by re-observation and abrupt-
 exit/recovery controls. Other unblocked security work begins with the exact-
-current-source `configuration` sanitizer target, then remaining parser fuzzing
-and transport-threat tests. Provider
+current-source `acquisition_exposure` sanitizer target, then remaining parser
+fuzzing and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

@@ -819,4 +819,13 @@ Current RT0 format and control-artifact evidence:
   timeout, sanitizer finding, or artifact. This closes only those bounded local
   campaign gaps. G04 and SEC-001 remain open for configuration and other
   targets, remote/longer evidence, triage, transport disposition, and
-  independent review.
+  independent review; and
+- [`2026-08-30-configuration-windows-sanitizer.md`](2026-08-30-configuration-windows-sanitizer.md)
+  and its [machine report](2026-08-30-configuration-windows-sanitizer.json),
+  the exact-current owned Windows AddressSanitizer campaign for the existing
+  strict 64-KiB application-configuration parser merged through public PR #139.
+  Its unchanged seven-seed corpus completed 100,000 units at the exact maximum-
+  plus-one bound with zero crash, timeout, sanitizer finding, or failure
+  artifact file. This closes only that bounded local campaign gap. G04 and
+  SEC-001 remain open for acquisition-exposure and other targets, remote/longer
+  evidence, triage, transport disposition, and independent review.
