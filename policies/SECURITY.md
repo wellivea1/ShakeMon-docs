@@ -183,6 +183,17 @@ policy, host change, verification result, or fresh probe exists. Cloud Files
 enumeration cannot prove absence of unregistered sync tools; owner backup
 inventory cannot prove absence of arbitrary copying; exact ACL and directory
 flush remain point observations; and global SEC-001 stays open.
+Exact public PR #138 subsequently moves the unchanged production private-input
+decoder behind a shared `xtask` library wrapper used by the CLI, deterministic
+smoke, and cargo-fuzz target. The registered `max_len=1048577` reaches both the
+strict 1-MiB ceiling and its one-byte overbound refusal. On the exact reviewed
+source, the three-seed verifier campaign completed 100,000 owned Windows
+AddressSanitizer units with zero crash, timeout, sanitizer finding, or artifact;
+the refactored 17-seed RT0-control regression completed another 100,000 units
+with the same zero-finding disposition. Hosted run `33300448873` created 17
+zero-step jobs and supplies no hosted evidence. This closes only those bounded
+local exact-source gaps; it does not prove defect absence or close global
+SEC-001.
 ADR-0074 adds one 1,024-byte-bounded canonical ordinary-log event reader to the
 shared `rt0_control` boundary. Its nine-field allowlist denies unknown fields
 and caller-supplied event text; closed schemas/enums, validated identity and
@@ -214,11 +225,11 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. The separate Windows-verifier, configuration,
-acquisition-exposure, capture-run-ledger, StationXML, and context targets still
-lack sanitizer campaigns. Observed remote campaigns, longer owned campaigns, a
-named triage owner, future parser boundaries, and any production provider
-transport-authentication decision remain open.
+close global SEC-001. Configuration, acquisition-exposure, capture-run-ledger,
+StationXML, and context targets still lack sanitizer campaigns. Observed remote
+campaigns, longer owned campaigns, a named triage owner, future parser
+boundaries, and any production provider transport-authentication decision
+remain open.
 
 ## Supported versions
 

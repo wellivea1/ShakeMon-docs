@@ -260,6 +260,37 @@ No protected policy bundle, actual registration, host change, verification
 sequence, fresh probe, provider endpoint, DNS lookup, socket, INFO command,
 waveform command, or new time-source query was used by this milestone.
 
+## Post-implementation sanitizer supplement — 2026-08-30
+
+Decision 20 remains the historical implementation-time claim: the original
+three-seed target was finite deterministic smoke, not sanitizer evidence. Exact
+public source commit `3de22ab63805bccbda4d5f42e897968a216039f4`, merged
+through PR #138 at `0f1c906934ab275467dac809075cf0a631ee0cf2`, exact tree
+`b1eb3244405fe785e2c3e09e1acd02a3cf0c67ed`, subsequently exposes the same
+production Windows-verifier private-input decoder through a narrow shared
+`xtask` library wrapper used by the CLI, deterministic smoke, and cargo-fuzz.
+No decision, parser semantics, provider/contact authority, or host-mutation
+authority changed.
+
+The cargo-fuzz target binds `max_len=1048577`, the strict 1-MiB ceiling plus one
+overbound refusal byte. On the exact reviewed source, its three seeds completed
+100,000 owned x64 Windows AddressSanitizer units with zero crash, timeout,
+sanitizer finding, or artifact. The refactored 17-seed RT0-control target also
+completed a 100,000-unit exact-source regression with zero finding. Cleanup
+removed copied corpora and restored a clean worktree. One uninterrupted local
+aggregate passed 1,731 Rust tests, 251 selected Python tests, 22 differential
+cases, and 41,132 deterministic smoke cases; hosted run `33300448873` created
+17 zero-step jobs and supplies no hosted evidence.
+
+Canonical class-5/6 evidence is
+`../evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.{md,json}`.
+The exact verifier owned-sanitizer subcheck passes, but SC-RS-10 remains
+`partial`, G04 remains `no_go`, and SEC-001 remains open. Configuration and
+other registered targets, remote/longer campaigns, triage, transport
+disposition, and independent review remain absent. The next bounded standing-
+lane action is the `configuration` campaign; the separately authority-bound
+policy/remediation/verifier/re-probe sequence is unchanged.
+
 ## Provenance
 
 - `0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md`
@@ -267,6 +298,7 @@ waveform command, or new time-source query was used by this milestone.
 - `0072-require-verify-only-windows-host-remediation-evidence.md`
 - `../implementation/rt0-windows-host-verifier.md`
 - `../evidence/reports/2026-08-30-rt0-windows-host-verifier.{md,json}`
+- `../evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.{md,json}`
 - `../audits/raw-capture-feasibility-spike-plan-v1.md`
 - `../policies/SECURITY.md`
 - `../policies/THREAT_AND_PRIVACY_MODEL.md`

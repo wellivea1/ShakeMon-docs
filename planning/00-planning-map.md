@@ -447,12 +447,19 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   reader and all 17 reviewed seeds, completes 100,000 owned Windows
   AddressSanitizer units with no crash, timeout, finding, or artifact; the
   bounded local result does not close G04 or SEC-001
+→ public PR #138 merges at exact tree
+  `b1eb3244405fe785e2c3e09e1acd02a3cf0c67ed`; the CLI, deterministic smoke,
+  and cargo-fuzz targets now share the production Windows-verifier and RT0-
+  control library boundaries, the verifier binds its strict 1-MiB maximum plus
+  one refusal byte, and exact-current verifier plus RT0 regression campaigns
+  each complete 100,000 owned Windows AddressSanitizer units with no crash,
+  timeout, finding, or artifact
 → obtain accountable protected policy choices and separate authorization for a
   rollback-bound external host change; only its exact change record may precede
   verifier execution and a fresh exact-source re-probe, then abrupt-exit/
   recovery and long-duration qualification drills
-→ extend the clean-tree Windows runner to `rt0_windows_host_verifier`, run its
-  exact-current-source campaign, complete remaining registered parser coverage
+→ register and run the clean-tree Windows `configuration` campaign with its
+  exact maximum-plus-one refusal, complete remaining registered parser coverage
   and named independent review, and run one separately registered no-retention
   preflight before any all-pass activation can authorize exactly one RT0
   waveform acquisition
