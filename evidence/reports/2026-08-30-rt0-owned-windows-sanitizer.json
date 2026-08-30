@@ -1,0 +1,268 @@
+{
+  "schema_version": "eew.rt0-owned-windows-sanitizer-report/1",
+  "date": "2026-08-30",
+  "scope": "owned_local_windows_address_sanitizer_campaigns_for_raw_activation_format_2_and_rt0_control_parser_boundaries",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "5280f92e9617ea1dd03ecf27a686ff5c9afa648a",
+    "first_runner_commit": "0748df2adf91ef7493ea599519ecdf7933d7d590",
+    "tested_source_commit": "8aae8ec17079e20a4b8684d55ddbb980e196dd1a",
+    "pull_request": 136,
+    "merge_commit": "6e824b2294a525520236a92de26d6b3c0215cf86",
+    "exact_tree": "7c4967969d919bb3788df2440e335681c3638e7d",
+    "changed_files": 3,
+    "additions": 223,
+    "deletions": 2
+  },
+  "artifact_sha256": {
+    "ci_workflow": "deca9e57ad23c6529507c639b3947900cf4ee5ca3f5020be9964cf4c60bb86a7",
+    "readme": "3dd0970769745eff9734326af81c109f8094091cad85b7232b6862f98e1b529b",
+    "windows_runner": "1a421f79a0813902dd8e497f62eb4b8a996cec70e018daf45d7c78419737e896",
+    "fuzz_lockfile": "b104a3b018580106d93eb0711425ea17aff85386d91b94cdca03e6587b360e21",
+    "raw_activation_target": "36e7d22445ea2e9cdf012e1916ad7a85ee36880c73ec63d84c95779a12b6b0fb",
+    "raw_activation_harness": "847897b0b69b0787efbbf828fdb21bda45cd88bc2b5a1b70f7ce87617df15199",
+    "capture_v2_target": "2c137ef75e114194859a1a4e55f4394e8af5f8a8c02efcf48385623616fad2c6",
+    "capture_v2_harness": "18849888f106a1a734643e483294fe0eaa9bdf515562d4ffda1ac28e050f29a2",
+    "rt0_control_target": "63a19881a482a0f65a4b473f3ea41027d8b4e79400d08aeab5fa4d3dd419674b",
+    "rt0_control_harness": "3d420f7c1dbe022221636ae9fe9700fe6476cb047d381cf63bf14c863f052e3d",
+    "raw_activation_executable": "4e6e6ff9c814a795f2fe3dc9a8900a0c18814e3fbe038cf67dae632bc911a7c6",
+    "capture_v2_executable": "f692881719031e5008b8dbdf16444eef8eaa074a80691de761be3428d05b2021",
+    "rt0_control_executable": "aaedb8a58fc7063cd14d9d63445da9094212856a781cddb8884f68fbe17f44a6",
+    "asan_runtime": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f"
+  },
+  "artifact_bytes": {
+    "ci_workflow": 8606,
+    "readme": 71070,
+    "windows_runner": 7079,
+    "fuzz_lockfile": 34960,
+    "raw_activation_target": 256,
+    "raw_activation_harness": 3198,
+    "capture_v2_target": 220,
+    "capture_v2_harness": 21778,
+    "rt0_control_target": 223,
+    "rt0_control_harness": 50478,
+    "raw_activation_executable": 2895360,
+    "capture_v2_executable": 3870720,
+    "rt0_control_executable": 9164800
+  },
+  "toolchain": {
+    "host_target": "x86_64-pc-windows-msvc",
+    "rustc": "rustc 1.99.0-nightly (12c36e253 2026-08-10)",
+    "rustup_toolchain": "nightly-2026-08-11",
+    "cargo_fuzz": "cargo-fuzz 0.13.2",
+    "powershell": "7.6.4",
+    "msvc_toolset": "14.51.36231",
+    "asan_runtime_file": "clang_rt.asan_dynamic-x86_64.dll",
+    "asan_runtime_sha256": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f",
+    "system_path_changed": false,
+    "windows_execution_policy_changed": false
+  },
+  "campaign_policy": {
+    "runs_per_target": 100000,
+    "timeout_seconds": 5,
+    "rss_limit_mb": 1024,
+    "print_final_stats": true,
+    "libfuzzer_seed": "default_not_explicitly_fixed",
+    "clean_committed_tree_required": true,
+    "reviewed_corpora_copied_to_ignored_unique_directories": true,
+    "generated_corpora_removed_after_each_target": true,
+    "provider_contact": false,
+    "fuzz_target_network_access": false,
+    "tool_dependency_network_access": "not_measured",
+    "raw_provider_data": false
+  },
+  "campaigns": [
+    {
+      "target": "raw_capture_activation",
+      "reviewed_seed_files_copied": 6,
+      "libfuzzer_nonempty_seed_files": 5,
+      "reviewed_corpus_sha256": "34226bd224ae703df4b1016cf1fdedf5e8aeee15697d53896b8cfe95cd7af988",
+      "max_len": 262656,
+      "executed_units": 100000,
+      "average_executions_per_second": 5000,
+      "new_units_added": 2835,
+      "slowest_unit_seconds": 0,
+      "peak_rss_mb": 469,
+      "exit_code": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "sanitizer_findings": 0
+    },
+    {
+      "target": "capture_v2",
+      "reviewed_seed_files_copied": 10,
+      "libfuzzer_nonempty_seed_files": 10,
+      "reviewed_corpus_sha256": "4702394ace196c73d50b74b27683d8c51b2ad5d3515e68d810cc2bba0f463b7f",
+      "max_len": 524288,
+      "executed_units": 100000,
+      "average_executions_per_second": 9090,
+      "new_units_added": 677,
+      "slowest_unit_seconds": 0,
+      "peak_rss_mb": 349,
+      "exit_code": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "sanitizer_findings": 0
+    },
+    {
+      "target": "rt0_control",
+      "reviewed_seed_files_copied": 16,
+      "libfuzzer_nonempty_seed_files": 16,
+      "reviewed_corpus_sha256": "29123f0d7fc890a9f97fa553243d3db945e84a781e420855356ec7ccc9e63158",
+      "max_len": 262146,
+      "executed_units": 100000,
+      "average_executions_per_second": 25000,
+      "new_units_added": 1554,
+      "slowest_unit_seconds": 0,
+      "peak_rss_mb": 209,
+      "exit_code": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "sanitizer_findings": 0
+    }
+  ],
+  "campaign_aggregate": {
+    "executed_units": 300000,
+    "targets": 3,
+    "wrapper_exit_code": 0,
+    "maximum_observed_peak_rss_mb": 469,
+    "crashes": 0,
+    "timeouts": 0,
+    "sanitizer_findings": 0,
+    "temporary_campaign_parent_removed": true,
+    "tracked_corpora_modified": false,
+    "worktree_clean_after_run": true
+  },
+  "authoritative_local_ci": {
+    "command": "cargo xtask ci",
+    "source_commit": "8aae8ec17079e20a4b8684d55ddbb980e196dd1a",
+    "source_tree": "7c4967969d919bb3788df2440e335681c3638e7d",
+    "exit_code": 0,
+    "rust_nextest": {
+      "passed": 1719,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python": {
+      "selected_passed": 251,
+      "failed": 0,
+      "external_xsd_marker_deselected": 1
+    },
+    "libmseed_differential_cases": 22,
+    "deterministic_fuzz_smoke": {
+      "executed_cases": 40965,
+      "reviewed_files": 187,
+      "corpus_bytes": 74523,
+      "corpus_set_sha256": "e6b1435ec09c1c1f27303d73ed3965d74b8f23dc869106d3163f5d8063ac7d4e",
+      "sanitizer_instrumented": false
+    },
+    "format_check": "pass",
+    "workspace_and_fuzz_check": "pass",
+    "clippy": "pass",
+    "doctests": "pass",
+    "rustdoc": "pass",
+    "dependency_policy": "pass_with_configured_warnings",
+    "ruff": "pass",
+    "mypy_strict": "pass",
+    "typos": "pass",
+    "actionlint": "pass",
+    "taplo": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33294872611,
+    "source_commit": "8aae8ec17079e20a4b8684d55ddbb980e196dd1a",
+    "jobs_created": 16,
+    "executed_steps": 0,
+    "annotation_category": "account_payment_or_spending_limit",
+    "test_evidence": false,
+    "sanitizer_evidence": false,
+    "coverage_evidence": false,
+    "cross_platform_evidence": false
+  },
+  "excluded_attempts": [
+    {
+      "attempt": "windows_powershell_direct_launch",
+      "source_state": "dirty_precommit_tree",
+      "outcome": "blocked_by_existing_windows_powershell_execution_policy_before_script_execution",
+      "campaign_started": false,
+      "evidence_use": false
+    },
+    {
+      "attempt": "powershell_7_dirty_tree_negative_check",
+      "source_state": "dirty_precommit_tree",
+      "outcome": "expected_clean_tree_refusal",
+      "campaign_started": false,
+      "evidence_use": false
+    },
+    {
+      "attempt": "first_full_wrapper_run",
+      "source_commit": "0748df2adf91ef7493ea599519ecdf7933d7d590",
+      "outcome": "all_three_targets_exited_zero_but_wrapper_exited_one_during_empty_parent_cleanup",
+      "campaign_started": true,
+      "final_verdict_source": false,
+      "evidence_use": false
+    },
+    {
+      "attempt": "sandboxed_full_ci",
+      "source_commit": "8aae8ec17079e20a4b8684d55ddbb980e196dd1a",
+      "outcome": "terminated_at_cargo_deny_before_policy_checks_because_external_advisory_cache_lock_path_was_read_only",
+      "source_failure": false,
+      "final_verdict_source": false,
+      "evidence_use": false
+    }
+  ],
+  "gate_verdicts": {
+    "owned_windows_sanitizer_subcheck_for_three_exact_targets": "pass",
+    "g04_untrusted_input_security": "no_go",
+    "global_sec_001": "open",
+    "sc_rs_10_untrusted_parser_fuzz_boundaries": "partial",
+    "aggregate_activation": "no_go"
+  },
+  "remaining_security_gaps": [
+    "independent_security_review",
+    "named_parser_triage_owner",
+    "observed_remote_linux_campaign",
+    "longer_owned_campaigns",
+    "rt0_windows_host_verifier_sanitizer_campaign",
+    "configuration_sanitizer_campaign",
+    "acquisition_exposure_sanitizer_campaign",
+    "capture_run_ledger_sanitizer_campaign",
+    "stationxml_sanitizer_campaign",
+    "context_manifest_sanitizer_campaign",
+    "context_source_inventory_sanitizer_campaign",
+    "context_package_sanitizer_campaign",
+    "production_transport_authentication_disposition",
+    "future_parser_boundaries"
+  ],
+  "completion_status": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false,
+    "command_exit_code": 1,
+    "interpretation": "expected_continuation_required"
+  },
+  "claims": {
+    "provider_contact": false,
+    "host_mutation": false,
+    "actual_host_verification": false,
+    "host_qualification": false,
+    "complete_exposure": false,
+    "durability_or_recovery": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operational": false,
+    "absence_of_memory_safety_defects_proven": false
+  }
+}

@@ -448,6 +448,30 @@ missing host evidence. Actual safe re-probe must still precede registered abrupt
 exit/recovery and long-duration qualification drills, independent review, the
 separate no-retention preflight, and any immutable all-pass activation.
 
+The owned three-target Windows sanitizer unit is now complete through exact
+public source commit `8aae8ec17079e20a4b8684d55ddbb980e196dd1a`, merged
+through PR #136 at `6e824b2294a525520236a92de26d6b3c0215cf86`, exact
+tree `7c4967969d919bb3788df2440e335681c3638e7d`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-owned-windows-sanitizer.{md,json}`. The clean-
+tree PowerShell helper copied reviewed seeds to ignored unique directories and
+ran 100,000 AddressSanitizer units each for `raw_capture_activation`,
+`capture_v2`, and `rt0_control`; all three exited 0 with no crash, timeout, or
+sanitizer finding, and cleanup restored a clean tree. The exact local aggregate
+again passes 1,719 Rust, 251 selected Python, 22 differential, and 40,965
+deterministic smoke cases. Hosted run `33294872611` created 16 zero-step jobs
+under the account billing/spending-limit refusal and supplies no hosted
+evidence.
+
+This passes only the bounded owned-sanitizer subcheck for those three exact
+targets at evidence class 5. G04 remains `no_go`, SC-RS-10 remains `partial`,
+and SEC-001 remains open because the separate Windows-verifier and other
+registered parser targets, observed remote and longer campaigns, named triage,
+production transport disposition, and independent security review remain
+absent. The next unblocked RT0 software dependency is bounded application
+logging/emission with exact redaction and no provider construction. The host-
+specific policy/remediation/verifier/re-probe dependency remains separately
+authority-bound and unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

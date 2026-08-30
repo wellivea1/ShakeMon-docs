@@ -69,26 +69,33 @@ The audit framing/INFO parser, FDSN station channel-text parser, narrow HTTP/1.1
 response parser, and both existing format-1 capture readers now share their
 production byte boundaries with unit tests, a deterministic cross-platform
 smoke runner, and pinned cargo-fuzz AddressSanitizer targets. All five current
-parser sub-scopes have passing local sanitizer evidence.
+listed parser sub-scopes have passing local sanitizer evidence.
 The strict `eew.raw-capture.activation/1` reader is a sixth separately registered
 untrusted-input boundary with unit tests, six reviewed corpus seeds, 1,098
 deterministic smoke cases, and a pinned 100,000-run hosted AddressSanitizer job.
 Hosted run `33186024171` executed zero steps under account billing/spending-limit
-refusal, so this reader has no sanitizer evidence yet.
+refusal and supplied no evidence. Exact public PR #136 now supplies one owned
+local Windows AddressSanitizer campaign: 100,000 units at `max_len=262656`, no
+crash, timeout, or sanitizer finding, and 469 MiB observed peak RSS.
 The bounded compressed format-2 chunk/manifest/version-dispatch reader is a
 seventh boundary with exact pre-allocation limits, one-member/no-trailing zlib
 enforcement, canonical JSON and content-address checks, seven reviewed synthetic
 seeds, and 1,265 deterministic smoke cases. Hosted run `33193801415` scheduled
-its AddressSanitizer target but executed zero steps, so it likewise has no
-sanitizer evidence. Format 2 adds no application or provider selection and is not
-registered-live authority.
+its AddressSanitizer target but executed zero steps. Exact public PR #136 now
+supplies one owned local Windows AddressSanitizer campaign for the current
+10-seed target: 100,000 units at `max_len=524288`, no crash, timeout, or
+sanitizer finding, and 349 MiB observed peak RSS. Format 2 adds no application
+or provider selection and is not registered-live authority.
 The activation-bound RT0 control/result/revocation/deletion/tombstone byte
 readers, including embedded metrics validation, are an eighth boundary with a
 256-KiB pre-deserialization limit,
 canonical JSON, strict lifecycle/hash/root/name/metric relations, nine reviewed
 synthetic seeds, and 1,303 deterministic smoke cases. Hosted run `33203579153`
-scheduled its AddressSanitizer target but executed zero steps, so it has no
-sanitizer evidence. The writer owns only output and retention handles and
+scheduled its AddressSanitizer target but executed zero steps. Exact public PR
+#136 now supplies one owned local Windows AddressSanitizer campaign for the
+current 16-seed RT0 control/reference-host target: 100,000 units at
+`max_len=262146`, no crash, timeout, or sanitizer finding, and 209 MiB observed
+peak RSS. The writer owns only output and retention handles and
 the ADR-0067 boundary itself contains no deletion executor, raw/ledger
 mutation, application selection, or provider construction.
 ADR-0068 adds a separate exact-object destructive capability and local attempt
@@ -109,8 +116,9 @@ read back before acquisition commits return. Exact inventory name/kind/length
 comparison detects same-size substitution. Any incomplete, corrupt, foreign,
 or ambiguous state is inspect-only `recovery_required`; the reader never
 repairs or deletes it. The shared `capture_v2` target has 10 reviewed files and
-1,878 deterministic cases, but hosted run `33219029894` executed zero steps and
-supplies no sanitizer evidence. The nested filesystem source may contain a
+1,878 deterministic cases. Hosted run `33219029894` executed zero steps, but
+the exact current target has the PR #136 bounded owned Windows sanitizer result
+described above. The nested filesystem source may contain a
 local path, so any future application must log only the bounded top-level
 category/operation. No application or provider constructs this owner.
 ADR-0070 adds three 64-KiB-bounded path-free reference-host/clock/observation
@@ -121,8 +129,9 @@ The deterministic assessment preserves typed host/storage/ACL/capacity/clock/
 sequence/sleep no-go reasons; only a reason-free sequence of at least two
 observations creates a token, and pre-contact authority now requires that token
 plus exact activation/runtime/control/root/freshness binding. The target has 12
-reviewed files and 2,076 deterministic cases, but hosted run `33281373395`
-executed zero steps and supplies no sanitizer evidence. No platform probe or
+reviewed files and 2,076 deterministic cases. Hosted run `33281373395`
+executed zero steps, but the exact current 16-seed shared target has the PR #136
+bounded owned Windows sanitizer result described above. No platform probe or
 actual host profile exists, and no application or provider consumes the token.
 ADR-0071 adds a separate Windows-only platform collector and the ninth strict
 untrusted artifact boundary, `eew.rt0-reference-host-probe-result/1`. The
@@ -136,10 +145,12 @@ plus stderr hash. The redacted 512-KiB-bounded reader revalidates exact source,
 executable, script, nested profile/observation hashes, two-point sequence,
 assessment, disposition, and conservative claim boundary. The shared target now
 has 13 reviewed files and 2,347 deterministic cases; hosted run `33284769441`
-executed zero steps and supplies no sanitizer evidence. The retained actual-
-host result is no-go for typed probe/filesystem/ACL/clock-monitor reasons and
-prepared no authority. Its point facts do not prove administrator-resistant
-ACLs, crash durability, backup/sync exclusion, clock accuracy, or recovery.
+executed zero steps. Its readers remain in the exact current 16-seed shared
+target with the PR #136 bounded owned Windows sanitizer result. The retained
+actual-host result is no-go for typed probe/filesystem/ACL/clock-monitor
+reasons and prepared no authority. Its point facts do not prove administrator-
+resistant ACLs, crash durability, backup/sync exclusion, clock accuracy, or
+recovery.
 ADR-0072 adds three more bounded path-free untrusted artifacts for a verify-only
 Windows remediation registration, observation, and result. They bind the exact
 immutable no-go, unchanged clock thresholds, target verifier, protected
@@ -150,9 +161,11 @@ closed. Even all-pass evidence can authorize only a fresh probe. Mutation, new
 network/provider contact, prepared host authority, host qualification, and
 stronger claims are structurally rejected. The shared target now has 16 files
 and 3,160 deterministic cases; hosted run `33288168301` executed zero steps and
-supplies no sanitizer evidence. The platform verifier and protected policies do
-not yet exist. The corrected directory handle uses `GENERIC_WRITE` for the
-documented flush point check, but does not prove crash durability.
+supplied no hosted sanitizer evidence. The exact current shared target has the
+PR #136 bounded owned Windows sanitizer result. The platform verifier and
+protected policies do not yet exist. The corrected directory handle uses
+`GENERIC_WRITE` for the documented flush point check, but does not prove crash
+durability.
 ADR-0073 adds the strict 1-MiB canonical protected Windows-verifier input and a
 separate deterministic finite-smoke target. The input embeds separately
 hashable remediation/rollback plans, sync/backup/ACL/clock policies, one change
@@ -170,9 +183,18 @@ policy, host change, verification result, or fresh probe exists. Cloud Files
 enumeration cannot prove absence of unregistered sync tools; owner backup
 inventory cannot prove absence of arbitrary copying; exact ACL and directory
 flush remain point observations; and global SEC-001 stays open.
+Exact public commit `8aae8ec17079e20a4b8684d55ddbb980e196dd1a`, merged
+through PR #136 at `6e824b2294a525520236a92de26d6b3c0215cf86`, records
+the three owned Windows campaigns described above. Its final helper executed
+300,000 aggregate units and exited 0 after removing generated copied corpora.
+Hosted run `33294872611` created 16 jobs with zero steps and supplies no hosted
+evidence. This result is bounded generated-input evidence, not proof of defect
+absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. Observed remote campaigns, longer owned campaigns, a
+close global SEC-001. The separate Windows-verifier, configuration,
+acquisition-exposure, capture-run-ledger, StationXML, and context targets still
+lack sanitizer campaigns. Observed remote campaigns, longer owned campaigns, a
 named triage owner, future parser boundaries, and any production provider
 transport-authentication decision remain open.
 

@@ -184,6 +184,15 @@ and incomplete facts, but no accountable policy instance or ACL change exists.
 The ADR-0071 `unsafe_acl` result remains controlling and R12 remains observed
 and open.
 
+Exact public PR #136 adds one bounded owned Windows AddressSanitizer campaign
+for each of the current raw-activation, format-2, and RT0 control/reference-host
+parser targets. All 300,000 aggregate units completed without a crash, timeout,
+or sanitizer finding. This reduces malformed-input risk only for those exact
+source/toolchain/target boundaries; it does not prove defect absence. The
+separate Windows-verifier and other registered targets, remote/longer
+campaigns, named triage, transport trust, and independent review remain open,
+so R12 is not retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

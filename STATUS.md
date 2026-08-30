@@ -15,12 +15,16 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        5280f92e9617ea1dd03ecf27a686ff5c9afa648a
-Reviewed PR head:   5333523c514335ebf03ed172ae15759bb5f33e25
-Exact public tree:  a4ad2a2dfd64cd9e098582773eedb2c5d3819023
+Public main:        6e824b2294a525520236a92de26d6b3c0215cf86
+Reviewed PR head:   8aae8ec17079e20a4b8684d55ddbb980e196dd1a
+Exact public tree:  7c4967969d919bb3788df2440e335681c3638e7d
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: read-only Windows verifier merged; accountable protected policies and separately authorized rollback-bound remediation next, candidate complete-no-go and payload gated
+Current bounded milestone: owned Windows sanitizer campaigns merged; bounded RT0 application logging/emission next, candidate complete-no-go and payload gated
 ```
+
+Next bounded action: implement the exact bounded RT0 application logging and
+emission boundary with registered redaction, no private path/SID/ACL/payload
+content, and no provider construction or activation authority.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -47,20 +51,24 @@ and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-Windows-host-verifier aggregate was one full
+The authoritative RT0-owned-Windows-sanitizer aggregate was one full
 `cargo xtask ci` command on the exact committed public source tree with ordinary
 access to the existing advisory and Python caches and exit 0. It validates the
 prior reference-host probe and verify-only readers plus the exact-source/
 executable/script-bound read-only verifier, canonical protected input formats,
 native Cloud Files enumeration, bounded indexing/ACL/directory-point collector,
 pre-existing-clock consumption, private/redacted separation, typed no-go and
-synthetic ready-for-reprobe paths, and expanded corpus. It does not author an
-actual protected policy, mutate or qualify the observed host, produce a real
+synthetic ready-for-reprobe paths, expanded corpus, and the new clean-tree
+Windows sanitizer runner/workflow bound. A separate exact final helper command
+ran 100,000 AddressSanitizer units each for `raw_capture_activation`,
+`capture_v2`, and `rt0_control`, with no crash, timeout, or sanitizer finding.
+It does not author an actual protected policy, mutate or qualify the observed
+host, produce a real
 verification result, perform a fresh probe, recovery, or long-duration
 campaign, create an application/provider composition or activation instance,
 or supply operational evidence.
 
-Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
+Hosted Linux, macOS, additional-Windows, hosted-sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
 32975556574, 32980937732, 33131843678, and 33135244624 each created 13 jobs but
 all were refused before executing any step. ADR-0045
@@ -142,6 +150,17 @@ payments had failed or the spending limit needed to be increased. Public PR
 `a4ad2a2dfd64cd9e098582773eedb2c5d3819023`. No hosted, sanitizer,
 cross-platform, coverage, second-host, or independent execution evidence
 follows.
+
+RT0-owned-Windows-sanitizer run `33294872611` targeted exact source commit
+`8aae8ec17079e20a4b8684d55ddbb980e196dd1a` and created 16 jobs. Every job
+had an empty `steps` array and the inspected annotation states that it was not
+started because recent account payments had failed or the spending limit needed
+to be increased. Public PR #136 is merged at
+`6e824b2294a525520236a92de26d6b3c0215cf86`, exact tree
+`7c4967969d919bb3788df2440e335681c3638e7d`. The hosted run supplies no
+test, sanitizer, coverage, cross-platform, or independent execution evidence.
+The separate exact local Windows campaign supplies bounded class-5 sanitizer
+evidence only for `raw_capture_activation`, `capture_v2`, and `rt0_control`.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
 executed steps under the same billing/spending-limit annotation. Public PR #122
@@ -1583,6 +1602,48 @@ counts remain 21/25/50. No INFO or waveform command, complete exposure,
 durability/recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim changed.
 
+### Current-lineage supplement — owned RT0 Windows sanitizer campaigns
+
+Exact public source commit
+`8aae8ec17079e20a4b8684d55ddbb980e196dd1a`, merged through PR #136 at
+`6e824b2294a525520236a92de26d6b3c0215cf86`, exact tree
+`7c4967969d919bb3788df2440e335681c3638e7d`, adds the clean-tree Windows
+sanitizer helper and restores the missing `raw_capture_activation` hosted
+`max_len`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-owned-windows-sanitizer.{md,json}`. The human
+and machine report SHA-256 values are respectively
+`93070040799b4bc5f264162a262f02824b9c13f14750de24e6191d8123b53e80`
+and `c7bfa18a12b3409cab07423a65657ee93904022e5782cafc8bbeaa7c20af3a6a`.
+
+On the exact clean source, PowerShell 7.6.4, pinned nightly
+`nightly-2026-08-11`, cargo-fuzz 0.13.2, MSVC toolset 14.51.36231, and ASan
+runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`
+ran 100,000 units per target. `raw_capture_activation` used
+`max_len=262656` and observed 469 MiB peak RSS; `capture_v2` used
+`max_len=524288` and observed 349 MiB; `rt0_control` used
+`max_len=262146` and observed 209 MiB. All 300,000 units completed with zero
+crash, timeout, or sanitizer finding. The helper removed its copied generated
+corpora, tracked corpora remained unchanged, and the worktree was clean.
+
+One authoritative uninterrupted `cargo xtask ci` command on the same exact
+source exited 0: 1,719 Rust tests, 251 selected Python tests, 22 libmseed
+differential cases, and 40,965 deterministic non-sanitized smoke cases over 187
+reviewed files passed with the formatting, static-analysis, documentation,
+dependency-policy, and repository gates. Hosted run `33294872611` created 16
+zero-step jobs under the account-payment/spending-limit refusal and supplies no
+hosted evidence.
+
+The exact three-target owned Windows sanitizer subcheck passes at evidence
+class 5. The separate `rt0_windows_host_verifier` and other registered parser
+targets still lack sanitizer campaigns; remote/longer observation, named
+triage, production transport disposition, and independent security review
+remain absent. G04 and aggregate activation remain `no_go`; SEC-001 remains
+open. SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`; counts remain
+21/25/50. No provider contact, host mutation, complete exposure, durability/
+recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
 Immediate host-specific action: obtain accountable protected sync, backup, ACL,
@@ -1592,8 +1653,9 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—owned sanitizer, application/logging, and independent-
-review preparation—in dependency order without treating it as host evidence.
+and standing-lane work—application/logging, remaining parser-sanitizer
+coverage, and independent-review preparation—in dependency order without
+treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1637,9 +1699,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only contract, and read-only verifier present; all payload gates still no-go
-CI/replay/corpus: 1,719 Rust/local and 251 Python gates healthy; 40,965 corpus cases; run 33292269907 had zero executed steps
-Security/remediation: no SeedLink contact/payload; real protected policy/remediation/verification/re-probe, recovery/long-run drills, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only contract, read-only verifier, and three-target owned sanitizer evidence present; all payload gates still no-go
+CI/replay/corpus: 1,719 Rust/local and 251 Python gates healthy; 40,965 corpus cases; run 33294872611 had zero executed steps
+Security/remediation: no SeedLink contact/payload; real protected policy/remediation/verification/re-probe, recovery/long-run drills, named owners, remaining sanitizer coverage, and review remain
 ```
 
 ### H1 user testing
