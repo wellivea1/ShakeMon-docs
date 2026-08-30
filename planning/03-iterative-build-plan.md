@@ -682,6 +682,43 @@ Observed remote and longer campaigns, named triage, transport disposition, and
 independent review remain absent. The separately authority-bound host policy/
 remediation/verifier/re-probe sequence remains unchanged.
 
+The exact-current format-1 capture-reader follow-up is now complete through
+public source commit `cd1eee03712da3a05159189290c142c43cd58f0d`, merged
+through PR #143 at `fe629a2542dab096802f93d2bd4adf0f1f1a11ae`, exact tree
+`10b0b2852bfd9576cf21eca3df8a2890920dea9f`. Canonical evidence is
+`evidence/reports/2026-08-30-capture-reader-windows-sanitizers.{md,json}`. The
+lineage audit found both format-1 production reader files changed after their
+2026-08-12 campaigns; the three older provider-side targets retained exact
+recorded parser/wrapper hashes, and the other 11 targets had immediately
+preceding exact-current campaigns.
+
+The hosted and clean-tree Windows envelope policy now binds the 22-byte prefix,
+64-KiB header maximum, 16-MiB payload maximum, and one refusal byte at
+`max_len=16842775`. A 36-byte exact-only seed fallibly expands to the exact
+16-MiB-plus-one payload refusal. The manifest target retains
+`max_len=262144` and its compact 65,537-byte manifest-object refusal. Parser,
+capture-format, provider, and application semantics are unchanged.
+
+The nine-file/1,851-byte envelope corpus completed 100,000 owned Windows units
+with 889 new units, 50,000 executions/s, 346 MiB peak RSS, and zero crash,
+timeout, sanitizer finding, or failure artifact. The eight-file/5,771-byte
+manifest corpus completed another 100,000 units with 760 new units, 50,000/s,
+191 MiB peak RSS, and the same zero-finding disposition. Cleanup restored a
+clean tree. One authoritative `cargo xtask ci` passed 1,745 Rust tests, 251
+selected Python tests, 22 differential cases, 42,463 deterministic smoke cases
+over 193 files, and every remaining gate. Hosted run `33322050983` created 24
+runner-ID-0 jobs with empty step lists and supplies no hosted evidence.
+
+Both exact-current capture-reader sanitizer subchecks and the 16-target current-
+implementation campaign-identity audit pass at evidence classes 5/6. SC-RS-10
+remains `partial`, G04 remains `no_go`, and SEC-001 remains open. The next
+bounded unit is an explicit non-inheritance/current-production disposition for
+the StationXML 64-MiB, source-inventory 128-KiB, and quantized-package 16-MiB
+compiled maxima, followed by a bounded named independent-review inventory.
+Remote/longer campaigns, triage ownership, transport disposition, and review
+remain absent. The separately authority-bound host policy/remediation/verifier/
+re-probe sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

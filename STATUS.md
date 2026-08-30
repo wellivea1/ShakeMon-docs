@@ -15,18 +15,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        86a7a07f29831365bc1763b175ccd2f5dcdae00c
-Reviewed PR head:   238c85551a4b45a6310c714ea513f5b26060260a
-Exact public tree:  2d0007ff9c9ad1970a5ccbb3cc05da428243f34f
+Public main:        fe629a2542dab096802f93d2bd4adf0f1f1a11ae
+Reviewed PR head:   cd1eee03712da3a05159189290c142c43cd58f0d
+Exact public tree:  10b0b2852bfd9576cf21eca3df8a2890920dea9f
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: exact-current context-manifest/source/package Windows sanitizers passed; remaining parser-lineage audit next, candidate complete-no-go and payload gated
+Current bounded milestone: exact-current format-1 envelope/manifest Windows sanitizers passed; larger-limit dispositions next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: audit every remaining registered parser target against its
-exact-current sanitizer lineage, record explicit larger-limit dispositions for
-StationXML, source inventory, and quantized context packages, and select only
-the next uncovered production-policy campaign before independent-review
-preparation.
+Next bounded action: record explicit non-inheritance and current-production-
+policy dispositions for the StationXML 64-MiB, source-inventory 128-KiB, and
+quantized-package 16-MiB compiled maxima, then prepare the exact target/limit/
+corpus/campaign inventory for named independent parser-security review.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -41,12 +40,12 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,743 Rust tests, zero failed or skipped
+1,745 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-42,192 deterministic offline fuzz-smoke cases over 192 reviewed corpus files
+42,463 deterministic offline fuzz-smoke cases over 193 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
@@ -1970,6 +1969,54 @@ future parsers, and independent review remain absent. G04 and aggregate
 activation remain `no_go`; SEC-001 remains open; counts remain 21/25/50. No
 provider, host, cartographic, science, warning, or operational claim changed.
 
+### Current-lineage supplement — format-1 capture-reader Windows sanitizers
+
+Exact public source commit
+`cd1eee03712da3a05159189290c142c43cd58f0d`, merged through PR #143 at
+`fe629a2542dab096802f93d2bd4adf0f1f1a11ae`, exact tree
+`10b0b2852bfd9576cf21eca3df8a2890920dea9f`, closes the exact-current
+campaign gap for the format-1 envelope and manifest readers. Both production
+files changed after their 2026-08-12 campaigns. The hosted and clean-tree
+Windows envelope ceiling is now 16,842,775 bytes: 22 fixed-prefix bytes, the
+64-KiB header maximum, the 16-MiB payload maximum, and one refusal byte. One
+36-byte exact-only seed fallibly expands to a 16-MiB-plus-one declared-payload
+input. The manifest target retains its 262,144-byte harness ceiling and compact
+65,537-byte manifest-object refusal. Parser and capture-format semantics are
+unchanged.
+
+On x64 Windows with pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2,
+and ASan runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the nine-file/1,851-byte envelope corpus completed 100,000 units with 889 new
+units, 50,000 executions/s, zero-second slowest unit, 346 MiB peak RSS, and zero
+crash, timeout, sanitizer finding, or failure artifact. The eight-file/5,771-
+byte manifest corpus completed another 100,000 units with 760 new units,
+50,000/s, zero-second slowest unit, 191 MiB peak RSS, and the same zero-finding
+disposition. Cleanup removed copied corpora and campaign parents, preserved
+tracked corpora, and restored a clean worktree.
+
+One authoritative `cargo xtask ci` execution on the exact source passed 1,745
+Rust tests, 251 selected locked Python tests, 22 libmseed differential cases,
+42,463 deterministic smoke cases over 193 files, and every quality/dependency/
+repository gate. Hosted run `33322050983` created 24 runner-ID-0 jobs with
+empty step lists and contributes no hosted evidence. Canonical evidence is
+`evidence/reports/2026-08-30-capture-reader-windows-sanitizers.{md,json}`;
+human and machine SHA-256 values are respectively
+`96b5259906e71d4d57b07db38e9910b8175c129d31716d5badfce0b5ca6e6d37`
+and `93872bfbd00026dbfb23fe0b707b75ac17d13b928fbe1274f71f5ef36e192604`.
+
+The artifact audit also confirms that `provider_audit`, `inventory_text`, and
+`http_response` retain the exact production parser and wrapper identities from
+their recorded campaigns; the other 11 targets had immediately preceding
+exact-current campaigns. All 16 registered targets therefore pass the current-
+implementation campaign-identity subcheck at evidence classes 5/6. This is not
+a new run for the three frozen targets and does not close SC-RS-10, G04, or
+SEC-001. The StationXML/source/package larger-limit dispositions, remote/longer
+observation, named triage, transport disposition, future parsers, and
+independent review remain absent. Aggregate activation remains `no_go`; counts
+remain 21/25/50. No provider, host, capture durability, science, warning, or
+operational claim changed.
+
 ## 4. Software-completion critical path
 
 Immediate host-specific action: obtain accountable protected sync, backup, ACL,
@@ -1979,10 +2026,9 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—first audit exact-current sanitizer lineage and larger-
-limit dispositions, then complete the next uncovered parser boundary and
-independent-review preparation—in dependency order without treating it as host
-evidence.
+and standing-lane work—first record explicit larger-limit dispositions, then
+prepare the exact parser inventory and named independent review—in dependency
+order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -2026,9 +2072,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control, Windows-verifier, configuration, acquisition-exposure, capture-run-ledger, default-production StationXML, plus current-policy context sanitizers present; all payload gates still no-go
-CI/replay/corpus: 1,743 Rust/local and 251 Python gates healthy; 42,192 corpus cases; run 33319917652 had zero executed steps
-Security/remediation: no SeedLink contact/payload; exact-current older-parser audit, StationXML/source/package larger-limit dispositions, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and current-implementation sanitizer identities for all 16 registered targets present; all payload gates still no-go
+CI/replay/corpus: 1,745 Rust/local and 251 Python gates healthy; 42,463 corpus cases; run 33322050983 had zero executed steps
+Security/remediation: no SeedLink contact/payload; StationXML/source/package larger-limit dispositions, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
 ```
 
 ### H1 user testing

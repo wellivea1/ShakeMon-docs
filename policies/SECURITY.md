@@ -235,6 +235,18 @@ step lists and supplies no hosted evidence. This closes only those bounded
 local current-policy exact-source gaps; it does not cover source-inventory's
 128-KiB or quantized-package's 16-MiB compiled maximum, prove defect absence or
 cartographic correctness, authorize a provider, or close global SEC-001.
+Exact public PR #143 reruns both source-changed format-1 capture readers on the
+current implementation. The envelope target binds its 22-byte prefix, 64-KiB
+header maximum, 16-MiB payload maximum, and one refusal byte at
+`max_len=16842775`; one exact-only compact seed fallibly reaches the payload-
+maximum-plus-one refusal. The manifest target retains `max_len=262144` and its
+compact 65,537-byte manifest-object refusal. Both targets completed 100,000
+owned Windows AddressSanitizer units with zero crash, timeout, sanitizer
+finding, or failure artifact file. Hosted run `33322050983` created 24 runner-
+ID-0 jobs with empty step lists and supplies no hosted evidence. Exact artifact
+identity confirms the three frozen provider-side target campaign lineages;
+this closes only the current-implementation identity gap and does not prove
+defect absence, durability, provider safety, or global SEC-001.
 ADR-0074 adds one 1,024-byte-bounded canonical ordinary-log event reader to the
 shared `rt0_control` boundary. Its nine-field allowlist denies unknown fields
 and caller-supplied event text; closed schemas/enums, validated identity and
@@ -267,10 +279,9 @@ absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. The StationXML 64-MiB, source-inventory 128-KiB, and
-quantized-package 16-MiB dispositions plus exact-current audit of older parser
-campaigns remain open. Observed remote campaigns, longer owned campaigns, a
-named triage owner, future parser boundaries, and any production provider
-transport-authentication decision remain open.
+quantized-package 16-MiB dispositions remain open. Observed remote campaigns,
+longer owned campaigns, a named triage owner, future parser boundaries, and any
+production provider transport-authentication decision remain open.
 
 ## Supported versions
 

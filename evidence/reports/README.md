@@ -861,4 +861,14 @@ Current RT0 format and control-artifact evidence:
   bounded local current-policy gaps. The StationXML 64-MiB, source-inventory
   128-KiB, and quantized-package 16-MiB dispositions plus exact-current audit of
   older targets, remote or longer evidence, triage, transport disposition, and
-  independent review remain open under G04 and SEC-001.
+  independent review remain open under G04 and SEC-001; and
+- [`2026-08-30-capture-reader-windows-sanitizers.md`](2026-08-30-capture-reader-windows-sanitizers.md)
+  and its [machine report](2026-08-30-capture-reader-windows-sanitizers.json),
+  the exact-current owned Windows AddressSanitizer campaigns for both format-1
+  capture readers merged through public PR #143. The envelope campaign now
+  binds the 22-byte prefix, 64-KiB header, and 16-MiB payload policy plus one
+  refusal byte; the manifest campaign retains its exact 64-KiB object refusal.
+  Each target completed 100,000 units with zero crash, timeout, sanitizer
+  finding, or artifact. The accompanying 16-target lineage audit leaves larger-
+  limit dispositions, remote or longer evidence, triage, transport disposition,
+  and independent review open under G04 and SEC-001.
