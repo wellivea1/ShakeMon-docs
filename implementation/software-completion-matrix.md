@@ -2509,3 +2509,48 @@ change record may precede verifier execution and a fresh exact-source probe.
 Repository push/merge authority does not authorize host mutation. Other
 unblocked software-completion and standing-lane work may continue without
 substituting for this missing host evidence.
+
+### Current-lineage supplement — owned RT0 Windows sanitizer campaigns
+
+This supplement supersedes only prior statements that the current
+raw-activation, format-2, and RT0-control targets had no owned sanitizer
+evidence. It changes no completion-matrix row state.
+
+Exact public source commit
+`8aae8ec17079e20a4b8684d55ddbb980e196dd1a`, merged through PR #136 at
+`6e824b2294a525520236a92de26d6b3c0215cf86`, exact tree
+`7c4967969d919bb3788df2440e335681c3638e7d`, adds a clean-tree Windows
+PowerShell sanitizer runner and fixes the hosted `raw_capture_activation`
+matrix's previously absent `max_len`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-rt0-owned-windows-sanitizer.{md,json}`.
+
+On x64 Windows, pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, MSVC
+toolset 14.51.36231, and ASan runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`
+ran 100,000 units per exact reviewed-corpus target. `raw_capture_activation`
+used `max_len=262656` and observed 469 MiB peak RSS; `capture_v2` used
+`max_len=524288` and observed 349 MiB; `rt0_control` used `max_len=262146`
+and observed 209 MiB. All 300,000 units completed with zero crash, timeout, or
+sanitizer finding. Generated copied corpora were removed, tracked corpora were
+unchanged, and the wrapper exited 0 on the clean exact source.
+
+One authoritative uninterrupted `cargo xtask ci` command on the same source
+passes 1,719 Rust tests, 251 selected Python tests, 22 libmseed differential
+cases, and 40,965 deterministic non-sanitized smoke cases over 187 reviewed
+files. Hosted run `33294872611` created 16 jobs but every job had zero steps
+under the account-payment/spending-limit refusal; it supplies no hosted,
+coverage, cross-platform, or independent evidence.
+
+The exact three-target owned Windows sanitizer subcheck passes at evidence
+class 5. SC-RS-10 remains `partial`: the separate
+`rt0_windows_host_verifier`, configuration, acquisition-exposure,
+capture-run-ledger, StationXML, context-manifest, context-source-inventory, and
+context-package targets still lack sanitizer campaigns. Observed remote and
+longer campaigns, named triage ownership, the production transport-
+authentication disposition, future parser coverage, and independent security
+review also remain absent. G04 and aggregate G01-G11 activation remain
+`no_go`; SEC-001 remains open. SC-CR-09 and SC-RS-03 remain `partial`, and
+completion counts remain 21 implemented, 25 partial, and 50 not implemented.
+No provider contact, host mutation, complete exposure, durability/recovery,
+latency, throughput, availability, science, warning, public-candidate, or
+operational claim follows.

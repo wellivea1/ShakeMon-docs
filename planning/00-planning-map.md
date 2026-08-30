@@ -432,13 +432,19 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   Cloud Files, indexing, ACL, directory-point, and pre-existing-clock facts are
   bounded without mutation/contact, while no real policy, remediation,
   verification sequence, re-probe, or qualification follows
+→ the owned Windows sanitizer unit merges through public PR #136 at exact tree
+  `7c4967969d919bb3788df2440e335681c3638e7d`; the exact current raw-
+  activation, format-2, and RT0-control targets each complete 100,000 bounded
+  AddressSanitizer units with no crash, timeout, or finding, while the separate
+  Windows-verifier and other registered targets still lack sanitizer campaigns
 → obtain accountable protected policy choices and separate authorization for a
   rollback-bound external host change; only its exact change record may precede
   verifier execution and a fresh exact-source re-probe, then abrupt-exit/
   recovery and long-duration qualification drills
-→ complete owned sanitizer, application/logging, named independent review, and
-  one separately registered no-retention preflight before any all-pass
-  activation can authorize exactly one RT0 waveform acquisition
+→ implement bounded application logging/emission, complete remaining sanitizer
+  coverage and named independent review, and run one separately registered no-
+  retention preflight before any all-pass activation can authorize exactly one
+  RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

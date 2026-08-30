@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, and shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, and format-1 capture readers | Global SEC-001 remains open for future parsers, observed remote campaigns, longer campaigns, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, and format-1 capture readers, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, and RT0-control targets | Global SEC-001 remains open for the separate Windows-verifier and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -328,10 +328,16 @@ Files enumeration and bounded root/indexing/ACL/directory-point collection
 retain sensitive facts only outside repositories; two pre-existing clock
 samples are consumed without a new time query. No accountable policy instance,
 change record, host remediation, actual verification result, or fresh probe
-exists. The next host security evidence requires separately authorized rollback-
-bound remediation followed by re-observation, abrupt-exit/recovery controls,
-owned activation/format/control/parser fuzzing, application redaction/logging,
-and transport-threat tests. Provider
+exists. Exact public PR #136 now supplies one bounded owned Windows
+AddressSanitizer campaign for each of the current raw-activation, format-2, and
+RT0 control/reference-host parser targets: 300,000 aggregate units with no
+crash, timeout, or sanitizer finding. That improves only those exact
+class-5 parser subchecks; the separate Windows-verifier and other registered
+targets, longer/remote observation, named triage, and independent security
+review remain absent. The next host security evidence requires separately
+authorized rollback-bound remediation followed by re-observation and abrupt-
+exit/recovery controls. Other unblocked security work remains application
+redaction/logging, remaining parser fuzzing, and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

@@ -780,4 +780,14 @@ Current RT0 format and control-artifact evidence:
   pre-existing clock samples, retains sensitive facts outside repositories, and
   can produce only ready-for-reprobe or no-go. No real protected policy,
   remediation, verification result, fresh probe, host qualification, or
-  provider contact exists.
+  provider contact exists; and
+- [`2026-08-30-rt0-owned-windows-sanitizer.md`](2026-08-30-rt0-owned-windows-sanitizer.md)
+  and its [machine report](2026-08-30-rt0-owned-windows-sanitizer.json), the
+  exact owned local Windows AddressSanitizer campaigns for the raw-activation,
+  compressed format-2, and RT0 control/reference-host parser targets merged
+  through public PR #136. The final clean-tree helper ran 100,000 units per
+  target with zero crash, timeout, or sanitizer finding and removed its copied
+  corpora. This closes only the owned-sanitizer absence for those three exact
+  targets; the separate Windows-verifier target, other registered parser
+  boundaries, remote/longer campaigns, named triage, and independent security
+  review remain open.
