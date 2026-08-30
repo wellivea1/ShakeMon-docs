@@ -2683,3 +2683,50 @@ implemented, 25 partial, and 50 not implemented. The next bounded target is
 refusal. No provider contact, host mutation, complete exposure, durability/
 recovery, latency, throughput, availability, science, warning, public-
 candidate, or operational claim follows.
+
+### Current-lineage supplement — configuration-parser Windows sanitizer
+
+This supplement supersedes only prior current-lineage statements that the
+`configuration` target had deterministic smoke but no owned sanitizer campaign.
+It changes no completion-matrix row state.
+
+Exact public source commit
+`6740cae81049a015025b18838086a671d0aa383d`, merged through PR #139 at
+`f6825643450dbcd7eb41d0e4a2e672f9ecbd2b04`, exact tree
+`17995376cff77d16da5e584762793246f6b9ea44`, registers the existing target in
+the hosted sanitizer matrix, clean-tree Windows runner, and README command/
+boundary list. The cargo-fuzz target calls
+`ValidatedConfig::from_toml_bytes` directly at `max_len=65537`, the strict
+64-KiB ceiling plus one refusal byte. Parser semantics, provider readiness,
+application wiring, and the seven reviewed seeds are unchanged. Canonical
+class-5/6 evidence is
+`evidence/reports/2026-08-30-configuration-windows-sanitizer.{md,json}`.
+
+On pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and ASan runtime
+SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the 7-file/3,432-byte corpus completed 100,000 owned Windows units with zero
+crash, timeout, sanitizer finding, or failure artifact file; observed values
+were 3,209 new units, 5,882 executions/s, zero-second slowest unit, and 482 MiB
+peak RSS. The helper removed its copied corpus and campaign parent, left tracked
+corpora unchanged, and restored a clean worktree.
+
+One complete `cargo xtask ci` rerun passed 1,731 Rust tests, 251 selected locked
+Python tests, 22 libmseed differential cases, 41,132 deterministic smoke cases,
+and all quality/dependency/repository gates. The first sandboxed aggregate is
+excluded because an external advisory-database lock was read-only; the same
+command on the same commit then exited 0. Hosted run `33302666539` created 18
+runner-ID-0 jobs with empty step lists and supplies no hosted, sanitizer,
+coverage, cross-platform, or independent evidence.
+
+The exact configuration owned-sanitizer subcheck passes at evidence class 5.
+SC-RS-10 remains `partial`: acquisition-exposure, capture-run-ledger,
+StationXML, context-manifest, context-source-inventory, and context-package
+targets still lack owned campaigns. Remote/longer observation, named triage,
+production transport disposition, future parsers, and independent security
+review remain absent. G04 and aggregate activation remain `no_go`; SEC-001
+remains open. Completion counts remain 21 implemented, 25 partial, and 50 not
+implemented. The next bounded target is `acquisition_exposure`, preserving its
+reviewed corpus and registered input policy. No provider contact, host mutation,
+complete exposure, durability/recovery, latency, throughput, availability,
+science, warning, public-candidate, or operational claim follows.

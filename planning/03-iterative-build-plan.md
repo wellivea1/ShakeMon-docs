@@ -550,6 +550,36 @@ remain absent. The next bounded target is `configuration`, preserving its
 reviewed corpus and exact maximum-plus-one refusal. The separately authority-
 bound host policy/remediation/verifier/re-probe sequence remains unchanged.
 
+The configuration-parser sanitizer follow-up is now complete through exact
+public source commit `6740cae81049a015025b18838086a671d0aa383d`, merged
+through PR #139 at `f6825643450dbcd7eb41d0e4a2e672f9ecbd2b04`, exact tree
+`17995376cff77d16da5e584762793246f6b9ea44`. Canonical evidence is
+`evidence/reports/2026-08-30-configuration-windows-sanitizer.{md,json}`. The
+existing cargo-fuzz target calls `ValidatedConfig::from_toml_bytes` directly;
+the hosted matrix, clean-tree Windows runner, and README now bind
+`max_len=65537`, the strict 64-KiB ceiling plus one refusal byte. Parser
+semantics, provider readiness, application wiring, and the seven reviewed seeds
+are unchanged.
+
+The 7-file/3,432-byte corpus completed 100,000 owned Windows AddressSanitizer
+units with 3,209 new units, 5,882 executions/s, 482 MiB peak RSS, and zero
+crash, timeout, sanitizer finding, or failure artifact file. Cleanup restored a
+clean tree. One complete `cargo xtask ci` rerun on the exact source passed 1,731
+Rust tests, 251 selected Python tests, 22 differential cases, 41,132
+deterministic smoke cases, and all remaining gates. The first sandboxed
+aggregate is excluded because an external advisory-database lock was read-only;
+the same command on the same commit then exited 0. Hosted run `33302666539`
+created 18 runner-ID-0 jobs with empty step lists and supplies no hosted
+evidence.
+
+The exact configuration owned-sanitizer subcheck passes at evidence class 5.
+SC-RS-10 remains `partial`, G04 remains `no_go`, and SEC-001 remains open for
+acquisition-exposure and the other registered targets, observed remote and
+longer campaigns, named triage, transport disposition, and independent review.
+The next bounded target is `acquisition_exposure`, preserving its reviewed
+corpus and registered input policy. The separately authority-bound host policy/
+remediation/verifier/re-probe sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

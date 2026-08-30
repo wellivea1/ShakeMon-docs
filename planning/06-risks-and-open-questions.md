@@ -212,9 +212,18 @@ the strict 1-MiB ceiling plus one refusal byte. Its three-seed verifier campaign
 and the refactored 17-seed RT0-control regression each completed 100,000 owned
 Windows AddressSanitizer units with zero crash, timeout, sanitizer finding, or
 artifact. This is one bounded exact-source/toolchain/host pass, not proof of
-defect absence. Configuration and the remaining registered targets, remote and
-longer campaigns, named triage, production transport trust, and independent
-review remain open, so R12 is not retired.
+defect absence. The remaining registered targets, remote and longer campaigns,
+named triage, production transport trust, and independent review remain open,
+so R12 is not retired.
+
+Exact public PR #139 registers the existing production configuration parser in
+the hosted and clean-tree Windows sanitizer runners at its strict 64-KiB limit
+plus one refusal byte. The unchanged seven-seed corpus completed 100,000 owned
+Windows AddressSanitizer units with zero crash, timeout, sanitizer finding, or
+failure artifact file. This is again one bounded exact-source/toolchain/host
+pass, not proof of defect absence. Acquisition-exposure and the remaining
+registered targets, remote and longer campaigns, named triage, production
+transport trust, and independent review remain open, so R12 is not retired.
 
 ### R13 — Human factors create harm despite scientific accuracy
 
