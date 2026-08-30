@@ -257,6 +257,17 @@ exact-current audit of older parser campaigns, remote and longer campaigns,
 named triage, production transport trust, and independent review remain open,
 so R12 is not retired.
 
+Exact public PR #143 reruns both source-changed format-1 capture readers on the
+current implementation. The envelope campaign binds the 22-byte prefix,
+64-KiB header, and 16-MiB payload policy plus one refusal byte; the manifest
+campaign retains its exact 64-KiB object refusal. Both completed 100,000 owned
+Windows AddressSanitizer units with zero crash, timeout, sanitizer finding, or
+failure artifact. Artifact identity also confirms the three frozen provider-
+side target campaign lineages remain current. This is still bounded local
+evidence, not proof of defect absence. Larger-limit dispositions, remote and
+longer campaigns, named triage, production transport trust, and independent
+review remain open, so R12 is not retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

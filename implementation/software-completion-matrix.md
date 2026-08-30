@@ -2877,3 +2877,57 @@ Completion counts remain 21 implemented, 25 partial, and 50 not implemented.
 No provider contact, host mutation, cartographic claim, complete exposure,
 durability/recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim follows.
+
+### Current-lineage supplement — format-1 capture-reader Windows sanitizers
+
+This supplement supersedes only prior current-lineage statements that the
+format-1 capture-envelope and capture-manifest readers lacked exact-current
+owned Windows sanitizer campaigns. It changes no completion-matrix row state.
+
+Exact public source commit
+`cd1eee03712da3a05159189290c142c43cd58f0d`, merged through PR #143 at
+`fe629a2542dab096802f93d2bd4adf0f1f1a11ae`, exact tree
+`10b0b2852bfd9576cf21eca3df8a2890920dea9f`, registers both targets in the
+clean-tree Windows runner and hardens the hosted envelope boundary. Both
+production reader files changed after their 2026-08-12 campaigns, so those
+results were not inherited. The envelope now uses `max_len=16842775`: its
+22-byte prefix, 64-KiB header maximum, 16-MiB payload maximum, and one refusal
+byte. One 36-byte exact-only seed fallibly expands to the exact payload-
+maximum-plus-one refusal. The manifest retains `max_len=262144` and its compact
+65,537-byte manifest-object refusal. Parser and capture-format semantics are
+unchanged. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-capture-reader-windows-sanitizers.{md,json}`.
+
+On pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and ASan runtime
+SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the nine-file/1,851-byte envelope corpus completed 100,000 owned Windows units
+with zero crash, timeout, sanitizer finding, or failure artifact; observed
+values were 889 new units, 50,000 executions/s, zero-second slowest unit, and
+346 MiB peak RSS. The eight-file/5,771-byte manifest corpus completed another
+100,000 units with zero finding; observed values were 760 new units, 50,000/s,
+zero-second slowest unit, and 191 MiB peak RSS. Both helpers removed copied
+corpora and campaign parents, left tracked corpora unchanged, and restored a
+clean worktree.
+
+One authoritative `cargo xtask ci` execution passed 1,745 Rust tests, 251
+selected locked Python tests, 22 libmseed differential cases, 42,463
+deterministic smoke cases over 193 files, and all quality/dependency/repository
+gates. Hosted run `33322050983` created 24 runner-ID-0 jobs with empty step
+lists and supplies no hosted, sanitizer, coverage, cross-platform, or
+independent evidence.
+
+The artifact audit confirms exact current production parser/wrapper identities
+for the three frozen `provider_audit`, `inventory_text`, and `http_response`
+campaign lineages; the other 11 targets had immediately preceding exact-current
+campaigns. The two new capture campaigns therefore pass the all-16 current-
+implementation campaign-identity subcheck at evidence classes 5/6. This is not
+a new sanitizer run for those three frozen targets. The StationXML 64-MiB,
+source-inventory 128-KiB, and quantized-package 16-MiB dispositions, remote/
+longer observation, named triage, production transport disposition, future
+parsers, and independent security review remain absent. SC-RS-10 remains
+`partial`; G04 and aggregate activation remain `no_go`; SEC-001 remains open.
+Completion counts remain 21 implemented, 25 partial, and 50 not implemented.
+No provider contact, host mutation, complete exposure, durability/recovery,
+latency, throughput, availability, science, warning, public-candidate, or
+operational claim follows.

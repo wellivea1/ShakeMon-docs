@@ -484,10 +484,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   complete 100,000 owned Windows AddressSanitizer units at their exact current
   policy maximum plus one with no crash, timeout, finding, or artifact; the
   source 128-KiB and quantized-package 16-MiB maxima remain outside the verdict
-→ audit every remaining registered target against exact-current sanitizer
-  lineage, record the StationXML/source/package larger-limit dispositions,
-  complete the next uncovered production boundary and named independent review
-  preparation, and run one
+→ public PR #143 merges at exact tree
+  `10b0b2852bfd9576cf21eca3df8a2890920dea9f`; both source-changed format-1
+  capture readers complete 100,000 exact-current owned Windows AddressSanitizer
+  units with no crash, timeout, finding, or artifact, while exact artifact
+  identity preserves the three frozen provider-side campaign lineages
+→ record the StationXML/source/package larger-limit dispositions, prepare the
+  exact 16-target inventory and named independent review, and run one
   separately registered no-retention preflight before any all-pass activation
   can authorize exactly one RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
