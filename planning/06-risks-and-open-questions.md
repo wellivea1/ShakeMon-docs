@@ -236,6 +236,16 @@ owned campaign; the context targets, remote and longer campaigns, named triage,
 production transport trust, and independent review remain open, so R12 is not
 retired.
 
+Exact public PR #141 registers the existing StationXML production admission
+target at the active 16-MiB default document ceiling plus one refusal byte. Its
+seven-file corpus completed 100,000 owned Windows AddressSanitizer units with
+zero crash, timeout, sanitizer finding, or failure artifact file. This is one
+bounded exact-source/toolchain/host pass for the current production default,
+not proof of defect absence or a verdict on the separately configurable 64-MiB
+compiled hard maximum. The context targets, remote and longer campaigns, named
+triage, production transport trust, and independent review remain open, so R12
+is not retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

@@ -15,17 +15,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3
-Reviewed PR head:   06ea5f7de128d65f1f397c9ddfcee71680f85a2f
-Exact public tree:  d31671d177721790448e05e83cda213a777e0a93
+Public main:        4f7456656bccf956087930f41ed7df06f42b7679
+Reviewed PR head:   d933360e72688e25313d4a37ff28bd6008eec6f8
+Exact public tree:  c685e86ca979f21329074a011464105c62f4a037
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: exact-current acquisition-exposure and capture-run-ledger owned Windows sanitizers passed; StationXML harness hardening next, candidate complete-no-go and payload gated
+Current bounded milestone: exact-current default-production StationXML owned Windows sanitizer passed; context parser sanitizers next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: harden the StationXML fuzz harness so an exact compact
-seed reaches the production 16-MiB document ceiling plus one refusal byte,
-register that honest bound in hosted and clean-tree Windows policies, and run
-the exact-current-source owned Windows AddressSanitizer campaign.
+Next bounded action: register and run exact-current-source owned Windows
+AddressSanitizer campaigns for `context_manifest`,
+`context_source_inventory`, and `context_package` in dependency order while
+preserving their reviewed corpora and production decoder boundaries.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -40,12 +40,12 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,731 Rust tests, zero failed or skipped
+1,734 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-41,132 deterministic offline fuzz-smoke cases over 188 reviewed corpus files
+41,387 deterministic offline fuzz-smoke cases over 189 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
@@ -201,6 +201,16 @@ they were not started because recent account payments had failed or the
 spending limit needed to be increased. Public PR #140 is merged at
 `e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3`, exact tree
 `d31671d177721790448e05e83cda213a777e0a93`. The hosted run supplies no test,
+sanitizer, coverage, cross-platform, or independent execution evidence.
+
+StationXML-Windows-sanitizer run `33305772387` targeted exact reviewed source
+head `d933360e72688e25313d4a37ff28bd6008eec6f8` and created 21 jobs,
+including the newly registered StationXML target. Every job had runner ID 0,
+completed in two to three seconds, and had an empty `steps` array. StationXML
+job `99241963394` states that it was not started because recent account payments
+had failed or the spending limit needed to be increased. Public PR #141 is
+merged at `4f7456656bccf956087930f41ed7df06f42b7679`, exact tree
+`c685e86ca979f21329074a011464105c62f4a037`. The hosted run supplies no test,
 sanitizer, coverage, cross-platform, or independent execution evidence.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -1867,6 +1877,46 @@ named triage, transport disposition, and independent review remain absent.
 G04 and aggregate activation remain `no_go`; SEC-001 remains open. No host,
 provider, exposure, science, warning, or operational claim changed.
 
+### Current-lineage supplement — StationXML Windows sanitizer
+
+Exact public source commit
+`d933360e72688e25313d4a37ff28bd6008eec6f8`, merged through PR #141 at
+`4f7456656bccf956087930f41ed7df06f42b7679`, exact tree
+`c685e86ca979f21329074a011464105c62f4a037`, binds the existing StationXML
+target to the 16-MiB `StationXmlLimits::default()` production document ceiling
+plus one refusal byte. The hosted matrix, clean-tree Windows runner, and README
+now use `max_len=16777217`. One 30-byte exact-only compact seed expands through
+fallible allocation to 16,777,217 bytes; non-boundary directives do not allocate.
+Direct fuzzer inputs may also reach the registered maximum. Parser, limit, XSD,
+metadata, application, and provider semantics are unchanged.
+
+On x64 Windows with pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2,
+and ASan runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the seven-file/1,942-byte corpus completed 100,000 units with 2,039 new units,
+11,111 executions/s, zero-second slowest unit, 408 MiB peak RSS, and zero
+crash, timeout, sanitizer finding, or failure artifact file. The helper removed
+its copied corpus and campaign parent, left tracked corpora unchanged, and
+restored a clean worktree.
+
+One complete `cargo xtask ci` execution on the exact source passed 1,734 Rust
+tests, 251 selected locked Python tests, 22 libmseed differential cases, 41,387
+deterministic smoke cases, and all quality/dependency/repository gates. Hosted
+run `33305772387` executed zero steps and contributes no hosted evidence.
+Canonical evidence is
+`evidence/reports/2026-08-30-stationxml-windows-sanitizer.{md,json}`; human and
+machine SHA-256 values are respectively
+`7c2aac8bfa9b1eb54fa489bae831dca88d769223eefe1d805216465d3fc2ddfa`
+and `fd7f92d2aacc58a08c89877715742b3e927424d6ccac6ba18000bd0a1799a0ea`.
+
+The exact current default-production StationXML owned-sanitizer subcheck passes
+at evidence class 5. The configurable 64-MiB compiled hard maximum was not run
+and inherits no verdict. SC-RS-10 remains `partial`; the three context targets,
+remote/longer observation, named triage, transport disposition, and independent
+review remain absent. G04 and aggregate activation remain `no_go`; SEC-001
+remains open. No metadata, provider, exposure, science, warning, or operational
+claim changed.
+
 ## 4. Software-completion critical path
 
 Immediate host-specific action: obtain accountable protected sync, backup, ACL,
@@ -1876,8 +1926,8 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—first harden and run the exact-bound StationXML
-sanitizer target, then remaining parser coverage and independent-review
+and standing-lane work—first run the three context sanitizer targets, then
+remaining parser coverage and independent-review
 preparation—in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
@@ -1922,9 +1972,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control, Windows-verifier, configuration, acquisition-exposure, plus capture-run-ledger sanitizers present; all payload gates still no-go
-CI/replay/corpus: 1,731 Rust/local and 251 Python gates healthy; 41,132 corpus cases; run 33304147538 had zero executed steps
-Security/remediation: no SeedLink contact/payload; StationXML harness/owned campaign and context sanitizer targets, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control, Windows-verifier, configuration, acquisition-exposure, capture-run-ledger, plus default-production StationXML sanitizers present; all payload gates still no-go
+CI/replay/corpus: 1,734 Rust/local and 251 Python gates healthy; 41,387 corpus cases; run 33305772387 had zero executed steps
+Security/remediation: no SeedLink contact/payload; context sanitizer targets and StationXML 64-MiB disposition, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
 ```
 
 ### H1 user testing

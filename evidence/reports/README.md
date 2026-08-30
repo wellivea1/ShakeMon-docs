@@ -839,4 +839,15 @@ Current RT0 format and control-artifact evidence:
   with zero crash, timeout, sanitizer finding, or failure artifact file. This
   closes only those bounded local campaign gaps. G04 and SEC-001 remain open
   for StationXML harness/production-bound coverage, context targets, remote or
-  longer evidence, triage, transport disposition, and independent review.
+  longer evidence, triage, transport disposition, and independent review; and
+- [`2026-08-30-stationxml-windows-sanitizer.md`](2026-08-30-stationxml-windows-sanitizer.md)
+  and its [machine report](2026-08-30-stationxml-windows-sanitizer.json), the
+  exact-current owned Windows AddressSanitizer campaign for the existing
+  StationXML admission boundary merged through public PR #141. The seven-file
+  corpus completed 100,000 units at the active 16-MiB production-default
+  document ceiling plus one refusal byte with zero crash, timeout, sanitizer
+  finding, or failure artifact file. This closes only that bounded local
+  default-production campaign gap. The separately configurable 64-MiB compiled
+  hard maximum was not exercised; G04 and SEC-001 remain open for the context
+  targets, remote or longer evidence, triage, transport disposition, and
+  independent review.

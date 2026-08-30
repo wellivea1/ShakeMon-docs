@@ -613,6 +613,39 @@ Observed remote and longer campaigns, named triage, transport disposition, and
 independent review remain absent. The separately authority-bound host policy/
 remediation/verifier/re-probe sequence remains unchanged.
 
+The default-production StationXML sanitizer follow-up is now complete through
+exact public source commit `d933360e72688e25313d4a37ff28bd6008eec6f8`,
+merged through PR #141 at `4f7456656bccf956087930f41ed7df06f42b7679`,
+exact tree `c685e86ca979f21329074a011464105c62f4a037`. Canonical evidence is
+`evidence/reports/2026-08-30-stationxml-windows-sanitizer.{md,json}`. The
+existing target still calls `admit_stationxml` with
+`StationXmlLimits::default()`. The hosted matrix, clean-tree Windows runner,
+and README now bind `max_len=16777217`, the active 16-MiB production document
+ceiling plus one refusal byte. One 30-byte exact-only compact repeat seed
+reaches that boundary through fallible allocation; malformed and non-boundary
+directives allocate nothing. Parser, limit, XSD, metadata, application, and
+provider semantics are unchanged. The separately configurable 64-MiB compiled
+hard maximum is outside this campaign verdict.
+
+The seven-file/1,942-byte corpus completed 100,000 owned Windows
+AddressSanitizer units with 2,039 new units, 11,111 executions/s, zero-second
+slowest unit, 408 MiB peak RSS, and zero crash, timeout, sanitizer finding, or
+failure artifact file. Cleanup restored a clean tree. One complete
+`cargo xtask ci` execution passed 1,734 Rust tests, 251 selected Python tests,
+22 differential cases, 41,387 deterministic smoke cases over 189 files, and
+all remaining gates. Hosted run `33305772387` created 21 runner-ID-0 jobs with
+empty step lists and supplies no hosted evidence.
+
+The exact current default-production StationXML owned-sanitizer subcheck passes
+at evidence class 5. SC-RS-10 remains `partial`, G04 remains `no_go`, and
+SEC-001 remains open. The next bounded units are `context_manifest`,
+`context_source_inventory`, and `context_package` in dependency order,
+preserving their reviewed corpora and production decoder boundaries. The
+StationXML 64-MiB disposition, observed remote and longer campaigns, named
+triage, transport disposition, and independent review remain absent. The
+separately authority-bound host policy/remediation/verifier/re-probe sequence
+remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:
