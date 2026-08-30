@@ -2730,3 +2730,51 @@ implemented. The next bounded target is `acquisition_exposure`, preserving its
 reviewed corpus and registered input policy. No provider contact, host mutation,
 complete exposure, durability/recovery, latency, throughput, availability,
 science, warning, public-candidate, or operational claim follows.
+
+### Current-lineage supplement — capture-ledger Windows sanitizers
+
+This supplement supersedes only prior current-lineage statements that the
+`acquisition_exposure` and `capture_run_ledger` targets had deterministic smoke
+but no owned sanitizer campaign. It changes no completion-matrix row state.
+
+Exact public source commit
+`06ea5f7de128d65f1f397c9ddfcee71680f85a2f`, merged through PR #140 at
+`e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3`, exact tree
+`d31671d177721790448e05e83cda213a777e0a93`, registers both existing targets in
+the hosted sanitizer matrix, clean-tree Windows runner, and README command/
+boundary list. They call `verify_acquisition_exposure_object_bytes` and
+`verify_capture_run_ledger_object_bytes_versioned` directly. The registered
+`max_len=66048` contains the 64-KiB production object ceiling plus 512 bytes of
+bounded filename/newline/directive framing; compact repeat seeds reach an exact
+65,537-byte object and the maximum-plus-one production refusal. Parser semantics
+and the reviewed corpora are unchanged. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-capture-ledger-windows-sanitizers.{md,json}`.
+
+On pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and ASan runtime
+SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the eight-file/3,070-byte acquisition-exposure corpus completed 100,000 owned
+Windows units with zero crash, timeout, sanitizer finding, or failure artifact;
+observed values were 1,871 new units, 20,000 executions/s, and 259 MiB peak
+RSS. The 12-file/7,150-byte versioned capture-run-ledger corpus also completed
+100,000 units with zero finding; observed values were 1,805 new units, 16,666
+executions/s, and 316 MiB peak RSS. Both helpers removed copied corpora and
+empty campaign parents, left tracked corpora unchanged, and restored a clean
+worktree.
+
+One complete `cargo xtask ci` execution passed 1,731 Rust tests, 251 selected
+locked Python tests, 22 libmseed differential cases, 41,132 deterministic smoke
+cases, and all quality/dependency/repository gates. Hosted run `33304147538`
+created 20 runner-ID-0 jobs with empty step lists and supplies no hosted,
+sanitizer, coverage, cross-platform, or independent evidence.
+
+The exact acquisition-exposure and capture-run-ledger owned-sanitizer subchecks
+pass at evidence class 5. SC-RS-10 remains `partial`: StationXML first needs a
+production-maximum harness boundary and owned campaign, and context-manifest,
+context-source-inventory, and context-package still lack owned campaigns.
+Remote/longer observation, named triage, production transport disposition,
+future parsers, and independent security review remain absent. G04 and
+aggregate activation remain `no_go`; SEC-001 remains open. Completion counts
+remain 21 implemented, 25 partial, and 50 not implemented. No provider contact,
+host mutation, complete exposure, durability/recovery, latency, throughput,
+availability, science, warning, public-candidate, or operational claim follows.

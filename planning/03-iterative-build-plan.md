@@ -580,6 +580,39 @@ The next bounded target is `acquisition_exposure`, preserving its reviewed
 corpus and registered input policy. The separately authority-bound host policy/
 remediation/verifier/re-probe sequence remains unchanged.
 
+The acquisition-exposure and capture-run-ledger sanitizer follow-up is now
+complete through exact public source commit
+`06ea5f7de128d65f1f397c9ddfcee71680f85a2f`, merged through PR #140 at
+`e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3`, exact tree
+`d31671d177721790448e05e83cda213a777e0a93`. Canonical evidence is
+`evidence/reports/2026-08-30-capture-ledger-windows-sanitizers.{md,json}`.
+The hosted matrix, clean-tree Windows runner, and README now register both
+existing targets at `max_len=66048`: the 64-KiB production object ceiling plus
+512 bytes of bounded filename/newline/directive framing. Compact reviewed
+directives reach an exact 65,537-byte object and the production maximum-plus-one
+refusal. Parser semantics and the reviewed corpora are unchanged.
+
+The eight-file/3,070-byte acquisition-exposure corpus completed 100,000 owned
+Windows AddressSanitizer units with 1,871 new units, 20,000 executions/s, 259
+MiB peak RSS, and zero finding. The 12-file/7,150-byte versioned capture-run-
+ledger corpus completed 100,000 units with 1,805 new units, 16,666
+executions/s, 316 MiB peak RSS, and zero finding. Both had zero crash, timeout,
+or failure artifact file, and cleanup restored a clean tree. One complete
+`cargo xtask ci` execution passed 1,731 Rust tests, 251 selected Python tests,
+22 differential cases, 41,132 deterministic smoke cases, and all remaining
+gates. Hosted run `33304147538` created 20 runner-ID-0 jobs with empty step
+lists and supplies no hosted evidence.
+
+The two exact owned-sanitizer subchecks pass at evidence class 5. SC-RS-10
+remains `partial`, G04 remains `no_go`, and SEC-001 remains open. StationXML
+cannot yet receive an honest production-maximum verdict because its current
+524,292-byte bound is below the 16-MiB production document ceiling and its
+harness has no compact repeat directive. The next bounded unit is to harden,
+register, and run that exact StationXML boundary before the context targets.
+Observed remote and longer campaigns, named triage, transport disposition, and
+independent review remain absent. The separately authority-bound host policy/
+remediation/verifier/re-probe sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

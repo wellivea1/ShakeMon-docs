@@ -464,10 +464,18 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   and its unchanged seven-seed corpus completes 100,000 AddressSanitizer units
   at the maximum-plus-one bound with no crash, timeout, finding, or artifact
   file
-→ register and run the clean-tree Windows `acquisition_exposure` campaign,
-  complete remaining registered parser coverage and named independent review,
-  and run one separately registered no-retention preflight before any all-pass
-  activation can authorize exactly one RT0 waveform acquisition
+→ public PR #140 merges at exact tree
+  `d31671d177721790448e05e83cda213a777e0a93`; acquisition-exposure and
+  versioned capture-run-ledger targets are registered at their exact 66,048-
+  byte harness bound, compact directives reach the 64-KiB production object
+  maximum plus one refusal byte, and both unchanged corpora complete 100,000
+  owned Windows AddressSanitizer units with no crash, timeout, finding, or
+  artifact file
+→ harden the StationXML harness to reach its 16-MiB production document maximum
+  plus one refusal byte, register and run that honest clean-tree Windows bound,
+  complete context parser coverage and named independent review, and run one
+  separately registered no-retention preflight before any all-pass activation
+  can authorize exactly one RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products
