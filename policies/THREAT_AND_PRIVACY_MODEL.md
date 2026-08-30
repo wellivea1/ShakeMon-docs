@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger production decoders, and StationXML admission, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, RT0-control including the post-ADR-0074 reader, Windows-verifier, configuration, acquisition-exposure, capture-run-ledger, and default-production StationXML targets | Global SEC-001 remains open for the context and future parsers, the StationXML configurable 64-MiB hard-maximum disposition, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger production decoders, StationXML admission, and context manifest/source/package admission, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, RT0-control including the post-ADR-0074 reader, Windows-verifier, configuration, acquisition-exposure, capture-run-ledger, default-production StationXML, and current-policy context targets | Global SEC-001 remains open for larger StationXML/source/package limit dispositions, exact-current audit of older and future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -376,10 +376,19 @@ timeout, sanitizer finding, or failure artifact file. This closes only that
 bounded local default-production class-5 gap. The configurable 64-MiB compiled
 hard maximum, context targets, remote/longer campaigns, named triage, transport
 disposition, and independent review remain absent.
+Exact public PR #142 registers the context-manifest, pinned source-inventory,
+and bundled quantized-package boundaries at their current policy maximum plus
+one. Each target completed 100,000 owned Windows AddressSanitizer units with
+zero crash, timeout, sanitizer finding, or failure artifact file. This closes
+only those three bounded local class-5 gaps. The StationXML 64-MiB, source-
+inventory 128-KiB, and quantized-package 16-MiB dispositions plus exact-current
+audit of older parser campaigns, remote/longer campaigns, named triage,
+transport disposition, and independent review remain absent.
 The next host security evidence requires separately
 authorized rollback-bound remediation followed by re-observation and abrupt-
-exit/recovery controls. Other unblocked security work begins with context
-parser fuzzing, then the remaining parser and transport-threat tests. Provider
+exit/recovery controls. Other unblocked security work begins with exact-current
+parser-lineage and larger-limit disposition audit, then the next uncovered
+parser and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

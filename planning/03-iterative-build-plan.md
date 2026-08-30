@@ -646,6 +646,42 @@ triage, transport disposition, and independent review remain absent. The
 separately authority-bound host policy/remediation/verifier/re-probe sequence
 remains unchanged.
 
+The three context-parser sanitizer follow-ups are now complete through exact
+public source commit `238c85551a4b45a6310c714ea513f5b26060260a`, merged
+through PR #142 at `86a7a07f29831365bc1763b175ccd2f5dcdae00c`, exact tree
+`2d0007ff9c9ad1970a5ccbb3cc05da428243f34f`. Canonical evidence is
+`evidence/reports/2026-08-30-context-parser-windows-sanitizers.{md,json}`. The
+three production paths are registered in the hosted matrix and clean-tree
+Windows runner: manifest admission at 64 KiB plus one refusal byte, the pinned
+Natural Earth source-inventory policy at 16 KiB plus one, and bundled package
+manifest verification plus quantized semantic decoding at 2 MiB plus one. A
+shared exact-only, fallible repeat decoder and one compact seed per target bind
+those current policies without changing parser or policy semantics.
+
+Each target completed 100,000 owned Windows AddressSanitizer units with zero
+crash, timeout, sanitizer finding, or failure artifact file. Manifest observed
+1,788 new units, 11,111 executions/s, and 367 MiB peak RSS; source inventory
+observed 1,910, 1,408/s, and 494 MiB; package observed 1,015, 6/s, and 464 MiB
+while retaining the real 417,285-byte bundled-package semantic path. Cleanup
+restored a clean tree. One authoritative `cargo xtask ci` passed 1,743 Rust
+tests, 251 selected Python tests, 22 differential cases, 42,192 deterministic
+smoke cases over 192 files, and every remaining gate. The first sandboxed
+aggregate is excluded because its external advisory-database lock was read-
+only; the same exact command and source then exited 0. Hosted run `33319917652`
+created 24 runner-ID-0 jobs with empty step lists and supplies no hosted
+evidence.
+
+The three exact current-policy owned-sanitizer subchecks pass at evidence class
+5. The source-inventory 128-KiB and quantized-package 16-MiB compiled maxima
+were not run and inherit no verdict; StationXML's 64-MiB disposition also
+remains open. SC-RS-10 remains `partial`, G04 remains `no_go`, and SEC-001
+remains open. The next bounded unit is an exact-current sanitizer-lineage audit
+of every remaining registered parser, followed by the next uncovered
+production-policy campaign and bounded independent-review preparation.
+Observed remote and longer campaigns, named triage, transport disposition, and
+independent review remain absent. The separately authority-bound host policy/
+remediation/verifier/re-probe sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:
