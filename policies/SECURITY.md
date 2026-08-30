@@ -124,6 +124,22 @@ plus exact activation/runtime/control/root/freshness binding. The target has 12
 reviewed files and 2,076 deterministic cases, but hosted run `33281373395`
 executed zero steps and supplies no sanitizer evidence. No platform probe or
 actual host profile exists, and no application or provider consumes the token.
+ADR-0071 adds a separate Windows-only platform collector and the ninth strict
+untrusted artifact boundary, `eew.rt0-reference-host-probe-result/1`. The
+collector requires clean exact source, four distinct non-repository roots, new
+disjoint protected/internal outputs, a 20-second platform deadline, concurrent
+1-MiB stdout/stderr limits, create-new/read-back evidence writes, and no
+provider constructor. Exact paths, SIDs, ACL descriptors/rules, and raw clock
+output remain only in a hash-bound protected artifact outside every repository;
+ordinary failure diagnostics contain only bounded categories or an exit code
+plus stderr hash. The redacted 512-KiB-bounded reader revalidates exact source,
+executable, script, nested profile/observation hashes, two-point sequence,
+assessment, disposition, and conservative claim boundary. The shared target now
+has 13 reviewed files and 2,347 deterministic cases; hosted run `33284769441`
+executed zero steps and supplies no sanitizer evidence. The retained actual-
+host result is no-go for typed probe/filesystem/ACL/clock-monitor reasons and
+prepared no authority. Its point facts do not prove administrator-resistant
+ACLs, crash durability, backup/sync exclusion, clock accuracy, or recovery.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a

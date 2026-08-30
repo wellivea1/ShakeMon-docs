@@ -756,4 +756,12 @@ Current RT0 format and control-artifact evidence:
   class-5/6 schema/assessment/binding subchecks. No actual platform probe,
   selected-host profile, long-duration/recovery campaign, provider contact, or
   hard-gate pass exists. A protected negative-first Windows host observation is
-  next.
+  next; and
+- [`2026-08-29-rt0-windows-reference-host-probe.md`](2026-08-29-rt0-windows-reference-host-probe.md)
+  and its [machine result](2026-08-29-rt0-windows-reference-host-probe.json),
+  ADR-0071's exact protected negative-first Windows observation. The strict
+  result is `complete_no_go` with typed probe/filesystem/ACL/clock-monitor
+  reasons, no ready boundary, no provider contact, and no actual-host
+  qualification. Protected paths, SIDs, ACL text, and clock output remain
+  outside every repository. Host-remediation verification is next before
+  recovery or long-duration qualification drills.

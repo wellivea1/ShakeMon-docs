@@ -369,12 +369,36 @@ sanitizer campaign, named independent review, or live execution. Every G01-G11
 gate remains `no_go`; no provider was contacted and no INFO or waveform command
 was sent.
 
-The next dependency-ordered unit is a narrow Windows reference-host probe and
-protected negative-first capacity/filesystem/ACL/runtime/clock record. A ready
-disposition may be recorded only from the exact observed facts; a no-go result
-is retained otherwise. Registered abrupt-exit/recovery and long-duration drills
-follow before owned sanitizer, application/logging, independent review, the
-separate no-retention preflight, and any immutable all-pass activation.
+ADR-0071 and the negative-first Windows reference-host probe are now implemented
+by exact public source commit `dde322a98d1ea9bce3223da722e281fd2ec470d6`,
+merged through PR #133 at
+`ec335f2d479d4007ed1064e714f5dc5ca0271418`, exact tree
+`ecfc044f7b21f867ff622a8a60b99b287b10ef6b`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-windows-reference-host-probe.{md,json}`. The
+collector preserves a protected local artifact outside every repository and a
+strict path-free result bound to exact source/executable/script/profile/
+observation hashes.
+
+The exact result is `complete_no_go` for `probe_failure`,
+`unsafe_filesystem`, `unsafe_acl`, and `clock_monitor_unavailable`. Point
+capacity, fixed local NTFS, distinct non-repository roots, create-new/read-back/
+file-sync/removal/no-clobber, link count, and two-point identity stability were
+observed, but directory-durability, non-sync/backup/index, ACL authorization,
+and clock offset/uncertainty proof remain absent. No ready boundary was
+prepared; no provider was contacted and no host was qualified.
+
+One exact merged-tree local aggregate passes 1,708 Rust tests, 251 selected
+Python tests, 22 differential cases, and 40,019 deterministic fuzz-smoke cases
+over 181 reviewed files. Hosted run `33284769441` created 16 jobs and every job
+executed zero steps under the account-payment/spending-limit refusal.
+
+The next dependency-ordered unit is a separate Windows host-remediation and
+verification contract for the observed ACL/filesystem-policy/durability/clock
+blockers. Do not weaken a threshold after viewing the no-go result. A later safe
+profile must be re-observed before registered abrupt-exit/recovery and long-
+duration qualification drills, followed by owned sanitizer, application/
+logging, independent review, the separate no-retention preflight, and any
+immutable all-pass activation.
 
 ## 8. Iteration 1 — replay and ledger
 

@@ -1,6 +1,6 @@
 # Risks and Open Questions
 
-_Last review: 2026-08-25._
+_Last review: 2026-08-29._
 
 A project of this scope is more likely to fail through hidden assumptions, unmeasurable claims, or unsustainable operations than through raw algorithmic difficulty. Review this register at every iteration boundary. Each risk should have an owner, current status, next evidence, and retirement criterion in the project tracker.
 
@@ -166,6 +166,13 @@ Possible vectors:
 
 **Mitigation:** bounded parsers/queues, least privilege, multi-source corroboration where truly independent, and visible degraded state.
 
+**Current evidence (2026-08-29):** ADR-0071's protected Windows reference-host
+probe retained bounded, source-bound, redacted evidence and kept every claim
+conservative, but the candidate roots did not prove inheritance protection,
+least privilege, or the registered authorized-reader set. Treat the resulting
+`unsafe_acl` disposition as an observed blocker, not as a theoretical risk or
+an authority to mutate host access controls.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.
@@ -195,6 +202,13 @@ NTP failure, station clock drift, server offset, client sleep, and provider time
 **Retirement evidence:** clock quality in every boundary record, monotonic-duration use, injected clock faults, and excluded/degraded rules.
 
 **Mitigation:** PTP where justified, monitored NTP, holdover alarms, reference-client instrumentation, and no RTT/2 one-way claims.
+
+**Current evidence (2026-08-29):** ADR-0071's actual-host two-point observation
+could not obtain offset, uncertainty, or last-success facts from the available
+Windows monitor. The result is therefore `clock_monitor_unavailable`, prepares
+no reference-host boundary, and supports no data-age or latency claim. A
+separately reviewed monitor/remediation contract and a fresh all-pass
+observation are required before recovery or long-run evidence.
 
 ### R16 — Providers and protocols change
 
