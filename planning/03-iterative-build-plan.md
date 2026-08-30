@@ -719,6 +719,44 @@ Remote/longer campaigns, triage ownership, transport disposition, and review
 remain absent. The separately authority-bound host policy/remediation/verifier/
 re-probe sequence remains unchanged.
 
+The larger compiled parser-limit disposition follow-up is now complete through
+public source commit `70dff201942555b3c9e2a3d3494697b282dfccdc`, merged
+through PR #144 at `a1036ffbfb8495cfea3f90d4828fff941e5237a9`, exact tree
+`80e7a211da16d092a07e2aee0d1fa3243179186c`. Canonical evidence is
+`evidence/reports/2026-08-30-parser-limit-dispositions.{md,json}`.
+
+The strict version-1 public registry binds the current StationXML application
+default (16 MiB), pinned offline source-inventory policy (16 KiB), and bundled
+offline package-verifier policy (2 MiB) to their exact shared sanitizer
+`max_len` values and separately compiled 64-MiB, 128-KiB, and 16-MiB maxima.
+Every larger maximum is machine-recorded as dormant, not selected by a current
+repository path, and `not_run_no_inherited_verdict`. Selecting one requires a
+pre-outcome registered policy change, matching harness/runner/documentation,
+an exact-source campaign and complete local gate, and recorded non-inheritance
+plus named independent security review. The console runtime remains tighter at
+the exact 417,285-byte compiled package.
+
+`cargo xtask parser-limit-dispositions` strictly parses and canonically
+reproduces the registry, compares it with production/repository, harness, and
+library constants, validates maximum-plus-one relationships and selected asset
+sizes, and runs automatically in `check` and `ci`. Four mutation/invariant tests
+pass. One authoritative local aggregate passed 1,749 Rust tests, 251 selected
+Python tests, 22 differential cases, 42,463 deterministic smoke cases, and all
+remaining gates. The first same-source aggregate is excluded because the
+sandbox made the external Cargo advisory-database lock read-only; the complete
+rerun with only that access restored exited 0. Hosted run `33324622163` created
+24 runner-ID-0 jobs with empty step lists and supplies no hosted evidence.
+
+The larger-limit disposition subcheck passes at evidence classes 5/6. No new
+sanitizer campaign ran, so the three larger limits retain no verdict. SC-RS-10
+remains `partial`, G04 remains `no_go`, and SEC-001 remains open. The next
+bounded unit is the mechanically validated target/limit/corpus/campaign/triage
+inventory for a named independent parser-security review; preparation is not a
+review or gate pass. Remote/longer campaigns, triage ownership, production
+transport disposition, future parsers, and independent review remain absent.
+The separately authority-bound host policy/remediation/verifier/re-probe
+sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

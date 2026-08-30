@@ -225,7 +225,7 @@ default-production exact-source gap; it does not cover the separately
 configurable 64-MiB compiled hard maximum, prove defect absence, authorize
 metadata or provider access, or close global SEC-001.
 Exact public PR #142 registers the current context-manifest, pinned source-
-inventory, and bundled quantized-package production boundaries in the hosted
+inventory, and bundled quantized-package policy boundaries in the hosted
 and clean-tree Windows sanitizer runners at `max_len=65537`, `16385`, and
 `2097153` respectively. Exact-only fallible compact seeds reach each registered
 policy maximum plus one. Every target completed 100,000 owned Windows
@@ -278,10 +278,15 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. The StationXML 64-MiB, source-inventory 128-KiB, and
-quantized-package 16-MiB dispositions remain open. Observed remote campaigns,
-longer owned campaigns, a named triage owner, future parser boundaries, and any
-production provider transport-authentication decision remain open.
+close global SEC-001. Exact public PR #144 now binds the current StationXML,
+source-inventory, and quantized-package policies, their maximum-plus-one
+harness limits, and the separately compiled 64-MiB, 128-KiB, and 16-MiB maxima
+in a strict canonical CI registry. Each larger maximum is dormant and
+`not_run_no_inherited_verdict`; no larger-limit campaign or activation occurred.
+This completes only the explicit disposition subcheck. Observed remote
+campaigns, longer owned campaigns, a named triage owner, exact named independent
+review preparation/execution, future parser boundaries, and any production
+provider transport-authentication decision remain open.
 
 ## Supported versions
 

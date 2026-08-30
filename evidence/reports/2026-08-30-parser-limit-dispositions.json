@@ -1,0 +1,286 @@
+{
+  "schema_version": "eew.parser-limit-dispositions-report/1",
+  "date": "2026-08-30",
+  "scope": "versioned_no_inheritance_and_current_repository_policy_dispositions_for_three_larger_compiled_parser_limits",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "fe629a2542dab096802f93d2bd4adf0f1f1a11ae",
+    "reviewed_source_commit": "70dff201942555b3c9e2a3d3494697b282dfccdc",
+    "pull_request": 144,
+    "merge_commit": "a1036ffbfb8495cfea3f90d4828fff941e5237a9",
+    "exact_tree": "80e7a211da16d092a07e2aee0d1fa3243179186c",
+    "changed_files": 12,
+    "additions": 586,
+    "deletions": 19
+  },
+  "internal_evidence_base": {
+    "repository": "wellivea1/seismic-code-internal",
+    "base_commit": "2d7489e155820e381ae27f3140a68fa9361ca300",
+    "base_tree": "163c769ca3ad4202774ee83dc9c090dde03d8790"
+  },
+  "artifact_inventory": [
+    {
+      "path": "README.md",
+      "bytes": 76583,
+      "sha256": "d11d9a864c4e6d57dfaf1633305118a266073c6b0977647217682f92e77b6c3b"
+    },
+    {
+      "path": "config/parser-limit-dispositions-v1.json",
+      "bytes": 4720,
+      "sha256": "2c4d85110d20a645783a9054de8e8b37519c12abe870d57f743759a31478ab02"
+    },
+    {
+      "path": "crates/eew-ingest/src/lib.rs",
+      "bytes": 2758,
+      "sha256": "867ee06eb4a1ff747126c4303634da1e2476833a117ec1dc1beb97f3261e0691"
+    },
+    {
+      "path": "crates/eew-ingest/src/stationxml.rs",
+      "bytes": 125031,
+      "sha256": "6cfffad47d4a635d2e05171aa66ceed48a2a26f9fdf31d769f0aecc2445ad1f8"
+    },
+    {
+      "path": "xtask/src/context_package_fuzz.rs",
+      "bytes": 7903,
+      "sha256": "5171c8f656231541bf6932e5803a4cd7399eea0ca19dbb5a2e0abb995db6be07"
+    },
+    {
+      "path": "xtask/src/context_source_fuzz.rs",
+      "bytes": 6892,
+      "sha256": "38577a4471f34552e193ae610667c96804a6ae94f478d1d32e4a2457a89743b6"
+    },
+    {
+      "path": "xtask/src/lib.rs",
+      "bytes": 6664,
+      "sha256": "f0661530df1609e3446fb4c35149f7dbcac4cada0230200b923e6e80fef679ab"
+    },
+    {
+      "path": "xtask/src/main.rs",
+      "bytes": 8606,
+      "sha256": "438845726e5d4ab9347cb0e0a7027b99d2237e96129306373baf9e42f13f6acd"
+    },
+    {
+      "path": "xtask/src/map_context_package.rs",
+      "bytes": 61196,
+      "sha256": "7b8b8fe64f0f32decd37935e5b8bd433eb29f3db47e3adf9f23ba15d9c9db18a"
+    },
+    {
+      "path": "xtask/src/map_context_source.rs",
+      "bytes": 11557,
+      "sha256": "75231a1a0afe5b7d02fef3dcafe5168a14ea212a0c8354d3f79f7b90b7d77cc3"
+    },
+    {
+      "path": "xtask/src/parser_limit_dispositions.rs",
+      "bytes": 17313,
+      "sha256": "b9fec4fb7d8f1d9b36d4b7f342b1b4870be3d69c1bbcabc88c31e542d001d443"
+    },
+    {
+      "path": "xtask/src/stationxml_fuzz.rs",
+      "bytes": 4922,
+      "sha256": "17342bdb22dc79aea636a84bc911b338a59066b2ce6b9a06471bc4a96e3353f6"
+    }
+  ],
+  "registry": {
+    "path": "config/parser-limit-dispositions-v1.json",
+    "schema_version": "eew.parser-limit-dispositions/1",
+    "canonical_bytes": 4720,
+    "canonical_sha256": "2c4d85110d20a645783a9054de8e8b37519c12abe870d57f743759a31478ab02",
+    "entries": [
+      {
+        "boundary_id": "stationxml_document_bytes",
+        "active_policy_scope": "repository_application_default",
+        "active_policy_max_bytes": 16777216,
+        "sanitizer_max_len_bytes": 16777217,
+        "compiled_hard_max_bytes": 67108864,
+        "compiled_hard_maximum_campaign_verdict": "not_run_no_inherited_verdict",
+        "compiled_hard_maximum_selected_by_current_repository_path": false,
+        "active_policy_verdict_applies_to_compiled_hard_maximum": false,
+        "disposition": "dormant_not_selected_by_current_repository_path"
+      },
+      {
+        "boundary_id": "context_source_inventory_bytes",
+        "active_policy_scope": "pinned_offline_build",
+        "active_policy_max_bytes": 16384,
+        "sanitizer_max_len_bytes": 16385,
+        "compiled_hard_max_bytes": 131072,
+        "compiled_hard_maximum_campaign_verdict": "not_run_no_inherited_verdict",
+        "compiled_hard_maximum_selected_by_current_repository_path": false,
+        "active_policy_verdict_applies_to_compiled_hard_maximum": false,
+        "disposition": "dormant_not_selected_by_current_repository_path"
+      },
+      {
+        "boundary_id": "quantized_context_package_bytes",
+        "active_policy_scope": "bundled_offline_verification",
+        "active_policy_max_bytes": 2097152,
+        "sanitizer_max_len_bytes": 2097153,
+        "compiled_hard_max_bytes": 16777216,
+        "compiled_hard_maximum_campaign_verdict": "not_run_no_inherited_verdict",
+        "compiled_hard_maximum_selected_by_current_repository_path": false,
+        "active_policy_verdict_applies_to_compiled_hard_maximum": false,
+        "disposition": "dormant_not_selected_by_current_repository_path"
+      }
+    ],
+    "selection_requirements_each": [
+      "register_policy_change_before_protected_outcome_inspection",
+      "update_shared_harness_hosted_matrix_windows_runner_and_boundary_documentation",
+      "run_exact_source_owned_sanitizer_campaign_and_full_local_gate",
+      "record_noninheritance_and_named_independent_security_review"
+    ],
+    "console_runtime_package_policy_bytes": 417285,
+    "console_runtime_policy_is_narrower_than_registered_campaign_policy": true
+  },
+  "implementation": {
+    "strict_json_denies_unknown_fields": true,
+    "canonical_pretty_json_plus_lf_required": true,
+    "registry_size_bounded_before_parse": true,
+    "duplicate_boundary_and_target_ids_refused": true,
+    "active_policy_nonzero_required": true,
+    "sanitizer_max_len_must_equal_active_policy_plus_one": true,
+    "active_policy_must_be_below_compiled_hard_maximum": true,
+    "repository_policy_constants_cross_checked_with_shared_harness_constants": true,
+    "selected_source_inventory_and_package_asset_sizes_checked": true,
+    "false_selection_and_false_verdict_inheritance_flags_required": true,
+    "compiled_stationxml_hard_maximum_publicly_named_for_policy_evidence": true,
+    "verification_command": "cargo xtask parser-limit-dispositions",
+    "automatic_check_and_ci_integration": true,
+    "parser_semantics_changed": false,
+    "selected_limit_values_changed": false,
+    "compiled_hard_limit_values_changed": false,
+    "larger_compiled_limit_activated": false,
+    "new_sanitizer_campaign_executed": false,
+    "provider_or_application_network_path_changed": false
+  },
+  "focused_validation": {
+    "git_diff_check": "pass",
+    "root_and_fuzz_rustfmt": "pass",
+    "xtask_and_ingest_warning_denied_clippy": "pass",
+    "fuzz_package_check_and_warning_denied_clippy": "pass",
+    "stationxml_invalid_limit_regression": "pass",
+    "registry_unit_tests": 4,
+    "committed_registry_matches_compiled_boundaries": "pass",
+    "active_maximum_plus_one_and_hard_maximum_relationships": "pass",
+    "mutated_selection_and_inheritance_flags_refused": "pass",
+    "selected_asset_size_checks": "pass",
+    "registry_cli_canonical_output": "pass"
+  },
+  "toolchain": {
+    "host_target": "x86_64-pc-windows-msvc",
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+    "python": "CPython 3.14.7",
+    "uv": "0.11.17"
+  },
+  "authoritative_local_ci": {
+    "command": "cargo xtask ci",
+    "exact_source_commit": "70dff201942555b3c9e2a3d3494697b282dfccdc",
+    "exact_source_tree": "80e7a211da16d092a07e2aee0d1fa3243179186c",
+    "exit_code": 0,
+    "rust_nextest_passed": 1749,
+    "rust_nextest_failed": 0,
+    "rust_nextest_skipped": 0,
+    "selected_python_passed": 251,
+    "selected_python_failed": 0,
+    "external_xsd_deselected": 1,
+    "libmseed_differential_total": 22,
+    "libmseed_equivalent_accept": 12,
+    "libmseed_both_reject": 3,
+    "libmseed_project_stricter": 6,
+    "libmseed_reference_crash_project_reject": 1,
+    "deterministic_fuzz_files": 193,
+    "deterministic_fuzz_bytes": 74706,
+    "deterministic_fuzz_cases": 42463,
+    "deterministic_fuzz_corpus_set_sha256": "41705308484d113586a6c6470bd258579a32e5447c8d109a47a2097e65d97854",
+    "format_check": "pass",
+    "workspace_and_fuzz_check": "pass",
+    "workspace_all_feature_and_fuzz_clippy": "pass",
+    "doctest_and_rustdoc": "pass",
+    "root_and_fuzz_dependency_policy": "pass_with_configured_warnings",
+    "parser_limit_disposition_invariant": "pass",
+    "bundled_natural_earth": "pass",
+    "ruff_mypy_typos_actionlint_taplo_repository_lints": "pass"
+  },
+  "excluded_attempts": [
+    {
+      "command": "cargo xtask ci",
+      "exact_source_commit": "70dff201942555b3c9e2a3d3494697b282dfccdc",
+      "exit_code": 1,
+      "excluded": true,
+      "reason": "sandbox exposed the external Cargo advisory database lock as read-only",
+      "last_command": "cargo deny check",
+      "repository_test_failure": false,
+      "same_command_rerun_with_only_external_lock_access": true
+    }
+  ],
+  "hosted_observation": {
+    "run_id": 33324622163,
+    "head_sha": "70dff201942555b3c9e2a3d3494697b282dfccdc",
+    "jobs_created": 24,
+    "jobs_with_runner_id_zero": 24,
+    "jobs_with_empty_steps": 24,
+    "representative_job": "coverage-linux",
+    "representative_job_id": 99292459046,
+    "representative_job_steps": 0,
+    "representative_job_annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "hosted_test_evidence": false,
+    "hosted_sanitizer_evidence": false,
+    "hosted_coverage_evidence": false,
+    "cross_platform_evidence": false,
+    "independent_execution_evidence": false
+  },
+  "gate_verdicts": {
+    "larger_compiled_limit_disposition_subcheck": "pass",
+    "larger_compiled_limit_sanitizer_campaigns": "not_run_no_inherited_verdict",
+    "all_16_registered_targets_current_implementation_campaign_identity_subcheck": "pass_from_prior_exact_lineage",
+    "sc_rs_10_untrusted_parser_fuzz_boundaries": "partial",
+    "g04_untrusted_input_security": "no_go",
+    "global_sec_001": "open",
+    "aggregate_activation": "no_go"
+  },
+  "remaining_security_gaps": [
+    "observed_remote_and_longer_campaigns",
+    "named_parser_triage_owner",
+    "exact_named_independent_parser_security_review_inventory_and_review",
+    "production_transport_authentication_disposition",
+    "future_parser_coverage"
+  ],
+  "completion_status": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false
+  },
+  "contact_and_mutation_accounting": {
+    "target_provider_endpoint": false,
+    "target_dns_lookup": false,
+    "target_socket": false,
+    "provider_payload": false,
+    "credential": false,
+    "host_acl_sync_backup_clock_change": false,
+    "system_path_change": false,
+    "execution_policy_change": false,
+    "external_cargo_advisory_lock_access_for_authoritative_gate": true,
+    "build_tool_network_not_instrumented": true
+  },
+  "claims": {
+    "larger_limit_parser_defect_absence": false,
+    "hard_maximum_sanitizer_coverage": false,
+    "independent_security_review": false,
+    "provider_contact": false,
+    "host_qualification": false,
+    "complete_exposure": false,
+    "latency_or_throughput": false,
+    "availability": false,
+    "scientific_performance": false,
+    "warning_capability": false,
+    "public_candidate_qualification": false,
+    "operational_qualification": false
+  },
+  "next_bounded_action": "assemble_and_validate_the_exact_target_limit_corpus_campaign_and_triage_inventory_for_named_independent_parser_security_review_without_treating_preparation_as_review_or_gate_pass"
+}

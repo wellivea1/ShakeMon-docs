@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger production decoders, StationXML admission, and context manifest/source/package admission, plus current-implementation bounded owned Windows sanitizer identities for all 16 registered targets, including exact-current format-1 envelope and manifest campaigns | Global SEC-001 remains open for larger StationXML/source/package limit dispositions, future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger production decoders, StationXML admission, and context manifest/source/package admission, plus current-implementation bounded owned Windows sanitizer identities for all 16 registered targets, including exact-current format-1 envelope and manifest campaigns. PR #144 adds a strict CI disposition registry that makes the larger StationXML/source/package maxima dormant and prevents active-policy verdict inheritance. | Global SEC-001 remains open for larger-limit campaigns if those dormant policies are ever selected, future parsers, observed remote and longer campaigns, named triage, independent review, production transport disposition, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -393,11 +393,19 @@ failure artifact. Exact artifact identity preserves the three frozen provider-
 side campaign lineages, so all 16 registered target implementation identities
 now have bounded campaign evidence. This is not defect-absence, remote,
 independent, transport, or operational evidence.
+Exact public PR #144 adds a strict canonical disposition registry for the
+StationXML 64-MiB, source-inventory 128-KiB, and quantized-package 16-MiB
+compiled maxima. Current repository policies, maximum-plus-one harness limits,
+hard constants, selected asset sizes, false selection/inheritance flags, and
+future selection requirements are one `cargo xtask check`/`ci` invariant. Each
+larger limit is dormant and `not_run_no_inherited_verdict`; no new campaign or
+hard-limit selection occurred. This closes the explicit disposition subcheck,
+not global SEC-001.
 The next host security evidence requires separately
 authorized rollback-bound remediation followed by re-observation and abrupt-
-exit/recovery controls. Other unblocked security work begins with explicit
-larger-limit dispositions and named parser-review preparation, then future
-parser and transport-threat tests. Provider
+exit/recovery controls. Other unblocked security work begins with named parser-
+review inventory/preparation, then future parser and transport-
+threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 
