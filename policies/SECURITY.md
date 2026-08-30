@@ -288,6 +288,27 @@ campaigns, longer owned campaigns, a named triage owner, exact named independent
 review preparation/execution, future parser boundaries, and any production
 provider transport-authentication decision remain open.
 
+Exact public PR #145 adds a strict canonical parser-security review scope and
+requires the same 16 target/limit pairs in the fuzz manifest, hosted sanitizer
+matrix, and clean-tree Windows runner. It binds parser/repository source paths,
+the exact 193-file/42,463-case corpus, campaign-limit relationships, production-
+limit sources, the PR #144 dormant-limit registry, required human roles, eight
+review questions, and non-claims. The Windows runner now includes the three
+older provider-side targets, but no new campaign is inferred. One exact local
+aggregate passes 1,751 Rust tests and all other gates; hosted run `33327330877`
+executed zero steps and supplies no hosted evidence.
+
+The mechanical review inventory passes, but commissioning remains not ready.
+The triage owner and independent reviewer are unassigned; no independence
+attestation, scope acceptance, review execution, finding disposition, or review
+verdict exists. The registry also makes clear that `inventory_text` is bounded
+below some selected repository-caller response ceilings and `http_response`
+uses fixed test limits rather than every selected caller ceiling. Those two
+relationships require registered disposition or matching campaigns before any
+broader limit verdict can be inherited. Remote/longer campaigns, transport
+authentication, future parsers, global SEC-001, G04, and activation remain
+open.
+
 ## Supported versions
 
 Only the current main branch and the latest released groundwork revision, if any,

@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger production decoders, StationXML admission, and context manifest/source/package admission, plus current-implementation bounded owned Windows sanitizer identities for all 16 registered targets, including exact-current format-1 envelope and manifest campaigns. PR #144 adds a strict CI disposition registry that makes the larger StationXML/source/package maxima dormant and prevents active-policy verdict inheritance. | Global SEC-001 remains open for larger-limit campaigns if those dormant policies are ever selected, future parsers, observed remote and longer campaigns, named triage, independent review, production transport disposition, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1/2 capture readers, the 1,024-byte ordinary-log reader, strict Windows-verifier and configuration readers, acquisition-exposure and versioned capture-run-ledger decoders, StationXML admission, and context manifest/source/package admission, plus current-implementation bounded owned Windows sanitizer identities for all 16 registered targets. PR #144 makes larger StationXML/source/package maxima dormant and non-inheriting. PR #145 adds a canonical source/limit/corpus/campaign review scope and enforces identical 16-target/limit sets across the fuzz manifest and both runners. | Global SEC-001 remains open. `inventory_text` and `http_response` still need selected-caller ceiling disposition or matching campaigns; remote/longer campaigns, named triage/reviewer roles, actual independent review and finding disposition, future parsers, production transport authentication, and parser-specific conformance before production provider bytes remain absent. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -408,6 +408,18 @@ review inventory/preparation, then future parser and transport-
 threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
+
+Exact public PR #145 now makes the independent parser-review input scope a
+strict repository invariant. All 16 targets bind exact source paths, reviewed
+corpus identities, campaign limits, production-limit sources, and the same
+hosted/Windows runner policy; the machine commissioning record hash-binds every
+cited campaign artifact. This closes the mechanical inventory gap only. It
+does not name a triage owner or reviewer, attest independence, execute review,
+dispose findings, or produce a review verdict. It also exposes bounded
+`inventory_text` and `http_response` campaigns that do not cover every selected
+repository-caller ceiling. Those relationships, remote/longer campaigns,
+transport authentication, future parsers, SEC-001, G04, and activation remain
+open.
 
 ## Provenance
 
