@@ -202,6 +202,17 @@ failure artifact file. Hosted run `33302666539` created 18 runner-ID-0 jobs with
 empty step lists and supplies no hosted evidence. This closes only that bounded
 local exact-source gap; it does not prove defect absence, authorize a provider,
 or close global SEC-001.
+Exact public PR #140 registers the existing acquisition-exposure and versioned
+capture-run-ledger production decoders in the hosted and clean-tree Windows
+sanitizer runners at `max_len=66048`. The bound contains the 64-KiB production
+object ceiling plus 512 bytes of bounded harness framing, and compact reviewed
+directives reach the maximum-plus-one refusal. The unchanged eight- and 12-file
+corpora each completed 100,000 owned Windows AddressSanitizer units with zero
+crash, timeout, sanitizer finding, or failure artifact file. Hosted run
+`33304147538` created 20 runner-ID-0 jobs with empty step lists and supplies no
+hosted evidence. This closes only those bounded local exact-source gaps; it
+does not prove defect absence, authorize a provider, establish exposure or
+durability, or close global SEC-001.
 ADR-0074 adds one 1,024-byte-bounded canonical ordinary-log event reader to the
 shared `rt0_control` boundary. Its nine-field allowlist denies unknown fields
 and caller-supplied event text; closed schemas/enums, validated identity and
@@ -233,9 +244,9 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. Acquisition-exposure, capture-run-ledger, StationXML, and
-context targets still lack sanitizer campaigns. Observed remote
-campaigns, longer owned campaigns, a named triage owner, future parser
+close global SEC-001. StationXML still lacks an honest production-maximum
+harness and owned campaign; context targets still lack owned campaigns.
+Observed remote campaigns, longer owned campaigns, a named triage owner, future parser
 boundaries, and any production provider transport-authentication decision
 remain open.
 

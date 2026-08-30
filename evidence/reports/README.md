@@ -828,4 +828,15 @@ Current RT0 format and control-artifact evidence:
   plus-one bound with zero crash, timeout, sanitizer finding, or failure
   artifact file. This closes only that bounded local campaign gap. G04 and
   SEC-001 remain open for acquisition-exposure and other targets, remote/longer
-  evidence, triage, transport disposition, and independent review.
+  evidence, triage, transport disposition, and independent review; and
+- [`2026-08-30-capture-ledger-windows-sanitizers.md`](2026-08-30-capture-ledger-windows-sanitizers.md)
+  and its [machine report](2026-08-30-capture-ledger-windows-sanitizers.json),
+  the exact-current owned Windows AddressSanitizer campaigns for the existing
+  acquisition-exposure and versioned capture-run-ledger production decoders
+  merged through public PR #140. The unchanged eight- and 12-file corpora each
+  completed 100,000 units at the 66,048-byte harness bound, whose compact
+  directives reach the 64-KiB production object ceiling plus one refusal byte,
+  with zero crash, timeout, sanitizer finding, or failure artifact file. This
+  closes only those bounded local campaign gaps. G04 and SEC-001 remain open
+  for StationXML harness/production-bound coverage, context targets, remote or
+  longer evidence, triage, transport disposition, and independent review.

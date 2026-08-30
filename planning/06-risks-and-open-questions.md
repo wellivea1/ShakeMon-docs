@@ -225,6 +225,17 @@ pass, not proof of defect absence. Acquisition-exposure and the remaining
 registered targets, remote and longer campaigns, named triage, production
 transport trust, and independent review remain open, so R12 is not retired.
 
+Exact public PR #140 registers the existing acquisition-exposure and versioned
+capture-run-ledger production decoders at the 66,048-byte harness bound. Compact
+reviewed directives reach the 64-KiB production object ceiling plus one refusal
+byte. Both unchanged corpora completed 100,000 owned Windows AddressSanitizer
+units with zero crash, timeout, sanitizer finding, or failure artifact file.
+This is again one bounded exact-source/toolchain/host pass, not proof of defect
+absence. StationXML still needs an honest 16-MiB production-maximum harness and
+owned campaign; the context targets, remote and longer campaigns, named triage,
+production transport trust, and independent review remain open, so R12 is not
+retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

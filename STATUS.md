@@ -15,17 +15,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        f6825643450dbcd7eb41d0e4a2e672f9ecbd2b04
-Reviewed PR head:   6740cae81049a015025b18838086a671d0aa383d
-Exact public tree:  17995376cff77d16da5e584762793246f6b9ea44
+Public main:        e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3
+Reviewed PR head:   06ea5f7de128d65f1f397c9ddfcee71680f85a2f
+Exact public tree:  d31671d177721790448e05e83cda213a777e0a93
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: exact-current configuration-parser owned Windows sanitizer passed; acquisition-exposure sanitizer next, candidate complete-no-go and payload gated
+Current bounded milestone: exact-current acquisition-exposure and capture-run-ledger owned Windows sanitizers passed; StationXML harness hardening next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: register and run an exact-current-source owned Windows
-AddressSanitizer campaign for the bounded `acquisition_exposure` parser,
-preserving its reviewed corpus and registered input policy before continuing
-the remaining parser targets.
+Next bounded action: harden the StationXML fuzz harness so an exact compact
+seed reaches the production 16-MiB document ceiling plus one refusal byte,
+register that honest bound in hosted and clean-tree Windows policies, and run
+the exact-current-source owned Windows AddressSanitizer campaign.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -190,6 +190,17 @@ job `99233556155` states that it was not started because recent account payments
 had failed or the spending limit needed to be increased. Public PR #139 is
 merged at `f6825643450dbcd7eb41d0e4a2e672f9ecbd2b04`, exact tree
 `17995376cff77d16da5e584762793246f6b9ea44`. The hosted run supplies no test,
+sanitizer, coverage, cross-platform, or independent execution evidence.
+
+Capture-ledger-Windows-sanitizer run `33304147538` targeted exact reviewed
+source head `06ea5f7de128d65f1f397c9ddfcee71680f85a2f` and created 20 jobs,
+including the newly registered acquisition-exposure and capture-run-ledger
+targets. Every job had runner ID 0, completed in two to three seconds, and had
+an empty `steps` array. Target jobs `99237579336` and `99237579277` state that
+they were not started because recent account payments had failed or the
+spending limit needed to be increased. Public PR #140 is merged at
+`e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3`, exact tree
+`d31671d177721790448e05e83cda213a777e0a93`. The hosted run supplies no test,
 sanitizer, coverage, cross-platform, or independent execution evidence.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -1809,6 +1820,53 @@ and independent review remain absent. G04 and aggregate activation remain
 `no_go`; SEC-001 remains open. No host, provider, exposure, science, warning,
 or operational claim changed.
 
+### Current-lineage supplement — capture-ledger Windows sanitizers
+
+Exact public source commit
+`06ea5f7de128d65f1f397c9ddfcee71680f85a2f`, merged through PR #140 at
+`e61ef20e22ea5fb22254ecc4dea23030d4b8f8c3`, exact tree
+`d31671d177721790448e05e83cda213a777e0a93`, registers the existing
+`acquisition_exposure` and `capture_run_ledger` targets in the hosted sanitizer
+matrix, clean-tree Windows runner, and README command/boundary list. The
+targets call `verify_acquisition_exposure_object_bytes` and
+`verify_capture_run_ledger_object_bytes_versioned` directly. Their
+`max_len=66048` contains the 64-KiB production object ceiling plus 512 bytes
+for bounded filename/newline/directive framing; compact repeat seeds reach an
+exact 65,537-byte object and therefore the production maximum-plus-one refusal.
+Parser semantics, application wiring, and the reviewed corpora are unchanged.
+
+On x64 Windows with pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2,
+and ASan runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+the eight-file/3,070-byte acquisition-exposure corpus completed 100,000 units
+with 1,871 new units, 20,000 executions/s, 259 MiB peak RSS, and zero finding.
+The 12-file/7,150-byte versioned capture-run-ledger corpus completed 100,000
+units with 1,805 new units, 16,666 executions/s, 316 MiB peak RSS, and zero
+finding. Both observed zero-second slowest units and zero crash, timeout, or
+failure artifact file. The helpers removed copied corpora and campaign parents,
+left tracked corpora unchanged, and restored a clean worktree.
+
+One complete `cargo xtask ci` execution on the exact source passed 1,731 Rust
+tests, 251 selected locked Python tests, 22 libmseed differential cases, 41,132
+deterministic smoke cases, and all quality/dependency/repository gates. An
+invalid attempted two-target cargo-fuzz build and an earlier capture command
+whose final console output could not be recovered are excluded; individual
+builds passed and a fresh fully logged capture campaign supplies the verdict.
+Hosted run `33304147538` executed zero steps and contributes no hosted evidence.
+Canonical evidence is
+`evidence/reports/2026-08-30-capture-ledger-windows-sanitizers.{md,json}`;
+human and machine SHA-256 values are respectively
+`7897b4f2916f6afeff430643988b738744f9cbee31eb2d81e2bcca6f1efaa5cc`
+and `3143a3a07c517c609754d1c323b5eaa794c904e87e13e44195a061779897b18f`.
+
+The exact acquisition-exposure and versioned capture-run-ledger owned-
+sanitizer subchecks pass at evidence class 5. SC-RS-10 remains `partial`;
+StationXML first needs an honest production-maximum harness boundary, and the
+three context targets still lack owned campaigns. Remote/longer observation,
+named triage, transport disposition, and independent review remain absent.
+G04 and aggregate activation remain `no_go`; SEC-001 remains open. No host,
+provider, exposure, science, warning, or operational claim changed.
+
 ## 4. Software-completion critical path
 
 Immediate host-specific action: obtain accountable protected sync, backup, ACL,
@@ -1818,8 +1876,7 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—first register and run the bounded
-`acquisition_exposure`
+and standing-lane work—first harden and run the exact-bound StationXML
 sanitizer target, then remaining parser coverage and independent-review
 preparation—in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
@@ -1865,9 +1922,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control, Windows-verifier, plus configuration sanitizers present; all payload gates still no-go
-CI/replay/corpus: 1,731 Rust/local and 251 Python gates healthy; 41,132 corpus cases; run 33302666539 had zero executed steps
-Security/remediation: no SeedLink contact/payload; acquisition-exposure and other remaining sanitizer targets, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control, Windows-verifier, configuration, acquisition-exposure, plus capture-run-ledger sanitizers present; all payload gates still no-go
+CI/replay/corpus: 1,731 Rust/local and 251 Python gates healthy; 41,132 corpus cases; run 33304147538 had zero executed steps
+Security/remediation: no SeedLink contact/payload; StationXML harness/owned campaign and context sanitizer targets, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
 ```
 
 ### H1 user testing
