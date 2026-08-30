@@ -437,14 +437,21 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   activation, format-2, and RT0-control targets each complete 100,000 bounded
   AddressSanitizer units with no crash, timeout, or finding, while the separate
   Windows-verifier and other registered targets still lack sanitizer campaigns
+→ ADR-0074's typed activation-bound ordinary-log emitter and preopened-file
+  adapter merge through public PR #137 at exact tree
+  `38345e07eef98b5238c2ae0a25577252cf4fe14b`; the exact nine-field allowlist,
+  activation/event/byte limits, terminal reserve, canonical reader, and no-retry
+  sink pass component gates without creating a log file, provider path, host-
+  retention proof, or activation authority
 → obtain accountable protected policy choices and separate authorization for a
   rollback-bound external host change; only its exact change record may precede
   verifier execution and a fresh exact-source re-probe, then abrupt-exit/
   recovery and long-duration qualification drills
-→ implement bounded application logging/emission, complete remaining sanitizer
-  coverage and named independent review, and run one separately registered no-
-  retention preflight before any all-pass activation can authorize exactly one
-  RT0 waveform acquisition
+→ rerun the exact-current-source `rt0_control` Windows sanitizer campaign for
+  the new reader, complete remaining registered parser coverage and named
+  independent review, and run one separately registered no-retention preflight
+  before any all-pass activation can authorize exactly one RT0 waveform
+  acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
 → association and point-source location
 → arrival/shaking/intensity/decision products

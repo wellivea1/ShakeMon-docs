@@ -187,7 +187,8 @@ This component does not replace or currently compose:
 
 - the released production SeedLink adapter;
 - the existing capture-run-ledger or acquisition-exposure ledger;
-- `eewd` application ownership or structured logging;
+- `eewd` application ownership; ADR-0074's separately constructible typed
+  ordinary-log adapter exists but is not composed here;
 - the RT0 result/revocation/deletion/tombstone writer/executor;
 - reference-host capacity/ACL/filesystem/clock monitoring;
 - real abrupt-process-exit recovery mutation or long-duration drills; or
@@ -202,7 +203,9 @@ contact evidence.
 
 Errors expose a bounded top-level operation and category. Nested filesystem
 sources can contain local paths and must not be emitted by ordinary application
-logs. That application logging/redaction enforcement remains a later unit.
+logs. ADR-0074 now enforces the typed redacted ordinary-log boundary and a
+preopened-file adapter, but this owner still does not construct that adapter or
+prove its host file, retention, or deletion state.
 
 ## Deterministic evidence
 

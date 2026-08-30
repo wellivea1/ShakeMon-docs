@@ -183,6 +183,25 @@ policy, host change, verification result, or fresh probe exists. Cloud Files
 enumeration cannot prove absence of unregistered sync tools; owner backup
 inventory cannot prove absence of arbitrary copying; exact ACL and directory
 flush remain point observations; and global SEC-001 stays open.
+ADR-0074 adds one 1,024-byte-bounded canonical ordinary-log event reader to the
+shared `rt0_control` boundary. Its nine-field allowlist denies unknown fields
+and caller-supplied event text; closed schemas/enums, validated identity and
+ordinal, activation ceilings, event/run budgets, terminal reserve, and exact
+canonical bytes are rechecked. The shared target now has 17 reviewed files,
+419 corpus bytes, and 3,327 deterministic cases. The added reader was not
+present in PR #136's 16-seed sanitizer campaign, so that result is not inherited
+by the new path. Hosted run `33298074985` executed zero steps and supplies no
+sanitizer evidence.
+
+The separately registered `eewd` adapter accepts only an already-open empty
+regular file, retains no path, checks exact control/run/ordinal identity, writes
+and flushes only canonical events, and permanently poisons itself on mismatch,
+capacity, write, or flush failure. Its registration binds structured local-only
+redaction, no automatic upload, and a retention ceiling no greater than 86,400
+seconds, but remains configuration rather than host evidence. No actual file,
+non-sync/ACL/exclusive-owner proof, expiry/deletion action, application wiring,
+provider construction, or provider contact exists.
+
 Exact public commit `8aae8ec17079e20a4b8684d55ddbb980e196dd1a`, merged
 through PR #136 at `6e824b2294a525520236a92de26d6b3c0215cf86`, records
 the three owned Windows campaigns described above. Its final helper executed
@@ -192,7 +211,8 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. The separate Windows-verifier, configuration,
+close global SEC-001. The new ordinary-log reader, separate Windows-verifier,
+configuration,
 acquisition-exposure, capture-run-ledger, StationXML, and context targets still
 lack sanitizer campaigns. Observed remote campaigns, longer owned campaigns, a
 named triage owner, future parser boundaries, and any production provider

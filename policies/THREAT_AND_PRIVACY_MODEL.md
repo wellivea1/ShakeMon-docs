@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, and format-1 capture readers, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, and RT0-control targets | Global SEC-001 remains open for the separate Windows-verifier and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, and the 1,024-byte ordinary-log reader, plus bounded owned Windows sanitizer campaigns for the pre-ADR-0074 raw-activation, format-2, and RT0-control targets | Global SEC-001 remains open for the new ordinary-log reader, separate Windows-verifier, and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -165,7 +165,7 @@ that exploitation has occurred.
 | TM-09 | Capture persistence silently blocks or drops the priority path | critical | Existing bounded queue rejects full/closed states and drains accepted work | Current fixture waits for persistence by design. R1 needs a measured nonblocking tee, explicit loss records, priority policy, and overload tests. |
 | TM-10 | Clock rollback/drift fabricates latency or corrupts ordering | high | UTC and monotonic types are distinct; monotonic ordering tests exist | R1 requires clock-quality observation, offset/holdover alarms, injected clock faults, and exclusion/degraded rules. |
 | TM-11 | Configuration error enables a provider or unsafe path | high | Strict TOML, unknown-field rejection, provider enablement rejection, conservative defaults | Signed deployment bundles, least privilege, audit trail, and staged approval are required later. |
-| TM-12 | Credentials, raw payloads, or sensitive paths leak through source, logs, JSON, or reports | high | No credentials exist; payloads are not logged; capture/log/env ignores; examples are secret-free | Local diagnostic paths are sensitive when shared. Add secret scanning and structured redaction before credentials or public issue intake. |
+| TM-12 | Credentials, raw payloads, or sensitive paths leak through source, logs, JSON, or reports | high | No credentials exist; payloads are not logged; capture/log/env ignores; examples are secret-free; ADR-0074 ordinary events accept no caller text, enforce the exact nine-field allowlist, reduce errors to closed categories, and can write only through a registered preopened-file adapter | Local diagnostic paths are sensitive when shared. The adapter does not prove host locality, ACL/exclusive ownership, retention deletion, or the trustworthiness of another sink implementation. Add secret scanning before credentials or public issue intake. |
 | TM-13 | Audit tooling is mistaken for or repurposed as production ingestion | high | Audit is isolated in `xtask`, opt-in, exact-command bounded, and cannot enter data phase in the inventory protocol | Keep it out of daemon/core dependencies; production adapter requires a separate ADR, parser gate, and provider rights. |
 | TM-14 | Provider endpoint, protocol, inventory, or terms drift silently | high | Immutable dated audit evidence and explicit negative result | Living provider inventory, announcement monitoring, compatibility tests, and reauthorization rules are required for R1. |
 | TM-15 | Compromised dependency, action, tool, or build injects behavior | critical | Lockfile, pinned toolchain, action revisions, minimal CI permissions, `cargo deny`, trusted registry policy, no unsafe code | SBOM, release provenance, reproducible-build comparison, secret scanning, signed artifacts, and key ownership remain. |
@@ -209,7 +209,7 @@ work.
 | Raw provider waveform/metadata | not activated; one exact EPOS-France RT0 local policy exists but every G01-G11 gate remains no-go | None until one immutable all-pass activation; then one ACL-restricted hot-local tier under ADR-0065 | Never commit or log; raw redistribution remains prohibited by project policy. |
 | Provider inventory observation | one registered structured result retained | Append-only internal evidence | Internal working repository; cite provider when used. |
 | Local configuration/path | local only | Operator-controlled file; no secrets in TOML | Redact paths before public reports when identifying. |
-| Logs and doctor output | local only | Operator-controlled, bounded retention to be defined for R1 | No automatic upload; redact sensitive path/endpoint context as needed. |
+| Logs and doctor output | local only | ADR-0065 fixes an RT0 maximum of 86,400 seconds; ADR-0074 validates that ceiling but no actual host expiry/deletion owner or result exists. Other operator diagnostics remain separately controlled. | No automatic upload. RT0 ordinary events have an exact typed allowlist; generic diagnostics and copied reports still require path/endpoint review. |
 | Precise user/saved location | prohibited centrally | None | None. Future R2 requires consent and local-first design. |
 | Community-sensor location/device ID | prohibited | None | None. Future use requires separate terms, consent, deletion, minimization, and abuse controls. |
 | Alert interaction/behavior telemetry | prohibited | None | None. Future diagnostics must be opt-in, purpose-limited, and retained briefly. |
@@ -334,10 +334,18 @@ RT0 control/reference-host parser targets: 300,000 aggregate units with no
 crash, timeout, or sanitizer finding. That improves only those exact
 class-5 parser subchecks; the separate Windows-verifier and other registered
 targets, longer/remote observation, named triage, and independent security
-review remain absent. The next host security evidence requires separately
+review remain absent. ADR-0074 now supplies a typed, activation-bound ordinary-
+log emitter and preopened-file adapter: no event API accepts free-form text,
+only the frozen nine fields are representable, and sink failures are closed and
+non-retriable. The strict ordinary-log reader adds one reviewed deterministic
+seed after the prior sanitizer campaign, so it has no exact-current-source
+sanitizer result. No actual host log file, non-sync/ACL/exclusive-owner proof,
+expiry/deletion action, application composition, or provider contact exists.
+The next host security evidence requires separately
 authorized rollback-bound remediation followed by re-observation and abrupt-
-exit/recovery controls. Other unblocked security work remains application
-redaction/logging, remaining parser fuzzing, and transport-threat tests. Provider
+exit/recovery controls. Other unblocked security work begins with the exact-
+current-source `rt0_control` sanitizer rerun, then remaining parser fuzzing and
+transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

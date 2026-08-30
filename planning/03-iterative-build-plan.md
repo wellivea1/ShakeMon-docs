@@ -472,6 +472,36 @@ logging/emission with exact redaction and no provider construction. The host-
 specific policy/remediation/verifier/re-probe dependency remains separately
 authority-bound and unchanged.
 
+ADR-0074's typed ordinary-log boundary is now implemented by exact public
+source commits `9cdc52cc0e20ef2b62f67d909d0f815e63f4d820` and
+`d3635af8732f74844e3f4f76c87fb2cb817b47e7`, merged through PR #137 at
+`8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}`.
+
+The core accepts only an exact validated activation/control pair and numeric
+run ordinal, emits subsets of the frozen nine-field allowlist through closed
+enums, binds all fifteen count/size measures to activation ceilings, reserves a
+terminal event, and enforces 1,024-byte event, 4-MiB run, and 4,098-event hard
+bounds. Sink attempts consume ordinals before I/O and are never retried. The
+`eewd` adapter accepts only an already-open empty regular file and exposes no
+path, tracing, network, upload, provider, rotation, or deletion interface.
+
+Twelve focused tests and the shared deterministic target exercise the boundary.
+One exact committed-tree aggregate passes 1,731 Rust tests, 251 selected Python
+tests, 22 differential cases, and 41,132 non-sanitized fuzz-smoke cases over 188
+reviewed files. Hosted run `33298074985` created 16 zero-step jobs under the
+account-payment/spending-limit refusal and supplies no hosted evidence.
+
+Only the ordinary-log construction/emission and preopened-file adapter
+subchecks pass at evidence classes 5 and 6. No actual log file, retention or
+deletion action, host-locality/ACL proof, application/provider composition,
+activation, or provider contact exists. The prior owned `rt0_control` sanitizer
+campaign predates the new reader and is not inherited. The next bounded action
+is an exact-current-source Windows AddressSanitizer rerun for `rt0_control`,
+followed by the remaining registered parser sanitizer coverage. The separate
+host policy/remediation/verifier/re-probe boundary remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:
