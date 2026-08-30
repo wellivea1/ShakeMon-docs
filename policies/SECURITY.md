@@ -213,6 +213,17 @@ crash, timeout, sanitizer finding, or failure artifact file. Hosted run
 hosted evidence. This closes only those bounded local exact-source gaps; it
 does not prove defect absence, authorize a provider, establish exposure or
 durability, or close global SEC-001.
+Exact public PR #141 registers the existing StationXML admission target in the
+hosted and clean-tree Windows sanitizer runners at `max_len=16777217`, the
+active 16-MiB production-default document ceiling plus one refusal byte. One
+30-byte exact-only compact seed reaches that boundary through fallible
+allocation. The seven-file corpus completed 100,000 owned Windows
+AddressSanitizer units with zero crash, timeout, sanitizer finding, or failure
+artifact file. Hosted run `33305772387` created 21 runner-ID-0 jobs with empty
+step lists and supplies no hosted evidence. This closes only that bounded local
+default-production exact-source gap; it does not cover the separately
+configurable 64-MiB compiled hard maximum, prove defect absence, authorize
+metadata or provider access, or close global SEC-001.
 ADR-0074 adds one 1,024-byte-bounded canonical ordinary-log event reader to the
 shared `rt0_control` boundary. Its nine-field allowlist denies unknown fields
 and caller-supplied event text; closed schemas/enums, validated identity and
@@ -244,8 +255,8 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. StationXML still lacks an honest production-maximum
-harness and owned campaign; context targets still lack owned campaigns.
+close global SEC-001. Context targets still lack owned campaigns, and the
+StationXML configurable 64-MiB hard-maximum disposition remains open.
 Observed remote campaigns, longer owned campaigns, a named triage owner, future parser
 boundaries, and any production provider transport-authentication decision
 remain open.

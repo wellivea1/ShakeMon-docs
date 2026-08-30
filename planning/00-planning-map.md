@@ -471,9 +471,16 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   maximum plus one refusal byte, and both unchanged corpora complete 100,000
   owned Windows AddressSanitizer units with no crash, timeout, finding, or
   artifact file
-→ harden the StationXML harness to reach its 16-MiB production document maximum
-  plus one refusal byte, register and run that honest clean-tree Windows bound,
-  complete context parser coverage and named independent review, and run one
+→ public PR #141 merges at exact tree
+  `c685e86ca979f21329074a011464105c62f4a037`; the StationXML target is
+  registered at the active 16-MiB production-default document maximum plus one
+  refusal byte, one 30-byte exact-only compact seed reaches that bound, and the
+  seven-file corpus completes 100,000 owned Windows AddressSanitizer units with
+  no crash, timeout, finding, or artifact file; the configurable 64-MiB hard
+  maximum is explicitly outside that verdict
+→ register and run `context_manifest`, `context_source_inventory`, and
+  `context_package` in dependency order, complete remaining parser coverage and
+  named independent review, and run one
   separately registered no-retention preflight before any all-pass activation
   can authorize exactly one RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class
