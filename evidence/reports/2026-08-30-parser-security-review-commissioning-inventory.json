@@ -1,0 +1,471 @@
+{
+  "schema_version": "eew.parser-security-review-commissioning-inventory/1",
+  "date": "2026-08-30",
+  "scope": "exact_public_parser_target_source_limit_corpus_campaign_and_human_assignment_inventory_for_independent_security_review_commissioning",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "a1036ffbfb8495cfea3f90d4828fff941e5237a9",
+    "reviewed_source_commit": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
+    "pull_request": 145,
+    "merge_commit": "0d5c360a988decade6fe3f155c53e7d4c4ce43ab",
+    "exact_tree": "065e604f4d83b9ab6a7323879b2c8c7edabfe81b",
+    "changed_files": 7,
+    "additions": 1253,
+    "deletions": 26
+  },
+  "public_artifacts": [
+    {
+      "path": "config/parser-security-review-scope-v1.json",
+      "bytes": 18771,
+      "sha256": "d64b1fd060efad95ebaaafd81c80f67d2a2eb111bab8bdcb93263f2a3ddb0658"
+    },
+    {
+      "path": "xtask/src/parser_security_review_scope.rs",
+      "bytes": 33589,
+      "sha256": "23a5d1649ced4e0d4b7efd9eb58ac34cc0c8b6cc1d117479f03f00afa0d9b652"
+    },
+    {
+      "path": "tools/run-windows-rt0-sanitizers.ps1",
+      "bytes": 9491,
+      "sha256": "f1c5bfe4ba44daf5162f2616a3b2abe89790fdf1bea90f54273f6c499602069e"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 9140,
+      "sha256": "efd85ef1c2a0762c6700667b7407de6e6bab9a1525064ea700b1662036b5d95c"
+    },
+    {
+      "path": "fuzz/Cargo.toml",
+      "bytes": 2731,
+      "sha256": "f6f344db681524242b39c60e2cea6359ea1623ac8f382d3784b029a5002a9367"
+    },
+    {
+      "path": "fuzz/Cargo.lock",
+      "bytes": 38588,
+      "sha256": "0acc5999b453f4cebaa6cc15550c5acd4dd5672fc31963837bea73a7a78bbd5d"
+    },
+    {
+      "path": "config/parser-limit-dispositions-v1.json",
+      "bytes": 4720,
+      "sha256": "2c4d85110d20a645783a9054de8e8b37519c12abe870d57f743759a31478ab02"
+    },
+    {
+      "path": "README.md",
+      "bytes": 77670,
+      "sha256": "0eaceb17431b589bcf200abe9abf228fe78b078e89c0468b0b0afe24463e210d"
+    }
+  ],
+  "mechanical_inventory": {
+    "verdict": "pass",
+    "registered_targets": 16,
+    "fuzz_manifest_targets": 16,
+    "hosted_matrix_targets": 16,
+    "clean_tree_windows_runner_targets": 16,
+    "target_sets_and_limits_identical": true,
+    "strict_unknown_fields_refused": true,
+    "canonical_bytes_required": true,
+    "safe_regular_repository_paths_required": true,
+    "review_source_paths_present": true,
+    "weakened_human_role_requirements_refused": true,
+    "larger_limit_noninheritance_registry_revalidated": true
+  },
+  "corpus_identity": {
+    "schema_version": "eew.fuzz-smoke/15",
+    "targets": 16,
+    "files": 193,
+    "bytes": 74706,
+    "deterministic_cases": 42463,
+    "corpus_set_sha256": "41705308484d113586a6c6470bd258579a32e5447c8d109a47a2097e65d97854",
+    "network_access": false,
+    "raw_provider_data": false,
+    "external_capture_data": false,
+    "external_context_data": true,
+    "sanitizer_instrumented": false
+  },
+  "campaign_policy": {
+    "rustup_toolchain": "nightly-2026-08-11",
+    "cargo_fuzz": "cargo-fuzz 0.13.2",
+    "sanitizer": "address",
+    "runs_per_target": 100000,
+    "timeout_seconds": 5,
+    "rss_limit_mib": 1024,
+    "current_implementation_identity_audit_path": "evidence/reports/2026-08-30-capture-reader-windows-sanitizers.json",
+    "current_implementation_identity_audit_sha256": "93872bfbd00026dbfb23fe0b707b75ac17d13b928fbe1274f71f5ef36e192604",
+    "all_16_current_implementation_identities": "pass",
+    "remote_campaign_observed": false,
+    "longer_scheduled_campaign_observed": false,
+    "absence_of_defects_proven": false
+  },
+  "campaign_evidence_artifacts": [
+    {
+      "id": "provider_audit_campaign",
+      "path": "evidence/reports/2026-08-13-ringserver-streams-xml-implementation.json",
+      "bytes": 18608,
+      "sha256": "8542d13f082bc3bac528af3198f79a288a5c582dfe918ab502602cf5cef0dc3f",
+      "source_commit": "6974633c81f896ae1e14255981cd01837ead382f"
+    },
+    {
+      "id": "inventory_text_campaign",
+      "path": "evidence/reports/2026-08-13-fdsn-station-text-compatibility-implementation.json",
+      "bytes": 8838,
+      "sha256": "fcf4b3c3048773527266e133a0e4f7a8c5166cf7fc6e0023bbb0163c5a6814f6",
+      "source_commit": "897ac518fe345b3320d876f6897fe5b6604deca4"
+    },
+    {
+      "id": "http_response_campaign",
+      "path": "evidence/reports/2026-08-13-https-transport-implementation.md",
+      "bytes": 10418,
+      "sha256": "736f633d92299172b6e7af1ef202e6f594eb32fd6ce5ab2bb2a18c8b5222c784",
+      "source_commit": "3dd8e87504214c2c7d80e1ddf87f6bb2441593d8"
+    },
+    {
+      "id": "rt0_owned_campaigns",
+      "path": "evidence/reports/2026-08-30-rt0-owned-windows-sanitizer.json",
+      "bytes": 9664,
+      "sha256": "c7bfa18a12b3409cab07423a65657ee93904022e5782cafc8bbeaa7c20af3a6a",
+      "source_commit": "8aae8ec17079e20a4b8684d55ddbb980e196dd1a"
+    },
+    {
+      "id": "rt0_windows_verifier_campaigns",
+      "path": "evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.json",
+      "bytes": 11719,
+      "sha256": "937624688354f7e7348d6419c57f798ae565ed097489015a777d22f0f2c0eff8",
+      "source_commit": "3de22ab63805bccbda4d5f42e897968a216039f4"
+    },
+    {
+      "id": "configuration_campaign",
+      "path": "evidence/reports/2026-08-30-configuration-windows-sanitizer.json",
+      "bytes": 9153,
+      "sha256": "a4e085d50a21bb678cb03b8ad7c0ca95a6bdaec8abf9244dce645b135d446b8c",
+      "source_commit": "6740cae81049a015025b18838086a671d0aa383d"
+    },
+    {
+      "id": "capture_ledger_campaigns",
+      "path": "evidence/reports/2026-08-30-capture-ledger-windows-sanitizers.json",
+      "bytes": 12107,
+      "sha256": "3143a3a07c517c609754d1c323b5eaa794c904e87e13e44195a061779897b18f",
+      "source_commit": "06ea5f7de128d65f1f397c9ddfcee71680f85a2f"
+    },
+    {
+      "id": "stationxml_campaign",
+      "path": "evidence/reports/2026-08-30-stationxml-windows-sanitizer.json",
+      "bytes": 9684,
+      "sha256": "fd7f92d2aacc58a08c89877715742b3e927424d6ccac6ba18000bd0a1799a0ea",
+      "source_commit": "d933360e72688e25313d4a37ff28bd6008eec6f8"
+    },
+    {
+      "id": "context_campaigns",
+      "path": "evidence/reports/2026-08-30-context-parser-windows-sanitizers.json",
+      "bytes": 14821,
+      "sha256": "4cc6931431bc6951ca7ffb431ca482260a573f42f07c1f771025870e429e1f0b",
+      "source_commit": "238c85551a4b45a6310c714ea513f5b26060260a"
+    },
+    {
+      "id": "format1_campaigns_and_identity_audit",
+      "path": "evidence/reports/2026-08-30-capture-reader-windows-sanitizers.json",
+      "bytes": 13953,
+      "sha256": "93872bfbd00026dbfb23fe0b707b75ac17d13b928fbe1274f71f5ef36e192604",
+      "source_commit": "cd1eee03712da3a05159189290c142c43cd58f0d"
+    },
+    {
+      "id": "larger_limit_dispositions",
+      "path": "evidence/reports/2026-08-30-parser-limit-dispositions.json",
+      "bytes": 11691,
+      "sha256": "15e30e2cd64ce5f15d7a780e1919cf384b116f2d007e9c7778e74dabc0b64a42",
+      "source_commit": "70dff201942555b3c9e2a3d3494697b282dfccdc"
+    }
+  ],
+  "targets": [
+    {
+      "target": "configuration",
+      "campaign_evidence_id": "configuration_campaign",
+      "sanitizer_max_len_bytes": 65537,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_selected_application_configuration_maximum_plus_one"
+    },
+    {
+      "target": "provider_audit",
+      "campaign_evidence_id": "provider_audit_campaign",
+      "sanitizer_max_len_bytes": 524292,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_largest_registered_seedlink3_wire_maximum_plus_one_with_additional_bounded_subparsers"
+    },
+    {
+      "target": "inventory_text",
+      "campaign_evidence_id": "inventory_text_campaign",
+      "sanitizer_max_len_bytes": 262144,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_harness_below_some_selected_repository_caller_response_ceilings_no_global_maximum_verdict"
+    },
+    {
+      "target": "http_response",
+      "campaign_evidence_id": "http_response_campaign",
+      "sanitizer_max_len_bytes": 262144,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_harness_uses_fixed_test_limits_not_every_selected_repository_caller_ceiling"
+    },
+    {
+      "target": "capture_envelope",
+      "campaign_evidence_id": "format1_campaigns_and_identity_audit",
+      "sanitizer_max_len_bytes": 16842775,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_header_and_payload_maximum_plus_one_refusals_via_compact_seeds"
+    },
+    {
+      "target": "capture_manifest",
+      "campaign_evidence_id": "format1_campaigns_and_identity_audit",
+      "sanitizer_max_len_bytes": 262144,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_harness_with_exact_manifest_maximum_plus_one_refusal_via_compact_seed"
+    },
+    {
+      "target": "capture_v2",
+      "campaign_evidence_id": "rt0_owned_campaigns",
+      "sanitizer_max_len_bytes": 524288,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_multi_reader_harness_with_compact_declared_limit_cases_no_global_maximum_verdict"
+    },
+    {
+      "target": "capture_run_ledger",
+      "campaign_evidence_id": "capture_ledger_campaigns",
+      "sanitizer_max_len_bytes": 66048,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_filename_harness_with_exact_object_maximum_plus_one_refusal"
+    },
+    {
+      "target": "acquisition_exposure",
+      "campaign_evidence_id": "capture_ledger_campaigns",
+      "sanitizer_max_len_bytes": 66048,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_filename_harness_with_exact_object_maximum_plus_one_refusal"
+    },
+    {
+      "target": "raw_capture_activation",
+      "campaign_evidence_id": "rt0_owned_campaigns",
+      "sanitizer_max_len_bytes": 262656,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_harness_with_exact_activation_object_maximum_plus_one_refusal"
+    },
+    {
+      "target": "rt0_control",
+      "campaign_evidence_id": "rt0_windows_verifier_campaigns",
+      "sanitizer_max_len_bytes": 262146,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "bounded_multi_schema_harness_with_compact_per_reader_cases_no_single_global_maximum_verdict"
+    },
+    {
+      "target": "rt0_windows_host_verifier",
+      "campaign_evidence_id": "rt0_windows_verifier_campaigns",
+      "sanitizer_max_len_bytes": 1048577,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_private_input_maximum_plus_one_refusal"
+    },
+    {
+      "target": "context_manifest",
+      "campaign_evidence_id": "context_campaigns",
+      "sanitizer_max_len_bytes": 65537,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_selected_and_compiled_hard_manifest_maximum_plus_one_refusal"
+    },
+    {
+      "target": "context_package",
+      "campaign_evidence_id": "context_campaigns",
+      "sanitizer_max_len_bytes": 2097153,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_selected_bundled_policy_maximum_plus_one_larger_compiled_limit_dormant"
+    },
+    {
+      "target": "context_source_inventory",
+      "campaign_evidence_id": "context_campaigns",
+      "sanitizer_max_len_bytes": 16385,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_selected_pinned_policy_maximum_plus_one_larger_compiled_limit_dormant"
+    },
+    {
+      "target": "stationxml",
+      "campaign_evidence_id": "stationxml_campaign",
+      "sanitizer_max_len_bytes": 16777217,
+      "executed_units": 100000,
+      "campaign_verdict": "pass",
+      "coverage_characterization": "exact_selected_application_default_maximum_plus_one_larger_compiled_limit_dormant"
+    }
+  ],
+  "current_source_identity": {
+    "all_targets_match_a_campaign_identity": true,
+    "basis": "PR_143_artifact_identity_audit_plus_immediately_preceding_exact_source_campaigns; PR_144 and PR_145 changed no listed fuzz target, harness, or parser boundary source",
+    "pr_145_campaigns_run": false,
+    "pr_145_claim": "mechanical_review_scope_and_runner_parity_only"
+  },
+  "human_assignments": {
+    "triage_owner": {
+      "status": "unassigned",
+      "name": null,
+      "accountable_identity": null,
+      "acknowledged_at_utc": null,
+      "required_accountabilities": [
+        "receive_and_severity_classify_findings",
+        "preserve_and_minimize_crash_hang_and_sanitizer_artifacts",
+        "assign_fix_and_regression_ownership",
+        "escalate_incident_and_release_blocks",
+        "maintain_response_and_longer_campaign_schedule"
+      ]
+    },
+    "independent_reviewer": {
+      "status": "unassigned",
+      "name": null,
+      "accountable_identity": null,
+      "independence_attestation": null,
+      "scope_accepted_at_utc": null,
+      "required_deliverables": [
+        "scope_and_source_lineage_confirmation",
+        "target_by_target_findings_including_negative_results",
+        "limit_and_resource_exhaustion_assessment",
+        "dependency_unsafe_and_platform_boundary_assessment",
+        "finding_reproduction_and_disposition_review",
+        "signed_or_hash_bound_final_verdict"
+      ]
+    }
+  },
+  "review_output_contract": {
+    "finding_fields": [
+      "finding_id",
+      "severity",
+      "affected_target_and_source",
+      "input_or_reproduction_sha256",
+      "impact",
+      "observed_result",
+      "recommended_disposition",
+      "triage_owner_response",
+      "regression_evidence",
+      "residual_risk"
+    ],
+    "negative_results_retained": true,
+    "reviewer_verdict_vocabulary": [
+      "pass",
+      "fail",
+      "insufficient_evidence"
+    ],
+    "review_verdict_may_not_close_remote_longer_transport_or_future_parser_gaps": true
+  },
+  "commissioning_readiness": {
+    "mechanical_inventory_complete": true,
+    "campaign_artifacts_hash_bound": true,
+    "named_triage_owner_assigned": false,
+    "named_independent_reviewer_assigned": false,
+    "reviewer_independence_attested": false,
+    "scope_accepted": false,
+    "commission_ready": false,
+    "status": "not_ready_missing_named_triage_owner_and_independent_reviewer"
+  },
+  "authoritative_local_ci": {
+    "command": "cargo xtask ci",
+    "exact_source_commit": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
+    "exact_source_tree": "065e604f4d83b9ab6a7323879b2c8c7edabfe81b",
+    "exit_code": 0,
+    "rust_nextest_passed": 1751,
+    "rust_nextest_failed": 0,
+    "rust_nextest_skipped": 0,
+    "selected_python_passed": 251,
+    "selected_python_failed": 0,
+    "external_xsd_marker_deselected": 1,
+    "libmseed_differential_total": 22,
+    "libmseed_equivalent_accept": 12,
+    "libmseed_both_reject": 3,
+    "libmseed_project_stricter": 6,
+    "libmseed_reference_crash_project_reject": 1,
+    "deterministic_fuzz_cases": 42463,
+    "review_scope_invariant": "pass",
+    "format_check": "pass",
+    "workspace_and_fuzz_check": "pass",
+    "workspace_all_feature_and_fuzz_clippy": "pass",
+    "doctest_and_rustdoc": "pass",
+    "root_and_fuzz_dependency_policy": "pass_with_configured_warnings",
+    "bundled_natural_earth": "pass",
+    "ruff_mypy_typos_actionlint_taplo_repository_lints": "pass"
+  },
+  "excluded_attempts": [
+    {
+      "attempt": "sandboxed_cargo_xtask_ci",
+      "disposition": "excluded_environment_failure",
+      "detail": "all reached gates including 1751 Rust tests, doctests, differential verification, review-scope verification, map-package verification, and 7m16s warning-denied rustdoc passed; the sandbox then exposed the external Cargo advisory-database lock read-only, and the identical command was rerun on the unchanged clean commit with ordinary access"
+    }
+  ],
+  "hosted_observation": {
+    "run_id": 33327330877,
+    "head_sha": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
+    "jobs_created": 24,
+    "jobs_with_runner_id_zero": 24,
+    "jobs_with_empty_steps": 24,
+    "representative_job_id": 99299688355,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+    "hosted_test_evidence": false,
+    "hosted_sanitizer_evidence": false,
+    "hosted_coverage_evidence": false,
+    "cross_platform_evidence": false,
+    "independent_execution_evidence": false
+  },
+  "gate_verdicts": {
+    "parser_security_review_scope_inventory": "pass",
+    "parser_security_review_commissioning": "not_ready",
+    "independent_parser_security_review": "not_run",
+    "sc_rs_10_untrusted_parser_fuzz_boundaries": "partial",
+    "g04_untrusted_input_security": "no_go",
+    "global_sec_001": "open",
+    "aggregate_activation": "no_go"
+  },
+  "remaining_security_gaps": [
+    "named_parser_triage_owner",
+    "named_independent_parser_security_reviewer_and_independence_attestation",
+    "independent_review_execution_and_finding_disposition",
+    "observed_remote_sanitizer_campaigns",
+    "longer_scheduled_owned_campaigns",
+    "inventory_text_selected_caller_ceiling_disposition_or_matching_campaign",
+    "http_response_selected_caller_ceiling_disposition_or_matching_campaign",
+    "production_transport_authentication_disposition",
+    "future_parser_coverage"
+  ],
+  "claims": {
+    "independent_review_performed": false,
+    "named_owner_assigned": false,
+    "absence_of_defects_proven": false,
+    "provider_contact": false,
+    "host_mutation": false,
+    "complete_exposure": false,
+    "durability_or_recovery": false,
+    "latency_or_throughput": false,
+    "availability": false,
+    "scientific_performance": false,
+    "warning_capability": false,
+    "public_candidate_qualification": false,
+    "operational_qualification": false
+  },
+  "completion_status": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "invalid_or_stale": 0,
+    "software_complete": false
+  },
+  "next_bounded_action": "register_and_resolve_the_inventory_text_and_http_response_selected_caller_ceiling_relationships_before_any_review_can_inherit_a_limit_verdict; human_role_assignment_and_review_execution_remain_separate_named_inputs"
+}

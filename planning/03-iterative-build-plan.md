@@ -757,6 +757,34 @@ transport disposition, future parsers, and independent review remain absent.
 The separately authority-bound host policy/remediation/verifier/re-probe
 sequence remains unchanged.
 
+The parser-security review-scope inventory follow-up is now mechanically
+complete through public source commit
+`222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6`, merged through PR #145 at
+`0d5c360a988decade6fe3f155c53e7d4c4ce43ab`, exact tree
+`065e604f4d83b9ab6a7323879b2c8c7edabfe81b`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.{md,json}`.
+The strict public scope binds all 16 targets to their entry-point sources,
+reviewed corpus identities, campaign limits, production-limit sources, and
+pinned runner policy. `fuzz/Cargo.toml`, the hosted matrix, and clean-tree
+Windows runner now have identical target/limit sets; the runner includes the
+three older provider-side targets without claiming a new campaign.
+
+One authoritative local aggregate passed 1,751 Rust tests, 251 selected Python
+tests, 22 differential cases, 42,463 deterministic cases, and all remaining
+gates. Hosted run `33327330877` created 24 runner-ID-0 jobs with empty steps and
+supplies no hosted evidence. The mechanical inventory subcheck passes, but
+commissioning is not ready: no triage owner or independent reviewer is named,
+no independence attestation or scope acceptance exists, and review verdict is
+`not_run`.
+
+The inventory also prevents two bounded campaigns from acquiring broader
+claims: `inventory_text` is below some selected repository-caller response
+ceilings and `http_response` uses fixed test limits rather than every selected
+caller ceiling. The next bounded engineering unit is to register and resolve
+those caller-limit relationships. Human role assignment and actual independent
+review remain separate required inputs. Remote/longer campaigns, transport
+disposition, future parsers, SEC-001 closure, G04, and activation remain open.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

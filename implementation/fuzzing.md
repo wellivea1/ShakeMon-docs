@@ -233,7 +233,7 @@ production. Compact reviewed directives expand to the exact bundled package or
 registered count, index, coordinate, ring, tuple, field, and schema corruptions;
 the corpus does not duplicate upstream GeoJSON.
 
-Fuzz smoke schema 8 now reports:
+At that GIS-1 checkpoint, fuzz smoke schema 8 reported:
 
 | Target | Reviewed files | Encoded bytes | Cases | Corpus SHA-256 |
 |---|---:|---:|---:|---|
@@ -241,36 +241,65 @@ Fuzz smoke schema 8 now reports:
 | `context_source_inventory` | 11 | 2,276 | 1,517 | `2a6de54bf5e5eab72f3a52a487e70af0adda4e0f0e6f25eb7f22b2646d8d7ea7` |
 | `context_package` | 10 | 117 | 1,086 | `c06afc7b7d98c046e76e8a923dd12e76ede4d0b8b331b03237572564e40b5eda` |
 
-Across all nine targets the exact aggregate is 125 files, 47,940 encoded bytes,
-28,107 cases, and corpus-set SHA-256
+Across the nine targets then present, the exact aggregate was 125 files,
+47,940 encoded bytes, 28,107 cases, and corpus-set SHA-256
 `f10e057cbb4168c03799cf2ec42f87c776fda250949a7c82dff5597d5754b4a8`.
-The report marks `external_context_data: true` because the package target uses
-the bundled Natural Earth-derived artifact. It also marks
-`sanitizer_instrumented: false`; none of these three context targets has a
-registered sanitizer campaign yet. Hosted run `32605352758` executed zero
-steps because of the GitHub billing/spending-limit failure and adds no remote
-evidence.
+That report marked `external_context_data: true` because the package target
+used the bundled Natural Earth-derived artifact. It also marked
+`sanitizer_instrumented: false`; none of the three context targets had a
+registered sanitizer campaign at that checkpoint. Hosted run `32605352758`
+executed zero steps because of the GitHub billing/spending-limit failure and
+added no remote evidence.
+
+## Current review-scope registry
+
+Exact public PR #145 adds
+`config/parser-security-review-scope-v1.json` and `cargo xtask
+parser-security-review-scope`. The invariant binds the current 16 targets to
+their fuzz entry points, parser/repository source paths, exact corpus identities,
+campaign limits, production-limit sources, and the PR #144 larger-limit
+registry. It enforces identical target and limit sets across `fuzz/Cargo.toml`,
+the hosted matrix, and the clean-tree Windows runner. The runner now includes
+the three older provider-side targets; that registration is not a new campaign.
+
+Current smoke schema 15 reports 193 files, 74,706 bytes, and 42,463 cases with
+corpus-set SHA-256
+`41705308484d113586a6c6470bd258579a32e5447c8d109a47a2097e65d97854`.
+Every target has one bounded 100,000-unit owned Windows AddressSanitizer
+campaign identity, either exact-current or preserved by an exact source-hash
+audit. The canonical campaign and commissioning inventory is
+`../evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.{md,json}`.
+
+The scope distinguishes coverage rather than flattening it. In particular,
+`inventory_text` has selected repository-caller response ceilings above the
+262,144-byte campaign input bound, while `http_response` fuzzes fixed test
+`ResponseLimits` rather than every selected caller ceiling. Those campaigns
+retain bounded verdicts only. StationXML/source/package larger compiled maxima
+remain dormant and `not_run_no_inherited_verdict`.
 
 ## Remaining SEC-001 scope
 
-The original five reader sub-scopes have local deterministic and sanitizer
-evidence. The StationXML and three GIS context targets have finite deterministic
-smoke only, and global SEC-001 remains open. Before externally
-supplied capture or a production adapter is accepted, it still requires:
+Global SEC-001 remains open. Before externally supplied capture or a production
+adapter is accepted, it still requires:
 
-1. observed pinned Linux sanitizer campaigns and supported-platform parser
+1. registered resolution of the `inventory_text` and `http_response` selected-
+   caller ceiling relationships, without inheriting a broader sanitizer
+   verdict;
+2. observed pinned Linux sanitizer campaigns and supported-platform parser
    checks;
-2. reviewed crash/hang minimization and regression-corpus provenance for any
+3. reviewed crash/hang minimization and regression-corpus provenance for any
    future finding;
-3. a named triage owner and longer scheduled campaign budget before R1;
-4. a provider-specific transport-authentication threat disposition before a
+4. a named triage owner and longer scheduled campaign budget before R1;
+5. a named independent reviewer, independence attestation, accepted exact
+   scope, review execution, and finding disposition;
+6. a provider-specific transport-authentication threat disposition before a
    production live adapter (ADR-0008 covers only the two-request metadata
    audit);
-5. an ADR if evidence changes a format, parser dependency, or unsafe-code policy;
-6. an equivalent shared production-entry-point boundary for each future
+7. an ADR if evidence changes a format, parser dependency, or unsafe-code policy;
+8. an equivalent shared production-entry-point boundary for each future
    untrusted parser.
 
-The local reader evidence does not authorize external capture bytes. The
-promotion trigger remains the first proposal to consume capture not produced by
-the trusted local writer, and every raw-capture feasibility gate remains
-independent.
+The local reader evidence and mechanical review inventory do not authorize
+external capture bytes. The promotion trigger remains the first proposal to
+consume capture not produced by the trusted local writer, and every raw-capture
+feasibility gate remains independent.
