@@ -426,10 +426,16 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   point check merge through public PR #134 at exact tree
   `ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`; no real policy, remediation,
   verification sequence, re-probe, contact, or qualification follows
-→ implement the narrow read-only Windows policy/platform verifier, retaining
-  complete-no-go for missing sync/backup/ACL/structured-clock facts; only a
-  later rollback-bound external change and fresh exact-source re-probe may
-  precede abrupt-exit/recovery and long-duration qualification drills
+→ ADR-0073's narrow read-only Windows policy/platform verifier and protected
+  input formats merge through public PR #135 at exact tree
+  `a4ad2a2dfd64cd9e098582773eedb2c5d3819023`; exact-source/executable/script,
+  Cloud Files, indexing, ACL, directory-point, and pre-existing-clock facts are
+  bounded without mutation/contact, while no real policy, remediation,
+  verification sequence, re-probe, or qualification follows
+→ obtain accountable protected policy choices and separate authorization for a
+  rollback-bound external host change; only its exact change record may precede
+  verifier execution and a fresh exact-source re-probe, then abrupt-exit/
+  recovery and long-duration qualification drills
 → complete owned sanitizer, application/logging, named independent review, and
   one separately registered no-retention preflight before any all-pass
   activation can authorize exactly one RT0 waveform acquisition

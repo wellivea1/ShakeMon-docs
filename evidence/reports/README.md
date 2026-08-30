@@ -771,4 +771,13 @@ Current RT0 format and control-artifact evidence:
   point check. The component binds the immutable no-go, unchanged clock
   thresholds, protected plans/policies/change record, and two observations but
   can produce only ready-for-reprobe or no-go. No platform verifier, host
-  mutation, fresh probe, host qualification, or provider contact exists.
+  mutation, fresh probe, host qualification, or provider contact exists; and
+- [`2026-08-30-rt0-windows-host-verifier.md`](2026-08-30-rt0-windows-host-verifier.md)
+  and its [machine report](2026-08-30-rt0-windows-host-verifier.json),
+  ADR-0073's exact read-only Windows verifier and protected policy/input
+  formats. The component binds exact source/executable/script, performs bounded
+  Cloud Files/root/indexing/ACL/directory-point collection, consumes only two
+  pre-existing clock samples, retains sensitive facts outside repositories, and
+  can produce only ready-for-reprobe or no-go. No real protected policy,
+  remediation, verification result, fresh probe, host qualification, or
+  provider contact exists.

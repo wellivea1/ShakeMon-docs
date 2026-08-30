@@ -78,3 +78,4 @@ Accepted decisions:
 - [`0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md`](0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md)
 - [`0071-retain-protected-negative-first-windows-reference-host-evidence.md`](0071-retain-protected-negative-first-windows-reference-host-evidence.md)
 - [`0072-require-verify-only-windows-host-remediation-evidence.md`](0072-require-verify-only-windows-host-remediation-evidence.md)
+- [`0073-implement-read-only-windows-host-verifier.md`](0073-implement-read-only-windows-host-verifier.md)

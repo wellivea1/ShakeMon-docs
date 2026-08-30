@@ -322,12 +322,16 @@ prepares no token, and qualifies no host. The next security evidence is a
 separate remediation/verification contract for those blockers without
 weakening thresholds. ADR-0072 now supplies that pure verify-only contract and
 binds protected plan/policy/change-record hashes while rejecting mutation,
-network/provider contact, or authority escalation. It creates no platform
-verifier, policy instance, change record, or fresh probe. The next security
-evidence is the narrow read-only Windows policy/platform verifier, followed only
-after separately authorized rollback-bound remediation by re-observation,
-abrupt-exit/recovery controls, owned activation/format/control/parser fuzzing,
-application redaction/logging, and transport-threat tests. Provider
+network/provider contact, or authority escalation. ADR-0073 supplies the narrow
+read-only Windows verifier and strict protected input formats. Native Cloud
+Files enumeration and bounded root/indexing/ACL/directory-point collection
+retain sensitive facts only outside repositories; two pre-existing clock
+samples are consumed without a new time query. No accountable policy instance,
+change record, host remediation, actual verification result, or fresh probe
+exists. The next host security evidence requires separately authorized rollback-
+bound remediation followed by re-observation, abrupt-exit/recovery controls,
+owned activation/format/control/parser fuzzing, application redaction/logging,
+and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 
