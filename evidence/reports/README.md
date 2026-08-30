@@ -798,4 +798,14 @@ Current RT0 format and control-artifact evidence:
   exact nine-field allowlist, activation/event/byte ceilings, terminal reserve,
   canonical bounded reading, and no-retry sink failure. It creates no actual
   log file or provider/application run and supplies no host-locality, ACL,
-  retention/deletion, current-reader sanitizer, hosted, or independent evidence.
+  retention/deletion, current-reader sanitizer, hosted, or independent
+  evidence; and
+- [`2026-08-30-rt0-ordinary-log-windows-sanitizer.md`](2026-08-30-rt0-ordinary-log-windows-sanitizer.md)
+  and its [machine report](2026-08-30-rt0-ordinary-log-windows-sanitizer.json),
+  the exact-current-source owned Windows AddressSanitizer campaign for the
+  shared `rt0_control` target after ADR-0074. All 17 reviewed seeds, including
+  the production ordinary-log reader path, completed 100,000 bounded units with
+  zero crash, timeout, sanitizer finding, or artifact; cleanup restored a clean
+  tree. This closes only that exact local campaign gap. G04 and SEC-001 remain
+  open for other targets, remote/longer evidence, triage, and independent
+  review.

@@ -19,13 +19,13 @@ Public main:        8a2b03b02a1f1763fa5af49c424215107142138d
 Reviewed PR head:   d3635af8732f74844e3f4f76c87fb2cb817b47e7
 Exact public tree:  38345e07eef98b5238c2ae0a25577252cf4fe14b
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: ADR-0074 typed RT0 ordinary logging merged; exact-current-source RT0-control sanitizer rerun next, candidate complete-no-go and payload gated
+Current bounded milestone: exact-current-source RT0-control sanitizer passed for ADR-0074; separate Windows-verifier sanitizer target next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: rerun the owned Windows `rt0_control` AddressSanitizer
-campaign on the exact merged ordinary-log source, then continue the remaining
-registered parser sanitizer targets. Do not inherit the pre-ADR-0074 campaign
-for the newly added reader.
+Next bounded action: extend the clean-tree Windows sanitizer runner to the
+separate `rt0_windows_host_verifier` target, register its exact input ceiling,
+and run an exact-current-source owned campaign before continuing the remaining
+registered parser targets.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -64,7 +64,9 @@ contact a provider, create activation authority, or supply operational evidence.
 The prior separate exact helper command ran 100,000 AddressSanitizer units each
 for `raw_capture_activation`, `capture_v2`, and the then-current `rt0_control`
 target with no crash, timeout, or finding. ADR-0074 added a new reader
-afterward, so an exact-current-source `rt0_control` rerun is still required.
+afterward. The exact merged tree has now rerun `rt0_control` with all 17 seeds:
+100,000 units, zero crash, timeout, sanitizer finding, or artifact, 1,709 new
+units, 20,000 executions/s, and 235 MiB peak RSS. Cleanup restored a clean tree.
 
 Hosted Linux, macOS, additional-Windows, hosted-sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -1683,13 +1685,25 @@ SHA-256 `53930b5673d8c11f0fcf022be1b7543b48ec552fc8669c9b86264f515e158526`.
 Hosted run `33298074985` created 16 zero-step jobs and supplies no hosted
 evidence.
 
+The exact merged tree subsequently completed the current 17-seed
+`rt0_control` Windows AddressSanitizer campaign. Its 100,000 bounded units at
+`max_len=262146` produced zero crash, timeout, sanitizer finding, or artifact;
+observed values were 1,709 new units, 20,000 executions/s, and 235 MiB peak RSS.
+The wrapper removed its copied corpus and restored a clean tree. Canonical
+evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`;
+human and machine SHA-256 values are respectively
+`4724274d0616f4ffad3e71276cb7b84454027e6fca0776edc261f6e3541bc44c`
+and `b9c379464bafe58a7c84fe3b23d903e1f7774646786c55b97af842c9fd921d47`.
+
 The ordinary-log construction/emission and preopened-file adapter component
 subchecks pass at evidence classes 5 and 6. No actual log file, host-locality/
 ACL proof, expiry/deletion result, application/provider composition,
-activation, or provider contact exists. The new reader postdates PR #136's
-owned sanitizer campaign and has deterministic smoke only. SC-RS-01, SC-RS-03,
-and SC-RS-10 remain `partial`; counts remain 21/25/50. G01-G11 and aggregate
-activation remain `no_go`; SEC-001 remains open. No complete exposure,
+activation, or provider contact exists. The new reader's exact-current bounded
+owned sanitizer absence is closed, but remote/longer campaigns, the separate
+Windows-verifier and other targets, triage, and independent review remain.
+SC-RS-01, SC-RS-03, and SC-RS-10 remain `partial`; counts remain 21/25/50.
+G01-G11 and aggregate activation remain `no_go`; SEC-001 remains open. No complete exposure,
 durability/recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim changed.
 
@@ -1702,8 +1716,8 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—first the exact-current-source `rt0_control` sanitizer
-rerun, then remaining parser-sanitizer coverage and independent-review
+and standing-lane work—first extend and run the separate Windows-verifier
+sanitizer target, then remaining parser coverage and independent-review
 preparation—in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
@@ -1748,9 +1762,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, pre-ADR-0074 three-target sanitizer, and typed ordinary-log components present; all payload gates still no-go
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and exact-current RT0-control sanitizer present; all payload gates still no-go
 CI/replay/corpus: 1,731 Rust/local and 251 Python gates healthy; 41,132 corpus cases; run 33298074985 had zero executed steps
-Security/remediation: no SeedLink contact/payload; exact-current RT0-control sanitizer, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, remaining sanitizer coverage, and review remain
+Security/remediation: no SeedLink contact/payload; Windows-verifier and other sanitizer targets, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
 ```
 
 ### H1 user testing

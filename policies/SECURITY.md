@@ -190,8 +190,11 @@ ordinal, activation ceilings, event/run budgets, terminal reserve, and exact
 canonical bytes are rechecked. The shared target now has 17 reviewed files,
 419 corpus bytes, and 3,327 deterministic cases. The added reader was not
 present in PR #136's 16-seed sanitizer campaign, so that result is not inherited
-by the new path. Hosted run `33298074985` executed zero steps and supplies no
-sanitizer evidence.
+by the new path. The exact merged 17-seed target has since completed 100,000
+owned Windows AddressSanitizer units at `max_len=262146` with zero crash,
+timeout, sanitizer finding, or artifact; 1,709 new units, 20,000 executions/s,
+and 235 MiB peak RSS were observed. Hosted run `33298074985` executed zero
+steps and supplies no sanitizer evidence.
 
 The separately registered `eewd` adapter accepts only an already-open empty
 regular file, retains no path, checks exact control/run/ordinal identity, writes
@@ -211,8 +214,7 @@ evidence. This result is bounded generated-input evidence, not proof of defect
 absence or an independent review.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
-close global SEC-001. The new ordinary-log reader, separate Windows-verifier,
-configuration,
+close global SEC-001. The separate Windows-verifier, configuration,
 acquisition-exposure, capture-run-ledger, StationXML, and context targets still
 lack sanitizer campaigns. Observed remote campaigns, longer owned campaigns, a
 named triage owner, future parser boundaries, and any production provider

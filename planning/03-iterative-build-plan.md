@@ -502,6 +502,24 @@ is an exact-current-source Windows AddressSanitizer rerun for `rt0_control`,
 followed by the remaining registered parser sanitizer coverage. The separate
 host policy/remediation/verifier/re-probe boundary remains unchanged.
 
+The exact-current-source ordinary-log sanitizer follow-up is now complete on
+public main `8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`.
+The pinned clean-tree Windows helper ran only `rt0_control` with all 17 reviewed
+seeds and the production ordinary-log reader present: 100,000 units at
+`max_len=262146`, zero crash, timeout, sanitizer finding, or artifact; 1,709
+new units, 20,000 executions/s, and 235 MiB observed peak RSS. Cleanup restored
+a clean tree and no source changed.
+
+This closes only the exact-current owned-sanitizer absence for the new reader.
+G04 remains `no_go`, SC-RS-10 remains `partial`, and SEC-001 remains open for
+the separate Windows-verifier and other registered targets, observed remote and
+longer campaigns, named triage, transport disposition, and independent review.
+The next bounded target is `rt0_windows_host_verifier`: extend the registered
+runner with its exact ceiling and execute the owned campaign. The separate host
+policy/remediation/verifier/re-probe authority boundary remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

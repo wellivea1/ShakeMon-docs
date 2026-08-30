@@ -166,7 +166,7 @@ Possible vectors:
 
 **Mitigation:** bounded parsers/queues, least privilege, multi-source corroboration where truly independent, and visible degraded state.
 
-**Current evidence (2026-08-29):** ADR-0071's protected Windows reference-host
+**Current evidence (2026-08-30):** ADR-0071's protected Windows reference-host
 probe retained bounded, source-bound, redacted evidence and kept every claim
 conservative, but the candidate roots did not prove inheritance protection,
 least privilege, or the registered authorized-reader set. Treat the resulting
@@ -200,9 +200,12 @@ preopened-file adapter. This reduces log-injection and accidental path,
 credential, provider-text, or payload disclosure risk at that component
 boundary. It does not prove the supplied file is local, non-sync,
 ACL-restricted, exclusively owned, or deleted within 24 hours, and the new
-ordinary-log reader has only deterministic smoke rather than an exact-current-
-source sanitizer result. Host retention/trust, current-reader sanitizer,
-remaining parser campaigns, and independent review remain open, so R12 is not
+ordinary-log reader initially had only deterministic smoke. The exact merged
+17-seed `rt0_control` target has now completed 100,000 owned Windows
+AddressSanitizer units with zero crash, timeout, sanitizer finding, or artifact.
+That closes only this bounded exact-source gap. Host retention/trust, the
+separate Windows-verifier and other parser campaigns, remote/longer evidence,
+triage, transport trust, and independent review remain open, so R12 is not
 retired.
 
 ### R13 — Human factors create harm despite scientific accuracy
