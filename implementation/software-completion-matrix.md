@@ -2606,3 +2606,34 @@ G07, G08, G10, G11, every other G01-G11 gate, and aggregate activation remain
 partial, and 50 not implemented. No provider contact, host mutation, complete
 exposure, durability/recovery, latency, throughput, availability, science,
 warning, public-candidate, or operational claim follows.
+
+### Current-lineage supplement — ADR-0074 exact-current Windows sanitizer
+
+This supplement supersedes only the preceding ADR-0074 statement that the new
+ordinary-log reader lacked an exact-current-source owned sanitizer result. It
+changes no completion-matrix row state.
+
+Public main `8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`, completed the clean-tree Windows
+`rt0_control` campaign with all 17 reviewed seeds and the production ordinary-
+log reader present. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`.
+
+Pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and ASan runtime SHA-
+256 `7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`
+ran 100,000 units at `max_len=262146`. The campaign exited 0 with zero crash,
+timeout, sanitizer finding, or artifact; it observed 1,709 new units, 20,000
+executions/s, and 235 MiB peak RSS. The wrapper removed its copied corpus,
+tracked corpora were unchanged, and the public worktree remained clean.
+
+The exact-current `rt0_control` owned-Windows-sanitizer subcheck passes at
+evidence class 5. SC-RS-10 remains `partial`: the separate
+`rt0_windows_host_verifier`, configuration, acquisition-exposure, capture-run-
+ledger, StationXML, context-manifest, context-source-inventory, and context-
+package targets still lack owned campaigns. Remote/longer observation, named
+triage, production transport disposition, future parsers, and independent
+security review also remain absent. G04 and aggregate activation remain
+`no_go`; SEC-001 remains open. Completion counts remain 21 implemented, 25
+partial, and 50 not implemented. No provider contact, host mutation, complete
+exposure, durability/recovery, latency, throughput, availability, science,
+warning, public-candidate, or operational claim follows.

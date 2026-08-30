@@ -267,6 +267,25 @@ No endpoint, DNS lookup, socket, INFO command, waveform command, provider
 payload, credential, actual host log file, retention action, or host mutation
 was used by this milestone.
 
+## Post-implementation sanitizer supplement — 2026-08-30
+
+The exact merged source commit
+`8a2b03b02a1f1763fa5af49c424215107142138d`, tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`, subsequently completed the owned
+Windows `rt0_control` campaign with the new production ordinary-log reader and
+all 17 reviewed seeds present. The pinned helper ran 100,000 units at
+`max_len=262146` with zero crash, timeout, sanitizer finding, or failure
+artifact; it observed 1,709 new units, 20,000 executions/s, and 235 MiB peak
+RSS, then removed the copied corpus and restored a clean tree.
+
+This closes the bounded exact-current-source sanitizer absence identified in
+Decision 17 and the original residual-risk record. It does not prove defect
+absence or provide remote, longer-duration, hosted, cross-platform, independent,
+host-retention, application-run, or provider evidence. G04 remains `no_go`,
+SC-RS-10 remains `partial`, and SEC-001 remains open. Canonical evidence is
+`../evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`.
+The next registered target is the separate `rt0_windows_host_verifier` boundary.
+
 ## Provenance
 
 - `0065-freeze-conservative-rt0-local-data-lifecycle-and-observability.md`
@@ -279,3 +298,4 @@ was used by this milestone.
 - `../policies/THREAT_AND_PRIVACY_MODEL.md`
 - `../policies/PUBLISHING.md`
 - `../evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}`
+- `../evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`

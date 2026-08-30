@@ -107,15 +107,24 @@ The exact local aggregate passes 1,731 Rust tests, 251 selected Python tests, 22
 libmseed differential cases, and 41,132 deterministic fuzz-smoke cases over 188
 files. The ordinary-log seed is part of the shared `rt0_control` target. This is
 component and generated-input evidence at classes 5/6, not an actual RT0 log,
-host-retention result, sanitizer result for the new reader, or operational
-qualification.
+host-retention result, or operational qualification.
+
+The exact merged tree subsequently completed 100,000 owned Windows
+AddressSanitizer units for the 17-seed current `rt0_control` target at
+`max_len=262146`: zero crash, timeout, sanitizer finding, or artifact; 1,709 new
+units, 20,000 executions/s, and 235 MiB observed peak RSS. The wrapper removed
+its copied corpus and restored a clean tree. This closes only the bounded exact-
+current-source sanitizer absence for the new reader; it is not defect-absence,
+hosted, remote, longer-duration, or independent evidence.
 
 Canonical evidence is
-`../evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}`.
+`../evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}` and
+`../evidence/reports/2026-08-30-rt0-ordinary-log-windows-sanitizer.{md,json}`.
 
 ## Next bounded dependency
 
-Rerun the owned Windows `rt0_control` sanitizer campaign on the exact merged
-ordinary-log source so the new reader does not inherit a pre-change sanitizer
-result. Then continue the remaining registered parser sanitizer targets while
-the separate host policy/remediation authority boundary remains unresolved.
+Extend the clean-tree Windows runner to the separate
+`rt0_windows_host_verifier` target, register its exact input ceiling, and run an
+exact-current-source owned campaign. Then continue the remaining registered
+parser sanitizer targets while the separate host policy/remediation authority
+boundary remains unresolved.

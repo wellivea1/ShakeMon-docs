@@ -154,7 +154,7 @@ that exploitation has occurred.
 
 | ID | Threat | Severity | Implemented control | Required control or residual risk |
 |---|---|---|---|---|
-| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, and the 1,024-byte ordinary-log reader, plus bounded owned Windows sanitizer campaigns for the pre-ADR-0074 raw-activation, format-2, and RT0-control targets | Global SEC-001 remains open for the new ordinary-log reader, separate Windows-verifier, and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
+| TM-01 | Oversized or malformed external input causes memory corruption, panic, or resource exhaustion | critical | Safe Rust, fixed header/payload limits, typed errors, local malformed-input tests, shared stable/cargo-fuzz coverage for the audit framing/INFO, FDSN station channel-text, narrow HTTP/1.1, format-1 capture readers, and the 1,024-byte ordinary-log reader, plus bounded owned Windows sanitizer campaigns for current raw-activation, format-2, and RT0-control targets including the post-ADR-0074 reader | Global SEC-001 remains open for the separate Windows-verifier and other registered/future parsers, observed remote and longer campaigns, named triage, independent review, and parser-specific conformance before production provider bytes. |
 | TM-02 | Ambiguous/colliding source identity attaches evidence to the wrong stream | critical | Validated exact and canonical identities are stored separately; no silent normalization | Full FDSN identity, metadata epoch, units, and provider provenance are required before waveform admission. |
 | TM-03 | Plaintext provider traffic or DNS is intercepted or modified | high | Audit-only scope, exact limits, hashes, no retained waveform, and no claims; ADR-0008 adds platform-root Rustls hostname authentication for only the version-2 GeoNet/GEOFON metadata comparison | The older EarthScope audit remains plaintext; DNS has no DNSSEC evidence; production ingestion still requires provider-specific authentication and independent consistency controls. |
 | TM-04 | Old, duplicate, reordered, or forged records appear current | critical | Session, sequence, UTC, monotonic receipt, duplicate policy, immutable IDs | R1 needs resume/reconnect state, replay windows, clock quality, gap/loss ledger, and adversarial tests. |
@@ -338,14 +338,16 @@ review remain absent. ADR-0074 now supplies a typed, activation-bound ordinary-
 log emitter and preopened-file adapter: no event API accepts free-form text,
 only the frozen nine fields are representable, and sink failures are closed and
 non-retriable. The strict ordinary-log reader adds one reviewed deterministic
-seed after the prior sanitizer campaign, so it has no exact-current-source
-sanitizer result. No actual host log file, non-sync/ACL/exclusive-owner proof,
+seed after the prior sanitizer campaign. The exact merged 17-seed target has
+since completed 100,000 owned Windows AddressSanitizer units with zero crash,
+timeout, sanitizer finding, or artifact, closing only that bounded local gap.
+No actual host log file, non-sync/ACL/exclusive-owner proof,
 expiry/deletion action, application composition, or provider contact exists.
 The next host security evidence requires separately
 authorized rollback-bound remediation followed by re-observation and abrupt-
 exit/recovery controls. Other unblocked security work begins with the exact-
-current-source `rt0_control` sanitizer rerun, then remaining parser fuzzing and
-transport-threat tests. Provider
+current-source `rt0_windows_host_verifier` sanitizer target, then remaining
+parser fuzzing and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 
