@@ -764,4 +764,11 @@ Current RT0 format and control-artifact evidence:
   reasons, no ready boundary, no provider contact, and no actual-host
   qualification. Protected paths, SIDs, ACL text, and clock output remain
   outside every repository. Host-remediation verification is next before
-  recovery or long-duration qualification drills.
+  recovery or long-duration qualification drills; and
+- [`2026-08-29-rt0-windows-host-verification-contract.md`](2026-08-29-rt0-windows-host-verification-contract.md)
+  and its [machine report](2026-08-29-rt0-windows-host-verification-contract.json),
+  ADR-0072's exact verify-only contract and corrected Windows directory-flush
+  point check. The component binds the immutable no-go, unchanged clock
+  thresholds, protected plans/policies/change record, and two observations but
+  can produce only ready-for-reprobe or no-go. No platform verifier, host
+  mutation, fresh probe, host qualification, or provider contact exists.

@@ -140,6 +140,19 @@ executed zero steps and supplies no sanitizer evidence. The retained actual-
 host result is no-go for typed probe/filesystem/ACL/clock-monitor reasons and
 prepared no authority. Its point facts do not prove administrator-resistant
 ACLs, crash durability, backup/sync exclusion, clock accuracy, or recovery.
+ADR-0072 adds three more bounded path-free untrusted artifacts for a verify-only
+Windows remediation registration, observation, and result. They bind the exact
+immutable no-go, unchanged clock thresholds, target verifier, protected
+remediation/rollback and sync/backup/ACL/clock policies, one external change
+record, and exactly two unique observations. Incomplete inventory cannot assert
+exclusion; unsafe ACL relationships and stale unavailable-clock values fail
+closed. Even all-pass evidence can authorize only a fresh probe. Mutation, new
+network/provider contact, prepared host authority, host qualification, and
+stronger claims are structurally rejected. The shared target now has 16 files
+and 3,160 deterministic cases; hosted run `33288168301` executed zero steps and
+supplies no sanitizer evidence. The platform verifier and protected policies do
+not yet exist. The corrected directory handle uses `GENERIC_WRITE` for the
+documented flush point check, but does not prove crash durability.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a

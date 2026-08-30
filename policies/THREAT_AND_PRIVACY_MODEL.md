@@ -320,9 +320,14 @@ paths, SIDs, ACL text/rules, and raw clock output outside every repository. Its
 strict redacted result is no-go for probe/filesystem/ACL/clock-monitor reasons,
 prepares no token, and qualifies no host. The next security evidence is a
 separate remediation/verification contract for those blockers without
-weakening thresholds, followed by re-observation, abrupt-exit/recovery controls,
-owned activation/format/control/parser fuzzing, application redaction/logging,
-and transport-threat tests. Provider
+weakening thresholds. ADR-0072 now supplies that pure verify-only contract and
+binds protected plan/policy/change-record hashes while rejecting mutation,
+network/provider contact, or authority escalation. It creates no platform
+verifier, policy instance, change record, or fresh probe. The next security
+evidence is the narrow read-only Windows policy/platform verifier, followed only
+after separately authorized rollback-bound remediation by re-observation,
+abrupt-exit/recovery controls, owned activation/format/control/parser fuzzing,
+application redaction/logging, and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

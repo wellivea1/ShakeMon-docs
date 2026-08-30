@@ -77,3 +77,4 @@ Accepted decisions:
 - [`0069-require-durable-provisional-mapping-before-format-2-acquisition-commit.md`](0069-require-durable-provisional-mapping-before-format-2-acquisition-commit.md)
 - [`0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md`](0070-require-observed-reference-host-readiness-before-rt0-precontact-authority.md)
 - [`0071-retain-protected-negative-first-windows-reference-host-evidence.md`](0071-retain-protected-negative-first-windows-reference-host-evidence.md)
+- [`0072-require-verify-only-windows-host-remediation-evidence.md`](0072-require-verify-only-windows-host-remediation-evidence.md)

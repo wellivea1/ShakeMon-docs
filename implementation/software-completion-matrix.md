@@ -2399,7 +2399,54 @@ activation. G11, every other G01-G11 gate, and aggregate activation remain
 `no_go`. No INFO or waveform command, complete exposure, latency, throughput,
 availability, science, warning, public-candidate, or operational claim follows.
 
-The next dependency is a separate Windows host-remediation/verification
-contract for the observed ACL/filesystem-policy/durability/clock blockers,
-without weakening thresholds. A later safe profile must be re-observed before
+### Current-lineage supplement — ADR-0072 Windows host verification contract
+
+This supplement supersedes the remediation-contract-absent/current-next wording
+above; no completion-matrix row state changes.
+
+ADR-0072 is implemented by exact public source commit
+`5e52125f4b02aeba2e9bb2611fd255b8fa941ea0`, merged through PR #134 at
+`df550de0308908e8374a65009eb357a1af387749`, exact tree
+`ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-29-rt0-windows-host-verification-contract.{md,json}`.
+
+Three strict canonical readers bound registration and observation artifacts to
+128 KiB each and the two-observation result to 512 KiB. They bind the exact
+ADR-0071 no-go source/result/protected-evidence lineage and canonical reason
+set; unchanged clock sources and thresholds; target source/tree/verifier; six
+protected remediation/rollback/sync/backup/ACL/clock-policy hashes; one exact
+external change record; and exactly two unique protected observations.
+Incomplete inventory cannot assert sync or backup exclusion. Least privilege
+requires protected inheritance, required access, the exact authorized-reader
+set, and no unexpected reader or writer. Unavailable or unsynchronized clocks
+cannot carry numeric timing facts. Deterministic assessment can produce only
+`ready_for_reprobe` or no-go. Host mutation, new network/provider contact, a
+prepared-host boundary, actual-host qualification, and stronger claims are
+structurally false; the component grants no remediation or probe authority.
+
+The Windows directory-flush point check now requests the write-capable directory
+handle required by `FlushFileBuffers`. A disposable native diagnostic and the
+real four-root Windows collector unit smoke pass with that access. This is a
+point API correction, not crash/power-loss durability evidence, and it neither
+rewrites ADR-0071 nor removes its complete-no-go disposition.
+
+One exact committed-tree `cargo xtask ci` aggregate passes 1,714 Rust tests,
+251 selected Python tests, 22 libmseed differential cases, and 40,832
+deterministic fuzz-smoke cases over 184 reviewed files. The shared `rt0_control`
+target has 16 reviewed files and 3,160 cases. Hosted run `33288168301` created
+16 jobs with runner ID 0 and zero executed steps under the account-payment/
+spending-limit refusal, so no hosted, sanitizer, coverage, cross-platform, or
+independent execution evidence follows.
+
+The contract/directory-point-correction subcheck passes at evidence classes 5
+and 6. No real policy bundle, remediation/rollback/change record, platform
+verifier, verification registration/result, fresh probe, host qualification,
+or provider contact exists. SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`;
+counts remain 21 implemented, 25 partial, and 50 not implemented. G05/G06/G07/
+G09/G10 and every other G01-G11 gate remain `no_go`; aggregate activation
+remains `no_go`. No complete exposure, durability/recovery, latency, throughput,
+availability, science, warning, public-candidate, or operational claim follows.
+The next dependency is the narrow read-only Windows policy/platform verifier,
+which must preserve no-go for every missing fact. Only a later separately
+authorized rollback-bound remediation and fresh exact-source probe may precede
 abrupt-exit/recovery and long-duration qualification drills.
