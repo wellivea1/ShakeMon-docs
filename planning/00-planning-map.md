@@ -418,9 +418,13 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   `b5ad6b0402849c2df79741ba7055c6d294c41b59`; the full local class-5/6 gate
   passes, hosted run `33281373395` executes zero steps, and no actual host is
   qualified
-→ implement the narrow Windows reference-host probe and retain one protected
-  negative-first capacity/filesystem/ACL/runtime/clock profile and observation
-  record before abrupt-exit/recovery and long-duration drills
+→ ADR-0071's bounded Windows probe merges through public PR #133 at exact tree
+  `ecfc044f7b21f867ff622a8a60b99b287b10ef6b` and retains one protected
+  negative-first result: `complete_no_go` for typed probe/filesystem/ACL/clock-
+  monitor reasons, with no provider contact or host qualification
+→ define and verify Windows ACL/filesystem-policy/durability/clock remediation
+  without weakening thresholds, then re-observe before abrupt-exit/recovery and
+  long-duration qualification drills
 → complete owned sanitizer, application/logging, named independent review, and
   one separately registered no-retention preflight before any all-pass
   activation can authorize exactly one RT0 waveform acquisition

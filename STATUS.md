@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        daa79d20f8dd802082160f3db09d24b2fb1f168b
-Reviewed PR head:   7b275d86d66a2e429dc2f3b37b8dcd99f497cdf7
-Exact public tree:  b5ad6b0402849c2df79741ba7055c6d294c41b59
+Public main:        ec335f2d479d4007ed1064e714f5dc5ca0271418
+Reviewed PR head:   dde322a98d1ea9bce3223da722e281fd2ec470d6
+Exact public tree:  ecfc044f7b21f867ff622a8a60b99b287b10ef6b
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: reference-host schema/assessment/binding foundation merged; protected negative-first Windows probe next, payload still gated
+Current bounded milestone: protected Windows reference-host probe merged and retained complete-no-go; blocker remediation/verification next, payload still gated
 ```
 
 On 2026-08-29 the user confirmed standing authority to push and merge reviewed
@@ -34,28 +34,26 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,698 Rust tests, zero failed or skipped
+1,708 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-39,748 deterministic offline fuzz-smoke cases over 180 reviewed corpus files
+40,019 deterministic offline fuzz-smoke cases over 181 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-reference-host-foundation aggregate was one full
-`cargo xtask ci`
-command on exact committed source with ordinary access to the existing advisory
-and Python caches and exit 0. It locally validates the activation-bound control
-chain's new mandatory path-free host/clock profile and observation readers,
-deterministic ready/no-go assessment, exact four-root and activation/runtime
-binding, observation freshness, and the deterministic corpus. It does not
-implement a platform probe, qualify an actual reference host, create an
-application/provider composition or activation instance, or supply operational
-evidence.
+The authoritative RT0-Windows-probe aggregate was one full `cargo xtask ci`
+command on the exact merged public tree with ordinary access to the existing
+advisory and Python caches and exit 0. It validates the prior reference-host
+foundation plus the Windows-only bounded collector, protected/redacted evidence
+split, strict probe-result reader, tamper/refusal tests, real Windows collector
+smoke, and expanded deterministic corpus. It does not qualify the observed
+host, perform a recovery or long-duration campaign, create an application/
+provider composition or activation instance, or supply operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -108,6 +106,16 @@ account-payment/spending-limit refusal. Public PR #132 is merged at
 `daa79d20f8dd802082160f3db09d24b2fb1f168b`, exact tree
 `b5ad6b0402849c2df79741ba7055c6d294c41b59`. No hosted, sanitizer,
 cross-platform, coverage, actual-host, or independent execution evidence
+follows.
+
+RT0-Windows-probe run `33284769441` targeted exact source commit
+`dde322a98d1ea9bce3223da722e281fd2ec470d6` and created 16 jobs. Every job
+completed in two to four seconds with an empty `steps` array; the inspected
+annotation states that it was not started because recent account payments had
+failed or the spending limit needed to be increased. Public PR #133 is merged
+at `ec335f2d479d4007ed1064e714f5dc5ca0271418`, exact tree
+`ecfc044f7b21f867ff622a8a60b99b287b10ef6b`. No hosted, sanitizer,
+cross-platform, coverage, second-host, or independent execution evidence
 follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
@@ -1392,15 +1400,72 @@ sent; and no provider, complete-exposure, actual-host qualification,
 durability/recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0071 Windows negative-first host probe
+
+ADR-0071 is implemented by exact public source commit
+`dde322a98d1ea9bce3223da722e281fd2ec470d6`, merged through PR #133 at
+`ec335f2d479d4007ed1064e714f5dc5ca0271418`, exact tree
+`ecfc044f7b21f867ff622a8a60b99b287b10ef6b`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-windows-reference-host-probe.{md,json}`; the
+implementation contract is `implementation/rt0-windows-reference-host-probe.md`.
+The human and machine evidence SHA-256 values are respectively
+`defbeace1967f5e47566de113da1758fb4cb5733ff9c7cd51b177bfa967d02fa`
+and `ed7eb3daaaebf8cc06357e6bd4e96a58d272be34e4705e3f2dd715560474d687`.
+ADR-0071 and the implementation contract SHA-256 values are respectively
+`c4a97180a4f31f99468d0e7ff516df79c37764394ee28999c4a4b90a80f03ebf`
+and `436f62bba80d4048ebcdd7686c51a5da4d8670898c2d06d4657e3a54f8e5e378`.
+
+The Windows-only collector requires an exact clean source tree; four existing
+absolute, identity-distinct, non-nested, non-repository raw/ledger/output/
+retention roots; and disjoint create-new protected/internal outputs. It takes
+exactly two observations, bounds the local platform sidecar to 20 seconds and
+1 MiB per output stream, and exercises create-new/write/file-sync/read-back/
+remove, no-clobber, link count, directory flush, volume/capacity, ACL, runtime,
+and clock facts without constructing a provider.
+
+The exact protected artifact remains outside every repository. Its 23,409-byte
+length and SHA-256
+`d36b3f363df3c4976583e5c7c2766ab5eb3ae9bcca7c85df3bb42b29e7b3efb9`
+match the strict path-free result; the path, SIDs, ACL text/rules, and raw clock
+output are not recorded. The canonical result SHA-256 is
+`ed7eb3daaaebf8cc06357e6bd4e96a58d272be34e4705e3f2dd715560474d687`.
+Its shared 512-KiB reader revalidates exact source/executable/script/nested
+hashes, two run-bound observations, deterministic assessment, ready-only
+constructor result, and conservative claim boundary. The `rt0_control` corpus
+now has 13 reviewed files and 2,347 deterministic cases.
+
+The actual-host result is `complete_no_go` for `probe_failure`,
+`unsafe_filesystem`, `unsafe_acl`, and `clock_monitor_unavailable`. It confirms
+adequate point capacity, fixed local NTFS, four distinct non-repository roots,
+required create/write/sync/read/remove/no-clobber behavior, one-link probe
+files, and stable two-point identities. Directory-durability, non-sync/backup/
+indexing policy, ACL inheritance/least privilege/authorized readers, and a
+usable offset/uncertainty/last-success clock monitor remain unproved or false.
+No ready boundary was prepared, no provider was contacted, and no actual host
+was qualified.
+
+One exact merged-tree aggregate passes 1,708 Rust tests, 251 selected Python
+tests, 22 libmseed differential cases, and 40,019 deterministic fuzz-smoke cases
+over 181 reviewed files. Hosted run `33284769441` created 16 jobs but every job
+executed zero steps.
+
+The bounded collector/result-reader implementation subcheck passes at evidence
+classes 5 and 6 plus one direct protected point-observation sequence. Candidate-
+host qualification is `no_go`. SC-CR-09, SC-RS-03, and SC-RS-10 remain
+`partial`; counts remain 21/25/50. G05/G06/G07/G09/G10 and every other G01-G11
+gate remain `no_go`; aggregate activation remains `no_go`. No INFO or waveform
+command, complete exposure, durability/recovery, latency, throughput,
+availability, science, warning, public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement the narrow Windows reference-host probe and
-retain one protected negative-first capacity/filesystem/ACL/runtime/clock
-profile and observation record without constructing a provider path. A ready
-disposition is permitted only if exact observed facts pass; otherwise retain
-the no-go result. Then continue registered abrupt-exit/
-recovery, long-run, owned sanitizer, application/logging, and independent-review
-units in dependency order.
+Immediate bounded action: define and implement a separate Windows host-
+remediation/verification contract for the exact observed ACL, filesystem-policy,
+directory-durability, and clock-monitor blockers without weakening thresholds.
+Retain the immutable no-go baseline and re-observe a safe candidate before
+registered abrupt-exit/recovery and long-duration qualification drills. Then
+continue owned sanitizer, application/logging, and independent-review units in
+dependency order.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1444,9 +1509,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, and reference-host binding components present; all payload gates still no-go
-CI/replay/corpus: 1,698 Rust/local and 251 Python gates healthy; run 33281373395 had zero executed steps
-Security/remediation: no SeedLink contact/payload; actual host evidence, recovery/long-run drills, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, and negative-first Windows probe present; all payload gates still no-go
+CI/replay/corpus: 1,708 Rust/local and 251 Python gates healthy; run 33284769441 had zero executed steps
+Security/remediation: no SeedLink contact/payload; observed host blockers, recovery/long-run drills, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing

@@ -314,12 +314,15 @@ storage identities/inventory, and classifies ambiguity without mutation. It has
 no application/provider constructor; application/provider selection remains
 disabled, and the applicable hosted jobs executed zero steps.
 The reference-host component makes exact redacted profile/observation facts and
-a fresh ready-only token mandatory before pre-contact authority, but it neither
-collects nor qualifies those facts. The next security evidence is a narrow
-Windows probe and protected negative-first ACL/filesystem/runtime-identity/clock
-record, followed by abrupt-exit/recovery controls, owned activation/format/
-control/parser fuzzing, application redaction/logging, and transport-threat
-tests. Provider
+a fresh ready-only token mandatory before pre-contact authority. ADR-0071 now
+collects one exact protected negative-first Windows sequence while keeping
+paths, SIDs, ACL text/rules, and raw clock output outside every repository. Its
+strict redacted result is no-go for probe/filesystem/ACL/clock-monitor reasons,
+prepares no token, and qualifies no host. The next security evidence is a
+separate remediation/verification contract for those blockers without
+weakening thresholds, followed by re-observation, abrupt-exit/recovery controls,
+owned activation/format/control/parser fuzzing, application redaction/logging,
+and transport-threat tests. Provider
 bytes remain outside the production capture path while global SEC-001, named
 ownership, production transport review, and activation are open.
 

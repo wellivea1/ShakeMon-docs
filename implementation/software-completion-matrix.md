@@ -2339,3 +2339,67 @@ complete exposure, host qualification, durability/recovery, latency, throughput,
 availability, scientific, warning, public-candidate, or operational claim
 follows. A narrow protected negative-first Windows host probe is next while
 provider construction remains unreachable.
+
+### Current-lineage supplement — ADR-0071 Windows negative-first host probe
+
+This supplement supersedes the platform-probe-absent and current-next wording
+in the cumulative SC-CR-09, SC-RS-03, and SC-RS-10 narratives above; their row
+states do not change.
+
+ADR-0071 is implemented by exact public source commit
+`dde322a98d1ea9bce3223da722e281fd2ec470d6`, merged through PR #133 at
+`ec335f2d479d4007ed1064e714f5dc5ca0271418`, exact tree
+`ecfc044f7b21f867ff622a8a60b99b287b10ef6b`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-windows-reference-host-probe.{md,json}`.
+
+The Windows-only collector requires an exact clean source tree; four absolute,
+identity-distinct, non-nested, non-repository roots; a new protected artifact
+outside every repository and disjoint from the roots; and a new internal
+redacted result. Two observations exercise exact create-new/write/file-sync/
+read-back/removal, no-clobber, link-count, directory-flush, volume/capacity,
+ACL, runtime, and local-clock facts through a deadline/output-bounded sidecar.
+Paths, SIDs, ACL text/rules, and raw clock output remain only in the protected
+artifact; the canonical result binds its hash/length plus exact source,
+executable, script, profiles, observations, assessment, and conservative claim
+limits.
+
+The new 512-KiB-bounded `eew.rt0-reference-host-probe-result/1` core reader
+denies unknown/noncanonical/overbound input, revalidates every nested artifact
+and hash, requires exact run-bound identities and two contiguous observations,
+rederives the assessment and ready-only boundary result, and rejects any
+provider-contact or actual-host-qualification claim. The shared `rt0_control`
+target now has 13 reviewed files and 2,347 deterministic cases.
+
+The retained actual-host result is `complete_no_go` for `probe_failure`,
+`unsafe_filesystem`, `unsafe_acl`, and `clock_monitor_unavailable`. It confirms
+adequate point capacity, fixed local NTFS, four distinct non-repository roots,
+required create/write/sync/read/remove access, no-clobber, single-link probe
+files, and stable two-point identities. It does not establish directory crash
+durability, non-sync/backup/indexing policy, least-privilege/authorized-reader
+ACL state, or clock offset/uncertainty/last-success monitoring. No ready token
+was prepared, no provider was contacted, and no host was qualified.
+
+One exact merged-tree `cargo xtask ci` aggregate passes 1,708 Rust tests, 251
+selected Python tests, 22 libmseed differential cases, and 40,019 deterministic
+fuzz-smoke cases over 181 reviewed files. Hosted run `33284769441` created 16
+jobs but every job executed zero steps under account-payment/spending-limit
+refusal, so no hosted, sanitizer, coverage, cross-platform, or independent
+execution evidence follows.
+
+The bounded collector/result-reader implementation subcheck passes at evidence
+classes 5 and 6 plus one direct protected point-observation sequence. Candidate-
+host qualification is `no_go`. SC-CR-09, SC-RS-03, and SC-RS-10 remain
+`partial`; counts remain 21 implemented, 25 partial, and 50 not implemented.
+G05 remains `no_go` because usable clock facts and long-run evidence are absent.
+G06/G07/G09 remain `no_go` because the observed filesystem/ACL blockers and
+durability/destructive/abrupt-exit/recovery/long-run gaps remain. G04 remains
+`no_go` without owned sanitizer and independent security review. G08/G10 remain
+`no_go` without application/provider composition and one immutable all-pass
+activation. G11, every other G01-G11 gate, and aggregate activation remain
+`no_go`. No INFO or waveform command, complete exposure, latency, throughput,
+availability, science, warning, public-candidate, or operational claim follows.
+
+The next dependency is a separate Windows host-remediation/verification
+contract for the observed ACL/filesystem-policy/durability/clock blockers,
+without weakening thresholds. A later safe profile must be re-observed before
+abrupt-exit/recovery and long-duration qualification drills.
