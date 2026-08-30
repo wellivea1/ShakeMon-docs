@@ -178,6 +178,12 @@ exact external change record before two verify-only observations can advance
 only to re-probe. This narrows evidence substitution and mutation risk but does
 not supply the policy, harden the ACL, or retire R12.
 
+ADR-0073 supplies the strict protected ACL format and read-only exact owner/
+rules/inheritance/authorized-principal collector. It refuses automatic mutation
+and incomplete facts, but no accountable policy instance or ACL change exists.
+The ADR-0071 `unsafe_acl` result remains controlling and R12 remains observed
+and open.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.
@@ -218,6 +224,11 @@ observation are required before recovery or long-run evidence.
 ADR-0072 prevents the failed clock thresholds from being weakened and requires
 a policy-bound structured monitor with two fresh observations. No monitor or
 actual timing result exists, so R15 remains observed and open.
+
+ADR-0073 can consume exactly two pre-existing local structured samples and
+converts stale input to unavailable facts without starting a time query. No real
+monitor policy, monitor implementation, usable sample, holdover campaign, or
+sleep/resume campaign exists, so R15 remains observed and open.
 
 ### R16 — Providers and protocols change
 

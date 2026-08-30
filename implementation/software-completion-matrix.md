@@ -2450,3 +2450,62 @@ The next dependency is the narrow read-only Windows policy/platform verifier,
 which must preserve no-go for every missing fact. Only a later separately
 authorized rollback-bound remediation and fresh exact-source probe may precede
 abrupt-exit/recovery and long-duration qualification drills.
+
+### Current-lineage supplement — ADR-0073 read-only Windows host verifier
+
+This supplement supersedes the platform-verifier-absent/current-next wording
+above; no completion-matrix row state changes.
+
+ADR-0073 is implemented by exact public source commit
+`5333523c514335ebf03ed172ae15759bb5f33e25`, merged through PR #135 at
+`5280f92e9617ea1dd03ecf27a686ff5c9afa648a`, exact tree
+`a4ad2a2dfd64cd9e098582773eedb2c5d3819023`. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-rt0-windows-host-verifier.{md,json}`.
+
+The Windows-only command requires a clean committed tree and binds exact source,
+tree, executable, script, ADR-0071 baseline, and ADR-0072 registration. Its
+canonical 1-MiB protected input embeds separately hashable remediation,
+rollback, sync, backup, ACL, and structured-clock policies; one exact external
+change record; and two pre-existing clock samples. It refuses unknown or
+noncanonical input, hash/threshold drift, incomplete inventories asserting
+exclusion, failed-change success, automatic mutation, new network/provider
+contact, repository/private-path overlap, and output replacement.
+
+Native `StorageProviderSyncRootManager` enumeration supplies registered Cloud
+Files roots without provider construction/contact. Protected inputs supply the
+complete declared non-Cloud and owned-backup inventories. A fixed 20-second,
+1-MiB-bounded local script reads indexing and exact ACL facts and performs the
+write-capable directory-flush point check. It applies no ACL, attribute, sync,
+backup, service, or clock change and initiates no time query. Two pre-existing
+structured clock samples are age/binding checked. Sensitive paths, SIDs, ACL
+rules, inventories, plans, records, and samples remain in create-new/read-back
+private evidence bounded to 4 MiB outside every repository; only the strict
+path-free ADR-0072 result is written internally and revalidated.
+
+Five focused tests cover exact canonical/nested binding, synthetic all-pass
+ready-for-reprobe-only behavior, failed/missing-fact typed no-go, deterministic
+private fuzz parsing, and real Windows four-disposable-root plus Cloud Files
+collection. The separate verifier smoke target has three reviewed files, 11
+bytes, 133 cases, and SHA-256
+`91486d41c24d8aaa13929046b4702a298defe35a5659a2fd6964d072006d5070`.
+One exact committed-tree aggregate passes 1,719 Rust tests, 251 selected Python
+tests, 22 libmseed differential cases, and 40,965 deterministic fuzz-smoke cases
+over 187 files. Hosted run `33292269907` created 16 runner-ID-0 jobs with zero
+steps and supplies no hosted, sanitizer, coverage, cross-platform, or
+independent evidence.
+
+The read-only verifier component and protected format subchecks pass at evidence
+classes 5 and 6. No real protected policy, registration, change record,
+remediation, verification result, fresh probe, host qualification, or provider
+contact exists. SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`; counts remain
+21 implemented, 25 partial, and 50 not implemented. G05/G06/G07/G09/G10 and
+every other G01-G11 gate remain `no_go`; aggregate activation remains `no_go`.
+No complete exposure, durability/recovery, latency, throughput, availability,
+science, warning, public-candidate, or operational claim follows.
+
+The next host-specific dependency is accountable protected policy authorship
+and separately authorized rollback-bound remediation. Only an exact external
+change record may precede verifier execution and a fresh exact-source probe.
+Repository push/merge authority does not authorize host mutation. Other
+unblocked software-completion and standing-lane work may continue without
+substituting for this missing host evidence.

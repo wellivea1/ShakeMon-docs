@@ -414,15 +414,39 @@ tests, 22 differential cases, and 40,832 deterministic fuzz-smoke cases over
 184 reviewed files. Hosted run `33288168301` created 16 jobs with runner ID 0
 and zero steps under the account-payment/spending-limit refusal.
 
-No actual registration, protected policy bundle, remediation/rollback/change
-record, platform verification, or fresh probe exists. The candidate remains
-`no_go`. The next dependency-ordered unit is a narrow read-only Windows policy/
-platform verifier that instantiates ADR-0072 and preserves no-go for every
-missing fact. A later separately authorized, rollback-bound external change and
-fresh safe profile must precede registered abrupt-exit/recovery and long-
-duration qualification drills, followed by owned sanitizer, application/
-logging, independent review, the separate no-retention preflight, and any
-immutable all-pass activation.
+ADR-0073's read-only Windows host verifier and protected policy/input formats are
+now implemented by exact public source commit
+`5333523c514335ebf03ed172ae15759bb5f33e25`, merged through PR #135 at
+`5280f92e9617ea1dd03ecf27a686ff5c9afa648a`, exact tree
+`a4ad2a2dfd64cd9e098582773eedb2c5d3819023`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-windows-host-verifier.{md,json}`.
+
+The exact executable/script/source identity and 1-MiB canonical protected input
+bind the ADR-0072 registration, remediation/rollback plans, sync/backup/ACL/
+clock policies, external change record, and two pre-existing clock samples.
+Native Cloud Files enumeration plus a fixed bounded script collect indexing,
+exact ACL, and write-capable directory-point facts. Private evidence is create-
+new/read-back outside repositories and the redacted result is revalidated.
+Mutation, new time/network/provider contact, a prepared host boundary, and host
+qualification remain false. Missing or failed facts yield complete-no-go; an
+all-pass set can yield only ready-for-reprobe.
+
+One exact committed-tree aggregate passes 1,719 Rust tests, 251 selected Python
+tests, 22 differential cases, and 40,965 deterministic fuzz-smoke cases over 187
+reviewed files. Hosted run `33292269907` created 16 runner-ID-0 jobs with zero
+steps under the account-payment/spending-limit refusal.
+
+No actual registration, protected policy instance, remediation/rollback/change
+record, verification result, or fresh probe exists. The candidate remains
+`no_go`. The next host-specific dependency is accountable protected policy
+authorship plus separately authorized rollback-bound remediation, followed by
+verifier execution and a fresh safe profile. That host mutation is not implied
+by repository publication authority. While it remains unapproved, continue
+other unblocked software-completion and standing-lane work, including owned
+sanitizer and application/logging preparation, without substituting it for the
+missing host evidence. Actual safe re-probe must still precede registered abrupt-
+exit/recovery and long-duration qualification drills, independent review, the
+separate no-retention preflight, and any immutable all-pass activation.
 
 ## 8. Iteration 1 — replay and ledger
 

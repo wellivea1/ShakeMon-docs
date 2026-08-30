@@ -1,4 +1,4 @@
-# Project status — 2026-08-29
+# Project status — 2026-08-30
 
 This file is the current execution cursor. Git history, ADRs, experiment records,
 and reports preserve milestone history.
@@ -15,47 +15,50 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        df550de0308908e8374a65009eb357a1af387749
-Reviewed PR head:   5e52125f4b02aeba2e9bb2611fd255b8fa941ea0
-Exact public tree:  ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd
+Public main:        5280f92e9617ea1dd03ecf27a686ff5c9afa648a
+Reviewed PR head:   5333523c514335ebf03ed172ae15759bb5f33e25
+Exact public tree:  a4ad2a2dfd64cd9e098582773eedb2c5d3819023
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: verify-only Windows remediation contract merged; read-only platform verifier and protected policies next, candidate complete-no-go and payload gated
+Current bounded milestone: read-only Windows verifier merged; accountable protected policies and separately authorized rollback-bound remediation next, candidate complete-no-go and payload gated
 ```
 
-On 2026-08-29 the user confirmed standing authority to push and merge reviewed
+On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
-publication-approval stop. This does not authorize making either repository
-public, publishing a release/archive, widening the export boundary, or placing
-internal/provider artifacts in the source repository; `policies/PUBLISHING.md`
-remains authoritative for those actions.
+publication-approval stop. Private pushes and merges are treated as reversible
+repository operations. This does not authorize making either repository public,
+publishing a release/archive, widening the export boundary, or placing internal/
+provider artifacts in the source repository; `policies/PUBLISHING.md` remains
+authoritative for those actions.
 
 The exact merged tree completed the authoritative local aggregate gate on one
 Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,714 Rust tests, zero failed or skipped
+1,719 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-40,832 deterministic offline fuzz-smoke cases over 184 reviewed corpus files
+40,965 deterministic offline fuzz-smoke cases over 187 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-Windows-verification-contract aggregate was one full
+The authoritative RT0-Windows-host-verifier aggregate was one full
 `cargo xtask ci` command on the exact committed public source tree with ordinary
 access to the existing advisory and Python caches and exit 0. It validates the
-prior reference-host probe plus three strict verify-only readers, deterministic
-assessment, protected-hash and threshold binding, tamper/refusal tests, the
-corrected real Windows directory-flush collector smoke, and expanded corpus.
-It does not implement a platform verifier or protected policy, mutate or qualify
-the observed host, perform a fresh probe, recovery, or long-duration campaign,
-create an application/provider composition or activation instance, or supply
-operational evidence.
+prior reference-host probe and verify-only readers plus the exact-source/
+executable/script-bound read-only verifier, canonical protected input formats,
+native Cloud Files enumeration, bounded indexing/ACL/directory-point collector,
+pre-existing-clock consumption, private/redacted separation, typed no-go and
+synthetic ready-for-reprobe paths, and expanded corpus. It does not author an
+actual protected policy, mutate or qualify the observed host, produce a real
+verification result, perform a fresh probe, recovery, or long-duration
+campaign, create an application/provider composition or activation instance,
+or supply operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -129,6 +132,16 @@ Public PR #134 is merged at `df550de0308908e8374a65009eb357a1af387749`,
 exact tree `ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`. No hosted,
 sanitizer, cross-platform, coverage, second-host, or independent execution
 evidence follows.
+
+RT0-Windows-host-verifier run `33292269907` targeted exact source commit
+`5333523c514335ebf03ed172ae15759bb5f33e25` and created 16 jobs. Every job
+completed in two to four seconds with runner ID 0 and an empty `steps` array;
+the inspected annotation states that it was not started because recent account
+payments had failed or the spending limit needed to be increased. Public PR
+#135 is merged at `5280f92e9617ea1dd03ecf27a686ff5c9afa648a`, exact tree
+`a4ad2a2dfd64cd9e098582773eedb2c5d3819023`. No hosted, sanitizer,
+cross-platform, coverage, second-host, or independent execution evidence
+follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
 executed steps under the same billing/spending-limit annotation. Public PR #122
@@ -1520,17 +1533,67 @@ and SC-RS-10 remain `partial`; counts remain 21/25/50. No INFO or waveform
 command, complete exposure, durability/recovery, latency, throughput,
 availability, science, warning, public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0073 read-only Windows host verifier
+
+ADR-0073 is implemented by exact public source commit
+`5333523c514335ebf03ed172ae15759bb5f33e25`, merged through PR #135 at
+`5280f92e9617ea1dd03ecf27a686ff5c9afa648a`, exact tree
+`a4ad2a2dfd64cd9e098582773eedb2c5d3819023`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-windows-host-verifier.{md,json}`; the
+implementation record is `implementation/rt0-windows-host-verifier.md`. The
+human and machine evidence SHA-256 values are respectively
+`f4505b0d0c60ab874f58b1ad1c4e8b0a8737cc60a75c56056c72cffb0c95777b`
+and `fa1878e1bcb0c2a76e758a217f29d3f7182129c3f11782850c56b5c91547918a`.
+ADR-0073 and the implementation record SHA-256 values are respectively
+`278c7564c4673bdbe799e7f64b597223490d80a0799f290ee3dac3cd9bb99cc6`
+and `d50f48fab81a04ff6f41aa380ad88f895d016b4322e85ffbf9319af0ea876dbc`.
+
+The verifier requires a clean committed tree and binds exact source/tree,
+current executable, embedded script, ADR-0071 baseline, and ADR-0072
+registration. Its canonical 1-MiB protected input contains separately hashable
+remediation/rollback plans, sync/backup/ACL/clock policies, one external change
+record, and two pre-existing clock samples. Automatic mutation, new network/
+time/provider contact, prepared-host authority, and actual-host qualification
+are false. Failed changes and missing facts preserve typed no-go.
+
+Native `StorageProviderSyncRootManager` enumeration supplies registered Cloud
+Files roots without provider construction/contact. Protected policies supply
+complete declared non-Cloud and owned-backup inventories. A fixed 20-second,
+1-MiB-bounded local script reads indexing and exact ACL facts and performs the
+write-capable directory-flush point check on four exact roots. It changes no ACL,
+attribute, service, sync, backup, or clock state. Sensitive paths, SIDs, rules,
+inventories, plans, change records, and samples remain in a create-new/read-back
+4-MiB-bounded private artifact outside all repositories; the path-free result is
+strictly revalidated after write.
+
+One exact committed-tree `cargo xtask ci` aggregate passes 1,719 Rust tests,
+251 selected Python tests, 22 libmseed differential cases, and 40,965
+deterministic fuzz-smoke cases over 187 reviewed files. The separate verifier
+target has three reviewed files, 11 bytes, 133 cases, and SHA-256
+`91486d41c24d8aaa13929046b4702a298defe35a5659a2fd6964d072006d5070`.
+Hosted run `33292269907` created 16 runner-ID-0 jobs with zero steps under the
+account-payment/spending-limit refusal.
+
+The read-only verifier and protected format subchecks pass at evidence classes
+5 and 6. No actual protected policy instance, verification registration/result,
+external change record, remediation, fresh probe, or host qualification exists.
+The candidate remains `complete_no_go`; every G01-G11 gate and aggregate
+activation remain `no_go`. SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`;
+counts remain 21/25/50. No INFO or waveform command, complete exposure,
+durability/recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: implement the narrow read-only Windows policy/platform
-verifier and protected policy formats required by ADR-0072. It must retain
-complete-no-go for every missing sync, backup, ACL, indexing, durability, or
-structured-clock fact and must neither mutate the host nor initiate contact.
-Only after a separately authorized rollback-bound remediation should that
-verifier run and a fresh exact-source probe re-observe the candidate before
-registered abrupt-exit/recovery and long-duration qualification drills. Then
-continue owned sanitizer, application/logging, and independent-review units in
-dependency order.
+Immediate host-specific action: obtain accountable protected sync, backup, ACL,
+and clock-policy choices plus separate authorization for rollback-bound external
+remediation. Only after exact plans/registration and a change record exist may
+the verifier run and a fresh exact-source probe re-observe the candidate before
+registered abrupt-exit/recovery and long-duration qualification drills.
+Repository push/merge authority does not authorize those host changes. While
+that boundary remains unapproved, continue other unblocked software-completion
+and standing-lane work—owned sanitizer, application/logging, and independent-
+review preparation—in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1574,9 +1637,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, and verify-only contract present; all payload gates still no-go
-CI/replay/corpus: 1,714 Rust/local and 251 Python gates healthy; 40,832 corpus cases; run 33288168301 had zero executed steps
-Security/remediation: no SeedLink contact/payload; platform verifier/policies, observed host blockers, recovery/long-run drills, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only contract, and read-only verifier present; all payload gates still no-go
+CI/replay/corpus: 1,719 Rust/local and 251 Python gates healthy; 40,965 corpus cases; run 33292269907 had zero executed steps
+Security/remediation: no SeedLink contact/payload; real protected policy/remediation/verification/re-probe, recovery/long-run drills, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing

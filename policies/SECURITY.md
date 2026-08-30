@@ -153,6 +153,23 @@ and 3,160 deterministic cases; hosted run `33288168301` executed zero steps and
 supplies no sanitizer evidence. The platform verifier and protected policies do
 not yet exist. The corrected directory handle uses `GENERIC_WRITE` for the
 documented flush point check, but does not prove crash durability.
+ADR-0073 adds the strict 1-MiB canonical protected Windows-verifier input and a
+separate deterministic finite-smoke target. The input embeds separately
+hashable remediation/rollback plans, sync/backup/ACL/clock policies, one change
+record, and two pre-existing clock samples; automatic mutation and new network/
+provider contact are rejected. The Windows verifier requires an exact clean
+source/tree/executable/script identity, native Cloud Files enumeration, and a
+20-second/1-MiB-bounded fixed local indexing/ACL/directory-point collector. It
+writes at most 4 MiB of create-new/read-back private evidence outside every
+repository and revalidates only the path-free ADR-0072 result internally.
+Sensitive paths, SIDs, ACL rules, inventories, plans, records, and samples do
+not enter the redacted result or ordinary diagnostics. The separate target has
+three reviewed files and 133 deterministic cases; hosted run `33292269907`
+executed zero steps and supplies no sanitizer evidence. No real protected
+policy, host change, verification result, or fresh probe exists. Cloud Files
+enumeration cannot prove absence of unregistered sync tools; owner backup
+inventory cannot prove absence of arbitrary copying; exact ACL and directory
+flush remain point observations; and global SEC-001 stays open.
 This does not authenticate a provider, authorize external capture or provider
 bytes to enter the production path, replace independent security review, or
 close global SEC-001. Observed remote campaigns, longer owned campaigns, a
