@@ -808,4 +808,15 @@ Current RT0 format and control-artifact evidence:
   zero crash, timeout, sanitizer finding, or artifact; cleanup restored a clean
   tree. This closes only that exact local campaign gap. G04 and SEC-001 remain
   open for other targets, remote/longer evidence, triage, and independent
-  review.
+  review; and
+- [`2026-08-30-rt0-windows-host-verifier-sanitizer.md`](2026-08-30-rt0-windows-host-verifier-sanitizer.md)
+  and its [machine report](2026-08-30-rt0-windows-host-verifier-sanitizer.json),
+  the exact-current shared production/fuzz boundary and owned Windows
+  AddressSanitizer evidence merged through public PR #138. The CLI,
+  deterministic smoke, and cargo-fuzz target now reach the same strict 1-MiB
+  Windows-verifier private-input decoder; its exact maximum-plus-one campaign
+  and an RT0-control regression each completed 100,000 units with zero crash,
+  timeout, sanitizer finding, or artifact. This closes only those bounded local
+  campaign gaps. G04 and SEC-001 remain open for configuration and other
+  targets, remote/longer evidence, triage, transport disposition, and
+  independent review.

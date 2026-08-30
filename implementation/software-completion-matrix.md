@@ -2637,3 +2637,49 @@ security review also remain absent. G04 and aggregate activation remain
 partial, and 50 not implemented. No provider contact, host mutation, complete
 exposure, durability/recovery, latency, throughput, availability, science,
 warning, public-candidate, or operational claim follows.
+
+### Current-lineage supplement — shared Windows-verifier sanitizer boundary
+
+This supplement supersedes only prior current-lineage statements that the
+separate `rt0_windows_host_verifier` target had finite smoke but no owned
+sanitizer campaign. It changes no completion-matrix row state.
+
+Exact public source commit
+`3de22ab63805bccbda4d5f42e897968a216039f4`, merged through PR #138 at
+`0f1c906934ab275467dac809075cf0a631ee0cf2`, exact tree
+`b1eb3244405fe785e2c3e09e1acd02a3cf0c67ed`, converts `xtask` into a shared
+library/CLI boundary. The CLI, deterministic smoke, and cargo-fuzz binaries call
+the same narrow Windows-verifier private-input and RT0-control wrappers; no
+verifier, host-mutation, provider, or contact authority changed. Canonical
+class-5/6 evidence is
+`evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.{md,json}`.
+
+The verifier target binds `max_len=1048577`, the strict 1-MiB ceiling plus one
+refusal byte. On pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and
+ASan runtime SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+its three seeds completed 100,000 owned Windows units with zero crash, timeout,
+sanitizer finding, or artifact; observed values were 1,130 new units, 10,000
+executions/s, and 435 MiB peak RSS. The 17-seed RT0-control exact-source
+regression completed another 100,000 units with zero finding, 1,571 new units,
+20,000 executions/s, and 213 MiB peak RSS. Both helpers removed copied corpora,
+left tracked corpora unchanged, and restored a clean worktree.
+
+One uninterrupted `cargo xtask ci` passed 1,731 Rust tests, 251 selected locked
+Python tests, 22 libmseed differential cases, and 41,132 deterministic smoke
+cases over 188 reviewed files. Hosted run `33300448873` created 17 jobs with
+empty step lists under the account-payment/spending-limit refusal and supplies
+no hosted, sanitizer, coverage, cross-platform, or independent evidence.
+
+The exact verifier and RT0 regression owned-sanitizer subchecks pass at
+evidence class 5. SC-RS-10 remains `partial`: configuration, acquisition-
+exposure, capture-run-ledger, StationXML, context-manifest, context-source-
+inventory, and context-package targets still lack owned campaigns. Remote/
+longer observation, named triage, production transport disposition, future
+parsers, and independent security review remain absent. G04 and aggregate
+activation remain `no_go`; SEC-001 remains open. Completion counts remain 21
+implemented, 25 partial, and 50 not implemented. The next bounded target is
+`configuration`, preserving its reviewed corpus and exact maximum-plus-one
+refusal. No provider contact, host mutation, complete exposure, durability/
+recovery, latency, throughput, availability, science, warning, public-
+candidate, or operational claim follows.

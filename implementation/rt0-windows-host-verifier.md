@@ -180,7 +180,9 @@ files, 11 bytes, 133 executions, and SHA-256
 The full smoke set has 187 files, 74,523 bytes, 40,965 cases, and corpus-set
 SHA-256
 `e6b1435ec09c1c1f27303d73ed3965d74b8f23dc869106d3163f5d8063ac7d4e`.
-This is deterministic finite coverage, not sanitizer evidence.
+At the original ADR-0073 implementation lineage this was deterministic finite
+coverage, not sanitizer evidence. The current-lineage supplement below records
+the later shared-boundary sanitizer campaign without rewriting that history.
 
 One exact committed-tree `cargo xtask ci` invocation passed:
 
@@ -197,6 +199,36 @@ step list, and a two-to-four-second lifetime under the account payment/spending-
 limit refusal. It supplies no hosted, sanitizer, coverage, cross-platform, or
 independent evidence.
 
+## Post-implementation sanitizer supplement — 2026-08-30
+
+Exact public source commit
+`3de22ab63805bccbda4d5f42e897968a216039f4`, merged through PR #138 at
+`0f1c906934ab275467dac809075cf0a631ee0cf2`, exact tree
+`b1eb3244405fe785e2c3e09e1acd02a3cf0c67ed`, makes `xtask` a shared library
+and CLI. The CLI, deterministic smoke, and cargo-fuzz target call the same
+narrow production Windows-verifier private-input wrapper. The registered
+`max_len=1048577` is the strict 1-MiB private-input ceiling plus one refusal
+byte. No verifier behavior, provider authority, contact path, or host-mutation
+authority changed.
+
+The three reviewed seeds completed 100,000 owned x64 Windows AddressSanitizer
+units with zero crash, timeout, sanitizer finding, or artifact; observed values
+were 1,130 new units, 10,000 executions/s, and 435 MiB peak RSS. The same
+refactor redirected the 17-seed RT0-control target through the shared library,
+so an exact-source regression completed another 100,000 units with zero
+finding, 1,571 new units, 20,000 executions/s, and 213 MiB peak RSS. Both
+helpers removed copied corpora and restored a clean tree.
+
+One uninterrupted `cargo xtask ci` passed 1,731 Rust tests, 251 selected Python
+tests, 22 libmseed differential cases, and 41,132 deterministic smoke cases.
+Hosted run `33300448873` created 17 jobs with empty step lists and supplies no
+hosted evidence. Canonical class-5/6 evidence is
+`../evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.{md,json}`.
+This closes only the exact owned verifier campaign gap. SC-RS-10 remains
+`partial`, G04 remains `no_go`, and SEC-001 remains open for configuration and
+other targets, remote/longer campaigns, triage, transport disposition, and
+independent review.
+
 ## Current gate and next action
 
 The read-only verifier component passes at evidence classes 5 and 6. SC-CR-09,
@@ -209,5 +241,6 @@ exact change record exists may the verifier run, followed by a fresh exact-
 source probe. The current user authorization to push and merge private
 repositories does not authorize ACL, indexing, backup, sync, or clock-service
 changes. While that host boundary remains unapproved, continue other unblocked
-software-completion and standing-lane work in dependency order; do not fabricate
-a policy owner or host result.
+software-completion and standing-lane work in dependency order, beginning with
+the bounded `configuration` sanitizer campaign; do not fabricate a policy owner
+or host result.

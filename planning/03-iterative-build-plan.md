@@ -520,6 +520,36 @@ The next bounded target is `rt0_windows_host_verifier`: extend the registered
 runner with its exact ceiling and execute the owned campaign. The separate host
 policy/remediation/verifier/re-probe authority boundary remains unchanged.
 
+That verifier-sanitizer follow-up is now complete through exact public source
+commit `3de22ab63805bccbda4d5f42e897968a216039f4`, merged through PR #138 at
+`0f1c906934ab275467dac809075cf0a631ee0cf2`, exact tree
+`b1eb3244405fe785e2c3e09e1acd02a3cf0c67ed`. Canonical evidence is
+`evidence/reports/2026-08-30-rt0-windows-host-verifier-sanitizer.{md,json}`.
+The CLI, deterministic runner, and cargo-fuzz binaries now call narrow wrappers
+over the same `xtask` library implementations for the Windows-verifier private-
+input decoder and RT0-control harness. The verifier target binds
+`max_len=1048577`, the strict 1-MiB private-input ceiling plus one refusal byte;
+no verifier, provider, contact, or host-mutation authority changed.
+
+On the exact source, the three-seed verifier corpus completed 100,000 owned
+Windows AddressSanitizer units with 1,130 new units, 10,000 executions/s,
+435 MiB peak RSS, and zero crash, timeout, sanitizer finding, or artifact. The
+17-seed `rt0_control` exact-source regression completed another 100,000 units
+with 1,571 new units, 20,000 executions/s, 213 MiB peak RSS, and zero finding.
+Both helpers removed their copied corpora and restored a clean tree. One
+uninterrupted `cargo xtask ci` passed 1,731 Rust tests, 251 selected Python
+tests, 22 differential cases, and 41,132 deterministic smoke cases. Hosted run
+`33300448873` created 17 zero-step jobs under the account-payment/spending-limit
+refusal and supplies no hosted evidence.
+
+The exact verifier and RT0 regression sanitizer subchecks pass at evidence
+class 5. SC-RS-10 remains `partial`, G04 remains `no_go`, and SEC-001 remains
+open because configuration and other registered targets, observed remote and
+longer campaigns, named triage, transport disposition, and independent review
+remain absent. The next bounded target is `configuration`, preserving its
+reviewed corpus and exact maximum-plus-one refusal. The separately authority-
+bound host policy/remediation/verifier/re-probe sequence remains unchanged.
+
 ## 8. Iteration 1 — replay and ledger
 
 Required outcomes:

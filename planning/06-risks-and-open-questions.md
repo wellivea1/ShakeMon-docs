@@ -189,9 +189,8 @@ for each of the current raw-activation, format-2, and RT0 control/reference-host
 parser targets. All 300,000 aggregate units completed without a crash, timeout,
 or sanitizer finding. This reduces malformed-input risk only for those exact
 source/toolchain/target boundaries; it does not prove defect absence. The
-separate Windows-verifier and other registered targets, remote/longer
-campaigns, named triage, transport trust, and independent review remain open,
-so R12 is not retired.
+other registered targets, remote/longer campaigns, named triage, transport
+trust, and independent review remain open, so R12 is not retired.
 
 ADR-0074/public PR #137 removes caller-supplied text from RT0 ordinary events,
 enforces the exact nine-field allowlist and activation/event/run bounds, and
@@ -203,10 +202,19 @@ ACL-restricted, exclusively owned, or deleted within 24 hours, and the new
 ordinary-log reader initially had only deterministic smoke. The exact merged
 17-seed `rt0_control` target has now completed 100,000 owned Windows
 AddressSanitizer units with zero crash, timeout, sanitizer finding, or artifact.
-That closes only this bounded exact-source gap. Host retention/trust, the
-separate Windows-verifier and other parser campaigns, remote/longer evidence,
-triage, transport trust, and independent review remain open, so R12 is not
-retired.
+That closes only this bounded exact-source gap. Host retention/trust, other
+parser campaigns, remote/longer evidence, triage, transport trust, and
+independent review remain open, so R12 is not retired.
+
+Exact public PR #138 now routes the CLI, deterministic smoke, and cargo-fuzz
+targets through one shared Windows-verifier production decoder and registers
+the strict 1-MiB ceiling plus one refusal byte. Its three-seed verifier campaign
+and the refactored 17-seed RT0-control regression each completed 100,000 owned
+Windows AddressSanitizer units with zero crash, timeout, sanitizer finding, or
+artifact. This is one bounded exact-source/toolchain/host pass, not proof of
+defect absence. Configuration and the remaining registered targets, remote and
+longer campaigns, named triage, production transport trust, and independent
+review remain open, so R12 is not retired.
 
 ### R13 — Human factors create harm despite scientific accuracy
 
