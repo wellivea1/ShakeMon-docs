@@ -193,6 +193,18 @@ separate Windows-verifier and other registered targets, remote/longer
 campaigns, named triage, transport trust, and independent review remain open,
 so R12 is not retired.
 
+ADR-0074/public PR #137 removes caller-supplied text from RT0 ordinary events,
+enforces the exact nine-field allowlist and activation/event/run bounds, and
+reduces file and I/O failures to closed content-free categories before one
+preopened-file adapter. This reduces log-injection and accidental path,
+credential, provider-text, or payload disclosure risk at that component
+boundary. It does not prove the supplied file is local, non-sync,
+ACL-restricted, exclusively owned, or deleted within 24 hours, and the new
+ordinary-log reader has only deterministic smoke rather than an exact-current-
+source sanitizer result. Host retention/trust, current-reader sanitizer,
+remaining parser campaigns, and independent review remain open, so R12 is not
+retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

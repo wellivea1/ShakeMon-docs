@@ -790,4 +790,12 @@ Current RT0 format and control-artifact evidence:
   corpora. This closes only the owned-sanitizer absence for those three exact
   targets; the separate Windows-verifier target, other registered parser
   boundaries, remote/longer campaigns, named triage, and independent security
-  review remain open.
+  review remain open; and
+- [`2026-08-30-rt0-ordinary-logging.md`](2026-08-30-rt0-ordinary-logging.md)
+  and its [machine report](2026-08-30-rt0-ordinary-logging.json), ADR-0074's
+  typed activation/control-bound ordinary-log emitter and narrow preopened-file
+  application adapter merged through public PR #137. The component enforces the
+  exact nine-field allowlist, activation/event/byte ceilings, terminal reserve,
+  canonical bounded reading, and no-retry sink failure. It creates no actual
+  log file or provider/application run and supplies no host-locality, ACL,
+  retention/deletion, current-reader sanitizer, hosted, or independent evidence.

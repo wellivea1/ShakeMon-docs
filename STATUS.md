@@ -15,16 +15,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6e824b2294a525520236a92de26d6b3c0215cf86
-Reviewed PR head:   8aae8ec17079e20a4b8684d55ddbb980e196dd1a
-Exact public tree:  7c4967969d919bb3788df2440e335681c3638e7d
+Public main:        8a2b03b02a1f1763fa5af49c424215107142138d
+Reviewed PR head:   d3635af8732f74844e3f4f76c87fb2cb817b47e7
+Exact public tree:  38345e07eef98b5238c2ae0a25577252cf4fe14b
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: owned Windows sanitizer campaigns merged; bounded RT0 application logging/emission next, candidate complete-no-go and payload gated
+Current bounded milestone: ADR-0074 typed RT0 ordinary logging merged; exact-current-source RT0-control sanitizer rerun next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: implement the exact bounded RT0 application logging and
-emission boundary with registered redaction, no private path/SID/ACL/payload
-content, and no provider construction or activation authority.
+Next bounded action: rerun the owned Windows `rt0_control` AddressSanitizer
+campaign on the exact merged ordinary-log source, then continue the remaining
+registered parser sanitizer targets. Do not inherit the pre-ADR-0074 campaign
+for the newly added reader.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -39,34 +40,31 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,719 Rust tests, zero failed or skipped
+1,731 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-40,965 deterministic offline fuzz-smoke cases over 187 reviewed corpus files
+41,132 deterministic offline fuzz-smoke cases over 188 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-owned-Windows-sanitizer aggregate was one full
+The authoritative RT0-ordinary-logging aggregate was one full
 `cargo xtask ci` command on the exact committed public source tree with ordinary
 access to the existing advisory and Python caches and exit 0. It validates the
-prior reference-host probe and verify-only readers plus the exact-source/
-executable/script-bound read-only verifier, canonical protected input formats,
-native Cloud Files enumeration, bounded indexing/ACL/directory-point collector,
-pre-existing-clock consumption, private/redacted separation, typed no-go and
-synthetic ready-for-reprobe paths, expanded corpus, and the new clean-tree
-Windows sanitizer runner/workflow bound. A separate exact final helper command
-ran 100,000 AddressSanitizer units each for `raw_capture_activation`,
-`capture_v2`, and `rt0_control`, with no crash, timeout, or sanitizer finding.
-It does not author an actual protected policy, mutate or qualify the observed
-host, produce a real
-verification result, perform a fresh probe, recovery, or long-duration
-campaign, create an application/provider composition or activation instance,
-or supply operational evidence.
+exact activation/control-bound typed ordinary-log emitter, strict canonical
+reader, nine-field allowlist, activation/event/run limits, terminal reserve,
+no-retry failure state, preopened-file adapter, exact JSON-lines bytes, and
+expanded shared corpus. It does not create an actual host log file, prove
+locality/ACL/retention/deletion, wire the adapter into `eewd` main, construct or
+contact a provider, create activation authority, or supply operational evidence.
+The prior separate exact helper command ran 100,000 AddressSanitizer units each
+for `raw_capture_activation`, `capture_v2`, and the then-current `rt0_control`
+target with no crash, timeout, or finding. ADR-0074 added a new reader
+afterward, so an exact-current-source `rt0_control` rerun is still required.
 
 Hosted Linux, macOS, additional-Windows, hosted-sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -161,6 +159,16 @@ to be increased. Public PR #136 is merged at
 test, sanitizer, coverage, cross-platform, or independent execution evidence.
 The separate exact local Windows campaign supplies bounded class-5 sanitizer
 evidence only for `raw_capture_activation`, `capture_v2`, and `rt0_control`.
+
+RT0-ordinary-logging run `33298074985` targeted exact source head
+`d3635af8732f74844e3f4f76c87fb2cb817b47e7` and created 16 jobs. Every job
+completed in two to eight seconds with an empty `steps` array; the inspected
+annotation states that it was not started because recent account payments had
+failed or the spending limit needed to be increased. Public PR #137 is merged
+at `8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`. The hosted run supplies no test,
+sanitizer, coverage, cross-platform, or independent execution evidence. The
+new ordinary-log reader was added after the prior owned `rt0_control` campaign.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
 executed steps under the same billing/spending-limit annotation. Public PR #122
@@ -1644,6 +1652,47 @@ open. SC-CR-09, SC-RS-03, and SC-RS-10 remain `partial`; counts remain
 recovery, latency, throughput, availability, science, warning,
 public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0074 RT0 ordinary logging
+
+Exact public source commits
+`9cdc52cc0e20ef2b62f67d909d0f815e63f4d820` and
+`d3635af8732f74844e3f4f76c87fb2cb817b47e7`, merged through PR #137 at
+`8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`, implement ADR-0074's typed
+activation/control-bound ordinary-log emitter and preopened-file adapter.
+Canonical evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}`. The human and
+machine report SHA-256 values are respectively
+`0e453b9947ccac858cfb5bafc23bae13c0fa159c0b31a7bc853ccd3d39d49ae3`
+and `48a6f7010719f93b2a3355b5fde37fc7afc2d07f711484090b6e0e63632badf8`.
+
+The component revalidates the exact activation/control pair, derives run IDs
+from numeric ordinals, admits only subsets of the frozen nine fields through
+closed enums, activation-binds fifteen measure kinds, reserves the terminal
+event, and enforces 1,024-byte event, 4-MiB run, and 4,098-event hard limits.
+The emitter owns ordinals; sink attempts consume them before I/O and cannot be
+retried. The application adapter accepts only an already-open empty regular
+file and exposes no path, generic tracing, network, upload, provider, rotation,
+or deletion interface.
+
+Twelve focused tests pass. One exact committed-tree aggregate passes 1,731
+Rust tests, 251 selected Python tests, 22 libmseed differential cases, and
+41,132 deterministic non-sanitized smoke cases over 188 reviewed files. The
+shared `rt0_control` target has 17 files, 419 bytes, 3,327 cases, and corpus
+SHA-256 `53930b5673d8c11f0fcf022be1b7543b48ec552fc8669c9b86264f515e158526`.
+Hosted run `33298074985` created 16 zero-step jobs and supplies no hosted
+evidence.
+
+The ordinary-log construction/emission and preopened-file adapter component
+subchecks pass at evidence classes 5 and 6. No actual log file, host-locality/
+ACL proof, expiry/deletion result, application/provider composition,
+activation, or provider contact exists. The new reader postdates PR #136's
+owned sanitizer campaign and has deterministic smoke only. SC-RS-01, SC-RS-03,
+and SC-RS-10 remain `partial`; counts remain 21/25/50. G01-G11 and aggregate
+activation remain `no_go`; SEC-001 remains open. No complete exposure,
+durability/recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
 Immediate host-specific action: obtain accountable protected sync, backup, ACL,
@@ -1653,9 +1702,9 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—application/logging, remaining parser-sanitizer
-coverage, and independent-review preparation—in dependency order without
-treating it as host evidence.
+and standing-lane work—first the exact-current-source `rt0_control` sanitizer
+rerun, then remaining parser-sanitizer coverage and independent-review
+preparation—in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -1699,9 +1748,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only contract, read-only verifier, and three-target owned sanitizer evidence present; all payload gates still no-go
-CI/replay/corpus: 1,719 Rust/local and 251 Python gates healthy; 40,965 corpus cases; run 33294872611 had zero executed steps
-Security/remediation: no SeedLink contact/payload; real protected policy/remediation/verification/re-probe, recovery/long-run drills, named owners, remaining sanitizer coverage, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, pre-ADR-0074 three-target sanitizer, and typed ordinary-log components present; all payload gates still no-go
+CI/replay/corpus: 1,731 Rust/local and 251 Python gates healthy; 41,132 corpus cases; run 33298074985 had zero executed steps
+Security/remediation: no SeedLink contact/payload; exact-current RT0-control sanitizer, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, remaining sanitizer coverage, and review remain
 ```
 
 ### H1 user testing
@@ -1746,7 +1795,7 @@ Still absent or incomplete:
 - C1-passing natural waveform stream class;
 - authorized provider/live metadata evidence and operational metadata qualification;
 - provider-authorized activation instance plus end-to-end application/provider
-  composition, application logging, reference-host
+  composition, actual ordinary-log file/retention ownership, reference-host
   capacity/clock campaigns, abrupt-process-exit recovery qualification, secret
   and incident ownership, and independent operations/security review;
 - selected and calibrated detector/picker baseline;

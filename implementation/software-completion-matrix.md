@@ -2554,3 +2554,55 @@ completion counts remain 21 implemented, 25 partial, and 50 not implemented.
 No provider contact, host mutation, complete exposure, durability/recovery,
 latency, throughput, availability, science, warning, public-candidate, or
 operational claim follows.
+
+### Current-lineage supplement — ADR-0074 RT0 ordinary logging
+
+This supplement supersedes only prior statements that no bounded RT0 ordinary-
+log emission component exists. It changes no completion-matrix row state.
+
+Exact public source commits
+`9cdc52cc0e20ef2b62f67d909d0f815e63f4d820` and
+`d3635af8732f74844e3f4f76c87fb2cb817b47e7`, merged through PR #137 at
+`8a2b03b02a1f1763fa5af49c424215107142138d`, exact tree
+`38345e07eef98b5238c2ae0a25577252cf4fe14b`, implement ADR-0074's typed
+activation/control-bound ordinary-log emitter and preopened-file `eewd`
+adapter. Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-rt0-ordinary-logging.{md,json}`.
+
+The component revalidates the exact activation/control pair, derives run IDs
+from numeric ordinals, and permits only subsets of ADR-0065's nine fields. Its
+closed schema/clock/failure/stop enums admit no caller text. Fifteen measure
+kinds are activation-bound. The canonical reader and emitter enforce 1,024
+bytes per event, 4 MiB per run including newlines, at most the activation
+record ceiling plus start/terminal and never more than 4,098 events, with a
+reserved terminal slot and byte budget. Invalid sequence and limit failures
+require exact terminal reasons; a sink attempt consumes its ordinal before I/O
+and cannot be retried.
+
+The application adapter accepts only an already-open empty regular file,
+retains no path, exposes no network/upload/tracing/provider interface, checks
+control/run/ordinal sequence, writes canonical JSON-lines, flushes, and poisons
+itself on any mismatch, capacity, write, or flush failure. Its validated
+registration fixes structured local-only redaction, no automatic upload, and a
+retention ceiling no greater than 86,400 seconds. The registration is not proof
+of local non-sync storage, ACLs, exclusive ownership, expiry, or deletion, and
+the adapter is not called by `eewd` main.
+
+Twelve focused tests pass. One exact committed-tree aggregate passes 1,731 Rust
+tests, 251 selected Python tests, 22 libmseed differential cases, and 41,132
+deterministic non-sanitized smoke cases over 188 reviewed files. The shared
+`rt0_control` target now has 17 files, 419 bytes, 3,327 cases, and corpus SHA-
+256 `53930b5673d8c11f0fcf022be1b7543b48ec552fc8669c9b86264f515e158526`.
+Hosted run `33298074985` created 16 zero-step jobs under the account-payment/
+spending-limit refusal and supplies no hosted evidence.
+
+The ordinary-log construction/emission and preopened-file adapter subchecks
+pass at evidence classes 5 and 6. SC-RS-01, SC-RS-03, and SC-RS-10 remain
+`partial`: no actual application log/run, durable export, host-retention proof,
+or exact-current-source sanitizer result for the new reader exists. The prior
+PR #136 `rt0_control` campaign predates that reader and is not inherited. G04,
+G07, G08, G10, G11, every other G01-G11 gate, and aggregate activation remain
+`no_go`; SEC-001 remains open. Completion counts remain 21 implemented, 25
+partial, and 50 not implemented. No provider contact, host mutation, complete
+exposure, durability/recovery, latency, throughput, availability, science,
+warning, public-candidate, or operational claim follows.
