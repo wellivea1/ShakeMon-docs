@@ -392,10 +392,34 @@ Python tests, 22 differential cases, and 40,019 deterministic fuzz-smoke cases
 over 181 reviewed files. Hosted run `33284769441` created 16 jobs and every job
 executed zero steps under the account-payment/spending-limit refusal.
 
-The next dependency-ordered unit is a separate Windows host-remediation and
-verification contract for the observed ACL/filesystem-policy/durability/clock
-blockers. Do not weaken a threshold after viewing the no-go result. A later safe
-profile must be re-observed before registered abrupt-exit/recovery and long-
+ADR-0072's verify-only Windows host-remediation contract and corrected
+directory-flush point check are now implemented by exact public source commit
+`5e52125f4b02aeba2e9bb2611fd255b8fa941ea0`, merged through PR #134 at
+`df550de0308908e8374a65009eb357a1af387749`, exact tree
+`ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-windows-host-verification-contract.{md,json}`.
+
+The three strict registration/observation/result readers bind ADR-0071's exact
+no-go and unchanged clock thresholds; target verifier; protected remediation,
+rollback, sync, backup, ACL, and clock policies; one external change record;
+and exactly two observations. Deterministic assessment can yield only
+ready-for-reprobe or no-go. Mutation, new network/provider contact, reference-
+host boundary, host qualification, and stronger claims are structurally false.
+The Windows directory point check now uses the documented write-capable handle
+and passes its four-root disposable smoke; this is not crash durability and does
+not rewrite the prior evidence.
+
+One exact committed-tree aggregate passes 1,714 Rust tests, 251 selected Python
+tests, 22 differential cases, and 40,832 deterministic fuzz-smoke cases over
+184 reviewed files. Hosted run `33288168301` created 16 jobs with runner ID 0
+and zero steps under the account-payment/spending-limit refusal.
+
+No actual registration, protected policy bundle, remediation/rollback/change
+record, platform verification, or fresh probe exists. The candidate remains
+`no_go`. The next dependency-ordered unit is a narrow read-only Windows policy/
+platform verifier that instantiates ADR-0072 and preserves no-go for every
+missing fact. A later separately authorized, rollback-bound external change and
+fresh safe profile must precede registered abrupt-exit/recovery and long-
 duration qualification drills, followed by owned sanitizer, application/
 logging, independent review, the separate no-retention preflight, and any
 immutable all-pass activation.

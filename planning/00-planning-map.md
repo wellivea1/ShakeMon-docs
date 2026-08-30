@@ -422,9 +422,14 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   `ecfc044f7b21f867ff622a8a60b99b287b10ef6b` and retains one protected
   negative-first result: `complete_no_go` for typed probe/filesystem/ACL/clock-
   monitor reasons, with no provider contact or host qualification
-→ define and verify Windows ACL/filesystem-policy/durability/clock remediation
-  without weakening thresholds, then re-observe before abrupt-exit/recovery and
-  long-duration qualification drills
+→ ADR-0072's verify-only remediation contract and corrected directory-flush
+  point check merge through public PR #134 at exact tree
+  `ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`; no real policy, remediation,
+  verification sequence, re-probe, contact, or qualification follows
+→ implement the narrow read-only Windows policy/platform verifier, retaining
+  complete-no-go for missing sync/backup/ACL/structured-clock facts; only a
+  later rollback-bound external change and fresh exact-source re-probe may
+  precede abrupt-exit/recovery and long-duration qualification drills
 → complete owned sanitizer, application/logging, named independent review, and
   one separately registered no-retention preflight before any all-pass
   activation can authorize exactly one RT0 waveform acquisition

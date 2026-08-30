@@ -173,6 +173,11 @@ least privilege, or the registered authorized-reader set. Treat the resulting
 `unsafe_acl` disposition as an observed blocker, not as a theoretical risk or
 an authority to mutate host access controls.
 
+ADR-0072 now requires protected ACL policy, remediation/rollback plan, and one
+exact external change record before two verify-only observations can advance
+only to re-probe. This narrows evidence substitution and mutation risk but does
+not supply the policy, harden the ACL, or retire R12.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.
@@ -209,6 +214,10 @@ Windows monitor. The result is therefore `clock_monitor_unavailable`, prepares
 no reference-host boundary, and supports no data-age or latency claim. A
 separately reviewed monitor/remediation contract and a fresh all-pass
 observation are required before recovery or long-run evidence.
+
+ADR-0072 prevents the failed clock thresholds from being weakened and requires
+a policy-bound structured monitor with two fresh observations. No monitor or
+actual timing result exists, so R15 remains observed and open.
 
 ### R16 — Providers and protocols change
 

@@ -1,0 +1,235 @@
+{
+  "schema_version": "eew.rt0-windows-host-verification-contract-report/1",
+  "date": "2026-08-29",
+  "scope": "verify_only_windows_host_remediation_contract_and_directory_flush_point_fix_without_platform_verification_or_reprobe",
+  "evidence_classes": [
+    5,
+    6
+  ],
+  "public_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "ec335f2d479d4007ed1064e714f5dc5ca0271418",
+    "source_commit": "5e52125f4b02aeba2e9bb2611fd255b8fa941ea0",
+    "pull_request": 134,
+    "merge_commit": "df550de0308908e8374a65009eb357a1af387749",
+    "exact_tree": "ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd",
+    "changed_files": 9,
+    "additions": 2188,
+    "deletions": 34
+  },
+  "internal_evidence_base": {
+    "commit": "7b1832b483a4786e83e9a9a14efdedd9e3110fef",
+    "tree": "ddf267fe726cff53a4b9c7c27453dd092739d5aa"
+  },
+  "identities": {
+    "verification_registration": "eew.rt0-windows-host-verification-registration/1",
+    "verification_observation": "eew.rt0-windows-host-verification-observation/1",
+    "verification_result": "eew.rt0-windows-host-verification-result/1"
+  },
+  "artifact_sha256": {
+    "adr_0072": "52b2033ce02afa8e2484382fd4e21024d279140ea7bebb0b5c042941ff42308d",
+    "implementation_contract": "dfbd0b4e4fe418a2335e455698c2d266d75bc440d81918aa846cea4f859c41f6",
+    "core_public_api": "6fb7da6670db80f94cb613e9fae8d3e40e66d1646533b0e37c6f74cb58deb83a",
+    "verification_source": "19530845ca9dcf72e1c8a12588b251a604de90b828bce0bfac9bcb39b7b60ec6",
+    "fuzz_smoke_registry": "8d5ca00676f476c27d4f60c3ae0340252ac6aa9c20c3b878b1f241bbdb6504e6",
+    "rt0_fuzz_source": "10593b42d38f1e25c9ad3ced113d833670f92e5cd1f9408849200c2fc0baa803",
+    "windows_probe_source": "d09706b30604e287363182dc16815b061663e2cbb7d28af5e72eb19485925ef9",
+    "windows_probe_script": "85390a8e88154b841ef47f04d2e147d605028d33930cacdce00652525705310e",
+    "verification_registration_seed": "5277466c369eeed9164f8420373488bd0c6447c24b47edeb25e70fc9de361aca",
+    "verification_observation_seed": "9d360301cc4ca3c576704f32182be74518ddd00f5064d3a9140e483ad1144285",
+    "verification_result_seed": "e4a3a1d4d38183a56891de7ad374b2b70385783e21797ac5eae7b7045e1d0ebb"
+  },
+  "bounds": {
+    "maximum_registration_bytes": 131072,
+    "maximum_observation_bytes": 131072,
+    "maximum_result_bytes": 524288,
+    "maximum_private_evidence_bytes": 4194304,
+    "required_observations": 2,
+    "maximum_observations": 4,
+    "maximum_observation_sequence": 1000000
+  },
+  "implemented_contract": {
+    "canonical_unknown_field_denying_readers": true,
+    "path_sid_acl_sync_backup_clock_text_free_artifacts": true,
+    "exact_complete_no_go_baseline_required": true,
+    "baseline_source_tree_private_profile_and_chain_hashes_bound": true,
+    "baseline_blocker_set_preserved": true,
+    "clock_sources_and_thresholds_cannot_be_weakened": true,
+    "target_source_tree_and_verifier_bound": true,
+    "remediation_and_rollback_plan_hashes_bound": true,
+    "sync_backup_acl_and_clock_policy_hashes_bound": true,
+    "external_change_record_hash_bound": true,
+    "exact_two_observations_required": true,
+    "protected_observation_hashes_unique": true,
+    "typed_filesystem_sync_backup_indexing_acl_and_clock_no_go_reasons": true,
+    "sequence_interval_regression_cross_domain_and_sleep_faults_typed": true,
+    "ready_disposition_is_only_ready_for_reprobe": true,
+    "host_mutation_authorized": false,
+    "network_contact_authorized": false,
+    "provider_contact_authorized": false,
+    "reference_host_boundary_preparable": false,
+    "actual_host_qualification_claimable": false,
+    "platform_verifier_present": false,
+    "protected_policy_bundle_present": false,
+    "actual_remediation_performed": false,
+    "fresh_reference_host_probe_performed": false
+  },
+  "directory_flush_correction": {
+    "prior_handle_access": "generic_read",
+    "corrected_handle_access": "generic_write",
+    "file_flag_backup_semantics_retained": true,
+    "real_windows_disposable_four_root_smoke_passed": true,
+    "rewrites_prior_probe_evidence": false,
+    "claims_crash_durability": false,
+    "claims_power_loss_durability": false
+  },
+  "focused_evidence": {
+    "new_rust_tests": 6,
+    "core_contract_tests": 5,
+    "fuzz_harness_success_path_tests": 1,
+    "corrected_windows_collector_smoke_assertion": 1,
+    "success_paths": [
+      "exact_no_go_registration_round_trip",
+      "all_pass_sequence_yields_only_ready_for_reprobe",
+      "all_three_fuzz_reader_success_paths",
+      "write_capable_directory_flush_on_four_disposable_windows_roots"
+    ],
+    "failure_paths": [
+      "ready_or_mismatched_baseline",
+      "clock_threshold_weakening",
+      "unknown_field_noncanonical_and_overbound_artifacts",
+      "nested_tamper_and_policy_or_change_record_mismatch",
+      "duplicate_protected_observation",
+      "incomplete_sync_or_backup_inventory_asserting_exclusion",
+      "unsafe_acl_and_unavailable_clock_facts",
+      "verifier_mutation_network_or_provider_contact",
+      "reference_host_boundary_or_qualification_overclaim"
+    ]
+  },
+  "deterministic_fuzz_smoke": {
+    "schema_version": "eew.fuzz-smoke/14",
+    "total_corpus_files": 184,
+    "total_corpus_bytes": 74512,
+    "total_executed_cases": 40832,
+    "corpus_set_sha256": "d7e5ed3a79d210ae685242877f0bc1f6cd6d641f39fc9adc8d84cdda80c2314a",
+    "rt0_control": {
+      "corpus_files": 16,
+      "corpus_bytes": 400,
+      "executed_cases": 3160,
+      "corpus_sha256": "29123f0d7fc890a9f97fa553243d3db945e84a781e420855356ec7ccc9e63158"
+    },
+    "network_access": false,
+    "raw_provider_data": false,
+    "sanitizer_instrumented": false
+  },
+  "local_validation": {
+    "command": "cargo xtask ci",
+    "source_commit": "5e52125f4b02aeba2e9bb2611fd255b8fa941ea0",
+    "source_tree": "ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd",
+    "exit_code": 0,
+    "platform": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "rust_nextest": {
+      "passed": 1714,
+      "failed": 0,
+      "skipped": 0
+    },
+    "python_selected": {
+      "passed": 251,
+      "failed": 0,
+      "deselected_external_xsd": 1
+    },
+    "libmseed_differential": {
+      "cases": 22,
+      "equivalent_accept": 12,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1
+    },
+    "format_check_clippy_doctest_rustdoc_dependency_policy_context_ruff_mypy_spelling_actionlint_toml": "pass"
+  },
+  "hosted_observation": {
+    "run_id": 33288168301,
+    "source_commit": "5e52125f4b02aeba2e9bb2611fd255b8fa941ea0",
+    "jobs_created": 16,
+    "jobs_with_runner_id_zero": 16,
+    "jobs_with_zero_steps": 16,
+    "job_duration_seconds_min": 2,
+    "job_duration_seconds_max": 4,
+    "account_billing_or_spending_limit_refusal": true,
+    "supplies_test_evidence": false,
+    "supplies_sanitizer_evidence": false,
+    "supplies_cross_platform_evidence": false,
+    "supplies_coverage_evidence": false
+  },
+  "actual_host_evidence": {
+    "adr_0071_no_go_baseline_retained": true,
+    "platform_verifier_implemented": false,
+    "protected_policies_authored": false,
+    "remediation_plan_registered": false,
+    "rollback_plan_registered": false,
+    "external_change_record_retained": false,
+    "host_state_changed_by_this_milestone": false,
+    "verification_sequence_run": false,
+    "fresh_reference_host_probe_run": false,
+    "reference_host_qualified": false,
+    "abrupt_exit_recovery_drill_run": false,
+    "long_duration_clock_campaign_run": false
+  },
+  "contact_accounting": {
+    "new_network_contact_initiated": false,
+    "seedlink_dns_or_tcp_contacted": false,
+    "seedlink_info_command_sent": false,
+    "seedlink_data_command_sent": false,
+    "waveform_payload_requested": false,
+    "waveform_payload_received": false,
+    "provider_raw_bytes_retained": false,
+    "credential_used_or_transmitted": false
+  },
+  "gate_dispositions": {
+    "windows_host_verification_contract_component": "pass",
+    "actual_windows_host_verification": "insufficient_evidence",
+    "candidate_host_qualification": "no_go",
+    "g01": "no_go",
+    "g02": "no_go",
+    "g03": "no_go",
+    "g04": "no_go",
+    "g05": "no_go",
+    "g06": "no_go",
+    "g07": "no_go",
+    "g08": "no_go",
+    "g09": "no_go",
+    "g10": "no_go",
+    "g11": "no_go",
+    "aggregate_activation": "no_go"
+  },
+  "completion_matrix": {
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "row_state_changed": false
+  },
+  "claims": {
+    "experimental": true,
+    "verify_only_contract_component": true,
+    "directory_flush_point_defect_corrected": true,
+    "platform_verifier_complete": false,
+    "host_remediated": false,
+    "actual_reference_host_qualified": false,
+    "provider_qualified": false,
+    "complete_exposure": false,
+    "registered_live_end_to_end_qualified": false,
+    "recovery_qualified": false,
+    "latency": false,
+    "throughput": false,
+    "availability": false,
+    "scientific": false,
+    "warning": false,
+    "public_candidate": false,
+    "operationally_qualified": false
+  },
+  "next_bounded_action": "Implement a narrow read-only Windows platform verifier and protected policy formats that instantiate the exact ADR-0072 contract; retain complete-no-go when any sync, backup, ACL, or structured clock evidence is absent",
+  "no_retention_info_preflight_authorized_by_this_artifact": false,
+  "waveform_payload_request_authorized_by_this_artifact": false
+}

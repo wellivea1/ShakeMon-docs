@@ -15,11 +15,11 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        ec335f2d479d4007ed1064e714f5dc5ca0271418
-Reviewed PR head:   dde322a98d1ea9bce3223da722e281fd2ec470d6
-Exact public tree:  ecfc044f7b21f867ff622a8a60b99b287b10ef6b
+Public main:        df550de0308908e8374a65009eb357a1af387749
+Reviewed PR head:   5e52125f4b02aeba2e9bb2611fd255b8fa941ea0
+Exact public tree:  ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: protected Windows reference-host probe merged and retained complete-no-go; blocker remediation/verification next, payload still gated
+Current bounded milestone: verify-only Windows remediation contract merged; read-only platform verifier and protected policies next, candidate complete-no-go and payload gated
 ```
 
 On 2026-08-29 the user confirmed standing authority to push and merge reviewed
@@ -34,26 +34,28 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,708 Rust tests, zero failed or skipped
+1,714 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
 it was not rerun for this Rust-only tree and is not counted in this aggregate
-40,019 deterministic offline fuzz-smoke cases over 181 reviewed corpus files
+40,832 deterministic offline fuzz-smoke cases over 184 reviewed corpus files
 format, check, strict Clippy, doctests, rustdoc, dependency policy,
 EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-The authoritative RT0-Windows-probe aggregate was one full `cargo xtask ci`
-command on the exact merged public tree with ordinary access to the existing
-advisory and Python caches and exit 0. It validates the prior reference-host
-foundation plus the Windows-only bounded collector, protected/redacted evidence
-split, strict probe-result reader, tamper/refusal tests, real Windows collector
-smoke, and expanded deterministic corpus. It does not qualify the observed
-host, perform a recovery or long-duration campaign, create an application/
-provider composition or activation instance, or supply operational evidence.
+The authoritative RT0-Windows-verification-contract aggregate was one full
+`cargo xtask ci` command on the exact committed public source tree with ordinary
+access to the existing advisory and Python caches and exit 0. It validates the
+prior reference-host probe plus three strict verify-only readers, deterministic
+assessment, protected-hash and threshold binding, tamper/refusal tests, the
+corrected real Windows directory-flush collector smoke, and expanded corpus.
+It does not implement a platform verifier or protected policy, mutate or qualify
+the observed host, perform a fresh probe, recovery, or long-duration campaign,
+create an application/provider composition or activation instance, or supply
+operational evidence.
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
 environment evidence remain unobserved because GitHub Actions runs 32975400886,
@@ -117,6 +119,16 @@ at `ec335f2d479d4007ed1064e714f5dc5ca0271418`, exact tree
 `ecfc044f7b21f867ff622a8a60b99b287b10ef6b`. No hosted, sanitizer,
 cross-platform, coverage, second-host, or independent execution evidence
 follows.
+
+RT0-Windows-verification-contract run `33288168301` targeted exact source
+commit `5e52125f4b02aeba2e9bb2611fd255b8fa941ea0` and created 16 jobs. Every
+job completed in two to four seconds with runner ID 0 and an empty `steps`
+array; the inspected annotation states that it was not started because recent
+account payments had failed or the spending limit needed to be increased.
+Public PR #134 is merged at `df550de0308908e8374a65009eb357a1af387749`,
+exact tree `ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`. No hosted,
+sanitizer, cross-platform, coverage, second-host, or independent execution
+evidence follows.
 
 Package-A run `33153583336` also created 13 jobs with runner ID 0 and zero
 executed steps under the same billing/spending-limit annotation. Public PR #122
@@ -1457,12 +1469,65 @@ gate remain `no_go`; aggregate activation remains `no_go`. No INFO or waveform
 command, complete exposure, durability/recovery, latency, throughput,
 availability, science, warning, public-candidate, or operational claim changed.
 
+### Current-lineage supplement — ADR-0072 Windows host verification contract
+
+ADR-0072 is implemented by exact public source commit
+`5e52125f4b02aeba2e9bb2611fd255b8fa941ea0`, merged through PR #134 at
+`df550de0308908e8374a65009eb357a1af387749`, exact tree
+`ae0ca6bb37461e76e06cfb1c9bf4e6c2f1fb25fd`. Canonical evidence is
+`evidence/reports/2026-08-29-rt0-windows-host-verification-contract.{md,json}`;
+the implementation contract is
+`implementation/rt0-windows-host-verification-contract.md`. The human and
+machine evidence SHA-256 values are respectively
+`7eeb93cb30997b05e89d30cef4f30359bba0a3fc61c31d2fb692fc323426e088`
+and `41f1473513b5a3448a493836138c8378044c5a3c6ae62bcf81a05496fde9fe00`.
+ADR-0072 and the implementation contract SHA-256 values are respectively
+`52b2033ce02afa8e2484382fd4e21024d279140ea7bebb0b5c042941ff42308d`
+and `dfbd0b4e4fe418a2335e455698c2d266d75bc440d81918aa846cea4f859c41f6`.
+
+Three strict, canonical, bounded readers describe the verify-only registration,
+one observation, and the two-observation result. They pin ADR-0071's exact
+`complete_no_go` baseline and four reason codes, unchanged clock sources and
+thresholds, exact target source/tree/verifier, protected remediation and
+rollback plans, protected sync/backup/ACL/clock policies, and one exact external
+change record. Missing or incomplete inventory, unsafe ACL relationships, and
+unavailable clock values fail closed. Deterministic assessment can produce only
+`ready_for_reprobe` or no-go; even the former authorizes only a fresh probe.
+Host mutation, new network/provider contact, a prepared-host boundary, actual-
+host qualification, and stronger claims are structurally rejected.
+
+The Windows directory flush point check now opens the directory with the
+documented write-capable access required by `FlushFileBuffers`. A disposable
+native diagnostic reproduced access-denied for zero/read-only access and
+success for `GENERIC_WRITE`; the four-root real Windows collector smoke passes.
+This corrects one API point check. It does not establish crash/power-loss
+durability, rewrite the protected ADR-0071 result, or remove the retained
+`unsafe_filesystem` reason.
+
+One exact committed-tree `cargo xtask ci` aggregate passes 1,714 Rust tests,
+251 selected Python tests, 22 libmseed differential cases, and 40,832
+deterministic fuzz-smoke cases over 184 reviewed files. The shared `rt0_control`
+target now has 16 reviewed files and 3,160 cases. Hosted run `33288168301`
+created 16 jobs with runner ID 0 and zero executed steps under the account-
+payment/spending-limit refusal.
+
+The contract/directory-point-correction subcheck passes at evidence classes 5
+and 6. No actual verification registration/result, protected policy bundle,
+remediation/rollback/change record, read-only platform verifier, fresh probe,
+or host qualification exists. The candidate remains `complete_no_go` and every
+G01-G11 gate plus aggregate activation remains `no_go`. SC-CR-09, SC-RS-03,
+and SC-RS-10 remain `partial`; counts remain 21/25/50. No INFO or waveform
+command, complete exposure, durability/recovery, latency, throughput,
+availability, science, warning, public-candidate, or operational claim changed.
+
 ## 4. Software-completion critical path
 
-Immediate bounded action: define and implement a separate Windows host-
-remediation/verification contract for the exact observed ACL, filesystem-policy,
-directory-durability, and clock-monitor blockers without weakening thresholds.
-Retain the immutable no-go baseline and re-observe a safe candidate before
+Immediate bounded action: implement the narrow read-only Windows policy/platform
+verifier and protected policy formats required by ADR-0072. It must retain
+complete-no-go for every missing sync, backup, ACL, indexing, durability, or
+structured-clock fact and must neither mutate the host nor initiate contact.
+Only after a separately authorized rollback-bound remediation should that
+verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills. Then
 continue owned sanitizer, application/logging, and independent-review units in
 dependency order.
@@ -1509,9 +1574,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, and negative-first Windows probe present; all payload gates still no-go
-CI/replay/corpus: 1,708 Rust/local and 251 Python gates healthy; run 33284769441 had zero executed steps
-Security/remediation: no SeedLink contact/payload; observed host blockers, recovery/long-run drills, named owners, sanitizer, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, and verify-only contract present; all payload gates still no-go
+CI/replay/corpus: 1,714 Rust/local and 251 Python gates healthy; 40,832 corpus cases; run 33288168301 had zero executed steps
+Security/remediation: no SeedLink contact/payload; platform verifier/policies, observed host blockers, recovery/long-run drills, named owners, sanitizer, and review remain
 ```
 
 ### H1 user testing
