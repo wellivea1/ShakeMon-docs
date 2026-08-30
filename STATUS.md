@@ -15,17 +15,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        fe629a2542dab096802f93d2bd4adf0f1f1a11ae
-Reviewed PR head:   cd1eee03712da3a05159189290c142c43cd58f0d
-Exact public tree:  10b0b2852bfd9576cf21eca3df8a2890920dea9f
+Public main:        a1036ffbfb8495cfea3f90d4828fff941e5237a9
+Reviewed PR head:   70dff201942555b3c9e2a3d3494697b282dfccdc
+Exact public tree:  80e7a211da16d092a07e2aee0d1fa3243179186c
 Current iteration:  Iteration 3 — bounded engineering after terminal DSP Gate-A / C1 fail
-Current bounded milestone: exact-current format-1 envelope/manifest Windows sanitizers passed; larger-limit dispositions next, candidate complete-no-go and payload gated
+Current bounded milestone: larger compiled parser-limit dispositions enforced; named independent parser-review inventory next, candidate complete-no-go and payload gated
 ```
 
-Next bounded action: record explicit non-inheritance and current-production-
-policy dispositions for the StationXML 64-MiB, source-inventory 128-KiB, and
-quantized-package 16-MiB compiled maxima, then prepare the exact target/limit/
-corpus/campaign inventory for named independent parser-security review.
+Next bounded action: assemble and mechanically validate the exact target,
+active/hard-limit, corpus, campaign-lineage, and triage inventory required to
+commission a named independent parser-security review. Preparation is not a
+review or gate pass.
 
 On 2026-08-30 the user reaffirmed standing authority to push and merge reviewed
 changes to both current private GitHub repositories without a separate
@@ -40,7 +40,7 @@ Windows maintainer environment before publication:
 
 ```text
 cargo xtask ci: pass
-1,745 Rust tests, zero failed or skipped
+1,749 Rust tests, zero failed or skipped
 251 self-contained locked Python tests, zero failed or skipped, one explicit
 external-XSD marker deselected
 the prior separate exact caller-supplied-XSD reference gate remains 252/252;
@@ -51,6 +51,15 @@ EarthScope libmseed differential verification, bundled-context verification,
 and repository lints
 x86_64-pc-windows-msvc, Rust 1.97.0
 ```
+
+Parser-limit-disposition run `33324622163` targeted exact reviewed source head
+`70dff201942555b3c9e2a3d3494697b282dfccdc` and created 24 jobs. Every job had
+runner ID 0 and an empty `steps` array. Representative job `99292459046` states
+that it was not started because recent account payments failed or the spending
+limit needed to be increased. Public PR #144 is merged at
+`a1036ffbfb8495cfea3f90d4828fff941e5237a9`, exact tree
+`80e7a211da16d092a07e2aee0d1fa3243179186c`. The hosted run supplies no test,
+sanitizer, coverage, cross-platform, or independent execution evidence.
 
 The authoritative RT0-ordinary-logging aggregate was one full
 `cargo xtask ci` command on the exact committed public source tree with ordinary
@@ -2011,11 +2020,54 @@ their recorded campaigns; the other 11 targets had immediately preceding
 exact-current campaigns. All 16 registered targets therefore pass the current-
 implementation campaign-identity subcheck at evidence classes 5/6. This is not
 a new run for the three frozen targets and does not close SC-RS-10, G04, or
-SEC-001. The StationXML/source/package larger-limit dispositions, remote/longer
-observation, named triage, transport disposition, future parsers, and
-independent review remain absent. Aggregate activation remains `no_go`; counts
-remain 21/25/50. No provider, host, capture durability, science, warning, or
-operational claim changed.
+SEC-001. At that lineage, the StationXML/source/package larger-limit
+dispositions, remote/longer observation, named triage, transport disposition,
+future parsers, and independent review remained absent. Aggregate activation
+remained `no_go`; counts remained 21/25/50. No provider, host, capture
+durability, science, warning, or operational claim changed.
+
+### Current-lineage supplement — larger parser-limit dispositions
+
+Exact public source commit
+`70dff201942555b3c9e2a3d3494697b282dfccdc`, merged through PR #144 at
+`a1036ffbfb8495cfea3f90d4828fff941e5237a9`, exact tree
+`80e7a211da16d092a07e2aee0d1fa3243179186c`, adds the strict canonical
+`eew.parser-limit-dispositions/1` registry and `cargo xtask
+parser-limit-dispositions` invariant. The registry binds the current 16-MiB
+StationXML application default, 16-KiB pinned offline source inventory, and
+2-MiB bundled offline package-verifier policy to their exact maximum-plus-one
+sanitizer limits and separately compiled 64-MiB, 128-KiB, and 16-MiB maxima.
+The console runtime remains tighter at its exact 417,285-byte package.
+
+Every larger maximum is explicitly dormant, unselected by current repository
+paths, and `not_run_no_inherited_verdict`. A future selection first requires a
+registered pre-outcome policy change, matching harness/hosted/Windows-runner/
+documentation updates, an exact-source campaign and complete local gate, and
+recorded non-inheritance plus named independent review. The verifier denies
+unknown fields, duplicates, noncanonical bytes, constant drift, broken maximum-
+plus-one relationships, weakened false flags/requirements, and selected map
+assets above policy. Four focused mutation/invariant tests pass.
+
+One authoritative `cargo xtask ci` run on exact source passed 1,749 Rust tests,
+251 selected locked Python tests, 22 libmseed differential cases, 42,463
+deterministic smoke cases over 193 files, and every quality/dependency/
+repository gate. The first same-source run is excluded because its sandbox made
+the external Cargo advisory-database lock read-only; the complete rerun with
+only that access restored exited 0. Hosted run `33324622163` created 24 runner-
+ID-0 jobs with empty step lists and supplies no hosted evidence. Canonical
+evidence is `evidence/reports/2026-08-30-parser-limit-dispositions.{md,json}`;
+human- and machine-report SHA-256 values are respectively
+`d04527e02ef871ede7d00333dc0104784069151e37173c539d794fcebde25dde`
+and
+`15e30e2cd64ce5f15d7a780e1919cf384b116f2d007e9c7778e74dabc0b64a42`.
+
+The three-limit disposition subcheck passes at evidence classes 5/6. No larger-
+limit campaign ran and no larger limit gains a sanitizer verdict. SC-RS-10
+remains `partial`; G04 and aggregate activation remain `no_go`; SEC-001 remains
+open; counts remain 21/25/50. Remote/longer campaigns, named triage ownership,
+the exact inventory and execution of named independent review, production
+transport disposition, and future parser coverage remain absent. No provider,
+host, science, warning, or operational claim changed.
 
 ## 4. Software-completion critical path
 
@@ -2026,9 +2078,8 @@ the verifier run and a fresh exact-source probe re-observe the candidate before
 registered abrupt-exit/recovery and long-duration qualification drills.
 Repository push/merge authority does not authorize those host changes. While
 that boundary remains unapproved, continue other unblocked software-completion
-and standing-lane work—first record explicit larger-limit dispositions, then
-prepare the exact parser inventory and named independent review—in dependency
-order without treating it as host evidence.
+and standing-lane work—prepare the exact parser inventory and named independent
+review in dependency order without treating it as host evidence.
 The authorized no-retention preflight remains separate; no waveform payload
 request may occur until every G01-G11 gate passes.
 
@@ -2072,9 +2123,9 @@ format, or broad UI polish before that transparent vertical slice exists.
 ## 5. Standing lanes
 
 ```text
-Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, and current-implementation sanitizer identities for all 16 registered targets present; all payload gates still no-go
-CI/replay/corpus: 1,745 Rust/local and 251 Python gates healthy; 42,463 corpus cases; run 33322050983 had zero executed steps
-Security/remediation: no SeedLink contact/payload; StationXML/source/package larger-limit dispositions, real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, and review remain
+Raw capture/integrity: authority, policy, format 2, control/deletion/live-owner, binding, probe, verify-only verifier, typed ordinary-log component, all 16 current campaign identities, and larger-limit dispositions present; all payload gates still no-go
+CI/replay/corpus: 1,749 Rust/local and 251 Python gates healthy; 42,463 corpus cases; run 33324622163 had zero executed steps
+Security/remediation: no SeedLink contact/payload; real protected policy/remediation/verification/re-probe, actual log retention, recovery/long-run drills, named owners, transport disposition, and independent review remain
 ```
 
 ### H1 user testing
