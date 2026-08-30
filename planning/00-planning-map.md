@@ -478,9 +478,16 @@ valid version-2 Stage-1 summaries; C1 insufficient evidence
   seven-file corpus completes 100,000 owned Windows AddressSanitizer units with
   no crash, timeout, finding, or artifact file; the configurable 64-MiB hard
   maximum is explicitly outside that verdict
-→ register and run `context_manifest`, `context_source_inventory`, and
-  `context_package` in dependency order, complete remaining parser coverage and
-  named independent review, and run one
+→ public PR #142 merges at exact tree
+  `2d0007ff9c9ad1970a5ccbb3cc05da428243f34f`; `context_manifest`, pinned
+  `context_source_inventory`, and bundled-policy `context_package` targets each
+  complete 100,000 owned Windows AddressSanitizer units at their exact current
+  policy maximum plus one with no crash, timeout, finding, or artifact; the
+  source 128-KiB and quantized-package 16-MiB maxima remain outside the verdict
+→ audit every remaining registered target against exact-current sanitizer
+  lineage, record the StationXML/source/package larger-limit dispositions,
+  complete the next uncovered production boundary and named independent review
+  preparation, and run one
   separately registered no-retention preflight before any all-pass activation
   can authorize exactly one RT0 waveform acquisition
 → continuous detector/picker evaluation only after a C1-passing stream class

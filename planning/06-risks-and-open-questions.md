@@ -246,6 +246,17 @@ compiled hard maximum. The context targets, remote and longer campaigns, named
 triage, production transport trust, and independent review remain open, so R12
 is not retired.
 
+Exact public PR #142 registers the context-manifest, pinned source-inventory,
+and bundled quantized-package production boundaries at their current policy
+maximum plus one. Each corpus completed 100,000 owned Windows AddressSanitizer
+units with zero crash, timeout, sanitizer finding, or failure artifact file.
+These are three bounded exact-source/toolchain/host passes, not proof of defect
+absence, cartographic correctness, or verdicts on the source-inventory 128-KiB
+or quantized-package 16-MiB compiled maxima. StationXML's 64-MiB disposition,
+exact-current audit of older parser campaigns, remote and longer campaigns,
+named triage, production transport trust, and independent review remain open,
+so R12 is not retired.
+
 ### R13 — Human factors create harm despite scientific accuracy
 
 Too many revisions, alarming sounds, unclear probability, mistaken authority, or exact-looking countdowns may cause poor behavior.

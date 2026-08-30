@@ -850,4 +850,15 @@ Current RT0 format and control-artifact evidence:
   default-production campaign gap. The separately configurable 64-MiB compiled
   hard maximum was not exercised; G04 and SEC-001 remain open for the context
   targets, remote or longer evidence, triage, transport disposition, and
-  independent review.
+  independent review; and
+- [`2026-08-30-context-parser-windows-sanitizers.md`](2026-08-30-context-parser-windows-sanitizers.md)
+  and its [machine report](2026-08-30-context-parser-windows-sanitizers.json),
+  the exact-current owned Windows AddressSanitizer campaigns for the context
+  manifest, pinned source inventory, and bundled quantized-package production
+  boundaries merged through public PR #142. Each target completed 100,000
+  units at its registered maximum-plus-one bound with zero crash, timeout,
+  sanitizer finding, or failure artifact file. This closes only those three
+  bounded local current-policy gaps. The StationXML 64-MiB, source-inventory
+  128-KiB, and quantized-package 16-MiB dispositions plus exact-current audit of
+  older targets, remote or longer evidence, triage, transport disposition, and
+  independent review remain open under G04 and SEC-001.

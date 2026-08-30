@@ -2825,3 +2825,55 @@ aggregate activation remain `no_go`; SEC-001 remains open. Completion counts
 remain 21 implemented, 25 partial, and 50 not implemented. No provider contact,
 host mutation, complete exposure, durability/recovery, latency, throughput,
 availability, science, warning, public-candidate, or operational claim follows.
+
+### Current-lineage supplement — context-parser Windows sanitizers
+
+This supplement supersedes only prior current-lineage statements that
+`context_manifest`, `context_source_inventory`, and `context_package` lacked
+owned Windows sanitizer campaigns. It changes no completion-matrix row state.
+
+Exact public source commit
+`238c85551a4b45a6310c714ea513f5b26060260a`, merged through PR #142 at
+`86a7a07f29831365bc1763b175ccd2f5dcdae00c`, exact tree
+`2d0007ff9c9ad1970a5ccbb3cc05da428243f34f`, registers the three targets in
+the hosted sanitizer matrix, clean-tree Windows runner, and README command/
+boundary list. The harnesses call the production manifest and source-inventory
+admission functions plus manifest admission, exact package verification, and
+quantized semantic decoding. A shared exact-only, fallible repeat decoder and
+three compact seeds bind the current 64-KiB manifest, pinned 16-KiB inventory,
+and bundled 2-MiB package policies at maximum plus one. Parser, policy, source-
+asset, network, application, map-style, and UI semantics are unchanged.
+Canonical class-5/6 evidence is
+`evidence/reports/2026-08-30-context-parser-windows-sanitizers.{md,json}`.
+
+On pinned nightly `nightly-2026-08-11`, cargo-fuzz 0.13.2, and ASan runtime
+SHA-256
+`7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f`,
+each target completed 100,000 owned Windows units with zero crash, timeout,
+sanitizer finding, or failure artifact file. Manifest observed 1,788 new units,
+11,111 executions/s, and 367 MiB peak RSS; source inventory observed 1,910,
+1,408/s, and 494 MiB; package observed 1,015, 6/s, and 464 MiB while retaining
+the exact 417,285-byte bundled-package semantic path. The helpers removed copied
+corpora and campaign parents, left tracked corpora unchanged, and restored a
+clean worktree.
+
+One authoritative `cargo xtask ci` execution passed 1,743 Rust tests, 251
+selected locked Python tests, 22 libmseed differential cases, 42,192
+deterministic smoke cases over 192 files, and all quality/dependency/repository
+gates. An earlier sandboxed aggregate is excluded because its external Cargo
+advisory-database lock was read-only; the same exact command and source then
+exited 0. Hosted run `33319917652` created 24 runner-ID-0 jobs with empty step
+lists and supplies no hosted, sanitizer, coverage, cross-platform, or
+independent evidence.
+
+The three exact current-policy owned-sanitizer subchecks pass at evidence class
+5. The source-inventory 128-KiB and quantized-package 16-MiB compiled maxima
+were not run and inherit no verdict; StationXML's configurable 64-MiB
+disposition remains open. SC-RS-10 remains `partial`: exact-current audit of
+older parser campaigns, remote/longer observation, named triage, production
+transport disposition, future parsers, and independent security review remain
+absent. G04 and aggregate activation remain `no_go`; SEC-001 remains open.
+Completion counts remain 21 implemented, 25 partial, and 50 not implemented.
+No provider contact, host mutation, cartographic claim, complete exposure,
+durability/recovery, latency, throughput, availability, science, warning,
+public-candidate, or operational claim follows.
