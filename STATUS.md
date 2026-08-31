@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        6a22d7553cb0f7c69b0fe1055986f0d39a723ea9
-Public tree:        a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110
+Public main:        98c3e2dfbc75485779182611e527796be187650d
+Public tree:        ff5da1c0393bf584101c410014557d879c08920e
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; ADR-0077 public fixture complete; registration next
+Current iteration:  Iteration 3; EXP-0014 registered; public implementation next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,760 Rust tests
-281 selected locked Python tests; 1 external-XSD test deselected
+282 selected locked Python tests; 1 external-XSD test deselected
 23 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33426226401
+environment execution remain unobserved because GitHub Actions run 33431411162
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -260,15 +260,20 @@ an unchecked oracle: every admitted private profile must have project-authored
 bytes and exact production/libmseed/secondary-decoder qualification, and an
 unknown profile stops before amplitudes.
 
-Public PR #157 now completes the required composed fixture on main
-`6a22d7553cb0f7c69b0fe1055986f0d39a723ea9`, tree
-`a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110`. Its deterministic bundle binds
-miniSEED 2 Steim-2 big-endian multi-frame and INT16 big-endian records,
+Public PR #157 completed the required composed fixture. A preregistration audit
+then found that its 1,024-byte INT16 records did not match the cited 512-byte
+official differential case. Because record framing is part of ADR-0077's exact
+profile identity, public PR #158 corrected the authored records, added record
+length to the strict artifact/evaluator contract, added a fail-closed framing
+mutation, and passed the complete local gate before registration. Current main
+is `98c3e2dfbc75485779182611e527796be187650d`, tree
+`ff5da1c0393bf584101c410014557d879c08920e`. Its deterministic bundle binds
+512-byte miniSEED 2 Steim-2 big-endian multi-frame and INT16 big-endian records,
 production-admitted samples/times, exact StationXML, and the actual Rust
 production artifact. Locked ObsPy/SciPy independently reproduce both typed
 streams; identity controls pass, perturbation controls fail, and all mutation
 boundaries fail closed. The fixture manifest SHA-256 is
-`c87d6c54ac24f4e6775005917eafcf7d6f6f65e98022902cfcb56c6257c965c1`.
+`5863a577bdccb7a3f2ea05fa37b702c254451333525bf616b26aa568d9e43aa8`.
 This is class-5/6 project-authored evidence only. Canonical evidence:
 
 ```text
@@ -290,8 +295,14 @@ site-impact authority:                    absent
 scientific decision lifecycle:            absent
 ```
 
-A scientific successor requires a genuinely new preregistered C1 strategy with
-public end-to-end contract fixtures before protected or private access.
+EXP-0014 is now the genuinely new preregistered C1 strategy. Registration
+SHA-256 is
+`13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
+It freezes the two exact 512-byte profiles, immutable development inputs,
+admitted-sample reference boundary, unchanged numerical limits, review
+classes, caps, process counts, and strict nonreuse/stop rules. It has no public
+implementation or additive execution binding yet and authorizes no private
+access.
 
 ## 5. Immediate execution order
 
@@ -331,10 +342,14 @@ S3. PASS — public-only audit reproduced no value-independent defect; PR #156
      proposes a factorized independent-reference strategy.
 S4a. PASS — ADR-0077 accepts profile-qualified decode plus an independently
       recomputed admitted-sample typed reference.
-S4b. PASS — PR #157 composes authored raw/metadata through the actual Rust
-      artifact and independent Python evaluator; all public invariants pass.
-S4c. Preregister a genuinely new C1 successor against the exact merged hashes
-      and nonreuse rules before any private access.
+S4b. PASS — PRs #157/#158 compose exact-framing authored raw/metadata through
+      the actual Rust artifact and independent evaluator; all invariants pass.
+S4c. PASS — EXP-0014 preregisters the corrected public hashes, two exact
+      profiles, admitted-sample reference, unchanged limits, and nonreuse rules.
+S4d. Implement distinct EXP-0014 profile-preflight, plan, production,
+      evaluation, diagnostic, and review identities; gate and merge public code.
+S4e. Merge one exact additive execution binding, then run one bounded offline
+      attempt without opening or reusing predecessor private artifacts.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -375,10 +390,10 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is preregistering one genuinely new C1 successor
-against public main `6a22d7553cb0f7c69b0fe1055986f0d39a723ea9`, tree
-`a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110`, the exact fixture manifest and
-profiles, and ADR-0077's admitted-sample reference identity. Do not open or
-reuse any private EXP-0012 or EXP-0013 artifact or outcome, and do not access
-new private values before the registration and exact additive execution
-binding are both merged.
+unblocked bounded action is implementing EXP-0014's distinct public contracts
+against main `98c3e2dfbc75485779182611e527796be187650d`, tree
+`ff5da1c0393bf584101c410014557d879c08920e`, corrected fixture manifest, exact
+profiles, and ADR-0077 reference identity. Do not open or reuse any private
+EXP-0012 or EXP-0013 artifact or outcome. New private access remains prohibited
+until this registration, the complete public implementation, and a separate
+exact additive execution binding are all merged in order.
