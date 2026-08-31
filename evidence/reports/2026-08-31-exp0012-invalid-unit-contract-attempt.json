@@ -1,0 +1,134 @@
+{
+  "schema_version": "eew.exp0012-native-passband-invalid-unit-contract-attempt/1",
+  "date": "2026-08-31",
+  "experiment_id": "EXP-0012",
+  "attempt": "value_free_plan_1_and_production_export_1",
+  "evidence_class": "registered_historical_scientific_replay_harness_failure_before_production_artifact_or_natural_metric_without_latency_claim",
+  "binding": {
+    "public_main_commit": "378cc1fd8618babf4eb9db01afde96188a397979",
+    "public_tree": "15a4b3457069592a7dedb33c975683cb7f30399d",
+    "internal_execution_binding_merge": "b19e4f45a23b72736545652b65479d8d28dd3339",
+    "execution_binding_sha256": "4c933cd97b8e3e27c88456d4176ba8171cc64e294b5534ea69a6613c9c87e0c5",
+    "registration_sha256": "1b9540bfeebc9e95e2ceae7e6fbd3a15dd6f901378a6579034884585df42caf5",
+    "adr_sha256": "d46bd9bac022d408b7bc0d99ac24c1b0c2e74158065a5432219e48b9a2dbc186",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185"
+  },
+  "preflight": {
+    "public_and_internal_worktrees_clean": true,
+    "public_commit_tree_source_and_lock_hashes_verified": true,
+    "bound_internal_document_hashes_verified": 4,
+    "bound_package_versions_verified": true,
+    "receipt_objects_verified": 33,
+    "receipt_objects_with_wrong_size_or_hash": 0,
+    "receipt_verified_bytes": 325935849,
+    "new_private_attempt_namespace": true,
+    "plan_parent_verified_empty": true,
+    "result_parent_verified_empty_in_separate_invocation": true,
+    "private_inputs_and_outputs_outside_every_git_worktree": true,
+    "network_access_during_scientific_commands": false,
+    "predecessor_derived_artifacts_opened_or_reused": false,
+    "provider_listing_request_download_substitution_or_expansion": false,
+    "private_values_inspected_by_operator_before_execution": false
+  },
+  "value_free_plan": {
+    "command_identity": "eew-reference/exp0012-native-passband-plan/1",
+    "invocations": 1,
+    "exit_code": 0,
+    "schema_version": "eew.exp0012-native-passband-plan/1",
+    "artifact_created": true,
+    "artifact_bytes": 1244578,
+    "artifact_sha256": "de3f20abcaee03a56a99a18deb1e7f00d54c2b1c5c93018749bc9be640236b2f",
+    "record_rows": 2134,
+    "record_rows_sha256": "4b3144cce9cbc4f118191fe30b2027e434e57f6c043fbca647bf0cee66f7f0ae",
+    "deterministic_summary_sha256": "16643641c322c0afe577c4db6b9a5496c2fd3709a7062a120185b71b85e7b394",
+    "registered_streams": [
+      "CI.GSC.--.HNZ",
+      "CI.PASC.00.HHZ"
+    ],
+    "registered_intervals": [
+      "2017_010_0000_0015",
+      "2017_011_0000_0015",
+      "2017_041_1005_1020",
+      "2017_046_0610_0625",
+      "2017_073_0501_0516"
+    ],
+    "candidate_valid_samples_by_stream": {
+      "CI.GSC.--.HNZ": 449356,
+      "CI.PASC.00.HHZ": 449309
+    },
+    "waveform_amplitude_fields_present": false,
+    "coalesced_trace_identity_used": false,
+    "interpolation_used": false,
+    "fitted_shift_used": false,
+    "timestamp_relabeling_used": false,
+    "outcome_selected_exclusion_used": false
+  },
+  "production_export": {
+    "command_identity": "eew-core/exp0012-native-passband-production-export/2",
+    "invocations": 1,
+    "release_binary_started": true,
+    "exit_code": 1,
+    "typed_error": "EXP-0012 passband basis changed from the registration",
+    "failure_boundary": "first_registered_GSC_stream_passband_basis_validation_before_serialization",
+    "artifact_created": false,
+    "output_parent_entries_after_failure": 0,
+    "partial_output_inspected": false,
+    "operator_inspected_private_waveform_values": false,
+    "natural_metrics_reached": false
+  },
+  "offline_evaluation": {
+    "command_identity": "eew-reference/exp0012-native-passband-evaluation/1",
+    "process_invocations": 0,
+    "aggregate_result_created": false,
+    "diagnostic_directory_created": false,
+    "human_review_run": false,
+    "scientific_outcomes_observed": false
+  },
+  "cause": {
+    "category": "frozen_stationxml_unit_contract_contradicts_registered_instrument_classes",
+    "registered_contract": "both exact streams require StationXML M/S input units and the exporter requires metres_per_second output",
+    "preexisting_canonical_evidence": {
+      "GSC_HNZ": "native_acceleration_M/S**2",
+      "PASC_HHZ": "native_velocity_M/S",
+      "source": "ADR-0038 and EXP-0001, committed before EXP-0012 registration"
+    },
+    "deterministic_localization": "the exporter processes GSC before PASC; response_removed, lookahead, and configured cutoffs in the composite guard are constructor or compile-time invariants, leaving the GSC acceleration unit as the incompatible term",
+    "public_test_gap": "the project-authored two-station fixture assigned M/S to both stations and did not cover the registered acceleration-plus-velocity instrument pair or a per-stream unit mutation",
+    "private_waveform_outcome_used_to_select_cause": false,
+    "contradiction_was_value_independent_and_available_before_access": true,
+    "corpus_stream_day_threshold_tolerance_floor_or_review_change_required": false,
+    "frozen_unit_contract_change_required_to_continue_EXP_0012": true
+  },
+  "verdict": {
+    "attempt": "invalid_pre_metric_registered_unit_contract",
+    "experiment_disposition": "terminal_insufficient_evidence_unit_contract_unsatisfied",
+    "dsp_gate_a": "closed",
+    "scientific_gate_c1": "unchanged_closed",
+    "production_artifact_reusable": false,
+    "value_free_plan_reusable_by_a_successor": false,
+    "same_experiment_retry_authorized": false,
+    "new_experiment_required_for_a_different_unit_contract": true,
+    "fresh_execution_requires_new_public_merge_internal_binding_and_no_clobber_parent": true
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_plan_or_partial_production_recorded": false,
+    "private_plots_recorded": false
+  }
+}

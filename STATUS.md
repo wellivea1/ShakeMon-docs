@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        378cc1fd8618babf4eb9db01afde96188a397979
 Public tree:        15a4b3457069592a7dedb33c975683cb7f30399d
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; S2 public harness merged and execution bound
+Current iteration:  Iteration 3; EXP-0012 terminal, EXP-0013 preregistered
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -121,22 +121,25 @@ aggregate activation: no_go
 
 ## 4. Scientific position
 
-C1/DSP Gate A remains closed. The completed EXP-0005, EXP-0008, EXP-0009,
-EXP-0010, and EXP-0011 lineages are terminal as registered: insufficient or
-failed. They must not be retried, threshold-weakened, shifted, interpolated, or
+C1/DSP Gate A remains closed. EXP-0005 and EXP-0008–0012 are terminal as
+registered: insufficient or failed. They must not be retried,
+threshold-weakened, shifted, interpolated, corrected after access, or
 reinterpreted.
 
-ADR-0075 and EXP-0012 register a materially different successor for the first
-transparent detector: exact GSC HNZ and PASC HHZ native-100 Hz vertical data,
-StationXML scalar-sensitivity normalization, and causal 0.5–20 Hz passband,
-with response removal, resampling, and orientation explicitly absent. Public
-PRs #147–#150 supply the merged cross-language contract, compact production
-exporter, value-free planner, independent evaluator, mutation/failure tests,
-and bounded blinded review aids. The exact public tree passes the full local
-gate. The additive EXP-0012 execution binding fixes every source, lock, schema,
-command, hash, invocation limit, fresh-parent rule, and the 128 MiB combined
-cap before reaccess. No natural execution, private reaccess, C1 result, or
-detector selection exists yet.
+EXP-0012's exact-bound value-free planner passed, but its sole exporter emitted
+no artifact: the registration required both streams to be velocity while the
+preselected GSC HNZ stream is canonically typed acceleration. The result parent
+remained empty and the evaluator did not run. This is terminal
+`insufficient_evidence`, not a natural metric or C1 result.
+
+ADR-0076 and EXP-0013 preregister the distinct successor before public
+implementation or new private reaccess. It preserves GSC `M/S**2` acceleration
+and PASC `M/S` velocity independently at native 100 Hz, retains scalar-
+sensitivity provenance and the causal 0.5–20 Hz passband, and prohibits unit
+coercion, integration, differentiation, cross-unit amplitude pooling, or
+shared cross-unit state. A public dual-unit fixture and unit-mutation gate must
+merge and pass before any new private access. No EXP-0013 implementation,
+natural result, detector selection, latency, or warning claim exists.
 
 Current scientific capabilities and gaps:
 
@@ -174,9 +177,9 @@ new-C1 work; do not add another parser-review preparation layer.
 ### Scientific lane in parallel
 
 ```text
-S1. PASS — ADR-0075/EXP-0012 and the merged public end-to-end contract.
-S2. Public harness and exact execution binding complete; execute the one bound
-    fresh offline comparison, retain every result, then complete human review.
+S1. PASS — retain EXP-0012 terminal evidence; ADR-0076/EXP-0013 preregistered.
+S2. Implement and merge only the frozen EXP-0013 dual-unit public prerequisite,
+    then bind and execute one fresh attempt in the registered order.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
 S5. Add ground motion, intensity, impact, and decision products.
@@ -217,7 +220,7 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is the exact-bound EXP-0012 sequence: reverify the
-existing immutable receipt without expansion, create the value-free plan,
-reserve one fresh parent, and invoke the exporter and evaluator once each with
-network disabled. Do not begin until the additive binding is on internal main.
+unblocked bounded action is the public-only EXP-0013 dual-unit fixture,
+exporter/evaluator adaptation, unit mutations, and failure tests. Do not access
+the private corpus again before that exact public merge and a new additive
+internal execution binding.

@@ -1,4 +1,4 @@
-# `/goal` — Close RT0 commissioning and execute the frozen EXP-0012 scientific path
+# `/goal` — Close RT0 commissioning and execute the frozen EXP-0013 scientific path
 
 You are the principal implementation agent for this experimental earthquake
 early-warning repository.
@@ -92,11 +92,13 @@ The user's provider-contact authority is conditional. No provider connection,
 INFO request, waveform request, or activation may occur until the exact current
 activation instance and every applicable hard gate pass.
 
-C1/DSP Gate A remains closed after the terminal EXP-0005, EXP-0008, EXP-0009,
-EXP-0010, and EXP-0011 lineages. Do not tune or select a real detector using
-those lineages. ADR-0075/EXP-0012 now freeze the genuinely new native-rate
-vertical sensitivity-passband successor. It remains unexecuted and does not
-authorize detector tuning, protected access, latency, or warning claims.
+C1/DSP Gate A remains closed after terminal EXP-0005 and EXP-0008–0012
+lineages. EXP-0012's sole bound exporter emitted no artifact because its frozen
+velocity-only unit contract cannot admit the required GSC acceleration stream.
+Do not retry, correct, narrow, or reuse that experiment. ADR-0076/EXP-0013 now
+freeze the typed GSC-acceleration/PASC-velocity successor before public
+implementation or new private reaccess. It does not authorize detector tuning,
+protected access, latency, or warning claims.
 
 ## 4. Active live-data lane
 
@@ -179,24 +181,25 @@ Capture readiness does not replace the EEW scientific path.
 
 ### S1 — Complete
 
-ADR-0075 and EXP-0012 freeze the exact GSC HNZ/PASC HHZ native-100 Hz vertical
-representation, scalar-sensitivity provenance, causal 0.5–20 Hz passband,
-strict metrics, review classes, non-reuse rules, and private-access order.
-Public PRs #147–#150 merge the independent end-to-end contract, compact
-production exporter, value-free planner, independent evaluator, mutation and
-failure tests, and bounded blinded review aids. This completes the public
-engineering prerequisite only; it is not a natural-signal or C1 pass.
+Retain the terminal EXP-0012 unit-contract report. ADR-0076 and EXP-0013 freeze
+the exact GSC HNZ `M/S**2` acceleration and PASC HHZ `M/S` velocity
+representations, same-stream typed state, scalar-sensitivity provenance,
+causal 0.5–20 Hz passband, strict same-unit metrics, review classes, non-reuse
+rules, and private-access order. No successor public implementation exists yet.
 
-### S2 — Execute the frozen EXP-0012 path
+### S2 — Execute the frozen EXP-0013 path
 
-The registered public harness is merged and passes the full local gate. Verify
-that `EXP-0012-native-sensitivity-passband-execution-binding.json` is on
-internal main. Only afterward reverify the existing immutable receipt, invoke
-the value-free planner once, reserve one fresh no-clobber parent, and invoke
-the production exporter and independent evaluator once each with network
-disabled. Retain every failure and review class. Do not tune or select a
-detector unless both registered streams pass the frozen gate and the required
-human review is recorded.
+Implement distinct EXP-0013 plan, production, evaluation, and review-aid
+identities by narrowly extending the existing harness. Add a public fixture
+that exercises one acceleration and one velocity station through actual
+production seams, plus every registered unit mutation and failure boundary.
+Preserve the EXP-0012 reader and terminal evidence. Pass and merge the full
+local gate, then merge one exact internal binding. Only afterward reverify the
+existing immutable receipt, create a new value-free typed-unit plan without
+opening the EXP-0012 plan, and run one fresh no-clobber exporter/evaluator
+attempt with network disabled. Retain every failure and review class. Do not
+tune or select a detector unless both unit/instrument streams pass and the
+required human review is recorded.
 
 ### S3 — Select one transparent detector/P-picker baseline
 
@@ -303,8 +306,7 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, execute the exact-bound EXP-0012 private-access sequence once,
-record its honest verdict, and proceed to S3 only if the frozen gate and human
-review permit it. Continue only concrete H1 user-testing fixes. Keep provider
-execution disabled until L1–L4 all pass and an exact activation instance
-authorizes the minimal RT0 run.
+remain absent, implement and merge the frozen public-only EXP-0013 dual-unit
+prerequisite, then follow its binding/access sequence exactly. Continue only
+concrete H1 user-testing fixes. Keep provider execution disabled until L1–L4
+all pass and an exact activation instance authorizes the minimal RT0 run.

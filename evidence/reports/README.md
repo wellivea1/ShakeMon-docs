@@ -871,4 +871,13 @@ Current RT0 format and control-artifact evidence:
   Each target completed 100,000 units with zero crash, timeout, sanitizer
   finding, or artifact. The accompanying 16-target lineage audit leaves larger-
   limit dispositions, remote or longer evidence, triage, transport disposition,
-  and independent review open under G04 and SEC-001.
+  and independent review open under G04 and SEC-001; and
+- [`2026-08-31-exp0012-invalid-unit-contract-attempt.md`](2026-08-31-exp0012-invalid-unit-contract-attempt.md)
+  and its [machine report](2026-08-31-exp0012-invalid-unit-contract-attempt.json),
+  the exact-bound EXP-0012 pre-metric failure. Its value-free plan verified the
+  frozen receipt and completed with both streams, but the sole exporter emitted
+  no artifact because the registration required velocity for the canonically
+  acceleration-typed GSC HNZ stream. The result parent remained empty and the
+  evaluator did not run. EXP-0012 closes at terminal `insufficient_evidence`;
+  DSP Gate A/C1 remain closed, and no detector, latency, warning, or operational
+  claim follows.

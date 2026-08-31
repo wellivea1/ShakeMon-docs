@@ -1,7 +1,7 @@
 # EXP-0012 — Native sensitivity-passband Gate-A reference
 
-- Status: public harness merged and exact execution binding added before new
-  private access; natural execution and human review not run
+- Status: terminal `insufficient_evidence`; frozen velocity-only unit contract
+  cannot admit the required GSC acceleration stream
 - Owner: project maintainer
 - Date registered: 2026-08-31
 - Related iteration/gates/risks: Iteration 3, Lane S1/S2, DSP Gate A, C1,
@@ -405,6 +405,9 @@ C1 and detector tuning closed.
   17,815 bytes; it fixes the merged source and locks, schemas, commands,
   hashes, one-invocation limits, fresh-parent rules, no-network execution, and
   the 128 MiB combined cap.
+- Terminal attempt report:
+  `../reports/2026-08-31-exp0012-invalid-unit-contract-attempt.json`, SHA-256
+  `b56979ba2d059b8b3af01a873d8e1fac016648f1f5e9d8db396dd48a1a18ec99`.
 - Fixture/generator SHA-256 values:
   `81fa86db65c7681192ccd8b1ea5e06a322e46ed58e43bb0e6f2af940cadd2927`
   and
@@ -434,14 +437,19 @@ external-XSD test deselected, 22 libmseed cases, 43,785 deterministic fuzz-smoke
 cases over 199 corpus files, and every configured local aggregate gate. Hosted
 CI executed no repository steps and supplies no evidence.
 
-The exact execution binding is present. No receipt reverification, private path
-access, waveform decode, natural metric, completed review aid, human review, or
-C1 result exists yet.
+After the exact binding merged, the value-free planner ran once, reverified the
+receipt, and completed with 2,134 rows and both registered streams. The sole
+production exporter then refused the first GSC passband basis before
+serialization because EXP-0012 requires metres per second while the
+preselected GSC HNZ stream is canonically typed acceleration (`M/S**2`). The
+fresh result parent remained empty; the evaluator and human review did not run.
+No natural metric or C1 result exists.
 
 ## Decision
 
-S1 registration and the public S2 engineering prerequisites are complete. DSP
-Gate A and C1 remain closed from the terminal predecessor lineages pending the
-new EXP-0012 result. After this exact binding is merged, proceed only through
-its one fresh private attempt in the frozen order and retain the human review
-requirement. Do not tune or select a detector before an honest EXP-0012 pass.
+EXP-0012 closes at terminal `insufficient_evidence`. Its frozen representation
+cannot admit both required streams, and changing the unit or narrowing to PASC
+after access is prohibited. DSP Gate A/C1 remain closed. ADR-0076 and EXP-0013
+register the distinct typed acceleration/velocity successor before public
+implementation or new private reaccess. Do not retry or reinterpret EXP-0012,
+open its private plan, or tune/select a detector from this result.
