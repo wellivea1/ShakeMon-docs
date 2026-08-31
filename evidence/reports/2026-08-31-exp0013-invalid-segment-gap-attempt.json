@@ -1,0 +1,209 @@
+{
+  "schema_version": "eew.exp0013-typed-native-passband-invalid-segment-gap-attempt/1",
+  "date": "2026-08-31",
+  "experiment_id": "EXP-0013",
+  "attempt": "coverage_watermark_value_free_plan_1_and_registered_production_export_1",
+  "evidence_class": "registered_historical_scientific_replay_harness_failure_before_atomic_production_artifact_or_natural_metric_without_latency_claim",
+  "binding": {
+    "public_main_commit": "490ed213c364d4c7b9fcc6f0271474895182a062",
+    "public_tree": "588c29b3f16145496a085557a8fdc8f4cb5c9225",
+    "internal_execution_binding_merge": "2af52ce5dda13e2916b20df32334ce50947ea81d",
+    "internal_execution_binding_tree": "427de461d9443f8bc4260bc16015f618ef9d7dee",
+    "execution_binding_path": "evidence/experiments/EXP-0013-typed-native-passband-execution-binding-3.json",
+    "execution_binding_sha256": "e31121487ce6b505f1162f56dd82579e99a817eda86d71f602e786befa374d41",
+    "execution_binding_bytes": 21654,
+    "registration_sha256": "32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11",
+    "adr_sha256": "a0c642a090e3ed7b600f566486a54f7b266e41ee140b58aea8f8d74dc8cd6f12",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185"
+  },
+  "preflight": {
+    "public_commit_tree_source_fixture_and_lock_hashes_verified": true,
+    "internal_commit_tree_and_bound_document_hashes_verified": true,
+    "package_set_exact": true,
+    "network_dead_proxies": true,
+    "cargo_offline": true,
+    "uv_offline": true,
+    "receipt_bytes": 99644,
+    "receipt_objects_verified": 33,
+    "receipt_objects_with_wrong_size_or_hash": 0,
+    "receipt_object_bytes_verified": 325935849,
+    "private_inputs_and_outputs_outside_every_git_worktree": true,
+    "EXP_0012_or_prior_EXP_0013_plan_or_artifact_opened_or_reused": false,
+    "entirely_new_attempt_namespace_created": true,
+    "distinct_output_parent_created_and_verified_empty": true,
+    "private_values_inspected": false
+  },
+  "value_free_plan": {
+    "command_identity": "eew-reference/exp0013-typed-native-passband-plan/1",
+    "process_invocations": 1,
+    "exit_code": 0,
+    "schema_version": "eew.exp0013-typed-native-passband-plan/1",
+    "artifact_created": true,
+    "artifact_bytes": 1244685,
+    "artifact_sha256": "2a18fc7e613374f060f057f4ba1e6a078eba0b1e9624e19abf7d13b15447c9cc",
+    "record_rows": 2134,
+    "record_rows_sha256": "4f8c24c5b8299d61af44c3179a174455f83b8d325d20c33a2dbf5e0d83b10171",
+    "deterministic_summary_sha256": "b7ff376c9b398036ff46466bd5e1c02113db73b4b07af924e8b020b5182e3720",
+    "registered_stream_units": {
+      "CI.GSC.--.HNZ": "M/S**2",
+      "CI.PASC.00.HHZ": "M/S"
+    },
+    "candidate_valid_samples_by_stream": {
+      "CI.GSC.--.HNZ": 449356,
+      "CI.PASC.00.HHZ": 449309
+    },
+    "all_five_registered_intervals_present": true,
+    "waveform_amplitude_fields_present": false,
+    "coalesced_trace_identity_used": false,
+    "interpolation_fitted_shift_timestamp_relabeling_or_outcome_selected_exclusion_used": false,
+    "freshly_generated_not_predecessor_reused": true,
+    "deterministic_hash_equal_to_prior_independently_generated_plans": true,
+    "prior_plan_used_as_expected_output": false,
+    "status_after_exporter_failure": "spent_and_nonreusable"
+  },
+  "production_export": {
+    "command_identity": "eew-core/exp0013-typed-native-passband-production-export/1",
+    "registered_process_invocations": 1,
+    "release_binary_started": true,
+    "exit_code": 1,
+    "typed_error": "EXP-0012 vertical component has no continuous scalar values",
+    "legacy_error_prefix_from_shared_EXP_0012_reader_path": true,
+    "failure_boundary": "post_coverage_watermark_component_assembly_before_atomic_serialization",
+    "artifact_created": false,
+    "output_parent_entries_after_failure": 0,
+    "production_or_temporary_file_exists_after_failure": false,
+    "cargo_rustc_or_exporter_processes_after_failure_probe": 0,
+    "partial_output_inspected": false,
+    "operator_inspected_private_waveform_or_filtered_values": false,
+    "natural_metrics_reached": false
+  },
+  "value_free_topology_audit": {
+    "performed_only_after_typed_export_failure": true,
+    "input_scope": "complete_value_free_plan_headers_and_registered_timing_precision_only",
+    "waveform_amplitudes_opened": false,
+    "record_segment_transitions": 4,
+    "true_gap_transitions": 4,
+    "overlap_duplicate_representation_or_encoding_transitions": 0,
+    "true_gaps_inside_one_second_component_windows": 4,
+    "private_waveform_sample_or_amplitude_derived_value_recorded": false,
+    "audit_used_only_to_localize_public_control_flow": true
+  },
+  "offline_evaluation": {
+    "command_identity": "eew-reference/exp0013-typed-native-passband-evaluation/1",
+    "process_invocations": 0,
+    "aggregate_result_created": false,
+    "diagnostic_directory_created": false,
+    "human_review_run": false,
+    "scientific_outcomes_observed": false
+  },
+  "cause": {
+    "category": "coverage_watermark_combined_true_segment_gap_sides_before_registered_filter_reset",
+    "public_exporter_configuration": "coverage watermark component release with reset only after completed component frames",
+    "failure_mechanism": "a true registered segment gap can fall inside a one_second component window; coverage watermark correctly retained both packet records, but the generic component frame then marked the combined window intentionally ineligible for continuous scalar processing, so the exporter reached no continuous scalar values instead of independently filtering the two partial segment sides",
+    "planner_contract": "the value_free plan restarts warmup and source_sample ownership at every exact records_are_continuous boundary, including a true gap inside a one_second component window",
+    "correction": "before each record, final_flush and reset the component assembler whenever the existing exact records_are_continuous contract fails; also flush and reset at each configured object or interval end so each declared segment side is emitted and filtered independently",
+    "causality": "the passband filter remains streaming and causal within each exact segment and restarts from zero state at the already_registered gap boundary",
+    "silent_gap_bridge": false,
+    "latency_claim": false,
+    "public_regression": "the typed synthetic fixture now includes a true 100 millisecond gap inside one component window, requires both partial sides to be emitted under the same interval and window identity, and retains the ordinary continuous multi_record packet split",
+    "private_waveform_outcome_used_to_select_cause": false,
+    "corpus_stream_day_unit_threshold_tolerance_floor_review_schema_resource_or_claim_change_required": false
+  },
+  "registered_continue_and_kill_audit": {
+    "continue_rule": "specific_pre_metric_implementation_serialization_or_orchestration_defect_without_changing_the_stream_unit_mapping_representation_corpus_days_metrics_tolerances_sample_floor_review_selection_resource_boundary_or_claims",
+    "matched_continue_category": "public_offline_segment_boundary_release_defect_before_atomic_artifact_or_metric",
+    "kill_rule": "future_sample_used_by_production_silent_gap_bridge_cross_unit_state_sharing_partial_output_overwrite_or_artifact_cap_excess",
+    "future_sample_used_or_silent_gap_bridge_emitted_or_used_in_metric": false,
+    "cross_unit_state_shared": false,
+    "partial_output_overwritten_or_inspected": false,
+    "artifact_cap_exceeded": false,
+    "true_segment_gap_combination_detected_before_artifact": true,
+    "disposition": "invalid_pre_metric_implementation_and_atomicity_attempt_under_registered_continue_rule",
+    "plan_result_parent_and_registered_invocation_counts_spent": true,
+    "same_attempt_retry_authorized": false,
+    "fresh_attempt_requires_public_merge_and_additive_binding_merge": true
+  },
+  "public_correction": {
+    "repository": "wellivea1/seismic-code",
+    "implementation_commit": "cdf3d777210aed58c1dec84a6cbd36cfc5ae0f27",
+    "pull_request": 154,
+    "merged_main_commit": "0b60a6663021b94506b82f8adcad56f34cce3fa9",
+    "merged_tree": "f33710e2f1b8812eb5782d067aa9aff05642284c",
+    "implementation_and_merge_trees_equal": true,
+    "threshold_split_stream_day_unit_metric_tolerance_floor_review_or_schema_changed": false,
+    "source_files": [
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+        "sha256": "bc8262fceffd21b3835a3bc16a98894190bd3ec02feb1df2fd31daa178654d6b",
+        "bytes": 138770
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich/native_passband.rs",
+        "sha256": "b0928dcf4fe75b922282c1448b90c6696bc3f3fb917e269c45188b10a64da39d",
+        "bytes": 65810
+      }
+    ],
+    "local_ci": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "rust_tests_passed": 1759,
+      "rust_tests_skipped": 0,
+      "locked_python_tests_passed": 257,
+      "locked_python_tests_deselected_external_xsd": 1,
+      "deterministic_fuzz_smoke_cases": 43785,
+      "deterministic_fuzz_corpus_files": 199,
+      "earthscope_libmseed_differential_cases": 22,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "focused_validation": {
+      "gate_a_coverage_example_tests_passed": 30,
+      "typed_EXP_0013_export_test": "pass",
+      "legacy_EXP_0012_export_test": "pass",
+      "continuous_multi_record_window_observed": true,
+      "true_within_window_gap_sides_emitted_separately": true,
+      "repeated_interval_and_window_identity_for_gap_sides_observed": true
+    },
+    "github_actions": {
+      "run_id": 33391506700,
+      "jobs": 24,
+      "jobs_with_executed_steps": 0,
+      "total_executed_steps": 0,
+      "head_sha": "cdf3d777210aed58c1dec84a6cbd36cfc5ae0f27",
+      "hosted_code_failure_observed": false
+    }
+  },
+  "verdict": {
+    "attempt": "invalid_pre_metric_segment_gap_assembly_implementation",
+    "experiment_disposition": "registered_continuation_requires_public_fix_additive_binding_and_entirely_fresh_attempt",
+    "dsp_gate_a": "closed",
+    "scientific_gate_c1": "unchanged_closed",
+    "production_artifact_reusable": false,
+    "value_free_plan_reusable": false,
+    "failed_result_parent_reusable": false,
+    "fresh_corrected_attempt_authorized_before_additive_binding_merge": false,
+    "fresh_corrected_attempt_requires_new_plan_new_parent_and_reset_invocation_counts": true
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_plan_or_partial_production_recorded": false,
+    "private_plots_recorded": false
+  }
+}

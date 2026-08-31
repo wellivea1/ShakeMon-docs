@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        490ed213c364d4c7b9fcc6f0271474895182a062
-Public tree:        588c29b3f16145496a085557a8fdc8f4cb5c9225
+Public main:        0b60a6663021b94506b82f8adcad56f34cce3fa9
+Public tree:        f33710e2f1b8812eb5782d067aa9aff05642284c
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 coverage-watermark retry binding prepared
+Current iteration:  Iteration 3; EXP-0013 segment-boundary retry binding prepared
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33385685798
+environment execution remain unobserved because GitHub Actions run 33391506700
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -171,21 +171,39 @@ one-second window split across miniSEED records. Exact clean-tree local
 `490ed213c364d4c7b9fcc6f0271474895182a062`, tree
 `588c29b3f16145496a085557a8fdc8f4cb5c9225`.
 
+The third bound attempt used an entirely new plan and parent. The planner
+completed, but the sole exporter stopped before serialization because four true
+registered segment gaps fall inside one-second component windows. Coverage-
+watermark assembly retained both sides, making each combined generic component
+frame intentionally ineligible for continuous scalar processing. The parent
+remained empty and the evaluator did not run. No natural metric, plot, or human
+review exists; the attempt is an invalid pre-metric implementation result, and
+its plan, parent, and invocation counts are spent.
+
+Public PR #154 final-flushes and resets assembly at the existing exact
+`records_are_continuous` boundary and at configured interval ends, so both
+partial gap sides are emitted and filtered independently. It adds a true
+within-window gap regression without changing any scientific boundary or
+adding a latency claim. Exact clean-tree local `cargo xtask ci` passes on main
+`0b60a6663021b94506b82f8adcad56f34cce3fa9`, tree
+`f33710e2f1b8812eb5782d067aa9aff05642284c`.
+
 The additive execution binding is:
 
 ```text
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-2.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-3.json
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding-4.json
 ```
 
-The third additive binding retains the immutable registration and prior
-bindings, records both invalid registered attempts and the pre-exporter wrapper
-miss, binds the final coverage-watermark public tree and source hashes, and
-authorizes no new access until internal `main` contains it. Every prior plan,
-parent, and registered invocation count is nonreusable. A new attempt requires
-one new planner invocation and an entirely new verified-empty parent with
-network disabled.
+The fourth additive binding retains the immutable registration and prior
+bindings, records all three invalid registered attempts and the pre-exporter
+wrapper miss, binds the final segment-boundary public tree and source hashes,
+and authorizes no new access until internal `main` contains it. Every prior
+plan, parent, and registered invocation count is nonreusable. A new attempt
+requires one new planner invocation and an entirely new verified-empty parent
+with network disabled.
 
 Current scientific capabilities and gaps:
 
@@ -229,7 +247,9 @@ S2b. INVALID — first EXP-0013 attempt stopped before artifact or metric; PR #1
      repairs the public partial-edge ownership/state boundary and passes locally.
 S2c. INVALID — second EXP-0013 attempt stopped before artifact or metric; PR
      #153 removes packet-boundary-dependent loss from the offline exporter.
-S2d. Merge binding 3, then execute one entirely fresh corrected attempt in the
+S2d. INVALID — third EXP-0013 attempt stopped before artifact or metric; PR
+     #154 resets assembly at exact true-gap and interval boundaries.
+S2e. Merge binding 4, then execute one entirely fresh corrected attempt in the
      registered no-reuse, no-clobber, network-disabled order.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
@@ -272,7 +292,7 @@ not science or warning capability.
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
 unblocked bounded action is to merge
-`EXP-0013-typed-native-passband-execution-binding-3.json`, confirm both
+`EXP-0013-typed-native-passband-execution-binding-4.json`, confirm both
 repositories and every bound identity, then invoke an entirely new value-free
-planner exactly once without opening or reusing the EXP-0012 plan or either
-spent EXP-0013 attempt plan.
+planner exactly once without opening or reusing the EXP-0012 plan or any spent
+EXP-0013 attempt plan.
