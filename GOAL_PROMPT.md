@@ -25,10 +25,10 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       9f113c94283bdaf1eb4d00200a52bda4b4993ddb
-Public tree:       109584698f1fe74a1498d8e03a50bcb951c2b94d
+Public main:       97b09c30ebde972d751a861bbfdafd6f0d7f48f2
+Public tree:       05182d8b14560d2e006f8b397512bf972b950727
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         unobserved; account billing prevents jobs from starting
+Hosted CI:         unobserved; latest 24-job runs executed zero steps
 ```
 
 Read only:
@@ -261,7 +261,7 @@ exact-framing project-authored composition prerequisite. Do not reinterpret
 either result as proof of natural equivalence or as authorization to correct
 and retry EXP-0013.
 
-### S4 — Implement the registered EXP-0014 successor
+### S4 — Execute the registered EXP-0014 successor
 
 ADR-0077 accepts the factorized reference boundary. Raw decode remains an exact
 profile-qualified engineering invariant; the independent natural-data scalar
@@ -290,28 +290,28 @@ the exact two 512-byte qualified profiles, and reference identity
 `qualified-decoder-admitted-sample-typed-reference/1`. Registration SHA-256 is
 `13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
 
-Implement distinct EXP-0014 profile-preflight, plan, production, evaluation,
-diagnostic, and review schemas/commands. Preserve every released EXP-0008–0013
-reader and reject predecessor artifacts as EXP-0014 inputs. Public controls
-must prove exact profile classification before amplitude access, one private
-production decode, complete admitted-sample/time/ownership/reset provenance,
-independent StationXML/scalar/SciPy recomputation, reference-before-production-
-value ordering, mutation failure, atomic/no-clobber output, caps, and legacy
-compatibility. Do not rebuild the general decoder/filter framework.
+Public PR #159 completes the profile-preflight and value-free planner. PR #160
+completes the one-decode production directory and independent admitted-integer
+StationXML/SciPy evaluator. PR #161, found before private access, binds the exact
+registered diagnostic and review-aid schema fields. Preserve every released
+EXP-0008–0013 reader and reject predecessor artifacts as EXP-0014 inputs.
 
-Public PR #159 completes the profile-preflight and value-free planning portion
-at main `9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
-`109584698f1fe74a1498d8e03a50bcb951c2b94d`. Preserve its header-only,
-warning-fatal, semantic-flag, cross-language hash, cap, and no-clobber
-boundaries. The immediate implementation work is now the distinct production,
-evaluation, diagnostic, and review path over production-admitted integers.
+The exact final public tree is main
+`97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
+`05182d8b14560d2e006f8b397512bf972b950727`. Its complete local gate passes.
+The separately merged internal execution binding is
+`evidence/experiments/EXP-0014-qualified-admitted-sample-typed-reference-execution-binding.json`.
+It freezes every input, command, schema, source/package hash, cap, invocation
+count, fresh-parent transition, and predecessor nonreuse rule.
 
-Pass and merge the complete local gate on one exact public tree. Then merge one
-separate additive internal binding before any private path/header/hash/decode or
-value access. The bound preflight must stop at `insufficient_evidence` before
-amplitudes on an unknown or unqualified profile. Do not reuse EXP-0012/0013
-plans, production artifacts, results, diagnostics, plots, review aids,
-outcomes, thresholds, or outcome-selected exclusions.
+Run the single bound attempt in one wholly new outside-Git parent with network
+disabled. Invoke profile preflight, planner, exporter, and evaluator exactly
+once each in that order. The preflight must stop at `insufficient_evidence`
+before amplitudes on any unknown or unqualified profile. Inspect only complete
+outputs at each registered boundary. Do not reuse EXP-0012/0013 plans,
+production artifacts, results, diagnostics, plots, review aids, outcomes,
+thresholds, or outcome-selected exclusions. Retain the honest Gate-A/C1 result
+and then follow its preregistered next branch.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -419,10 +419,9 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and gate the remaining registered EXP-0014 public
-production/evaluation contracts, merge them, and only then author and merge one
-exact additive execution binding before any private access. Do not rebuild the decoder,
-exporter, or locked Python framework. Continue only concrete H1 user-testing
-fixes.
+remain absent, execute the single bound EXP-0014 attempt, retain its honest
+result, and continue only along the preregistered scientific branch it permits.
+Do not rebuild the decoder, exporter, or locked Python framework. Continue only
+concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
