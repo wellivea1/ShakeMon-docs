@@ -1,0 +1,298 @@
+{
+  "schema_version": "eew.exp0013-typed-native-passband-execution-binding/1",
+  "experiment_id": "EXP-0013",
+  "date_bound": "2026-08-31",
+  "binding_status": "pre_fresh_execution_no_private_reaccess",
+  "internal_state_before_binding": {
+    "commit": "1de4c0da706dfdbe5b8468a199a2886bdf5a334a",
+    "tree": "fdb086ac86a2ac338f43940e90dcea6718f285ad",
+    "worktree_clean_before_binding_edits": true
+  },
+  "registration": {
+    "internal_merge_commit": "1de4c0da706dfdbe5b8468a199a2886bdf5a334a",
+    "path": "evidence/experiments/EXP-0013-typed-native-passband-registration.json",
+    "schema_version": "eew.exp0013-typed-native-passband-registration/1",
+    "sha256": "32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11",
+    "bytes": 17990,
+    "registered_before_public_successor_implementation_or_private_reaccess": true,
+    "immutable": true
+  },
+  "durable_decision": {
+    "id": "ADR-0076",
+    "path": "decisions/0076-preserve-typed-native-quantities-for-first-detector-development.md",
+    "sha256": "a0c642a090e3ed7b600f566486a54f7b266e41ee140b58aea8f8d74dc8cd6f12",
+    "bytes": 11386,
+    "accepted": true
+  },
+  "predecessor_boundary": {
+    "experiment_id": "EXP-0012",
+    "attempt_report_path": "evidence/reports/2026-08-31-exp0012-invalid-unit-contract-attempt.json",
+    "attempt_report_sha256": "b56979ba2d059b8b3af01a873d8e1fac016648f1f5e9d8db396dd48a1a18ec99",
+    "attempt_report_bytes": 6457,
+    "disposition": "terminal_insufficient_evidence_unit_contract_unsatisfied",
+    "production_artifact_created": false,
+    "natural_metrics_reached": false,
+    "same_experiment_retry_authorized": false,
+    "registration_correction_authorized": false,
+    "single_stream_narrowing_authorized": false,
+    "value_free_plan_or_partial_artifact_reuse_authorized": false
+  },
+  "frozen_corpus_and_review_contract": {
+    "configuration": {
+      "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json",
+      "schema_version": "eew.gate-a-event-rich-run-configuration/1",
+      "sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+      "bytes": 11776
+    },
+    "review_criteria": {
+      "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-stage-2-criteria.json",
+      "schema_version": "eew.gate-a-stage-2-comparison-configuration/1",
+      "sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+      "bytes": 4572,
+      "thresholds_changed": false,
+      "outcome_selected_exclusions_or_shifts": false
+    },
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_binding_sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "receipt_objects": 33,
+    "receipt_object_bytes": 325935849,
+    "registered_days": [
+      "2017-010",
+      "2017-011",
+      "2017-041",
+      "2017-046",
+      "2017-073"
+    ],
+    "registered_stream_units": {
+      "CI.GSC.--.HNZ": "M/S**2",
+      "CI.PASC.00.HHZ": "M/S"
+    },
+    "protected_holdout": false,
+    "new_provider_listing_request_download_substitution_or_expansion": false,
+    "prior_EXP_0012_plan_export_result_plot_or_partial_artifact_reuse": false
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "implementation_commit": "227a7c61cee54938405033914e6fde6070810ef1",
+    "pull_request": 151,
+    "merged_main_commit": "575a9d65164ac5a8b1dda2a26bd9648373d25ad5",
+    "merged_tree": "941c0251fe7ebc4842868725d088ae2c209b11e3",
+    "implementation_and_merge_trees_equal": true,
+    "public_implementation_merge_satisfied": true,
+    "schemas_and_identities": {
+      "plan_schema": "eew.exp0013-typed-native-passband-plan/1",
+      "planner_identity": "eew-reference/exp0013-typed-native-passband-plan/1",
+      "production_export_schema": "eew.exp0013-typed-native-passband-production/1",
+      "production_exporter_identity": "eew-core/exp0013-typed-native-passband-production-export/1",
+      "evaluation_schema": "eew.exp0013-typed-native-passband-evaluation/1",
+      "evaluator_identity": "eew-reference/exp0013-typed-native-passband-evaluation/1",
+      "review_aid_schema": "eew.exp0013-typed-native-passband-review-aid/1",
+      "registration_schema": "eew.exp0013-typed-native-passband-registration/1",
+      "legacy_EXP_0012_reader_preserved": true
+    },
+    "source_files": [
+      {
+        "path": "crates/eew-core/src/causal_filter.rs",
+        "sha256": "90fa78df818b050932367bd065536d33cfceab56323cd9b3da4a9c4bf734e3e5",
+        "bytes": 107673
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage.rs",
+        "sha256": "104621134ddb6c4530aecf514a8e9acf340a43d647a4f3bf1a1d7bdc4684e999",
+        "bytes": 59766
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+        "sha256": "87df7f38d5a67ac2264404efee61a1446b6e453cb35317401ad83acee59f8163",
+        "bytes": 135285
+      },
+      {
+        "path": "crates/eew-core/examples/gate_a_coverage/event_rich/native_passband.rs",
+        "sha256": "7162372c5b69caee8f65e2fc5b2b9780dde55e261a704cc95dd5ea72b210df0c",
+        "bytes": 62974
+      },
+      {
+        "path": "research/eew-reference/src/eew_reference/gate_a_native_passband.py",
+        "sha256": "d1a100710cbedcf19da3f8ce83ebe8f3a691f41adc48faeffbd826fd8b9d86c6",
+        "bytes": 111744
+      },
+      {
+        "path": "research/eew-reference/tests/test_gate_a_native_passband.py",
+        "sha256": "0c3c8a4044d02ea20e0a957e07149264a01bb84ee32503358e96c682eed77412",
+        "bytes": 26357
+      },
+      {
+        "path": "tests/fixtures/scipy-typed-native-passband/v1/end_to_end_reference.json",
+        "sha256": "663e19314bc2db6545e0d638b967ccbff651b7ed426bb952d76d97697e2eea89",
+        "bytes": 44002
+      },
+      {
+        "path": "tests/fixtures/scipy-typed-native-passband/v1/generate_end_to_end_reference.py",
+        "sha256": "2762088b08d09a6ee32b96ad4e1f306ed6ccb615e52aaeea558aaac38886f822",
+        "bytes": 8972
+      }
+    ]
+  },
+  "source_and_package_lock": {
+    "cargo_lock_sha256": "946048a8ac63b25cb5f6630de2976bda9545eafecb8dc8ad6fa069c80e5c97fb",
+    "cargo_lock_bytes": 132402,
+    "eew_core_cargo_toml_sha256": "3601f1d7cf878d7bf616557aea53c1996dba3427c7eafbc743c05a3cf5f3861f",
+    "eew_core_cargo_toml_bytes": 718,
+    "rust_toolchain_toml_sha256": "d5de56d1101f9e3ba0d694a777665be841781229b16408c262294e4de9d2ca85",
+    "rust_toolchain_toml_bytes": 86,
+    "python_pyproject_sha256": "4f7bca1bdec0ebc23815e072b33438c5fd9ca65485602ce6b924563464fbfb0b",
+    "python_pyproject_bytes": 3669,
+    "python_uv_lock_sha256": "0ca05cc5d853500a252079911f32881550722d250b6d5f290c8631d476126ce0",
+    "python_uv_lock_bytes": 306182,
+    "validation_document_sha256": "28aa5afc159229603093be9a5519bdba8d6d74938e93a328250db465d5668d4e",
+    "validation_document_bytes": 31004,
+    "reference_readme_sha256": "99a90c348ed62ef3e296a34cf444fbd2fd4f0689ed01110580448ef100cedac9",
+    "reference_readme_bytes": 14635,
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "host": "x86_64-pc-windows-msvc"
+  },
+  "commands": {
+    "public_working_tree": "public repository checked out at merged main 575a9d65164ac5a8b1dda2a26bd9648373d25ad5 and tree 941c0251fe7ebc4842868725d088ae2c209b11e3",
+    "python_working_directory": "research/eew-reference",
+    "private_placeholders": "object root, acquisition receipt, new value-free plan, production export, aggregate result, diagnostic directory, and fresh parent remain absolute and outside every Git worktree and are never expanded in repository evidence",
+    "value_free_plan": {
+      "invocations_per_bound_attempt": 1,
+      "argv": "uv run --offline --locked --extra gate-a-stage-two eew-exp0013-typed-native-passband-plan --object-root <private-object-root> --receipt <private-acquisition-receipt> --receipt-sha256 8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185 --configuration <absolute-internal-run-configuration-json> --configuration-sha256 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd --registration <absolute-internal-exp0013-registration-json> --registration-sha256 32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11 --output <new-absolute-no-clobber-exp0013-plan-outside-Git>"
+    },
+    "production_export": {
+      "invocations_per_bound_attempt": 1,
+      "environment": "EEW_GATE_A_EXP0013_PRODUCTION_PATH=<new-absolute-production-export-inside-fresh-private-parent-outside-Git>",
+      "argv": "cargo run --locked --offline --release -p eew-core --example gate_a_coverage -- event-rich-exp0013-typed-native-passband-export <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd <new-exp0013-value-free-plan-json> <computed-exact-sha256-of-new-exp0013-plan> 32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11"
+    },
+    "offline_evaluation": {
+      "invocations_per_bound_attempt": 1,
+      "argv": "uv run --offline --locked --extra gate-a-stage-two eew-exp0013-typed-native-passband-evaluate --object-root <private-object-root> --receipt <private-acquisition-receipt> --receipt-sha256 8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185 --configuration <absolute-internal-run-configuration-json> --configuration-sha256 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd --registration <absolute-internal-exp0013-registration-json> --registration-sha256 32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11 --review-criteria <absolute-internal-stage-2-criteria-json> --review-criteria-sha256 3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59 --plan <new-exp0013-value-free-plan-json> --plan-sha256 <computed-exact-sha256-of-new-exp0013-plan> --production-export <new-exp0013-production-export-json> --production-export-sha256 <computed-exact-sha256-of-new-exp0013-production-export> --diagnostic-directory <new-diagnostic-directory-inside-the-same-fresh-private-parent> --output <new-exp0013-result-json-inside-the-same-fresh-private-parent>"
+    },
+    "execution_order": [
+      "merge this exact binding to internal main before any new private waveform path listing, hash verification, decode, or value access",
+      "verify public main commit and tree, every bound public source and lock hash, runtime version, registration hash, ADR hash, predecessor report hash, configuration hash, review-criteria hash, and receipt hash",
+      "do not open, copy, compare, or reuse the EXP-0012 value-free plan or any predecessor derived export, result, plot, sealed artifact, or partial output",
+      "with network disabled, invoke the new EXP-0013 value-free planner exactly once so it reverifies the existing receipt and all 33 immutable objects and emits only registered header topology plus the typed-unit map outside every Git worktree",
+      "verify the complete atomic plan schema, byte cap, row-domain hashes, two exact streams and units, five exact days, configuration hash, registration hash, and SHA-256 without opening a waveform amplitude",
+      "create and separately verify one entirely new empty private no-clobber parent outside every Git worktree",
+      "with network disabled, invoke the EXP-0013 production exporter exactly once and inspect no production value or partial output",
+      "verify only that the completed production export is the fresh parent's sole entry, is a regular file, is within the combined cap, has the frozen schema and identities, and has a computed SHA-256",
+      "with network disabled, invoke the independent EXP-0013 evaluator exactly once using the bound production hash; the evaluator atomically creates the result and diagnostics in that same fresh parent",
+      "open only complete atomic outputs after the evaluator returns; retain every same-unit numerical slice, unit class, missing review class, diagnostic, failure, and verdict without retuning or reuse"
+    ]
+  },
+  "validation": {
+    "exact_public_tree_local_ci": {
+      "command": "cargo xtask ci",
+      "implementation_commit": "227a7c61cee54938405033914e6fde6070810ef1",
+      "merged_main_commit": "575a9d65164ac5a8b1dda2a26bd9648373d25ad5",
+      "tree": "941c0251fe7ebc4842868725d088ae2c209b11e3",
+      "verdict": "pass",
+      "rust_tests_passed": 1758,
+      "rust_tests_skipped": 0,
+      "locked_python_tests_passed": 257,
+      "locked_python_tests_deselected_external_xsd": 1,
+      "deterministic_fuzz_smoke_cases": 43785,
+      "deterministic_fuzz_corpus_files": 199,
+      "earthscope_libmseed_differential_cases": 22,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "focused_public_contract": {
+      "rust_example_tests_passed": 2,
+      "rust_typed_causal_filter_tests_passed": 1,
+      "python_native_passband_tests_passed": 6,
+      "fixture_generator_byte_check": "pass",
+      "registration_exact_hash_validation": "pass",
+      "legacy_EXP_0012_serialization_and_reader": "pass",
+      "typed_plan_unit_hash_and_mutation": "pass",
+      "GSC_velocity_substitution": "refused",
+      "PASC_acceleration_substitution": "refused",
+      "same_unit_for_both_stations": "refused",
+      "output_unit_not_COUNTS": "refused",
+      "cross_unit_state_sharing": "absent_and_fixture_states_independent",
+      "provider_data": false,
+      "scientific_result": false
+    },
+    "github_actions": {
+      "pull_request": 151,
+      "run_id": 33373555925,
+      "jobs": 24,
+      "jobs_with_executed_steps": 0,
+      "total_executed_steps": 0,
+      "head_sha": "227a7c61cee54938405033914e6fde6070810ef1"
+    },
+    "hosted_ci_disposition": "account_infrastructure_refusal_before_checkout_or_repository_execution",
+    "hosted_code_failure_observed": false,
+    "independent_review": "unobserved"
+  },
+  "resource_and_execution_boundary": {
+    "maximum_total_private_artifact_bytes": 134217728,
+    "maximum_value_free_plan_bytes": 16777216,
+    "maximum_reference_object_bytes": 268435456,
+    "maximum_records_per_object": 1000000,
+    "exact_record_bytes": 512,
+    "value_free_planner_invocations_per_bound_attempt": 1,
+    "production_export_invocations_per_bound_attempt": 1,
+    "offline_evaluator_invocations_per_bound_attempt": 1,
+    "network_access_during_scientific_execution": false,
+    "partial_output_inspection": false,
+    "private_outputs_outside_every_git_worktree": true,
+    "fresh_parent_contains_only_completed_production_export_before_evaluation": true,
+    "combined_cap_counts_plan_production_result_and_diagnostics": true,
+    "provider_payload_value_path_plot_or_reconstructive_derivative_in_git": false
+  },
+  "fresh_execution_state": {
+    "this_binding_must_merge_before_private_reaccess": true,
+    "existing_receipt_or_object_hashes_reverified": false,
+    "new_EXP_0013_value_free_plan_created": false,
+    "EXP_0012_value_free_plan_opened_or_reused": false,
+    "new_private_output_parent_created": false,
+    "fresh_production_export_created": false,
+    "fresh_offline_evaluation_run": false,
+    "private_EXP_0013_value_or_plot_access": false,
+    "provider_listing_request_download_substitution_or_expansion": false,
+    "protected_access": false,
+    "physical_review_run": false,
+    "scientific_gate_c1": "unchanged_closed_pending_fresh_EXP_0013_execution_and_human_review"
+  },
+  "verdict_and_continue_boundary": {
+    "mapping_unit_or_review_evidence_missing": "insufficient_evidence",
+    "sufficient_mapping_with_any_same_unit_numeric_threshold_miss": "fail",
+    "both_streams_every_numeric_and_review_requirement_pass": "candidate_gate_a_and_C1_pass_subject_to_recorded_human_review",
+    "public_or_atomicity_defect_before_natural_metrics": "invalid_engineering_attempt_not_scientific_result",
+    "continue_only_for": "specific_pre_metric_implementation_serialization_or_orchestration_defect_without_changing_any_frozen_scientific_boundary",
+    "public_code_change_requires_new_merge_and_additive_binding": true,
+    "fresh_parent_required_after_every_invalid_attempt": true
+  },
+  "claim_limits": {
+    "natural_waveform_suitability_before_execution": false,
+    "acceleration_velocity_equivalence": false,
+    "cross_unit_amplitude_comparison": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_plan_production_or_evaluation_results_committed": false,
+    "private_plots_committed": false
+  }
+}
