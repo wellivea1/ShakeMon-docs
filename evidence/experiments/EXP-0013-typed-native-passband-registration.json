@@ -1,0 +1,363 @@
+{
+  "schema_version": "eew.exp0013-typed-native-passband-registration/1",
+  "experiment_id": "EXP-0013",
+  "date_registered": "2026-08-31",
+  "status": "registered_after_EXP_0012_terminal_unit_contradiction_before_public_successor_implementation_or_private_reaccess",
+  "durable_decision": {
+    "id": "ADR-0076",
+    "path": "decisions/0076-preserve-typed-native-quantities-for-first-detector-development.md",
+    "sha256": "a0c642a090e3ed7b600f566486a54f7b266e41ee140b58aea8f8d74dc8cd6f12",
+    "bytes": 11386
+  },
+  "predecessor": {
+    "experiment_id": "EXP-0012",
+    "disposition": "terminal_insufficient_evidence_unit_contract_unsatisfied",
+    "attempt_report_path": "evidence/reports/2026-08-31-exp0012-invalid-unit-contract-attempt.json",
+    "attempt_report_sha256": "b56979ba2d059b8b3af01a873d8e1fac016648f1f5e9d8db396dd48a1a18ec99",
+    "attempt_report_bytes": 6457,
+    "value_free_plan_completed": true,
+    "production_export_started": true,
+    "production_artifact_created": false,
+    "natural_metrics_reached": false,
+    "evaluator_invoked": false,
+    "failure": "registered_M/S_only_contract_cannot_admit_preselected_GSC_M/S**2_stream",
+    "same_experiment_retry_authorized": false,
+    "registration_correction_authorized": false,
+    "single_stream_narrowing_authorized": false,
+    "value_free_plan_or_partial_artifact_reuse_authorized": false
+  },
+  "new_strategy": {
+    "identity": "typed-native-100hz-vertical-scalar-sensitivity-causal-passband/1",
+    "material_difference": "preserve_the_preexisting_per_stream_acceleration_or_velocity_dimension_and_validate_each_against_an_independent_same_unit_reference_instead_of_requiring_both_streams_to_be_velocity",
+    "intended_consumer": "future_transparent_dimension_aware_scale_invariant_single_station_detection_and_P_onset_development_only",
+    "stream_unit_contract": [
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "instrument_role": "strong_motion_vertical",
+        "stationxml_input_unit": "M/S**2",
+        "stationxml_output_unit": "COUNTS",
+        "typed_quantity": "acceleration"
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "instrument_role": "broadband_vertical",
+        "stationxml_input_unit": "M/S",
+        "stationxml_output_unit": "COUNTS",
+        "typed_quantity": "velocity"
+      }
+    ],
+    "same_unit_required_across_streams": false,
+    "implicit_unit_conversion": false,
+    "cross_unit_amplitude_pooling": false,
+    "shared_cross_unit_filter_or_normalization_state": false,
+    "both_registered_streams_must_pass": true,
+    "single_stream_or_single_instrument_pass_is_sufficient": false,
+    "generalizes_to_other_HNZ_or_HHZ_streams": false,
+    "qualifies_detector_or_threshold": false
+  },
+  "public_pre_access_contract": {
+    "must_merge_and_pass_before_new_private_access": true,
+    "provider_data": false,
+    "fixture_path": "tests/fixtures/scipy-typed-native-passband/v1/end_to_end_reference.json",
+    "generator_path": "tests/fixtures/scipy-typed-native-passband/v1/generate_end_to_end_reference.py",
+    "schema_version": "eew.scipy-typed-native-passband-contract/1",
+    "required_station_classes": [
+      "M/S**2_to_COUNTS_strong_motion_vertical",
+      "M/S_to_COUNTS_broadband_vertical"
+    ],
+    "required_production_seams": [
+      "integer_miniseed_admission",
+      "stationxml_instrument_sensitivity_normalization",
+      "typed_physical_unit",
+      "component_assembly",
+      "waveform_health",
+      "causal_passband_coefficients",
+      "two_contiguous_streaming_windows",
+      "warmup_validity",
+      "gap_reset_to_zero_state"
+    ],
+    "required_mutations": [
+      "GSC_velocity_substitution",
+      "PASC_acceleration_substitution",
+      "same_unit_for_both_stations",
+      "unsupported_or_missing_unit",
+      "output_unit_not_COUNTS",
+      "implicit_integration_or_differentiation",
+      "cross_unit_state_sharing",
+      "sensitivity_value_frequency_or_unit_lineage_change"
+    ],
+    "focused_tolerances": {
+      "sensitivity_scaled_values_absolute": 0.0,
+      "sos_coefficient_maximum_absolute_error": 5e-15,
+      "filtered_output_maximum_absolute_error": 5e-13,
+      "final_state_maximum_absolute_error": 5e-13
+    },
+    "implementation_commit": null,
+    "pull_request": null,
+    "merged_main": null,
+    "tree": null,
+    "authoritative_local_gate": "not_run_successor_not_implemented",
+    "claims_natural_waveform_suitability": false,
+    "claims_gate_a_or_c1_pass": false
+  },
+  "data_and_splits": {
+    "population": "Southern_California_development_only",
+    "source_lineage": "exact_EXP_0008_immutable_development_receipt",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_binding_sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "run_configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_objects": 33,
+    "receipt_object_bytes": 325935849,
+    "days": [
+      "2017-010",
+      "2017-011",
+      "2017-041",
+      "2017-046",
+      "2017-073"
+    ],
+    "streams": [
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "instrument_role": "strong_motion_vertical",
+        "typed_quantity": "acceleration",
+        "native_sample_rate_hz": 100.0
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "instrument_role": "broadband_vertical",
+        "typed_quantity": "velocity",
+        "native_sample_rate_hz": 100.0
+      }
+    ],
+    "stream_selection_basis": "same_preselected_vertical_streams_and_instrument_families_as_EXP_0012_with_units_corrected_only_by_a_new_pre_access_experiment_from_preexisting_canonical_evidence",
+    "stream_selection_depends_on_private_waveform_value_or_natural_metric": false,
+    "development_split": "all_exact_registered_days_for_the_two_exact_vertical_streams",
+    "protected_holdout": null,
+    "protected_access_authorized": false,
+    "new_provider_listing_request_download_substitution_or_expansion": false,
+    "prior_raw_objects_may_be_reverified": true,
+    "prior_EXP_0012_plan_export_result_plot_or_partial_artifact_may_be_opened_or_reused": false,
+    "catalog_limitations": "catalog_context_is_not_phase_truth_detectability_truth_or_morphology_truth"
+  },
+  "schemas_and_commands_to_implement": {
+    "plan_schema": "eew.exp0013-typed-native-passband-plan/1",
+    "planner_identity": "eew-reference/exp0013-typed-native-passband-plan/1",
+    "planner_command": "eew-exp0013-typed-native-passband-plan",
+    "production_schema": "eew.exp0013-typed-native-passband-production/1",
+    "exporter_identity": "eew-core/exp0013-typed-native-passband-production-export/1",
+    "exporter_subcommand": "event-rich-exp0013-typed-native-passband-export",
+    "evaluation_schema": "eew.exp0013-typed-native-passband-evaluation/1",
+    "evaluator_identity": "eew-reference/exp0013-typed-native-passband-evaluation/1",
+    "evaluator_command": "eew-exp0013-typed-native-passband-evaluate",
+    "review_aid_schema": "eew.exp0013-typed-native-passband-review-aid/1",
+    "legacy_EXP_0012_reader_and_failure_evidence_preserved": true
+  },
+  "production_representation": {
+    "input": "exact_admitted_integer_raw_record_source_samples",
+    "metadata_epoch": "exact_admitted_StationXML_epoch",
+    "scalar_conversion": "float64_raw_count_divided_by_exact_instrument_sensitivity_counts_per_declared_native_unit",
+    "sample_rate_hz": 100.0,
+    "high_pass": {
+      "family": "Butterworth",
+      "order": 2,
+      "cutoff_hz": 0.5
+    },
+    "low_pass": {
+      "family": "Butterworth",
+      "order": 2,
+      "cutoff_hz": 20.0
+    },
+    "section_order": [
+      "highpass",
+      "lowpass"
+    ],
+    "implementation_form": "direct_form_II_transposed",
+    "initial_state": "zeros",
+    "reset_state": "zeros_after_every_visible_continuity_reset",
+    "state_partition": "exact_stream_and_metadata_epoch_never_shared_between_units",
+    "warmup_samples": 150,
+    "lookahead_samples": 0,
+    "output_timestamp": "unchanged_native_source_sample_timestamp",
+    "response_removed": false,
+    "broadband_ground_motion_claim": false,
+    "mean_removal": false,
+    "time_or_frequency_taper": false,
+    "full_response_inverse": false,
+    "water_level": null,
+    "integration": false,
+    "differentiation": false,
+    "unit_coercion": false,
+    "resampling": false,
+    "interpolation": false,
+    "orientation": false,
+    "fitted_shift": false,
+    "timestamp_relabeling": false,
+    "component_fallback": false
+  },
+  "independent_reference": {
+    "identity": "obspy-raw-record+stationxml-typed-sensitivity+scipy-native-passband/1",
+    "runtime": {
+      "python": "3.14.7",
+      "numpy": "2.5.2",
+      "scipy": "1.18.0",
+      "obspy": "1.5.0"
+    },
+    "raw_decode": "ObsPy_backed_libmseed_without_cleanup_merge_or_trace_interpolation",
+    "record_order": "immutable_object_byte_order_then_record_ordinal",
+    "segment_rule": "same_exact_stream_metadata_epoch_typed_unit_rate_and_next_sample_time_without_gap_overlap_duplicate_or_malformed_record",
+    "sensitivity_source": "independently_parsed_exact_StationXML_instrument_sensitivity_value_frequency_input_unit_and_COUNTS_output_unit",
+    "filter_design": "scipy.signal.butter_order_2_highpass_then_order_2_lowpass_output_sos_with_fs_100",
+    "streaming_filter": "scipy.signal.sosfilt_one_uninterrupted_typed_segment_from_zero_state",
+    "production_coefficient_value_or_unit_used_by_reference": false,
+    "cross_unit_conversion_or_state_sharing": false,
+    "future_sample_used_by_production": false,
+    "runtime_fallback": false
+  },
+  "frozen_metrics_and_tolerances": {
+    "identity_and_topology": {
+      "all_admitted_vertical_raw_records_accounted_for": true,
+      "all_candidate_source_samples_map_exactly_once": true,
+      "header_only_and_full_decode_topology_equal": true,
+      "minimum_valid_samples_per_stream": 30000,
+      "sample_rate_hz_exact": 100.0,
+      "source_and_output_timestamps_exact": true,
+      "transport_record_boundary_resets_signal_state": false,
+      "gap_overlap_duplicate_rate_epoch_or_unit_fault": "typed_split_reset_or_refusal_never_silent_bridge"
+    },
+    "metadata_and_scalar": {
+      "exact_stream_unit_mapping_required": true,
+      "sensitivity_value_frequency_input_and_output_units_must_match_exactly": true,
+      "scalar_sample_maximum_absolute_error": 1e-15,
+      "scalar_sample_maximum_relative_error": 1e-12,
+      "finite_values_required": true
+    },
+    "filter_contract": {
+      "sos_coefficient_maximum_absolute_error": 5e-15,
+      "existing_public_frequency_response_magnitude_maximum_absolute_error": 5e-13,
+      "existing_public_frequency_response_phase_maximum_absolute_error_radians": 5e-13,
+      "lookahead_samples_exact": 0,
+      "warmup_samples_exact": 150,
+      "validity_reset_and_unit_topology_exact": true
+    },
+    "natural_output_per_stream_same_unit_only": {
+      "samplewise_combined_tolerance": "absolute_error_lte_5e-13_plus_5e-12_times_absolute_reference",
+      "reference_rms_floor": 1e-20,
+      "normalized_rmse_maximum": 1e-9,
+      "rms_ratio": [
+        0.999999999,
+        1.000000001
+      ],
+      "absolute_peak_ratio": [
+        0.999999999,
+        1.000000001
+      ],
+      "zero_lag_pearson_minimum": 0.999999999999,
+      "cross_correlation_lags": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "best_lag": 0,
+      "finite_values_required": true,
+      "all_limits_required_for_both_streams": true,
+      "cross_unit_numerical_comparison": false
+    },
+    "relationship_to_EXP_0012": "same_strict_implementation_equivalence_limits_with_a_new_explicit_per_stream_unit_contract_not_a_threshold_or_outcome_change"
+  },
+  "real_record_review": {
+    "selection_must_not_use_production_reference_disagreement": true,
+    "quiet_noisy": "lowest_and_highest_five_percent_trimmed_same_unit_reference_output_RMS_eligible_60_second_interval_per_station_outside_all_registered_catalog_contexts",
+    "catalog_context": "all_three_predeclared_EXP_0008_event_intervals_at_both_stations",
+    "morphology": "at_least_one_observed_impulsive_and_one_observed_emergent_local_arrival_or_insufficient_evidence",
+    "instrument_and_unit_classes": "GSC_strong_motion_acceleration_and_PASC_broadband_velocity_both_required",
+    "continuity": "every_vertical_stream_reset_plus_its_first_post_warmup_recovery_interval",
+    "inspect": [
+      "aligned_raw_counts",
+      "sensitivity_value_frequency_input_output_units_and_response_removed_false_state",
+      "typed_scalar_normalized_values",
+      "same_unit_filtered_values_and_residual",
+      "native_timestamps",
+      "warmup_and_reset_state",
+      "health_and_eligibility",
+      "catalog_context_without_truth_promotion"
+    ],
+    "reviewer_blind_to_candidate_name": true,
+    "missing_required_interval_unit_or_class": "insufficient_evidence",
+    "review_cannot_override_a_sufficient_numerical_failure": true
+  },
+  "resource_and_execution_boundary": {
+    "hardware_profile": "local_Windows_CPU",
+    "network_access_during_execution": false,
+    "maximum_total_private_artifact_bytes": 134217728,
+    "maximum_value_free_plan_bytes": 16777216,
+    "private_outputs_outside_every_git_worktree": true,
+    "fresh_verified_empty_no_clobber_parent_required": true,
+    "atomic_outputs": true,
+    "partial_output_inspection": false,
+    "value_free_planner_invocations_per_bound_attempt": 1,
+    "production_export_invocations_per_bound_attempt": 1,
+    "offline_evaluator_invocations_per_bound_attempt": 1,
+    "bounded_state_per_stream_and_unit": true,
+    "provider_payload_value_path_plot_or_reconstructive_derivative_in_git": false,
+    "captured_or_modeled_latency_evidence": false
+  },
+  "protected_private_access_sequence": [
+    "merge_this_registration_and_ADR_before_public_successor_implementation_or_any_new_private_path_hash_decode_or_value_access",
+    "implement_distinct_EXP_0013_schemas_and_commands_with_a_public_dual_unit_fixture_mutations_failure_tests_and_preserved_EXP_0012_reader",
+    "pass_and_merge_the_complete_public_local_gate_on_one_exact_commit_and_tree",
+    "merge_one_additive_internal_execution_binding_with_exact_registration_ADR_failure_report_public_source_tree_locks_packages_schemas_commands_caps_and_invocation_limits",
+    "reverify_the_existing_receipt_and_all_33_immutable_objects_without_listing_downloading_substituting_or_expanding_the_corpus",
+    "construct_and_hash_a_new_value_free_record_source_sample_typed_unit_and_uninterrupted_segment_plan_for_only_the_two_registered_vertical_streams",
+    "do_not_open_copy_or_reuse_the_EXP_0012_value_free_plan_or_any_predecessor_derived_artifact",
+    "reserve_one_fresh_verified_empty_no_clobber_output_parent_outside_every_git_worktree",
+    "run_the_exact_production_exporter_once_with_network_disabled",
+    "run_the_exact_independent_evaluator_once_with_network_disabled",
+    "inspect_only_complete_atomic_outputs_then_complete_the_frozen_private_review_and_one_non_reconstructive_aggregate",
+    "record_every_unit_slice_failure_unavailability_and_verdict_without_retuning_or_reuse"
+  ],
+  "verdict_rules": {
+    "public_contract_atomicity_or_unit_routing_failure_before_natural_metrics": "invalid_engineering_attempt_not_a_scientific_result",
+    "missing_duplicate_ambiguous_owner_topology_timing_unit_metadata_energy_sample_floor_or_review_evidence": "insufficient_evidence",
+    "sufficient_mapping_with_any_same_unit_numeric_threshold_miss": "fail",
+    "one_stream_unit_or_instrument_only_pass": "insufficient_evidence_for_EXP_0013_and_no_outcome_selected_narrowing",
+    "gate_a_and_C1_pass": "every_public_invariant_identity_topology_unit_scalar_filter_state_timing_same_unit_natural_numeric_and_required_real_record_review_requirement_passes_for_both_exact_streams",
+    "gate_a_selects_detector_or_threshold": false,
+    "gate_a_authorizes_cross_unit_amplitude_pooling": false,
+    "gate_a_authorizes_protected_comparison": false
+  },
+  "continue_and_kill_rules": {
+    "continue_only_for": "specific_pre_metric_implementation_serialization_or_orchestration_defect_without_changing_the_stream_unit_mapping_representation_corpus_days_metrics_tolerances_sample_floor_review_selection_resource_boundary_or_claims",
+    "public_code_change_requires_new_merge_and_additive_binding": true,
+    "fresh_parent_required_after_every_invalid_attempt": true,
+    "kill_on": [
+      "private_value_or_outcome_selected_stream_day_segment_unit_threshold_tolerance_reset_or_exclusion",
+      "implicit_or_explicit_integration_differentiation_unit_coercion_or_cross_unit_amplitude_pooling",
+      "response_inverse_water_level_prefilter_taper_resampling_interpolation_orientation_fitted_shift_or_timestamp_relabeling",
+      "change_to_sample_floor_natural_limits_or_required_review_classes_after_access",
+      "new_or_substituted_provider_object_or_corpus_expansion",
+      "protected_holdout_access",
+      "reuse_or_opening_of_the_EXP_0012_plan_or_any_EXP_0008_through_EXP_0012_derived_sealed_artifact_plot_or_reconstructive_output",
+      "production_coefficient_value_or_unit_reuse_by_the_independent_reference",
+      "future_sample_used_by_production_silent_gap_bridge_cross_unit_state_sharing_partial_output_overwrite_or_artifact_cap_excess",
+      "private_payload_value_path_plot_or_reconstructive_derivative_in_Git",
+      "detector_threshold_picker_latency_warning_ground_motion_or_operational_relabeling"
+    ]
+  },
+  "claim_limits": {
+    "natural_waveform_suitability_before_execution": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "acceleration_velocity_equivalence": false,
+    "cross_unit_amplitude_comparison": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  }
+}

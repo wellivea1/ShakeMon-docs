@@ -131,5 +131,20 @@ Current records:
   `1b9540bfeebc9e95e2ceae7e6fbd3a15dd6f901378a6579034884585df42caf5`;
   the separate exact pre-access binding SHA-256 is
   `4c933cd97b8e3e27c88456d4176ba8171cc64e294b5534ea69a6613c9c87e0c5`.
-  No private reaccess, natural result, completed human review, C1 verdict,
-  detector selection, latency, warning, or operational claim exists yet.
+  Its value-free plan completed, but the sole exporter correctly refused the
+  first GSC basis before serialization because the registration required
+  velocity while GSC HNZ is canonically typed acceleration. The result parent
+  remained empty and the evaluator did not run. EXP-0012 closes at terminal
+  `insufficient_evidence`; no retry, correction, narrowing, detector selection,
+  latency, warning, or operational claim is authorized.
+- `EXP-0013` — registered typed native sensitivity-passband successor.
+  ADR-0076 preserves exact GSC `M/S**2` acceleration and PASC `M/S` velocity
+  independently, prohibits integration, differentiation, unit coercion,
+  cross-unit amplitude pooling, and shared cross-unit state, and retains the
+  same preselected streams, days, causal band, strict same-unit limits, review
+  classes, and claim boundary. A distinct public dual-unit fixture and unit
+  mutations must pass before new private access. Registration SHA-256 is
+  `32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11`.
+  No public successor implementation, private reaccess, natural metric, human
+  review, C1 result, detector selection, latency, warning, or operational claim
+  exists yet.
