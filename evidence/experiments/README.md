@@ -124,10 +124,12 @@ Current records:
   retains exact StationXML scalar-sensitivity provenance and a causal
   second-order 0.5 Hz high-pass plus second-order 20 Hz low-pass, while
   explicitly removing full response inversion, resampling, and orientation
-  from this Gate-A scope. Public PR #147 supplies an independent NumPy/SciPy
-  end-to-end fixture through actual miniSEED, StationXML, component, health,
-  streaming-state, warmup, and gap-reset seams. The fixture and complete local
-  gate pass, but no natural harness, private access, C1 result, detector
-  selection, latency, warning, or operational claim exists yet. Registration
-  SHA-256 is
-  `1b9540bfeebc9e95e2ceae7e6fbd3a15dd6f901378a6579034884585df42caf5`.
+  from this Gate-A scope. Public PRs #147–#150 supply the independent
+  NumPy/SciPy contract, compact production exporter, value-free planner,
+  independent evaluator, fault tests, and bounded blinded review aids. The
+  exact source tree and complete local gate pass. Registration SHA-256 is
+  `1b9540bfeebc9e95e2ceae7e6fbd3a15dd6f901378a6579034884585df42caf5`;
+  the separate exact pre-access binding SHA-256 is
+  `4c933cd97b8e3e27c88456d4176ba8171cc64e294b5534ea69a6613c9c87e0c5`.
+  No private reaccess, natural result, completed human review, C1 verdict,
+  detector selection, latency, warning, or operational claim exists yet.

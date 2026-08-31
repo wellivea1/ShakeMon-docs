@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       dbfba1c0b32ec2ba2e6a8161f5aae5378b2a0ec6
-Public tree:       d64ab9ef48fc16d9f77065313fd3c6406a1f29ff
+Public main:       378cc1fd8618babf4eb9db01afde96188a397979
+Public tree:       15a4b3457069592a7dedb33c975683cb7f30399d
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -182,18 +182,21 @@ Capture readiness does not replace the EEW scientific path.
 ADR-0075 and EXP-0012 freeze the exact GSC HNZ/PASC HHZ native-100 Hz vertical
 representation, scalar-sensitivity provenance, causal 0.5–20 Hz passband,
 strict metrics, review classes, non-reuse rules, and private-access order.
-Public PR #147 merges the independent end-to-end contract. This completes
-registration only; it is not a natural-signal or C1 pass.
+Public PRs #147–#150 merge the independent end-to-end contract, compact
+production exporter, value-free planner, independent evaluator, mutation and
+failure tests, and bounded blinded review aids. This completes the public
+engineering prerequisite only; it is not a natural-signal or C1 pass.
 
 ### S2 — Execute the frozen EXP-0012 path
 
-Implement only the registered public natural exporter/evaluator, mutations,
-and failure tests using public code and project-authored fixtures. Pass and
-merge the full local gate, then merge one exact internal execution binding.
-Only afterward reverify the existing immutable receipt, build the value-free
-vertical sample plan, and run one fresh no-clobber exporter/evaluator attempt
-with network disabled. Retain every failure and review class. Do not tune or
-select a detector unless both registered streams pass the frozen gate.
+The registered public harness is merged and passes the full local gate. Verify
+that `EXP-0012-native-sensitivity-passband-execution-binding.json` is on
+internal main. Only afterward reverify the existing immutable receipt, invoke
+the value-free planner once, reserve one fresh no-clobber parent, and invoke
+the production exporter and independent evaluator once each with network
+disabled. Retain every failure and review class. Do not tune or select a
+detector unless both registered streams pass the frozen gate and the required
+human review is recorded.
 
 ### S3 — Select one transparent detector/P-picker baseline
 
@@ -300,7 +303,8 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, execute the public-only EXP-0012 S2 harness and its frozen
-binding/access sequence. Continue only concrete H1 user-testing fixes. Keep
-provider execution disabled until L1–L4 all pass and an exact activation
-instance authorizes the minimal RT0 run.
+remain absent, execute the exact-bound EXP-0012 private-access sequence once,
+record its honest verdict, and proceed to S3 only if the frozen gate and human
+review permit it. Continue only concrete H1 user-testing fixes. Keep provider
+execution disabled until L1–L4 all pass and an exact activation instance
+authorizes the minimal RT0 run.
