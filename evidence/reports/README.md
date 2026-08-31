@@ -901,4 +901,15 @@ Current RT0 format and control-artifact evidence:
   evaluator, artifact, value, or metric exists. The exact argv and binding are
   unchanged. Repository precedent retains the valid fresh plan, retires the
   empty parent, and uses the still-unspent exporter invocation in a different
-  verified-empty parent with nonterminating native stderr capture.
+  verified-empty parent with nonterminating native stderr capture; and
+- [`2026-08-31-exp0013-invalid-packet-boundary-attempt.md`](2026-08-31-exp0013-invalid-packet-boundary-attempt.md)
+  and its [machine report](2026-08-31-exp0013-invalid-packet-boundary-attempt.json),
+  the second registered EXP-0013 pre-metric failure. Its retained fresh plan was
+  passed to the sole still-authorized exporter invocation, which started and
+  stopped before serialization because deadline-zero offline assembly released
+  a semantic window at each miniSEED packet boundary. The result parent remained
+  empty and the evaluator did not run. Public PR #153 changes only the bounded
+  historical exporter to coverage-watermark release plus final flush and passes
+  the complete local gate. Every prior plan and parent is nonreusable. DSP Gate
+  A/C1 remain closed pending the third additive binding, an entirely fresh
+  attempt, and required human review.

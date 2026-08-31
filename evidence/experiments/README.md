@@ -155,6 +155,14 @@ Current records:
   on tree `0c2ab3966f8f3aef252dda6b2601945d942fdf9f`. The exact corrected retry
   binding has SHA-256
   `a9b044409dbc0df38e9da655acae88dd7ea7ad5c058fec5c6689b4a22bbc0ca8`.
-  It authorizes no access before merge and requires a new plan and parent. C1
-  remains closed; no detector selection, latency, warning, or operational claim
-  exists.
+  Its fresh plan was retained across one separately recorded pre-exporter
+  PowerShell stderr-wrapper miss, then the sole registered exporter lost valid
+  samples where ordinary miniSEED records split one semantic window and stopped
+  before serialization. No production artifact, metric, diagnostic, plot, or
+  evaluator output exists. Public PR #153 changes only the bounded historical
+  exporter to coverage-watermark release plus final flush and adds a
+  multi-record window regression on tree
+  `588c29b3f16145496a085557a8fdc8f4cb5c9225`. Additive binding 3 has SHA-256
+  `e31121487ce6b505f1162f56dd82579e99a817eda86d71f602e786befa374d41`
+  and requires another entirely new plan and parent after its merge. C1 remains
+  closed; no detector selection, latency, warning, or operational claim exists.
