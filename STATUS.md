@@ -16,18 +16,18 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        98c3e2dfbc75485779182611e527796be187650d
-Public tree:        ff5da1c0393bf584101c410014557d879c08920e
+Public main:        9f113c94283bdaf1eb4d00200a52bda4b4993ddb
+Public tree:        109584698f1fe74a1498d8e03a50bcb951c2b94d
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0014 registered; public implementation next
+Current iteration:  Iteration 3; EXP-0014 preflight/planner merged; production next
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,760 Rust tests
-282 selected locked Python tests; 1 external-XSD test deselected
+1,761 Rust tests
+286 selected locked Python tests; 1 external-XSD test deselected
 23 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33431411162
+environment execution remain unobserved because GitHub Actions run 33439633270
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -301,8 +301,22 @@ SHA-256 is
 It freezes the two exact 512-byte profiles, immutable development inputs,
 admitted-sample reference boundary, unchanged numerical limits, review
 classes, caps, process counts, and strict nonreuse/stop rules. It has no public
-implementation or additive execution binding yet and authorizes no private
-access.
+production/evaluation implementation or additive execution binding yet and
+authorizes no private access.
+
+Public source commit `ba5883dc3970e317efe603bfe95941816b593fe6`, merged
+through PR #159 at `9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
+`109584698f1fe74a1498d8e03a50bcb951c2b94d`, implements the first value-free
+EXP-0014 boundary. Rust now exposes strict header-only miniSEED inspection and
+emits a bounded exact-profile preflight without invoking sample decode or
+retaining amplitudes. The locked Python planner requires that passing artifact,
+independently recomputes the exact header topology with warning-fatal ObsPy
+header reads, and binds both views into a no-clobber plan. A pre-merge audit
+corrected raw flag equality to the preregistered semantic time-correction and
+clock-lock bits while retaining all raw flags in the record hash. Full local
+`cargo xtask ci` passes; all 24 hosted jobs again executed zero steps. This is
+implementation and class-5/6 public-fixture evidence only, not private or
+natural-waveform evidence.
 
 ## 5. Immediate execution order
 
@@ -346,8 +360,11 @@ S4b. PASS — PRs #157/#158 compose exact-framing authored raw/metadata through
       the actual Rust artifact and independent evaluator; all invariants pass.
 S4c. PASS — EXP-0014 preregisters the corrected public hashes, two exact
       profiles, admitted-sample reference, unchanged limits, and nonreuse rules.
-S4d. Implement distinct EXP-0014 profile-preflight, plan, production,
-      evaluation, diagnostic, and review identities; gate and merge public code.
+S4d1. PASS — PR #159 implements and merges distinct header-only profile-
+       preflight and bound value-free plan identities with cross-language
+       agreement, semantic flag predicates, no-clobber output, and caps.
+S4d2. Implement distinct production, evaluation, diagnostic, and review
+       identities over admitted integers; gate and merge public code.
 S4e. Merge one exact additive execution binding, then run one bounded offline
       attempt without opening or reusing predecessor private artifacts.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
@@ -390,10 +407,12 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is implementing EXP-0014's distinct public contracts
-against main `98c3e2dfbc75485779182611e527796be187650d`, tree
-`ff5da1c0393bf584101c410014557d879c08920e`, corrected fixture manifest, exact
-profiles, and ADR-0077 reference identity. Do not open or reuse any private
-EXP-0012 or EXP-0013 artifact or outcome. New private access remains prohibited
-until this registration, the complete public implementation, and a separate
-exact additive execution binding are all merged in order.
+unblocked bounded action is implementing EXP-0014's distinct production and
+evaluation contracts against main
+`9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
+`109584698f1fe74a1498d8e03a50bcb951c2b94d`, corrected fixture manifest, exact
+profiles, header-only preflight, value-free plan, and ADR-0077 reference
+identity. Do not open or reuse any private EXP-0012 or EXP-0013 artifact or
+outcome. New private access remains prohibited until the complete public
+implementation and a separate exact additive execution binding are merged in
+order.
