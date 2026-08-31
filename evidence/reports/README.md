@@ -880,4 +880,15 @@ Current RT0 format and control-artifact evidence:
   acceleration-typed GSC HNZ stream. The result parent remained empty and the
   evaluator did not run. EXP-0012 closes at terminal `insufficient_evidence`;
   DSP Gate A/C1 remain closed, and no detector, latency, warning, or operational
-  claim follows.
+  claim follows; and
+- [`2026-08-31-exp0013-invalid-partial-window-attempt.md`](2026-08-31-exp0013-invalid-partial-window-attempt.md)
+  and its [machine report](2026-08-31-exp0013-invalid-partial-window-attempt.json),
+  the first exact-bound EXP-0013 pre-metric failure. Its fresh typed-unit plan
+  completed, but the exporter emitted no artifact because its public ownership
+  helper incorrectly demanded a full grid for a valid contiguous partial edge.
+  The result parent remained empty and the evaluator did not run. A source-only
+  audit also found an unemitted state-carry risk at the same edge; public PR
+  #152 fixes both behaviors to the frozen reset contract and passes the complete
+  local gate. The failed plan and parent are nonreusable. DSP Gate A/C1 remain
+  closed pending the separately bound entirely fresh corrected attempt and
+  required human review.

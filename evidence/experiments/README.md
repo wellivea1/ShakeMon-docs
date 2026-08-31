@@ -145,6 +145,16 @@ Current records:
   classes, and claim boundary. A distinct public dual-unit fixture and unit
   mutations must pass before new private access. Registration SHA-256 is
   `32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11`.
-  No public successor implementation, private reaccess, natural metric, human
-  review, C1 result, detector selection, latency, warning, or operational claim
-  exists yet.
+  Public PR #151 implements the typed successor and the first exact binding has
+  SHA-256
+  `a2932ece7710bbefc3014f44b6b58baae60b90b3fcacdc0b507ca26b1311253a`.
+  Its first fresh value-free plan completed, but the exporter rejected a valid
+  contiguous partial edge before atomic serialization. No production artifact,
+  metric, diagnostic, plot, or evaluator output exists. Public PR #152 repairs
+  occupied-owner cardinality and the already-frozen missing-edge reset behavior
+  on tree `0c2ab3966f8f3aef252dda6b2601945d942fdf9f`. The exact corrected retry
+  binding has SHA-256
+  `a9b044409dbc0df38e9da655acae88dd7ea7ad5c058fec5c6689b4a22bbc0ca8`.
+  It authorizes no access before merge and requires a new plan and parent. C1
+  remains closed; no detector selection, latency, warning, or operational claim
+  exists.

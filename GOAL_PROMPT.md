@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       575a9d65164ac5a8b1dda2a26bd9648373d25ad5
-Public tree:       941c0251fe7ebc4842868725d088ae2c209b11e3
+Public main:       728c8dbbe87bdf8dd37d171458837b2c8fa930fb
+Public tree:       0c2ab3966f8f3aef252dda6b2601945d942fdf9f
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -185,20 +185,32 @@ Retain the terminal EXP-0012 unit-contract report. ADR-0076 and EXP-0013 freeze
 the exact GSC HNZ `M/S**2` acceleration and PASC HHZ `M/S` velocity
 representations, same-stream typed state, scalar-sensitivity provenance,
 causal 0.5–20 Hz passband, strict same-unit metrics, review classes, non-reuse
-rules, and private-access order. Public PR #151 implements and merges the exact
-dual-unit prerequisite on tree `941c0251fe7ebc4842868725d088ae2c209b11e3`.
+rules, and private-access order. Public PR #151 implements the exact dual-unit
+prerequisite. The first bound attempt completed a fresh value-free plan but the
+exporter rejected a valid partial edge before serialization. It emitted no
+artifact or metric and the evaluator did not run. Public PR #152 corrects the
+ownership cardinality and clears causal state at missing edges on tree
+`0c2ab3966f8f3aef252dda6b2601945d942fdf9f`, without changing a frozen
+scientific boundary.
 
 ### S2 — Execute the frozen EXP-0013 path
 
-The public implementation and full local gate are complete. Merge the exact
-additive binding at
-`evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json`.
-Only after confirming that internal main contains it may the existing immutable
-receipt be reverified, a new value-free typed-unit plan be created without
-opening the EXP-0012 plan, and one fresh no-clobber exporter/evaluator attempt
-run with network disabled. Retain every failure and review class. Do not tune or
-select a detector unless both unit/instrument streams pass and the required
-human review is recorded.
+The invalid attempt report and exact corrected retry binding are:
+
+```text
+evidence/reports/2026-08-31-exp0013-invalid-partial-window-attempt.json
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding-2.json
+```
+
+Only after confirming that internal `main` contains binding 2 may the immutable
+receipt be reverified for a corrected attempt. Create an entirely new value-free
+typed-unit plan and an entirely new verified-empty no-clobber parent; do not
+open, compare, or reuse the EXP-0012 plan or the spent EXP-0013 plan/parent.
+Run the new planner once, the corrected exporter once only after plan
+validation, and the evaluator once only after a complete atomic export, all with
+network disabled. Retain every failure and review class. Do not tune or select a
+detector unless both unit/instrument streams pass and the required human review
+is recorded; an AI may not certify that physical review.
 
 ### S3 — Select one transparent detector/P-picker baseline
 
@@ -305,7 +317,7 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge and verify the EXP-0013 execution binding, then follow its
-fresh no-reuse access sequence exactly. Continue only concrete H1 user-testing
-fixes. Keep provider execution disabled until L1–L4 all pass and an exact
-activation instance authorizes the minimal RT0 run.
+remain absent, merge and verify EXP-0013 execution binding 2, then follow its
+entirely fresh no-reuse corrected access sequence exactly. Continue only
+concrete H1 user-testing fixes. Keep provider execution disabled until L1–L4 all
+pass and an exact activation instance authorizes the minimal RT0 run.
