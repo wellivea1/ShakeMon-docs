@@ -295,27 +295,35 @@ site-impact authority:                    absent
 scientific decision lifecycle:            absent
 ```
 
-EXP-0014 is now the genuinely new preregistered C1 strategy. Registration
-SHA-256 is
-`13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
+EXP-0014 is the genuinely new preregistered C1 strategy. Registration SHA-256
+is `13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
 It freezes the two exact 512-byte profiles, immutable development inputs,
 admitted-sample reference boundary, unchanged numerical limits, review
-classes, caps, process counts, and strict nonreuse/stop rules. It has no public
-production/evaluation implementation or additive execution binding yet and
-authorizes no private access.
+classes, caps, process counts, and strict nonreuse/stop rules.
 
-Public source commit `ba5883dc3970e317efe603bfe95941816b593fe6`, merged
-through PR #159 at `9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
-`109584698f1fe74a1498d8e03a50bcb951c2b94d`, implements the first value-free
-EXP-0014 boundary. Rust now exposes strict header-only miniSEED inspection and
-emits a bounded exact-profile preflight without invoking sample decode or
-retaining amplitudes. The locked Python planner requires that passing artifact,
-independently recomputes the exact header topology with warning-fatal ObsPy
-header reads, and binds both views into a no-clobber plan. A pre-merge audit
-corrected raw flag equality to the preregistered semantic time-correction and
-clock-lock bits while retaining all raw flags in the record hash. Full local
-`cargo xtask ci` passes; all 24 hosted jobs again executed zero steps. This is
-implementation and class-5/6 public-fixture evidence only, not private or
+Public PR #159 implements the strict header-only profile preflight and bound
+value-free planner. PR #160 adds the one-decode production directory, separates
+admitted integer reference inputs from candidate scalar/filter values, and adds
+the independent exact-StationXML/SciPy evaluator. Before private access, an
+audit found that the preregistered diagnostic and review-aid schema fields also
+needed exact validation and that EXP-0014 diagnostics needed their registered
+identity. PR #161 corrects only that schema binding. Final public main is
+`97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
+`05182d8b14560d2e006f8b397512bf972b950727`. Exact-tree local `cargo xtask ci`
+passes 1,761 Rust tests, 288 selected Python tests, 23 official libmseed cases,
+and 43,785 deterministic fuzz cases. Both hosted runs executed zero workflow
+steps because of the account-level Actions refusal; no hosted code failure was
+observed.
+
+The exact additive execution binding is
+`evidence/experiments/EXP-0014-qualified-admitted-sample-typed-reference-execution-binding.json`,
+SHA-256 `c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c`,
+23,142 bytes. It fixes the exact merged lineage, schemas, source/package hashes,
+two profiles, immutable corpus/review inputs, fresh-parent progression, caps,
+nonreuse rules, and one invocation each for preflight, planner, exporter, and
+evaluator. No private path, header, hash, StationXML, amplitude, prior artifact,
+or outcome was opened while the implementation or binding was prepared. This
+remains implementation and class-5/6 public-fixture evidence, not private or
 natural-waveform evidence.
 
 ## 5. Immediate execution order
@@ -363,10 +371,12 @@ S4c. PASS — EXP-0014 preregisters the corrected public hashes, two exact
 S4d1. PASS — PR #159 implements and merges distinct header-only profile-
        preflight and bound value-free plan identities with cross-language
        agreement, semantic flag predicates, no-clobber output, and caps.
-S4d2. Implement distinct production, evaluation, diagnostic, and review
-       identities over admitted integers; gate and merge public code.
-S4e. Merge one exact additive execution binding, then run one bounded offline
-      attempt without opening or reusing predecessor private artifacts.
+S4d2. PASS — PRs #160/#161 implement, gate, and merge distinct production,
+       evaluation, diagnostic, and review identities over admitted integers.
+S4e1. PASS — exact additive execution binding freezes final public main, all
+       inputs, commands, caps, invocation counts, and nonreuse boundaries.
+S4e2. Run one bounded offline attempt without opening or reusing predecessor
+       private artifacts; retain its honest Gate-A/C1 result.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -407,12 +417,11 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is implementing EXP-0014's distinct production and
-evaluation contracts against main
-`9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
-`109584698f1fe74a1498d8e03a50bcb951c2b94d`, corrected fixture manifest, exact
-profiles, header-only preflight, value-free plan, and ADR-0077 reference
-identity. Do not open or reuse any private EXP-0012 or EXP-0013 artifact or
-outcome. New private access remains prohibited until the complete public
-implementation and a separate exact additive execution binding are merged in
-order.
+unblocked bounded action is executing the single bound EXP-0014 attempt against
+public main `97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
+`05182d8b14560d2e006f8b397512bf972b950727`. Use one wholly new outside-Git
+parent, run preflight, planner, exporter, and evaluator once each in the frozen
+order with network disabled, and inspect only complete outputs at each allowed
+boundary. Do not open or reuse any private EXP-0012 or EXP-0013 artifact or
+outcome. Private access is authorized only after this binding is present on
+internal main.
