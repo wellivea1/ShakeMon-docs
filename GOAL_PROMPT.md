@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       820c3b857db166ffb13a079bbcf041dc2272e061
-Public tree:       1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a
+Public main:       6a22d7553cb0f7c69b0fe1055986f0d39a723ea9
+Public tree:       a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -108,14 +108,16 @@ independent defect in the registered miniSEED profiles, typed scalar
 normalization, causal passband, production exporter, or independent evaluator.
 Public PR #156 adds a 200-sample multi-frame big-endian miniSEED 2 Steim-2
 profile and composes the existing typed SciPy fixture through the Python metric
-boundary. All factorized contracts pass, but no single committed fixture yet
-runs authored miniSEED and StationXML through the Rust production artifact into
-the independent evaluator. The audit neither explains nor reopens EXP-0013.
-Retain:
+boundary. The audit neither explains nor reopens EXP-0013. ADR-0077 accepts its
+factorized strategy, and public PR #157 now completes the required composed
+fixture through authored miniSEED/StationXML, the actual Rust production
+artifact, and the independent Python evaluator. Retain:
 
 ```text
 evidence/reports/2026-08-31-exp0013-public-contract-audit.md
 evidence/reports/2026-08-31-exp0013-public-contract-audit.json
+evidence/reports/2026-08-31-adr0077-composed-public-fixture.md
+evidence/reports/2026-08-31-adr0077-composed-public-fixture.json
 ```
 
 ## 4. Active live-data lane
@@ -248,11 +250,12 @@ human review as ambiguity about the sufficient numerical failure.
 ### S3 — Complete public scientific-contract audit
 
 Retain the canonical audit report. The second registered outcome applies: no
-value-independent defect was reproduced, and a factorized independent-reference
-strategy is proposed for review. Do not reinterpret this as proof of full end-
-to-end equivalence or as authorization to correct and retry EXP-0013.
+value-independent defect was reproduced, and ADR-0077 accepts the factorized
+independent-reference strategy. Public PR #157 completes its project-authored
+composition prerequisite. Do not reinterpret either result as proof of natural
+equivalence or as authorization to correct and retry EXP-0013.
 
-### S4 — Implement and preregister a genuinely new successor
+### S4 — Preregister a genuinely new successor
 
 ADR-0077 accepts the factorized reference boundary. Raw decode remains an exact
 profile-qualified engineering invariant; the independent natural-data scalar
@@ -261,7 +264,7 @@ independently parses exact StationXML, and cannot use production scalar/filter
 values as its expected output. An unknown private encoding profile stops before
 amplitudes.
 
-Implement one public fixture bundle that:
+Public PR #157 completes the required public fixture bundle. It:
 
 1. qualifies exact project-authored miniSEED encoding profiles against official
    libmseed and a locked secondary decoder;
@@ -272,11 +275,18 @@ Implement one public fixture bundle that:
 4. requires the independent Python reader, SciPy reference, and metric to
    consume the deterministic production artifact with cross-boundary mutations.
 
-Only after the ADR and fixture bundle merge may a materially distinct C1
-successor be preregistered. It must bind exact public hashes and profiles, stop
-before values on an unknown encoding, and prohibit reuse of EXP-0013 artifacts,
-outcomes, thresholds, or outcome-selected exclusions. Private access remains
-disabled until a new registration and additive binding are also merged.
+Preregister one materially distinct C1 successor against public main
+`6a22d7553cb0f7c69b0fe1055986f0d39a723ea9`, tree
+`a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110`, fixture manifest SHA-256
+`c87d6c54ac24f4e6775005917eafcf7d6f6f65e98022902cfcb56c6257c965c1`,
+the exact two qualified profiles, and reference identity
+`qualified-decoder-admitted-sample-typed-reference/1`. Freeze the natural
+corpus/stream roles, typed units, state/band/topology/sample-floor rules,
+metrics/tolerances, physical-review classes, resource/process caps, evidence
+limits, and nonreuse policy before private access. Stop before values on an
+unknown encoding and prohibit reuse of EXP-0013 artifacts, outcomes,
+thresholds, or outcome-selected exclusions. Private access remains disabled
+until the new registration and additive execution binding are both merged.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -384,9 +394,9 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and merge ADR-0077's composed public fixture bundle
-before any new preregistration or private access. Reuse the existing decoder
-differential, exporter, and locked Python seams; do not build another general
-DSP framework. Continue only concrete H1 user-testing fixes.
+remain absent, preregister the materially distinct ADR-0077 C1 successor
+against the exact merged public fixture, then merge its additive execution
+binding before any private access. Do not rebuild the decoder, exporter, or
+locked Python framework. Continue only concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
