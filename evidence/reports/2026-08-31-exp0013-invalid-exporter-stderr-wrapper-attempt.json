@@ -1,0 +1,120 @@
+{
+  "schema_version": "eew.exp0013.invalid-exporter-stderr-wrapper-attempt/1",
+  "date": "2026-08-31",
+  "experiment_id": "EXP-0013",
+  "attempt": "corrected_exporter_stderr_capture_wrapper_1",
+  "evidence_class": "pre_execution_orchestration_failure_without_exporter_artifact_or_scientific_output",
+  "binding": {
+    "public_main_commit": "728c8dbbe87bdf8dd37d171458837b2c8fa930fb",
+    "public_tree": "0c2ab3966f8f3aef252dda6b2601945d942fdf9f",
+    "internal_corrected_attempt_binding_merge": "08ff625e0ed11fd6a01e0286b8e7838953263d96",
+    "corrected_attempt_binding_sha256": "a9b044409dbc0df38e9da655acae88dd7ea7ad5c058fec5c6689b4a22bbc0ca8",
+    "registration_sha256": "32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185"
+  },
+  "preflight": {
+    "public_commit_and_tree_exact": true,
+    "internal_commit_and_tree_exact": true,
+    "bound_document_source_fixture_and_lock_hashes_verified": true,
+    "package_set_exact": true,
+    "network_dead_proxies": true,
+    "cargo_offline": true,
+    "uv_offline": true,
+    "receipt_objects_verified": 33,
+    "receipt_objects_with_wrong_size_or_hash": 0,
+    "receipt_object_bytes_verified": 325935849,
+    "private_inputs_and_outputs_outside_every_git_worktree": true,
+    "EXP_0012_or_failed_EXP_0013_plan_or_artifact_opened_or_reused": false,
+    "fresh_value_free_plan": {
+      "planner_process_invocations": 1,
+      "planner_exit_code": 0,
+      "schema_version": "eew.exp0013-typed-native-passband-plan/1",
+      "planner_identity": "eew-reference/exp0013-typed-native-passband-plan/1",
+      "artifact_bytes": 1244685,
+      "artifact_sha256": "2a18fc7e613374f060f057f4ba1e6a078eba0b1e9624e19abf7d13b15447c9cc",
+      "record_rows": 2134,
+      "record_rows_sha256": "4f8c24c5b8299d61af44c3179a174455f83b8d325d20c33a2dbf5e0d83b10171",
+      "deterministic_summary_sha256": "b7ff376c9b398036ff46466bd5e1c02113db73b4b07af924e8b020b5182e3720",
+      "candidate_valid_samples_by_stream": {
+        "CI.GSC.--.HNZ": 449356,
+        "CI.PASC.00.HHZ": 449309
+      },
+      "physical_unit_by_stream": {
+        "CI.GSC.--.HNZ": "M/S**2",
+        "CI.PASC.00.HHZ": "M/S"
+      },
+      "all_five_registered_intervals_present": true,
+      "forbidden_value_identity_or_outcome_flags": false,
+      "freshly_generated_not_reused": true
+    },
+    "new_output_parent_created_and_verified_empty": true,
+    "private_values_inspected": false
+  },
+  "wrapper_failure": {
+    "purpose": "capture_native_cargo_output_without_exposing_private_paths",
+    "cargo_run_wrapper_invocations": 1,
+    "cargo_process_started": true,
+    "cargo_release_compilation_progress_observed": true,
+    "cargo_release_profile_completion_observed": false,
+    "exporter_binary_start_observed": false,
+    "registered_exporter_process_invocations_observed": 0,
+    "native_cargo_exit_code_observed": null,
+    "powershell_last_exit_code_after_exception": -1,
+    "wall_execution_seconds": 2.69,
+    "terminal_category": "NativeCommandError",
+    "root_cause": "PowerShell converted Cargo's normal release compilation progress line on native stderr into a terminating error because ErrorActionPreference was Stop while stderr was captured",
+    "production_export_emitted": false,
+    "output_parent_entries_after_failure": 0,
+    "production_or_temporary_file_exists": false,
+    "cargo_rustc_or_exporter_processes_after_failure_probe": 0,
+    "private_input_open_by_exporter_observed": false,
+    "evaluator_invoked": false,
+    "partial_output_inspected": false,
+    "scientific_outcome_observed": false,
+    "classification": "pre_exporter_orchestration_failure_not_a_registered_exporter_attempt"
+  },
+  "correction": {
+    "native_capture_error_action": "Continue_during_the_exact_native_cargo_command_then_restore_Stop_for_postconditions",
+    "retain_exact_bound_argv": true,
+    "retain_exact_fresh_plan_and_hash": true,
+    "retain_cargo_network_offline_and_dead_proxies": true,
+    "new_no_clobber_result_parent_required": true,
+    "failed_empty_parent_reusable": false,
+    "registered_exporter_invocation_budget_remaining": 1,
+    "registered_evaluator_invocation_budget_remaining": 1,
+    "public_code_changed": false,
+    "internal_binding_changed": false,
+    "configuration_or_criteria_changed": false,
+    "scientific_boundary_changed": false,
+    "new_execution_binding_required": false,
+    "this_report_must_merge_before_fresh_command": true
+  },
+  "verdict": {
+    "attempt_valid_for_EXP_0013": false,
+    "fresh_plan_status": "valid_and_authorized_for_the_unchanged_bound_exporter",
+    "production_export": "not_started",
+    "offline_evaluation": "not_started",
+    "dsp_gate_a": "closed",
+    "scientific_gate_c1": "unchanged_closed",
+    "next_action": "retain_and_merge_this_wrapper_failure_then_invoke_the_unchanged_bound_exporter_once_in_a_different_verified_empty_private_parent"
+  },
+  "publication_boundary": {
+    "private_paths_recorded": false,
+    "provider_payloads_or_stationxml_bodies_recorded": false,
+    "sample_or_derived_values_recorded": false,
+    "raw_plan_production_or_evaluation_results_recorded": false,
+    "private_plots_recorded": false
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}
