@@ -935,4 +935,16 @@ Current RT0 format and control-artifact evidence:
   that strict reader and passes the complete local gate. The plan, production,
   parent, and all three invocation counts are nonreusable. DSP Gate A/C1 remain
   closed pending the fifth additive binding, a wholly fresh attempt, and
-  required human review.
+  required human review; and
+- [`2026-08-31-exp0013-typed-native-passband-evaluation.md`](2026-08-31-exp0013-typed-native-passband-evaluation.md)
+  and its [machine report](2026-08-31-exp0013-typed-native-passband-evaluation.json),
+  the terminal registered EXP-0013 result. The wholly fresh fifth-bound plan,
+  exporter, and evaluator each completed exactly once with network disabled.
+  Both canonically typed streams exceeded the sample floor, chose best lag
+  zero, and passed coefficient tolerance, but both failed all six frozen
+  numerical requirements. DSP Gate A and C1 therefore fail. Physical review is
+  insufficient and cannot reverse the sufficient numerical failure. Same-
+  lineage retry, threshold revision, single-stream narrowing, detector tuning
+  or selection, protected comparison, latency, warning, and operational claims
+  remain unauthorized. The next action is a public-code and project-authored-
+  fixture contract audit before any genuinely new preregistered successor.

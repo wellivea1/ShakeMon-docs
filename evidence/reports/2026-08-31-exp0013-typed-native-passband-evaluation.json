@@ -1,0 +1,563 @@
+{
+  "schema_version": "eew.exp0013-typed-native-passband-evaluation-report/1",
+  "date": "2026-08-31",
+  "recorded_at_utc": "2026-08-31T14:46:23.3017773Z",
+  "experiment_id": "EXP-0013",
+  "gate_ids": [
+    "DSP Gate A",
+    "scientific Gate C1"
+  ],
+  "evidence_class": "registered_historical_scientific_replay_without_latency_claim",
+  "binding": {
+    "registration_sha256": "32af6644bf1484ffdd186118d63f03d3d80457bd67fbdf6225a0a800219e0d11",
+    "durable_decision_sha256": "a0c642a090e3ed7b600f566486a54f7b266e41ee140b58aea8f8d74dc8cd6f12",
+    "execution_binding_path": "evidence/experiments/EXP-0013-typed-native-passband-execution-binding-5.json",
+    "execution_binding_sha256": "ef44d7267b712208a530edc7bf607cf4cc4be112b3075bf9c8ed40e575bf58bf",
+    "execution_binding_bytes": 22123,
+    "execution_binding_commit": "4a704c5a11ddcafdd443053317e96e7d40e85b74",
+    "execution_binding_merge_commit": "a50e31f70cd64f8aa1edcb41fe29335ab77ed8da",
+    "execution_binding_merge_tree": "a178dfa7429d4dd5ca51bec580bff678ec521f97",
+    "public_evaluator_repair_commit": "b3fa341345b3384f9694332045e48de5ccfe408d",
+    "public_pull_request": 155,
+    "public_main_commit": "f94e8f57bf1ec076f1b3e7d20057986d6b095da0",
+    "public_tree": "6732ca730c87c3d85f06de53c497f7bb8f900c18",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185"
+  },
+  "preflight": {
+    "public_commit_and_tree": "pass",
+    "internal_commit_and_tree": "pass",
+    "clean_worktrees": true,
+    "active_public_source_files_verified": 8,
+    "internal_bound_files_verified": 13,
+    "lock_files_verified": 5,
+    "runtime_and_package_versions_exact": true,
+    "receipt_bytes": 99644,
+    "receipt_objects_verified": 33,
+    "receipt_object_bytes_verified": 325935849,
+    "receipt_object_hash_or_size_failures": 0,
+    "network_dead_proxies": true,
+    "cargo_offline": true,
+    "uv_offline": true,
+    "private_inputs_and_outputs_outside_every_git_worktree": true,
+    "prior_EXP_0012_or_EXP_0013_plan_production_result_diagnostic_or_plot_opened_or_reused": false,
+    "provider_listing_request_download_substitution_or_expansion": false,
+    "protected_access": false
+  },
+  "execution": {
+    "wholly_new_attempt_namespace_created": true,
+    "plan_destination_verified_absent": true,
+    "result_parent_created_separately": true,
+    "result_parent_verified_empty": true,
+    "value_free_planner_invocations": 1,
+    "value_free_planner_exit": 0,
+    "value_free_planner_elapsed_seconds": 113.5873668,
+    "production_export_invocations": 1,
+    "production_export_exit": 0,
+    "production_export_elapsed_seconds": 4.7687054,
+    "offline_evaluator_invocations": 1,
+    "offline_evaluator_exit": 0,
+    "offline_evaluator_elapsed_seconds": 148.53555,
+    "network_access_used": false,
+    "partial_output_inspected": false,
+    "planner_read_only_validator_invocations": 2,
+    "planner_first_read_only_validator": "syntax_error_before_validation_due_native_argument_quoting",
+    "planner_second_read_only_validator": "pass",
+    "additional_registered_scientific_process_started_by_validator_miss": false,
+    "production_read_only_validator": "pass",
+    "result_and_diagnostic_read_only_validator": "pass"
+  },
+  "artifacts": {
+    "value_free_plan": {
+      "schema_version": "eew.exp0013-typed-native-passband-plan/1",
+      "planner_identity": "eew-reference/exp0013-typed-native-passband-plan/1",
+      "sha256": "2a18fc7e613374f060f057f4ba1e6a078eba0b1e9624e19abf7d13b15447c9cc",
+      "bytes": 1244685,
+      "committed": false
+    },
+    "production_export": {
+      "schema_version": "eew.exp0013-typed-native-passband-production/1",
+      "exporter_identity": "eew-core/exp0013-typed-native-passband-production-export/1",
+      "sha256": "07ceff35250145a556fd7cf1beef0f2324682b6bf027c5ed20f7020a3e659bdf",
+      "bytes": 63793743,
+      "deterministic_summary_sha256": "1912aee2a590c6ab0834d8f1143c1c67621038b8ce63e8faccb0740b44e75e22",
+      "committed": false
+    },
+    "aggregate_evaluation": {
+      "schema_version": "eew.exp0013-typed-native-passband-evaluation/1",
+      "evaluator_identity": "eew-reference/exp0013-typed-native-passband-evaluation/1",
+      "sha256": "2f0c84576c42abdaa4357a8e661a1f89b588a5def353ced1d23a3c4672f89537",
+      "bytes": 64941,
+      "deterministic_summary_sha256": "b5f2dfc3cbf708ce63b64d11796a41cfeaf10d677041b15dd2f356665952bbdce",
+      "committed": false
+    },
+    "private_review": {
+      "schema_version": "eew.exp0013-typed-native-passband-review-aid/1",
+      "file_count": 20,
+      "bytes": 3478644,
+      "manifest_hash_domain": "eew-exp0013-private-review-manifest-v1",
+      "manifest_sha256": "4adab9cc0e7c472b9a9a684e3f40435b9a604efd76a65b4a1499c258c2529629",
+      "all_files_manifested_and_rehashed": true,
+      "contains_provider_derived_values": true,
+      "public_redistribution_authorized": false,
+      "committed": false
+    },
+    "total_private_artifact_bytes": 68582013,
+    "maximum_private_artifact_bytes": 134217728,
+    "within_bound": true
+  },
+  "runtime": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "host": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0"
+  },
+  "record_and_filter_contract": {
+    "record_rows": 2134,
+    "record_rows_sha256": "4f8c24c5b8299d61af44c3179a174455f83b8d325d20c33a2dbf5e0d83b10171",
+    "plan_deterministic_summary_sha256": "b7ff376c9b398036ff46466bd5e1c02113db73b4b07af924e8b020b5182e3720",
+    "candidate_valid_samples_by_stream": {
+      "CI.GSC.--.HNZ": 449356,
+      "CI.PASC.00.HHZ": 449309
+    },
+    "physical_unit_by_stream": {
+      "CI.GSC.--.HNZ": "M/S**2",
+      "CI.PASC.00.HHZ": "M/S"
+    },
+    "header_only_and_full_decode_topology_equal": true,
+    "waveform_amplitudes_used_to_build_plan": false,
+    "coalesced_trace_identity_used": false,
+    "interpolation_fitted_shift_timestamp_relabeling_or_outcome_selected_exclusion_used": false,
+    "reference_identity": "scipy.signal.butter+sosfilt/1.18.0",
+    "sample_rate_hz": 100.0,
+    "high_pass_order": 2,
+    "high_pass_hz": 0.5,
+    "low_pass_order": 2,
+    "low_pass_hz": 20.0,
+    "warmup_samples": 150,
+    "lookahead_samples": 0,
+    "response_removed": false,
+    "resampled": false,
+    "orientation_applied": false,
+    "cross_unit_numerical_comparison": false,
+    "reference_warning_counts": {}
+  },
+  "frozen_same_unit_limits": {
+    "confidence_interval": "not_applicable_deterministic_full_registered_development_exposure",
+    "minimum_valid_samples_per_stream": 30000,
+    "scalar_sample_maximum_absolute_error": 1e-15,
+    "scalar_sample_maximum_relative_error": 1e-12,
+    "filtered_samplewise_combined_tolerance": "absolute_error_lte_5e-13_plus_5e-12_times_absolute_reference",
+    "sos_coefficient_maximum_absolute_error": 5e-15,
+    "normalized_rmse_maximum": 1e-9,
+    "rms_ratio": [
+      0.999999999,
+      1.000000001
+    ],
+    "absolute_peak_ratio": [
+      0.999999999,
+      1.000000001
+    ],
+    "zero_lag_pearson_minimum": 0.999999999999,
+    "cross_correlation_lags": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "best_lag": 0,
+    "finite_values_required": true,
+    "all_limits_required_for_both_streams": true
+  },
+  "natural_record_comparisons": [
+    {
+      "fdsn": "CI.GSC.--.HNZ",
+      "physical_unit": "M/S**2",
+      "compared_samples": 449356,
+      "sample_floor_pass": true,
+      "reference_rms": 3.746315022367591e-5,
+      "production_rms": 3.9238644430533174e-5,
+      "normalized_rmse": 0.2219802707791725,
+      "rms_ratio": 1.0473930835035647,
+      "reference_absolute_peak": 0.0031654104849546632,
+      "production_absolute_peak": 0.003148053923914891,
+      "absolute_peak_ratio": 0.9945168056015897,
+      "zero_lag_pearson": 0.9775493049109326,
+      "normalized_cross_correlation_by_lag": {
+        "-2": 0.5309989953279108,
+        "-1": 0.8420459703672506,
+        "0": 0.9775493049109326,
+        "1": 0.8401426934439875,
+        "2": 0.5284243777070047
+      },
+      "best_lag": 0,
+      "scalar_samplewise_failures": 384953,
+      "filtered_samplewise_failures": 406401,
+      "maximum_scalar_absolute_error": 0.02441752557716501,
+      "maximum_filtered_absolute_error": 0.023956549306021792,
+      "coefficient_maximum_absolute_error": 2.220446049250313e-16,
+      "coefficient_limit_pass": true,
+      "failures": [
+        "normalized_rmse",
+        "rms_ratio",
+        "absolute_peak_ratio",
+        "zero_lag_pearson",
+        "scalar_samplewise_tolerance",
+        "filtered_samplewise_tolerance"
+      ],
+      "cross_unit_numerical_comparison": false,
+      "verdict": "fail"
+    },
+    {
+      "fdsn": "CI.PASC.00.HHZ",
+      "physical_unit": "M/S",
+      "compared_samples": 449309,
+      "sample_floor_pass": true,
+      "reference_rms": 5.7485356085382815e-7,
+      "production_rms": 5.792804244218077e-7,
+      "normalized_rmse": 0.08455971496730133,
+      "rms_ratio": 1.0077008543904717,
+      "reference_absolute_peak": 3.905318132560163e-5,
+      "production_absolute_peak": 3.907825773194708e-5,
+      "absolute_peak_ratio": 1.0006421091827675,
+      "zero_lag_pearson": 0.9964815737650554,
+      "normalized_cross_correlation_by_lag": {
+        "-2": 0.7947263121020333,
+        "-1": 0.9417111772910052,
+        "0": 0.9964815737650554,
+        "1": 0.9416714664857826,
+        "2": 0.7946064884406281
+      },
+      "best_lag": 0,
+      "scalar_samplewise_failures": 450430,
+      "filtered_samplewise_failures": 446992,
+      "maximum_scalar_absolute_error": 2.8093943661501856e-6,
+      "maximum_filtered_absolute_error": 3.7354578210038746e-6,
+      "coefficient_maximum_absolute_error": 2.220446049250313e-16,
+      "coefficient_limit_pass": true,
+      "failures": [
+        "normalized_rmse",
+        "rms_ratio",
+        "absolute_peak_ratio",
+        "zero_lag_pearson",
+        "scalar_samplewise_tolerance",
+        "filtered_samplewise_tolerance"
+      ],
+      "cross_unit_numerical_comparison": false,
+      "verdict": "fail"
+    }
+  ],
+  "natural_record_summary": {
+    "streams_with_sufficient_samples": 2,
+    "streams_passing_all_frozen_limits": 0,
+    "streams_failing_all_six_numerical_requirements": 2,
+    "every_stream_best_lag_zero": true,
+    "every_stream_coefficient_limit_pass": true,
+    "verdict": "fail"
+  },
+  "physical_review": {
+    "selection_identity": "EXP-0013-frozen-typed-review-selection/1",
+    "selection_uses_production_reference_disagreement": false,
+    "automated_status": "insufficient_evidence_missing_review_class",
+    "human_status": "not_performed_after_terminal_numerical_fail",
+    "review_could_override_sufficient_numerical_failure": false,
+    "instrument_classes_status": "available",
+    "required_selection_status": "insufficient_evidence",
+    "quiet_noisy": {
+      "GSC_eligible_windows": 0,
+      "PASC_eligible_windows": 0,
+      "status": "insufficient_evidence"
+    },
+    "catalog_context": {
+      "GSC_available": 3,
+      "PASC_available": 3,
+      "status": "available"
+    },
+    "continuity": {
+      "GSC_available": 7,
+      "PASC_available": 7,
+      "status": "available"
+    },
+    "morphology": {
+      "required": [
+        "impulsive",
+        "emergent"
+      ],
+      "status": "pending_human_review"
+    },
+    "catalog_supplies_phase_truth": false,
+    "private_artifact_count": 20,
+    "private_artifact_bytes": 3478644,
+    "private_artifacts_all_candidate_name_blinded": true,
+    "private_artifacts_opened_for_human_review": false,
+    "verdict": "insufficient_evidence_and_not_needed_to_distinguish_terminal_numerical_fail"
+  },
+  "private_review_artifacts": [
+    {
+      "kind": "catalog_context",
+      "station": "GSC",
+      "interval_id": "2017_041_1005_1020",
+      "valid_samples": 90000,
+      "physical_unit": "M/S**2",
+      "bytes": 106775,
+      "sha256": "e11aced0aeb8515e481b3c57b81c2d1669a08afa515e34759032bcbdcb48cc16"
+    },
+    {
+      "kind": "catalog_context",
+      "station": "GSC",
+      "interval_id": "2017_046_0610_0625",
+      "valid_samples": 89956,
+      "physical_unit": "M/S**2",
+      "bytes": 92840,
+      "sha256": "aa63d8f5267e2ac022c9714218f5bdb9ab34396afb485ce20612a20d888fca6d"
+    },
+    {
+      "kind": "catalog_context",
+      "station": "GSC",
+      "interval_id": "2017_073_0501_0516",
+      "valid_samples": 90000,
+      "physical_unit": "M/S**2",
+      "bytes": 141862,
+      "sha256": "982ce3abbf27a4fba44911c631bba055d159d0b0d96eb0ec76176d3d7d5815e0"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_010_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S**2",
+      "bytes": 120915,
+      "sha256": "f860e4c33604fe8105cff12e75200f7d98382d1f863c8afd5fea38117d16281e"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_010_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S**2",
+      "bytes": 120088,
+      "sha256": "b3ba240af0147a9da4e7044bdeae7dd5cf8932649b3979093c260b047302372e"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_011_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S**2",
+      "bytes": 135771,
+      "sha256": "cd62ea546ea7a95361421ab2dce9863af53700f22db16f4615e3fe349482bd28"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_011_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S**2",
+      "bytes": 132487,
+      "sha256": "5d51ed33fe197949fa2cdeefb1cc5bd43c935452c845dc39bc659b33d60cb9f2"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_041_1005_1020",
+      "valid_samples": 6000,
+      "physical_unit": "M/S**2",
+      "bytes": 163185,
+      "sha256": "25d045267cfe959be6acda7d20b45f9e608d302520d124548ccc4ca27057b0f5"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_046_0610_0625",
+      "valid_samples": 6001,
+      "physical_unit": "M/S**2",
+      "bytes": 195261,
+      "sha256": "91c7d57e04cf760d89faec6f49f3f16778a05314bbd1865bd66c058954696b70"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "GSC",
+      "interval_id": "2017_073_0501_0516",
+      "valid_samples": 6000,
+      "physical_unit": "M/S**2",
+      "bytes": 191686,
+      "sha256": "dc36c9efddf9e745b58917f0f20c6c51979232004a2b675322d2db8797e2c3c6"
+    },
+    {
+      "kind": "catalog_context",
+      "station": "PASC",
+      "interval_id": "2017_041_1005_1020",
+      "valid_samples": 90000,
+      "physical_unit": "M/S",
+      "bytes": 113125,
+      "sha256": "64359790197aab0a5f48e5b004dccf75d8871cd8a12eafbb9726363ac743dfed"
+    },
+    {
+      "kind": "catalog_context",
+      "station": "PASC",
+      "interval_id": "2017_046_0610_0625",
+      "valid_samples": 89932,
+      "physical_unit": "M/S",
+      "bytes": 146150,
+      "sha256": "ebaa4415aad96cf333f6bf5e188aa62fd841ff1df3d6df1ae7f9ea3042842572"
+    },
+    {
+      "kind": "catalog_context",
+      "station": "PASC",
+      "interval_id": "2017_073_0501_0516",
+      "valid_samples": 89938,
+      "physical_unit": "M/S",
+      "bytes": 106256,
+      "sha256": "88e8b1a0de1eade34b98179177720feb8cf7ab7dae278c4e05a4afe8022a9996"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_010_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S",
+      "bytes": 235576,
+      "sha256": "dabc56c337d49d41602e8d78630bf9d893f81a373b8b35d4d1f1a3f4de28a931"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_010_0000_0015",
+      "valid_samples": 5850,
+      "physical_unit": "M/S",
+      "bytes": 235998,
+      "sha256": "ecc3a837bb8e3f265d4e5714acdc67dc2f5731c58547c7aca69833c18f962c21"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_011_0000_0015",
+      "valid_samples": 6000,
+      "physical_unit": "M/S",
+      "bytes": 230567,
+      "sha256": "e77d75e209a5e761431ca3d2aa05e37aaaa937033800ab57335b89014bf50d86"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_011_0000_0015",
+      "valid_samples": 6000,
+      "physical_unit": "M/S",
+      "bytes": 270569,
+      "sha256": "79e2a652455545e29ec5361309f03b04507142ccab296b6a606930b4b4b9afbd"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_041_1005_1020",
+      "valid_samples": 6000,
+      "physical_unit": "M/S",
+      "bytes": 211157,
+      "sha256": "ded582ae668a2a6597b1ed21af31165f44fd4bed1cd5ed0b8845a8551d212aae"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_046_0610_0625",
+      "valid_samples": 6000,
+      "physical_unit": "M/S",
+      "bytes": 260190,
+      "sha256": "6a401b8652a5d88e65853b44194c59695bc1a2328f90db6c01536242c9f6f98f"
+    },
+    {
+      "kind": "continuity_reset",
+      "station": "PASC",
+      "interval_id": "2017_073_0501_0516",
+      "valid_samples": 6000,
+      "physical_unit": "M/S",
+      "bytes": 268186,
+      "sha256": "59f8981831c5c714c8daa358327052b199fb7ab600ecfffe03681ec997d89e0f"
+    }
+  ],
+  "validation": {
+    "plan_schema_field_and_domain_hashes": "pass",
+    "production_schema_exact_byte_summary_stream_unit_reason_and_cap_validation": "pass",
+    "aggregate_result_domain_hash_input_metric_review_claim_and_cap_validation": "pass",
+    "committed_report_exact_crosscheck_against_aggregate_result": "pass",
+    "all_private_review_files_match_aggregate_manifest": true,
+    "public_exact_tree_local_ci": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "rust_tests_passed": 1759,
+      "rust_tests_skipped": 0,
+      "locked_python_tests_passed": 258,
+      "locked_python_tests_deselected_external_xsd": 1,
+      "deterministic_fuzz_cases": 43785,
+      "deterministic_fuzz_corpus_files": 199,
+      "earthscope_libmseed_differential_cases": 22,
+      "rustdoc": "pass",
+      "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+      "repository_lints": "pass"
+    },
+    "github_actions": {
+      "run_id": 33399252389,
+      "jobs": 24,
+      "jobs_with_executed_steps": 0,
+      "total_executed_steps": 0,
+      "hosted_code_failure_observed": false
+    },
+    "independent_review": "unobserved",
+    "human_physical_review": "not_performed"
+  },
+  "verdict": {
+    "identity_and_topology": "pass",
+    "typed_units": "pass",
+    "sample_floor": "pass_both_streams",
+    "coefficient_equivalence": "pass_both_streams",
+    "natural_record_comparison": "fail_both_streams_all_six_requirements",
+    "physical_review": "insufficient_evidence_missing_quiet_noisy_class_and_human_review_not_performed",
+    "stage_two_numerical": "fail",
+    "dsp_gate_a": "fail",
+    "scientific_gate_c1": "fail_stage_two_numerical_threshold",
+    "experiment": "complete_fail",
+    "same_lineage_retry_authorized": false,
+    "threshold_revision_after_result_authorized": false,
+    "single_stream_narrowing_authorized": false,
+    "real_data_detector_tuning_authorized": false,
+    "detector_or_picker_selection_authorized": false,
+    "protected_comparison_authorized": false
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "acceleration_velocity_equivalence": false,
+    "cross_unit_amplitude_comparison": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_scientific_boundary": {
+    "same_lineage_retry": "prohibited",
+    "required_action": "public_code_and_project_authored_fixture_audit_of_the_typed_scalar_and_causal_state_contract_before_any_genuinely_new_preregistered_successor",
+    "new_experiment_condition": "specific_value_independent_contract_defect_or_scientifically_justified_independent_reference_strategy_identified_before_private_reaccess",
+    "old_plan_production_result_diagnostic_plot_or_private_outcome_reuse": false
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_or_reconstructive_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_plan_production_result_or_diagnostic_committed": false,
+    "private_plots_committed": false,
+    "aggregate_metrics_and_nonreconstructive_artifact_hashes_only": true,
+    "internal_only": true
+  }
+}

@@ -180,5 +180,14 @@ Current records:
   every fourth-attempt artifact and invocation are nonreusable. Additive binding
   5 has SHA-256
   `ef44d7267b712208a530edc7bf607cf4cc4be112b3075bf9c8ed40e575bf58bf`
-  and requires a wholly new plan and parent after its merge. C1 remains closed;
-  no detector selection, latency, warning, or operational claim exists.
+  and authorized one wholly new plan and parent after its merge. That planner,
+  exporter, and evaluator each completed exactly once with network disabled.
+  Both typed streams cleared the sample floor, selected best lag zero, and
+  passed coefficient tolerance, but both failed all six frozen numerical
+  requirements. EXP-0013 is therefore terminal `complete_fail`; DSP Gate A and
+  C1 fail, physical review remains insufficient, and a human review cannot
+  reverse the sufficient numerical failure. Same-lineage retry, threshold
+  revision, stream narrowing, detector tuning or selection, protected access,
+  latency, warning, and operational claims are prohibited. The canonical
+  outcome is recorded in
+  `../reports/2026-08-31-exp0013-typed-native-passband-evaluation.{md,json}`.
