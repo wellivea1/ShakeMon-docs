@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        820c3b857db166ffb13a079bbcf041dc2272e061
-Public tree:        1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a
+Public main:        6a22d7553cb0f7c69b0fe1055986f0d39a723ea9
+Public tree:        a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; ADR-0077 accepted; composed fixture next
+Current iteration:  Iteration 3; ADR-0077 public fixture complete; registration next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,760 Rust tests
-259 selected locked Python tests; 1 external-XSD test deselected
+281 selected locked Python tests; 1 external-XSD test deselected
 23 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33413176230
+environment execution remain unobserved because GitHub Actions run 33426226401
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -239,12 +239,11 @@ passband, production exporter, or independent evaluator boundaries. Public PR
 #156 adds a 200-sample multi-frame big-endian miniSEED 2 Steim-2 profile; the
 project decoder, locked ObsPy, and official libmseed recover the exact authored
 samples. It also composes the existing dual-unit SciPy fixture through the real
-Python metric boundary. All factorized contracts pass, but no single committed
-fixture yet runs authored miniSEED and StationXML through the Rust production
-artifact into the independent evaluator. The audit therefore does not explain
-or reopen EXP-0013. It proposes a factorized independent-reference strategy for
-a new ADR before any public successor fixture, preregistration, or private
-reaccess. Canonical evidence:
+Python metric boundary. All factorized contracts pass, but the audit did not
+yet include one committed fixture running authored miniSEED and StationXML
+through the Rust production artifact into the independent evaluator. It did
+not explain or reopen EXP-0013; it proposed the factorized independent-
+reference strategy accepted by ADR-0077. Canonical evidence:
 
 ```text
 evidence/reports/2026-08-31-exp0013-public-contract-audit.md
@@ -259,8 +258,23 @@ StationXML, and recomputes typed scalar and causal-filter outputs without using
 production-derived expected values. This does not make the production decoder
 an unchecked oracle: every admitted private profile must have project-authored
 bytes and exact production/libmseed/secondary-decoder qualification, and an
-unknown profile stops before amplitudes. One composed public Rust-artifact to
-Python-evaluator fixture bundle must merge before any successor registration.
+unknown profile stops before amplitudes.
+
+Public PR #157 now completes the required composed fixture on main
+`6a22d7553cb0f7c69b0fe1055986f0d39a723ea9`, tree
+`a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110`. Its deterministic bundle binds
+miniSEED 2 Steim-2 big-endian multi-frame and INT16 big-endian records,
+production-admitted samples/times, exact StationXML, and the actual Rust
+production artifact. Locked ObsPy/SciPy independently reproduce both typed
+streams; identity controls pass, perturbation controls fail, and all mutation
+boundaries fail closed. The fixture manifest SHA-256 is
+`c87d6c54ac24f4e6775005917eafcf7d6f6f65e98022902cfcb56c6257c965c1`.
+This is class-5/6 project-authored evidence only. Canonical evidence:
+
+```text
+evidence/reports/2026-08-31-adr0077-composed-public-fixture.md
+evidence/reports/2026-08-31-adr0077-composed-public-fixture.json
+```
 
 Current scientific capabilities and gaps:
 
@@ -293,7 +307,7 @@ L5. Execute one minimal RT0 raw acquisition shadow only after every gate passes.
 
 The next gate is **L2**. It requires named human assignments that remain absent.
 While those inputs are pending, perform only separately authorized L3 host work
-and continue the public scientific-contract audit; do not add another parser-
+and continue the preregistered scientific lane; do not add another parser-
 review preparation layer.
 
 ### Scientific lane in parallel
@@ -317,9 +331,10 @@ S3. PASS — public-only audit reproduced no value-independent defect; PR #156
      proposes a factorized independent-reference strategy.
 S4a. PASS — ADR-0077 accepts profile-qualified decode plus an independently
       recomputed admitted-sample typed reference.
-S4b. Implement and merge one composed public fixture bundle through the actual
-      Rust production artifact and Python evaluator.
-S4c. Only then preregister a genuinely new C1 successor before private access.
+S4b. PASS — PR #157 composes authored raw/metadata through the actual Rust
+      artifact and independent Python evaluator; all public invariants pass.
+S4c. Preregister a genuinely new C1 successor against the exact merged hashes
+      and nonreuse rules before any private access.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -360,10 +375,10 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is implementing ADR-0077's composed public fixture
-bundle through the actual Rust production artifact and independent Python
-evaluator. Reuse the existing differential, exporter, and locked-reference
-seams; do not create another general DSP framework. Do not open or reuse any
-private EXP-0012 or EXP-0013 artifact or outcome, and do not access new private
-values before the fixture, genuinely new preregistration, and exact additive
-binding are all merged.
+unblocked bounded action is preregistering one genuinely new C1 successor
+against public main `6a22d7553cb0f7c69b0fe1055986f0d39a723ea9`, tree
+`a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110`, the exact fixture manifest and
+profiles, and ADR-0077's admitted-sample reference identity. Do not open or
+reuse any private EXP-0012 or EXP-0013 artifact or outcome, and do not access
+new private values before the registration and exact additive execution
+binding are both merged.

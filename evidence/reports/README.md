@@ -958,4 +958,15 @@ Current RT0 format and control-artifact evidence:
   and StationXML through the Rust production artifact into the independent
   evaluator. EXP-0013 and DSP Gate A/C1 remain failed; a new ADR must accept a
   factorized independent-reference strategy before a public fixture bundle,
-  genuinely new preregistration, or any private reaccess.
+  genuinely new preregistration, or any private reaccess; and
+- [`2026-08-31-adr0077-composed-public-fixture.md`](2026-08-31-adr0077-composed-public-fixture.md)
+  and its [machine report](2026-08-31-adr0077-composed-public-fixture.json),
+  the class-5/6 project-authored composition evidence required by ADR-0077.
+  Public PR #157 runs authored miniSEED and StationXML through the existing
+  typed Rust planner/exporter, binds exact admitted integer samples and times,
+  and requires locked ObsPy/SciPy to independently parse metadata and recompute
+  both typed scalar/filter streams. Both identity controls pass, registered
+  perturbations fail, 30 focused tests cover cross-boundary mutations, and the
+  complete local gate passes. DSP Gate A/C1 and terminal EXP-0013 remain
+  unchanged; the next action is a genuinely new preregistration before any
+  private successor access.
