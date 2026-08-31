@@ -1,0 +1,311 @@
+{
+  "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory-registration/1",
+  "experiment_id": "EXP-0015",
+  "date_registered": "2026-08-31",
+  "status": "registered_after_ADR_0078_and_terminal_EXP_0014_before_public_implementation_or_private_reaccess",
+  "gate": {
+    "gate_id": "C1_profile_discovery_prerequisite",
+    "class": "E",
+    "component_boundary": "strict_miniSEED_header_profile_inventory",
+    "evidence_class_if_executed": 4,
+    "registration_is_a_gate_result": false,
+    "inventory_can_pass_DSP_Gate_A_or_C1": false
+  },
+  "durable_decision": {
+    "id": "ADR-0078",
+    "path": "decisions/0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md",
+    "sha256": "6a53de7a514f8871023c462fd8f9ae59ac15eda0a43114f600dd68d4dbd4c678",
+    "bytes": 13541,
+    "selected_option": "preregister_one_bounded_header_only_profile_census"
+  },
+  "predecessor": {
+    "experiment_id": "EXP-0014",
+    "disposition": "terminal_complete_insufficient_evidence",
+    "report_path": "evidence/reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.json",
+    "report_sha256": "db478c91480c9117e9f6119c6455016b0a5ea6a599c146dec42d3d0eff419e57",
+    "report_bytes": 6801,
+    "profile_preflight_sha256": "2d551e838823d2c38ffc0914653b0410b2a9f549f2f8b70d01fdd7fd5001b006",
+    "records_inspected": 197683,
+    "qualified_records": 0,
+    "failure_reason": "unqualified_profile_fields",
+    "same_lineage_retry_authorized": false,
+    "profile_addition_substitution_or_relaxation_in_EXP_0014_authorized": false,
+    "private_preflight_artifact_is_an_EXP_0015_input": false,
+    "amplitude_bearing_predecessor_artifact_or_outcome_reuse_authorized": false
+  },
+  "purpose": {
+    "identity": "observed-miniseed-header-profile-inventory/1",
+    "question": "which_exact_normalized_miniSEED_header_profiles_occur_across_every_record_in_the_unchanged_two_stream_five_interval_development_scope",
+    "allowed_result_use": "select_only_the_exact_header_profiles_that_require_project_authored_public_decoder_qualification_before_a_future_distinct_C1_registration",
+    "natural_waveform_or_DSP_question": false,
+    "amplitude_or_detector_selection": false,
+    "future_C1_profile_acceptance_by_inventory_alone": false
+  },
+  "immutable_scope": {
+    "configuration": {
+      "path": "evidence/experiments/EXP-0008-early-epoch-event-rich-gate-a-run-configuration.json",
+      "schema_version": "eew.gate-a-event-rich-run-configuration/1",
+      "sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+      "bytes": 11776
+    },
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_bytes": 99644,
+    "receipt_binding_sha256": "d69b3125b1edba179777bd8965f7b999922aff57024bf696fcc53390d6e03125",
+    "receipt_registered_objects": 33,
+    "receipt_registered_object_bytes": 325935849,
+    "selected_waveform_objects": 10,
+    "expected_selected_record_count": 197683,
+    "streams": [
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "instrument_role": "strong_motion_vertical",
+        "registered_unit": "M/S**2",
+        "selected_waveform_objects": 5,
+        "expected_record_count": 65787
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "instrument_role": "broadband_vertical",
+        "registered_unit": "M/S",
+        "selected_waveform_objects": 5,
+        "expected_record_count": 131896
+      }
+    ],
+    "intervals": [
+      "2017_010_0000_0015",
+      "2017_011_0000_0015",
+      "2017_041_1005_1020",
+      "2017_046_0610_0625",
+      "2017_073_0501_0516"
+    ],
+    "all_streams_intervals_and_records_required": true,
+    "new_listing_download_substitution_expansion_or_narrowing": false,
+    "protected_holdout": false,
+    "development_evidence_already_influenced_by_prior_work": true
+  },
+  "allowed_private_reads": {
+    "acquisition_receipt_identity_and_object_table": true,
+    "ten_exact_selected_waveform_object_bytes": "framing_content_hash_and_strict_header_inspection_only",
+    "complete_record_raw_sha256": true,
+    "record_source_time_rate_count_encoding_framing_blockette_flag_and_quality_headers": true,
+    "sample_payload_bytes_may_be_read_for_complete_record_hash": true,
+    "sample_payload_words_interpreted_as_amplitudes": false,
+    "sample_decoder_invocations": 0,
+    "StationXML_reads": 0,
+    "catalog_reads": 0
+  },
+  "forbidden_inputs": [
+    "any_EXP_0012_EXP_0013_or_EXP_0014_private_plan",
+    "any_EXP_0012_EXP_0013_or_EXP_0014_production_artifact",
+    "any_EXP_0012_EXP_0013_or_EXP_0014_result_diagnostic_plot_or_review_aid",
+    "the_private_EXP_0014_profile_preflight_artifact",
+    "any_predecessor_amplitude_residual_metric_or_outcome",
+    "private_StationXML_or_catalog_payload",
+    "new_or_substituted_provider_object",
+    "protected_holdout_data"
+  ],
+  "public_implementation_prerequisite": {
+    "repository": "wellivea1/seismic-code",
+    "baseline_main_commit": "97b09c30ebde972d751a861bbfdafd6f0d7f48f2",
+    "baseline_tree": "05182d8b14560d2e006f8b397512bf972b950727",
+    "existing_inspection_identity": "eew-ingest/strict-miniseed-profile-inspection/1",
+    "existing_parser_identity": "miniseed-rs/0.2.1+eew-preflight/1",
+    "existing_inspector_source_path": "crates/eew-ingest/src/mseed.rs",
+    "existing_inspector_source_sha256": "87d20e390f502405e7168ec8f7eabb087bbca195197e64821008aa6744be1816",
+    "existing_inspector_source_bytes": 70477,
+    "implementation_must_merge_before_private_access": true,
+    "complete_local_cargo_xtask_ci_required": true,
+    "separate_exact_internal_execution_binding_required": true,
+    "provider_or_private_bytes_in_tests": false,
+    "production_runtime_format_change": false
+  },
+  "schema_and_command_to_implement": {
+    "output_schema": "eew.exp0015-observed-miniseed-header-profile-inventory/1",
+    "inventory_identity": "eew-core/exp0015-observed-miniseed-header-profile-inventory/1",
+    "subcommand": "event-rich-exp0015-observed-miniseed-header-profile-inventory",
+    "output_environment": "EEW_GATE_A_EXP0015_PROFILE_INVENTORY_PATH",
+    "arguments": [
+      "private_object_root",
+      "private_acquisition_receipt",
+      "run_configuration_json",
+      "run_configuration_sha256",
+      "exp0015_registration_sha256"
+    ],
+    "legacy_EXP_0008_through_EXP_0014_readers_and_terminal_evidence_preserved": true,
+    "EXP_0014_artifact_accepted_as_EXP_0015_input": false
+  },
+  "record_walk_contract": {
+    "walk_every_record_in_every_selected_waveform_object": true,
+    "declared_record_length_reader": "eew_ingest_declared_record_length",
+    "strict_header_inspector": "eew_ingest_inspect_miniseed_profile",
+    "sample_decode_forbidden": true,
+    "malformed_truncated_ambiguous_resource_exceeding_or_trailing_record": "typed_complete_insufficient_evidence_result_never_skip_or_partial_success",
+    "expected_record_count_exact": 197683,
+    "record_omission_duplication_or_reassignment": "invalid_complete_inventory",
+    "transport_record_order": "configuration_station_order_then_interval_order_then_FDSN_then_archive_record_ordinal"
+  },
+  "normalized_profile_signature": {
+    "signature_id": "sha256_of_domain_eew_exp0015_normalized_header_profile_v1_NUL_plus_canonical_JSON",
+    "fields": [
+      "miniSEED_version",
+      "data_quality_indicator",
+      "encoding_name_and_code",
+      "byte_order",
+      "record_length_bytes",
+      "fixed_header_bytes",
+      "data_offset_bytes",
+      "first_blockette_offset_bytes",
+      "blockette_count_and_ordered_types",
+      "sample_rate_factor_and_multiplier",
+      "wire_and_effective_sample_rate",
+      "time_correction_units_100_microseconds",
+      "applied_time_correction_nanos",
+      "blockette_1000_word_order_record_length_exponent_and_reserved",
+      "blockette_1001_presence_reserved_and_microsecond_correction",
+      "activity_io_clock_data_quality_and_v3_flags",
+      "publication_version_and_extra_header_presence"
+    ],
+    "record_identity_or_time_excluded_from_signature": true,
+    "sample_amplitude_or_payload_word_excluded_from_signature": true,
+    "profile_signatures_sorted_by_signature_id": true,
+    "maximum_distinct_signatures": 4096
+  },
+  "required_aggregate_output": {
+    "top_level_fields": [
+      "schema_version",
+      "inventory_identity",
+      "inspection_identity",
+      "parser_identity",
+      "evidence_class",
+      "experiment_id",
+      "exp0015_registration_sha256",
+      "configuration_sha256",
+      "receipt_sha256",
+      "scope",
+      "profile_signatures",
+      "object_summaries",
+      "object_summaries_sha256",
+      "record_rows_sha256",
+      "records_inspected",
+      "records_assigned_exactly_once",
+      "retained_failures",
+      "unretained_failure_count",
+      "verdict",
+      "claim_limits",
+      "deterministic_summary_sha256"
+    ],
+    "per_signature_fields": [
+      "signature_id",
+      "normalized_header_fields",
+      "record_count",
+      "counts_by_stream_and_interval",
+      "sample_count_minimum_maximum_and_histogram",
+      "timing_quality_presence_minimum_maximum_and_histogram",
+      "frame_count_presence_minimum_maximum_and_histogram",
+      "microsecond_correction_bounded_frequency_table",
+      "raw_flag_frequency_tables"
+    ],
+    "record_row_hash_fields": [
+      "station_id",
+      "interval_id",
+      "FDSN",
+      "object_content_sha256",
+      "archive_record_ordinal",
+      "record_offset_bytes",
+      "record_sha256",
+      "signature_id",
+      "record_length_bytes",
+      "sample_count",
+      "start_time_unix_nanos",
+      "expected_next_sample_time_unix_nanos"
+    ],
+    "record_rows_emitted": false,
+    "raw_record_bytes_emitted": false,
+    "sample_values_emitted": false,
+    "private_paths_emitted": false,
+    "maximum_retained_failures": 16,
+    "all_other_failures_counted_and_hashed": true
+  },
+  "determinism_and_mutation_gate": {
+    "project_authored_multi_profile_fixture_required": true,
+    "repeat_generation_byte_identical": true,
+    "equivalent_object_and_station_input_order_canonicalized": true,
+    "record_omission_duplication_reordering_and_signature_reassignment_fail_closed": true,
+    "header_field_flag_rate_timing_blockette_encoding_and_framing_mutations_fail_or_change_exact_signature": true,
+    "sample_payload_mutation_without_header_change_may_change_only_record_and_row_hashes": true,
+    "sample_decoder_spy_count_exact": 0,
+    "StationXML_and_catalog_open_spy_count_exact": 0,
+    "output_clobber_and_partial_output_refused": true,
+    "resource_and_signature_caps_tested": true,
+    "legacy_readers_regressed": true
+  },
+  "resource_and_execution_boundary": {
+    "hardware_profile": "local_Windows_CPU",
+    "network_access_during_execution": false,
+    "maximum_output_bytes": 16777216,
+    "maximum_distinct_signatures": 4096,
+    "maximum_retained_failures": 16,
+    "private_output_outside_every_git_worktree": true,
+    "fresh_verified_empty_no_clobber_parent_required": true,
+    "atomic_output": true,
+    "partial_output_inspection": false,
+    "inventory_invocations_per_bound_attempt": 1,
+    "sample_decoder_invocations": 0,
+    "StationXML_reads": 0,
+    "catalog_reads": 0,
+    "provider_payload_or_reconstructive_derivative_in_git": false,
+    "captured_or_modeled_latency_evidence": false
+  },
+  "verdict_rules": {
+    "pass": "all_197683_records_in_all_ten_objects_are_strictly_inspected_assigned_exactly_once_to_complete_normalized_signatures_and_the_atomic_inventory_is_within_every_cap",
+    "insufficient_evidence": "any_selected_record_is_malformed_truncated_ambiguous_uninspectable_or_resource_exceeding_or_the_complete_signature_inventory_exceeds_a_registered_cap",
+    "invalid_engineering_attempt": "public_contract_hash_schema_order_no_decode_no_clobber_or_atomicity_failure",
+    "profile_inventory_pass_is_DSP_Gate_A_or_C1_pass": false,
+    "profile_inventory_pass_qualifies_any_profile": false,
+    "one_stream_day_or_profile_subset_pass": false
+  },
+  "protected_private_access_sequence": [
+    "merge_this_registration_before_EXP_0015_public_implementation_or_any_further_private_path_header_hash_StationXML_or_payload_access",
+    "implement_only_the_distinct_bounded_header_inventory_schema_command_fixture_mutations_and_legacy_regressions",
+    "pass_and_merge_the_complete_public_local_gate_on_one_exact_commit_and_tree",
+    "merge_one_separate_additive_internal_execution_binding_with_exact_registration_ADR_predecessor_report_public_tree_source_locks_command_caps_and_invocation_limit",
+    "create_one_wholly_new_verified_empty_no_clobber_parent_outside_every_git_worktree",
+    "with_network_disabled_invoke_the_bound_inventory_exactly_once_over_the_unchanged_receipt_and_all_ten_selected_waveform_objects",
+    "inspect_only_the_complete_atomic_inventory_after_command_return_and_retain_every_signature_count_failure_cap_and_zero_decode_claim",
+    "merge_the_inventory_report_before_using_its_signatures_for_project_authored_public_fixtures",
+    "perform_no_further_private_access_until_all_required_profiles_have_public_project_libmseed_and_locked_ObsPy_qualification_and_a_new_C1_registration_and_binding_merge"
+  ],
+  "continue_and_kill_rules": {
+    "continue_only_for": "specific_pre_result_implementation_serialization_or_orchestration_defect_without_changing_scope_fields_caps_invocation_count_result_use_or_claims",
+    "public_code_change_requires_new_merge_and_additive_binding": true,
+    "fresh_parent_required_after_invalid_attempt": true,
+    "kill_on": [
+      "sample_decoder_invocation_or_payload_word_amplitude_interpretation",
+      "StationXML_or_catalog_access",
+      "stream_day_object_or_record_exclusion_or_narrowing",
+      "new_listing_download_substitution_or_corpus_expansion",
+      "predecessor_private_artifact_or_amplitude_outcome_open_copy_or_reuse",
+      "profile_merge_based_on_convenience_or_future_scientific_outcome",
+      "record_omission_duplication_silent_failure_or_partial_success",
+      "unbounded_signature_or_output_growth",
+      "partial_output_overwrite_or_inspection",
+      "private_payload_path_record_hash_or_reconstructive_derivative_in_Git",
+      "detector_threshold_filter_metric_unit_latency_warning_or_operational_relabeling"
+    ]
+  },
+  "claim_limits": {
+    "registration_is_profile_evidence": false,
+    "inventory_is_raw_decoder_conformance": false,
+    "inventory_is_universal_miniSEED_correctness": false,
+    "inventory_is_private_record_physical_truth": false,
+    "inventory_is_natural_waveform_suitability": false,
+    "inventory_is_DSP_equivalence_or_Gate_A": false,
+    "inventory_is_C1": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  }
+}

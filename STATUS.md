@@ -389,8 +389,10 @@ S4e1. PASS — exact additive execution binding freezes final public main, all
        inputs, commands, caps, invocation counts, and nonreuse boundaries.
 S4e2. INSUFFICIENT — the sole bound preflight inspected 197,683 headers and
        admitted zero exact profiles; every amplitude-bearing stage remained off.
-S4f. Accept EXP-0014 as terminal. Record an ADR and distinct preregistered
-      header-only observed-profile inventory before any further private access.
+S4f1. PASS — ADR-0078 accepts a separate value-free profile-discovery boundary;
+       EXP-0015 preregisters the exact all-record header-only inventory.
+S4f2. Implement, gate, and merge the distinct EXP-0015 inventory command, then
+       merge one exact binding before its sole private invocation.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -431,11 +433,14 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. EXP-0014
-is terminal and cannot add, substitute, or relax a profile. The next unblocked
-bounded action is accepting an ADR for a distinct preregistered header-only
-observed-profile inventory over the unchanged receipt. It may record exact
-header predicates but no amplitudes. Only profiles subsequently reproduced by
-project-authored bytes and qualified against the project decoder, official
-libmseed, and locked ObsPy may enter a new C1 registration. Do not open or reuse
-any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact or
-outcome.
+is terminal and cannot add, substitute, or relax a profile. ADR-0078 and
+EXP-0015 registration SHA-256
+`252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`
+freeze a distinct all-record header-only inventory over the unchanged receipt.
+The next unblocked bounded action is implementing its atomic, no-sample-decode,
+zero-StationXML/catalog command and public mutation gate against current public
+main. Merge the implementation and a separate exact binding before any further
+private access. Only profiles later reproduced by project-authored bytes and
+qualified against the project decoder, official libmseed, and locked ObsPy may
+enter a new C1 registration. Do not open or reuse any private EXP-0012,
+EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
