@@ -924,4 +924,15 @@ Current RT0 format and control-artifact evidence:
   existing exact continuity and interval boundaries and passes the complete
   local gate. Every prior plan and parent is nonreusable. DSP Gate A/C1 remain
   closed pending the fourth additive binding, an entirely fresh attempt, and
+  required human review; and
+- [`2026-08-31-exp0013-invalid-evaluator-quality-reason-schema-attempt.md`](2026-08-31-exp0013-invalid-evaluator-quality-reason-schema-attempt.md)
+  and its [machine report](2026-08-31-exp0013-invalid-evaluator-quality-reason-schema-attempt.json),
+  the fourth registered EXP-0013 pre-metric failure. Its wholly new plan and
+  sole exporter completed, producing one sealed atomic production artifact.
+  The sole evaluator then stopped before aggregate metrics or diagnostics
+  because its public reader required a bare string where the frozen Rust schema
+  emits a tagged component-quality-reason object. Public PR #155 repairs only
+  that strict reader and passes the complete local gate. The plan, production,
+  parent, and all three invocation counts are nonreusable. DSP Gate A/C1 remain
+  closed pending the fifth additive binding, a wholly fresh attempt, and
   required human review.
