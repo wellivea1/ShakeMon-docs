@@ -2952,3 +2952,37 @@ verdicts are not claimed. Human triage/reviewer roles are unassigned and
 independent review is `not_run`. SC-RS-10 remains `partial`, G04/aggregate
 activation remain `no_go`, SEC-001 remains open, and completion counts remain
 21/25/50.
+
+### Current-lineage supplement — EXP-0014 exact-profile preflight
+
+Public PRs #159–#161 implement and locally gate the registered header-only
+profile preflight, value-free planner, one-decode admitted-integer production
+directory, independent exact-StationXML/SciPy evaluator, diagnostics, and
+review-aid identities. Final public main is
+`97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
+`05182d8b14560d2e006f8b397512bf972b950727`; one exact-tree `cargo xtask ci`
+passes 1,761 Rust tests, 288 selected Python tests, 23 official-libmseed cases,
+43,785 deterministic fuzz cases, and every configured quality gate. The two
+hosted 24-job runs executed zero steps and provide no hosted code evidence.
+
+The exact additive execution binding, SHA-256
+`c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c`,
+merged before private access. One fresh offline preflight then reverified the
+unchanged receipt and ten selected waveform objects and inspected 197,683
+record headers. Zero records matched either exact preregistered 512-byte
+profile; every record reported `unqualified_profile_fields`. The registered
+stop rule closes EXP-0014, DSP Gate A, and C1 at `insufficient_evidence` before
+planner, sample decode, StationXML parse, production, evaluator, natural metric,
+plot, or human review. The complete private artifact is 15,727 bytes and no
+private payload, path, record hash, or reconstructive derivative enters Git.
+Canonical evidence is
+`evidence/reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.{md,json}`.
+
+This changes no completion-row state. SC-WN-01, SC-WN-02, and SC-RS-01 remain
+`partial`; SC-RS-09 remains `implemented`; C1 remains unsatisfied. EXP-0014 is
+terminal and may not add, substitute, or relax a profile. A new ADR and
+distinct preregistered header-only observed-profile inventory must precede any
+further private access, followed by public authored-byte/project/libmseed/
+locked-ObsPy qualification before a new C1 registration. Completion counts
+remain 21 implemented, 25 partial, and 50 not implemented. No detector,
+latency, warning, public-candidate, or operational claim follows.

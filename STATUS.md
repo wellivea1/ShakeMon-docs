@@ -322,9 +322,21 @@ SHA-256 `c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c`,
 two profiles, immutable corpus/review inputs, fresh-parent progression, caps,
 nonreuse rules, and one invocation each for preflight, planner, exporter, and
 evaluator. No private path, header, hash, StationXML, amplitude, prior artifact,
-or outcome was opened while the implementation or binding was prepared. This
-remains implementation and class-5/6 public-fixture evidence, not private or
-natural-waveform evidence.
+or outcome was opened while the implementation or binding was prepared.
+
+After the binding merged, one fresh outside-Git attempt ran the exact header-
+only preflight once with network disabled. It reverified the immutable receipt
+and ten selected waveform objects, inspected 197,683 record headers, and
+matched zero records to either preregistered profile. Every record reported
+`unqualified_profile_fields`. The registered stop rule therefore closes
+EXP-0014, DSP Gate A, and C1 at `insufficient_evidence` before planner,
+production exporter, sample decode, StationXML parse, evaluator, metric, plot,
+or human review. The sole complete private artifact is 15,727 bytes; no private
+path, payload, record hash, or reconstructive derivative enters Git. Canonical
+evidence is
+`evidence/reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.{md,json}`;
+the JSON report SHA-256 is
+`db478c91480c9117e9f6119c6455016b0a5ea6a599c146dec42d3d0eff419e57`.
 
 ## 5. Immediate execution order
 
@@ -375,8 +387,10 @@ S4d2. PASS — PRs #160/#161 implement, gate, and merge distinct production,
        evaluation, diagnostic, and review identities over admitted integers.
 S4e1. PASS — exact additive execution binding freezes final public main, all
        inputs, commands, caps, invocation counts, and nonreuse boundaries.
-S4e2. Run one bounded offline attempt without opening or reusing predecessor
-       private artifacts; retain its honest Gate-A/C1 result.
+S4e2. INSUFFICIENT — the sole bound preflight inspected 197,683 headers and
+       admitted zero exact profiles; every amplitude-bearing stage remained off.
+S4f. Accept EXP-0014 as terminal. Record an ADR and distinct preregistered
+      header-only observed-profile inventory before any further private access.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -416,12 +430,12 @@ applicable hard gate pass. An RT0 result would establish raw acquisition only,
 not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
-record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is executing the single bound EXP-0014 attempt against
-public main `97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
-`05182d8b14560d2e006f8b397512bf972b950727`. Use one wholly new outside-Git
-parent, run preflight, planner, exporter, and evaluator once each in the frozen
-order with network disabled, and inspect only complete outputs at each allowed
-boundary. Do not open or reuse any private EXP-0012 or EXP-0013 artifact or
-outcome. Private access is authorized only after this binding is present on
-internal main.
+record the precise input once, and leave a clean resumable checkpoint. EXP-0014
+is terminal and cannot add, substitute, or relax a profile. The next unblocked
+bounded action is accepting an ADR for a distinct preregistered header-only
+observed-profile inventory over the unchanged receipt. It may record exact
+header predicates but no amplitudes. Only profiles subsequently reproduced by
+project-authored bytes and qualified against the project decoder, official
+libmseed, and locked ObsPy may enter a new C1 registration. Do not open or reuse
+any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact or
+outcome.

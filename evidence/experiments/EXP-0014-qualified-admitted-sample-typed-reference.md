@@ -1,19 +1,26 @@
 # EXP-0014 — Qualified admitted-sample typed-reference Gate A
 
-- Status: registered after ADR-0077's composed public fixture and before any
-  EXP-0014 implementation or private access
+- Status: terminal `complete_insufficient_evidence`; the single bound
+  profile preflight admitted zero records and stopped before amplitude access
 - Owner: project maintainer
 - Date registered: 2026-08-31
 - Related iteration/gates/risks: Iteration 3, scientific lane S4c, DSP Gate A,
   C1, ADR-0038, ADR-0075, ADR-0076, ADR-0077, EXP-0013, R3, R15, R19,
   SC-WN-01, SC-WN-02, SC-RS-01, SC-RS-09
-- Evidence class: future historical scientific replay without a latency claim;
-  the prerequisite public profile/composition bundle is class-5/6 evidence
+- Evidence class: registered historical-corpus identity and header-profile
+  preflight without amplitude decode or latency claim; the prerequisite public
+  profile/composition bundle remains class-5/6 evidence
 - Frozen machine registration:
   `EXP-0014-qualified-admitted-sample-typed-reference-registration.json`,
   SHA-256
   `13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`,
   27,521 bytes
+- Exact execution binding:
+  `EXP-0014-qualified-admitted-sample-typed-reference-execution-binding.json`,
+  SHA-256
+  `c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c`
+- Canonical terminal report:
+  `../reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.md`
 
 ## Hypothesis
 
@@ -372,6 +379,27 @@ reuse, production-value seeding, future sample, hidden transform/delay,
 provider-object change, protected access, private derivative in Git, partial
 overwrite, or cap violation kills the attempt. A public code change requires a
 new merge and additive binding; any invalid attempt requires a fresh parent.
+
+## Terminal result
+
+The exact public implementation and separate execution binding merged before
+private access. One fresh outside-Git parent was verified empty, and the frozen
+header-only preflight ran exactly once offline. It reverified the immutable
+receipt and ten selected waveform objects, inspected 197,683 record headers,
+and matched zero records to either exact preregistered profile. Every record
+reported `unqualified_profile_fields`.
+
+The registered stop rule therefore closes EXP-0014, DSP Gate A, and C1 at
+`insufficient_evidence`. The planner, production exporter, evaluator, full
+sample decoder, StationXML parser, natural metrics, diagnostics, plots, and
+human review did not run. The complete private artifact is 15,727 bytes and no
+private payload, path, record hash, plot, or reconstructive derivative enters
+Git. There is no same-lineage retry or post-access profile expansion.
+
+The next scientific action requires a new ADR and a distinct preregistered
+header-only observed-profile inventory. Any observed profile must then receive
+project-authored bytes plus exact project/libmseed/locked-ObsPy qualification
+before a new C1 experiment may be registered.
 
 ## Claim limits
 
