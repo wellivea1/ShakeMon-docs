@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        820c3b857db166ffb13a079bbcf041dc2272e061
 Public tree:        1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 audit closed; successor ADR next
+Current iteration:  Iteration 3; ADR-0077 accepted; composed fixture next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -251,6 +251,17 @@ evidence/reports/2026-08-31-exp0013-public-contract-audit.md
 evidence/reports/2026-08-31-exp0013-public-contract-audit.json
 ```
 
+ADR-0077 accepts the proposed composition for a genuinely new future
+successor. Raw miniSEED decode remains an independently challenged, exact-
+profile engineering invariant. The downstream natural comparison begins at
+production-admitted integer samples and times, independently parses exact
+StationXML, and recomputes typed scalar and causal-filter outputs without using
+production-derived expected values. This does not make the production decoder
+an unchecked oracle: every admitted private profile must have project-authored
+bytes and exact production/libmseed/secondary-decoder qualification, and an
+unknown profile stops before amplitudes. One composed public Rust-artifact to
+Python-evaluator fixture bundle must merge before any successor registration.
+
 Current scientific capabilities and gaps:
 
 ```text
@@ -304,9 +315,11 @@ S2f. FAIL — the fifth-bound attempt completed, but both streams failed all six
 S3. PASS — public-only audit reproduced no value-independent defect; PR #156
      strengthens decode and evaluator composition contracts and the report
      proposes a factorized independent-reference strategy.
-S4. Decide that durable strategy in a new ADR, then implement one composed
-     public fixture bundle and preregister a genuinely new C1 successor before
-     any private access.
+S4a. PASS — ADR-0077 accepts profile-qualified decode plus an independently
+      recomputed admitted-sample typed reference.
+S4b. Implement and merge one composed public fixture bundle through the actual
+      Rust production artifact and Python evaluator.
+S4c. Only then preregister a genuinely new C1 successor before private access.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -347,10 +360,10 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is a durable ADR deciding the factorized
-independent-reference strategy in the public contract-audit report. Read the
-Iteration 3 detector/scientific planning set before deciding it. If accepted,
-implement and merge the composed public fixture bundle before preregistering a
-genuinely new successor. Do not open or reuse any private EXP-0012 or EXP-0013
-artifact or outcome, and do not access new private values before the ADR,
-fixture, preregistration, and exact additive binding are all complete.
+unblocked bounded action is implementing ADR-0077's composed public fixture
+bundle through the actual Rust production artifact and independent Python
+evaluator. Reuse the existing differential, exporter, and locked-reference
+seams; do not create another general DSP framework. Do not open or reuse any
+private EXP-0012 or EXP-0013 artifact or outcome, and do not access new private
+values before the fixture, genuinely new preregistration, and exact additive
+binding are all merged.
