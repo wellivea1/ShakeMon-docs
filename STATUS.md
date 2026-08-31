@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        dbfba1c0b32ec2ba2e6a8161f5aae5378b2a0ec6
-Public tree:        d64ab9ef48fc16d9f77065313fd3c6406a1f29ff
+Public main:        378cc1fd8618babf4eb9db01afde96188a397979
+Public tree:        15a4b3457069592a7dedb33c975683cb7f30399d
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; S1 successor registered, S2 unexecuted
+Current iteration:  Iteration 3; S2 public harness merged and execution bound
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,757 Rust tests
-251 selected locked Python tests
+256 selected locked Python tests; 1 external-XSD test deselected
 22 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -130,9 +130,13 @@ ADR-0075 and EXP-0012 register a materially different successor for the first
 transparent detector: exact GSC HNZ and PASC HHZ native-100 Hz vertical data,
 StationXML scalar-sensitivity normalization, and causal 0.5–20 Hz passband,
 with response removal, resampling, and orientation explicitly absent. Public
-PR #147 supplies the merged end-to-end NumPy/SciPy contract and passes the full
-local gate. No natural harness, private access, C1 result, or detector selection
-exists yet.
+PRs #147–#150 supply the merged cross-language contract, compact production
+exporter, value-free planner, independent evaluator, mutation/failure tests,
+and bounded blinded review aids. The exact public tree passes the full local
+gate. The additive EXP-0012 execution binding fixes every source, lock, schema,
+command, hash, invocation limit, fresh-parent rule, and the 128 MiB combined
+cap before reaccess. No natural execution, private reaccess, C1 result, or
+detector selection exists yet.
 
 Current scientific capabilities and gaps:
 
@@ -171,8 +175,8 @@ new-C1 work; do not add another parser-review preparation layer.
 
 ```text
 S1. PASS — ADR-0075/EXP-0012 and the merged public end-to-end contract.
-S2. Implement and merge the frozen public-only EXP-0012 natural harness, bind
-    it internally, then execute the one authorized fresh offline comparison.
+S2. Public harness and exact execution binding complete; execute the one bound
+    fresh offline comparison, retain every result, then complete human review.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
 S5. Add ground motion, intensity, impact, and decision products.
@@ -213,6 +217,7 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is the public-only EXP-0012 natural exporter/evaluator
-and mutation harness. Do not access the private corpus before the exact public
-merge and additive internal execution binding.
+unblocked bounded action is the exact-bound EXP-0012 sequence: reverify the
+existing immutable receipt without expansion, create the value-free plan,
+reserve one fresh parent, and invoke the exporter and evaluator once each with
+network disabled. Do not begin until the additive binding is on internal main.

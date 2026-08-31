@@ -1,7 +1,7 @@
 # EXP-0012 — Native sensitivity-passband Gate-A reference
 
-- Status: registered after the public contract and before natural-harness
-  implementation or new private access
+- Status: public harness merged and exact execution binding added before new
+  private access; natural execution and human review not run
 - Owner: project maintainer
 - Date registered: 2026-08-31
 - Related iteration/gates/risks: Iteration 3, Lane S1/S2, DSP Gate A, C1,
@@ -396,6 +396,15 @@ C1 and detector tuning closed.
   `c5e8e12d471db11502c5e8c480abab2d3c63a1be`, merged main
   `dbfba1c0b32ec2ba2e6a8161f5aae5378b2a0ec6`, tree
   `d64ab9ef48fc16d9f77065313fd3c6406a1f29ff`.
+- Natural harness: public PRs #148–#150, culminating in merged main
+  `378cc1fd8618babf4eb9db01afde96188a397979`, tree
+  `15a4b3457069592a7dedb33c975683cb7f30399d`.
+- Exact pre-access binding:
+  `EXP-0012-native-sensitivity-passband-execution-binding.json`, SHA-256
+  `4c933cd97b8e3e27c88456d4176ba8171cc64e294b5534ea69a6613c9c87e0c5`,
+  17,815 bytes; it fixes the merged source and locks, schemas, commands,
+  hashes, one-invocation limits, fresh-parent rules, no-network execution, and
+  the 128 MiB combined cap.
 - Fixture/generator SHA-256 values:
   `81fa86db65c7681192ccd8b1ea5e06a322e46ed58e43bb0e6f2af940cadd2927`
   and
@@ -414,22 +423,25 @@ C1 and detector tuning closed.
 
 ## Results
 
-The public entry contract is complete without private access. Its generator is
-byte-identical under `--check`; the actual Rust path matches exact scalar values,
-SciPy coefficients, streamed outputs, final state, warmup validity, and gap
-reset under the frozen public tolerances. The exact source tree passes 1,757
-Rust tests, 251 locked Python tests, 22 libmseed cases, 43,785 deterministic
-fuzz-smoke cases over 199 corpus files, and every configured local aggregate
-gate. Hosted CI executed no repository steps and supplies no evidence.
+The public entry contract and natural harness are complete without private
+access. The actual Rust path matches exact scalar values, SciPy coefficients,
+streamed outputs, final state, warmup validity, and gap reset under the frozen
+public tolerances. The value-free planner, compact production export,
+independent evaluator, review-aid selection, no-clobber behavior, artifact cap,
+and mutation/failure controls are covered by project-authored fixtures. The
+exact source tree passes 1,757 Rust tests, 256 locked Python tests with one
+external-XSD test deselected, 22 libmseed cases, 43,785 deterministic fuzz-smoke
+cases over 199 corpus files, and every configured local aggregate gate. Hosted
+CI executed no repository steps and supplies no evidence.
 
-No natural exporter/evaluator implementation, exact execution binding, receipt
-reverification, private path access, waveform decode, natural metric, review
-aid, or C1 result exists yet.
+The exact execution binding is present. No receipt reverification, private path
+access, waveform decode, natural metric, completed review aid, human review, or
+C1 result exists yet.
 
 ## Decision
 
-S1 registration is complete when this record merges. DSP Gate A and C1 remain
-failed from the terminal predecessor lineages, and S2 remains unexecuted.
-Proceed only to the public-only EXP-0012 natural harness and fault tests, then
-the separately merged exact binding and one fresh private attempt in the frozen
-order. Do not tune or select a detector before an honest EXP-0012 pass.
+S1 registration and the public S2 engineering prerequisites are complete. DSP
+Gate A and C1 remain closed from the terminal predecessor lineages pending the
+new EXP-0012 result. After this exact binding is merged, proceed only through
+its one fresh private attempt in the frozen order and retain the human review
+requirement. Do not tune or select a detector before an honest EXP-0012 pass.
