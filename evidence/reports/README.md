@@ -912,4 +912,16 @@ Current RT0 format and control-artifact evidence:
   historical exporter to coverage-watermark release plus final flush and passes
   the complete local gate. Every prior plan and parent is nonreusable. DSP Gate
   A/C1 remain closed pending the third additive binding, an entirely fresh
-  attempt, and required human review.
+  attempt, and required human review; and
+- [`2026-08-31-exp0013-invalid-segment-gap-attempt.md`](2026-08-31-exp0013-invalid-segment-gap-attempt.md)
+  and its [machine report](2026-08-31-exp0013-invalid-segment-gap-attempt.json),
+  the third registered EXP-0013 pre-metric failure. Its wholly new value-free
+  plan completed, but the sole exporter stopped before serialization because
+  four true registered segment gaps fall inside one-second component windows;
+  coverage-watermark assembly retained both sides before the segment-local
+  reset, leaving no continuous scalar frame. The parent remained empty and the
+  evaluator did not run. Public PR #154 flushes and resets assembly at the
+  existing exact continuity and interval boundaries and passes the complete
+  local gate. Every prior plan and parent is nonreusable. DSP Gate A/C1 remain
+  closed pending the fourth additive binding, an entirely fresh attempt, and
+  required human review.

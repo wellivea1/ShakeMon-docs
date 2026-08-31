@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       490ed213c364d4c7b9fcc6f0271474895182a062
-Public tree:       588c29b3f16145496a085557a8fdc8f4cb5c9225
+Public main:       0b60a6663021b94506b82f8adcad56f34cce3fa9
+Public tree:       f33710e2f1b8812eb5782d067aa9aff05642284c
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -197,7 +197,14 @@ records split one semantic window. It emitted no artifact or metric and the
 evaluator did not run. Public PR #153 corrects only the bounded historical
 exporter's release policy to coverage watermark plus final flush on tree
 `588c29b3f16145496a085557a8fdc8f4cb5c9225`; filtering remains causal and no
-latency or scientific boundary changes.
+latency or scientific boundary changes. The third bound attempt used a wholly
+new plan and parent, then stopped before serialization because true registered
+segment gaps inside one-second component windows were combined before the
+frozen segment-local reset. It emitted no artifact or metric and the evaluator
+did not run. Public PR #154 final-flushes and resets assembly at the existing
+exact continuity and interval boundaries on tree
+`f33710e2f1b8812eb5782d067aa9aff05642284c`; both gap sides remain explicit,
+filtering remains causal, and no latency or scientific boundary changes.
 
 ### S2 — Execute the frozen EXP-0013 path
 
@@ -205,13 +212,14 @@ The latest invalid attempt report and exact corrected retry binding are:
 
 ```text
 evidence/reports/2026-08-31-exp0013-invalid-packet-boundary-attempt.json
-evidence/experiments/EXP-0013-typed-native-passband-execution-binding-3.json
+evidence/reports/2026-08-31-exp0013-invalid-segment-gap-attempt.json
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding-4.json
 ```
 
-Only after confirming that internal `main` contains binding 3 may the immutable
+Only after confirming that internal `main` contains binding 4 may the immutable
 receipt be reverified for a corrected attempt. Create an entirely new value-free
 typed-unit plan and an entirely new verified-empty no-clobber parent; do not
-open, compare, or reuse the EXP-0012 plan or either spent EXP-0013 plan/parent.
+open, compare, or reuse the EXP-0012 plan or any spent EXP-0013 plan/parent.
 Run the new planner once, the corrected exporter once only after plan
 validation, and the evaluator once only after a complete atomic export, all with
 network disabled. Retain every failure and review class. Do not tune or select a
@@ -323,7 +331,7 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge and verify EXP-0013 execution binding 3, then follow its
+remain absent, merge and verify EXP-0013 execution binding 4, then follow its
 entirely fresh no-reuse corrected access sequence exactly. Continue only
 concrete H1 user-testing fixes. Keep provider execution disabled until L1–L4 all
 pass and an exact activation instance authorizes the minimal RT0 run.

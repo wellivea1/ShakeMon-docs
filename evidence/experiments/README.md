@@ -164,5 +164,12 @@ Current records:
   multi-record window regression on tree
   `588c29b3f16145496a085557a8fdc8f4cb5c9225`. Additive binding 3 has SHA-256
   `e31121487ce6b505f1162f56dd82579e99a817eda86d71f602e786befa374d41`
+  and required another entirely new plan and parent after its merge. That
+  attempt stopped before serialization when coverage-watermark assembly
+  combined both sides of true registered gaps inside one-second component
+  windows. Public PR #154 resets assembly at the existing exact continuity and
+  interval boundaries and adds a within-window gap regression on tree
+  `f33710e2f1b8812eb5782d067aa9aff05642284c`. Additive binding 4 has SHA-256
+  `491ea7957357fa746afb7abb3299961dbe7be3eb8eb6afc4070f37d2c7f024ef`
   and requires another entirely new plan and parent after its merge. C1 remains
   closed; no detector selection, latency, warning, or operational claim exists.
