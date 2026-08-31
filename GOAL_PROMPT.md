@@ -261,7 +261,7 @@ exact-framing project-authored composition prerequisite. Do not reinterpret
 either result as proof of natural equivalence or as authorization to correct
 and retry EXP-0013.
 
-### S4 — Execute the registered EXP-0014 successor
+### S4 — Terminal EXP-0014 result and next reference boundary
 
 ADR-0077 accepts the factorized reference boundary. Raw decode remains an exact
 profile-qualified engineering invariant; the independent natural-data scalar
@@ -304,14 +304,21 @@ The separately merged internal execution binding is
 It freezes every input, command, schema, source/package hash, cap, invocation
 count, fresh-parent transition, and predecessor nonreuse rule.
 
-Run the single bound attempt in one wholly new outside-Git parent with network
-disabled. Invoke profile preflight, planner, exporter, and evaluator exactly
-once each in that order. The preflight must stop at `insufficient_evidence`
-before amplitudes on any unknown or unqualified profile. Inspect only complete
-outputs at each registered boundary. Do not reuse EXP-0012/0013 plans,
-production artifacts, results, diagnostics, plots, review aids, outcomes,
-thresholds, or outcome-selected exclusions. Retain the honest Gate-A/C1 result
-and then follow its preregistered next branch.
+The single bound attempt is complete. Its header-only preflight ran once
+offline, inspected 197,683 headers, and matched zero records to either exact
+preregistered profile. Every record reported `unqualified_profile_fields`.
+The registered stop rule closes EXP-0014, DSP Gate A, and C1 at
+`insufficient_evidence` before planner, sample decode, StationXML parse,
+production, evaluator, metrics, plots, or human review. Do not retry EXP-0014
+or add, substitute, or relax a profile in that lineage.
+
+The next scientific action is an ADR and distinct preregistered header-only
+observed-profile inventory over the unchanged receipt. It may record exact
+profile predicates but no amplitudes. After that result, reproduce each
+candidate profile with project-authored bytes and require exact project-
+decoder, official-libmseed, and locked-ObsPy qualification before registering a
+new C1 attempt. Do not reuse EXP-0012/0013 amplitude artifacts or outcomes, and
+do not treat profile discovery as natural-waveform or detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -419,9 +426,10 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, execute the single bound EXP-0014 attempt, retain its honest
-result, and continue only along the preregistered scientific branch it permits.
-Do not rebuild the decoder, exporter, or locked Python framework. Continue only
-concrete H1 user-testing fixes.
+remain absent, retain the terminal EXP-0014 result, accept the required ADR,
+and preregister the bounded header-only observed-profile inventory before any
+further private access. Continue only along the evidence-backed branch it
+permits. Do not rebuild the decoder, exporter, or locked Python framework.
+Continue only concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

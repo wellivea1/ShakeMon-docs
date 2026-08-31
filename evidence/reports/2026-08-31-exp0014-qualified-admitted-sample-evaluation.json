@@ -1,0 +1,151 @@
+{
+  "schema_version": "eew.exp0014-qualified-admitted-sample-evaluation-report/1",
+  "experiment_id": "EXP-0014",
+  "date": "2026-08-31",
+  "status": "complete_insufficient_evidence_at_registered_profile_preflight",
+  "gate": {
+    "gate_id": "C1",
+    "class": "R",
+    "component_boundary": "DSP_Gate_A_typed_native_causal_passband",
+    "gate_a_verdict": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence"
+  },
+  "evidence_class": "registered_historical_corpus_identity_and_header_profile_preflight_without_amplitude_decode_or_latency_claim",
+  "binding": {
+    "path": "evidence/experiments/EXP-0014-qualified-admitted-sample-typed-reference-execution-binding.json",
+    "sha256": "c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c",
+    "bytes": 23142,
+    "internal_merge_commit": "1c3aefc79a58f4e8a97a071422d3cf659caeaeda",
+    "internal_tree": "aeeb71b4e76036d41b1d2a5948dfa4c6f1988a1d",
+    "merged_before_private_access": true
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "commit": "97b09c30ebde972d751a861bbfdafd6f0d7f48f2",
+    "tree": "05182d8b14560d2e006f8b397512bf972b950727",
+    "worktree_clean_before_execution": true,
+    "complete_local_gate": "pass"
+  },
+  "immutable_inputs": {
+    "registration_sha256": "13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "review_criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_bytes": 99644,
+    "receipt_registered_objects": 33,
+    "receipt_registered_object_bytes": 325935849,
+    "new_listing_download_substitution_or_expansion": false,
+    "protected_holdout_accessed": false
+  },
+  "attempt": {
+    "attempt_id": "exp0014-20260831T232803Z-98bfd56c694e4710bfddeb0e62e0e759",
+    "fresh_verified_empty_no_clobber_parent": true,
+    "outside_every_git_worktree": true,
+    "network_access": false,
+    "parent_entry_progression": [
+      "empty",
+      "profile-preflight.json_only"
+    ],
+    "profile_preflight_invocations": 1,
+    "value_free_planner_invocations": 0,
+    "production_export_invocations": 0,
+    "offline_evaluator_invocations": 0,
+    "full_private_raw_decode_count": 0,
+    "StationXML_parse_count": 0,
+    "amplitude_bearing_operation_count": 0
+  },
+  "registered_command": {
+    "environment": "EEW_GATE_A_EXP0014_PROFILE_PREFLIGHT_PATH=<new-private-attempt-parent>/profile-preflight.json",
+    "argv": "cargo run --locked --offline --release -p eew-core --example gate_a_coverage -- event-rich-exp0014-profile-preflight <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd 13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734",
+    "exit_code": 0
+  },
+  "profile_preflight": {
+    "schema_version": "eew.exp0014-qualified-admitted-sample-profile-preflight/1",
+    "inspector_identity": "eew-core/exp0014-qualified-admitted-sample-profile-preflight/1",
+    "sha256": "2d551e838823d2c38ffc0914653b0410b2a9f549f2f8b70d01fdd7fd5001b006",
+    "bytes": 15727,
+    "deterministic_summary_sha256": "c419ee73ea02894a6ec9a094eb62cd5763def9528e9eff9e7811e92dfc2177f8",
+    "profile_rows_sha256": "e59a7cdcca7490f9b12e47917e5d60090a5301e42a4c0f8c9d6d36e7c2610da2",
+    "selected_waveform_objects_rehashed": 10,
+    "records_inspected": 197683,
+    "qualified_records": 0,
+    "observed_qualified_profile_counts": {},
+    "failure_reason_counts": {
+      "unqualified_profile_fields": 197683
+    },
+    "retained_failure_examples": 16,
+    "unretained_failure_count": 197667,
+    "verdict": "insufficient_evidence"
+  },
+  "registered_slices": [
+    {
+      "fdsn": "CI.GSC.--.HNZ",
+      "typed_unit": "M/S**2",
+      "registered_days": 5,
+      "selected_waveform_objects": 5,
+      "records_inspected": 65787,
+      "qualified_records": 0,
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "fdsn": "CI.PASC.00.HHZ",
+      "typed_unit": "M/S",
+      "registered_days": 5,
+      "selected_waveform_objects": 5,
+      "records_inspected": 131896,
+      "qualified_records": 0,
+      "verdict": "insufficient_evidence"
+    }
+  ],
+  "registered_profile_contract": {
+    "qualified_profile_ids": [
+      "v2_steim2_big_512_b1000_b1001",
+      "v2_int16_big_512_b1000_b1001"
+    ],
+    "all_records_must_match_one_exact_profile": true,
+    "post_access_profile_addition_substitution_or_relaxation_authorized": false,
+    "stop_before_amplitudes_on_any_unknown_ambiguous_or_unqualified_profile": true,
+    "stop_rule_triggered": true
+  },
+  "unreached_registered_evidence": {
+    "value_free_plan": "not_run_after_terminal_profile_stop",
+    "admitted_integer_reference_input": "not_created",
+    "candidate_values": "not_created",
+    "independent_StationXML_scalar_and_filter_reference": "not_run",
+    "sample_floor": "not_evaluated",
+    "natural_numerical_metrics": "not_evaluated",
+    "real_record_review": "not_performed",
+    "diagnostics_or_review_aids": "not_created"
+  },
+  "resource_boundary": {
+    "maximum_value_free_preflight_and_plan_bytes": 16777216,
+    "observed_value_free_bytes": 15727,
+    "maximum_total_private_artifact_bytes": 134217728,
+    "observed_total_private_artifact_bytes": 15727,
+    "within_caps": true,
+    "atomic_complete_outputs_only": true,
+    "partial_output_inspected": false
+  },
+  "verdict_basis": {
+    "registered_rule": "unknown_ambiguous_or_unqualified_private_profile_before_full_decode_means_insufficient_evidence",
+    "observed_condition": "every_inspected_record_failed_the_exact_preregistered_profile_predicates",
+    "gate_a_verdict": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence",
+    "experiment_terminal": true,
+    "same_lineage_retry": false,
+    "profile_relaxation_or_addition": false
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "universal_miniSEED_equivalence": false,
+    "private_record_physical_truth": false,
+    "response_removal_or_broadband_physical_accuracy": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_bounded_action": "accept_EXP_0014_as_terminal_insufficient_evidence_then_record_an_ADR_for_a_distinct_preregistered_header_only_observed_profile_inventory_before_any_further_private_access; public_qualify_any_observed_profile_with_project_authored_bytes_official_libmseed_and_locked_ObsPy_before_registering_a_new_C1_attempt"
+}

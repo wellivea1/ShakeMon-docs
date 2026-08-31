@@ -210,6 +210,17 @@ Current records:
   StationXML and recomputes scalar/SciPy causal-filter outputs. Registration
   SHA-256 is
   `13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
-  No implementation, additive execution binding, private access, Gate-A/C1
-  result, detector selection, latency, warning, or operational claim exists
-  yet.
+  Public PRs #159–#161 implement and locally gate the header-only preflight,
+  value-free planner, one-decode admitted-integer production directory,
+  independent evaluator, diagnostic, and review identities on final main
+  `97b09c30ebde972d751a861bbfdafd6f0d7f48f2`, tree
+  `05182d8b14560d2e006f8b397512bf972b950727`. The separate execution-binding
+  SHA-256 is
+  `c7f37c08134f3897f914619c454894f9d7206fa36e01d2fa8984efd36ded399c`.
+  After it merged, the single fresh offline header preflight inspected 197,683
+  records and matched zero to either exact profile; every record reported
+  `unqualified_profile_fields`. EXP-0014, DSP Gate A, and C1 therefore close at
+  registered `insufficient_evidence` before planner, sample decode, StationXML,
+  production, evaluator, metric, plot, or review. There is no same-lineage
+  retry or profile relaxation. Canonical evidence is
+  `../reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.{md,json}`.
