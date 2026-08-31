@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        f94e8f57bf1ec076f1b3e7d20057986d6b095da0
 Public tree:        6732ca730c87c3d85f06de53c497f7bb8f900c18
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 evaluator-schema retry binding prepared
+Current iteration:  Iteration 3; EXP-0013 terminal fail recorded; contract audit next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -121,8 +121,9 @@ aggregate activation: no_go
 
 ## 4. Scientific position
 
-C1/DSP Gate A remains closed. EXP-0005 and EXP-0008–0012 are terminal as
-registered: insufficient or failed. They must not be retried,
+C1/DSP Gate A is closed by a terminal failed EXP-0013 result. EXP-0005 and
+EXP-0008–0012 also remain terminal as registered: insufficient or failed. None
+of these lineages may be retried,
 threshold-weakened, shifted, interpolated, corrected after access, or
 reinterpreted.
 
@@ -215,13 +216,22 @@ evidence/experiments/EXP-0013-typed-native-passband-execution-binding-4.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-5.json
 ```
 
-The fifth additive binding retains the immutable registration and all prior
-bindings, records the four invalid registered attempts and pre-exporter wrapper
-miss, binds the corrected evaluator tree and exact source hashes, and authorizes
-no new access until internal `main` contains it. Every prior plan, production,
-parent, and registered invocation count is nonreusable. A new attempt requires
-one new planner invocation and a wholly new verified-empty parent with network
-disabled.
+The fifth additive binding retained the immutable registration and all prior
+bindings, recorded the four invalid attempts and pre-exporter wrapper miss, and
+bound the corrected evaluator tree. Its wholly fresh plan, exporter, and
+evaluator each completed exactly once with network disabled. Both typed streams
+exceeded the sample floor, selected best lag zero, and passed coefficient
+tolerance, but both failed all six frozen numerical requirements. EXP-0013 is
+terminal `complete_fail`; DSP Gate A and C1 fail. Physical review is
+insufficient and cannot reverse the sufficient numerical failure. Same-lineage
+retry, threshold revision, stream narrowing, detector tuning or selection,
+protected comparison, latency, warning, and operational claims are prohibited.
+Canonical evidence:
+
+```text
+evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.md
+evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.json
+```
 
 Current scientific capabilities and gaps:
 
@@ -253,8 +263,9 @@ L5. Execute one minimal RT0 raw acquisition shadow only after every gate passes.
 ```
 
 The next gate is **L2**. It requires named human assignments that remain absent.
-While those inputs are pending, continue L3 reference-host remediation and S1
-new-C1 work; do not add another parser-review preparation layer.
+While those inputs are pending, perform only separately authorized L3 host work
+and continue the public scientific-contract audit; do not add another parser-
+review preparation layer.
 
 ### Scientific lane in parallel
 
@@ -270,12 +281,15 @@ S2d. INVALID — third EXP-0013 attempt stopped before artifact or metric; PR
 S2e. INVALID — fourth attempt produced one sealed artifact but the evaluator
      stopped before metrics on its public quality-reason schema reader; PR #155
      repairs the strict tagged-object reader and passes locally.
-S2f. Merge binding 5, then execute one wholly fresh corrected attempt in the
-     registered no-reuse, no-clobber, network-disabled order.
-S3. Select one transparent detector/P-picker baseline.
-S4. Implement association, point-source location, magnitude state, and arrivals.
-S5. Add ground motion, intensity, impact, and decision products.
-S6. Attach the qualified products to live shadow and later alert delivery.
+S2f. FAIL — the fifth-bound attempt completed, but both streams failed all six
+     frozen numerical requirements; EXP-0013 is terminal and nonretriable.
+S3. Audit public typed-scalar and causal-state code with project-authored
+     fixtures; identify a specific value-independent defect or justify a truly
+     independent reference strategy before any successor registration.
+S4. Only after a new C1 path passes, select one transparent detector/P-picker
+     baseline on the registered development exposure.
+S5. Implement association, point-source location, magnitude state, and arrivals.
+S6. Add ground motion, intensity, impact, decision, and live-shadow products.
 ```
 
 ### Historical UI lane
@@ -312,8 +326,8 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is to merge
-`EXP-0013-typed-native-passband-execution-binding-5.json`, confirm both
-repositories and every bound identity, then invoke a wholly new value-free
-planner exactly once without opening or reusing the EXP-0012 plan or any spent
-EXP-0013 attempt plan.
+unblocked bounded action is a public-code and project-authored-fixture audit of
+the typed scalar and causal state contract. Do not open or reuse any private
+EXP-0012 or EXP-0013 artifact or outcome. Start a new preregistered successor
+only after identifying a specific value-independent contract defect or accepting
+a scientifically justified independent-reference strategy.

@@ -1,4 +1,4 @@
-# `/goal` — Close RT0 commissioning and execute the frozen EXP-0013 scientific path
+# `/goal` — Close RT0 commissioning and audit the terminal EXP-0013 boundary
 
 You are the principal implementation agent for this experimental earthquake
 early-warning repository.
@@ -92,13 +92,16 @@ The user's provider-contact authority is conditional. No provider connection,
 INFO request, waveform request, or activation may occur until the exact current
 activation instance and every applicable hard gate pass.
 
-C1/DSP Gate A remains closed after terminal EXP-0005 and EXP-0008–0012
-lineages. EXP-0012's sole bound exporter emitted no artifact because its frozen
-velocity-only unit contract cannot admit the required GSC acceleration stream.
-Do not retry, correct, narrow, or reuse that experiment. ADR-0076/EXP-0013 now
-freeze the typed GSC-acceleration/PASC-velocity successor before public
-implementation or new private reaccess. It does not authorize detector tuning,
-protected access, latency, or warning claims.
+C1/DSP Gate A failed under terminal EXP-0013 after EXP-0005 and EXP-0008–0012
+had already closed as failed or insufficient. The fifth-bound EXP-0013 planner,
+exporter, and evaluator completed exactly once with network disabled. Both
+canonically typed streams exceeded the sample floor, chose best lag zero, and
+passed coefficient tolerance, but both failed all six frozen numerical
+requirements. Physical review is insufficient and cannot reverse that
+sufficient failure. Do not retry, correct, narrow, threshold-weaken, or reuse
+EXP-0013 or any predecessor private artifact or outcome. It authorizes no
+detector tuning or selection, protected access, latency, warning, or operational
+claim.
 
 ## 4. Active live-data lane
 
@@ -213,34 +216,54 @@ tree `6732ca730c87c3d85f06de53c497f7bb8f900c18` without changing any frozen
 schema or scientific boundary. Every fourth-attempt artifact and invocation is
 spent and nonreusable.
 
-### S2 — Execute the frozen EXP-0013 path
+### S2 — Terminal EXP-0013 result
 
-The latest invalid attempt report and exact corrected retry binding are:
+Retain the canonical reports:
 
 ```text
-evidence/reports/2026-08-31-exp0013-invalid-packet-boundary-attempt.json
-evidence/reports/2026-08-31-exp0013-invalid-segment-gap-attempt.json
-evidence/reports/2026-08-31-exp0013-invalid-evaluator-quality-reason-schema-attempt.json
-evidence/experiments/EXP-0013-typed-native-passband-execution-binding-5.json
+evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.md
+evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.json
 ```
 
-Only after confirming that internal `main` contains binding 5 may the immutable
-receipt be reverified for a corrected attempt. Create a wholly new value-free
-typed-unit plan and an entirely new verified-empty no-clobber parent; do not
-open, compare, or reuse the EXP-0012 plan or any spent EXP-0013 plan/parent.
-Run the new planner once, the corrected exporter once only after plan
-validation, and the evaluator once only after a complete atomic export, all with
-network disabled. Retain every failure and review class. Do not tune or select a
-detector unless both unit/instrument streams pass and the required human review
-is recorded; an AI may not certify that physical review.
+EXP-0013 is terminal `complete_fail`. Both streams failed every frozen
+numerical requirement. Do not rerun the lineage, weaken thresholds, narrow to a
+passing-looking subset, open or reuse any private artifact, or treat missing
+human review as ambiguity about the sufficient numerical failure.
 
-### S3 — Select one transparent detector/P-picker baseline
+### S3 — Audit the public scientific contract
 
-Evaluate continuous development exposure with false picks per station-hour,
-recall, timing error, uncertainty calibration, observation wait, and compute
-latency. Freeze the selected baseline before protected evaluation.
+Audit only public source and project-authored fixtures for the typed scalar,
+causal filter-state, window-boundary, reference-oracle, metric, and production-
+to-evaluator contracts. Begin with the task-owning ADR, registration, terminal
+report, public exporter/evaluator code, and existing synthetic fixtures. Do not
+inspect private values or plots and do not infer a correction from the protected
+outcome.
 
-### S4 — Build the first event/source vertical slice
+Close the audit with one of two honest outcomes:
+
+1. identify and reproduce a specific value-independent contract defect using a
+   public or newly authored synthetic fixture, then fix and gate it before a new
+   ADR/registration; or
+2. record that no defect was reproduced and propose a scientifically justified
+   independent-reference strategy, with its assumptions and claim limits, for
+   review before any successor or private reaccess.
+
+### S4 — Preregister a genuinely new successor only if justified
+
+Any successor must be materially distinct, frozen before access, and covered by
+public end-to-end contract fixtures. It must not reuse EXP-0013 artifacts,
+outcomes, thresholds, or outcome-selected exclusions. If neither audit outcome
+supports a new path, record the scientific lane as externally/research blocked
+rather than manufacturing another experiment.
+
+### S5 — Select one transparent detector/P-picker baseline
+
+Only after a new C1 path passes, evaluate continuous development exposure with
+false picks per station-hour, recall, timing error, uncertainty calibration,
+observation wait, and compute latency. Freeze the selected baseline before
+protected evaluation.
+
+### S6 — Build the first event/source vertical slice
 
 ```text
 station detections and picks
@@ -339,7 +362,8 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge and verify EXP-0013 execution binding 5, then follow its
-entirely fresh no-reuse corrected access sequence exactly. Continue only
-concrete H1 user-testing fixes. Keep provider execution disabled until L1–L4 all
-pass and an exact activation instance authorizes the minimal RT0 run.
+remain absent, finish and publish the terminal EXP-0013 evidence, then execute
+the public-code and project-authored-fixture contract audit without opening or
+reusing private artifacts. Continue only concrete H1 user-testing fixes. Keep
+provider execution disabled until L1–L4 all pass and an exact activation
+instance authorizes the minimal RT0 run.
