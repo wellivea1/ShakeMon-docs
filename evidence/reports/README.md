@@ -891,4 +891,14 @@ Current RT0 format and control-artifact evidence:
   #152 fixes both behaviors to the frozen reset contract and passes the complete
   local gate. The failed plan and parent are nonreusable. DSP Gate A/C1 remain
   closed pending the separately bound entirely fresh corrected attempt and
-  required human review.
+  required human review; and
+- [`2026-08-31-exp0013-invalid-exporter-stderr-wrapper-attempt.md`](2026-08-31-exp0013-invalid-exporter-stderr-wrapper-attempt.md)
+  and its [machine report](2026-08-31-exp0013-invalid-exporter-stderr-wrapper-attempt.json),
+  the corrected attempt's retained pre-exporter wrapper miss. Its one fresh
+  value-free plan completed and validated, but PowerShell promoted Cargo's
+  normal release compilation stderr to a terminating error before an exporter
+  binary start. The distinct result parent remained empty; no exporter,
+  evaluator, artifact, value, or metric exists. The exact argv and binding are
+  unchanged. Repository precedent retains the valid fresh plan, retires the
+  empty parent, and uses the still-unspent exporter invocation in a different
+  verified-empty parent with nonterminating native stderr capture.
