@@ -2,7 +2,7 @@
   "schema_version": "eew.adr0077-composed-public-fixture-evidence/1",
   "report_id": "2026-08-31-adr0077-composed-public-fixture",
   "date": "2026-08-31",
-  "status": "complete_pass_for_registered_public_contract",
+  "status": "complete_pass_for_corrected_exact_framing_public_contract",
   "related_decision": "ADR-0077",
   "related_gates": [
     "DSP Gate A",
@@ -46,11 +46,15 @@
   "public_implementation": {
     "repository": "wellivea1/seismic-code",
     "base_commit": "820c3b857db166ffb13a079bbcf041dc2272e061",
-    "source_commit": "34a8b25fa593253c00c25a80ea130d726608c183",
-    "source_commit_tree": "a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110",
-    "pull_request": 157,
-    "merged_main_commit": "6a22d7553cb0f7c69b0fe1055986f0d39a723ea9",
-    "merged_main_tree": "a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110",
+    "initial_source_commit": "34a8b25fa593253c00c25a80ea130d726608c183",
+    "initial_pull_request": 157,
+    "initial_merged_main_commit": "6a22d7553cb0f7c69b0fe1055986f0d39a723ea9",
+    "initial_merged_main_tree": "a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110",
+    "pre_registration_audit_finding": "INT16_composed_records_were_1024_bytes_while_the_cited_official_libmseed_case_was_512_bytes",
+    "framing_correction_commit": "2581c7157b54b15835880186f65f73f7efb63777",
+    "framing_correction_pull_request": 158,
+    "merged_main_commit": "98c3e2dfbc75485779182611e527796be187650d",
+    "merged_main_tree": "ff5da1c0393bf584101c410014557d879c08920e",
     "production_runtime_behavior_changed": false,
     "scientific_threshold_changed": false,
     "released_schema_changed": false,
@@ -74,13 +78,13 @@
     },
     {
       "path": "crates/eew-core/examples/gate_a_coverage/event_rich/public_typed_fixture.rs",
-      "bytes": 33350,
-      "sha256": "ba9498221b70da9be0dd6ad589e86a7329447cfb6e09f423f3b3bd544757f8f0"
+      "bytes": 33464,
+      "sha256": "453ef36ec3fed70d4d377542902840603194093660f4ac13839c191d50e84c62"
     },
     {
       "path": "research/eew-reference/README.md",
-      "bytes": 15999,
-      "sha256": "892da3f13bee9aec8ad30342eae6219afce9ee691bccc170b85551476bb2597d"
+      "bytes": 16094,
+      "sha256": "fe7225db828ab252d3ac89d88a80587dd19d91dd9f5ee00f2e8fda984ae67ed7"
     },
     {
       "path": "research/eew-reference/pyproject.toml",
@@ -89,13 +93,13 @@
     },
     {
       "path": "research/eew-reference/src/eew_reference/gate_a_native_passband.py",
-      "bytes": 157926,
-      "sha256": "6d387d768e95667ec6d2fc17c11fee0084290383999cd5dcf05985cf61202907"
+      "bytes": 158351,
+      "sha256": "734c8d969829b02e960cfd2f8678e9f6e75a0dc3a8801e389c6807d71216f2ac"
     },
     {
       "path": "research/eew-reference/tests/test_gate_a_native_passband.py",
-      "bytes": 42375,
-      "sha256": "d8b8756a795e408024cd3c0c7eca3787e64e1ed7eb9fec4a9effe6b83835c750"
+      "bytes": 42639,
+      "sha256": "02fbd4532d7725f00153ff55f04dc34a442a6211f65f4ff2992ac2152b37d0f8"
     }
   ],
   "fixture_bundle": {
@@ -103,15 +107,15 @@
     "reference_identity": "qualified-decoder-admitted-sample-typed-reference/1",
     "manifest_schema": "eew.adr0077-typed-reference-manifest/1",
     "evaluation_schema": "eew.adr0077-typed-reference-evaluation/1",
-    "manifest_sha256": "c87d6c54ac24f4e6775005917eafcf7d6f6f65e98022902cfcb56c6257c965c1",
+    "manifest_sha256": "5863a577bdccb7a3f2ea05fa37b702c254451333525bf616b26aa568d9e43aa8",
     "manifest_bytes": 4944,
     "manifest_bound_files": 19,
-    "manifest_bound_bytes": 244700,
+    "manifest_bound_bytes": 240662,
     "total_files_including_manifest": 20,
-    "total_bytes_including_manifest": 249644,
-    "result_file_sha256": "4249f7b5cc70657cc12e79bc65cba4fd8e99ba3f3dacce155f619bed0d8dca8f",
-    "result_file_bytes": 2911,
-    "result_deterministic_summary_sha256": "f1b6f201179b7020f5e0fae46645beb01a1185d5d9484715de574e967db6c216",
+    "total_bytes_including_manifest": 245606,
+    "result_file_sha256": "36e81e6d55a75bf5873182ed0393f9b13d87f91f03fb592b310f9c49d8f2a4e5",
+    "result_file_bytes": 2979,
+    "result_deterministic_summary_sha256": "ca1e7a61f61745cb3d9e7643146f3fd8188f7328c5ebf13e18090b2fda26e852",
     "all_registered_public_invariants_pass": true,
     "generated_outside_Git_and_not_committed": true,
     "provider_or_private_data": false,
@@ -121,6 +125,7 @@
         "format": "miniSEED_2",
         "encoding": "Steim_2",
         "byte_order": "big",
+        "record_length_bytes": 512,
         "records": 8,
         "maximum_samples_in_one_record": 200,
         "multi_frame_record_present": true,
@@ -132,6 +137,7 @@
         "format": "miniSEED_2",
         "encoding": "INT16",
         "byte_order": "big",
+        "record_length_bytes": 512,
         "records": 8,
         "maximum_samples_in_one_record": 200,
         "multi_frame_record_present": false,
@@ -190,6 +196,7 @@
       "record_station_ownership",
       "record_timestamp",
       "profile_identity",
+      "profile_record_length",
       "secondary_decoder_identity",
       "owner_source_sample_index",
       "production_representation_field",
@@ -208,14 +215,14 @@
   "validation": {
     "authoritative_local_command": "cargo xtask ci",
     "authoritative_local_verdict": "pass",
-    "exact_public_tree": "a3a8d8237c0ab76dfdaf335dbe219b5a9cf58110",
+    "exact_public_tree": "ff5da1c0393bf584101c410014557d879c08920e",
     "platform": "x86_64_pc_windows_msvc",
     "Rust": "1.97.0",
     "Rust_tests_passed": 1760,
     "Rust_tests_skipped": 0,
-    "locked_Python_tests_passed": 281,
+    "locked_Python_tests_passed": 282,
     "locked_Python_tests_deselected_external_XSD": 1,
-    "focused_ADR0077_and_native_passband_tests_passed": 30,
+    "focused_ADR0077_and_native_passband_tests_passed": 31,
     "deterministic_fuzz_cases": 43785,
     "deterministic_fuzz_corpus_files": 199,
     "earthscope_libmseed_differential_cases": 23,
@@ -225,7 +232,7 @@
     "mypy_strict": "pass_35_source_files",
     "repository_gates": "pass",
     "github_actions": {
-      "run_id": 33426226401,
+      "run_id": 33431411162,
       "jobs": 24,
       "jobs_with_executed_steps": 0,
       "total_executed_steps": 0,
@@ -240,12 +247,12 @@
     "cross_boundary_mutations": "pass_fail_closed",
     "DSP_Gate_A": "fail_unchanged_from_terminal_EXP_0013",
     "C1": "fail_unchanged_from_terminal_EXP_0013",
-    "genuinely_new_successor_registration": "not_yet_created",
+    "genuinely_new_successor_registration": "EXP_0014_registered_in_same_internal_milestone",
     "successor_private_access": "not_authorized"
   },
   "next_action": {
-    "action": "preregister_one_genuinely_new_C1_successor_against_the_exact_merged_public_tree_manifest_profiles_and_reference_identity",
-    "must_precede_private_access": true,
+    "action": "merge_EXP_0014_registration_then_implement_its_distinct_public_profile_preflight_plan_production_evaluation_diagnostic_and_review_contracts",
+    "registration_must_precede_public_successor_implementation": true,
     "must_prohibit_EXP_0013_artifact_outcome_threshold_and_exclusion_reuse": true,
     "additive_execution_binding_required_after_registration": true
   },

@@ -965,8 +965,12 @@ Current RT0 format and control-artifact evidence:
   Public PR #157 runs authored miniSEED and StationXML through the existing
   typed Rust planner/exporter, binds exact admitted integer samples and times,
   and requires locked ObsPy/SciPy to independently parse metadata and recompute
-  both typed scalar/filter streams. Both identity controls pass, registered
-  perturbations fail, 30 focused tests cover cross-boundary mutations, and the
-  complete local gate passes. DSP Gate A/C1 and terminal EXP-0013 remain
-  unchanged; the next action is a genuinely new preregistration before any
-  private successor access.
+  both typed scalar/filter streams. A preregistration audit then found that the
+  INT16 fixture's 1,024-byte framing did not match its cited 512-byte official
+  libmseed case. Public PR #158 corrects the authored framing, records it in the
+  strict profile contract, adds a fail-closed framing mutation, and regates the
+  deterministic bundle. Both identity controls pass, registered perturbations
+  fail, 31 focused tests cover cross-boundary mutations, and the complete local
+  gate passes. DSP Gate A/C1 and terminal EXP-0013 remain unchanged; EXP-0014
+  is registered in the same internal milestone before its distinct public
+  implementation or any private successor access.

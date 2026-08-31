@@ -191,3 +191,25 @@ Current records:
   latency, warning, and operational claims are prohibited. The canonical
   outcome is recorded in
   `../reports/2026-08-31-exp0013-typed-native-passband-evaluation.{md,json}`.
+- `EXP-0014` — registered qualified admitted-sample typed-reference successor.
+  ADR-0077 separates exact-profile raw decoder conformance from the natural
+  scientific comparison. Public PR #157 composes project-authored miniSEED and
+  StationXML through the actual Rust artifact and independent Python metric;
+  a preregistration audit found its INT16 framing did not match the cited
+  official case, so public PR #158 corrected both to 512-byte records, exposed
+  record length in the strict profile contract, added a fail-closed mutation,
+  and passed the complete local gate on public main
+  `98c3e2dfbc75485779182611e527796be187650d`, tree
+  `ff5da1c0393bf584101c410014557d879c08920e`. The corrected fixture manifest
+  SHA-256 is
+  `5863a577bdccb7a3f2ea05fa37b702c254451333525bf616b26aa568d9e43aa8`.
+  The successor freezes only exact 512-byte miniSEED 2 Steim-2-big and
+  INT16-big profile predicates. An unknown or unqualified private profile must
+  stop before full decode or amplitude access. Its natural reference begins at
+  production-admitted integer samples/times and independently parses exact
+  StationXML and recomputes scalar/SciPy causal-filter outputs. Registration
+  SHA-256 is
+  `13f240c8d8a6e5046a3e3699c76643962b3350351115b2aa802f0f90ca555734`.
+  No implementation, additive execution binding, private access, Gate-A/C1
+  result, detector selection, latency, warning, or operational claim exists
+  yet.
