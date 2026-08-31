@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       98c3e2dfbc75485779182611e527796be187650d
-Public tree:       ff5da1c0393bf584101c410014557d879c08920e
+Public main:       9f113c94283bdaf1eb4d00200a52bda4b4993ddb
+Public tree:       109584698f1fe74a1498d8e03a50bcb951c2b94d
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -299,6 +299,13 @@ independent StationXML/scalar/SciPy recomputation, reference-before-production-
 value ordering, mutation failure, atomic/no-clobber output, caps, and legacy
 compatibility. Do not rebuild the general decoder/filter framework.
 
+Public PR #159 completes the profile-preflight and value-free planning portion
+at main `9f113c94283bdaf1eb4d00200a52bda4b4993ddb`, tree
+`109584698f1fe74a1498d8e03a50bcb951c2b94d`. Preserve its header-only,
+warning-fatal, semantic-flag, cross-language hash, cap, and no-clobber
+boundaries. The immediate implementation work is now the distinct production,
+evaluation, diagnostic, and review path over production-admitted integers.
+
 Pass and merge the complete local gate on one exact public tree. Then merge one
 separate additive internal binding before any private path/header/hash/decode or
 value access. The bound preflight must stop at `insufficient_evidence` before
@@ -412,9 +419,9 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and gate the already registered EXP-0014 public
-contracts, merge them, and only then author and merge one exact additive
-execution binding before any private access. Do not rebuild the decoder,
+remain absent, implement and gate the remaining registered EXP-0014 public
+production/evaluation contracts, merge them, and only then author and merge one
+exact additive execution binding before any private access. Do not rebuild the decoder,
 exporter, or locked Python framework. Continue only concrete H1 user-testing
 fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
