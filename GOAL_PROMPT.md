@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       378cc1fd8618babf4eb9db01afde96188a397979
-Public tree:       15a4b3457069592a7dedb33c975683cb7f30399d
+Public main:       575a9d65164ac5a8b1dda2a26bd9648373d25ad5
+Public tree:       941c0251fe7ebc4842868725d088ae2c209b11e3
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -185,21 +185,20 @@ Retain the terminal EXP-0012 unit-contract report. ADR-0076 and EXP-0013 freeze
 the exact GSC HNZ `M/S**2` acceleration and PASC HHZ `M/S` velocity
 representations, same-stream typed state, scalar-sensitivity provenance,
 causal 0.5–20 Hz passband, strict same-unit metrics, review classes, non-reuse
-rules, and private-access order. No successor public implementation exists yet.
+rules, and private-access order. Public PR #151 implements and merges the exact
+dual-unit prerequisite on tree `941c0251fe7ebc4842868725d088ae2c209b11e3`.
 
 ### S2 — Execute the frozen EXP-0013 path
 
-Implement distinct EXP-0013 plan, production, evaluation, and review-aid
-identities by narrowly extending the existing harness. Add a public fixture
-that exercises one acceleration and one velocity station through actual
-production seams, plus every registered unit mutation and failure boundary.
-Preserve the EXP-0012 reader and terminal evidence. Pass and merge the full
-local gate, then merge one exact internal binding. Only afterward reverify the
-existing immutable receipt, create a new value-free typed-unit plan without
-opening the EXP-0012 plan, and run one fresh no-clobber exporter/evaluator
-attempt with network disabled. Retain every failure and review class. Do not
-tune or select a detector unless both unit/instrument streams pass and the
-required human review is recorded.
+The public implementation and full local gate are complete. Merge the exact
+additive binding at
+`evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json`.
+Only after confirming that internal main contains it may the existing immutable
+receipt be reverified, a new value-free typed-unit plan be created without
+opening the EXP-0012 plan, and one fresh no-clobber exporter/evaluator attempt
+run with network disabled. Retain every failure and review class. Do not tune or
+select a detector unless both unit/instrument streams pass and the required
+human review is recorded.
 
 ### S3 — Select one transparent detector/P-picker baseline
 
@@ -306,7 +305,7 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and merge the frozen public-only EXP-0013 dual-unit
-prerequisite, then follow its binding/access sequence exactly. Continue only
-concrete H1 user-testing fixes. Keep provider execution disabled until L1–L4
-all pass and an exact activation instance authorizes the minimal RT0 run.
+remain absent, merge and verify the EXP-0013 execution binding, then follow its
+fresh no-reuse access sequence exactly. Continue only concrete H1 user-testing
+fixes. Keep provider execution disabled until L1–L4 all pass and an exact
+activation instance authorizes the minimal RT0 run.

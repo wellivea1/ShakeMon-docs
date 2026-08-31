@@ -16,18 +16,18 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        378cc1fd8618babf4eb9db01afde96188a397979
-Public tree:        15a4b3457069592a7dedb33c975683cb7f30399d
+Public main:        575a9d65164ac5a8b1dda2a26bd9648373d25ad5
+Public tree:        941c0251fe7ebc4842868725d088ae2c209b11e3
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0012 terminal, EXP-0013 preregistered
+Current iteration:  Iteration 3; EXP-0013 public prerequisite merged
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,757 Rust tests
-256 selected locked Python tests; 1 external-XSD test deselected
+1,758 Rust tests
+257 selected locked Python tests; 1 external-XSD test deselected
 22 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -35,10 +35,10 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions jobs are refused
-before running under the account billing/spending condition. The complete run
-history is retained in the canonical reports; this status records only the
-current limitation.
+environment execution remain unobserved because GitHub Actions run 33373555925
+refused all 24 jobs before any workflow step under the account billing/spending
+condition. The complete run history is retained in the canonical evidence;
+this status records only the current limitation.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -132,14 +132,25 @@ preselected GSC HNZ stream is canonically typed acceleration. The result parent
 remained empty and the evaluator did not run. This is terminal
 `insufficient_evidence`, not a natural metric or C1 result.
 
-ADR-0076 and EXP-0013 preregister the distinct successor before public
-implementation or new private reaccess. It preserves GSC `M/S**2` acceleration
-and PASC `M/S` velocity independently at native 100 Hz, retains scalar-
-sensitivity provenance and the causal 0.5–20 Hz passband, and prohibits unit
-coercion, integration, differentiation, cross-unit amplitude pooling, or
-shared cross-unit state. A public dual-unit fixture and unit-mutation gate must
-merge and pass before any new private access. No EXP-0013 implementation,
-natural result, detector selection, latency, or warning claim exists.
+ADR-0076 and EXP-0013 preregistered the distinct successor before public
+implementation or new private reaccess. Public PR #151 now merges the exact
+typed GSC `M/S**2` acceleration and PASC `M/S` velocity prerequisite at public
+main `575a9d65164ac5a8b1dda2a26bd9648373d25ad5`. The dual-unit fixture, typed
+value-free plan, exporter/evaluator identities, review aids, legacy EXP-0012
+reader, and unit mutations pass the complete local gate. This is
+synthetic/component evidence only. No private EXP-0013 reaccess, natural
+result, detector selection, latency, or warning claim has occurred.
+
+The additive execution binding is:
+
+```text
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json
+```
+
+It binds the exact public tree, registration, ADR, predecessor report, source
+and lock hashes, schemas, commands, caps, invocation counts, and non-reuse
+rules. Private access remains prohibited until internal main contains that
+binding and its identities are reverified.
 
 Current scientific capabilities and gaps:
 
@@ -178,8 +189,9 @@ new-C1 work; do not add another parser-review preparation layer.
 
 ```text
 S1. PASS — retain EXP-0012 terminal evidence; ADR-0076/EXP-0013 preregistered.
-S2. Implement and merge only the frozen EXP-0013 dual-unit public prerequisite,
-    then bind and execute one fresh attempt in the registered order.
+S2a. PASS — EXP-0013 dual-unit public prerequisite merged and locally gated.
+S2b. Merge the exact additive binding, then execute one fresh attempt in the
+     registered no-reuse, no-clobber, network-disabled order.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
 S5. Add ground motion, intensity, impact, and decision products.
@@ -220,7 +232,6 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is the public-only EXP-0013 dual-unit fixture,
-exporter/evaluator adaptation, unit mutations, and failure tests. Do not access
-the private corpus again before that exact public merge and a new additive
-internal execution binding.
+unblocked bounded action is to merge the exact EXP-0013 execution binding,
+confirm both repositories and all bound identities, then invoke the new
+value-free planner exactly once without opening or reusing the EXP-0012 plan.
