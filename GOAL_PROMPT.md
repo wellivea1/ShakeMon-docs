@@ -252,11 +252,16 @@ value-independent defect was reproduced, and a factorized independent-reference
 strategy is proposed for review. Do not reinterpret this as proof of full end-
 to-end equivalence or as authorization to correct and retry EXP-0013.
 
-### S4 — Decide, implement, and preregister a genuinely new successor
+### S4 — Implement and preregister a genuinely new successor
 
-Read the Iteration 3 detector/scientific planning set and create a durable ADR
-that accepts, rejects, or revises the proposed factorized reference boundary.
-If accepted, implement one public fixture bundle that:
+ADR-0077 accepts the factorized reference boundary. Raw decode remains an exact
+profile-qualified engineering invariant; the independent natural-data scalar
+and filter calculation begins at production-admitted integer samples and times,
+independently parses exact StationXML, and cannot use production scalar/filter
+values as its expected output. An unknown private encoding profile stops before
+amplitudes.
+
+Implement one public fixture bundle that:
 
 1. qualifies exact project-authored miniSEED encoding profiles against official
    libmseed and a locked secondary decoder;
@@ -379,8 +384,9 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, decide the public audit's factorized reference strategy in a new
-ADR, then implement and merge the composed public fixture bundle before any new
-preregistration or private access. Continue only concrete H1 user-testing fixes.
+remain absent, implement and merge ADR-0077's composed public fixture bundle
+before any new preregistration or private access. Reuse the existing decoder
+differential, exporter, and locked Python seams; do not build another general
+DSP framework. Continue only concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
