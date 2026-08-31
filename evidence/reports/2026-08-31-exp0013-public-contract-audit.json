@@ -1,0 +1,294 @@
+{
+  "schema_version": "eew.exp0013-public-contract-audit/1",
+  "report_id": "2026-08-31-exp0013-public-contract-audit",
+  "date": "2026-08-31",
+  "status": "complete_no_value_independent_defect_reproduced",
+  "related_experiment": "EXP-0013",
+  "related_gates": [
+    "DSP Gate A",
+    "C1"
+  ],
+  "evidence_class": {
+    "classes": [
+      5,
+      6
+    ],
+    "description": "pre-existing registered project-authored synthetic contract fixture, newly authored component fixture, deterministic component tests, independent public-library observations, and code inspection",
+    "historical_or_private_waveform_evidence_used": false,
+    "scientific_benchmark": false,
+    "latency_evidence": false
+  },
+  "scope": {
+    "audited": [
+      "miniSEED_2_and_3_admission_and_integer_sample_decode",
+      "typed_StationXML_scalar_sensitivity_normalization",
+      "causal_0_5_to_20_hz_SOS_design_and_streaming_filter_state",
+      "EXP_0013_offline_production_export_topology_units_warmup_and_gap_reset",
+      "independent_Python_metric_and_mutation_boundary",
+      "composition_between_existing_public_contract_fixtures"
+    ],
+    "excluded": [
+      "private_EXP_0012_or_EXP_0013_values_artifacts_plots_or_outcomes",
+      "provider_payloads_or_provider_contact",
+      "threshold_or_stream_selection",
+      "detector_or_picker_selection",
+      "response_removal_or_broadband_physical_accuracy",
+      "latency_warning_or_operational_qualification"
+    ],
+    "network_access": false,
+    "private_artifacts_opened": false
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "base_commit": "f94e8f57bf1ec076f1b3e7d20057986d6b095da0",
+    "audit_commit": "fff200d62ff61eaafacfdbed77165cddbcb85f6c",
+    "audit_commit_tree": "1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a",
+    "pull_request": 156,
+    "merged_main_commit": "820c3b857db166ffb13a079bbcf041dc2272e061",
+    "merged_main_tree": "1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a",
+    "production_behavior_changed": false,
+    "scientific_threshold_changed": false,
+    "existing_schema_changed": false,
+    "new_public_contract_coverage": true
+  },
+  "audited_artifacts": [
+    {
+      "path": "crates/eew-ingest/src/mseed.rs",
+      "bytes": 62023,
+      "sha256": "fbde3844494a256772df0434409104a8ecb1eb43bb04f4385cfa8a180fc0827f"
+    },
+    {
+      "path": "crates/eew-core/src/normalization.rs",
+      "bytes": 56922,
+      "sha256": "ce971300e367dfd8be84607d8b7f87b66e435934986f3ea6416ebc10f3549d11"
+    },
+    {
+      "path": "crates/eew-core/src/causal_filter.rs",
+      "bytes": 112779,
+      "sha256": "7d6d00fb9439fe366f878f65bec7ac5c6e17c73d6b4d6279a7848f2a4e2479b7"
+    },
+    {
+      "path": "crates/eew-core/examples/gate_a_coverage.rs",
+      "bytes": 59766,
+      "sha256": "104621134ddb6c4530aecf514a8e9acf340a43d647a4f3bf1a1d7bdc4684e999"
+    },
+    {
+      "path": "crates/eew-core/examples/gate_a_coverage/event_rich.rs",
+      "bytes": 138770,
+      "sha256": "bc8262fceffd21b3835a3bc16a98894190bd3ec02feb1df2fd31daa178654d6b"
+    },
+    {
+      "path": "crates/eew-core/examples/gate_a_coverage/event_rich/native_passband.rs",
+      "bytes": 65810,
+      "sha256": "b0928dcf4fe75b922282c1448b90c6696bc3f3fb917e269c45188b10a64da39d"
+    },
+    {
+      "path": "research/eew-reference/src/eew_reference/gate_a_native_passband.py",
+      "bytes": 115952,
+      "sha256": "6be4b23f775058a1f4d59c689de1d50442da08020fbcc52b19b2c85fa2152bfd"
+    },
+    {
+      "path": "research/eew-reference/tests/test_gate_a_native_passband.py",
+      "bytes": 29491,
+      "sha256": "d288c83eec428df5f384d69de9526f6e6dc4c7fdac667a71b0a828bfa9f8b545"
+    },
+    {
+      "path": "tests/fixtures/scipy-typed-native-passband/v1/generate_end_to_end_reference.py",
+      "bytes": 8972,
+      "sha256": "2762088b08d09a6ee32b96ad4e1f306ed6ccb615e52aaeea558aaac38886f822"
+    },
+    {
+      "path": "tests/fixtures/scipy-typed-native-passband/v1/end_to_end_reference.json",
+      "bytes": 44002,
+      "sha256": "663e19314bc2db6545e0d638b967ccbff651b7ed426bb952d76d97697e2eea89"
+    },
+    {
+      "path": "xtask/src/miniseed_differential.rs",
+      "bytes": 51207,
+      "sha256": "1860dc495eb9afc586ebcfdd42da07abf4375608f82cce876642647717ad1190"
+    },
+    {
+      "path": "tests/fixtures/miniseed-differential/v1/manifest.json",
+      "bytes": 8919,
+      "sha256": "ad3df6619fb581421840d927bb611314e27b3e2f355f80a41c5e2105f9043a6d"
+    },
+    {
+      "path": "tests/fixtures/miniseed-differential/v1/official-libmseed-3.5.4-observations.json",
+      "bytes": 23905,
+      "sha256": "efc35a95cdc10573e0258dc226eaf921a192767649ea5630b01412e5651da75e"
+    },
+    {
+      "path": "tests/fixtures/miniseed-differential/v1/records/v2-steim2-big-multiframe.mseed",
+      "bytes": 512,
+      "sha256": "0c76f2c02f6d4e14e80ad89545bbeb43df63199dc5dd9f6a65c8f2d180b9537a"
+    }
+  ],
+  "audit_results": {
+    "raw_decode": {
+      "verdict": "pass_for_registered_public_profiles",
+      "corpus_cases": 23,
+      "equivalent_accept": 13,
+      "both_reject": 3,
+      "project_stricter": 6,
+      "reference_crash_project_reject": 1,
+      "new_case": {
+        "id": "v2-steim2-big-multiframe",
+        "format": "miniSEED_2",
+        "encoding": "Steim_2",
+        "byte_order": "big_endian",
+        "record_bytes": 512,
+        "samples": 200,
+        "spans_multiple_Steim_frames": true,
+        "project_decoder_exact_authored_samples": true,
+        "official_libmseed_exact_authored_samples": true,
+        "locked_ObsPy_exact_authored_samples": true
+      },
+      "official_reference": {
+        "project": "EarthScope_libmseed",
+        "version": "3.5.4",
+        "commit": "d6e6ad306de5b7bdde072e5a5e3d58ddcc11abd8",
+        "upstream_test_suites_passed": 89,
+        "compiler": "MSVC_with_W4_and_WX",
+        "fresh_observation_completed": true,
+        "redundant_live_verify_completed": false,
+        "redundant_live_verify_exclusion_reason": "the_pre_existing_intentionally_malformed_declared_length_case_crashed_the_reference_child_and_Windows_process_waiting_did_not_return",
+        "committed_snapshot_verify": "pass"
+      },
+      "locked_secondary_reference": {
+        "project": "ObsPy",
+        "version": "1.5.0",
+        "decoded_samples": 200,
+        "reported_encoding": "STEIM2",
+        "reported_byte_order": ">",
+        "exact_authored_samples": true
+      },
+      "claim_limit": "profile_specific_decode_conformance_not_universal_miniSEED_equivalence"
+    },
+    "typed_scalar_and_filter": {
+      "verdict": "pass_for_project_authored_fixture",
+      "units": [
+        "M/S",
+        "M/S**2"
+      ],
+      "sensitivity_output_unit": "COUNTS",
+      "scalar_division": "exact",
+      "SOS_coefficient_maximum_absolute_error_limit": 5e-15,
+      "filtered_output_maximum_absolute_error_limit": 5e-13,
+      "Rust_consumes_independently_generated_SciPy_fixture": true,
+      "Python_evaluator_recomputes_fixture_SOS_scalar_and_filtered_output": true,
+      "fixture_regeneration_check": "pass"
+    },
+    "production_exporter": {
+      "verdict": "pass_for_existing_synthetic_topology_unit_and_reset_contract",
+      "test": "event_rich::tests::exp0013_export_preserves_acceleration_and_velocity_and_refuses_same_unit_fixture",
+      "actual_miniSEED_and_StationXML_input": true,
+      "typed_units_preserved": true,
+      "warmup_and_contiguous_window_contract": true,
+      "true_gap_and_partial_edge_reset_contract": true
+    },
+    "independent_evaluator": {
+      "verdict": "pass_for_fixture_and_metric_boundary",
+      "test": "test_project_authored_typed_fixture_reaches_metric_boundary",
+      "identity_comparison": "pass",
+      "registered_perturbation_comparison": "fail",
+      "strict_schema_and_reason_mutation_tests": "pass"
+    },
+    "composition": {
+      "verdict": "incomplete",
+      "raw_bytes_through_Rust_production_artifact_into_Python_evaluator_single_committed_fixture": false,
+      "current_contracts_are_factorized": true,
+      "missing_boundary": "one_frozen_public_fixture_bundle_that_binds_authored_miniSEED_and_StationXML_to_the_exact_Rust_production_JSON_then_requires_the_independent_Python_reader_and_metric_to_consume_that_artifact",
+      "private_EXP_0013_failure_explained": false
+    }
+  },
+  "validation": {
+    "authoritative_local_command": "cargo xtask ci",
+    "authoritative_local_verdict": "pass",
+    "platform": "x86_64_pc_windows_msvc",
+    "Rust": "1.97.0",
+    "Rust_tests_passed": 1760,
+    "Rust_tests_skipped": 0,
+    "locked_Python_tests_passed": 259,
+    "locked_Python_tests_deselected_external_XSD": 1,
+    "deterministic_fuzz_cases": 43785,
+    "deterministic_fuzz_corpus_files": 199,
+    "earthscope_libmseed_differential_cases": 23,
+    "rustdoc": "pass",
+    "dependency_policy": "pass_with_existing_nonfatal_duplicate_and_unused_allowance_warnings",
+    "ruff": "pass",
+    "mypy_strict": "pass_35_source_files",
+    "repository_gates": "pass",
+    "github_actions": {
+      "run_id": 33413176230,
+      "jobs": 24,
+      "jobs_with_executed_steps": 0,
+      "total_executed_steps": 0,
+      "failure_reason": "account_payment_or_spending_limit_refusal",
+      "hosted_code_failure_observed": false
+    },
+    "independent_human_review": "unobserved"
+  },
+  "defect_disposition": {
+    "specific_value_independent_production_defect_reproduced": false,
+    "specific_value_independent_reference_defect_reproduced": false,
+    "same_lineage_EXP_0013_retry_authorized": false,
+    "threshold_or_stream_revision_authorized": false,
+    "terminal_EXP_0013_verdict_changed": false,
+    "audit_outcome": "scientifically_justified_independent_reference_strategy_required_before_any_successor"
+  },
+  "proposed_independent_reference_strategy": {
+    "status": "proposed_for_ADR_review_not_yet_accepted",
+    "durable_decision_required": true,
+    "new_ADR_required": true,
+    "principle": "factorize_raw_transport_decode_from_downstream_scientific_equivalence_while_composing_both_in_one_public_fixture_bundle",
+    "boundaries": [
+      "qualify_each_admitted_miniSEED_encoding_profile_against_official_libmseed_and_a_locked_secondary_decoder_using_project_authored_bytes_and_exact_samples",
+      "freeze_the_exact_admitted_digital_sample_timestamp_metadata_epoch_typed_unit_and_sensitivity_semantics_at_the_decoder_boundary",
+      "run_the_real_Rust_normalization_filter_and_exporter_from_the_authored_miniSEED_and_StationXML_fixture",
+      "commit_the_deterministic_Rust_production_artifact_and_require_the_independent_Python_reader_SciPy_reference_and_metric_to_consume_it",
+      "mutate_bytes_metadata_units_state_resets_artifact_fields_and_metrics_across_every_boundary",
+      "stop_before_values_for_any_unqualified_or_unknown_private_encoding_profile"
+    ],
+    "must_precede_new_private_access": [
+      "accepted_ADR",
+      "merged_public_fixture_bundle_and_tests",
+      "genuinely_new_preregistration_with_exact_hashes_and_nonreuse_rules",
+      "additive_internal_execution_binding"
+    ],
+    "may_reuse_EXP_0013_private_artifacts_or_outcomes": false,
+    "may_tune_from_EXP_0013_result": false
+  },
+  "gate_verdicts": {
+    "public_contract_audit": "complete",
+    "public_registered_profile_decode_contract": "pass",
+    "public_typed_scalar_filter_contract": "pass",
+    "single_fixture_full_composition": "not_implemented",
+    "DSP_Gate_A": "fail_unchanged",
+    "C1": "fail_unchanged",
+    "detector_or_picker_selection": "not_authorized",
+    "successor_private_access": "not_authorized"
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "private_outcome_explanation": false,
+    "universal_miniSEED_decode_equivalence": false,
+    "response_removal": false,
+    "broadband_physical_accuracy": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_or_private_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  },
+  "publication_boundary": {
+    "project_authored_fixture_bytes_only": true,
+    "provider_payloads_committed": false,
+    "private_values_or_artifacts_committed": false,
+    "local_private_paths_committed": false,
+    "repository_visibility_changed": false,
+    "public_release_created": false,
+    "internal_only_report": true
+  }
+}

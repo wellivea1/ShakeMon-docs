@@ -16,26 +16,26 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        f94e8f57bf1ec076f1b3e7d20057986d6b095da0
-Public tree:        6732ca730c87c3d85f06de53c497f7bb8f900c18
+Public main:        820c3b857db166ffb13a079bbcf041dc2272e061
+Public tree:        1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 terminal fail recorded; contract audit next
+Current iteration:  Iteration 3; EXP-0013 audit closed; successor ADR next
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,759 Rust tests
-258 selected locked Python tests; 1 external-XSD test deselected
-22 libmseed differential cases
+1,760 Rust tests
+259 selected locked Python tests; 1 external-XSD test deselected
+23 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
 platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33399252389
+environment execution remain unobserved because GitHub Actions run 33413176230
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -233,6 +233,24 @@ evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.md
 evidence/reports/2026-08-31-exp0013-typed-native-passband-evaluation.json
 ```
 
+The required public-only audit then reproduced no specific value-independent
+defect in the registered miniSEED profiles, typed scalar normalization, causal
+passband, production exporter, or independent evaluator boundaries. Public PR
+#156 adds a 200-sample multi-frame big-endian miniSEED 2 Steim-2 profile; the
+project decoder, locked ObsPy, and official libmseed recover the exact authored
+samples. It also composes the existing dual-unit SciPy fixture through the real
+Python metric boundary. All factorized contracts pass, but no single committed
+fixture yet runs authored miniSEED and StationXML through the Rust production
+artifact into the independent evaluator. The audit therefore does not explain
+or reopen EXP-0013. It proposes a factorized independent-reference strategy for
+a new ADR before any public successor fixture, preregistration, or private
+reaccess. Canonical evidence:
+
+```text
+evidence/reports/2026-08-31-exp0013-public-contract-audit.md
+evidence/reports/2026-08-31-exp0013-public-contract-audit.json
+```
+
 Current scientific capabilities and gaps:
 
 ```text
@@ -283,13 +301,16 @@ S2e. INVALID — fourth attempt produced one sealed artifact but the evaluator
      repairs the strict tagged-object reader and passes locally.
 S2f. FAIL — the fifth-bound attempt completed, but both streams failed all six
      frozen numerical requirements; EXP-0013 is terminal and nonretriable.
-S3. Audit public typed-scalar and causal-state code with project-authored
-     fixtures; identify a specific value-independent defect or justify a truly
-     independent reference strategy before any successor registration.
-S4. Only after a new C1 path passes, select one transparent detector/P-picker
+S3. PASS — public-only audit reproduced no value-independent defect; PR #156
+     strengthens decode and evaluator composition contracts and the report
+     proposes a factorized independent-reference strategy.
+S4. Decide that durable strategy in a new ADR, then implement one composed
+     public fixture bundle and preregister a genuinely new C1 successor before
+     any private access.
+S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
-S5. Implement association, point-source location, magnitude state, and arrivals.
-S6. Add ground motion, intensity, impact, decision, and live-shadow products.
+S6. Implement association, point-source location, magnitude state, and arrivals.
+S7. Add ground motion, intensity, impact, decision, and live-shadow products.
 ```
 
 ### Historical UI lane
@@ -326,8 +347,10 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is a public-code and project-authored-fixture audit of
-the typed scalar and causal state contract. Do not open or reuse any private
-EXP-0012 or EXP-0013 artifact or outcome. Start a new preregistered successor
-only after identifying a specific value-independent contract defect or accepting
-a scientifically justified independent-reference strategy.
+unblocked bounded action is a durable ADR deciding the factorized
+independent-reference strategy in the public contract-audit report. Read the
+Iteration 3 detector/scientific planning set before deciding it. If accepted,
+implement and merge the composed public fixture bundle before preregistering a
+genuinely new successor. Do not open or reuse any private EXP-0012 or EXP-0013
+artifact or outcome, and do not access new private values before the ADR,
+fixture, preregistration, and exact additive binding are all complete.

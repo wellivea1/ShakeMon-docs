@@ -1,4 +1,4 @@
-# `/goal` — Close RT0 commissioning and audit the terminal EXP-0013 boundary
+# `/goal` — Close RT0 commissioning and build a new C1 reference boundary
 
 You are the principal implementation agent for this experimental earthquake
 early-warning repository.
@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       f94e8f57bf1ec076f1b3e7d20057986d6b095da0
-Public tree:       6732ca730c87c3d85f06de53c497f7bb8f900c18
+Public main:       820c3b857db166ffb13a079bbcf041dc2272e061
+Public tree:       1b8defaf4c52ff2fa1ed9ddf3fff535fac72f51a
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -102,6 +102,21 @@ sufficient failure. Do not retry, correct, narrow, threshold-weaken, or reuse
 EXP-0013 or any predecessor private artifact or outcome. It authorizes no
 detector tuning or selection, protected access, latency, warning, or operational
 claim.
+
+The required public-only audit is complete. It reproduced no specific value-
+independent defect in the registered miniSEED profiles, typed scalar
+normalization, causal passband, production exporter, or independent evaluator.
+Public PR #156 adds a 200-sample multi-frame big-endian miniSEED 2 Steim-2
+profile and composes the existing typed SciPy fixture through the Python metric
+boundary. All factorized contracts pass, but no single committed fixture yet
+runs authored miniSEED and StationXML through the Rust production artifact into
+the independent evaluator. The audit neither explains nor reopens EXP-0013.
+Retain:
+
+```text
+evidence/reports/2026-08-31-exp0013-public-contract-audit.md
+evidence/reports/2026-08-31-exp0013-public-contract-audit.json
+```
 
 ## 4. Active live-data lane
 
@@ -230,31 +245,33 @@ numerical requirement. Do not rerun the lineage, weaken thresholds, narrow to a
 passing-looking subset, open or reuse any private artifact, or treat missing
 human review as ambiguity about the sufficient numerical failure.
 
-### S3 — Audit the public scientific contract
+### S3 — Complete public scientific-contract audit
 
-Audit only public source and project-authored fixtures for the typed scalar,
-causal filter-state, window-boundary, reference-oracle, metric, and production-
-to-evaluator contracts. Begin with the task-owning ADR, registration, terminal
-report, public exporter/evaluator code, and existing synthetic fixtures. Do not
-inspect private values or plots and do not infer a correction from the protected
-outcome.
+Retain the canonical audit report. The second registered outcome applies: no
+value-independent defect was reproduced, and a factorized independent-reference
+strategy is proposed for review. Do not reinterpret this as proof of full end-
+to-end equivalence or as authorization to correct and retry EXP-0013.
 
-Close the audit with one of two honest outcomes:
+### S4 — Decide, implement, and preregister a genuinely new successor
 
-1. identify and reproduce a specific value-independent contract defect using a
-   public or newly authored synthetic fixture, then fix and gate it before a new
-   ADR/registration; or
-2. record that no defect was reproduced and propose a scientifically justified
-   independent-reference strategy, with its assumptions and claim limits, for
-   review before any successor or private reaccess.
+Read the Iteration 3 detector/scientific planning set and create a durable ADR
+that accepts, rejects, or revises the proposed factorized reference boundary.
+If accepted, implement one public fixture bundle that:
 
-### S4 — Preregister a genuinely new successor only if justified
+1. qualifies exact project-authored miniSEED encoding profiles against official
+   libmseed and a locked secondary decoder;
+2. freezes the admitted digital-sample, timestamp, metadata-epoch, typed-unit,
+   and scalar-sensitivity boundary;
+3. runs authored miniSEED plus StationXML through the real Rust normalization,
+   filter, and production exporter; and
+4. requires the independent Python reader, SciPy reference, and metric to
+   consume the deterministic production artifact with cross-boundary mutations.
 
-Any successor must be materially distinct, frozen before access, and covered by
-public end-to-end contract fixtures. It must not reuse EXP-0013 artifacts,
-outcomes, thresholds, or outcome-selected exclusions. If neither audit outcome
-supports a new path, record the scientific lane as externally/research blocked
-rather than manufacturing another experiment.
+Only after the ADR and fixture bundle merge may a materially distinct C1
+successor be preregistered. It must bind exact public hashes and profiles, stop
+before values on an unknown encoding, and prohibit reuse of EXP-0013 artifacts,
+outcomes, thresholds, or outcome-selected exclusions. Private access remains
+disabled until a new registration and additive binding are also merged.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -362,8 +379,8 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, finish and publish the terminal EXP-0013 evidence, then execute
-the public-code and project-authored-fixture contract audit without opening or
-reusing private artifacts. Continue only concrete H1 user-testing fixes. Keep
-provider execution disabled until L1–L4 all pass and an exact activation
+remain absent, decide the public audit's factorized reference strategy in a new
+ADR, then implement and merge the composed public fixture bundle before any new
+preregistration or private access. Continue only concrete H1 user-testing fixes.
+Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
