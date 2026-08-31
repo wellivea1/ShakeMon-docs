@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       0d5c360a988decade6fe3f155c53e7d4c4ce43ab
-Public tree:       065e604f4d83b9ab6a7323879b2c8c7edabfe81b
+Public main:       f942189e9be09d9b294f6ad92eead0d264e762d1
+Public tree:       fac48ca77152087dcc45ae5fdc8c74a88c69147c
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -99,24 +99,14 @@ preregistered before protected or private access.
 
 ## 4. Active live-data lane
 
-### L1 — Resolve the two caller-limit gaps
+### L1 — Complete
 
-For `inventory_text` and `http_response`:
-
-1. enumerate the exact selected repository callers and their active byte limits;
-2. bind each caller to the parser entry point and production status;
-3. either run a matching maximum-plus-one campaign or explicitly classify the
-   larger caller as unclaimed, dormant, or non-production;
-4. preserve narrower existing campaign verdicts without inheritance;
-5. update the canonical review scope and inventory once, not through a chain of
-   per-caller status reports.
-
-Acceptance:
-
-- no selected production caller silently exceeds the reviewed campaign claim;
-- no broad parser verdict is inferred from a smaller harness limit;
-- the complete local gate passes;
-- one consolidated internal evidence update records the result.
+Public PR #146 binds all selected `inventory_text` and `http_response` audit
+callers to shared standard/large profiles, adds exact selected byte-ceiling
+tests and compact cases, passes exact-source owned Windows AddressSanitizer
+campaigns, and passes the complete local gate. The canonical commissioning
+inventory owns the consolidated result. No exact row-count, global parser,
+provider, production, or independent-review verdict follows.
 
 ### L2 — Commission the independent parser-security review
 
@@ -303,10 +293,9 @@ campaign endpoint.
 
 ## 10. Begin now
 
-Start with L1. Resolve the `inventory_text` and `http_response` caller-limit
-relationships in one focused package. Then commission the independent review
-rather than creating more review-preparation infrastructure.
-
-In parallel, prepare a genuinely new C1 proposal and continue only concrete H1
-user-testing fixes. Keep provider execution disabled until L1–L4 all pass and an
-exact activation instance authorizes the minimal RT0 run.
+Start with L2 commissioning when the named triage owner and independent reviewer
+inputs are available. Do not create more review-preparation infrastructure.
+While those human inputs are absent, continue L3 through the existing protected
+reference-host contracts and prepare a genuinely new S1 C1 proposal. Continue
+only concrete H1 user-testing fixes. Keep provider execution disabled until
+L1–L4 all pass and an exact activation instance authorizes the minimal RT0 run.

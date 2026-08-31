@@ -16,8 +16,8 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        0d5c360a988decade6fe3f155c53e7d4c4ce43ab
-Public tree:        065e604f4d83b9ab6a7323879b2c8c7edabfe81b
+Public main:        f942189e9be09d9b294f6ad92eead0d264e762d1
+Public tree:        fac48ca77152087dcc45ae5fdc8c74a88c69147c
 Completion rows:    21 implemented / 25 partial / 50 not implemented
 Current iteration:  Iteration 3 after terminal C1/DSP Gate-A failures
 ```
@@ -26,10 +26,10 @@ Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,751 Rust tests
+1,756 Rust tests
 251 selected locked Python tests
 22 libmseed differential cases
-42,463 deterministic parser/fuzz cases over 193 corpus files
+43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
 platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
@@ -89,20 +89,18 @@ No RT0 provider run has occurred under the current system.
 
 ### Current RT0 blockers
 
-1. `inventory_text` and `http_response` do not yet have complete, explicit
-   selected-caller ceiling dispositions.
-2. Parser-security review commissioning is mechanically prepared but lacks:
+1. Parser-security review commissioning is mechanically prepared but lacks:
    - a named triage owner;
    - a named independent reviewer;
    - independence attestation;
    - scope acceptance;
    - an executed review and verdict.
-3. The actual Windows reference-host result remains no-go; remediation and a
+2. The actual Windows reference-host result remains no-go; remediation and a
    fresh passing verification have not been demonstrated.
-4. No exact all-gates-pass activation instance binds the current provider,
+3. No exact all-gates-pass activation instance binds the current provider,
    streams, binaries, configuration, host, clock, policies, owners, and output
    destinations.
-5. No no-retention provider preflight or raw provider acquisition shadow has run.
+4. No no-retention provider preflight or raw provider acquisition shadow has run.
 
 Current canonical review inventory:
 
@@ -114,6 +112,7 @@ Its verdict remains:
 
 ```text
 mechanical inventory: pass
+L1 caller limits:    pass
 commissioning:        not_ready
 independent review:   not_run
 G04:                  no_go
@@ -149,15 +148,16 @@ public end-to-end contract fixtures before protected or private access.
 ### Live-data lane
 
 ```text
-L1. Resolve inventory_text/http_response caller-limit relationships.
+L1. PASS — selected inventory_text/http_response caller limits and exact campaigns.
 L2. Commission and execute the independent parser-security review.
 L3. Apply approved reference-host remediation and rerun the existing verifier.
 L4. Run the bounded no-retention preflight and freeze an exact activation.
 L5. Execute one minimal RT0 raw acquisition shadow only after every gate passes.
 ```
 
-The next bounded action is **L1**. No new generic parser-security framework is
-justified before those two caller relationships are resolved.
+The next gate is **L2**. It requires named human assignments that remain absent.
+While those inputs are pending, continue L3 reference-host remediation and S1
+new-C1 work; do not add another parser-review preparation layer.
 
 ### Scientific lane in parallel
 
