@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        0b60a6663021b94506b82f8adcad56f34cce3fa9
-Public tree:        f33710e2f1b8812eb5782d067aa9aff05642284c
+Public main:        f94e8f57bf1ec076f1b3e7d20057986d6b095da0
+Public tree:        6732ca730c87c3d85f06de53c497f7bb8f900c18
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 segment-boundary retry binding prepared
+Current iteration:  Iteration 3; EXP-0013 evaluator-schema retry binding prepared
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,759 Rust tests
-257 selected locked Python tests; 1 external-XSD test deselected
+258 selected locked Python tests; 1 external-XSD test deselected
 22 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33391506700
+environment execution remain unobserved because GitHub Actions run 33399252389
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -188,6 +188,23 @@ adding a latency claim. Exact clean-tree local `cargo xtask ci` passes on main
 `0b60a6663021b94506b82f8adcad56f34cce3fa9`, tree
 `f33710e2f1b8812eb5782d067aa9aff05642284c`.
 
+The fourth bound attempt used a wholly new plan and parent. The planner and
+exporter each completed exactly once, producing one complete atomic production
+artifact within the registered cap. The evaluator then ran exactly once and
+stopped before an aggregate result, diagnostic, metric, or human review because
+its public reader required a bare string where the frozen Rust schema emits an
+internally tagged `ComponentQualityReason` object. The sealed production,
+parent, plan, and all three invocation counts are spent and nonreusable. No
+scientific outcome exists.
+
+Public PR #155 strictly validates every current tagged reason variant and
+derives only its stable public tag for review-context counts. It rejects unknown
+variants, unexpected fields, and invalid nested values without changing the
+production schema or any scientific boundary. Exact committed-tree local
+`cargo xtask ci` passes on main
+`f94e8f57bf1ec076f1b3e7d20057986d6b095da0`, tree
+`6732ca730c87c3d85f06de53c497f7bb8f900c18`.
+
 The additive execution binding is:
 
 ```text
@@ -195,15 +212,16 @@ evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-2.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-3.json
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding-4.json
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding-5.json
 ```
 
-The fourth additive binding retains the immutable registration and prior
-bindings, records all three invalid registered attempts and the pre-exporter
-wrapper miss, binds the final segment-boundary public tree and source hashes,
-and authorizes no new access until internal `main` contains it. Every prior
-plan, parent, and registered invocation count is nonreusable. A new attempt
-requires one new planner invocation and an entirely new verified-empty parent
-with network disabled.
+The fifth additive binding retains the immutable registration and all prior
+bindings, records the four invalid registered attempts and pre-exporter wrapper
+miss, binds the corrected evaluator tree and exact source hashes, and authorizes
+no new access until internal `main` contains it. Every prior plan, production,
+parent, and registered invocation count is nonreusable. A new attempt requires
+one new planner invocation and a wholly new verified-empty parent with network
+disabled.
 
 Current scientific capabilities and gaps:
 
@@ -249,7 +267,10 @@ S2c. INVALID — second EXP-0013 attempt stopped before artifact or metric; PR
      #153 removes packet-boundary-dependent loss from the offline exporter.
 S2d. INVALID — third EXP-0013 attempt stopped before artifact or metric; PR
      #154 resets assembly at exact true-gap and interval boundaries.
-S2e. Merge binding 4, then execute one entirely fresh corrected attempt in the
+S2e. INVALID — fourth attempt produced one sealed artifact but the evaluator
+     stopped before metrics on its public quality-reason schema reader; PR #155
+     repairs the strict tagged-object reader and passes locally.
+S2f. Merge binding 5, then execute one wholly fresh corrected attempt in the
      registered no-reuse, no-clobber, network-disabled order.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
@@ -292,7 +313,7 @@ not science or warning capability.
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
 unblocked bounded action is to merge
-`EXP-0013-typed-native-passband-execution-binding-4.json`, confirm both
-repositories and every bound identity, then invoke an entirely new value-free
+`EXP-0013-typed-native-passband-execution-binding-5.json`, confirm both
+repositories and every bound identity, then invoke a wholly new value-free
 planner exactly once without opening or reusing the EXP-0012 plan or any spent
 EXP-0013 attempt plan.

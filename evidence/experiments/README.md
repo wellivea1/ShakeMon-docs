@@ -171,5 +171,14 @@ Current records:
   interval boundaries and adds a within-window gap regression on tree
   `f33710e2f1b8812eb5782d067aa9aff05642284c`. Additive binding 4 has SHA-256
   `491ea7957357fa746afb7abb3299961dbe7be3eb8eb6afc4070f37d2c7f024ef`
-  and requires another entirely new plan and parent after its merge. C1 remains
-  closed; no detector selection, latency, warning, or operational claim exists.
+  and required another wholly new plan and parent after its merge. That planner
+  and exporter each completed once, producing one sealed production artifact,
+  but the sole evaluator stopped before aggregate metrics because its public
+  reader expected a bare string where the frozen production schema emits a
+  tagged quality-reason object. Public PR #155 repairs only that strict reader
+  on tree `6732ca730c87c3d85f06de53c497f7bb8f900c18`. The sealed production and
+  every fourth-attempt artifact and invocation are nonreusable. Additive binding
+  5 has SHA-256
+  `ef44d7267b712208a530edc7bf607cf4cc4be112b3075bf9c8ed40e575bf58bf`
+  and requires a wholly new plan and parent after its merge. C1 remains closed;
+  no detector selection, latency, warning, or operational claim exists.
