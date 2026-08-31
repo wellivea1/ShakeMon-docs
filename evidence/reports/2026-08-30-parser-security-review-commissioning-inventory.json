@@ -8,25 +8,40 @@
   ],
   "public_lineage": {
     "repository": "wellivea1/seismic-code",
-    "base_commit": "a1036ffbfb8495cfea3f90d4828fff941e5237a9",
-    "reviewed_source_commit": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
-    "pull_request": 145,
-    "merge_commit": "0d5c360a988decade6fe3f155c53e7d4c4ce43ab",
-    "exact_tree": "065e604f4d83b9ab6a7323879b2c8c7edabfe81b",
-    "changed_files": 7,
-    "additions": 1253,
-    "deletions": 26
+    "base_commit": "0d5c360a988decade6fe3f155c53e7d4c4ce43ab",
+    "reviewed_source_commit": "82bd755ee66cd2ed39eb0fefb4acb603de327111",
+    "pull_request": 146,
+    "merge_commit": "f942189e9be09d9b294f6ad92eead0d264e762d1",
+    "exact_tree": "fac48ca77152087dcc45ae5fdc8c74a88c69147c",
+    "changed_files": 21,
+    "additions": 575,
+    "deletions": 79
   },
   "public_artifacts": [
     {
       "path": "config/parser-security-review-scope-v1.json",
-      "bytes": 18771,
-      "sha256": "d64b1fd060efad95ebaaafd81c80f67d2a2eb111bab8bdcb93263f2a3ddb0658"
+      "bytes": 19200,
+      "sha256": "bec404f1bfbd902766dd061752e61cf5599841b1506df78f9a5f951850f796b1"
     },
     {
       "path": "xtask/src/parser_security_review_scope.rs",
-      "bytes": 33589,
-      "sha256": "23a5d1649ced4e0d4b7efd9eb58ac34cc0c8b6cc1d117479f03f00afa0d9b652"
+      "bytes": 37682,
+      "sha256": "a36e3a655a54cc15126af203c1b32ae7d9ad3a97d63e370050032d12d6d3d20d"
+    },
+    {
+      "path": "xtask/src/parser_caller_limits.rs",
+      "bytes": 786,
+      "sha256": "0c64f5801a9a59392e5106e84f998a881242d7fa2a03cc2c05826afba882d1e8"
+    },
+    {
+      "path": "xtask/src/provider_audit/http1.rs",
+      "bytes": 35720,
+      "sha256": "e37107d8cfc9f05c369af15cc4c36ae7357228f7e00206f504b6ec5420d45fdf"
+    },
+    {
+      "path": "xtask/src/provider_audit/inventory_compare/parser.rs",
+      "bytes": 41797,
+      "sha256": "9153a68f2af9aa4c69b62117e341d0de16e76f90f51aafe171a95eba54e7ae52"
     },
     {
       "path": "tools/run-windows-rt0-sanitizers.ps1",
@@ -55,8 +70,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 77670,
-      "sha256": "0eaceb17431b589bcf200abe9abf228fe78b078e89c0468b0b0afe24463e210d"
+      "bytes": 78216,
+      "sha256": "e6303e378416de60682b9877075347d83f49f2702769b419d370c57644842913"
     }
   ],
   "mechanical_inventory": {
@@ -70,16 +85,17 @@
     "canonical_bytes_required": true,
     "safe_regular_repository_paths_required": true,
     "review_source_paths_present": true,
+    "selected_caller_limit_bindings_verified": true,
     "weakened_human_role_requirements_refused": true,
     "larger_limit_noninheritance_registry_revalidated": true
   },
   "corpus_identity": {
     "schema_version": "eew.fuzz-smoke/15",
     "targets": 16,
-    "files": 193,
-    "bytes": 74706,
-    "deterministic_cases": 42463,
-    "corpus_set_sha256": "41705308484d113586a6c6470bd258579a32e5447c8d109a47a2097e65d97854",
+    "files": 199,
+    "bytes": 74861,
+    "deterministic_cases": 43785,
+    "corpus_set_sha256": "a763037fb4cf41e6ae133cf948de721b64827c7c9771e553720766285e181728",
     "network_access": false,
     "raw_provider_data": false,
     "external_capture_data": false,
@@ -99,6 +115,173 @@
     "remote_campaign_observed": false,
     "longer_scheduled_campaign_observed": false,
     "absence_of_defects_proven": false
+  },
+  "caller_limit_resolution": {
+    "verdict": "pass",
+    "scope": "selected_repository_audit_callers_and_their_active_byte_ceilings",
+    "shared_limit_source": "xtask/src/parser_caller_limits.rs",
+    "parser_profiles": [
+      {
+        "profile_id": "inventory_standard",
+        "entry_point": "parse_channel_text",
+        "maximum_response_bytes": 2097152,
+        "maximum_line_bytes": 16384,
+        "maximum_rows": 15000
+      },
+      {
+        "profile_id": "inventory_large",
+        "entry_point": "parse_channel_text",
+        "maximum_response_bytes": 8388608,
+        "maximum_line_bytes": 16384,
+        "maximum_rows": 50000
+      },
+      {
+        "profile_id": "http_standard",
+        "entry_point": "parse_response_bytes",
+        "maximum_header_bytes": 65536,
+        "maximum_header_fields": 64,
+        "maximum_body_bytes": 2097152
+      },
+      {
+        "profile_id": "http_large",
+        "entry_point": "parse_response_bytes",
+        "maximum_header_bytes": 65536,
+        "maximum_header_fields": 64,
+        "maximum_body_bytes": 8388608
+      }
+    ],
+    "selected_callers": [
+      {
+        "caller_id": "france_seedlink_documentation_audit",
+        "source_path": "xtask/src/provider_audit/documentation.rs",
+        "production_status": "selected_live_capable_provider_documentation_audit_caller_activation_gated",
+        "profile_ids": [
+          "http_standard"
+        ]
+      },
+      {
+        "caller_id": "france_fdsn_station_metadata_audit",
+        "source_path": "xtask/src/provider_audit/france_fdsn_metadata.rs",
+        "production_status": "selected_live_capable_provider_metadata_audit_caller_activation_gated",
+        "profile_ids": [
+          "http_standard",
+          "inventory_standard"
+        ]
+      },
+      {
+        "caller_id": "two_region_inventory_fixture",
+        "source_path": "xtask/src/provider_audit/inventory_compare.rs",
+        "production_status": "selected_offline_synthetic_audit_fixture_no_provider_contact",
+        "profile_ids": [
+          "inventory_large"
+        ]
+      },
+      {
+        "caller_id": "two_region_inventory_live_v2_audit",
+        "source_path": "xtask/src/provider_audit/inventory_compare/live.rs",
+        "production_status": "selected_live_provider_metadata_audit_caller_registration_gated_not_runtime_science",
+        "profile_ids": [
+          "http_large",
+          "inventory_large"
+        ]
+      },
+      {
+        "caller_id": "two_region_inventory_successor_audit",
+        "source_path": "xtask/src/provider_audit/inventory_compare/live/successor.rs",
+        "production_status": "selected_live_provider_metadata_audit_caller_registration_gated_not_runtime_science",
+        "profile_ids": [
+          "http_standard",
+          "inventory_standard"
+        ]
+      }
+    ],
+    "exact_boundary_cases": [
+      {
+        "boundary": "inventory_standard_response_bytes",
+        "maximum": 2097152,
+        "maximum_plus_one": 2097153,
+        "overbound_outcome": "response_too_large"
+      },
+      {
+        "boundary": "inventory_large_response_bytes",
+        "maximum": 8388608,
+        "maximum_plus_one": 8388609,
+        "overbound_outcome": "response_too_large"
+      },
+      {
+        "boundary": "http_header_bytes",
+        "maximum": 65536,
+        "maximum_plus_one": 65537,
+        "overbound_outcome": "response_header_too_large"
+      },
+      {
+        "boundary": "http_header_fields",
+        "maximum": 64,
+        "maximum_plus_one": 65,
+        "overbound_outcome": "malformed_response_header"
+      },
+      {
+        "boundary": "http_standard_body_bytes",
+        "maximum": 2097152,
+        "maximum_plus_one": 2097153,
+        "overbound_outcome": "response_too_large"
+      },
+      {
+        "boundary": "http_large_body_bytes",
+        "maximum": 8388608,
+        "maximum_plus_one": 8388609,
+        "overbound_outcome": "response_too_large"
+      }
+    ],
+    "all_selected_byte_ceiling_relationships_explicit": true,
+    "all_selected_byte_ceilings_have_exact_maximum_and_maximum_plus_one_tests": true,
+    "all_selected_byte_ceilings_reached_by_current_sanitizer_harnesses": true,
+    "exact_inventory_row_count_boundary_verdict": false,
+    "global_parser_security_verdict": false,
+    "provider_or_protocol_limit_guarantee": false
+  },
+  "current_caller_limit_campaigns": {
+    "source_commit": "82bd755ee66cd2ed39eb0fefb4acb603de327111",
+    "source_tree": "fac48ca77152087dcc45ae5fdc8c74a88c69147c",
+    "source_committed_and_clean": true,
+    "runner": "tools/run-windows-rt0-sanitizers.ps1",
+    "command": "& ./tools/run-windows-rt0-sanitizers.ps1 -Target @('inventory_text','http_response')",
+    "rustc": "rustc 1.99.0-nightly (12c36e253 2026-08-10)",
+    "cargo_fuzz": "cargo-fuzz 0.13.2",
+    "sanitizer": "address",
+    "asan_runtime": "clang_rt.asan_dynamic-x86_64.dll",
+    "asan_runtime_sha256": "7f901a239979c49b36a3b18ecd1843f551f94b5879585bded41a650c5b71f35f",
+    "timeout_seconds": 5,
+    "rss_limit_mib": 1024,
+    "campaigns": [
+      {
+        "target": "inventory_text",
+        "encoded_seed_files": 21,
+        "encoded_seed_bytes": 3594,
+        "corpus_sha256": "2829ae78166d96f2961f6688eb4d6221366913288194ed3131d4f311100cd02d",
+        "runs": 100000,
+        "max_len": 262144,
+        "result": "pass",
+        "new_units_added": 1135,
+        "slowest_unit_seconds": 0,
+        "peak_rss_mib": 215,
+        "failure_artifact": null
+      },
+      {
+        "target": "http_response",
+        "encoded_seed_files": 14,
+        "encoded_seed_bytes": 743,
+        "corpus_sha256": "230108c9e7bbf86c5af6e9d68ed4cc047dd42eef9947f98fa1756f9c202ad724",
+        "runs": 100000,
+        "max_len": 262144,
+        "result": "pass",
+        "new_units_added": 526,
+        "slowest_unit_seconds": 0,
+        "peak_rss_mib": 341,
+        "failure_artifact": null
+      }
+    ],
+    "claim_boundary": "exact_current_source_owned_windows_address_sanitizer_campaigns_for_selected_parser_profiles; no defect_absence remote longer campaign cross_platform or independent_review claim"
   },
   "campaign_evidence_artifacts": [
     {
@@ -199,18 +382,20 @@
     {
       "target": "inventory_text",
       "campaign_evidence_id": "inventory_text_campaign",
+      "current_campaign_id": "current_caller_limit_campaigns.inventory_text",
       "sanitizer_max_len_bytes": 262144,
       "executed_units": 100000,
       "campaign_verdict": "pass",
-      "coverage_characterization": "bounded_harness_below_some_selected_repository_caller_response_ceilings_no_global_maximum_verdict"
+      "coverage_characterization": "bounded_semantic_harness_with_exact_selected_standard_and_large_response_maximum_plus_one_refusals_via_compact_seeds_no_exact_row_limit_verdict"
     },
     {
       "target": "http_response",
       "campaign_evidence_id": "http_response_campaign",
+      "current_campaign_id": "current_caller_limit_campaigns.http_response",
       "sanitizer_max_len_bytes": 262144,
       "executed_units": 100000,
       "campaign_verdict": "pass",
-      "coverage_characterization": "bounded_harness_uses_fixed_test_limits_not_every_selected_repository_caller_ceiling"
+      "coverage_characterization": "exact_selected_shared_header_byte_header_field_and_standard_large_body_maximum_plus_one_refusals_via_compact_seeds"
     },
     {
       "target": "capture_envelope",
@@ -311,9 +496,9 @@
   ],
   "current_source_identity": {
     "all_targets_match_a_campaign_identity": true,
-    "basis": "PR_143_artifact_identity_audit_plus_immediately_preceding_exact_source_campaigns; PR_144 and PR_145 changed no listed fuzz target, harness, or parser boundary source",
-    "pr_145_campaigns_run": false,
-    "pr_145_claim": "mechanical_review_scope_and_runner_parity_only"
+    "basis": "historical exact-source campaign identities remain current for 14 unchanged targets; PR_146 exact-source owned campaigns replace the inventory_text and http_response identities after their harness and caller-limit changes",
+    "pr_146_campaigns_run": true,
+    "pr_146_claim": "selected_caller_byte_limit_resolution_and_exact_current_inventory_text_http_response_windows_address_sanitizer_campaigns"
   },
   "human_assignments": {
     "triage_owner": {
@@ -378,10 +563,10 @@
   },
   "authoritative_local_ci": {
     "command": "cargo xtask ci",
-    "exact_source_commit": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
-    "exact_source_tree": "065e604f4d83b9ab6a7323879b2c8c7edabfe81b",
+    "exact_source_commit": "82bd755ee66cd2ed39eb0fefb4acb603de327111",
+    "exact_source_tree": "fac48ca77152087dcc45ae5fdc8c74a88c69147c",
     "exit_code": 0,
-    "rust_nextest_passed": 1751,
+    "rust_nextest_passed": 1756,
     "rust_nextest_failed": 0,
     "rust_nextest_skipped": 0,
     "selected_python_passed": 251,
@@ -392,30 +577,24 @@
     "libmseed_both_reject": 3,
     "libmseed_project_stricter": 6,
     "libmseed_reference_crash_project_reject": 1,
-    "deterministic_fuzz_cases": 42463,
+    "deterministic_fuzz_cases": 43785,
     "review_scope_invariant": "pass",
     "format_check": "pass",
     "workspace_and_fuzz_check": "pass",
     "workspace_all_feature_and_fuzz_clippy": "pass",
-    "doctest_and_rustdoc": "pass",
+    "doctest_and_rustdoc": "pass_rustdoc_7m05s",
     "root_and_fuzz_dependency_policy": "pass_with_configured_warnings",
     "bundled_natural_earth": "pass",
     "ruff_mypy_typos_actionlint_taplo_repository_lints": "pass"
   },
-  "excluded_attempts": [
-    {
-      "attempt": "sandboxed_cargo_xtask_ci",
-      "disposition": "excluded_environment_failure",
-      "detail": "all reached gates including 1751 Rust tests, doctests, differential verification, review-scope verification, map-package verification, and 7m16s warning-denied rustdoc passed; the sandbox then exposed the external Cargo advisory-database lock read-only, and the identical command was rerun on the unchanged clean commit with ordinary access"
-    }
-  ],
+  "excluded_attempts": [],
   "hosted_observation": {
-    "run_id": 33327330877,
-    "head_sha": "222ff08fc50b9b0e2db9670e032b2bdcbd6e72a6",
+    "run_id": 33353271479,
+    "head_sha": "82bd755ee66cd2ed39eb0fefb4acb603de327111",
     "jobs_created": 24,
     "jobs_with_runner_id_zero": 24,
     "jobs_with_empty_steps": 24,
-    "representative_job_id": 99299688355,
+    "representative_job_id": 99370527032,
     "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
     "hosted_test_evidence": false,
     "hosted_sanitizer_evidence": false,
@@ -424,6 +603,7 @@
     "independent_execution_evidence": false
   },
   "gate_verdicts": {
+    "l1_selected_parser_caller_limit_resolution": "pass",
     "parser_security_review_scope_inventory": "pass",
     "parser_security_review_commissioning": "not_ready",
     "independent_parser_security_review": "not_run",
@@ -438,8 +618,6 @@
     "independent_review_execution_and_finding_disposition",
     "observed_remote_sanitizer_campaigns",
     "longer_scheduled_owned_campaigns",
-    "inventory_text_selected_caller_ceiling_disposition_or_matching_campaign",
-    "http_response_selected_caller_ceiling_disposition_or_matching_campaign",
     "production_transport_authentication_disposition",
     "future_parser_coverage"
   ],
@@ -467,5 +645,5 @@
     "invalid_or_stale": 0,
     "software_complete": false
   },
-  "next_bounded_action": "register_and_resolve_the_inventory_text_and_http_response_selected_caller_ceiling_relationships_before_any_review_can_inherit_a_limit_verdict; human_role_assignment_and_review_execution_remain_separate_named_inputs"
+  "next_bounded_action": "commission_the_exact_independent_parser_security_review_when_named_triage_and_reviewer_inputs_are_supplied; while_those_human_inputs_remain_missing_continue_existing_reference_host_remediation_and_a_materially_new_preregistered_C1_strategy_without_provider_contact"
 }

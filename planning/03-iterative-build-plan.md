@@ -101,8 +101,9 @@ For every selected production caller of an untrusted parser:
 - otherwise retain the larger caller as unclaimed, dormant, or non-production;
 - prohibit verdict inheritance from a narrower harness.
 
-The immediate unresolved relationships are `inventory_text` and
-`http_response`.
+The first L1 package covers the selected `inventory_text` and `http_response`
+audit callers. Every future selected caller must satisfy the same gate without
+inheriting a narrower harness verdict.
 
 Exit gate:
 

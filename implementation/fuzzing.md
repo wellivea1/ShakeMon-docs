@@ -105,13 +105,13 @@ mismatched, non-ASCII, or over-input-bound text retains no provider reason,
 including when an unsafe byte occurs after the 160-byte output limit. Rejected
 identity values are not copied into diagnostics.
 
-The reviewed corpus under `fuzz/corpus/inventory_text/` contains 15
-project-authored metadata-only seeds: valid NZ/CX shapes plus duplicate,
-header/column, blank-line, numeric, timestamp, selector, valid bounded error,
-later-line, truncation, status-mismatch, and unsafe-error cases. The stable
-smoke gate executes 3,657 deterministic cases from 2,376 encoded bytes, with
+The reviewed corpus under `fuzz/corpus/inventory_text/` contains 21
+project-authored metadata-only seeds, including valid NZ/CX shapes, malformed
+and duplicate semantics, bounded error cases, and exact-only standard/large
+response-overbound directives. The stable smoke gate executes 5,267
+deterministic cases from 3,594 encoded bytes, with
 corpus SHA-256
-`ed4853044f0467cc76739552b79a56463efc855cd4583c24a73199f5f0e8cb1c`.
+`2829ae78166d96f2961f6688eb4d6221366913288194ed3131d4f311100cd02d`.
 It performs no DNS or network work and contains no provider-derived bytes.
 
 The pinned sanitizer command is:
@@ -120,18 +120,12 @@ The pinned sanitizer command is:
 cargo +nightly-2026-08-11 fuzz run inventory_text -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024
 ```
 
-The original parser campaign at implementation commit
-`2ff77002e4e1d49c8200303cec437cd889e8a399` remains recorded in
-[`2026-08-12-two-region-inventory-executor-fixture.md`](../evidence/reports/2026-08-12-two-region-inventory-executor-fixture.md).
-The version-3 error-boundary campaign also completed 100,000 Windows x86-64
-AddressSanitizer executions in three seconds with final coverage 700, feature
-count 1,625, peak reported RSS 157 MiB, and no crash, hang, timeout, or failure
-artifact. Its first launch lacked the matching runtime DLL and exited before
-parser execution; the passing invocation prepended the installed Visual Studio
-18 x64 runtime directory to `PATH` and used a disposable corpus copy. LibFuzzer
-reported 377 final inputs/44 KiB while 385 files/45,986 bytes were present in
-that directory. The verified disposable corpus and empty artifact directory
-were removed; the 15 committed seeds were unchanged.
+Exact public PR #146 makes arbitrary inputs exercise both selected caller
+profiles and uses compact expansion to reach 2-MiB/8-MiB response maximum plus
+one. Its exact-source Windows AddressSanitizer campaign passed 100,000 units at
+`max_len=262144`, with 215-MiB peak RSS and no crash, hang, timeout, sanitizer
+finding, or failure artifact. Exact results and predecessor lineage are in the
+canonical commissioning inventory.
 
 ### Narrow HTTP/1.1 response parser
 
@@ -146,12 +140,13 @@ over-limit bodies, and stalled reads fail with explicit categories. HTTP policy
 such as status, redirect, authentication, cookie, encoding, and media-type
 acceptance remains a separate fail-closed validator.
 
-The ten reviewed project-authored seeds under `fuzz/corpus/http_response/` cover
+The 14 reviewed project-authored seeds under `fuzz/corpus/http_response/` cover
 valid length/chunked/close responses plus empty, ambiguous, duplicate,
-truncated, oversized, malformed-chunk, and forbidden-header shapes. The stable
-gate executes 2,462 deterministic cases from 651 encoded bytes, with corpus
+truncated, oversized, malformed-chunk, forbidden-header, and exact selected
+header/field/body overbound shapes. The stable gate executes 3,258 deterministic
+cases from 743 encoded bytes, with corpus
 SHA-256
-`0f921b019d2676072527846b385292fb09cd1a81c6ba516bdf941992c2840534`.
+`230108c9e7bbf86c5af6e9d68ed4cc047dd42eef9947f98fa1756f9c202ad724`.
 It opens no resolver or socket and contains no provider-derived bytes.
 
 The pinned sanitizer command is:
@@ -160,15 +155,12 @@ The pinned sanitizer command is:
 cargo +nightly-2026-08-11 fuzz run http_response -- -runs=100000 -max_len=262144 -timeout=5 -rss_limit_mb=1024
 ```
 
-The pinned Windows x86-64 AddressSanitizer campaign completed 100,000 executions
-in one second with final coverage 619, feature count 1,366, peak reported RSS
-201 MiB, and no crash, hang, timeout, or failure artifact. It used a disposable
-copy of the ten seeds; libFuzzer reported a final 311-input/23-KiB internal
-corpus while 313 files were present in the temporary directory. That diagnostic
-difference is preserved. The 303 generated files and empty artifact directory
-were removed with the verified temporary root, and the committed corpus stayed
-at ten files. The target is also configured in the pinned Linux CI matrix, whose
-remote result remains unobserved.
+Exact public PR #146 makes arbitrary inputs exercise both selected HTTP profiles
+and uses compact cases for the shared 64-KiB/64-field headers and 2-MiB/8-MiB
+bodies. Its exact-source Windows AddressSanitizer campaign passed 100,000 units
+at `max_len=262144`, with 341-MiB peak RSS and no crash, hang, timeout,
+sanitizer finding, or failure artifact. The target remains configured in the
+pinned Linux CI matrix, whose current billing-refused result is unobserved.
 
 ### Format-1 capture readers
 
@@ -260,43 +252,43 @@ their fuzz entry points, parser/repository source paths, exact corpus identities
 campaign limits, production-limit sources, and the PR #144 larger-limit
 registry. It enforces identical target and limit sets across `fuzz/Cargo.toml`,
 the hosted matrix, and the clean-tree Windows runner. The runner now includes
-the three older provider-side targets; that registration is not a new campaign.
+the three older provider-side targets.
 
-Current smoke schema 15 reports 193 files, 74,706 bytes, and 42,463 cases with
+Exact public PR #146 extends that same canonical invariant with shared selected-
+caller limit bindings for the five affected audit callers and fresh exact-
+source campaigns for the two changed targets. Current smoke schema 15 reports
+199 files, 74,861 bytes, and 43,785 cases with
 corpus-set SHA-256
-`41705308484d113586a6c6470bd258579a32e5447c8d109a47a2097e65d97854`.
+`a763037fb4cf41e6ae133cf948de721b64827c7c9771e553720766285e181728`.
 Every target has one bounded 100,000-unit owned Windows AddressSanitizer
 campaign identity, either exact-current or preserved by an exact source-hash
 audit. The canonical campaign and commissioning inventory is
 `../evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.{md,json}`.
 
-The scope distinguishes coverage rather than flattening it. In particular,
-`inventory_text` has selected repository-caller response ceilings above the
-262,144-byte campaign input bound, while `http_response` fuzzes fixed test
-`ResponseLimits` rather than every selected caller ceiling. Those campaigns
-retain bounded verdicts only. StationXML/source/package larger compiled maxima
-remain dormant and `not_run_no_inherited_verdict`.
+The scope distinguishes coverage rather than flattening it. Compact cases reach
+the selected 2-MiB/8-MiB inventory response, 64-KiB/64-field HTTP header, and
+2-MiB/8-MiB HTTP body maximum-plus-one boundaries even though the encoded
+campaign input remains 262,144 bytes. Inventory semantic rows remain bounded
+without an exact row-count verdict. StationXML/source/package larger compiled
+maxima remain dormant and `not_run_no_inherited_verdict`.
 
 ## Remaining SEC-001 scope
 
 Global SEC-001 remains open. Before externally supplied capture or a production
 adapter is accepted, it still requires:
 
-1. registered resolution of the `inventory_text` and `http_response` selected-
-   caller ceiling relationships, without inheriting a broader sanitizer
-   verdict;
-2. observed pinned Linux sanitizer campaigns and supported-platform parser
+1. observed pinned Linux sanitizer campaigns and supported-platform parser
    checks;
-3. reviewed crash/hang minimization and regression-corpus provenance for any
+2. reviewed crash/hang minimization and regression-corpus provenance for any
    future finding;
-4. a named triage owner and longer scheduled campaign budget before R1;
-5. a named independent reviewer, independence attestation, accepted exact
+3. a named triage owner and longer scheduled campaign budget before R1;
+4. a named independent reviewer, independence attestation, accepted exact
    scope, review execution, and finding disposition;
-6. a provider-specific transport-authentication threat disposition before a
+5. a provider-specific transport-authentication threat disposition before a
    production live adapter (ADR-0008 covers only the two-request metadata
    audit);
-7. an ADR if evidence changes a format, parser dependency, or unsafe-code policy;
-8. an equivalent shared production-entry-point boundary for each future
+6. an ADR if evidence changes a format, parser dependency, or unsafe-code policy;
+7. an equivalent shared production-entry-point boundary for each future
    untrusted parser.
 
 The local reader evidence and mechanical review inventory do not authorize

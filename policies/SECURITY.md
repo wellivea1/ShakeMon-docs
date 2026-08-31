@@ -290,24 +290,24 @@ provider transport-authentication decision remain open.
 
 Exact public PR #145 adds a strict canonical parser-security review scope and
 requires the same 16 target/limit pairs in the fuzz manifest, hosted sanitizer
-matrix, and clean-tree Windows runner. It binds parser/repository source paths,
-the exact 193-file/42,463-case corpus, campaign-limit relationships, production-
-limit sources, the PR #144 dormant-limit registry, required human roles, eight
-review questions, and non-claims. The Windows runner now includes the three
-older provider-side targets, but no new campaign is inferred. One exact local
-aggregate passes 1,751 Rust tests and all other gates; hosted run `33327330877`
-executed zero steps and supplies no hosted evidence.
+matrix, and clean-tree Windows runner. Exact public PR #146 extends that same
+invariant with shared selected-caller limits for five audit callers, six compact
+maximum-plus-one cases, and exact-source Windows AddressSanitizer campaigns for
+`inventory_text` and `http_response`. The current scope binds parser/repository
+source paths, the exact 199-file/43,785-case corpus, campaign-limit and selected-
+caller relationships, production-limit sources, the PR #144 dormant-limit
+registry, required human roles, eight review questions, and non-claims. One
+exact local aggregate passes 1,756 Rust tests and all other gates; hosted run
+`33353271479` executed zero steps and supplies no hosted evidence.
 
-The mechanical review inventory passes, but commissioning remains not ready.
-The triage owner and independent reviewer are unassigned; no independence
-attestation, scope acceptance, review execution, finding disposition, or review
-verdict exists. The registry also makes clear that `inventory_text` is bounded
-below some selected repository-caller response ceilings and `http_response`
-uses fixed test limits rather than every selected caller ceiling. Those two
-relationships require registered disposition or matching campaigns before any
-broader limit verdict can be inherited. Remote/longer campaigns, transport
-authentication, future parsers, global SEC-001, G04, and activation remain
-open.
+The mechanical review inventory and L1 selected-caller byte-limit gate pass,
+but commissioning remains not ready. The triage owner and independent reviewer
+are unassigned; no independence attestation, scope acceptance, review
+execution, finding disposition, or review verdict exists. The compact cases do
+not establish an exact inventory row-count or global-parser verdict, and no
+verdict is inherited by a future or unselected caller. Observed remote/longer
+campaigns, transport authentication, future parsers, global SEC-001, G04, and
+activation remain open.
 
 ## Supported versions
 
