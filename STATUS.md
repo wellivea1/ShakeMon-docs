@@ -16,17 +16,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        575a9d65164ac5a8b1dda2a26bd9648373d25ad5
-Public tree:        941c0251fe7ebc4842868725d088ae2c209b11e3
+Public main:        728c8dbbe87bdf8dd37d171458837b2c8fa930fb
+Public tree:        0c2ab3966f8f3aef252dda6b2601945d942fdf9f
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0013 public prerequisite merged
+Current iteration:  Iteration 3; EXP-0013 corrected retry binding prepared
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,758 Rust tests
+1,759 Rust tests
 257 selected locked Python tests; 1 external-XSD test deselected
 22 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
@@ -35,7 +35,7 @@ platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
 Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33373555925
+environment execution remain unobserved because GitHub Actions run 33378003879
 refused all 24 jobs before any workflow step under the account billing/spending
 condition. The complete run history is retained in the canonical evidence;
 this status records only the current limitation.
@@ -132,25 +132,38 @@ preselected GSC HNZ stream is canonically typed acceleration. The result parent
 remained empty and the evaluator did not run. This is terminal
 `insufficient_evidence`, not a natural metric or C1 result.
 
-ADR-0076 and EXP-0013 preregistered the distinct successor before public
-implementation or new private reaccess. Public PR #151 now merges the exact
-typed GSC `M/S**2` acceleration and PASC `M/S` velocity prerequisite at public
-main `575a9d65164ac5a8b1dda2a26bd9648373d25ad5`. The dual-unit fixture, typed
-value-free plan, exporter/evaluator identities, review aids, legacy EXP-0012
-reader, and unit mutations pass the complete local gate. This is
-synthetic/component evidence only. No private EXP-0013 reaccess, natural
-result, detector selection, latency, or warning claim has occurred.
+ADR-0076 and EXP-0013 preregistered the distinct typed-unit successor. Public
+PR #151 merged the GSC `M/S**2` acceleration and PASC `M/S` velocity
+prerequisite. Its first exact-bound private attempt completed one new value-free
+plan, then the sole exporter refused a valid contiguous partial edge window
+before atomic serialization because its ownership helper incorrectly required
+all grid slots. The result parent remained empty and the evaluator did not run.
+No natural metric, plot, or human review exists; this is an invalid engineering
+attempt, not a scientific or C1 verdict.
+
+A public source-only audit also found that trailing partial edges could retain
+filter state for the following window. No such bridge was emitted, inspected,
+or used in a metric. Public PR #152 fixes both ownership cardinality and the
+already-frozen visible-discontinuity reset semantics. Exact clean-tree local
+`cargo xtask ci` passes on corrected main
+`728c8dbbe87bdf8dd37d171458837b2c8fa930fb`, tree
+`0c2ab3966f8f3aef252dda6b2601945d942fdf9f`. Stream, day, unit,
+representation, band, threshold, split, metric, tolerance, sample floor,
+review, schema, resource, and claim boundaries are unchanged.
 
 The additive execution binding is:
 
 ```text
 evidence/experiments/EXP-0013-typed-native-passband-execution-binding.json
+evidence/experiments/EXP-0013-typed-native-passband-execution-binding-2.json
 ```
 
-It binds the exact public tree, registration, ADR, predecessor report, source
-and lock hashes, schemas, commands, caps, invocation counts, and non-reuse
-rules. Private access remains prohibited until internal main contains that
-binding and its identities are reverified.
+The second additive binding retains the immutable registration and first
+binding, records the spent invalid attempt, binds corrected public tree and
+source hashes, and authorizes no corrected access until internal `main` contains
+it. The failed plan, parent, and invocation counts are nonreusable. A corrected
+attempt requires a new planner invocation and an entirely new verified-empty
+parent with network disabled.
 
 Current scientific capabilities and gaps:
 
@@ -190,7 +203,9 @@ new-C1 work; do not add another parser-review preparation layer.
 ```text
 S1. PASS — retain EXP-0012 terminal evidence; ADR-0076/EXP-0013 preregistered.
 S2a. PASS — EXP-0013 dual-unit public prerequisite merged and locally gated.
-S2b. Merge the exact additive binding, then execute one fresh attempt in the
+S2b. INVALID — first EXP-0013 attempt stopped before artifact or metric; PR #152
+     repairs the public partial-edge ownership/state boundary and passes locally.
+S2c. Merge binding 2, then execute one entirely fresh corrected attempt in the
      registered no-reuse, no-clobber, network-disabled order.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
@@ -232,6 +247,8 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. The next
-unblocked bounded action is to merge the exact EXP-0013 execution binding,
-confirm both repositories and all bound identities, then invoke the new
-value-free planner exactly once without opening or reusing the EXP-0012 plan.
+unblocked bounded action is to merge
+`EXP-0013-typed-native-passband-execution-binding-2.json`, confirm both
+repositories and every bound identity, then invoke an entirely new value-free
+planner exactly once without opening or reusing either the EXP-0012 plan or the
+spent EXP-0013 attempt plan.
