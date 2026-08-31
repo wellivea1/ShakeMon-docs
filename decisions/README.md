@@ -83,3 +83,4 @@ Accepted decisions:
 - [`0075-use-native-sensitivity-passband-for-first-detector-development.md`](0075-use-native-sensitivity-passband-for-first-detector-development.md)
 - [`0076-preserve-typed-native-quantities-for-first-detector-development.md`](0076-preserve-typed-native-quantities-for-first-detector-development.md)
 - [`0077-factor-gate-a-decoder-conformance-from-typed-production-comparison.md`](0077-factor-gate-a-decoder-conformance-from-typed-production-comparison.md)
+- [`0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md`](0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md)

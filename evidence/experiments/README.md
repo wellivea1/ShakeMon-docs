@@ -224,3 +224,15 @@ Current records:
   production, evaluator, metric, plot, or review. There is no same-lineage
   retry or profile relaxation. Canonical evidence is
   `../reports/2026-08-31-exp0014-qualified-admitted-sample-evaluation.{md,json}`.
+- `EXP-0015` — registered observed miniSEED header-profile inventory.
+  ADR-0078 preserves EXP-0014's terminal result and separates value-free
+  profile discovery from scientific comparison. The unchanged ten waveform
+  objects, two streams, five intervals, and exactly 197,683 records must be
+  censused through the existing strict header inspector without sample decode,
+  StationXML, catalogs, or predecessor private artifacts. Registration SHA-256
+  is `252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`.
+  A public command, full local gate, merge, and separate exact internal binding
+  must precede the sole private invocation. Even a complete inventory cannot
+  pass Gate A or C1 or qualify a profile; it may only identify profiles that
+  require project-authored production/libmseed/locked-ObsPy qualification
+  before a future distinct C1 registration.

@@ -312,13 +312,19 @@ The registered stop rule closes EXP-0014, DSP Gate A, and C1 at
 production, evaluator, metrics, plots, or human review. Do not retry EXP-0014
 or add, substitute, or relax a profile in that lineage.
 
-The next scientific action is an ADR and distinct preregistered header-only
-observed-profile inventory over the unchanged receipt. It may record exact
-profile predicates but no amplitudes. After that result, reproduce each
-candidate profile with project-authored bytes and require exact project-
-decoder, official-libmseed, and locked-ObsPy qualification before registering a
-new C1 attempt. Do not reuse EXP-0012/0013 amplitude artifacts or outcomes, and
-do not treat profile discovery as natural-waveform or detector evidence.
+ADR-0078 and EXP-0015 now freeze the distinct header-only observed-profile
+inventory over the unchanged receipt. Registration SHA-256 is
+`252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`.
+Implement only its all-record deterministic signature aggregation, exact
+accounting, zero sample-decoder/StationXML/catalog counters, mutations, atomic
+no-clobber output, and caps. Pass and merge the complete public gate, then merge
+one separate exact internal binding before the sole private invocation.
+
+After that result, reproduce every required candidate profile with project-
+authored bytes and require exact project-decoder, official-libmseed, and locked-
+ObsPy qualification before registering a new C1 attempt. Do not reuse
+EXP-0012/0013/0014 amplitude artifacts or outcomes, and do not treat profile
+discovery as natural-waveform or detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -426,10 +432,10 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, retain the terminal EXP-0014 result, accept the required ADR,
-and preregister the bounded header-only observed-profile inventory before any
-further private access. Continue only along the evidence-backed branch it
-permits. Do not rebuild the decoder, exporter, or locked Python framework.
-Continue only concrete H1 user-testing fixes.
+remain absent, implement and gate the registered EXP-0015 header-only inventory,
+merge it publicly, and merge one exact internal binding before its sole private
+invocation. Continue only along the evidence-backed branch it permits. Do not
+rebuild the decoder, exporter, or locked Python framework. Continue only
+concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

@@ -2986,3 +2986,12 @@ further private access, followed by public authored-byte/project/libmseed/
 locked-ObsPy qualification before a new C1 registration. Completion counts
 remain 21 implemented, 25 partial, and 50 not implemented. No detector,
 latency, warning, public-candidate, or operational claim follows.
+
+ADR-0078 and EXP-0015 registration SHA-256
+`252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`
+now freeze that distinct prerequisite. It must census all 197,683 records with
+the existing strict header inspector, zero sample-decoder/StationXML/catalog
+access, exact deterministic profile aggregates, one atomic output, and fixed
+caps. Public implementation and a separate exact binding must merge before its
+sole private invocation. Even a complete inventory changes no row state and
+cannot pass Gate A or C1 or qualify a profile.
