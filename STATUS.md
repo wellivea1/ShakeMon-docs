@@ -1,4 +1,4 @@
-# Project status — 2026-08-30
+# Project status — 2026-08-31
 
 This file is the current execution cursor. Historical commits, workflow runs,
 experiments, and detailed evidence remain in Git history, ADRs, and canonical
@@ -16,17 +16,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        f942189e9be09d9b294f6ad92eead0d264e762d1
-Public tree:        fac48ca77152087dcc45ae5fdc8c74a88c69147c
+Public main:        dbfba1c0b32ec2ba2e6a8161f5aae5378b2a0ec6
+Public tree:        d64ab9ef48fc16d9f77065313fd3c6406a1f29ff
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3 after terminal C1/DSP Gate-A failures
+Current iteration:  Iteration 3; S1 successor registered, S2 unexecuted
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,756 Rust tests
+1,757 Rust tests
 251 selected locked Python tests
 22 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
@@ -126,6 +126,14 @@ EXP-0010, and EXP-0011 lineages are terminal as registered: insufficient or
 failed. They must not be retried, threshold-weakened, shifted, interpolated, or
 reinterpreted.
 
+ADR-0075 and EXP-0012 register a materially different successor for the first
+transparent detector: exact GSC HNZ and PASC HHZ native-100 Hz vertical data,
+StationXML scalar-sensitivity normalization, and causal 0.5–20 Hz passband,
+with response removal, resampling, and orientation explicitly absent. Public
+PR #147 supplies the merged end-to-end NumPy/SciPy contract and passes the full
+local gate. No natural harness, private access, C1 result, or detector selection
+exists yet.
+
 Current scientific capabilities and gaps:
 
 ```text
@@ -162,8 +170,9 @@ new-C1 work; do not add another parser-review preparation layer.
 ### Scientific lane in parallel
 
 ```text
-S1. Register a materially new C1 strategy.
-S2. Establish one C1-passing supported stream/processing class.
+S1. PASS — ADR-0075/EXP-0012 and the merged public end-to-end contract.
+S2. Implement and merge the frozen public-only EXP-0012 natural harness, bind
+    it internally, then execute the one authorized fresh offline comparison.
 S3. Select one transparent detector/P-picker baseline.
 S4. Implement association, point-source location, magnitude state, and arrivals.
 S5. Add ground motion, intensity, impact, and decision products.
@@ -203,5 +212,7 @@ applicable hard gate pass. An RT0 result would establish raw acquisition only,
 not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
-record the precise input once, and leave a clean resumable checkpoint. Do not
-label a component, review inventory, or no-go disposition as the overall goal.
+record the precise input once, and leave a clean resumable checkpoint. The next
+unblocked bounded action is the public-only EXP-0012 natural exporter/evaluator
+and mutation harness. Do not access the private corpus before the exact public
+merge and additive internal execution binding.

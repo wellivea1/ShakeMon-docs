@@ -118,3 +118,16 @@ Current records:
   `999154881a155fde430fa93be71df0952857c5c495c1acd66cd295e436306e17`)
   require the first even next-fast length. The first export is nonreusable; no
   corrected implementation or private reaccess has occurred.
+- `EXP-0012` — registered native-rate sensitivity-passband successor. ADR-0075
+  narrows the first detector's consumed representation to the exact GSC HNZ
+  strong-motion and PASC HHZ broadband vertical streams at native 100 Hz. It
+  retains exact StationXML scalar-sensitivity provenance and a causal
+  second-order 0.5 Hz high-pass plus second-order 20 Hz low-pass, while
+  explicitly removing full response inversion, resampling, and orientation
+  from this Gate-A scope. Public PR #147 supplies an independent NumPy/SciPy
+  end-to-end fixture through actual miniSEED, StationXML, component, health,
+  streaming-state, warmup, and gap-reset seams. The fixture and complete local
+  gate pass, but no natural harness, private access, C1 result, detector
+  selection, latency, warning, or operational claim exists yet. Registration
+  SHA-256 is
+  `1b9540bfeebc9e95e2ceae7e6fbd3a15dd6f901378a6579034884585df42caf5`.
