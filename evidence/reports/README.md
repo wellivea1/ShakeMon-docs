@@ -947,4 +947,15 @@ Current RT0 format and control-artifact evidence:
   lineage retry, threshold revision, single-stream narrowing, detector tuning
   or selection, protected comparison, latency, warning, and operational claims
   remain unauthorized. The next action is a public-code and project-authored-
-  fixture contract audit before any genuinely new preregistered successor.
+  fixture contract audit before any genuinely new preregistered successor; and
+- [`2026-08-31-exp0013-public-contract-audit.md`](2026-08-31-exp0013-public-contract-audit.md)
+  and its [machine report](2026-08-31-exp0013-public-contract-audit.json), the
+  public-only audit that reproduced no value-independent decoder, typed-scalar,
+  causal-filter, exporter, or evaluator defect. Public PR #156 adds an exact
+  200-sample multi-frame big-endian miniSEED 2 Steim-2 profile and composes the
+  typed SciPy fixture through the Python metric boundary. All factorized
+  contracts pass, but no single committed fixture yet runs authored miniSEED
+  and StationXML through the Rust production artifact into the independent
+  evaluator. EXP-0013 and DSP Gate A/C1 remain failed; a new ADR must accept a
+  factorized independent-reference strategy before a public fixture bundle,
+  genuinely new preregistration, or any private reaccess.
