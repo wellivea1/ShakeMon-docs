@@ -80,3 +80,4 @@ Accepted decisions:
 - [`0072-require-verify-only-windows-host-remediation-evidence.md`](0072-require-verify-only-windows-host-remediation-evidence.md)
 - [`0073-implement-read-only-windows-host-verifier.md`](0073-implement-read-only-windows-host-verifier.md)
 - [`0074-require-typed-activation-bound-rt0-ordinary-logging.md`](0074-require-typed-activation-bound-rt0-ordinary-logging.md)
+- [`0075-use-native-sensitivity-passband-for-first-detector-development.md`](0075-use-native-sensitivity-passband-for-first-detector-development.md)

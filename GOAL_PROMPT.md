@@ -1,4 +1,4 @@
-# `/goal` — Close the remaining RT0 commissioning gates and restart scientific progress without framework churn
+# `/goal` — Close RT0 commissioning and execute the frozen EXP-0012 scientific path
 
 You are the principal implementation agent for this experimental earthquake
 early-warning repository.
@@ -25,8 +25,8 @@ Expected public state when this prompt was written:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       f942189e9be09d9b294f6ad92eead0d264e762d1
-Public tree:       fac48ca77152087dcc45ae5fdc8c74a88c69147c
+Public main:       dbfba1c0b32ec2ba2e6a8161f5aae5378b2a0ec6
+Public tree:       d64ab9ef48fc16d9f77065313fd3c6406a1f29ff
 Completion rows:  21 implemented / 25 partial / 50 not implemented
 Hosted CI:         unobserved; account billing prevents jobs from starting
 ```
@@ -94,8 +94,9 @@ activation instance and every applicable hard gate pass.
 
 C1/DSP Gate A remains closed after the terminal EXP-0005, EXP-0008, EXP-0009,
 EXP-0010, and EXP-0011 lineages. Do not tune or select a real detector using
-those lineages. Any scientific successor must be genuinely new and
-preregistered before protected or private access.
+those lineages. ADR-0075/EXP-0012 now freeze the genuinely new native-rate
+vertical sensitivity-passband successor. It remains unexecuted and does not
+authorize detector tuning, protected access, latency, or warning claims.
 
 ## 4. Active live-data lane
 
@@ -176,21 +177,23 @@ accuracy, event detection, warning time, or operational qualification.
 
 Capture readiness does not replace the EEW scientific path.
 
-### S1 — Register a genuinely new C1 strategy
+### S1 — Complete
 
-The registration must differ materially from the closed lineages and state:
+ADR-0075 and EXP-0012 freeze the exact GSC HNZ/PASC HHZ native-100 Hz vertical
+representation, scalar-sensitivity provenance, causal 0.5–20 Hz passband,
+strict metrics, review classes, non-reuse rules, and private-access order.
+Public PR #147 merges the independent end-to-end contract. This completes
+registration only; it is not a natural-signal or C1 pass.
 
-- why the prior natural-signal comparisons failed;
-- the new reference or supported stream representation;
-- exact public fixtures that exercise the cross-language contract end to end;
-- frozen metrics, tolerances, corpus, exclusions, and stop rules;
-- protected/private access sequence.
+### S2 — Execute the frozen EXP-0012 path
 
-Do not weaken prior thresholds or reinterpret sealed artifacts.
-
-### S2 — Obtain one C1-passing stream class
-
-Only a passing stream class may enter real detector selection.
+Implement only the registered public natural exporter/evaluator, mutations,
+and failure tests using public code and project-authored fixtures. Pass and
+merge the full local gate, then merge one exact internal execution binding.
+Only afterward reverify the existing immutable receipt, build the value-free
+vertical sample plan, and run one fresh no-clobber exporter/evaluator attempt
+with network disabled. Retain every failure and review class. Do not tune or
+select a detector unless both registered streams pass the frozen gate.
 
 ### S3 — Select one transparent detector/P-picker baseline
 
@@ -295,7 +298,9 @@ campaign endpoint.
 
 Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
-While those human inputs are absent, continue L3 through the existing protected
-reference-host contracts and prepare a genuinely new S1 C1 proposal. Continue
-only concrete H1 user-testing fixes. Keep provider execution disabled until
-L1–L4 all pass and an exact activation instance authorizes the minimal RT0 run.
+Use the existing L3 protected contracts only when the exact approved remediation
+input and separate host-mutation authority are available. While those inputs
+remain absent, execute the public-only EXP-0012 S2 harness and its frozen
+binding/access sequence. Continue only concrete H1 user-testing fixes. Keep
+provider execution disabled until L1–L4 all pass and an exact activation
+instance authorizes the minimal RT0 run.
