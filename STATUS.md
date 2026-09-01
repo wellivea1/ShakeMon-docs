@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        f7b15913a674905d06f6706557ba930fc0d7672a
 Public tree:        3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0017 attempts 1/2 invalid; binding 3 next
+Current iteration:  Iteration 3; EXP-0017 terminal insufficient; distinct C1 plan next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -488,8 +488,23 @@ Additive binding 3 is
 `evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
 SHA-256
 `0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
-It must reach internal main before a wholly fresh attempt 3, with both prior
-parents, artifacts, invocations, states, and outcomes forbidden.
+It merged through internal PR #167 before a wholly fresh attempt 3. Receipt,
+preflight, compact planning, and production passed exactly. The evaluator
+validated both sidecars, froze its independent reference, passed the repaired
+epoch boundary, and reached both stream metrics plus an in-memory numerical
+verdict. Required diagnostic generation then exceeded the 57,574,723 bytes
+remaining under the immutable total artifact cap. Atomic cleanup left no
+diagnostic directory or aggregate result; no metric, numerical verdict, or
+human review is observable.
+
+The cap enforcement worked as registered. The cap-violation stop rule kills
+the attempt, and missing complete metric/review evidence closes EXP-0017, DSP
+Gate A, and C1 at terminal `insufficient_evidence`. Canonical evidence is
+`evidence/reports/2026-09-01-exp0017-observed-profile-qualified-admitted-sample-evaluation.{md,json}`;
+JSON SHA-256 is
+`cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
+There is no same-lineage retry, cap increase, diagnostic-selection/encoding
+change, detector selection, or EXP-0017 private-artifact reuse.
 
 ## 5. Immediate execution order
 
@@ -572,9 +587,13 @@ S4h4. INVALID/REPAIRED — binding 2 merged; attempt 2 passed preflight, plan,
        production, and the repaired summary boundary but hit an ambiguous
        StationXML epoch-response lookup before metrics or verdict. PR #170
        validates the exact enumerated channel response and passes locally.
-S4h5. NEXT — merge additive binding 3, forbid every attempt-1/2 artifact, create
-       a wholly new parent, and run all four commands fresh exactly once.
-       Commit terminal evidence before detector work.
+S4h5. INSUFFICIENT — binding 3 merged; attempt 3 passed receipt, preflight,
+       plan, production, both repaired evaluator boundaries, and reached metric
+       computation. Required diagnostics exceeded the immutable artifact cap;
+       atomic cleanup left no emitted result or review. EXP-0017 is terminal.
+S4h6. NEXT — reconcile the canonical plan and preregister a genuinely distinct
+       scientific C1 strategy before any new private access. Do not convert the
+       EXP-0017 resource outcome into a same-lineage cap or encoding relaxation.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -626,10 +645,12 @@ waveform claim. EXP-0017 now preregisters the distinct natural successor under
 machine registration SHA-256
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
 PR #167 has merged its fresh preflight and compact value-free plan identities.
-PR #168 has merged its fresh production, split admitted/candidate, independent
+PR #168 merged its fresh production, split admitted/candidate, independent
 evaluation, diagnostic, and review identities. Attempts 1 and 2 under bindings
-1 and 2 are invalid and spent before metrics or verdict. PRs #169 and #170 have
-merged the exact-byte summary and exact-epoch response-selection repairs.
-Additive binding 3 named above must merge next; only then run a wholly fresh
-attempt. Do not open or reuse either prior attempt or any private EXP-0012,
-EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
+1 and 2 are invalid. PRs #169 and #170 merged the exact-byte summary and exact-
+epoch response-selection repairs. Binding 3 then merged before attempt 3,
+which closed terminal `insufficient_evidence` at the registered diagnostic cap.
+Do not retry, enlarge the cap, change review/encoding, or open/reuse any
+EXP-0017 or private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact
+or outcome. Reconcile the plan and register a genuinely distinct C1 strategy;
+detector selection remains unauthorized.
