@@ -3184,12 +3184,55 @@ SHA-256
 `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
 It inherits and revalidates 24 unchanged binding-1 locks, replaces exactly the
 two repaired source/test hashes, freezes one new invocation of each command,
-and requires a wholly new parent with zero attempt-1 reuse. It must merge before
-any new private access.
+and requires a wholly new parent with zero attempt-1 reuse. It merged through
+internal PR #166 before attempt 2.
 
-The complete public implementation, invalid attempt, repair, and binding-2
-preparation still supply no natural scientific result and change no row state:
+Attempt 2 again reverified all 33 receipt objects, qualified all 197,683
+headers, committed the same 2,134 value-free record rows and 815,715 candidate-
+valid samples, and completed one atomic 76,618,941-byte production export. Its
+evaluator passed the repaired serialized-summary boundary, froze its independent
+StationXML/scalar/filter reference, and opened candidate values. It then stopped
+at `EXP-0017 comparison failed: production passband basis changed` before any
+metric, numerical verdict, diagnostic, result output, or review. It decoded no
+private miniSEED.
+
+Attempt 2 is invalid engineering evidence, not a C1 pass, fail, or insufficient-
+evidence verdict. All four invocations are spent, and both prior parents,
+artifacts, in-memory states, and outcomes are forbidden inputs. Canonical
+machine evidence is
+`../evidence/reports/2026-09-01-exp0017-attempt-2-epoch-response-selection-contract-failure.json`,
+SHA-256
+`2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8`.
+
+Public-only diagnosis isolated the failed assumption: after enumerating an
+exact StationXML channel epoch, the independent builder discarded that
+channel's attached response and made a global FDSN/time lookup. At a touching
+epoch boundary ObsPy can return the prior response, unlike production's exact
+start-inclusive/end-exclusive epoch semantics. PR #170 validates the response
+attached to the selected channel and adds a public adjacent-epoch regression
+that forbids global lookup. No profile, epoch semantics, sample, scientific
+input, topology, scalar convention, filter, metric, threshold, review, cap,
+schema, identity, or claim changes. Candidate
+`2cc2eaba3c2642ef3521a0d94febc76d8322bd08` merged as
+`f7b15913a674905d06f6706557ba930fc0d7672a`, tree
+`3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413`. Exact-tree local
+`cargo xtask ci` passes 1,763 Rust tests, 301 selected locked Python tests, one
+registered deselection, both miniSEED corpora, 43,785 fuzz cases, and every
+configured gate.
+
+Additive binding 3 is
+`../evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
+SHA-256
+`0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
+It revalidates 24 unchanged effective binding-2 locks, replaces exactly the
+epoch-selector and adjacent-epoch-test hashes, freezes one new invocation of
+each command, and requires a wholly new parent with zero attempt-1/2 reuse. It
+must merge before any new private access.
+
+The complete public implementation, two invalid attempts, two repairs, and
+binding-3 preparation still supply no natural scientific result and change no
+row state:
 SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
 `implemented`; counts remain 21 implemented, 25 partial, and 50 not
-implemented. The next bounded action after binding-2 merge is one wholly fresh
+implemented. The next bounded action after binding-3 merge is one wholly fresh
 offline four-command attempt and terminal evidence before detector selection.

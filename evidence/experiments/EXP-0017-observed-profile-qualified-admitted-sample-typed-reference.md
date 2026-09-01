@@ -302,13 +302,45 @@ Additive execution binding 2 is
 `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
 SHA-256
 `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+It merged through internal PR #166 before attempt 2. That wholly fresh attempt
+again reverified all 33 objects, passed the 197,683-record preflight and compact
+plan, and completed one atomic 76,618,941-byte production export. The
+independent evaluator passed the repaired serialized-summary boundary, froze
+its StationXML/scalar/filter reference, opened the candidate artifact, and then
+stopped at `EXP-0017 comparison failed: production passband basis changed`.
+It produced no metric, scientific verdict, diagnostic, result, or review and
+decoded no private miniSEED. Attempt 2 is also invalid engineering evidence,
+not a C1 result. Its canonical machine report is
+`../reports/2026-09-01-exp0017-attempt-2-epoch-response-selection-contract-failure.json`,
+SHA-256
+`2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8`.
+
+Public-only diagnosis found that the independent epoch builder enumerated the
+exact matching StationXML channel but then discarded its attached response and
+performed a global FDSN/time lookup. Touching epochs can both match at their
+boundary and ObsPy may return the prior response, unlike production's exact
+start-inclusive/end-exclusive epoch selection. PR #170 validates the response
+already attached to the selected channel and adds a two-touching-epoch public
+regression that forbids global lookup. It changes no epoch semantics, profile,
+input, scalar convention, filter, topology, metric, threshold, review, cap,
+schema, identity, or claim. Public main is
+`f7b15913a674905d06f6706557ba930fc0d7672a`, tree
+`3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413`; exact-tree local
+`cargo xtask ci` passes 1,763 Rust and 301 selected locked Python tests plus
+every configured gate.
+
+Additive execution binding 3 is
+`EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
+SHA-256
+`0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
 It authorizes one wholly fresh four-command attempt only after it reaches
-internal main.
+internal main and forbids both prior parents, artifacts, invocations, states,
+and outcomes.
 
 ## Decision
 
-Kill attempt 1 as invalid engineering evidence without a scientific verdict.
-Keep the immutable registration and scientific boundary unchanged. Merge
-binding 2, reverify the unchanged receipt, create a wholly new outside-Git
-parent, and run all four commands fresh exactly once. Do not open or reuse any
-attempt-1 or predecessor artifact or outcome.
+Kill attempts 1 and 2 as invalid engineering evidence without a scientific
+verdict. Keep the immutable registration and scientific boundary unchanged.
+Merge binding 3, reverify the unchanged receipt, create a wholly new outside-
+Git parent, and run all four commands fresh exactly once. Do not open or reuse
+either prior-attempt or predecessor artifact or outcome.

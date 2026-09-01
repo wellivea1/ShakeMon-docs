@@ -25,10 +25,10 @@ Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       04cfd2f523a6e741bd6ffa98218056a5a21979ce
-Public tree:       b009e00da67b922658b3df0fec762d9e91750b2b
+Public main:       f7b15913a674905d06f6706557ba930fc0d7672a
+Public tree:       3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         PR #169 marked 24 jobs failed with zero executed steps; exact-tree local gate is authoritative
+Hosted CI:         PR #170 failed 24 jobs with zero executed steps; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -360,10 +360,29 @@ Additive binding 2 is
 `evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
 SHA-256
 `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+It merged through internal PR #166 before attempt 2. That wholly fresh run again
+passed receipt verification, preflight, compact planning, and production. The
+evaluator passed the repaired summary boundary but stopped at `production
+passband basis changed` after freezing the reference and opening candidate
+values, before metrics, output, review, or a scientific verdict. Attempt 2 is
+invalid and spent; machine evidence SHA-256 is
+`2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8`.
+
+PR #170 repairs only the independent StationXML epoch selector: it validates
+the response attached to the exact enumerated channel rather than making an
+ambiguous global lookup at a touching boundary. The public adjacent-epoch
+regression forbids the old path. It changes no scientific boundary and merges
+on main `f7b15913a674905d06f6706557ba930fc0d7672a`, tree
+`3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413`; exact-tree local
+`cargo xtask ci` passes 1,763 Rust and 301 selected locked Python tests.
+Additive binding 3 is
+`evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
+SHA-256
+`0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
 It must merge before any new private access. Then run all four commands fresh in
-a wholly new outside-Git no-clobber parent. Do not reuse attempt 1 or any
-EXP-0012/0013/0014 amplitude artifact or outcome, and do not treat profile
-discovery or qualification as detector evidence.
+a wholly new outside-Git no-clobber parent. Do not reuse attempt 1, attempt 2,
+or any EXP-0012/0013/0014 amplitude artifact or outcome, and do not treat
+profile discovery or qualification as detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -472,12 +491,12 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge EXP-0017 additive binding 2, then execute one wholly fresh
+remain absent, merge EXP-0017 additive binding 3, then execute one wholly fresh
 bounded offline preflight/plan/production/evaluation sequence without opening
-or reusing attempt 1 or predecessor amplitude-bearing artifacts. Commit one
-terminal machine and human evidence report before detector work. Continue only
-along the evidence-backed branch its result permits. Do not rebuild the decoder,
-exporter, or locked Python framework. Continue only concrete H1 user-testing
-fixes.
+or reusing either prior attempt or predecessor amplitude-bearing artifacts.
+Commit one terminal machine and human evidence report before detector work.
+Continue only along the evidence-backed branch its result permits. Do not
+rebuild the decoder, exporter, or locked Python framework. Continue only
+concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

@@ -312,5 +312,24 @@ Current records:
   `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
   SHA-256
   `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
-  It must merge before a wholly fresh attempt 2; no attempt-1 artifact, parent,
-  invocation, state, or outcome may be reopened or reused.
+  It merged through internal PR #166 before a wholly fresh attempt 2. That
+  attempt again passed receipt verification, preflight, compact planning, and
+  production. Its evaluator passed the repaired serialized-summary boundary
+  but stopped at `production passband basis changed` after reference freeze and
+  candidate open, before metrics, diagnostics, output, review, or a scientific
+  verdict. Attempt 2 is invalid and spent. Canonical machine evidence is
+  `../reports/2026-09-01-exp0017-attempt-2-epoch-response-selection-contract-failure.json`,
+  SHA-256
+  `2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8`.
+  Public PR #170 removes the independent epoch builder's ambiguous global
+  StationXML response lookup and validates the response attached to the exact
+  enumerated channel epoch. A public adjacent-epoch regression forbids the old
+  lookup; no scientific boundary changes. Exact-tree local `cargo xtask ci`
+  passes 1,763 Rust and 301 selected locked Python tests on public main
+  `f7b15913a674905d06f6706557ba930fc0d7672a`, tree
+  `3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413`. Additive binding 3 is
+  `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
+  SHA-256
+  `0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
+  It must merge before a wholly fresh attempt 3; no attempt-1 or attempt-2
+  artifact, parent, invocation, state, or outcome may be reopened or reused.
