@@ -251,3 +251,14 @@ Current records:
   All six signatures now require project-authored production/libmseed/locked-
   ObsPy qualification, without further private access, before a distinct C1
   registration.
+- `EXP-0016` — registered public qualification of all six observed profiles.
+  ADR-0079 classifies Blockette 1001 reserved value 70 as an exact opaque legacy-
+  compatibility discriminator, not an FDSN-conformance or semantic field. The
+  FDSN-permitted correction values remain exact pairs with reserved 70; the
+  reserved-zero baseline remains distinct. Registration SHA-256 is
+  `4df1a28be6ee29e978d214488bb2d06a961fb75dc552de5ce21343b48c8ab5e0`.
+  Before implementation, it freezes all six signatures, project/libmseed
+  3.5.4/ObsPy 1.5.0 sample-time relations, sample-count/timing-quality/frame-
+  count coverage, mutations, caps, deterministic artifacts, and the rule that
+  no signature may be dropped. It is public-only class-5 engineering evidence,
+  authorizes no private access, and cannot pass DSP Gate A or C1.

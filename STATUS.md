@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        4123672f26d96595d101adfe49da4b9981ff3b3d
 Public tree:        da46eda76dcd3efdfc4766ac2f594b454dc8faab
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0015 inventory terminal pass; public qualification next
+Current iteration:  Iteration 3; ADR-0079/EXP-0016 registered; public qualification implementation next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -370,6 +370,22 @@ evidence is
 the JSON report SHA-256 is
 `911a5485e0f7d91fa4d9a71b30e9f64ee4283e448e0a463041b07cd09dca5d14`.
 
+The inventory exposed a format decision that cannot be hidden in fixture code:
+197,663 records carry value 70 in Blockette 1001's reserved octet. The FDSN
+SEED 2.4 manual permits the observed 89–96 microsecond corrections under its
+0–99 user option, but assigns the following octet no semantics; the miniSEED 3
+mapping likewise drops it. ADR-0079 therefore preserves 70 as exact opaque
+legacy compatibility, never standards conformance or a scientific value.
+
+EXP-0016 registration SHA-256
+`4df1a28be6ee29e978d214488bb2d06a961fb75dc552de5ce21343b48c8ab5e0`
+freezes all six signature IDs before implementation. Every one must receive
+project-authored bytes and exact project/libmseed 3.5.4/ObsPy 1.5.0 sample/time
+agreement. Positive cases also cover the observed sample-count, timing-quality,
+and frame-count domain; fail-closed mutations bind the reserved byte without
+giving it meaning. The campaign is public-only class-5 engineering evidence,
+authorizes no private access, and cannot pass DSP Gate A or C1.
+
 ## 5. Immediate execution order
 
 ### Live-data lane
@@ -430,9 +446,13 @@ S4f3. INVALID/PASS — the first invocation failed before inventory; the retaine
 S4f4. PASS — all 197,683 headers were assigned exactly once to six signatures
        with zero forbidden accesses or failures. This passes profile discovery
        only; no profile, Gate A, or C1 is qualified.
-S4g. Freeze and qualify project-authored bytes for all six signatures against
-      the project decoder, official libmseed, and locked ObsPy, without further
-      private access; only then register a distinct C1 attempt.
+S4g1. PASS — ADR-0079 and EXP-0016 freeze all six exact signatures, classify
+       reserved 70 as opaque legacy compatibility, and bind the three-decoder
+       relations, secondary domain, mutations, caps, and claim limits.
+S4g2. Implement, gate, and merge the registered project-authored six-signature
+       fixture and terminal public-only evidence without private access.
+S4g3. Only after a complete EXP-0016 pass, register a distinct natural C1
+       attempt with fresh identities and a separate execution binding.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -478,12 +498,12 @@ terminal after passing only its registered header-discovery prerequisite. Its
 six signatures are retained without sample values or private paths, and no
 further same-lineage private invocation is authorized.
 
-The next unblocked bounded action is freezing the exact six-signature public-
-fixture qualification boundary, resolving the observed nonzero Blockette 1001
-reserved-byte semantics explicitly, and constructing project-authored records
-that the project decoder, official libmseed, and locked ObsPy reproduce exactly.
-Do not reopen the private corpus while implementing or evaluating that public
-campaign. Only after every needed signature qualifies may a distinct C1
-registration merge before any new private amplitude access. Do not open or
-reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact or
-outcome.
+ADR-0079 and EXP-0016 now freeze the exact six-signature public-fixture boundary
+and classify reserved value 70 as opaque legacy compatibility. The next
+unblocked bounded action is implementing project-authored records that the
+project decoder, official libmseed, and locked ObsPy reproduce exactly across
+every registered signature and secondary/mutation case. Do not reopen the
+private corpus while implementing or evaluating that public campaign. Only
+after every signature qualifies may a distinct C1 registration merge before
+any new private amplitude access. Do not open or reuse any private EXP-0012,
+EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
