@@ -272,3 +272,16 @@ Current records:
   `4c007eb03d3d90676f1ff802bcb7a1f65123be979363bba1ac629537ad8f4b53`.
   A distinct natural C1 successor must merge before any new private amplitude
   access.
+- `EXP-0017` — registered observed-profile-qualified admitted-sample typed
+  reference. ADR-0079 already authorizes this distinct natural successor after
+  EXP-0016. Registration SHA-256 is
+  `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
+  It replaces EXP-0014's two inapplicable pre-inventory profiles with all six
+  exact EXP-0015-observed and EXP-0016-publicly-qualified signatures while
+  keeping the corpus, two typed streams, five days, scalar convention, causal
+  passband, numerical limits, review criteria, resource caps, and claim limits
+  unchanged. It uses fresh profile-preflight, plan, production, evaluation,
+  diagnostic, and review identities and rejects predecessor private artifacts.
+  Registration itself authorizes no private access. The public implementation,
+  exact local gate, public merge, and a separate additive execution binding
+  must complete before the sole bounded private attempt.

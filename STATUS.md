@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        5fa67baa50722556def8cb7d8d2dda2d04eb9119
 Public tree:        d0df4b775de148658107ea0e1f688b3e71cd0fdb
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0016 terminal pass; distinct natural C1 registration next
+Current iteration:  Iteration 3; EXP-0017 natural C1 registered; public implementation next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -404,6 +404,16 @@ Gate A/C1 remain unevaluated and unsatisfied. Canonical evidence is
 the JSON report SHA-256 is
 `4c007eb03d3d90676f1ff802bcb7a1f65123be979363bba1ac629537ad8f4b53`.
 
+EXP-0017 is now preregistered as the distinct natural C1 successor. Its machine
+registration SHA-256 is
+`036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
+It freezes all six qualified signatures and fresh EXP-0017 artifact identities
+while preserving EXP-0014's two streams, five days, typed scalar convention,
+causal passband, numerical thresholds, review criteria, resource caps, and
+claim limits unchanged. No private access is authorized by registration. The
+next bounded action is public implementation and exact-tree local gating,
+followed by public merge and a separate internal execution binding.
+
 ## 5. Immediate execution order
 
 ### Live-data lane
@@ -470,8 +480,12 @@ S4g1. PASS — ADR-0079 and EXP-0016 freeze all six exact signatures, classify
 S4g2. PASS — PR #166 implements, gates, and merges all six exact signatures,
        seven positive records, three-decoder relations, the complete secondary
        domain, and 13 mutations without private access. EXP-0016 is terminal.
-S4g3. NEXT — register a distinct natural C1 attempt with fresh candidate,
-       execution, and artifact identities before any new private amplitude access.
+S4g3. PASS — EXP-0017 preregisters the distinct natural C1 attempt with all six
+       qualified signatures, unchanged science, fresh identities, and strict
+       predecessor nonreuse before any new private amplitude access.
+S4h1. NEXT — implement and locally gate the fresh EXP-0017 preflight, plan,
+       production, evaluation, diagnostic, and review identities without
+       private access or framework churn.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -519,8 +533,10 @@ further same-lineage private invocation is authorized.
 
 ADR-0079 and terminal EXP-0016 preserve reserved value 70 as opaque legacy
 compatibility and qualify all six exact public raw profiles without a natural-
-waveform claim. The next unblocked bounded action is accepting any required ADR
-and merging a distinct preregistered natural C1 successor with fresh candidate,
-execution, and artifact identities before any new private amplitude access. Do
-not open or reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing
-artifact or outcome before that registration and its separate binding merge.
+waveform claim. EXP-0017 now preregisters the distinct natural successor under
+machine registration SHA-256
+`036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
+Implement and merge its public identity family and complete local gate next,
+then merge a separate exact execution binding before any new private access.
+Do not open or reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-
+bearing artifact or outcome.

@@ -325,11 +325,16 @@ every required sample and timestamp relation; all 13 mutations and the exact-
 tree local gate pass. EXP-0016 is terminal for exact public raw-profile
 qualification only. It does not evaluate Gate A/C1 or natural suitability.
 
-Before any new private amplitude access, accept any needed ADR and merge a
-distinct preregistered natural C1 successor with fresh candidate, execution,
-and artifact identities over the qualified profiles and unchanged scientific
-limits. Do not reuse EXP-0012/0013/0014 amplitude artifacts or outcomes, and do
-not treat profile discovery or qualification as detector evidence.
+EXP-0017 is the distinct preregistered natural C1 successor. Its machine
+registration SHA-256 is
+`036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
+It freezes every six-signature profile predicate, fresh candidate/execution/
+artifact identity, and EXP-0014's unchanged scientific limits. Registration
+authorizes no private access. Implement and merge the public EXP-0017 identity
+family and complete local gate next, then merge a separate exact execution
+binding before any private amplitude access. Do not reuse EXP-0012/0013/0014
+amplitude artifacts or outcomes, and do not treat profile discovery or
+qualification as detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -438,10 +443,11 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, preregister the distinct natural C1 successor permitted by
-terminal EXP-0016 before any new private amplitude access, then execute only its
-exact merged binding. Continue only along the evidence-backed branch it permits.
-Do not rebuild the decoder, exporter, or locked Python framework. Continue only
-concrete H1 user-testing fixes.
+remain absent, implement and locally gate the preregistered EXP-0017 public
+identity family without private access or framework churn. Merge that public
+tree, then create and merge its exact additive execution binding before the one
+bounded private attempt. Continue only along the evidence-backed branch its
+result permits. Do not rebuild the decoder, exporter, or locked Python
+framework. Continue only concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
