@@ -286,9 +286,16 @@ Current records:
   exact local gate, public merge, and a separate additive execution binding
   must complete before the sole bounded private attempt. Public PR #167 has
   merged the first source slice: fresh six-profile header preflight and compact
-  value-free plan identities on main
-  `55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
-  `e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. The plan commits every record
-  without emitting the 197,683-row expansion and stays within the registered
-  cap. Production, evaluation, diagnostic, and review identities remain next;
-  no private access is authorized yet.
+  value-free plan identities. Public PR #168 then merged the fresh split
+  production, admitted-integer, candidate-value, independent evaluation,
+  diagnostic, and review identities on main
+  `909dce13093ef82366a4336e5036e8e8470d77f8`, tree
+  `b136f5a29b53b1385a4cfd6213c851df1d4b7d9c`. Exact-tree local
+  `cargo xtask ci` passes 1,763 Rust and 299 selected locked Python tests plus
+  every configured repository gate. Hosted run 33475491871 executed zero
+  steps and supplies no test evidence. The exact additive binding is
+  `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`;
+  SHA-256 is
+  `fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
+  It must reach internal main before the one bounded private attempt. No
+  private access occurred while implementing or preparing the binding.

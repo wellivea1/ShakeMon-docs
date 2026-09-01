@@ -25,10 +25,10 @@ Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       55c3d45006c684bb9e855e8cb19bb5b47909903d
-Public tree:       e339de9f1fea4882f8b683ce56c8d3a52f64ea7a
+Public main:       909dce13093ef82366a4336e5036e8e8470d77f8
+Public tree:       b136f5a29b53b1385a4cfd6213c851df1d4b7d9c
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         PR #167 jobs failed before logs/test execution; exact-tree local gate is authoritative
+Hosted CI:         PR #168 marked 24 jobs failed with zero executed steps; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -330,15 +330,23 @@ registration SHA-256 is
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
 It freezes every six-signature profile predicate, fresh candidate/execution/
 artifact identity, and EXP-0014's unchanged scientific limits. Public PR #167
-has merged the fresh header-only preflight and compact value-free plan on main
-`55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
-`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`, with the exact local gate
-passing. Registration and this source slice authorize no private access.
-Implement and merge the fresh production/evaluation/diagnostic/review identity
-family next, then merge a separate exact execution binding before private
-amplitude access. Do not reuse EXP-0012/0013/0014 amplitude artifacts or
-outcomes, and do not treat profile discovery or qualification as detector
-evidence.
+merged the fresh header-only preflight and compact value-free plan. Public PR
+#168 then merged the fresh split production, admitted-integer, candidate-value,
+independent evaluation, diagnostic, and review family on main
+`909dce13093ef82366a4336e5036e8e8470d77f8`, tree
+`b136f5a29b53b1385a4cfd6213c851df1d4b7d9c`. The exact local gate passes
+1,763 Rust and 299 selected locked Python tests. Hosted run 33475491871
+executed zero steps and supplies no test evidence.
+
+The additive binding is
+`evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`.
+Its SHA-256 is
+`fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
+It must merge to internal main before receipt reverification or private access.
+After merge, execute its one offline preflight, compact plan, production export,
+and independent evaluation in a wholly new outside-Git no-clobber parent. Do
+not reuse EXP-0012/0013/0014 amplitude artifacts or outcomes, and do not treat
+profile discovery or qualification as detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -447,12 +455,11 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and locally gate the remaining preregistered EXP-0017
-production, evaluation, diagnostic, and review identities without private
-access or framework churn. Merge that final public tree, then create and merge
-its exact additive execution binding before the one bounded private attempt.
-Continue only along the evidence-backed branch its result permits. Do not
-rebuild the decoder, exporter, or locked Python framework. Continue only
-concrete H1 user-testing fixes.
+remain absent, merge the exact EXP-0017 additive binding, then execute its sole
+bounded offline preflight/plan/production/evaluation sequence without opening
+or reusing predecessor amplitude-bearing artifacts. Commit one terminal machine
+and human evidence report before detector work. Continue only along the
+evidence-backed branch its result permits. Do not rebuild the decoder, exporter,
+or locked Python framework. Continue only concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

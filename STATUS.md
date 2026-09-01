@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        55c3d45006c684bb9e855e8cb19bb5b47909903d
-Public tree:        e339de9f1fea4882f8b683ce56c8d3a52f64ea7a
+Public main:        909dce13093ef82366a4336e5036e8e8470d77f8
+Public tree:        b136f5a29b53b1385a4cfd6213c851df1d4b7d9c
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0017 preflight/plan merged; production/evaluation next
+Current iteration:  Iteration 3; EXP-0017 public path merged; binding and one bounded execution next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,763 Rust tests
-296 selected locked Python tests; 1 registered test deselected
+299 selected locked Python tests; 1 registered test deselected
 23 immutable-v1 and 30 current-v2 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -47,6 +47,9 @@ verdict; the complete exact-tree local gate above is the registered evidence.
 PR #167 hosted run 33470793785 then failed nearly every job within one or two
 seconds and exposed no failed-job log; several jobs remained queued. It did not
 execute usable test evidence and is not used for the EXP-0017 source verdict.
+PR #168 hosted run 33475491871 likewise marked all 24 jobs failed in six
+seconds with zero executed steps. It is account-infrastructure refusal, not a
+repository test result; the complete exact-tree local gate remains authoritative.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -417,13 +420,28 @@ claim limits unchanged. Public PR #167, candidate
 `3978c52b1d3f2b8d62d5359330f1b404f91132dd`, merged as
 `55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
 `e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. It implements fresh six-profile
-header preflight and value-free plan identities. The plan binds every record
-through global and per-object commitments and summaries rather than emitting
-197,683 rows, so it remains below the frozen 16 MiB cap. Exact-tree local
-`cargo xtask ci` passes, including 296 selected locked Python tests; focused
-composition, mutation, deterministic/no-clobber, legacy, and cap tests pass.
-No private access is authorized or performed. The next bounded action is the
-fresh production, evaluation, diagnostic, and review identity family.
+header preflight and compact value-free plan identities. Public PR #168,
+candidate `62b3a723c296f7f5757b3dd73bf9327ed736bc77`, then merged as
+`909dce13093ef82366a4336e5036e8e8470d77f8`, tree
+`b136f5a29b53b1385a4cfd6213c851df1d4b7d9c`. It completes the fresh split
+production, admitted-integer, candidate-value, independent evaluation,
+diagnostic, and review identities. The plan selects only exact interval-
+intersecting records while the preflight and production header rewalks still
+commit every immutable record. Production permits one full decode only after
+the header topology agrees; evaluation decodes no private miniSEED and freezes
+its independently reconstructed topology, StationXML scalar, and causal-filter
+values before opening candidate values. Exact-tree `cargo xtask ci` passes
+1,763 Rust and 299 selected locked Python tests plus every repository gate.
+
+The additive execution binding is
+`evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`.
+Its 26,249-byte SHA-256 is
+`fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
+It freezes the exact public tree, source/package/runtime hashes, four one-shot
+commands, 16 MiB preflight/plan and 128 MiB total caps, fresh-parent sequence,
+single production decode, zero evaluator raw decodes, and predecessor nonreuse.
+No private access occurred while preparing it. It must reach internal main
+before receipt reverification or the sole bounded private attempt.
 
 ## 5. Immediate execution order
 
@@ -496,9 +514,12 @@ S4g3. PASS — EXP-0017 preregisters the distinct natural C1 attempt with all si
        predecessor nonreuse before any new private amplitude access.
 S4h1. PASS — PR #167 implements and locally gates fresh EXP-0017 six-profile
        preflight and compact value-free plan identities without private access.
-S4h2. NEXT — implement and locally gate fresh EXP-0017 production, evaluation,
-       diagnostic, and review identities over the compact commitments without
-       framework churn.
+S4h2. PASS — PR #168 implements, locally gates, and merges fresh split
+       production, admitted/candidate, evaluation, diagnostic, and review
+       identities over the compact commitments without framework churn.
+S4h3. NEXT — merge the exact additive binding, reverify the unchanged receipt,
+       and run the sole bounded offline preflight/plan/production/evaluation
+       sequence. Commit its complete terminal evidence before detector work.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -550,7 +571,8 @@ waveform claim. EXP-0017 now preregisters the distinct natural successor under
 machine registration SHA-256
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
 PR #167 has merged its fresh preflight and compact value-free plan identities.
-Implement and merge the fresh production, evaluation, diagnostic, and review
-identities next, then merge a separate exact execution binding before any new
-private access. Do not open or reuse any private EXP-0012, EXP-0013, or
-EXP-0014 amplitude-bearing artifact or outcome.
+PR #168 has merged its fresh production, split admitted/candidate, independent
+evaluation, diagnostic, and review identities. The exact additive binding named
+above must merge next; only then reverify the unchanged receipt and perform the
+single bounded offline sequence. Do not open or reuse any private EXP-0012,
+EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
