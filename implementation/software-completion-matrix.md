@@ -3037,3 +3037,16 @@ implemented. Before a distinct C1 registration, all six signatures require
 project-authored bytes and exact project-decoder, official-libmseed, and locked-
 ObsPy qualification without further private access. No detector, latency,
 warning, public-candidate, or operational claim follows.
+
+ADR-0079, SHA-256
+`7bab7102ff8021f745e48c607562fa2fadf6b063c838d69484279244be82b0d9`,
+and EXP-0016 registration SHA-256
+`4df1a28be6ee29e978d214488bb2d06a961fb75dc552de5ce21343b48c8ab5e0`
+now freeze the public-only qualification successor before implementation.
+Blockette 1001 reserved value 70 remains an exact opaque legacy-compatibility
+octet with no conformance or semantic claim. All six signatures must pass exact
+project/libmseed 3.5.4/ObsPy 1.5.0 sample/time relations plus the observed
+secondary domain and mutation suite; none may be dropped. This registration
+changes no row state or completion count and authorizes no private access. The
+next bounded action is its public fixture implementation and terminal class-5
+evidence.
