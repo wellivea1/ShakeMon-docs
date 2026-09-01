@@ -297,5 +297,20 @@ Current records:
   `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`;
   SHA-256 is
   `fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
-  It must reach internal main before the one bounded private attempt. No
-  private access occurred while implementing or preparing the binding.
+  It merged before attempt 1. That attempt passed receipt reverification,
+  profile preflight, compact planning, and production, but its evaluator hit a
+  cross-language JSON float-text summary invariant after reference freeze and
+  candidate open but before metrics, diagnostics, result output, review, or a
+  scientific verdict. It is invalid and spent, not a C1 result. Canonical
+  machine evidence is
+  `../reports/2026-09-01-exp0017-attempt-1-serialized-summary-contract-failure.json`,
+  SHA-256
+  `94bd15be90d2e2715a102cea22172afc7dbe8a30a4e40329405882d1bb742441`.
+  Public PR #169 repairs only the exact-byte integrity check and passes the
+  complete local gate with 300 selected locked Python tests. Additive binding 2
+  is
+  `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
+  SHA-256
+  `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+  It must merge before a wholly fresh attempt 2; no attempt-1 artifact, parent,
+  invocation, state, or outcome may be reopened or reused.

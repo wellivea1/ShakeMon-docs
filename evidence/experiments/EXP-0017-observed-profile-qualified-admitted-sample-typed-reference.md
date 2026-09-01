@@ -267,10 +267,48 @@ official alerting system.
 
 ## Results
 
-Not run. This registration authorizes no private access by itself.
+Attempt 1 ran only after the exact public implementation and execution binding
+merged. The immutable 33-object, 325,935,849-byte receipt reverified offline
+with zero provider requests or mismatches. The header-only preflight qualified
+all 197,683 records with zero failures. The 24,064-byte combined preflight and
+compact plan committed 2,134 interval-relevant record rows and 815,715
+candidate-valid samples across the two separately typed streams. Production
+completed atomically at 76,618,941 bytes after its one permitted full decode.
+
+The independent evaluator then validated admitted lineage, reconstructed and
+froze the StationXML/scalar/filter reference, and opened the manifest-bound
+candidate sidecar. It stopped at `EXP-0017 candidate artifact summary hash
+disagrees`, before metrics, a numerical verdict, diagnostics, result output, or
+human review. Its private miniSEED decode count remained zero. Attempt 1 is
+therefore an invalid engineering attempt, not a C1 pass, fail, or insufficient-
+evidence result. No attempt-1 parent, artifact, in-memory state, invocation, or
+outcome may be reused. Machine evidence is
+`../reports/2026-09-01-exp0017-attempt-1-serialized-summary-contract-failure.json`,
+SHA-256
+`94bd15be90d2e2715a102cea22172afc7dbe8a30a4e40329405882d1bb742441`.
+
+Public-only diagnosis showed that Python JSON reserialization is not byte-
+equivalent to Rust `serde_json` for arbitrary finite scientific-notation
+values. PR #169 repairs only that redundant integrity boundary: it verifies the
+Rust flattened-core hash from exact manifest-hash-bound serialized bytes and
+fails on changed exponent spelling. No profile, input, value, topology, scalar,
+filter, metric, threshold, review, cap, schema, identity, or claim changed.
+Public main is `04cfd2f523a6e741bd6ffa98218056a5a21979ce`, tree
+`b009e00da67b922658b3df0fec762d9e91750b2b`; exact-tree local
+`cargo xtask ci` passes 1,763 Rust and 300 selected locked Python tests plus
+every configured gate.
+
+Additive execution binding 2 is
+`EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
+SHA-256
+`953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+It authorizes one wholly fresh four-command attempt only after it reaches
+internal main.
 
 ## Decision
 
-Merge the registration, then implement and locally gate the fresh EXP-0017
-identity family without private access or framework churn. Only a separately
-merged exact execution binding may authorize one bounded private attempt.
+Kill attempt 1 as invalid engineering evidence without a scientific verdict.
+Keep the immutable registration and scientific boundary unchanged. Merge
+binding 2, reverify the unchanged receipt, create a wholly new outside-Git
+parent, and run all four commands fresh exactly once. Do not open or reuse any
+attempt-1 or predecessor artifact or outcome.
