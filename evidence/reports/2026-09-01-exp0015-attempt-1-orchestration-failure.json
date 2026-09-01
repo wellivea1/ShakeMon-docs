@@ -1,0 +1,93 @@
+{
+  "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory-invalid-attempt/1",
+  "experiment_id": "EXP-0015",
+  "report_date": "2026-09-01",
+  "attempt_ordinal": 1,
+  "disposition": "invalid_engineering_attempt_pre_inventory",
+  "scientific_verdict": null,
+  "binding": {
+    "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-execution-binding.json",
+    "sha256": "281bd556a48745cd48490a7d60aacf812cb9f38d7379661a47de63deaf609625",
+    "bytes": 15923,
+    "source_commit": "9a95b6a59129c59e500b4390a3220c07de5d4506",
+    "internal_merge_commit": "5076ce1a9bc200770b92107c1c76e0ec5de78bac",
+    "merged_tree": "249c689da21e265a8af18f1d57ef3b30c26e45bc",
+    "authorized_inventory_invocations": 1,
+    "spent_inventory_invocations": 1
+  },
+  "public_execution_lineage": {
+    "commit": "4123672f26d96595d101adfe49da4b9981ff3b3d",
+    "tree": "da46eda76dcd3efdfc4766ac2f594b454dc8faab",
+    "complete_local_cargo_xtask_ci": "pass"
+  },
+  "pre_command_checks": {
+    "object_root_exists": true,
+    "receipt_exists": true,
+    "receipt_sha256_matches_registration": true,
+    "configuration_exists": true,
+    "configuration_sha256_matches_registration": true,
+    "network_disabled_for_cargo": true
+  },
+  "failure": {
+    "stage": "outside_Git_attempt_parent_creation_wrapper",
+    "normalized_reason": "PowerShell_New_Item_does_not_accept_LiteralPath_for_directory_creation",
+    "attempt_parent_created": false,
+    "attempt_parent_exists_after_return": false,
+    "inventory_output_created": false,
+    "inventory_output_exists_after_return": false,
+    "cargo_run_invoked": true,
+    "release_binary_started": true,
+    "release_binary_exit_code": 1,
+    "release_binary_normalized_error": "output_parent_canonicalization_failed_with_OS_not_found_before_inventory_build",
+    "partial_output_created": false,
+    "overwrite_or_reuse": false
+  },
+  "control_flow_evidence": {
+    "source_path": "crates/eew-core/examples/gate_a_coverage/event_rich/observed_profile_inventory.rs",
+    "source_sha256": "22424de389eabeaf4a960c963faa99a90b245804d1748ffa21f39328aa0711ef",
+    "export_checks_fresh_output_parent_before_build_inventory": true,
+    "require_fresh_output_path_failed_before_argument_collection_receipt_validation_descriptor_selection_or_object_walk": true,
+    "private_object_open_possible_before_failure": false
+  },
+  "private_access_observed": {
+    "receipt_bytes_hashed_by_wrapper": true,
+    "configuration_bytes_hashed_by_wrapper": true,
+    "object_root_existence_checked_by_wrapper": true,
+    "receipt_opened_by_inventory_binary": false,
+    "configuration_opened_by_inventory_binary": false,
+    "selected_waveform_object_opened": false,
+    "miniSEED_header_inspected": false,
+    "private_record_sha256_computed": false,
+    "sample_payload_word_interpreted": false,
+    "sample_decoder_invocations": 0,
+    "StationXML_reads": 0,
+    "catalog_reads": 0
+  },
+  "evidence_boundary": {
+    "profile_signature_observed": false,
+    "profile_count_observed": false,
+    "natural_waveform_evidence": false,
+    "DSP_Gate_A_or_C1_result": false,
+    "detector_or_picker_selection": false,
+    "latency_or_warning_result": false,
+    "operational_result": false
+  },
+  "continuation_rule": {
+    "registration_path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-registration.json",
+    "registration_sha256": "252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "registered_continue_class": "specific_pre_result_orchestration_defect_without_scope_field_cap_invocation_result_use_or_claim_change",
+    "matches_registered_continue_class": true,
+    "public_code_change_required": false,
+    "fresh_parent_required_for_replacement": true,
+    "same_private_parent_or_output_reuse_authorized": false,
+    "replacement_inventory_invocation_requires_new_additive_internal_binding": true
+  },
+  "claim_limits": {
+    "invalid_attempt_is_inventory_evidence": false,
+    "invalid_attempt_is_profile_qualification": false,
+    "invalid_attempt_is_DSP_Gate_A_or_C1": false,
+    "invalid_attempt_is_a_scientific_fail": false,
+    "zero_private_object_reads_is_inferred_from_reviewed_fail_before_build_control_flow": true,
+    "private_path_literal_in_repository_evidence": false
+  }
+}
