@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        04cfd2f523a6e741bd6ffa98218056a5a21979ce
-Public tree:        b009e00da67b922658b3df0fec762d9e91750b2b
+Public main:        f7b15913a674905d06f6706557ba930fc0d7672a
+Public tree:        3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0017 attempt 1 invalid; repaired binding 2 next
+Current iteration:  Iteration 3; EXP-0017 attempts 1/2 invalid; binding 3 next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,763 Rust tests
-300 selected locked Python tests; 1 registered test deselected
+301 selected locked Python tests; 1 registered test deselected
 23 immutable-v1 and 30 current-v2 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -52,6 +52,10 @@ seconds with zero executed steps. It is account-infrastructure refusal, not a
 repository test result; the complete exact-tree local gate remains authoritative.
 PR #169 hosted run 33479019750 repeated the same condition across all 24 jobs,
 with zero executed steps. It supplies no repository test evidence.
+PR #170 hosted run 33481794729 then completed as failed across 24 jobs with
+zero defined or executed steps. It is the same account-infrastructure refusal,
+not repository test evidence; the exact-tree complete local gate above is
+authoritative.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -463,7 +467,29 @@ changed. Additive binding 2 is
 `evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
 SHA-256
 `953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
-It must reach internal main before a wholly fresh attempt 2.
+It merged through internal PR #166 before a wholly fresh attempt 2. That
+attempt again passed receipt reverification, the 197,683-record preflight,
+compact planning, and one atomic 76,618,941-byte production export. Its
+evaluator passed the repaired serialized-summary boundary, froze the
+independent reference, opened candidate values, and stopped at `EXP-0017
+comparison failed: production passband basis changed` before any metric,
+diagnostic, result, review, or scientific verdict. Attempt 2 is invalid and
+spent. Machine evidence SHA-256 is
+`2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8`.
+
+Public-only diagnosis isolated an ambiguous global ObsPy response lookup at a
+touching StationXML epoch boundary. PR #170 instead validates the response
+attached to the exact channel epoch already selected by the enumerator and
+adds a public adjacent-epoch regression. No scientific boundary changed. It
+merged as `f7b15913a674905d06f6706557ba930fc0d7672a`, tree
+`3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413`; exact-tree local
+`cargo xtask ci` passes 1,763 Rust and 301 selected locked Python tests.
+Additive binding 3 is
+`evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
+SHA-256
+`0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
+It must reach internal main before a wholly fresh attempt 3, with both prior
+parents, artifacts, invocations, states, and outcomes forbidden.
 
 ## 5. Immediate execution order
 
@@ -542,9 +568,13 @@ S4h2. PASS — PR #168 implements, locally gates, and merges fresh split
 S4h3. INVALID/REPAIRED — binding 1 merged; attempt 1 passed preflight, plan,
        and production but hit a cross-language float-text summary invariant
        before metrics or verdict. PR #169 fixes exact serialized-core hashing.
-S4h4. NEXT — merge additive binding 2, forbid every attempt-1 artifact, create a
-       wholly new parent, and run all four commands fresh exactly once. Commit
-       terminal evidence before detector work.
+S4h4. INVALID/REPAIRED — binding 2 merged; attempt 2 passed preflight, plan,
+       production, and the repaired summary boundary but hit an ambiguous
+       StationXML epoch-response lookup before metrics or verdict. PR #170
+       validates the exact enumerated channel response and passes locally.
+S4h5. NEXT — merge additive binding 3, forbid every attempt-1/2 artifact, create
+       a wholly new parent, and run all four commands fresh exactly once.
+       Commit terminal evidence before detector work.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -597,8 +627,9 @@ machine registration SHA-256
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
 PR #167 has merged its fresh preflight and compact value-free plan identities.
 PR #168 has merged its fresh production, split admitted/candidate, independent
-evaluation, diagnostic, and review identities. Attempt 1 under binding 1 is
-invalid and spent before metrics or verdict. PR #169 has merged the exact-byte
-summary repair. Additive binding 2 named above must merge next; only then run a
-wholly fresh attempt. Do not open or reuse attempt 1 or any private EXP-0012,
+evaluation, diagnostic, and review identities. Attempts 1 and 2 under bindings
+1 and 2 are invalid and spent before metrics or verdict. PRs #169 and #170 have
+merged the exact-byte summary and exact-epoch response-selection repairs.
+Additive binding 3 named above must merge next; only then run a wholly fresh
+attempt. Do not open or reuse either prior attempt or any private EXP-0012,
 EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
