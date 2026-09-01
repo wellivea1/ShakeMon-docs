@@ -3148,9 +3148,48 @@ and 128 MiB total caps, at most one production raw decode, zero evaluator raw
 decodes, and strict predecessor nonreuse. It must merge before receipt
 reverification or any private access.
 
-The complete public implementation and binding preparation supply no natural
-result and change no row state: SC-WN-01, SC-WN-02, and SC-RS-01 remain
-`partial`; SC-RS-09 remains `implemented`; counts remain 21 implemented, 25
-partial, and 50 not implemented. The next bounded action after binding merge is
-the sole registered offline preflight/plan/production/evaluation sequence and
-one terminal evidence report before detector selection.
+Binding 1 merged through internal PR #165. Attempt 1 reverified all 33 receipt
+objects, qualified all 197,683 headers, committed 2,134 interval-relevant rows
+and 815,715 candidate-valid samples in its compact plan, and completed one
+atomic 76,618,941-byte production export. The evaluator then validated admitted
+lineage, froze its independent StationXML/scalar/filter reference, and opened
+the manifest-bound candidate sidecar. It stopped at `EXP-0017 candidate
+artifact summary hash disagrees` before metrics, a numerical verdict,
+diagnostics, result output, or human review. It decoded no private miniSEED.
+
+Attempt 1 is invalid engineering evidence, not a C1 pass, fail, or insufficient-
+evidence verdict. All four invocations are spent, and its parent, artifacts,
+in-memory state, and outcome are forbidden inputs. Canonical machine evidence
+is
+`../evidence/reports/2026-09-01-exp0017-attempt-1-serialized-summary-contract-failure.json`,
+SHA-256
+`94bd15be90d2e2715a102cea22172afc7dbe8a30a4e40329405882d1bb742441`.
+
+Public-only diagnosis reproduced the failed assumption: Python JSON
+reserialization does not always spell finite scientific-notation `float64`
+values byte-identically to Rust `serde_json`. PR #169 verifies the Rust
+flattened-core hash from exact manifest-hash-bound serialized bytes and adds a
+public exponent-spelling mutation. It changes no profile, sample, scientific
+input, topology, scalar, filter, metric, threshold, review, cap, schema,
+identity, or claim. Candidate `664732e49b2a18bbfe91cf57d30becd16980ddc2`
+merged as `04cfd2f523a6e741bd6ffa98218056a5a21979ce`, tree
+`b009e00da67b922658b3df0fec762d9e91750b2b`. Exact-tree local
+`cargo xtask ci` passes 1,763 Rust tests, 300 selected locked Python tests, one
+registered deselection, both miniSEED corpora, 43,785 fuzz cases, and every
+configured gate. Hosted run 33479019750 executed zero steps.
+
+Additive binding 2 is
+`../evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
+SHA-256
+`953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+It inherits and revalidates 24 unchanged binding-1 locks, replaces exactly the
+two repaired source/test hashes, freezes one new invocation of each command,
+and requires a wholly new parent with zero attempt-1 reuse. It must merge before
+any new private access.
+
+The complete public implementation, invalid attempt, repair, and binding-2
+preparation still supply no natural scientific result and change no row state:
+SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
+`implemented`; counts remain 21 implemented, 25 partial, and 50 not
+implemented. The next bounded action after binding-2 merge is one wholly fresh
+offline four-command attempt and terminal evidence before detector selection.

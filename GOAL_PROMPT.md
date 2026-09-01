@@ -25,10 +25,10 @@ Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       909dce13093ef82366a4336e5036e8e8470d77f8
-Public tree:       b136f5a29b53b1385a4cfd6213c851df1d4b7d9c
+Public main:       04cfd2f523a6e741bd6ffa98218056a5a21979ce
+Public tree:       b009e00da67b922658b3df0fec762d9e91750b2b
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         PR #168 marked 24 jobs failed with zero executed steps; exact-tree local gate is authoritative
+Hosted CI:         PR #169 marked 24 jobs failed with zero executed steps; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -342,11 +342,28 @@ The additive binding is
 `evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`.
 Its SHA-256 is
 `fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
-It must merge to internal main before receipt reverification or private access.
-After merge, execute its one offline preflight, compact plan, production export,
-and independent evaluation in a wholly new outside-Git no-clobber parent. Do
-not reuse EXP-0012/0013/0014 amplitude artifacts or outcomes, and do not treat
-profile discovery or qualification as detector evidence.
+It merged before attempt 1. That attempt reverified all 33 objects and passed
+its header-only preflight, compact plan, and one production decode. The
+independent evaluator froze its reference and then rejected candidate summary
+verification before metrics, diagnostics, result output, review, or scientific
+verdict. Attempt 1 is invalid and spent; do not reopen or reuse its parent,
+artifacts, state, or outcome. Canonical machine evidence SHA-256 is
+`94bd15be90d2e2715a102cea22172afc7dbe8a30a4e40329405882d1bb742441`.
+
+PR #169 publicly reproduces and repairs the cross-language JSON float-text
+assumption by verifying exact manifest-bound serialized core bytes. It changes
+no scientific boundary and merges on main
+`04cfd2f523a6e741bd6ffa98218056a5a21979ce`, tree
+`b009e00da67b922658b3df0fec762d9e91750b2b`; exact-tree local
+`cargo xtask ci` passes 1,763 Rust and 300 selected locked Python tests.
+Additive binding 2 is
+`evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-2.json`,
+SHA-256
+`953ed7c233771f89cd24ea967eedadebce5214ca7fbd059b78a7d675ebb5d026`.
+It must merge before any new private access. Then run all four commands fresh in
+a wholly new outside-Git no-clobber parent. Do not reuse attempt 1 or any
+EXP-0012/0013/0014 amplitude artifact or outcome, and do not treat profile
+discovery or qualification as detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -455,11 +472,12 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge the exact EXP-0017 additive binding, then execute its sole
+remain absent, merge EXP-0017 additive binding 2, then execute one wholly fresh
 bounded offline preflight/plan/production/evaluation sequence without opening
-or reusing predecessor amplitude-bearing artifacts. Commit one terminal machine
-and human evidence report before detector work. Continue only along the
-evidence-backed branch its result permits. Do not rebuild the decoder, exporter,
-or locked Python framework. Continue only concrete H1 user-testing fixes.
+or reusing attempt 1 or predecessor amplitude-bearing artifacts. Commit one
+terminal machine and human evidence report before detector work. Continue only
+along the evidence-backed branch its result permits. Do not rebuild the decoder,
+exporter, or locked Python framework. Continue only concrete H1 user-testing
+fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
