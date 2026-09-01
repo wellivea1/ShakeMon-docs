@@ -1,0 +1,111 @@
+{
+  "schema_version": "eew.exp0018-qualified-count-product-reachability-report/1",
+  "experiment_id": "EXP-0018",
+  "date": "2026-09-01",
+  "status": "product_reachability_slice_pass_s4i1_partial",
+  "gate": {
+    "plan_item": "S4i1",
+    "class": "E",
+    "slice_verdict": "pass",
+    "s4i1": "partial",
+    "dsp_gate_a": "not_evaluated",
+    "scientific_gate_c1": "not_evaluated"
+  },
+  "evidence_class": [
+    "registered_project_authored_synthetic_and_fault_injection",
+    "component_tests_and_code_inspection"
+  ],
+  "registration": {
+    "path": "evidence/experiments/EXP-0018-qualified-count-domain-passband-registration.json",
+    "sha256": "ba15e7a1306cdc84acd135bdfa719c0b33eb527b2c0d1ad2086f75eb0f3df664",
+    "decision_path": "decisions/0080-use-qualified-count-domain-passband-for-first-detector-development.md",
+    "decision_sha256": "b2b9c60d9b2b553369bc54ea38c7f6f9aea057727e4cffe42aeb2d5a8f91b754",
+    "merged_before_public_implementation": true
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "implementation_pr": 171,
+    "candidate_commit": "3d95b909688fcf815b2b81e990640796e6f0837a",
+    "candidate_tree": "d2efac7525c7e68965c280f1558c96804c7b73ac",
+    "merge_commit": "51c3aa878aa29942c2a49e878f09b29d4565876b",
+    "merge_tree": "d2efac7525c7e68965c280f1558c96804c7b73ac",
+    "product_identity": "eew-core/exp0018-qualified-count-detector-input/1",
+    "station_adapter_identity": "eew-station/exp0018-qualified-count-frame-to-candidate/1",
+    "normalized_profile_identity": "eew-ingest/exp0015-normalized-miniseed-header-profile/1",
+    "qualified_profile_count": 6,
+    "native_sample_rate_hz": 100.0,
+    "high_pass_hz": 0.5,
+    "low_pass_hz": 20.0,
+    "warmup_samples": 150,
+    "lookahead_samples": 0,
+    "sensitivity_applied": false,
+    "response_removed": false,
+    "resampled": false,
+    "orientation_applied": false,
+    "threshold_basis": "unselected",
+    "phase_pick_emitted": false,
+    "event_declared": false,
+    "warning_capability": false
+  },
+  "local_gate": {
+    "command": "cargo xtask ci",
+    "verdict": "pass",
+    "platform": "x86_64-pc-windows-msvc",
+    "rust_version": "1.97.0",
+    "rust_tests_passed": 1772,
+    "locked_python_tests_passed": 301,
+    "registered_python_deselections": 1,
+    "historical_v1_libmseed_cases_passed": 23,
+    "current_v2_libmseed_cases_passed": 30,
+    "format_clippy_docs_dependency_typing_workflow_and_repository_gates": "pass"
+  },
+  "focused_invariants": {
+    "all_seven_public_records_match_their_six_frozen_profiles": true,
+    "exact_integer_counts_ignore_sensitivity_numerically": true,
+    "sensitivity_and_unit_changes_reset_state": true,
+    "shared_causal_recurrence_and_warmup": true,
+    "gap_profile_and_explicit_resets_restart_zero_state": true,
+    "unqualified_profiles_fail_closed_with_ownership_retained": true,
+    "resource_and_clock_failures_roll_back_state_and_counters": true,
+    "actual_recursive_sta_lta_is_scale_and_sign_invariant_for_onset_indices": true,
+    "non_unselected_threshold_basis_is_rejected": true
+  },
+  "hosted_ci": {
+    "run_id": 33493085641,
+    "used_for_verdict": false,
+    "usable_repository_steps_executed": false,
+    "annotation": "jobs_not_started_because_recent_account_payments_failed_or_spending_limit_needs_to_be_increased"
+  },
+  "access_accounting": {
+    "provider_contact": false,
+    "network_access_for_scientific_data": false,
+    "private_path_opened": false,
+    "private_payload_read": false,
+    "protected_holdout_accessed": false,
+    "predecessor_private_artifact_opened": false,
+    "execution_binding_created": false,
+    "private_access_authorized": false
+  },
+  "completion_status": {
+    "command": "cargo xtask completion-status",
+    "expected_exit_code": 1,
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "externally_blocked": 0,
+    "superseded": 1,
+    "operationally_qualified": false
+  },
+  "claim_limits": {
+    "independent_scipy_equivalence": false,
+    "natural_private_waveform_result": false,
+    "detector_or_picker_selection": false,
+    "event_or_source_capability": false,
+    "ground_motion_or_impact_capability": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_bounded_action": "implement_merge_and_locally_gate_the_remaining_public_exp0018_cross_language_fixture_plan_exporter_evaluator_diagnostic_review_and_artifact_cap_contract_before_a_separate_exact_internal_execution_binding_or_any_private_access"
+}

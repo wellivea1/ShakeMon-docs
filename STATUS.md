@@ -16,17 +16,17 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        f7b15913a674905d06f6706557ba930fc0d7672a
-Public tree:        3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
+Public main:        51c3aa878aa29942c2a49e878f09b29d4565876b
+Public tree:        d2efac7525c7e68965c280f1558c96804c7b73ac
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0018 registered; public count-domain path next
+Current iteration:  Iteration 3; EXP-0018 product path partial; public reference contract next
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,763 Rust tests
+1,772 Rust tests
 301 selected locked Python tests; 1 registered test deselected
 23 immutable-v1 and 30 current-v2 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
@@ -56,6 +56,10 @@ PR #170 hosted run 33481794729 then completed as failed across 24 jobs with
 zero defined or executed steps. It is the same account-infrastructure refusal,
 not repository test evidence; the exact-tree complete local gate above is
 authoritative.
+PR #171 hosted run 33493085641 likewise did not start usable repository work.
+Its check annotation explicitly attributes the failure to recent account
+payment failure or the spending limit. The exact-tree local aggregate passed
+and is the authoritative product-reachability evidence.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -73,6 +77,9 @@ Available and user-testable:
 - native console Map, Products, Stations, and Lineage views;
 - deterministic offline GIS context and private monitored sites;
 - station detection and pick engineering products with unselected thresholds;
+- a distinct qualified native-count vertical frame reaching unselected
+  recursive STA/LTA candidates, without phase, event, physical-amplitude, or
+  warning claims;
 - reconnect, resnapshot, diagnostics, and accessibility foundations.
 
 This is a historical research application, not an event or warning system.
@@ -617,10 +624,12 @@ S4h5. INSUFFICIENT — binding 3 merged; attempt 3 passed receipt, preflight,
 S4h6. PASS — ADR-0080 and EXP-0018 preregister a genuinely distinct qualified
        count-domain C1 strategy, both streams, all six profiles, unchanged band,
        complete metadata/reset lineage, strict metrics, and bounded review.
-S4i1. NEXT — merge the internal registration, then implement and locally gate
-       the product-reachable Rust count frame, station adapter, public cross-
-       language fixture, exporter/evaluator, and fixed review contract without
-       private access or framework churn.
+S4i1. PARTIAL — public PR #171 implements and locally gates the exact normalized
+       profile identity, product-reachable Rust count frame, and narrow station
+       adapter to unselected recursive STA/LTA candidates. The public cross-
+       language fixture, plan, exporter/evaluator, diagnostic/review path, and
+       worst-case artifact-cap proof remain before any execution binding or
+       private access.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -679,8 +688,10 @@ epoch response-selection repairs. Binding 3 then merged before attempt 3,
 which closed terminal `insufficient_evidence` at the registered diagnostic cap.
 Do not retry, enlarge the cap, change review/encoding, or open/reuse any
 EXP-0017 or private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact
-or outcome. ADR-0080 and EXP-0018 now freeze the genuinely distinct qualified
-count-domain strategy. Merge this registration, implement and locally gate its
-product-reachable public path without private access, and require a separate
-exact binding before any fresh private sequence. Detector selection remains
-unauthorized.
+or outcome. ADR-0080 and EXP-0018 freeze the genuinely distinct qualified
+count-domain strategy. Public PR #171 merged the exact profile identity,
+product-reachable count frame, and narrow unselected-recursive-STA/LTA station
+seam. Implement and locally gate the remaining cross-language fixture, plan,
+exporter, independent evaluator, bounded diagnostic/review path, and artifact-
+cap proof without private access. A separate exact binding may merge only after
+that complete public tree. Detector selection remains unauthorized.

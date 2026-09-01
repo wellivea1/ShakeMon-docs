@@ -25,10 +25,10 @@ Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       f7b15913a674905d06f6706557ba930fc0d7672a
-Public tree:       3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
+Public main:       51c3aa878aa29942c2a49e878f09b29d4565876b
+Public tree:       d2efac7525c7e68965c280f1558c96804c7b73ac
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         PR #170 failed 24 jobs with zero executed steps; exact-tree local gate is authoritative
+Hosted CI:         PR #171 jobs were not started due to account billing; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -63,6 +63,8 @@ The current tree already contains the following useful engineering foundations:
 - 16-target parser-security scope and deterministic/sanitizer inventory;
 - authoritative historical backend and native replay console;
 - station detector/picker engineering paths with thresholds still unselected.
+- the EXP-0018 qualified-count product frame and narrow unselected recursive
+  STA/LTA station seam, without a scientific verdict.
 
 Do not repeat Packages A–D of ADR-0064. Do not start another general GIS,
 context-package, capture-schema, host-verifier, or parser-harness campaign unless
@@ -419,6 +421,17 @@ Registration authorizes no private access. Merge it before public code; merge
 the complete public source and a separate exact execution binding before one
 fresh private sequence.
 
+Public PR #171 now merges the first bounded implementation slice as main
+`51c3aa878aa29942c2a49e878f09b29d4565876b`, tree
+`d2efac7525c7e68965c280f1558c96804c7b73ac`. The exact normalized profile
+identity, product-reachable qualified-count frame, and narrow station adapter
+to unselected recursive STA/LTA candidates pass the complete local gate. This
+does not authorize private access or complete S4i1. Implement and merge the
+remaining public cross-language fixture, value-free plan, exporter,
+independent evaluator, deterministic bounded diagnostic/review path, and
+worst-case artifact-cap proof before creating a separate exact execution
+binding.
+
 ### S5 — Select one transparent detector/P-picker baseline
 
 Only after a new C1 path passes, evaluate continuous development exposure with
@@ -526,10 +539,11 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge ADR-0080 and the exact EXP-0018 registration, then
-implement and locally gate the product-reachable qualified-count Rust frame,
-station adapter, public cross-language fixture, exporter/evaluator, and fixed
-bounded review contract without private access. Do not retry EXP-0017, relax
+remain absent, continue EXP-0018 from merged public PR #171: implement and
+locally gate the public cross-language fixture, value-free plan,
+exporter/evaluator, and fixed bounded diagnostic/review contract without
+private access. Merge the complete public implementation before creating its
+separate exact execution binding. Do not retry EXP-0017, relax
 its cap or diagnostic boundary, reuse predecessor private artifacts/outcomes,
 select a detector, or rebuild the decoder/capture/generic DSP framework.
 Continue only along the evidence-backed branch and concrete H1 user-testing
