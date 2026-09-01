@@ -346,3 +346,24 @@ Current records:
   `cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
   There is no same-lineage retry, cap increase, review/encoding change, or
   reuse of any EXP-0017 private parent, artifact, metric, state, or outcome.
+- `EXP-0018` — preregistered qualified count-domain native passband. ADR-0080
+  supersedes ADR-0076 only for future first-detector development and selects a
+  materially distinct representation: exact six-profile admitted integers are
+  cast to `float64` counts and passed through the same causal native 0.5–20 Hz
+  band without sensitivity division. Exact StationXML units, sensitivity,
+  response, epoch, gain, raw ownership, and reset lineage remain mandatory and
+  state-breaking; the output makes no physical-amplitude claim. Both GSC HNZ
+  and PASC HHZ remain required. The registration freezes a product-reachable
+  Rust frame and station-adapter seam, independent SciPy reference, strict
+  per-stream metrics, all public/failure invariants, and a public worst-case
+  bounded 32-artifact indexed-PNG review contract under the unchanged 128 MiB
+  total cap. ADR SHA-256 is
+  `b2b9c60d9b2b553369bc54ea38c7f6f9aea057727e4cffe42aeb2d5a8f91b754`;
+  review-criteria SHA-256 is
+  `4e19722cc35819528d8bbb3b75d6a1514eda0a7bf19ed261d79c4c42012258a9`;
+  machine-registration SHA-256 is
+  `ba15e7a1306cdc84acd135bdfa719c0b33eb527b2c0d1ad2086f75eb0f3df664`.
+  Registration itself authorizes no private access. Public implementation,
+  complete local gate, public merge, and a separate exact execution binding
+  must all merge before one fresh private sequence. Detector thresholds remain
+  unselected and detector/picker selection remains blocked.

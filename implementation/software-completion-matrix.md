@@ -3261,3 +3261,47 @@ SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
 implemented. The next bounded action is to reconcile the canonical scientific
 plan and preregister a genuinely distinct C1 strategy before new private access;
 detector selection remains blocked.
+
+### Current-lineage supplement — EXP-0018 qualified count-domain registration
+
+ADR-0080, SHA-256
+`b2b9c60d9b2b553369bc54ea38c7f6f9aea057727e4cffe42aeb2d5a8f91b754`,
+supersedes ADR-0076 only for future first-detector development. It selects the
+filtered-raw-count rollback candidate with the provenance and reset gaps closed:
+exact admitted integers become `float64` digital counts, the existing causal
+native 0.5–20 Hz passband is applied without sensitivity division, and exact
+unit/sensitivity/response/epoch/gain/profile/source lineage remains mandatory
+and state-breaking. Both GSC HNZ and PASC HHZ remain required. The output makes
+no physical-amplitude or cross-instrument equivalence claim.
+
+EXP-0018 machine registration SHA-256 is
+`ba15e7a1306cdc84acd135bdfa719c0b33eb527b2c0d1ad2086f75eb0f3df664`.
+It freezes all six EXP-0016-qualified profiles, the unchanged development
+receipt, exact count-domain production and independent SciPy reference, strict
+per-stream metrics, source/time/metadata/reset topology, product reachability
+through a narrow Rust frame and station adapter to recursive STA/LTA with
+`ThresholdBasis::Unselected`, and complete public/failure invariants.
+
+Review-criteria SHA-256 is
+`4e19722cc35819528d8bbb3b75d6a1514eda0a7bf19ed261d79c4c42012258a9`.
+It retains every reset occurrence in machine topology while bounding physical
+review to at most 32 candidate-name-blinded indexed 960-by-720 PNGs, 1 MiB each
+and 32 MiB total. Preflight/plan, production, diagnostics, and result maxima sum
+to 126,877,696 bytes beneath the unchanged 134,217,728-byte total cap and leave
+7,340,032 bytes unallocated. A public high-entropy worst-case artifact gate and
+an actual blinded human review are required; automated review cannot satisfy
+the human gate.
+
+Registration itself authorizes no private access. The exact internal package
+must merge before public implementation. Product-reachable public source,
+cross-language fixtures, offline exporter/evaluator, bounded review writer,
+focused gates, complete local `cargo xtask ci`, public merge, and a separate
+exact internal execution binding must all complete before one fresh private
+sequence. Every EXP-0012–0017 private derived artifact and outcome is forbidden.
+
+ADR and registration alone change no completion row. SC-WN-01, SC-WN-02,
+SC-SP-01, and SC-RS-01 remain `partial`; SC-RS-09 remains `implemented`; counts
+remain 21 implemented, 25 partial, and 50 not implemented. The next bounded
+action is the public product-reachable EXP-0018 implementation without private
+access or framework churn. Detector tuning and selection remain blocked until
+an exact C1 pass.

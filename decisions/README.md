@@ -84,3 +84,5 @@ Accepted decisions:
 - [`0076-preserve-typed-native-quantities-for-first-detector-development.md`](0076-preserve-typed-native-quantities-for-first-detector-development.md)
 - [`0077-factor-gate-a-decoder-conformance-from-typed-production-comparison.md`](0077-factor-gate-a-decoder-conformance-from-typed-production-comparison.md)
 - [`0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md`](0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md)
+- [`0079-treat-nonzero-blockette-1001-reserved-octets-as-explicit-legacy-compatibility.md`](0079-treat-nonzero-blockette-1001-reserved-octets-as-explicit-legacy-compatibility.md)
+- [`0080-use-qualified-count-domain-passband-for-first-detector-development.md`](0080-use-qualified-count-domain-passband-for-first-detector-development.md)

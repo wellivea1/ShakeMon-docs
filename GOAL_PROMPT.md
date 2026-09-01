@@ -396,6 +396,29 @@ or treat profile discovery/qualification as detector evidence. Reconcile the
 canonical plan and preregister a genuinely distinct C1 scientific strategy
 before any new private access.
 
+ADR-0080 and EXP-0018 now freeze that strategy before implementation or private
+access. The new representation casts exact six-profile admitted integers to
+`float64` digital counts, retains exact unit/sensitivity/response/epoch/gain
+provenance and reset boundaries, and applies the unchanged native causal
+0.5–20 Hz band without sensitivity division. Both GSC HNZ and PASC HHZ remain
+required. A narrow product-reachable Rust frame must reach the existing
+recursive STA/LTA station adapter with `ThresholdBasis::Unselected`; this is
+representation validation, not detector tuning or selection.
+
+The registration also freezes an independent SciPy reference, strict per-
+stream limits, all six profiles, public product/scale/sign/reset/failure tests,
+and at most 32 indexed 960-by-720 review PNGs under public worst-case per-file,
+diagnostic, result, and unchanged 128 MiB total caps. An actual blinded human
+review remains required. ADR SHA-256 is
+`b2b9c60d9b2b553369bc54ea38c7f6f9aea057727e4cffe42aeb2d5a8f91b754`;
+criteria SHA-256 is
+`4e19722cc35819528d8bbb3b75d6a1514eda0a7bf19ed261d79c4c42012258a9`;
+machine-registration SHA-256 is
+`ba15e7a1306cdc84acd135bdfa719c0b33eb527b2c0d1ad2086f75eb0f3df664`.
+Registration authorizes no private access. Merge it before public code; merge
+the complete public source and a separate exact execution binding before one
+fresh private sequence.
+
 ### S5 — Select one transparent detector/P-picker baseline
 
 Only after a new C1 path passes, evaluate continuous development exposure with
@@ -503,12 +526,13 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge the EXP-0017 terminal machine and human evidence, then
-reconcile the canonical scientific dependency plan and register a genuinely
-distinct C1 strategy before new private access. Do not retry EXP-0017, relax
-its cap or diagnostic boundary, reuse its private artifacts or unobserved
-in-memory outcome, select a detector, or rebuild the decoder/exporter/locked
-Python framework. Continue only along the evidence-backed branch and concrete
-H1 user-testing fixes.
+remain absent, merge ADR-0080 and the exact EXP-0018 registration, then
+implement and locally gate the product-reachable qualified-count Rust frame,
+station adapter, public cross-language fixture, exporter/evaluator, and fixed
+bounded review contract without private access. Do not retry EXP-0017, relax
+its cap or diagnostic boundary, reuse predecessor private artifacts/outcomes,
+select a detector, or rebuild the decoder/capture/generic DSP framework.
+Continue only along the evidence-backed branch and concrete H1 user-testing
+fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
