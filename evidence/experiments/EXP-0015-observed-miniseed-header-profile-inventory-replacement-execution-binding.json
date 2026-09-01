@@ -1,0 +1,148 @@
+{
+  "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory-replacement-execution-binding/1",
+  "experiment_id": "EXP-0015",
+  "date_bound": "2026-09-01",
+  "binding_status": "pre_one_replacement_attempt_after_registered_pre_inventory_orchestration_failure",
+  "internal_state_before_binding": {
+    "commit": "5076ce1a9bc200770b92107c1c76e0ec5de78bac",
+    "tree": "249c689da21e265a8af18f1d57ef3b30c26e45bc",
+    "worktree_clean_before_invalid_attempt_report_and_replacement_binding_edits": true
+  },
+  "immutable_registration": {
+    "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-registration.json",
+    "sha256": "252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "bytes": 14826,
+    "internal_merge_commit": "df99503af0c608f324f252a3b50fa1590e524e5a",
+    "scope_threshold_cap_result_use_or_claim_changed": false
+  },
+  "original_execution_binding": {
+    "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-execution-binding.json",
+    "sha256": "281bd556a48745cd48490a7d60aacf812cb9f38d7379661a47de63deaf609625",
+    "bytes": 15923,
+    "source_commit": "9a95b6a59129c59e500b4390a3220c07de5d4506",
+    "internal_merge_commit": "5076ce1a9bc200770b92107c1c76e0ec5de78bac",
+    "merged_tree": "249c689da21e265a8af18f1d57ef3b30c26e45bc",
+    "authorized_invocations": 1,
+    "spent_invocations": 1,
+    "inventory_result_created": false
+  },
+  "invalid_attempt_record": {
+    "path": "evidence/reports/2026-09-01-exp0015-attempt-1-orchestration-failure.json",
+    "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory-invalid-attempt/1",
+    "sha256": "37af8f3d524d775366a931d1840a4710cb698700659a666f48516e2f4fd08305",
+    "bytes": 4292,
+    "attempt_ordinal": 1,
+    "disposition": "invalid_engineering_attempt_pre_inventory",
+    "scientific_verdict": null,
+    "attempt_parent_created": false,
+    "inventory_output_created": false,
+    "selected_waveform_object_opened": false,
+    "miniSEED_header_inspected": false,
+    "sample_decoder_invocations": 0,
+    "StationXML_reads": 0,
+    "catalog_reads": 0
+  },
+  "registered_continue_rule_application": {
+    "registered_class": "specific_pre_result_orchestration_defect_without_scope_field_cap_invocation_result_use_or_claim_change",
+    "failure_class_matches": true,
+    "reason": "the_wrapper_failed_to_create_the_fresh_parent_and_the_reviewed_binary_failed_its_output_parent_precondition_before_build_inventory",
+    "new_registration_required": false,
+    "public_code_change_required": false,
+    "additive_internal_binding_required": true,
+    "fresh_distinct_parent_required": true,
+    "prior_failed_parent_or_output_reuse_authorized": false
+  },
+  "public_execution_lineage": {
+    "repository": "wellivea1/seismic-code",
+    "commit": "4123672f26d96595d101adfe49da4b9981ff3b3d",
+    "tree": "da46eda76dcd3efdfc4766ac2f594b454dc8faab",
+    "inventory_source_path": "crates/eew-core/examples/gate_a_coverage/event_rich/observed_profile_inventory.rs",
+    "inventory_source_sha256": "22424de389eabeaf4a960c963faa99a90b245804d1748ffa21f39328aa0711ef",
+    "inventory_source_bytes": 63513,
+    "complete_local_cargo_xtask_ci": "pass",
+    "rust_tests_passed": 1761,
+    "locked_python_tests_passed": 288,
+    "earthscope_libmseed_differential_cases": 23,
+    "deterministic_fuzz_smoke_cases": 43785,
+    "public_source_changed_after_original_binding": false
+  },
+  "unchanged_execution_contract": {
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "selected_waveform_objects": 10,
+    "expected_selected_records": 197683,
+    "expected_stream_records": {
+      "CI.GSC.--.HNZ": 65787,
+      "CI.PASC.00.HHZ": 131896
+    },
+    "maximum_output_bytes": 16777216,
+    "maximum_distinct_signatures": 4096,
+    "maximum_retained_failures": 16,
+    "sample_decoder_invocations": 0,
+    "StationXML_reads": 0,
+    "catalog_reads": 0,
+    "network_access_during_execution": false,
+    "atomic_no_clobber_output": true,
+    "partial_output_inspection": false
+  },
+  "corrected_wrapper_contract": {
+    "PowerShell_ErrorActionPreference": "Stop",
+    "attempt_parent": "one_new_absolute_parent_distinct_from_attempt_1_outside_every_Git_worktree",
+    "precondition": "System_IO_Directory_Exists_returns_false",
+    "creation_primitive": "System_IO_Directory_CreateDirectory",
+    "post_creation_checks": [
+      "returned_DirectoryInfo_exists",
+      "resolved_parent_is_the_requested_distinct_parent",
+      "GetFileSystemInfos_length_is_zero"
+    ],
+    "forbidden_creation_primitive": "PowerShell_New_Item_with_LiteralPath",
+    "invoke_cargo_if_any_setup_check_fails": false,
+    "output_name": "inventory.json"
+  },
+  "replacement_attempt_command": {
+    "replacement_attempt_ordinal": 2,
+    "new_inventory_invocations_authorized": 1,
+    "cumulative_cargo_run_invocations_after_replacement_maximum": 2,
+    "complete_inventory_results_after_replacement_maximum": 1,
+    "environment": "CARGO_NET_OFFLINE=true; EEW_GATE_A_EXP0015_PROFILE_INVENTORY_PATH=<new-absolute-inventory-json-inside-the-new-distinct-verified-empty-parent-outside-Git>",
+    "argv": "cargo run --locked --offline --release -p eew-core --example gate_a_coverage -- event-rich-exp0015-observed-miniseed-header-profile-inventory <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd 252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "expected_complete_output_schema": "eew.exp0015-observed-miniseed-header-profile-inventory/1",
+    "expected_inventory_identity": "eew-core/exp0015-observed-miniseed-header-profile-inventory/1"
+  },
+  "execution_order": [
+    "merge this invalid attempt record and replacement binding to internal main before any replacement private object header or record access",
+    "verify the original failed parent and output remain absent without creating or reusing them",
+    "verify the unchanged final public commit tree source hashes registration configuration and receipt identities",
+    "set PowerShell ErrorActionPreference to Stop before any setup mutation",
+    "create one new distinct outside_Git parent with System_IO_Directory_CreateDirectory and verify it is empty",
+    "with network disabled invoke the unchanged bound inventory command exactly once",
+    "inspect only the complete atomic inventory after command return",
+    "retain every signature scope failure hash cap zero_decode and verdict field without exclusion substitution retuning or profile qualification",
+    "merge the terminal inventory report before any further private access or use of observed signatures"
+  ],
+  "execution_state_before_replacement_binding": {
+    "attempt_1_parent_exists": false,
+    "attempt_1_output_exists": false,
+    "attempt_1_inventory_invocation_spent": true,
+    "selected_waveform_object_opened": false,
+    "miniSEED_header_inspected": false,
+    "private_record_sha256_computed": false,
+    "sample_payload_word_interpreted": false,
+    "profile_signature_observed": false,
+    "inventory_result_observed": false,
+    "replacement_parent_created": false,
+    "replacement_invocation_spent": false
+  },
+  "verdict_and_claim_boundary": {
+    "attempt_1": "invalid_engineering_attempt_not_a_scientific_result",
+    "replacement_setup_or_contract_failure_before_inventory": "invalid_engineering_attempt_not_a_scientific_result",
+    "any_selected_record_malformed_truncated_ambiguous_uninspectable_unassigned_duplicate_reordered_or_resource_exceeding": "insufficient_evidence",
+    "complete_exact_inventory_within_all_caps": "pass_for_profile_discovery_prerequisite_only",
+    "profile_inventory_pass_qualifies_any_profile": false,
+    "DSP_Gate_A_or_C1": false,
+    "detector_or_picker_selection": false,
+    "latency_or_warning_claim": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  }
+}
