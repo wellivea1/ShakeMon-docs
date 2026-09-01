@@ -25,10 +25,10 @@ Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       5fa67baa50722556def8cb7d8d2dda2d04eb9119
-Public tree:       d0df4b775de148658107ea0e1f688b3e71cd0fdb
+Public main:       55c3d45006c684bb9e855e8cb19bb5b47909903d
+Public tree:       e339de9f1fea4882f8b683ce56c8d3a52f64ea7a
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         PR #166 run was in progress at merge; exact-tree local gate is authoritative
+Hosted CI:         PR #167 jobs failed before logs/test execution; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -329,12 +329,16 @@ EXP-0017 is the distinct preregistered natural C1 successor. Its machine
 registration SHA-256 is
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
 It freezes every six-signature profile predicate, fresh candidate/execution/
-artifact identity, and EXP-0014's unchanged scientific limits. Registration
-authorizes no private access. Implement and merge the public EXP-0017 identity
-family and complete local gate next, then merge a separate exact execution
-binding before any private amplitude access. Do not reuse EXP-0012/0013/0014
-amplitude artifacts or outcomes, and do not treat profile discovery or
-qualification as detector evidence.
+artifact identity, and EXP-0014's unchanged scientific limits. Public PR #167
+has merged the fresh header-only preflight and compact value-free plan on main
+`55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
+`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`, with the exact local gate
+passing. Registration and this source slice authorize no private access.
+Implement and merge the fresh production/evaluation/diagnostic/review identity
+family next, then merge a separate exact execution binding before private
+amplitude access. Do not reuse EXP-0012/0013/0014 amplitude artifacts or
+outcomes, and do not treat profile discovery or qualification as detector
+evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -443,11 +447,12 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and locally gate the preregistered EXP-0017 public
-identity family without private access or framework churn. Merge that public
-tree, then create and merge its exact additive execution binding before the one
-bounded private attempt. Continue only along the evidence-backed branch its
-result permits. Do not rebuild the decoder, exporter, or locked Python
-framework. Continue only concrete H1 user-testing fixes.
+remain absent, implement and locally gate the remaining preregistered EXP-0017
+production, evaluation, diagnostic, and review identities without private
+access or framework churn. Merge that final public tree, then create and merge
+its exact additive execution binding before the one bounded private attempt.
+Continue only along the evidence-backed branch its result permits. Do not
+rebuild the decoder, exporter, or locked Python framework. Continue only
+concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

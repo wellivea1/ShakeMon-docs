@@ -3107,8 +3107,20 @@ public merge, and a separate additive execution binding must complete before
 the one bounded private attempt. An unknown, ambiguous, out-of-domain, or
 unqualified record stops before sample decode as `insufficient_evidence`.
 
-Registration supplies no implementation or natural result and changes no row
-state: SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
+Public PR #167 now implements and merges the fresh header-only preflight and
+compact value-free planner on public main
+`55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
+`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. Every record is retained through
+global and per-object domain-separated commitments, counts, segment/profile
+summaries, and candidate totals without emitting the 197,683-row expansion.
+This keeps preflight plus plan below the frozen 16 MiB cap. Exact-tree local
+`cargo xtask ci` passes 1,763 Rust tests, 296 selected locked Python tests, one
+registered deselection, both miniSEED corpora, 43,785 deterministic fuzz cases,
+and every configured repository gate. No private access occurred.
+
+This source slice supplies no natural result and changes no row state:
+SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
 `implemented`; counts remain 21 implemented, 25 partial, and 50 not
-implemented. The next bounded action is the public EXP-0017 identity family
-and its complete local gate without private access or framework churn.
+implemented. The next bounded action is the fresh EXP-0017 production,
+evaluation, diagnostic, and review family and its complete local gate without
+private access or framework churn.

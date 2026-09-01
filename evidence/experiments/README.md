@@ -284,4 +284,11 @@ Current records:
   diagnostic, and review identities and rejects predecessor private artifacts.
   Registration itself authorizes no private access. The public implementation,
   exact local gate, public merge, and a separate additive execution binding
-  must complete before the sole bounded private attempt.
+  must complete before the sole bounded private attempt. Public PR #167 has
+  merged the first source slice: fresh six-profile header preflight and compact
+  value-free plan identities on main
+  `55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
+  `e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. The plan commits every record
+  without emitting the 197,683-row expansion and stays within the registered
+  cap. Production, evaluation, diagnostic, and review identities remain next;
+  no private access is authorized yet.

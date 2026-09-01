@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        5fa67baa50722556def8cb7d8d2dda2d04eb9119
-Public tree:        d0df4b775de148658107ea0e1f688b3e71cd0fdb
+Public main:        55c3d45006c684bb9e855e8cb19bb5b47909903d
+Public tree:        e339de9f1fea4882f8b683ce56c8d3a52f64ea7a
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0017 natural C1 registered; public implementation next
+Current iteration:  Iteration 3; EXP-0017 preflight/plan merged; production/evaluation next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,7 +27,7 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,763 Rust tests
-293 selected locked Python tests; 1 registered test deselected
+296 selected locked Python tests; 1 registered test deselected
 23 immutable-v1 and 30 current-v2 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
@@ -44,6 +44,9 @@ observed. This is not a complete hosted aggregate pass; exact final-main local
 PR #166 then merged under the repository's current policy while hosted run
 33466947679 was still in progress. That run is not used for the EXP-0016
 verdict; the complete exact-tree local gate above is the registered evidence.
+PR #167 hosted run 33470793785 then failed nearly every job within one or two
+seconds and exposed no failed-job log; several jobs remained queued. It did not
+execute usable test evidence and is not used for the EXP-0017 source verdict.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -410,9 +413,17 @@ registration SHA-256 is
 It freezes all six qualified signatures and fresh EXP-0017 artifact identities
 while preserving EXP-0014's two streams, five days, typed scalar convention,
 causal passband, numerical thresholds, review criteria, resource caps, and
-claim limits unchanged. No private access is authorized by registration. The
-next bounded action is public implementation and exact-tree local gating,
-followed by public merge and a separate internal execution binding.
+claim limits unchanged. Public PR #167, candidate
+`3978c52b1d3f2b8d62d5359330f1b404f91132dd`, merged as
+`55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
+`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. It implements fresh six-profile
+header preflight and value-free plan identities. The plan binds every record
+through global and per-object commitments and summaries rather than emitting
+197,683 rows, so it remains below the frozen 16 MiB cap. Exact-tree local
+`cargo xtask ci` passes, including 296 selected locked Python tests; focused
+composition, mutation, deterministic/no-clobber, legacy, and cap tests pass.
+No private access is authorized or performed. The next bounded action is the
+fresh production, evaluation, diagnostic, and review identity family.
 
 ## 5. Immediate execution order
 
@@ -483,9 +494,11 @@ S4g2. PASS — PR #166 implements, gates, and merges all six exact signatures,
 S4g3. PASS — EXP-0017 preregisters the distinct natural C1 attempt with all six
        qualified signatures, unchanged science, fresh identities, and strict
        predecessor nonreuse before any new private amplitude access.
-S4h1. NEXT — implement and locally gate the fresh EXP-0017 preflight, plan,
-       production, evaluation, diagnostic, and review identities without
-       private access or framework churn.
+S4h1. PASS — PR #167 implements and locally gates fresh EXP-0017 six-profile
+       preflight and compact value-free plan identities without private access.
+S4h2. NEXT — implement and locally gate fresh EXP-0017 production, evaluation,
+       diagnostic, and review identities over the compact commitments without
+       framework churn.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -536,7 +549,8 @@ compatibility and qualify all six exact public raw profiles without a natural-
 waveform claim. EXP-0017 now preregisters the distinct natural successor under
 machine registration SHA-256
 `036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`.
-Implement and merge its public identity family and complete local gate next,
-then merge a separate exact execution binding before any new private access.
-Do not open or reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-
-bearing artifact or outcome.
+PR #167 has merged its fresh preflight and compact value-free plan identities.
+Implement and merge the fresh production, evaluation, diagnostic, and review
+identities next, then merge a separate exact execution binding before any new
+private access. Do not open or reuse any private EXP-0012, EXP-0013, or
+EXP-0014 amplitude-bearing artifact or outcome.
