@@ -3110,17 +3110,47 @@ unqualified record stops before sample decode as `insufficient_evidence`.
 Public PR #167 now implements and merges the fresh header-only preflight and
 compact value-free planner on public main
 `55c3d45006c684bb9e855e8cb19bb5b47909903d`, tree
-`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. Every record is retained through
-global and per-object domain-separated commitments, counts, segment/profile
-summaries, and candidate totals without emitting the 197,683-row expansion.
-This keeps preflight plus plan below the frozen 16 MiB cap. Exact-tree local
+`e339de9f1fea4882f8b683ce56c8d3a52f64ea7a`. The preflight retains every
+immutable record through global and per-object domain-separated commitments and
+counts. The compact plan retains exact configured-interval record rows plus
+segment/profile summaries and candidate totals without emitting the full
+197,683-row expansion. This keeps preflight plus plan below the frozen 16 MiB
+cap. Exact-tree local
 `cargo xtask ci` passes 1,763 Rust tests, 296 selected locked Python tests, one
 registered deselection, both miniSEED corpora, 43,785 deterministic fuzz cases,
 and every configured repository gate. No private access occurred.
 
-This source slice supplies no natural result and changes no row state:
-SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
-`implemented`; counts remain 21 implemented, 25 partial, and 50 not
-implemented. The next bounded action is the fresh EXP-0017 production,
-evaluation, diagnostic, and review family and its complete local gate without
-private access or framework churn.
+Public PR #168 completes that family. Its candidate
+`62b3a723c296f7f5757b3dd73bf9327ed736bc77` merged on public main as
+`909dce13093ef82366a4336e5036e8e8470d77f8`, tree
+`b136f5a29b53b1385a4cfd6213c851df1d4b7d9c`. Production rewalks every
+immutable record header before its sole permitted full decode, requires the
+decoded topology to match the compact commitments, and writes separate
+admitted-integer and candidate-value sidecars atomically. The independent
+evaluator opens admitted integers first, reconstructs compact record topology,
+parses StationXML, and freezes scalar and causal-filter reference values before
+opening candidate values; it never decodes private miniSEED. All identities are
+fresh and predecessor fields fail closed.
+
+Exact-tree local `cargo xtask ci` passes 1,763 Rust tests, 299 selected locked
+Python tests, one registered deselection, 23 v1 and 30 v2 libmseed cases,
+43,785 deterministic fuzz cases over 199 files, and every configured repository
+gate. Hosted run 33475491871 marked 24 jobs failed with zero executed steps and
+is account-infrastructure refusal rather than repository test evidence.
+
+The exact additive binding is
+`../evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding.json`.
+Its 26,249-byte SHA-256 is
+`fa666196183c0a4f4e58e3568aa94ccd14ce71147e723177ca125c88e3c68bf3`.
+It freezes the final public tree, 26 source/package artifacts, runtime, four
+one-shot commands, fresh outside-Git parent transitions, 16 MiB preflight/plan
+and 128 MiB total caps, at most one production raw decode, zero evaluator raw
+decodes, and strict predecessor nonreuse. It must merge before receipt
+reverification or any private access.
+
+The complete public implementation and binding preparation supply no natural
+result and change no row state: SC-WN-01, SC-WN-02, and SC-RS-01 remain
+`partial`; SC-RS-09 remains `implemented`; counts remain 21 implemented, 25
+partial, and 50 not implemented. The next bounded action after binding merge is
+the sole registered offline preflight/plan/production/evaluation sequence and
+one terminal evidence report before detector selection.
