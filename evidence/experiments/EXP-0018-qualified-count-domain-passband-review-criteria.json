@@ -1,0 +1,151 @@
+{
+  "schema_version": "eew.exp0018-qualified-count-domain-passband-review-criteria/1",
+  "experiment_id": "EXP-0018",
+  "packages": {
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "matplotlib": "3.11.1",
+    "pillow": "12.3.0"
+  },
+  "representation": {
+    "sample_rate_hz": 100.0,
+    "value_domain": "float64_digital_counts",
+    "sensitivity_applied": false,
+    "response_removed": false,
+    "high_pass": {
+      "family": "Butterworth",
+      "order": 2,
+      "cutoff_hz": 0.5
+    },
+    "low_pass": {
+      "family": "Butterworth",
+      "order": 2,
+      "cutoff_hz": 20.0
+    },
+    "section_order": [
+      "high_pass",
+      "low_pass"
+    ],
+    "state_form": "direct_form_II_transposed",
+    "warmup_samples": 150,
+    "lookahead_samples": 0
+  },
+  "natural_limits": {
+    "candidate_samples_per_stream": 30000,
+    "reference_rms_floor_counts": 1e-12,
+    "coefficient_maximum_absolute_error": 5e-15,
+    "samplewise_combined_tolerance": "abs_error <= 5e-9 + 5e-12 * abs(reference)",
+    "normalized_rmse_maximum": 1e-9,
+    "rms_ratio": [
+      0.999999999,
+      1.000000001
+    ],
+    "absolute_peak_ratio": [
+      0.999999999,
+      1.000000001
+    ],
+    "zero_lag_pearson_minimum": 0.999999999999,
+    "cross_correlation_lags_samples": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "required_best_lag_samples": 0,
+    "finite_values_required": true,
+    "every_limit_required_per_stream": true,
+    "cross_stream_amplitude_comparison": false,
+    "insufficient_evidence_reasons": [
+      "candidate_sample_floor",
+      "reference_rms_floor",
+      "missing_exact_identity_or_topology",
+      "correlation_variance_floor",
+      "absent_required_review_class",
+      "pending_or_absent_human_review",
+      "artifact_or_resource_cap"
+    ]
+  },
+  "review_plan": {
+    "selection_source": "independent_reference_values_and_predeclared_context_only",
+    "candidate_values_or_disagreement_used_for_selection": false,
+    "robust_rms_identity": "five-percent-trimmed-scalar-count-domain-rms/1",
+    "non_catalog_interval_ids": [
+      "2017_010_0000_0015",
+      "2017_011_0000_0015"
+    ],
+    "quiet_and_noisy_required_per_stream": true,
+    "catalog_contexts": [
+      {
+        "interval_id": "2017_041_1005_1020",
+        "event_id": "37580807",
+        "origin_utc": "2017-02-10T10:10:32.62Z",
+        "magnitude": 3.44,
+        "distance_km_by_station": {
+          "GSC": 132.132331,
+          "PASC": 104.933499
+        }
+      },
+      {
+        "interval_id": "2017_046_0610_0625",
+        "event_id": "37583871",
+        "origin_utc": "2017-02-15T06:15:11.35Z",
+        "magnitude": 3.39,
+        "distance_km_by_station": {
+          "GSC": 44.530913,
+          "PASC": 141.395319
+        }
+      },
+      {
+        "interval_id": "2017_073_0501_0516",
+        "event_id": "37828544",
+        "origin_utc": "2017-03-14T05:06:54.46Z",
+        "magnitude": 3.61,
+        "distance_km_by_station": {
+          "GSC": 145.896309,
+          "PASC": 88.354832
+        }
+      }
+    ],
+    "review_all_predeclared_catalog_contexts": true,
+    "required_morphologies": [
+      "impulsive",
+      "emergent"
+    ],
+    "morphology_missing_action": "insufficient_evidence",
+    "profile_coverage": "all_six_observed_profile_signatures_in_tabular_provenance_and_at_least_one_plot_per_observed_signature",
+    "continuity_identity": "all_occurrences_in_machine_topology_plus_one_reference_selected_representative_and_first_recovery_per_observed_reset_class/1",
+    "maximum_observed_reset_classes_per_stream": 8,
+    "catalog_supplies_phase_truth": false,
+    "human_reviewer_required": true,
+    "reviewer_blind_to_candidate_name": true,
+    "automated_or_model_generated_review_counts_as_human": false
+  },
+  "artifact_contract": {
+    "format": "PNG",
+    "color_model": "indexed_256_color",
+    "width_pixels": 960,
+    "height_pixels": 720,
+    "maximum_artifacts": 32,
+    "maximum_bytes_per_artifact": 1048576,
+    "maximum_total_diagnostic_bytes": 33554432,
+    "maximum_result_bytes": 1048576,
+    "public_worst_case_high_entropy_raster_and_count_test_required": true,
+    "atomic_no_clobber_complete_outputs_only": true,
+    "partial_output_inspection": false,
+    "private_artifacts_public_redistribution_authorized": false
+  },
+  "claim_limits": {
+    "physical_amplitude_or_response_accuracy": false,
+    "cross_station_or_cross_instrument_amplitude_comparison": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false
+  }
+}

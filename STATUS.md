@@ -19,7 +19,7 @@ Public repository:  wellivea1/seismic-code
 Public main:        f7b15913a674905d06f6706557ba930fc0d7672a
 Public tree:        3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0017 terminal insufficient; distinct C1 plan next
+Current iteration:  Iteration 3; EXP-0018 registered; public count-domain path next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -506,6 +506,29 @@ JSON SHA-256 is
 There is no same-lineage retry, cap increase, diagnostic-selection/encoding
 change, detector selection, or EXP-0017 private-artifact reuse.
 
+ADR-0080 now supersedes ADR-0076 only for future first-detector development and
+selects a materially distinct qualified count-domain representation. Exact
+six-profile admitted integers are cast to `float64` counts and processed by the
+same native causal 0.5–20 Hz band without sensitivity division. Exact units,
+sensitivity, response, epoch, gain, source ownership, and reset lineage remain
+mandatory provenance and state boundaries. Both streams remain required; the
+output makes no physical-amplitude or detector-performance claim.
+
+EXP-0018 preregisters the product-reachable Rust frame, station adapter to the
+existing recursive STA/LTA candidate with `ThresholdBasis::Unselected`,
+independent SciPy reference, strict per-stream metrics, and a public worst-case
+bounded 32-artifact review contract beneath the unchanged 128 MiB total cap.
+ADR SHA-256 is
+`b2b9c60d9b2b553369bc54ea38c7f6f9aea057727e4cffe42aeb2d5a8f91b754`;
+review-criteria SHA-256 is
+`4e19722cc35819528d8bbb3b75d6a1514eda0a7bf19ed261d79c4c42012258a9`;
+machine-registration SHA-256 is
+`ba15e7a1306cdc84acd135bdfa719c0b33eb527b2c0d1ad2086f75eb0f3df664`.
+Registration itself authorizes no private access. The exact internal package
+must merge before public implementation; public source, complete local gate,
+public merge, and a separate exact execution binding must then precede one
+fresh private sequence.
+
 ## 5. Immediate execution order
 
 ### Live-data lane
@@ -591,9 +614,13 @@ S4h5. INSUFFICIENT — binding 3 merged; attempt 3 passed receipt, preflight,
        plan, production, both repaired evaluator boundaries, and reached metric
        computation. Required diagnostics exceeded the immutable artifact cap;
        atomic cleanup left no emitted result or review. EXP-0017 is terminal.
-S4h6. NEXT — reconcile the canonical plan and preregister a genuinely distinct
-       scientific C1 strategy before any new private access. Do not convert the
-       EXP-0017 resource outcome into a same-lineage cap or encoding relaxation.
+S4h6. PASS — ADR-0080 and EXP-0018 preregister a genuinely distinct qualified
+       count-domain C1 strategy, both streams, all six profiles, unchanged band,
+       complete metadata/reset lineage, strict metrics, and bounded review.
+S4i1. NEXT — merge the internal registration, then implement and locally gate
+       the product-reachable Rust count frame, station adapter, public cross-
+       language fixture, exporter/evaluator, and fixed review contract without
+       private access or framework churn.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -652,5 +679,8 @@ epoch response-selection repairs. Binding 3 then merged before attempt 3,
 which closed terminal `insufficient_evidence` at the registered diagnostic cap.
 Do not retry, enlarge the cap, change review/encoding, or open/reuse any
 EXP-0017 or private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact
-or outcome. Reconcile the plan and register a genuinely distinct C1 strategy;
-detector selection remains unauthorized.
+or outcome. ADR-0080 and EXP-0018 now freeze the genuinely distinct qualified
+count-domain strategy. Merge this registration, implement and locally gate its
+product-reachable public path without private access, and require a separate
+exact binding before any fresh private sequence. Detector selection remains
+unauthorized.
