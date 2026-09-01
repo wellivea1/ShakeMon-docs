@@ -244,16 +244,29 @@ private access before binding, or predecessor derived-artifact reuse.
 
 ## Results
 
-Not run. No EXP-0018 public implementation, private parent, private access,
-invocation, metric, review artifact, or outcome existed when this registration
-was authored.
+The first bounded public implementation slice passed its engineering invariants
+and merged through public PR #171 as main
+`51c3aa878aa29942c2a49e878f09b29d4565876b`, tree
+`d2efac7525c7e68965c280f1558c96804c7b73ac`. It supplies the exact normalized
+profile identity, product-reachable qualified-count frame, and narrow station
+adapter to unselected recursive STA/LTA candidates. The complete exact-tree
+local gate passed 1,772 Rust and 301 selected locked Python tests. Canonical
+engineering evidence is
+`evidence/reports/2026-09-01-exp0018-qualified-count-product-reachability.{md,json}`.
+
+This is not an EXP-0018 scientific invocation or result. The public cross-
+language fixture, plan, production exporter, independent evaluator,
+diagnostic/review path, and worst-case cap proof remain absent. No private
+parent, private access, execution binding, metric, diagnostic, human review, or
+scientific outcome exists. DSP Gate A and C1 remain unevaluated.
 
 ## Decision
 
-Merge ADR-0080, the exact review criteria, this machine registration, and the
-canonical cursor updates before public implementation. Then implement and
-locally gate the product-reachable Rust frame, station adapter, public cross-
-language fixture, offline exporter/evaluator, and fixed bounded review contract
-without private access or framework churn. Merge a separate exact execution
-binding before the sole private sequence. Detector tuning and selection remain
-blocked unless EXP-0018 later passes C1.
+ADR-0080, the exact review criteria, machine registration, and the first public
+product-reachability slice have merged in the required order. Next implement
+and locally gate the remaining public cross-language fixture, value-free plan,
+offline exporter/evaluator, and fixed bounded review contract without private
+access or framework churn. Only after the complete public implementation and
+exact-tree local gate merge may a separate exact execution binding be created
+and merged before the sole private sequence. Detector tuning and selection
+remain blocked unless EXP-0018 later passes C1.

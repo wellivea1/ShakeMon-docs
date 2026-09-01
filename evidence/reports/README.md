@@ -7,6 +7,15 @@ Use:
 
 Machine-readable gate results should live beside or be linked from the human-readable report. Never replace a prior report in place.
 
+Current Iteration 3 EXP-0018 engineering evidence:
+
+- [`2026-09-01-exp0018-qualified-count-product-reachability.md`](2026-09-01-exp0018-qualified-count-product-reachability.md)
+- [`2026-09-01-exp0018-qualified-count-product-reachability.json`](2026-09-01-exp0018-qualified-count-product-reachability.json),
+  the class-5/6 public-only product-reachability slice: exact qualified-count
+  frames reach the unselected recursive STA/LTA adapter with explicit
+  provenance and rollback. S4i1 remains partial; no private access or
+  scientific verdict is authorized.
+
 Current groundwork evidence:
 
 - [`2026-08-12-groundwork-capture-evidence.md`](2026-08-12-groundwork-capture-evidence.md)
