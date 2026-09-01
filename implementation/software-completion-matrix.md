@@ -3087,3 +3087,28 @@ SC-RS-09 remains `implemented`; counts remain 21 implemented, 25 partial, and
 50 not implemented. Before any new private amplitude access, a distinct
 natural C1 successor with fresh candidate, execution, and artifact identities
 must be preregistered and merged.
+
+### Current-lineage supplement — EXP-0017 natural C1 registration
+
+EXP-0017 machine registration SHA-256
+`036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2`
+freezes the distinct natural successor before implementation or private access.
+It replaces only EXP-0014's two inapplicable pre-inventory raw profiles with
+all six exact EXP-0015-observed and EXP-0016-publicly-qualified signatures.
+The immutable receipt, two typed streams, five days, scalar convention, causal
+0.5–20 Hz passband, state/reset rules, numerical limits, review criteria,
+resource caps, nonreuse rules, and claim limits remain unchanged.
+
+The registration also assigns fresh EXP-0017 profile-preflight, value-free
+plan, production, admitted-integer, candidate-value, independent-reference,
+evaluation, diagnostic, and review identities. Predecessor private artifacts
+are forbidden inputs. Public implementation, an exact-tree complete local gate,
+public merge, and a separate additive execution binding must complete before
+the one bounded private attempt. An unknown, ambiguous, out-of-domain, or
+unqualified record stops before sample decode as `insufficient_evidence`.
+
+Registration supplies no implementation or natural result and changes no row
+state: SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
+`implemented`; counts remain 21 implemented, 25 partial, and 50 not
+implemented. The next bounded action is the public EXP-0017 identity family
+and its complete local gate without private access or framework churn.
