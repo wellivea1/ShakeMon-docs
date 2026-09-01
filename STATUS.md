@@ -1,4 +1,4 @@
-# Project status — 2026-08-31
+# Project status — 2026-09-01
 
 This file is the current execution cursor. Historical commits, workflow runs,
 experiments, and detailed evidence remain in Git history, ADRs, and canonical
@@ -16,10 +16,10 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        9f113c94283bdaf1eb4d00200a52bda4b4993ddb
-Public tree:        109584698f1fe74a1498d8e03a50bcb951c2b94d
+Public main:        4123672f26d96595d101adfe49da4b9981ff3b3d
+Public tree:        da46eda76dcd3efdfc4766ac2f594b454dc8faab
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; EXP-0014 preflight/planner merged; production next
+Current iteration:  Iteration 3; EXP-0015 inventory terminal pass; public qualification next
 ```
 
 Latest full local aggregate on the exact public tree:
@@ -27,18 +27,20 @@ Latest full local aggregate on the exact public tree:
 ```text
 cargo xtask ci: pass
 1,761 Rust tests
-286 selected locked Python tests; 1 external-XSD test deselected
+288 selected locked Python tests; 1 registered test deselected
 23 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
 platform: x86_64-pc-windows-msvc, Rust 1.97.0
 ```
 
-Hosted Linux, macOS, additional-Windows, sanitizer, coverage, and second-
-environment execution remain unobserved because GitHub Actions run 33439633270
-refused all 24 jobs before any workflow step under the account billing/spending
-condition. The complete run history is retained in the canonical evidence;
-this status records only the current limitation.
+Hosted execution resumed for the EXP-0015 source lineage. PR #165 run
+33458363486 passed the Linux Rust-lint job, while other jobs exposed existing
+cross-platform fixture assumptions: platform-sensitive locked Python audit
+bytes, a Unix demo-journal hash difference, Windows absolute paths in RT0
+synthetic fixtures, and two Unix timeouts. No EXP-0015 test failure was
+observed. This is not a complete hosted aggregate pass; exact final-main local
+`cargo xtask ci` remains the authoritative complete gate for this lineage.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -338,6 +340,36 @@ evidence is
 the JSON report SHA-256 is
 `db478c91480c9117e9f6119c6455016b0a5ea6a599c146dec42d3d0eff419e57`.
 
+ADR-0078 and EXP-0015 then froze an all-record, value-free header inventory.
+Public PRs #162 and #163 implement its strict atomic census plus the complete
+registered mutation/failure-hash gate; PRs #164 and #165 repair two unambiguous
+pre-existing Unix compile gates without changing scientific behavior. Final
+public main is `4123672f26d96595d101adfe49da4b9981ff3b3d`, tree
+`da46eda76dcd3efdfc4766ac2f594b454dc8faab`. Exact-tree local `cargo xtask ci`
+passes 1,761 Rust tests, 288 selected Python tests, 23 official-libmseed cases,
+and 43,785 deterministic fuzz cases.
+
+The first bound EXP-0015 invocation is invalid and spent: an unsupported
+PowerShell directory-creation parameter left the requested parent absent, and
+the binary refused that precondition before opening any selected object or
+entering inventory logic. Internal PR #159 retained the failure and merged the
+additive replacement binding before further access. The replacement wrapper
+stopped on setup errors, created one fresh verified-empty outside-Git parent,
+and invoked the unchanged offline command once.
+
+That replacement inventory reverified all ten selected objects and assigned
+all 197,683 record headers exactly once to six exact signatures: 65,787 GSC and
+131,896 PASC records. There were zero failures, omissions, duplicate
+assignments, sample-decoder invocations, StationXML reads, or catalog reads.
+The 57,134-byte atomic artifact SHA-256 is
+`92fde1196be9aad27e7a13cd10a45c026b082647360a90a12df895ddb6354c52`.
+EXP-0015 passes and is terminal for profile discovery only; no profile is
+qualified and DSP Gate A/C1 remain unevaluated and unsatisfied. Canonical
+evidence is
+`evidence/reports/2026-09-01-exp0015-observed-miniseed-header-profile-inventory.{md,json}`;
+the JSON report SHA-256 is
+`911a5485e0f7d91fa4d9a71b30e9f64ee4283e448e0a463041b07cd09dca5d14`.
+
 ## 5. Immediate execution order
 
 ### Live-data lane
@@ -391,8 +423,16 @@ S4e2. INSUFFICIENT — the sole bound preflight inspected 197,683 headers and
        admitted zero exact profiles; every amplitude-bearing stage remained off.
 S4f1. PASS — ADR-0078 accepts a separate value-free profile-discovery boundary;
        EXP-0015 preregisters the exact all-record header-only inventory.
-S4f2. Implement, gate, and merge the distinct EXP-0015 inventory command, then
-       merge one exact binding before its sole private invocation.
+S4f2. PASS — PRs #162/#163 implement, harden, and merge the distinct EXP-0015
+       inventory; PRs #164/#165 restore exact-lineage Unix compilation.
+S4f3. INVALID/PASS — the first invocation failed before inventory; the retained
+       additive replacement binding merged before one fresh successful run.
+S4f4. PASS — all 197,683 headers were assigned exactly once to six signatures
+       with zero forbidden accesses or failures. This passes profile discovery
+       only; no profile, Gate A, or C1 is qualified.
+S4g. Freeze and qualify project-authored bytes for all six signatures against
+      the project decoder, official libmseed, and locked ObsPy, without further
+      private access; only then register a distinct C1 attempt.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -433,14 +473,17 @@ not science or warning capability.
 
 When a human or external input is missing, complete all parallel unblocked work,
 record the precise input once, and leave a clean resumable checkpoint. EXP-0014
-is terminal and cannot add, substitute, or relax a profile. ADR-0078 and
-EXP-0015 registration SHA-256
-`252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`
-freeze a distinct all-record header-only inventory over the unchanged receipt.
-The next unblocked bounded action is implementing its atomic, no-sample-decode,
-zero-StationXML/catalog command and public mutation gate against current public
-main. Merge the implementation and a separate exact binding before any further
-private access. Only profiles later reproduced by project-authored bytes and
-qualified against the project decoder, official libmseed, and locked ObsPy may
-enter a new C1 registration. Do not open or reuse any private EXP-0012,
-EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
+is terminal and cannot add, substitute, or relax a profile. EXP-0015 is also
+terminal after passing only its registered header-discovery prerequisite. Its
+six signatures are retained without sample values or private paths, and no
+further same-lineage private invocation is authorized.
+
+The next unblocked bounded action is freezing the exact six-signature public-
+fixture qualification boundary, resolving the observed nonzero Blockette 1001
+reserved-byte semantics explicitly, and constructing project-authored records
+that the project decoder, official libmseed, and locked ObsPy reproduce exactly.
+Do not reopen the private corpus while implementing or evaluating that public
+campaign. Only after every needed signature qualifies may a distinct C1
+registration merge before any new private amplitude access. Do not open or
+reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing artifact or
+outcome.

@@ -1,0 +1,343 @@
+{
+  "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory-report/1",
+  "experiment_id": "EXP-0015",
+  "date": "2026-09-01",
+  "status": "complete_pass_for_profile_discovery_prerequisite_only",
+  "gate": {
+    "gate_id": "EXP-0015-profile-discovery-prerequisite",
+    "class": "E",
+    "verdict": "pass",
+    "dsp_gate_a": "not_evaluated",
+    "scientific_gate_c1": "not_evaluated"
+  },
+  "evidence_class": "registered_historical_corpus_identity_and_header_profile_inventory_without_sample_decode_or_latency_claim",
+  "registration": {
+    "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-registration.json",
+    "sha256": "252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "bytes": 14826,
+    "decision_path": "decisions/0078-separate-observed-miniseed-profile-inventory-from-c1-comparison.md",
+    "decision_sha256": "6a53de7a514f8871023c462fd8f9ae59ac15eda0a43114f600dd68d4dbd4c678"
+  },
+  "execution_bindings": {
+    "original": {
+      "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-execution-binding.json",
+      "sha256": "281bd556a48745cd48490a7d60aacf812cb9f38d7379661a47de63deaf609625",
+      "bytes": 15923,
+      "internal_merge_commit": "5076ce1a9bc200770b92107c1c76e0ec5de78bac",
+      "internal_tree": "249c689da21e265a8af18f1d57ef3b30c26e45bc",
+      "spent_without_inventory_result": true
+    },
+    "replacement": {
+      "path": "evidence/experiments/EXP-0015-observed-miniseed-header-profile-inventory-replacement-execution-binding.json",
+      "sha256": "82318f524612ee32185de3e74c6109784980da6a7f4b352379235867de12e805",
+      "bytes": 8093,
+      "internal_merge_commit": "2195603c32bde5dadf45e5741ba01811120deead",
+      "internal_tree": "fba017e1a65cda9763f5ef2066241db1a3a9b866",
+      "merged_before_replacement_private_access": true
+    }
+  },
+  "invalid_attempt": {
+    "path": "evidence/reports/2026-09-01-exp0015-attempt-1-orchestration-failure.json",
+    "sha256": "37af8f3d524d775366a931d1840a4710cb698700659a666f48516e2f4fd08305",
+    "bytes": 4292,
+    "disposition": "invalid_engineering_attempt_pre_inventory",
+    "cause": "PowerShell_wrapper_used_an_unsupported_New_Item_LiteralPath_parameter_then_the_binary_refused_the_absent_output_parent_before_build_inventory",
+    "selected_waveform_objects_opened": 0,
+    "headers_inspected": 0,
+    "sample_decoder_invocations": 0,
+    "stationxml_reads": 0,
+    "catalog_reads": 0,
+    "scientific_verdict": null
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "commit": "4123672f26d96595d101adfe49da4b9981ff3b3d",
+    "tree": "da46eda76dcd3efdfc4766ac2f594b454dc8faab",
+    "inventory_source_sha256": "22424de389eabeaf4a960c963faa99a90b245804d1748ffa21f39328aa0711ef",
+    "inventory_source_bytes": 63513,
+    "implementation_prs": [162, 163],
+    "cross_platform_compile_fix_prs": [164, 165],
+    "worktree_clean_before_execution": true,
+    "complete_local_gate": "pass",
+    "rust_tests_passed": 1761,
+    "locked_python_tests_passed": 288,
+    "registered_python_deselections": 1,
+    "official_libmseed_cases_passed": 23,
+    "deterministic_fuzz_cases_passed": 43785,
+    "deterministic_fuzz_corpus_files": 199
+  },
+  "immutable_inputs": {
+    "registration_sha256": "252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "new_listing_download_substitution_expansion_or_narrowing": false,
+    "protected_holdout_accessed": false,
+    "predecessor_private_artifact_accessed": false
+  },
+  "replacement_attempt": {
+    "attempt_id": "exp0015-20260901T020000Z-4123672-2195603",
+    "fresh_verified_empty_no_clobber_parent": true,
+    "outside_every_git_worktree": true,
+    "network_access": false,
+    "parent_entry_progression": [
+      "empty",
+      "inventory.json_only"
+    ],
+    "inventory_invocations": 1,
+    "cumulative_cargo_run_invocations_including_invalid_attempt": 2,
+    "complete_inventory_results": 1,
+    "selected_waveform_objects_opened": 10,
+    "headers_inspected": 197683,
+    "sample_decoder_invocations": 0,
+    "stationxml_reads": 0,
+    "catalog_reads": 0,
+    "sample_payload_words_interpreted": 0
+  },
+  "registered_command": {
+    "environment": "CARGO_NET_OFFLINE=true; EEW_GATE_A_EXP0015_PROFILE_INVENTORY_PATH=<new-private-attempt-parent>/inventory.json",
+    "argv": "cargo run --locked --offline --release -p eew-core --example gate_a_coverage -- event-rich-exp0015-observed-miniseed-header-profile-inventory <private-object-root> <private-acquisition-receipt> <absolute-internal-run-configuration-json> 6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd 252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed",
+    "exit_code": 0
+  },
+  "inventory_artifact": {
+    "schema_version": "eew.exp0015-observed-miniseed-header-profile-inventory/1",
+    "inventory_identity": "eew-core/exp0015-observed-miniseed-header-profile-inventory/1",
+    "inspection_identity": "eew-ingest/strict-miniseed-profile-inspection/1",
+    "parser_identity": "miniseed-rs/0.2.1+eew-preflight/1",
+    "sha256": "92fde1196be9aad27e7a13cd10a45c026b082647360a90a12df895ddb6354c52",
+    "bytes": 57134,
+    "object_summaries_sha256": "69c10e6e59880b4452fb011e4fcea9878473a8525152586dfafb4b88ade6a7f1",
+    "record_rows_sha256": "e7993958b05afeedcd7aaad67be31742a5b2391201309b3c3ad5bfed0218df3e",
+    "failures_sha256": "83ad9cedf19a31feb4c43ec9d837cdfc67abd4127c9e29deaaca7d0f8765f310",
+    "deterministic_summary_sha256": "09897674c0090a62d46b8d107d407547a78139429b9775e702a7448d7785e88c",
+    "profile_signatures_omitted_due_to_output_cap": 0,
+    "signature_records_omitted_due_to_limit": 0,
+    "retained_failures": 0,
+    "unretained_failure_count": 0,
+    "verdict": "pass"
+  },
+  "scope": {
+    "selected_waveform_objects_expected": 10,
+    "selected_waveform_objects_observed": 10,
+    "selected_records_expected": 197683,
+    "selected_records_inspected": 197683,
+    "records_assigned_exactly_once": true,
+    "stream_record_counts": [
+      {
+        "fdsn": "CI.GSC.--.HNZ",
+        "expected_records": 65787,
+        "inspected_records": 65787
+      },
+      {
+        "fdsn": "CI.PASC.00.HHZ",
+        "expected_records": 131896,
+        "inspected_records": 131896
+      }
+    ]
+  },
+  "common_normalized_header_fields": {
+    "mini_seed_version": "v2",
+    "data_quality_indicator": "D",
+    "encoding": "steim2",
+    "encoding_code": 11,
+    "byte_order": "big",
+    "record_length_bytes": 512,
+    "wire_sample_rate": 100.0,
+    "effective_sample_rate_hz": 100.0,
+    "fixed_header_bytes": 48,
+    "data_offset_bytes": 64,
+    "first_blockette_offset_bytes": 48,
+    "blockette_count": 2,
+    "blockette_types": [1000, 1001],
+    "sample_rate_factor": 100,
+    "sample_rate_multiplier": 1,
+    "time_correction_units_100_microseconds": 0,
+    "blockette_1000_word_order": 1,
+    "blockette_1000_record_length_exponent": 9,
+    "blockette_1000_reserved": 0,
+    "activity_flags": 0,
+    "io_clock_flags": 32,
+    "data_quality_flags": 0,
+    "v3_flags": 0,
+    "publication_version": null,
+    "extra_headers_present": false
+  },
+  "profile_signatures": [
+    {
+      "signature_id": "21da2bd1c5f0b65d535c707574d4c147d82b62bb1c205c499eac29d051736b0d",
+      "record_count": 3,
+      "applied_time_correction_nanos": 96000,
+      "blockette_1001_microsecond_correction": 96,
+      "blockette_1001_reserved": 70,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 1, "CI.PASC.00.HHZ": 2},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_046_0610_0625": 1,
+        "CI.PASC.00.HHZ/2017_011_0000_0015": 2
+      },
+      "sample_count_summary": {"minimum": 374, "maximum": 681, "distinct_bins": 3, "total": 3},
+      "timing_quality_histogram": {"100": 3},
+      "frame_count_histogram": {"7": 3},
+      "microsecond_correction_histogram": {"96": 3}
+    },
+    {
+      "signature_id": "6b9114cf486cc9a9c0fd4e52ab9f7be976b081a001e8ac47e8ded40fa0545766",
+      "record_count": 166834,
+      "applied_time_correction_nanos": 93000,
+      "blockette_1001_microsecond_correction": 93,
+      "blockette_1001_reserved": 70,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 53266, "CI.PASC.00.HHZ": 113568},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_010_0000_0015": 10513,
+        "CI.GSC.--.HNZ/2017_011_0000_0015": 10574,
+        "CI.GSC.--.HNZ/2017_041_1005_1020": 10634,
+        "CI.GSC.--.HNZ/2017_046_0610_0625": 10174,
+        "CI.GSC.--.HNZ/2017_073_0501_0516": 11371,
+        "CI.PASC.00.HHZ/2017_010_0000_0015": 21047,
+        "CI.PASC.00.HHZ/2017_011_0000_0015": 21508,
+        "CI.PASC.00.HHZ/2017_041_1005_1020": 23043,
+        "CI.PASC.00.HHZ/2017_046_0610_0625": 24502,
+        "CI.PASC.00.HHZ/2017_073_0501_0516": 23468
+      },
+      "sample_count_summary": {"minimum": 126, "maximum": 692, "distinct_bins": 393, "total": 166834},
+      "timing_quality_histogram": {"80": 124, "90": 1272, "100": 165438},
+      "frame_count_histogram": {"7": 166834},
+      "microsecond_correction_histogram": {"93": 166834}
+    },
+    {
+      "signature_id": "85bb6162de57353422cddbb37556351eb98adab5b08546f763146c3f8c43b75f",
+      "record_count": 20,
+      "applied_time_correction_nanos": 0,
+      "blockette_1001_microsecond_correction": 0,
+      "blockette_1001_reserved": 0,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 10, "CI.PASC.00.HHZ": 10},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_010_0000_0015": 2,
+        "CI.GSC.--.HNZ/2017_011_0000_0015": 2,
+        "CI.GSC.--.HNZ/2017_041_1005_1020": 2,
+        "CI.GSC.--.HNZ/2017_046_0610_0625": 2,
+        "CI.GSC.--.HNZ/2017_073_0501_0516": 2,
+        "CI.PASC.00.HHZ/2017_010_0000_0015": 2,
+        "CI.PASC.00.HHZ/2017_011_0000_0015": 2,
+        "CI.PASC.00.HHZ/2017_041_1005_1020": 2,
+        "CI.PASC.00.HHZ/2017_046_0610_0625": 2,
+        "CI.PASC.00.HHZ/2017_073_0501_0516": 2
+      },
+      "sample_count_summary": {"minimum": 4, "maximum": 631, "distinct_bins": 20, "total": 20},
+      "timing_quality_histogram": {"100": 20},
+      "frame_count_histogram": {"1": 4, "2": 1, "3": 4, "5": 5, "6": 3, "7": 3},
+      "microsecond_correction_histogram": {"0": 20}
+    },
+    {
+      "signature_id": "8e934d763f98c005315ef14e3270262241721b65ab9d87e36672a7ed5d736b3b",
+      "record_count": 10898,
+      "applied_time_correction_nanos": 91000,
+      "blockette_1001_microsecond_correction": 91,
+      "blockette_1001_reserved": 70,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 4171, "CI.PASC.00.HHZ": 6727},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_010_0000_0015": 772,
+        "CI.GSC.--.HNZ/2017_011_0000_0015": 780,
+        "CI.GSC.--.HNZ/2017_041_1005_1020": 930,
+        "CI.GSC.--.HNZ/2017_046_0610_0625": 811,
+        "CI.GSC.--.HNZ/2017_073_0501_0516": 878,
+        "CI.PASC.00.HHZ/2017_010_0000_0015": 945,
+        "CI.PASC.00.HHZ/2017_011_0000_0015": 1278,
+        "CI.PASC.00.HHZ/2017_041_1005_1020": 977,
+        "CI.PASC.00.HHZ/2017_046_0610_0625": 2227,
+        "CI.PASC.00.HHZ/2017_073_0501_0516": 1300
+      },
+      "sample_count_summary": {"minimum": 206, "maximum": 691, "distinct_bins": 332, "total": 10898},
+      "timing_quality_histogram": {"80": 8, "90": 82, "100": 10808},
+      "frame_count_histogram": {"7": 10898},
+      "microsecond_correction_histogram": {"91": 10898}
+    },
+    {
+      "signature_id": "96224b7d74bfb6f2908d65452ad674a3045f4b3701c29b0c7865d69d6b4bea35",
+      "record_count": 6,
+      "applied_time_correction_nanos": 89000,
+      "blockette_1001_microsecond_correction": 89,
+      "blockette_1001_reserved": 70,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 1, "CI.PASC.00.HHZ": 5},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_041_1005_1020": 1,
+        "CI.PASC.00.HHZ/2017_046_0610_0625": 5
+      },
+      "sample_count_summary": {"minimum": 258, "maximum": 643, "distinct_bins": 6, "total": 6},
+      "timing_quality_histogram": {"100": 6},
+      "frame_count_histogram": {"7": 6},
+      "microsecond_correction_histogram": {"89": 6}
+    },
+    {
+      "signature_id": "ebb13074bd98ef7e00f832ed74870d087c000929f1207dd30a16d5bf2e27ed13",
+      "record_count": 19922,
+      "applied_time_correction_nanos": 94000,
+      "blockette_1001_microsecond_correction": 94,
+      "blockette_1001_reserved": 70,
+      "counts_by_stream": {"CI.GSC.--.HNZ": 8338, "CI.PASC.00.HHZ": 11584},
+      "nonzero_counts_by_stream_and_interval": {
+        "CI.GSC.--.HNZ/2017_010_0000_0015": 1595,
+        "CI.GSC.--.HNZ/2017_011_0000_0015": 1553,
+        "CI.GSC.--.HNZ/2017_041_1005_1020": 1356,
+        "CI.GSC.--.HNZ/2017_046_0610_0625": 2020,
+        "CI.GSC.--.HNZ/2017_073_0501_0516": 1814,
+        "CI.PASC.00.HHZ/2017_010_0000_0015": 3134,
+        "CI.PASC.00.HHZ/2017_011_0000_0015": 2455,
+        "CI.PASC.00.HHZ/2017_041_1005_1020": 2941,
+        "CI.PASC.00.HHZ/2017_046_0610_0625": 385,
+        "CI.PASC.00.HHZ/2017_073_0501_0516": 2669
+      },
+      "sample_count_summary": {"minimum": 179, "maximum": 692, "distinct_bins": 342, "total": 19922},
+      "timing_quality_histogram": {"80": 21, "90": 198, "100": 19703},
+      "frame_count_histogram": {"7": 19922},
+      "microsecond_correction_histogram": {"94": 19922}
+    }
+  ],
+  "common_raw_flag_frequencies": {
+    "activity_flags": {"0x00": 197683},
+    "io_clock_flags": {"0x20": 197683},
+    "data_quality_flags": {"0x00": 197683},
+    "v3_flags": {"0x00": 197683}
+  },
+  "profile_observation": {
+    "signatures": 6,
+    "records_with_blockette_1001_reserved_70_and_nonzero_microsecond_correction": 197663,
+    "records_with_blockette_1001_reserved_0_and_zero_microsecond_correction": 20,
+    "relation_to_exp0014": "the_dominant_observed_profiles_have_Blockette_1001_fields_outside_the_two_frozen_EXP_0014_predicates; this_does_not_reclassify_or_reopen_EXP_0014_and_does_not_prove_the_reason_each_individual_record_failed"
+  },
+  "resource_boundary": {
+    "maximum_output_bytes": 16777216,
+    "observed_output_bytes": 57134,
+    "maximum_distinct_signatures": 4096,
+    "observed_distinct_signatures": 6,
+    "maximum_retained_failures": 16,
+    "observed_retained_failures": 0,
+    "within_caps": true,
+    "atomic_complete_output_only": true,
+    "partial_output_inspected": false
+  },
+  "verdict_basis": {
+    "registered_rule": "all_197683_records_are_inspected_and_assigned_exactly_once_with_zero_forbidden_accesses_no_failures_no_omissions_and_all_caps_holding",
+    "observed_condition": "ten_objects_and_both_streams_match_expected_counts_all_records_are_assigned_once_to_six_signatures_and_forbidden_access_counters_are_zero",
+    "profile_discovery_prerequisite": "pass",
+    "profile_qualification": false,
+    "dsp_gate_a": "not_evaluated",
+    "scientific_gate_c1": "not_evaluated",
+    "experiment_terminal": true,
+    "same_lineage_private_retry": false
+  },
+  "claim_limits": {
+    "raw_record_bytes_emitted": false,
+    "sample_values_emitted": false,
+    "private_paths_emitted": false,
+    "profile_qualified_by_inventory": false,
+    "natural_waveform_suitability": false,
+    "universal_miniseed_equivalence": false,
+    "private_record_physical_truth": false,
+    "dsp_gate_a_or_c1": false,
+    "detector_or_picker_selection": false,
+    "captured_or_modeled_latency": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "next_bounded_action": "without_further_private_access_freeze_and_build_project_authored_bytes_for_all_six_exact_signatures_then_require_exact_project_decoder_official_libmseed_and_locked_ObsPy_agreement_before_a_distinct_C1_registration"
+}

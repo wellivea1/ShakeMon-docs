@@ -231,8 +231,23 @@ Current records:
   censused through the existing strict header inspector without sample decode,
   StationXML, catalogs, or predecessor private artifacts. Registration SHA-256
   is `252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`.
-  A public command, full local gate, merge, and separate exact internal binding
-  must precede the sole private invocation. Even a complete inventory cannot
-  pass Gate A or C1 or qualify a profile; it may only identify profiles that
-  require project-authored production/libmseed/locked-ObsPy qualification
-  before a future distinct C1 registration.
+  Public PRs #162/#163 implement and harden the command; PRs #164/#165 restore
+  exact-lineage Unix compilation. Final public main is
+  `4123672f26d96595d101adfe49da4b9981ff3b3d`, tree
+  `da46eda76dcd3efdfc4766ac2f594b454dc8faab`, with the complete local gate
+  passing. Original binding SHA-256
+  `281bd556a48745cd48490a7d60aacf812cb9f38d7379661a47de63deaf609625`
+  was spent by a retained wrapper failure before any selected object opened.
+  Replacement binding SHA-256
+  `82318f524612ee32185de3e74c6109784980da6a7f4b352379235867de12e805`
+  merged before one fresh invocation. That inventory assigned all 197,683
+  records exactly once to six signatures with zero failures, omissions,
+  sample decodes, StationXML reads, or catalog reads. EXP-0015 passes and is
+  terminal for profile discovery only; it does not qualify any profile or
+  evaluate Gate A/C1. Canonical evidence is
+  `../reports/2026-09-01-exp0015-observed-miniseed-header-profile-inventory.{md,json}`;
+  JSON SHA-256 is
+  `911a5485e0f7d91fa4d9a71b30e9f64ee4283e448e0a463041b07cd09dca5d14`.
+  All six signatures now require project-authored production/libmseed/locked-
+  ObsPy qualification, without further private access, before a distinct C1
+  registration.
