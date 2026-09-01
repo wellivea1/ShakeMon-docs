@@ -21,14 +21,14 @@ git fetch --all --prune
 cargo xtask completion-status --json
 ```
 
-Expected public state when this prompt was written:
+Current public state:
 
 ```text
 Repository:        wellivea1/seismic-code
-Public main:       97b09c30ebde972d751a861bbfdafd6f0d7f48f2
-Public tree:       05182d8b14560d2e006f8b397512bf972b950727
+Public main:       5fa67baa50722556def8cb7d8d2dda2d04eb9119
+Public tree:       d0df4b775de148658107ea0e1f688b3e71cd0fdb
 Completion rows:  21 implemented / 25 partial / 50 not implemented
-Hosted CI:         unobserved; latest 24-job runs executed zero steps
+Hosted CI:         PR #166 run was in progress at merge; exact-tree local gate is authoritative
 ```
 
 Read only:
@@ -261,7 +261,7 @@ exact-framing project-authored composition prerequisite. Do not reinterpret
 either result as proof of natural equivalence or as authorization to correct
 and retry EXP-0013.
 
-### S4 — Terminal EXP-0014 result and next reference boundary
+### S4 — Terminal EXP-0014 through EXP-0016 results and next reference boundary
 
 ADR-0077 accepts the factorized reference boundary. Raw decode remains an exact
 profile-qualified engineering invariant; the independent natural-data scalar
@@ -312,19 +312,24 @@ The registered stop rule closes EXP-0014, DSP Gate A, and C1 at
 production, evaluator, metrics, plots, or human review. Do not retry EXP-0014
 or add, substitute, or relax a profile in that lineage.
 
-ADR-0078 and EXP-0015 now freeze the distinct header-only observed-profile
-inventory over the unchanged receipt. Registration SHA-256 is
-`252b9ac23859ca6694da774d8aea14b94502375ac66eb63f28617de928262bed`.
-Implement only its all-record deterministic signature aggregation, exact
-accounting, zero sample-decoder/StationXML/catalog counters, mutations, atomic
-no-clobber output, and caps. Pass and merge the complete public gate, then merge
-one separate exact internal binding before the sole private invocation.
+ADR-0078/EXP-0015 completed the distinct header-only observed-profile inventory
+over the unchanged receipt. All 197,683 headers were assigned exactly once to
+six signatures with zero forbidden accesses or failures. That result is
+terminal for profile discovery only.
 
-After that result, reproduce every required candidate profile with project-
-authored bytes and require exact project-decoder, official-libmseed, and locked-
-ObsPy qualification before registering a new C1 attempt. Do not reuse
-EXP-0012/0013/0014 amplitude artifacts or outcomes, and do not treat profile
-discovery as natural-waveform or detector evidence.
+ADR-0079/EXP-0016 then froze and completed the public qualification successor.
+Public PR #166 merged seven project-authored records covering all six exact
+signatures and every registered secondary boundary. The project inspector,
+production decoder, official libmseed 3.5.4, and locked ObsPy 1.5.0 agree on
+every required sample and timestamp relation; all 13 mutations and the exact-
+tree local gate pass. EXP-0016 is terminal for exact public raw-profile
+qualification only. It does not evaluate Gate A/C1 or natural suitability.
+
+Before any new private amplitude access, accept any needed ADR and merge a
+distinct preregistered natural C1 successor with fresh candidate, execution,
+and artifact identities over the qualified profiles and unchanged scientific
+limits. Do not reuse EXP-0012/0013/0014 amplitude artifacts or outcomes, and do
+not treat profile discovery or qualification as detector evidence.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -398,8 +403,9 @@ cargo xtask completion-status --json
 Run only task-relevant focused, sanitizer, property, process, or UI tests beyond
 the aggregate.
 
-Hosted CI remains unobserved until jobs execute. Preserve the zero-step billing
-refusal without repeating its full chronology in current documents.
+Hosted CI executed for PR #166 but was still in progress when the repository
+merged it. Do not wait on billing or hosted capacity in place of the complete
+registered local gate; record hosted results only when they actually complete.
 
 The user has standing authority for reviewed pushes and merges to the two
 current private repositories. This does not authorize making a repository
@@ -432,10 +438,10 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, implement and gate the registered EXP-0015 header-only inventory,
-merge it publicly, and merge one exact internal binding before its sole private
-invocation. Continue only along the evidence-backed branch it permits. Do not
-rebuild the decoder, exporter, or locked Python framework. Continue only
+remain absent, preregister the distinct natural C1 successor permitted by
+terminal EXP-0016 before any new private amplitude access, then execute only its
+exact merged binding. Continue only along the evidence-backed branch it permits.
+Do not rebuild the decoder, exporter, or locked Python framework. Continue only
 concrete H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.
