@@ -3047,6 +3047,43 @@ Blockette 1001 reserved value 70 remains an exact opaque legacy-compatibility
 octet with no conformance or semantic claim. All six signatures must pass exact
 project/libmseed 3.5.4/ObsPy 1.5.0 sample/time relations plus the observed
 secondary domain and mutation suite; none may be dropped. This registration
-changes no row state or completion count and authorizes no private access. The
-next bounded action is its public fixture implementation and terminal class-5
-evidence.
+changes no row state or completion count and authorizes no private access. Its
+required public fixture and terminal class-5 result are recorded below.
+
+### Current-lineage supplement — EXP-0016 public raw-profile qualification
+
+Public PR #166 adds the immutable 30-case v2 miniSEED corpus while preserving
+all 23 v1 cases and results. Seven project-authored 512-byte big-endian Steim-2
+records reproduce all six registered EXP-0015 normalized signatures and cover
+the frozen sample-count, timing-quality, frame-count, correction, reserved-
+octet, flag, framing, and packetization boundaries. Reserved value 70 remains
+an exact opaque legacy-compatibility octet with no semantic or FDSN-conformance
+claim.
+
+The project header inspector, production decoder, official libmseed 3.5.4, and
+locked ObsPy 1.5.0 pass every required exact signature, sample, source, rate,
+and timestamp relation. All 13 registered mutation classes pass; fresh
+libmseed and ObsPy snapshots and the qualification recompute byte-identically.
+The final public merge is
+`5fa67baa50722556def8cb7d8d2dda2d04eb9119`, tree
+`d0df4b775de148658107ea0e1f688b3e71cd0fdb`. Exact-tree local
+`cargo xtask ci` passes 1,763 Rust tests, 293 selected Python tests, one
+registered deselection, 23 v1 and 30 v2 libmseed cases, 43,785 deterministic
+fuzz cases over 199 files, and every configured repository gate.
+
+The 12,463-byte qualification artifact SHA-256 is
+`09c566191a9a4ba1c43f86031c217f5214b6112d4de14691ca2d3acb14a29609`.
+Canonical evidence is
+`../evidence/reports/2026-09-01-exp0016-observed-miniseed-profile-public-qualification.{md,json}`;
+the JSON SHA-256 is
+`4c007eb03d3d90676f1ff802bcb7a1f65123be979363bba1ac629537ad8f4b53`.
+
+EXP-0016 passes and is terminal for exact public raw-profile qualification
+only. It does not evaluate DSP Gate A/C1, natural waveform suitability,
+calibration, detector performance, latency, warning capability, or operational
+qualification. No private or provider data was opened. This changes no
+completion-matrix row: SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`;
+SC-RS-09 remains `implemented`; counts remain 21 implemented, 25 partial, and
+50 not implemented. Before any new private amplitude access, a distinct
+natural C1 successor with fresh candidate, execution, and artifact identities
+must be preregistered and merged.

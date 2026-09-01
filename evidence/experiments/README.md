@@ -257,8 +257,18 @@ Current records:
   FDSN-permitted correction values remain exact pairs with reserved 70; the
   reserved-zero baseline remains distinct. Registration SHA-256 is
   `4df1a28be6ee29e978d214488bb2d06a961fb75dc552de5ce21343b48c8ab5e0`.
-  Before implementation, it freezes all six signatures, project/libmseed
+  Before implementation, it froze all six signatures, project/libmseed
   3.5.4/ObsPy 1.5.0 sample-time relations, sample-count/timing-quality/frame-
   count coverage, mutations, caps, deterministic artifacts, and the rule that
-  no signature may be dropped. It is public-only class-5 engineering evidence,
-  authorizes no private access, and cannot pass DSP Gate A or C1.
+  no signature may be dropped. Public PR #166 then merged seven authored
+  records covering all six signatures and every frozen secondary boundary.
+  All project-inspector, project-decoder, libmseed, and ObsPy relations and all
+  13 mutations pass; the exact public tree passes the complete local gate.
+  EXP-0016 is terminal `pass_for_exact_public_raw_profile_qualification_only`.
+  It remains public-only class-5 engineering evidence, used no private data,
+  and does not evaluate DSP Gate A or C1. Canonical evidence is
+  `../reports/2026-09-01-exp0016-observed-miniseed-profile-public-qualification.{md,json}`;
+  JSON SHA-256 is
+  `4c007eb03d3d90676f1ff802bcb7a1f65123be979363bba1ac629537ad8f4b53`.
+  A distinct natural C1 successor must merge before any new private amplitude
+  access.

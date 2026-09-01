@@ -16,19 +16,19 @@ Protective automation:      absent
 
 ```text
 Public repository:  wellivea1/seismic-code
-Public main:        4123672f26d96595d101adfe49da4b9981ff3b3d
-Public tree:        da46eda76dcd3efdfc4766ac2f594b454dc8faab
+Public main:        5fa67baa50722556def8cb7d8d2dda2d04eb9119
+Public tree:        d0df4b775de148658107ea0e1f688b3e71cd0fdb
 Completion rows:    21 implemented / 25 partial / 50 not implemented
-Current iteration:  Iteration 3; ADR-0079/EXP-0016 registered; public qualification implementation next
+Current iteration:  Iteration 3; EXP-0016 terminal pass; distinct natural C1 registration next
 ```
 
 Latest full local aggregate on the exact public tree:
 
 ```text
 cargo xtask ci: pass
-1,761 Rust tests
-288 selected locked Python tests; 1 registered test deselected
-23 libmseed differential cases
+1,763 Rust tests
+293 selected locked Python tests; 1 registered test deselected
+23 immutable-v1 and 30 current-v2 libmseed differential cases
 43,785 deterministic parser/fuzz cases over 199 corpus files
 format, Clippy, docs, dependency policy, typing, workflow, and repository gates
 platform: x86_64-pc-windows-msvc, Rust 1.97.0
@@ -41,6 +41,9 @@ bytes, a Unix demo-journal hash difference, Windows absolute paths in RT0
 synthetic fixtures, and two Unix timeouts. No EXP-0015 test failure was
 observed. This is not a complete hosted aggregate pass; exact final-main local
 `cargo xtask ci` remains the authoritative complete gate for this lineage.
+PR #166 then merged under the repository's current policy while hosted run
+33466947679 was still in progress. That run is not used for the EXP-0016
+verdict; the complete exact-tree local gate above is the registered evidence.
 
 The user has standing authority for reviewed pushes and merges to the current
 private public-source and internal repositories. This does not authorize public
@@ -386,6 +389,21 @@ and frame-count domain; fail-closed mutations bind the reserved byte without
 giving it meaning. The campaign is public-only class-5 engineering evidence,
 authorizes no private access, and cannot pass DSP Gate A or C1.
 
+Public PR #166 implements and merges the immutable 30-case v2 corpus. Seven
+project-authored records cover all six signatures and the complete registered
+secondary domain. The project inspector, production decoder, libmseed 3.5.4,
+and locked ObsPy 1.5.0 agree exactly on every required signature, sample array,
+rate, and timestamp relation; all 13 registered mutation classes pass. Final
+public main is `5fa67baa50722556def8cb7d8d2dda2d04eb9119`, tree
+`d0df4b775de148658107ea0e1f688b3e71cd0fdb`. The 12,463-byte qualification
+artifact SHA-256 is
+`09c566191a9a4ba1c43f86031c217f5214b6112d4de14691ca2d3acb14a29609`.
+EXP-0016 passes and is terminal for exact public raw-profile qualification only;
+Gate A/C1 remain unevaluated and unsatisfied. Canonical evidence is
+`evidence/reports/2026-09-01-exp0016-observed-miniseed-profile-public-qualification.{md,json}`;
+the JSON report SHA-256 is
+`4c007eb03d3d90676f1ff802bcb7a1f65123be979363bba1ac629537ad8f4b53`.
+
 ## 5. Immediate execution order
 
 ### Live-data lane
@@ -449,10 +467,11 @@ S4f4. PASS — all 197,683 headers were assigned exactly once to six signatures
 S4g1. PASS — ADR-0079 and EXP-0016 freeze all six exact signatures, classify
        reserved 70 as opaque legacy compatibility, and bind the three-decoder
        relations, secondary domain, mutations, caps, and claim limits.
-S4g2. Implement, gate, and merge the registered project-authored six-signature
-       fixture and terminal public-only evidence without private access.
-S4g3. Only after a complete EXP-0016 pass, register a distinct natural C1
-       attempt with fresh identities and a separate execution binding.
+S4g2. PASS — PR #166 implements, gates, and merges all six exact signatures,
+       seven positive records, three-decoder relations, the complete secondary
+       domain, and 13 mutations without private access. EXP-0016 is terminal.
+S4g3. NEXT — register a distinct natural C1 attempt with fresh candidate,
+       execution, and artifact identities before any new private amplitude access.
 S5. Only after a new C1 path passes, select one transparent detector/P-picker
      baseline on the registered development exposure.
 S6. Implement association, point-source location, magnitude state, and arrivals.
@@ -498,12 +517,10 @@ terminal after passing only its registered header-discovery prerequisite. Its
 six signatures are retained without sample values or private paths, and no
 further same-lineage private invocation is authorized.
 
-ADR-0079 and EXP-0016 now freeze the exact six-signature public-fixture boundary
-and classify reserved value 70 as opaque legacy compatibility. The next
-unblocked bounded action is implementing project-authored records that the
-project decoder, official libmseed, and locked ObsPy reproduce exactly across
-every registered signature and secondary/mutation case. Do not reopen the
-private corpus while implementing or evaluating that public campaign. Only
-after every signature qualifies may a distinct C1 registration merge before
-any new private amplitude access. Do not open or reuse any private EXP-0012,
-EXP-0013, or EXP-0014 amplitude-bearing artifact or outcome.
+ADR-0079 and terminal EXP-0016 preserve reserved value 70 as opaque legacy
+compatibility and qualify all six exact public raw profiles without a natural-
+waveform claim. The next unblocked bounded action is accepting any required ADR
+and merging a distinct preregistered natural C1 successor with fresh candidate,
+execution, and artifact identities before any new private amplitude access. Do
+not open or reuse any private EXP-0012, EXP-0013, or EXP-0014 amplitude-bearing
+artifact or outcome before that registration and its separate binding merge.
