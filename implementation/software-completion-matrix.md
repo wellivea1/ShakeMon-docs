@@ -3227,12 +3227,37 @@ SHA-256
 It revalidates 24 unchanged effective binding-2 locks, replaces exactly the
 epoch-selector and adjacent-epoch-test hashes, freezes one new invocation of
 each command, and requires a wholly new parent with zero attempt-1/2 reuse. It
-must merge before any new private access.
+merged through internal PR #167 before attempt 3.
+
+Attempt 3 reverified all 33 receipt objects and passed its 197,683-record
+preflight, compact plan, and atomic 76,618,941-byte production export. The
+evaluator validated both serialized sidecars, froze its exact StationXML/
+scalar/filter reference before candidate access, passed the repaired epoch
+basis boundary, and reached both stream metrics plus an in-memory numerical
+verdict. Neither metric values nor that verdict were emitted or observed.
+
+Required diagnostic generation then exceeded the 57,574,723 bytes remaining
+under the immutable 134,217,728-byte total artifact cap. The atomic writer
+removed its temporary directory, and no diagnostic, aggregate result, or human
+review exists. Only top-level absence metadata was inspected after the stop.
+The cap enforcement worked as registered; enlarging the cap or changing review
+selection/encoding after this private outcome is not an authorized repair.
+
+The registered cap-violation rule kills attempt 3. Missing complete metric and
+review evidence closes EXP-0017, DSP Gate A, and C1 at terminal
+`insufficient_evidence`; a sufficient numerical failure cannot be inferred from
+an unobserved in-memory result. Canonical evidence is
+`../evidence/reports/2026-09-01-exp0017-observed-profile-qualified-admitted-sample-evaluation.{md,json}`;
+JSON SHA-256 is
+`cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
+Same-lineage retry, cap or diagnostic relaxation, detector selection, and any
+EXP-0017 private-parent/artifact/metric/state/outcome reuse are prohibited.
 
 The complete public implementation, two invalid attempts, two repairs, and
-binding-3 preparation still supply no natural scientific result and change no
+terminal insufficient-evidence attempt still do not qualify C1 and change no
 row state:
 SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
 `implemented`; counts remain 21 implemented, 25 partial, and 50 not
-implemented. The next bounded action after binding-3 merge is one wholly fresh
-offline four-command attempt and terminal evidence before detector selection.
+implemented. The next bounded action is to reconcile the canonical scientific
+plan and preregister a genuinely distinct C1 strategy before new private access;
+detector selection remains blocked.

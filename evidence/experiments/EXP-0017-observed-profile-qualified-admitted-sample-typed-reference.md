@@ -337,10 +337,44 @@ It authorizes one wholly fresh four-command attempt only after it reaches
 internal main and forbids both prior parents, artifacts, invocations, states,
 and outcomes.
 
+Binding 3 merged through internal PR #167 before attempt 3. The receipt again
+reverified 33/33 objects and 325,935,849 bytes with zero provider requests or
+failures. A corrected wrapper created one wholly new empty outside-Git parent;
+one earlier directory wrapper and one shell parse failed before any parent,
+artifact, Cargo process, or registered invocation existed. The actual
+preflight, planner, production exporter, and evaluator then each ran exactly
+once offline.
+
+Preflight again qualified all 197,683 records. The 24,064-byte preflight and
+plan committed 2,134 record rows and 815,715 planned candidate-valid samples.
+Production completed atomically at 76,618,941 bytes with manifest SHA-256
+`475a21dd07a2a925db671f18d6be7d4fdc0383cb295d6f0364c4e4ce047c8725`.
+The independent evaluator validated both serialized sidecars, froze its exact
+StationXML/scalar/filter reference before candidate access, passed the repaired
+exact-epoch basis boundary, and reached both stream metrics and an in-memory
+numerical verdict.
+
+Before either value could be emitted, required diagnostic generation exceeded
+the 57,574,723 bytes remaining beneath the immutable 134,217,728-byte total
+artifact cap. The writer atomically removed its temporary directory and the
+evaluator stopped at `EXP-0017 diagnostics exceed their artifact budget`.
+There is no diagnostic directory, aggregate result, human review, emitted
+metric, or observable numerical verdict. No partial output was inspected.
+
+The cap and cleanup invariants worked as registered, so this is not another
+repairable implementation defect. The cap-violation stop rule kills the
+attempt, and the missing complete metric/review evidence makes EXP-0017, DSP
+Gate A, and C1 terminal `insufficient_evidence`. The canonical report is
+`../reports/2026-09-01-exp0017-observed-profile-qualified-admitted-sample-evaluation.{md,json}`;
+the JSON SHA-256 is
+`cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
+
 ## Decision
 
-Kill attempts 1 and 2 as invalid engineering evidence without a scientific
-verdict. Keep the immutable registration and scientific boundary unchanged.
-Merge binding 3, reverify the unchanged receipt, create a wholly new outside-
-Git parent, and run all four commands fresh exactly once. Do not open or reuse
-either prior-attempt or predecessor artifact or outcome.
+Keep attempts 1 and 2 as invalid engineering evidence without scientific
+verdicts. Close attempt 3 and EXP-0017 at registered `insufficient_evidence`.
+Do not retry the lineage, enlarge its cap, alter its review selection or plot
+encoding after this private outcome, or use its unobserved in-memory values.
+No EXP-0017 parent, artifact, metric, state, or outcome may be reused. Reconcile
+the canonical plan and preregister a genuinely distinct scientific C1 strategy
+before any new private access; detector selection remains unauthorized.

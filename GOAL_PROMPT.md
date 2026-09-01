@@ -379,10 +379,22 @@ Additive binding 3 is
 `evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
 SHA-256
 `0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
-It must merge before any new private access. Then run all four commands fresh in
-a wholly new outside-Git no-clobber parent. Do not reuse attempt 1, attempt 2,
-or any EXP-0012/0013/0014 amplitude artifact or outcome, and do not treat
-profile discovery or qualification as detector evidence.
+It merged through internal PR #167 before attempt 3. Receipt, preflight, compact
+planning, and production passed exactly. The evaluator validated both sidecars,
+froze its independent reference, passed the repaired epoch boundary, and
+reached both stream metrics and an in-memory numerical verdict. Required
+diagnostics then exceeded the immutable remaining artifact budget. Atomic
+cleanup left no complete diagnostic or result, so no metric, numerical verdict,
+or review is observable.
+
+The registered cap-violation rule kills the attempt. EXP-0017, DSP Gate A, and
+C1 are terminal `insufficient_evidence`; canonical report JSON SHA-256 is
+`cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
+Do not retry EXP-0017, increase its cap, change its diagnostic selection or
+encoding after this private outcome, reuse any EXP-0017 artifact/state/outcome,
+or treat profile discovery/qualification as detector evidence. Reconcile the
+canonical plan and preregister a genuinely distinct C1 scientific strategy
+before any new private access.
 
 ### S5 — Select one transparent detector/P-picker baseline
 
@@ -491,12 +503,12 @@ Start with L2 commissioning when the named triage owner and independent reviewer
 inputs are available. Do not create more review-preparation infrastructure.
 Use the existing L3 protected contracts only when the exact approved remediation
 input and separate host-mutation authority are available. While those inputs
-remain absent, merge EXP-0017 additive binding 3, then execute one wholly fresh
-bounded offline preflight/plan/production/evaluation sequence without opening
-or reusing either prior attempt or predecessor amplitude-bearing artifacts.
-Commit one terminal machine and human evidence report before detector work.
-Continue only along the evidence-backed branch its result permits. Do not
-rebuild the decoder, exporter, or locked Python framework. Continue only
-concrete H1 user-testing fixes.
+remain absent, merge the EXP-0017 terminal machine and human evidence, then
+reconcile the canonical scientific dependency plan and register a genuinely
+distinct C1 strategy before new private access. Do not retry EXP-0017, relax
+its cap or diagnostic boundary, reuse its private artifacts or unobserved
+in-memory outcome, select a detector, or rebuild the decoder/exporter/locked
+Python framework. Continue only along the evidence-backed branch and concrete
+H1 user-testing fixes.
 Keep provider execution disabled until L1–L4 all pass and an exact activation
 instance authorizes the minimal RT0 run.

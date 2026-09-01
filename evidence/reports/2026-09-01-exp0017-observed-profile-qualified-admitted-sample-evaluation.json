@@ -1,0 +1,285 @@
+{
+  "schema_version": "eew.exp0017-observed-profile-qualified-admitted-sample-evaluation-report/1",
+  "experiment_id": "EXP-0017",
+  "date": "2026-09-01",
+  "status": "complete_insufficient_evidence_at_registered_diagnostic_artifact_cap",
+  "gate": {
+    "gate_id": "C1",
+    "class": "R",
+    "component_boundary": "DSP_Gate_A_typed_native_causal_passband",
+    "gate_a_verdict": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence"
+  },
+  "evidence_class": "registered_historical_scientific_replay_stopped_at_required_diagnostic_artifact_cap_without_emitted_metrics_or_latency_claim",
+  "binding": {
+    "path": "evidence/experiments/EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json",
+    "sha256": "0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc",
+    "bytes": 14551,
+    "internal_merge_commit": "55bf5a7387d7480ab7505dacf4f507e84c3f35f3",
+    "internal_tree": "d4e36c25a4130f7cc1916bf43cb82a6be0cb1d91",
+    "merged_before_private_access": true
+  },
+  "public_implementation": {
+    "repository": "wellivea1/seismic-code",
+    "commit": "f7b15913a674905d06f6706557ba930fc0d7672a",
+    "tree": "3fa3f1bb0cd048bc9478801c9ac4ad46cc7a3413",
+    "worktree_clean_before_execution": true,
+    "effective_source_and_package_locks_verified": 26,
+    "effective_source_and_package_lock_failures": 0,
+    "complete_local_gate": {
+      "command": "cargo xtask ci",
+      "verdict": "pass",
+      "rust_tests_passed": 1763,
+      "locked_python_tests_passed": 301,
+      "locked_python_tests_deselected_external_xsd": 1,
+      "miniseed_v1_libmseed_cases": 23,
+      "miniseed_v2_libmseed_cases": 30,
+      "deterministic_fuzz_cases": 43785,
+      "deterministic_fuzz_corpus_files": 199,
+      "all_configured_repository_gates": "pass"
+    },
+    "hosted_ci": {
+      "run_id": 33481794729,
+      "jobs": 24,
+      "jobs_with_defined_steps": 0,
+      "total_executed_steps": 0,
+      "disposition": "account_infrastructure_refusal_not_repository_test_evidence"
+    }
+  },
+  "immutable_inputs": {
+    "registration_sha256": "036c623dfbfcec54c08e061abf0d91327c70fc260f468216b8f01a356ec8bed2",
+    "configuration_sha256": "6edd782110e7a11f3ea6b54f84838f897eb4cd6ce3f91bf61399824d886687cd",
+    "review_criteria_sha256": "3bf06360566b723ab6a5c6c57451b25338c02c68b4c7887cdac7ad7708908a59",
+    "receipt_sha256": "8322683c85aacc2711308d1e5b23e0e3cfa9ab43148f0264b0276bbdede89185",
+    "receipt_registered_objects": 33,
+    "receipt_registered_object_bytes": 325935849,
+    "receipt_objects_reverified": 33,
+    "receipt_object_bytes_reverified": 325935849,
+    "receipt_hash_size_or_path_failures": 0,
+    "new_listing_download_substitution_or_expansion": false,
+    "provider_requests": 0,
+    "protected_holdout_accessed": false
+  },
+  "prior_attempts": [
+    {
+      "attempt_ordinal": 1,
+      "disposition": "invalid_engineering_attempt_before_metrics_or_scientific_verdict",
+      "report_sha256": "94bd15be90d2e2715a102cea22172afc7dbe8a30a4e40329405882d1bb742441",
+      "parent_artifact_invocation_state_or_outcome_reused": false
+    },
+    {
+      "attempt_ordinal": 2,
+      "disposition": "invalid_engineering_attempt_before_metrics_or_scientific_verdict",
+      "report_sha256": "2410bd8df02bdb6a20f015e45589162c51f0f4c2e73f0b770ff9bd94d2456cf8",
+      "parent_artifact_invocation_state_or_outcome_reused": false
+    }
+  ],
+  "attempt": {
+    "attempt_ordinal": 3,
+    "attempt_id": "exp0017-attempt3-20260901T074030Z-347541358b264498",
+    "fresh_verified_empty_no_clobber_parent": true,
+    "outside_every_git_worktree": true,
+    "network_access": false,
+    "parent_entry_progression": [
+      "empty",
+      "profile-preflight.json_only",
+      "profile-preflight.json_plus_plan.json",
+      "profile-preflight.json_plus_plan.json_plus_complete_production_directory",
+      "unchanged_after_evaluator_cap_stop"
+    ],
+    "pre_parent_creation_wrapper_failures": 1,
+    "preflight_shell_parse_failures_before_cargo_start": 1,
+    "wrapper_failures_started_registered_scientific_process": false,
+    "wrapper_failures_created_attempt_parent_or_artifact": false,
+    "profile_preflight_invocations": 1,
+    "profile_preflight_exit": 0,
+    "value_free_planner_invocations": 1,
+    "value_free_planner_exit": 0,
+    "production_export_invocations": 1,
+    "production_export_exit": 0,
+    "offline_evaluator_invocations": 1,
+    "offline_evaluator_exit": 1,
+    "full_private_raw_decode_count": 1,
+    "independent_evaluator_private_raw_decode_count": 0,
+    "partial_output_inspected": false
+  },
+  "profile_preflight": {
+    "schema_version": "eew.exp0017-observed-profile-qualified-admitted-sample-profile-preflight/1",
+    "inspector_identity": "eew-core/exp0017-observed-profile-qualified-admitted-sample-profile-preflight/1",
+    "sha256": "d0e1546b7e19ba3ad26b6b4a44593cab58bf69623433427b0637688cdfce25c6",
+    "bytes": 14632,
+    "verdict": "pass",
+    "records_inspected": 197683,
+    "qualified_records": 197683,
+    "retained_failures": 0,
+    "unretained_failures": 0,
+    "object_summaries_sha256": "6f3df5e430d1f8263084679e60c2ead7507ef2b152fcae826e2256d41461cc95",
+    "profile_rows_sha256": "a0dac0272ab3701a8cfc10ca2ae50af2269d7759d9db37e47ce5ed485e7d5388",
+    "waveform_amplitudes_accessed": false,
+    "full_sample_decode_used": false
+  },
+  "compact_value_free_plan": {
+    "schema_version": "eew.exp0017-observed-profile-qualified-admitted-sample-typed-reference-plan/1",
+    "planner_identity": "eew-core/exp0017-observed-profile-qualified-admitted-sample-plan-export/1",
+    "sha256": "5b0629c640a63ee16375cf79b83fe8513440b85e032262a2a70fe9ad6b685119",
+    "bytes": 9432,
+    "preflight_plus_plan_bytes": 24064,
+    "record_rows_emitted": false,
+    "record_rows_count": 2134,
+    "record_rows_sha256": "241ea2deeb01c7a23631ccabbceac18f378f150d3e3d75e521ed92f38e1a0243",
+    "object_plan_summaries": 10,
+    "object_plan_summaries_sha256": "1f3a23583f155ad29d9ef3d90f0e8cfbe8e758cbb45770040cffcb50f763511f",
+    "candidate_valid_samples_by_stream": {
+      "CI.GSC.--.HNZ": 424006,
+      "CI.PASC.00.HHZ": 391709
+    },
+    "physical_unit_by_stream": {
+      "CI.GSC.--.HNZ": "M/S**2",
+      "CI.PASC.00.HHZ": "M/S"
+    },
+    "full_sample_decode_used": false,
+    "waveform_amplitudes_used": false
+  },
+  "production_export": {
+    "schema_version": "eew.exp0017-observed-profile-qualified-admitted-sample-typed-production/1",
+    "exporter_identity": "eew-core/exp0017-observed-profile-qualified-admitted-sample-typed-production-export/1",
+    "manifest_sha256": "475a21dd07a2a925db671f18d6be7d4fdc0383cb295d6f0364c4e4ce047c8725",
+    "manifest_bytes": 3488,
+    "production_directory_bytes": 76618941,
+    "admitted_integer_sidecar": {
+      "sha256": "2a69c63fb4bb6d0098f21b5f44884194d09f4edb9c7f603be0b16966581b33a9",
+      "bytes": 16951654
+    },
+    "candidate_value_sidecar": {
+      "sha256": "aae83665f8b8264513b208e1ee1936be9ac44c191125df3aa8205a965f711c6f",
+      "bytes": 59663799
+    },
+    "manifest_deterministic_summary_sha256": "e9223e69f2f4223d802bf951366b3d8e4c0430f976af9cfdb9915530628a8895",
+    "directory_complete_atomic_and_within_cap_before_sidecar_open": true,
+    "output_reuse_authorized": false
+  },
+  "evaluator": {
+    "evaluator_identity": "eew-reference/exp0017-observed-profile-qualified-admitted-sample-evaluation/1",
+    "normalized_error": "EXP-0017 comparison failed: EXP-0017 diagnostics exceed their artifact budget",
+    "process_exit_code": 1,
+    "admitted_lineage_and_serialized_summary_validated": true,
+    "independent_StationXML_scalar_filter_reference_frozen_before_candidate_open": true,
+    "candidate_lineage_and_serialized_summary_validated": true,
+    "exact_epoch_response_selection_boundary_passed": true,
+    "both_registered_streams_reached_metric_computation": true,
+    "metrics_computed_in_memory": true,
+    "metrics_emitted_or_observed": false,
+    "numerical_verdict_computed_in_memory": true,
+    "numerical_verdict_emitted_or_observed": false,
+    "diagnostic_selection_or_artifact_values_observed": false,
+    "diagnostic_directory_created": false,
+    "evaluation_result_created": false,
+    "human_review_performed": false,
+    "temporary_diagnostics_removed_atomically_on_failure": true,
+    "final_parent_shape_checked_by_metadata_only": true,
+    "partial_output_inspected": false
+  },
+  "resource_boundary": {
+    "maximum_preflight_plus_plan_bytes": 16777216,
+    "observed_preflight_plus_plan_bytes": 24064,
+    "maximum_total_private_artifact_bytes": 134217728,
+    "complete_bytes_before_diagnostics": 76643005,
+    "remaining_registered_diagnostic_and_result_budget_bytes": 57574723,
+    "required_diagnostics_exceeded_remaining_budget": true,
+    "diagnostic_bytes_or_count_observed": false,
+    "complete_retained_private_artifact_bytes": 76643005,
+    "complete_retained_artifacts_within_cap": true,
+    "complete_required_evaluation_output_within_cap": false,
+    "atomic_complete_outputs_only": true,
+    "partial_output_inspected": false
+  },
+  "registered_slices": [
+    {
+      "fdsn": "CI.GSC.--.HNZ",
+      "typed_unit": "M/S**2",
+      "registered_days": 5,
+      "qualified_header_records": 65787,
+      "planned_candidate_valid_samples": 424006,
+      "emitted_natural_metrics": false,
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "fdsn": "CI.PASC.00.HHZ",
+      "typed_unit": "M/S",
+      "registered_days": 5,
+      "qualified_header_records": 131896,
+      "planned_candidate_valid_samples": 391709,
+      "emitted_natural_metrics": false,
+      "verdict": "insufficient_evidence"
+    }
+  ],
+  "verdict_basis": {
+    "registered_rules": [
+      "missing_required_review_evidence_means_insufficient_evidence",
+      "cap_violation_kills_the_attempt",
+      "only_complete_atomic_outputs_may_be_inspected",
+      "a_sufficient_numerical_fail_requires_an_emitted_registered_result",
+      "all_registered_numerical_and_review_requirements_are_required_for_pass"
+    ],
+    "observed_condition": "required_diagnostic_generation_exceeded_the_remaining_immutable_artifact_budget_and_left_no_complete_diagnostic_or_result",
+    "unobserved_in_memory_metric_or_numerical_values_used_for_verdict": false,
+    "gate_a_verdict": "insufficient_evidence",
+    "scientific_gate_c1": "insufficient_evidence",
+    "experiment_terminal": true,
+    "same_lineage_retry": false,
+    "artifact_cap_increase_after_private_outcome": false,
+    "diagnostic_selection_or_encoding_change_after_private_outcome": false,
+    "detector_or_picker_selection_authorized": false
+  },
+  "runtime": {
+    "host": "x86_64-pc-windows-msvc",
+    "rustc": "1.97.0 (2d8144b78 2026-07-07)",
+    "cargo": "1.97.0 (c980f4866 2026-06-30)",
+    "uv": "0.11.17 (a33a629d6 2026-05-28 x86_64-pc-windows-msvc)",
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "scipy": "1.18.0",
+    "obspy": "1.5.0",
+    "official_libmseed": "3.5.4"
+  },
+  "claim_limits": {
+    "natural_waveform_suitability": false,
+    "natural_numerical_pass_or_fail": false,
+    "response_removal_or_broadband_physical_accuracy": false,
+    "acceleration_velocity_equivalence": false,
+    "detector_threshold_tuning": false,
+    "detector_or_picker_selection": false,
+    "protected_comparison": false,
+    "captured_or_modeled_latency": false,
+    "warning_time": false,
+    "warning_capability": false,
+    "operational_qualification": false,
+    "official_alert_equivalence": false
+  },
+  "completion_matrix_effect": {
+    "rows_changed": 0,
+    "implemented": 21,
+    "partial": 25,
+    "not_implemented": 50,
+    "reason": "terminal_insufficient_evidence_closes_EXP_0017_but_does_not_qualify_DSP_Gate_A_C1_or_detector_selection"
+  },
+  "next_scientific_boundary": {
+    "same_lineage_retry": "prohibited",
+    "required_action": "review_the_canonical_iteration_plan_and_register_a_genuinely_distinct_scientific_C1_strategy_before_any_new_private_access",
+    "forbidden_shortcuts": [
+      "increase_the_EXP_0017_artifact_cap_after_the_private_outcome",
+      "change_EXP_0017_review_selection_or_plot_encoding_to_force_a_retry",
+      "reuse_any_EXP_0017_private_parent_artifact_metric_state_or_outcome",
+      "select_or_tune_a_detector_from_EXP_0017"
+    ]
+  },
+  "publication_boundary": {
+    "provider_payloads_committed": false,
+    "stationxml_or_catalog_bodies_committed": false,
+    "sample_metric_plot_or_reconstructive_derived_values_committed": false,
+    "local_private_paths_committed": false,
+    "raw_preflight_plan_production_result_or_diagnostic_committed": false,
+    "aggregate_nonreconstructive_counts_and_hashes_only": true,
+    "internal_only": true
+  }
+}

@@ -331,5 +331,18 @@ Current records:
   `EXP-0017-observed-profile-qualified-admitted-sample-typed-reference-execution-binding-3.json`,
   SHA-256
   `0968e868be47a87e2724b68cabdcfcf05cac2a2b032feeaf5989ccd416c45ccc`.
-  It must merge before a wholly fresh attempt 3; no attempt-1 or attempt-2
-  artifact, parent, invocation, state, or outcome may be reopened or reused.
+  It merged through internal PR #167 before a wholly fresh attempt 3. Receipt,
+  preflight, compact planning, and production all passed exactly; the
+  independent evaluator validated both sidecars, froze its reference, passed
+  the repaired epoch boundary, and reached metric computation. Required
+  diagnostic generation then exceeded the immutable remaining artifact budget.
+  Atomic cleanup left no diagnostic or result, so no metric, numerical verdict,
+  or physical review is observable. The registered cap-violation rule kills the
+  attempt. EXP-0017, DSP Gate A, and C1 are terminal
+  `insufficient_evidence`; detector selection remains unauthorized. Canonical
+  evidence is
+  `../reports/2026-09-01-exp0017-observed-profile-qualified-admitted-sample-evaluation.{md,json}`;
+  JSON SHA-256 is
+  `cfc4435fda389a7814ab5d9fe53f6027e3de2f1936ac506abd5cf07b71d02b64`.
+  There is no same-lineage retry, cap increase, review/encoding change, or
+  reuse of any EXP-0017 private parent, artifact, metric, state, or outcome.
