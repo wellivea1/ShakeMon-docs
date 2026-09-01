@@ -2995,3 +2995,45 @@ access, exact deterministic profile aggregates, one atomic output, and fixed
 caps. Public implementation and a separate exact binding must merge before its
 sole private invocation. Even a complete inventory changes no row state and
 cannot pass Gate A or C1 or qualify a profile.
+
+### Current-lineage supplement — EXP-0015 observed header inventory
+
+Public PRs #162 and #163 implement and harden the registered value-free census.
+Every record failure, including failures beyond retention/output caps, enters a
+domain-separated hash; duplicate/non-increasing starts fail closed; the public
+gate covers header mutations, omission, duplication, reordering, hash
+collisions, repeat encoding, forbidden read paths, caps, atomic failure, and
+no-clobber behavior. PRs #164 and #165 correct two pre-existing Unix compile
+guards. Final public main is
+`4123672f26d96595d101adfe49da4b9981ff3b3d`, tree
+`da46eda76dcd3efdfc4766ac2f594b454dc8faab`. One exact-tree local
+`cargo xtask ci` passes 1,761 Rust tests, 288 selected Python tests, 23 official-
+libmseed cases, 43,785 deterministic fuzz cases over 199 files, and all
+configured repository gates.
+
+The original execution binding merged through internal PR #158. Its one
+invocation is invalid and spent because an unsupported PowerShell directory-
+creation parameter left the requested parent absent; the binary refused the
+fresh-parent precondition before opening selected objects or entering inventory
+logic. The retained invalid-attempt record and additive replacement binding,
+SHA-256
+`82318f524612ee32185de3e74c6109784980da6a7f4b352379235867de12e805`,
+merged through internal PR #159 before any replacement access.
+
+The one authorized replacement invocation then reverified all ten objects and
+inspected all 197,683 headers with network disabled. Exactly 65,787 GSC and
+131,896 PASC records were assigned once to six signatures. There were zero
+failures, omissions, duplicate assignments, sample-decoder invocations,
+StationXML reads, or catalog reads. The 57,134-byte atomic artifact SHA-256 is
+`92fde1196be9aad27e7a13cd10a45c026b082647360a90a12df895ddb6354c52`.
+Canonical evidence is
+`evidence/reports/2026-09-01-exp0015-observed-miniseed-header-profile-inventory.{md,json}`.
+
+EXP-0015 passes and is terminal for the profile-discovery prerequisite only.
+It does not qualify a profile or evaluate Gate A/C1. This changes no completion-
+matrix row: SC-WN-01, SC-WN-02, and SC-RS-01 remain `partial`; SC-RS-09 remains
+`implemented`; completion counts remain 21 implemented, 25 partial, and 50 not
+implemented. Before a distinct C1 registration, all six signatures require
+project-authored bytes and exact project-decoder, official-libmseed, and locked-
+ObsPy qualification without further private access. No detector, latency,
+warning, public-candidate, or operational claim follows.
