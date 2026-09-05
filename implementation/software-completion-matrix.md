@@ -84,7 +84,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths exist. Qualified-count production/reference composition now passes the [authored fixture](../../research/eew-reference/VALIDATION.md#qualified-count-composition--2026-09-05), including canonical resets and interval accounting. Natural Gate A and broader qualified live processing remain open. |
+| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths exist. [Qualified-count development comparison](../evidence/reports/2026-09-05-qualified-count-development-gate-a.md) passes on both natural vertical streams; Gate A remains insufficient pending reset-transient handling and integrated count-path invariants. Broader qualified live processing remains open. |
 | SC-WN-02 | Separate causal and finalized processing | partial | Causal values, validity, delay and unavailable states are distinct. Broader finalized ground-motion processing remains open; [DSP review](../planning/10-independent-streaming-dsp-review-plan.md). |
 | SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | partial | Digital faults, gaps and processing-basis changes are explicit on implemented paths. Operational/continuous-data qualification remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
 | SC-WN-04 | Station health affects downstream weighting | partial | Categorical eligibility/recommendations exist; calibrated scientific weighting remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
@@ -96,7 +96,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the qualified-count station seam exist. Natural Gate A, continuous evaluation and baseline selection remain open; [count product](../evidence/reports/2026-09-01-exp0018-qualified-count-product-reachability.md). |
+| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the qualified-count station seam exist. [Development review](../evidence/reports/2026-09-05-qualified-count-development-gate-a.md) retains Gate A insufficient despite numerical agreement: reset transients and count-path invariants remain open. Continuous evaluation and baseline selection await readiness. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |

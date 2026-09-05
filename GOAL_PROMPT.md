@@ -39,7 +39,7 @@ planning/07 are not additional commitments without an evidence-based decision.
 
 | Milestone | Deliverable and exit evidence | Owner |
 | --- | --- | --- |
-| 1 | Finish the pending qualified-count Rust/Python contract using the fixture acceptance below; then Gate A on the exact consumed natural development path. | Planning/03, 08, 10; S1 in planning/15 |
+| 1 | Finish the pending qualified-count Rust/Python contract with authored identity/time/reset/count checks; then Gate A on the exact consumed natural development path. | Planning/03, 08, 10; S1 in planning/15 |
 | 2 | Integrate bounded development acquisition, metadata refresh and capture with focused failure tests and one permitted read-back-verifiable smoke run. May proceed independently of Gate A where inputs permit. | Development profile in planning/03 |
 | 3 | Evaluate the transparent detector/picker on continuous primary development exposure; close Gate B, freeze protected criteria, and perform the evidence-supported baseline/challenger selection. | Planning/08–11; S2 in planning/15 |
 | 4 | Deliver H2: revisioned multi-hypothesis association, point-source location, P/S arrivals and evolving magnitude with uncertainty, concurrent-event and replay evidence. | Iterations 5–7 in planning/03; S3 in planning/15 |
@@ -70,86 +70,31 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Start
+## Current cursor — milestone 1
 
-1. Inspect the worktree and preserve existing changes.
-2. Read STATUS and the source/tests for the chosen deliverable.
-3. State one concrete outcome and its acceptance checks. Use existing work.
-4. Implement, check, and finish that outcome. Update STATUS once.
-5. Stop after delivering the agreed task unless the user requested a continuing
-   campaign. Do not start another framework or report because a component passed.
+The authored contract and inspectable development exporter/reference are
+implemented. Both natural streams pass numerical comparison in the retained
+main and supplemental windows. [The consolidated development review](evidence/reports/2026-09-05-qualified-count-development-gate-a.md)
+keeps Gate A insufficient: zero-state raw-offset transients remain eligible
+after the 150-sample warmup, and count-path metamorphic evidence is incomplete.
+Next: diagnose initialization/eligibility with authored constant, onset and
+discontinuity cases; check count-product packetization, station interleaving,
+prefix and restart relationships. Resolve that boundary before detector tuning.
+Milestone 2 can proceed independently. EXP-0018 remains not run; its exact
+contract and all old results are unchanged.
 
-Do not fetch every remote, read every completion row, or run the full test
-aggregate merely to orient. A missing external reviewer does not create another
-review-preparation task.
+## Each deliverable
 
-## Completed engineering deliverable — 2026-09-05
+Inspect and preserve the worktree. Read STATUS and the affected owner/source;
+state one concrete outcome, implement it, run focused checks, then one complete
+aggregate on the integrated code candidate. Documentation-only work needs
+diff/link/consistency checks. Update STATUS and changed matrix evidence once.
+Commit coherent task changes; do not force unrelated pending work into a commit.
+Proceed to the next unblocked campaign dependency after finishing each increment.
 
-The qualified-count production/reference contract is implemented in source
-commit f5a7d551c2dd5023859afc00d82e81d92bd29cd6. The actual Rust exporter and
-independent reference compose on authored data, preserving the pending work.
-[Fixture evidence](../research/eew-reference/VALIDATION.md#qualified-count-composition--2026-09-05)
-and the latest full aggregate are recorded in STATUS.
-
-Completed acceptance:
-
-- one authored waveform/metadata fixture traverses the actual Rust product path
-  and independent Python reference;
-- source/sample identity, time grid, reset behavior, units and count-domain
-  semantics agree for that fixture;
-- a consequential mismatch is diagnosed with a focused regression;
-- metrics and bounded diagnostics are usable by a developer;
-- focused checks and the integrated code gate pass for the final code candidate.
-
-This engineering deliverable is complete without a private experiment invocation, a detector
-selection, a new scientific strategy, or a separate execution-binding merge.
-It supplies engineering evidence only. An actual EXP-0018 frozen run, if chosen
-later, must still satisfy that registration; its criteria and verdict cannot be
-silently rewritten.
-
-## Next deliverables, chosen one task at a time
-
-1. Run an inspectable Gate A development check on the narrow consumed path and
-   permitted inputs already designated development. Reuse existing references,
-   diagnose failures, and retain results. No fresh experiment ID per retry.
-2. Complete bounded development acquisition through existing ingest/capture
-   components under planning/03's development profile. Current binaries still
-   refuse network acquisition; implementation and focused failure tests must
-   precede contact. No network run may be labeled synthetic or prospective merely
-   to fit an existing schema.
-3. After Gate A passes, evaluate the existing transparent detector/picker on
-   continuous development exposure, then freeze the protected comparison.
-4. Deliver the first revisioned association/point-source historical slice.
-5. Add ground motion, site impact, decisions, live scientific shadow, and
-   experimental alert delivery in dependency order.
-
-These remain separate deliverables within the active campaign. Finish and check
-each before continuing; GNSS/DAS/finite-source expansion remains outside the
-first conventional-seismic slice and returns when its required matrix rows are
-due. Speculative GIS work is not a substitute for the scientific dependencies.
-
-## Engineering versus qualification
-
-Development corpus inspection and tooling retries follow planning/09 and
-ADR-0081. Keep protected inputs and frozen results intact. Privacy and provider
-rights still govern local artifacts.
-
-Independent parser/operations review, reference-host qualification, immutable
-RT0 activation, and prospective exposure remain requirements for their named
-registered or deployment claims. They do not gate documentation retrieval,
-public fixtures, ordinary engineering, or designated development-data diagnosis.
-
-A blocked registered RT0 or scientific qualification is recorded once. Do not
-rebuild its host verifier, capture schema, review inventory, or parser framework.
-
-## Checks and delivery
-
-Use focused tests while editing and one full aggregate on the integrated code
-merge candidate. Documentation-only tasks use diff, link, and consistency checks.
-The repository completion command is a release assessment; an incomplete result
-does not invalidate a completed task.
-
-Commit only coherent task changes. Existing standing authority for reviewed
-pushes/merges applies to the current private repositories, not public release,
-repository visibility changes, data redistribution, or provider contact beyond
-its authorized scope. Ordinary task completion does not require publication.
+Use ADR-0081 for permitted development inspection and retries. Keep protected
+inputs, immutable results, provider rights and private artifacts intact. Do not
+rebuild review/host/parser frameworks because an external input is unavailable.
+Existing standing reviewed push/merge authority does not authorize public
+release, visibility changes, redistribution or expanded provider contact.
+Ordinary task completion does not require publication.
