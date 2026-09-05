@@ -84,7 +84,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths exist; natural Gate A and broader qualified live processing remain open; [DSP review](../planning/10-independent-streaming-dsp-review-plan.md). |
+| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths exist. Qualified-count production/reference composition now passes the [authored fixture](../../research/eew-reference/VALIDATION.md#qualified-count-composition--2026-09-05), including canonical resets and interval accounting. Natural Gate A and broader qualified live processing remain open. |
 | SC-WN-02 | Separate causal and finalized processing | partial | Causal values, validity, delay and unavailable states are distinct. Broader finalized ground-motion processing remains open; [DSP review](../planning/10-independent-streaming-dsp-review-plan.md). |
 | SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | partial | Digital faults, gaps and processing-basis changes are explicit on implemented paths. Operational/continuous-data qualification remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
 | SC-WN-04 | Station health affects downstream weighting | partial | Categorical eligibility/recommendations exist; calibrated scientific weighting remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
