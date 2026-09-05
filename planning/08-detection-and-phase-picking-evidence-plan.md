@@ -88,13 +88,18 @@ uncertainty into false certainty.
 
 Document 10 defines the gates:
 
-- **Gate A** passes before real-data tuning or scientific development
-  benchmarking. Detector records, bounded state, and synthetic invariants may be
-  implemented in parallel.
+- **Gate A** passes before real-data detector tuning or scientific interpretation
+  of a development benchmark. Engineering implementation and inspection/debugging
+  of designated development records may proceed before a pass. Gate A is a
+  repeatable development check under document 10 and ADR-0081.
 - **Gate B** passes before protected comparison or model selection.
 
 Every representation actually consumed by a candidate must be included. Later
 ground-motion-grade processing does not block a picker that does not consume it.
+
+Routine serialization, diagnostic, or reference-tool fixes use focused tests and
+a recorded development rerun. They do not require a new experiment or scientific
+strategy. Frozen protected comparisons and old experiment verdicts remain intact.
 
 ## 5. Baseline and challenger policy
 

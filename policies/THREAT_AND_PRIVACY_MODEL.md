@@ -1,5 +1,13 @@
 # R0/R1 threat and privacy model
 
+Current workflow scope (2026-09-05): [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)
+and planning/03 distinguish ordinary development acquisition from registered
+RT0/deployment qualification. The threats and concrete controls below still
+apply to affected exposures. Historical G01–G11/independent commissioning and
+RT0-specific lifecycle rules apply to that named registered mode, not every
+documentation request or development read. Current binaries remain disabled
+until a focused implementation supports the development profile.
+
 - Status: initial baseline
 - Date: 2026-08-12
 - Scope: authorized R0 offline research and prerequisites for a future internal
@@ -206,7 +214,7 @@ work.
 | Category | R0/R1 collection | Storage/retention | Disclosure |
 |---|---|---|---|
 | Synthetic fixtures and results | allowed | Repository fixture and local temporary/capture directory | Public source export may include synthetic fixture only. |
-| Raw provider waveform/metadata | not activated; one exact EPOS-France RT0 local policy exists but every G01-G11 gate remains no-go | None until one immutable all-pass activation; then one ACL-restricted hot-local tier under ADR-0065 | Never commit or log; raw redistribution remains prohibited by project policy. |
+| Raw provider waveform/metadata | Registered RT0 remains no-go; ordinary development integration is planned under ADR-0081 | Development: allowed source-specific retention and restricted local storage under planning/03; registered RT0: exact ADR-0065 lifecycle | Never commit or put raw payloads in ordinary logs; redistribution requires separate permission. |
 | Provider inventory observation | one registered structured result retained | Append-only internal evidence | Internal working repository; cite provider when used. |
 | Local configuration/path | local only | Operator-controlled file; no secrets in TOML | Redact paths before public reports when identifying. |
 | Logs and doctor output | local only | ADR-0065 fixes an RT0 maximum of 86,400 seconds; ADR-0074 validates that ceiling but no actual host expiry/deletion owner or result exists. Other operator diagnostics remain separately controlled. | No automatic upload. RT0 ordinary events have an exact typed allowlist; generic diagnostics and copied reports still require path/endpoint review. |
@@ -244,7 +252,7 @@ values remain linkable and must be treated as personal data.
 - current dependency/advisory/source checks;
 - append-only security/audit evidence and honest gate verdicts.
 
-### Additional controls before R1 activation
+### Additional controls before registered R1 shadow activation
 
 - provider/network access, retention, attribution, and redistribution verdict;
 - first-region and supported-stream ADR;
@@ -259,6 +267,11 @@ values remain linkable and must be treated as personal data.
 - least-privilege runtime identity, log retention/redaction, incident template,
   and named R1 operations owner;
 - accepted R1 activation ADR. No public call to action is permitted.
+
+Bounded development acquisition uses the engineering controls in planning/03
+and SECURITY instead of this registered-shadow commissioning sequence. It still
+needs implemented parser/clock/identity/capacity/loss/storage controls, applicable
+provider rights, and existing task authorization; no public alert is permitted.
 
 ADR-0065 now fixes the maximum RT0 local rights/retention, capacity, metrics,
 logging, incident, revocation, and manual deletion/tombstone policy. It selects

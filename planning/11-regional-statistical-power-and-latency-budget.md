@@ -17,6 +17,12 @@ Document 09 owns data acquisition, rights, and splits. Document 08 owns
 candidate outputs, metrics, and promotion. Document 02 owns clock and metric
 definitions.
 
+These protected power/access requirements do not gate provider documentation,
+ordinary acquisition, or inspection of the Gate A development set. Reuse
+development data under document 09 and ADR-0081; retain every protected freeze,
+continuous-exposure requirement, latency definition, and promotion criterion
+below for the claim it governs.
+
 ## 2. Regional evidence roles
 
 | Population | Role | May support | May not support |

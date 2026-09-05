@@ -1,329 +1,193 @@
 # Iterative Implementation Plan
 
-_Last technical review: 2026-08-30._
+_Last reviewed: 2026-09-05. Workflow authority: [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)._
 
-## 1. Purpose
+## 1. Finishable tasks
 
-This document defines stable dependency order, parallel work lanes, and stage
-exit gates. It does not contain current commits, test counts, workflow runs,
-per-PR chronology, or copy-paste execution prompts.
+Choose one usable deliverable from the current user request or STATUS. State
+its acceptance checks, implement it, verify it, and deliver it. A completed
+task can advance part of a release criterion without pretending that the entire
+criterion is finished. Update the remaining work explicitly.
 
-Use:
+The completion matrix describes the full platform. Its incomplete verdict is
+expected during development. Do not keep a task running until every row passes.
+For an explicitly requested campaign, complete successive agreed deliverables
+in dependency order; a missing external input is recorded once.
 
-- `GOAL_PROMPT.md` for current execution behavior;
-- `STATUS.md` for the active cursor and blockers;
-- `implementation/software-completion-matrix.md` for row-level state;
-- canonical reports and Git history for detailed evidence.
+Do not widen a task into a new schema, verifier, framework, or scientific
+strategy because a supporting tool failed. Fix the specific cause first.
 
-An iteration number is a planning aid, not proof that all earlier work is
-complete.
+## 2. Evidence proportional to the decision
 
-## 2. Working rules
+| Level | Changes | Acceptance |
+| --- | --- | --- |
+| Routine engineering | Provider documentation, permitted retrieval, connections, metadata refresh, plumbing, UI, tooling | Focused checks/tests and a concise commit/PR description |
+| Scientific input correctness | Decoder values, identity, epochs, units, timing, causal DSP, reset/continuity | Relevant differential/conformance and failure tests; inspect representative development records for the consumed path |
+| Scientific evaluation | Detector selection, calibration, method/latency comparisons | Reproducible baselines, declared scope/metrics, continuous exposure, uncertainty/slices; freeze protected criteria before access |
+| Deployment/qualification | External alert service, operational claims, protective action | Applicable independent review, prospective exposure, security, reliability, governance, and physical-device gates |
 
-- Build the smallest product-reachable vertical slice that closes a real
-  dependency, gate, defect, or completion row.
-- A milestone is a reviewable commit unit, not a session stopping rule.
-- Do not consume a downstream scientific result before its entry gate.
-- Run independent capture, scientific, security, and UI lanes in parallel only
-  when they cannot contaminate protected evidence or create conflicting
-  authorities.
-- Tests are routine engineering evidence. Use an ADR only for a durable decision
-  with material alternatives. Use an experiment registration only for a
-  scientific comparison or protected/private access.
-- Preserve readers for released capture, ledger, message, model, coefficient,
-  and configuration formats.
-- When evidence invalidates a planning assumption, retire that assumption rather
-  than adding another compatibility layer around it.
-- Test, schema, PR, and document counts do not promote capability.
+Engineering tests are evidence without a separate research registration.
+Versioned run settings and results normally provide enough development lineage.
+Scientific claims still require the evidence class and clocks in document 02.
 
-## 3. Stable stage map
+Use focused tests while editing and the configured full aggregate once for the
+integrated code merge candidate. Rerun only for changes or failures that affect
+it. Documentation-only tasks use links, consistency, and diff checks.
+Full-system completion, new sanitizer campaigns, and scientific replays are
+not automatic checks for every edit.
+
+## 3. Routine acquisition and the development profile
+
+Provider documentation and public metadata discovery use ordinary bounded
+tools. Keep a source reference and retrieval date where they support a decision.
+Do not preregister URLs, consume one-shot authority, require a custom HTTP
+executor, or open an ADR for a harmless response/format compatibility issue.
+Respect authentication, access restrictions, provider limits, and data terms.
+
+A development acquisition task uses a concise existing config/provider record:
+
+- intended provider/network, endpoint, protocol, selectors, and allowed use;
+- explicit short duration and record/byte/file/queue/retry limits;
+- source/session/sequence identity and original payload integrity;
+- sample time when decoded, receipt UTC, monotonic duration, and clock quality;
+- gap, duplicate, reordering, reconnect/resume, stale-feed and loss dispositions;
+- storage capacity, permitted local retention, credential/redaction behavior,
+  and an operator stop path.
+
+Apply the limits in code. Use bounded reconnect/backoff and repeated development
+runs within the same authorized scope. A new endpoint, restricted network,
+credential use, retention change, or redistribution needs its affected rights
+and security check; a routine retry needs no research registration.
+
+Correctly represent unknown clock offset/uncertainty. Raw bytes with unqualified
+receipt UTC may support protocol debugging, but not trusted data age, one-way
+latency, or a captured-latency claim. Sample timing and UTC/monotonic separation
+remain strict. Invalid timing must be excluded from any dependent evaluation.
+
+Definition of done for the first development acquisition integration:
+
+1. The existing application/ingest/capture owners admit one configured source
+   through an explicitly labeled development mode.
+2. Focused tests cover malformed input, time/identity disagreement, overload,
+   disconnect/reconnect, disk pressure, orderly stop, and honest loss reporting.
+3. One permitted bounded smoke run can produce read-back-verifiable input and
+   a compact summary of received/lost records, gaps, clocks, and shutdown.
+4. No scientific accuracy, latency improvement, warning, or prospective
+   qualification is inferred from that run.
+
+Current binaries still reject provider execution; this profile is planned.
+A focused application/configuration change must support it before contact.
+Reuse existing bounds, readers, and storage owners. Do not bypass the registered
+RT0 path, relabel real input as synthetic, or start a second capture framework.
+
+The older G01–G11 activation, independently reviewed reference host, typed
+revocation/deletion procedures, and frozen RT0 policies continue to govern
+their named registered RT0 mode. They are not entry requirements for the new
+ordinary development profile. Independent commissioning is deferred to
+registered/deployment claims, not falsely marked complete. No documentation
+change grants provider rights or authorizes host mutation.
+
+## 4. Inspectable development science
+
+Document 09 distinguishes development, calibration, and protected data.
+A private pathname is not a split role. Use data already designated development
+and permitted for the intended use; record unknown roles before scientific
+access. Protect personal locations, credentials, and provider material from
+publication and unauthorized retention.
+
+Development permits inspection, plots, intermediate values, debugging, and
+reuse. After a bug, preserve the prior result, fix it, add a focused regression,
+and repeat in a fresh output location with version/configuration/input identity.
+A plot budget, serializer, wrapper, or resource refusal is an engineering result,
+not a requirement to invent a new scientific method.
+
+Keep meaningful numerical acceptance criteria. A scientific failure must be
+understood or bounded before promotion; do not obtain a pass by dropping bad
+slices or fitting away time errors. Genuine changes of scientific convention
+need a stated rationale and evidence.
+
+Gate A is a repeatable development-readiness check for the exact representation
+the detector consumes. It retains decoder/time/units/epoch, causal filtering,
+reset, validity, and independent-reference checks. It does not require complete
+physical ground-motion processing when the detector consumes qualified counts.
+An engineer can diagnose real development waveforms before Gate A passes;
+detector tuning and scientific interpretation require a validated input path.
+
+Gate B and protected evaluation retain frozen candidates, splits, metrics,
+tolerances, access records, and independent review where required. Old frozen
+experiment outcomes remain unchanged; data already inspected for development
+cannot later count as untouched holdout exposure. Running a named old
+registration still means following its contract. Future development work does
+not inherit its one-shot/private-execution protocol.
+
+## 5. Stable scientific dependency map
 
 | Iteration | Outcome | Exit gate |
 | --- | --- | --- |
-| 0 | Charter, license, provider/data audit, architecture, and regional decisions | Durable boundaries accepted; no unresolved assumption prevents bounded development |
-| 0.5 | Minimal exact transport capture | Bounded capture reconstructs admitted wire records and fails closed |
-| 1 | Canonical input ledger and deterministic replay | Repeated replay produces equivalent canonical evidence with explicit clocks |
-| 1.5 | Versioned corpus and protected-evaluation machinery | Corpus manifests, labels, splits, exposure, rights, and holdout controls are reproducible |
-| 2 | Standards-compliant acquisition and metadata admission | Required SeedLink, miniSEED, and StationXML paths are bounded, identity-safe, and replayable |
-| 3 | Causal calibration, components, and station health | A supported stream/processing class passes C1/DSP Gate A |
-| 4 | Causal detection and P/S picking | Continuous evaluation yields a selected, calibrated baseline |
-| 5 | Incremental multi-event association | Event identity, assignment, split/merge, and simultaneous-event behavior pass |
-| 6 | Probabilistic point-source location | Regional location and uncertainty are product-reachable; Vertical Slice 1 passes |
-| 7 | Time-dependent magnitude | Magnitude trajectory, saturation, clipping, and growth states are scored |
-| 8 | Source-based and direct observed shaking | Ground-motion/intensity products and Vertical Slice 2 pass |
-| 9 | Large-event source tracks | Finite-source and geodetic tracks are implemented where evidence supports them |
-| 10 | Product fusion and alert policy | Site-outcome policy and separate event/action state machines pass |
-| 11 | Signed external distribution | Versioned messages, reconnect, ordering, expiry, and recovery pass |
-| 12 | Background alert service and desktop client | Reference client is functional, accessible, and stale-safe |
-| 13 | Reliability, observability, security, and packaging | Chaos, failover, SBOM/notices, and supported-platform packaging pass |
-| 14 | Prospective shadow operation | Frozen candidate lineages accumulate registered prospective evidence |
-| 15 | Regional and sensor expansion | A second region or sensor class repeats relevant gates without inherited confidence |
-
-## 4. Current transition
-
-The project has a mature historical application and substantial raw-acquisition
-engineering, but it has not passed C1 and has not run an authorized RT0 raw
-provider shadow. The active transition is therefore split into two primary
-lanes.
-
-### Lane L — raw live acquisition readiness
-
-```text
-L1 caller-limit dispositions
-→ L2 independent parser-security review
-→ L3 reference-host remediation and verification
-→ L4 no-retention preflight and exact activation
-→ L5 minimal RT0 raw acquisition shadow
-```
-
-### Lane S — scientific EEW readiness
-
-```text
-S1 genuinely new C1 strategy
-→ S2 one C1-passing stream/processing class
-→ S3 detector/P-picker selection
-→ S4 association and point-source vertical slice
-→ S5 ground motion, intensity, impact, and decisions
-→ S6 live station/event/impact shadow
-```
-
-Historical UI testing continues as a maintenance lane. It does not replace the
-scientific or live gates.
-
-## 5. Lane L — raw live acquisition
-
-### L1 — Caller-limit dispositions
-
-For every selected production caller of an untrusted parser:
-
-- bind the caller, parser entry point, active byte ceiling, and production role;
-- ensure the campaign limit covers the claimed caller boundary;
-- otherwise retain the larger caller as unclaimed, dormant, or non-production;
-- prohibit verdict inheritance from a narrower harness.
-
-The first L1 package covers the selected `inventory_text` and `http_response`
-audit callers. Every future selected caller must satisfy the same gate without
-inheriting a narrower harness verdict.
-
-Exit gate:
-
-- all selected caller relationships are explicit;
-- matching campaigns or explicit no-claim dispositions exist;
-- the canonical parser review scope is internally consistent.
-
-### L2 — Independent parser-security review
-
-Commission one exact review package with:
-
-- named triage owner;
-- named independent reviewer;
-- independence attestation;
-- accepted commit, tree, scope, corpora, limits, and output contract;
-- target-by-target findings, including negative results;
-- final pass/fail/insufficient verdict.
-
-Review preparation stops once the package is commissionable. Additional parser
-work must respond to an explicit caller gap or reviewer finding.
-
-Exit gate:
-
-- required human roles are assigned;
-- the review is complete;
-- every material finding has a disposition and deterministic regression where
-  applicable.
-
-### L3 — Reference-host qualification
-
-Use the existing host probe, remediation contract, verifier, and control
-artifacts.
-
-Required sequence:
-
-```text
-approved protected policy/remediation
-→ actual-host application
-→ fresh verifier observation
-→ host/clock/capacity pass or retained no-go
-```
-
-A disposable-root test, component verifier pass, or contract-only result does
-not qualify the host.
-
-Exit gate:
-
-- exact host, filesystem, runtime identity, clock profile, capacity, ACL,
-  retention, logging, and restart constraints pass under the intended boundary.
-
-### L4 — Preflight and activation
-
-Freeze and review:
-
-- provider rights and terms artifact;
-- exact endpoint, protocol, selectors, and stream set;
-- metadata and parser dependencies;
-- binaries and configuration;
-- host, filesystem, clock, and limits;
-- retention, deletion, backup, and authorized-reader policy;
-- incident, start, stop, revocation, and reauthorization authority;
-- result, log, ledger, and diagnostic destinations.
-
-Run a bounded no-retention metadata/protocol preflight before waveform contact.
-
-Exit gate:
-
-- one immutable all-gates-pass activation instance exists;
-- independent security and operations approval covers that exact instance.
-
-### L5 — Minimal RT0 raw acquisition shadow
-
-The first run is deliberately small:
-
-- few stations;
-- short duration;
-- strict record, byte, file, retry, and time limits;
-- no scientific processing;
-- no notifications;
-- complete read-back, shutdown, result, and retention disposition.
-
-RT0 may establish only raw acquisition, loss, reconnect, timing, shutdown, and
-recovery behavior. It cannot establish detector accuracy, event detection,
-warning time, or operational qualification.
-
-A longer run requires review of the minimal result and a separate authorization.
-
-## 6. Lane S — scientific readiness
-
-### S1 — New C1 strategy
-
-The prior EXP-0005, EXP-0008, EXP-0009, EXP-0010, and EXP-0011 lineages are
-terminal. A successor must be materially new and preregistered.
-
-The registration must include:
-
-- failure analysis of prior lineages;
-- new reference or supported representation;
-- public end-to-end contract fixtures;
-- frozen corpus, metrics, tolerances, exclusions, and stop rules;
-- exact private/protected access sequence;
-- non-reuse rules for prior artifacts.
-
-### S2 — C1 pass
-
-Promote only the exact passing stream/processing classes. A response-grid or
-synthetic pass alone is not sufficient; the whole natural-signal representation
-consumed by the detector must pass the registered gate.
-
-### S3 — Detector and picker selection
-
-Evaluate transparent candidates on continuous development exposure. Report:
-
-- false detections and picks per station-hour;
-- recall and precision;
-- timing-error distributions;
-- uncertainty coverage and sharpness;
-- observation wait and compute latency;
-- station/noise/health slices;
-- bounded CPU and memory behavior.
-
-Freeze one baseline before protected evaluation.
-
-### S4 — Event/source vertical slice
-
-```text
-station detections and picks
-→ bounded multi-hypothesis association
-→ event lifecycle and revisions
-→ origin and point-source location
-→ explicit depth and magnitude state
-→ P/S arrival fields
-→ backend products
-→ historical console replay
-```
-
-Do not begin with finite-fault inversion or a learned end-to-end model.
-
-### S5 — Impact and decision products
-
-```text
-causal station PGA/PGV
-→ source-based prediction
-→ direct observed-motion nowcast
-→ transparent observation update
-→ intensity
-→ monitored-site impact
-→ separate event and local-decision lifecycles
-```
-
-Fusion must retain disagreement and provenance.
-
-### S6 — Live scientific shadow
-
-After L5 and the relevant scientific gates:
-
-```text
-live station-product shadow
-→ live event/source shadow
-→ live impact/decision shadow
-→ opt-in local experimental alert testing
-```
-
-Public distribution and protective automation remain separate later gates.
-
-## 7. Historical UI maintenance lane
-
-The historical application may continue user testing in parallel.
-
-Accept:
-
-- reproducible correctness defects;
-- accessibility failures;
-- misleading provenance or stale/unavailable states;
-- views required by new authoritative products.
-
-Defer:
-
-- speculative alert dashboards;
-- new map/package formats without a concrete requirement;
-- UI-side scientific calculation;
-- duplicate live-only state models.
-
-## 8. Security and release lane
-
-Security and packaging work should respond to current exposure and release
-requirements, not become an indefinite sequence of generic hardening packages.
-
-Before software-complete release:
-
-- restore or replace hosted cross-platform execution credibly;
-- run sanitizers, coverage, and independent review;
-- complete installers, service lifecycle, upgrade, rollback, and clean uninstall;
-- produce SBOM, notices, Corresponding Source, provenance, and reproducible-build
-  receipts;
-- close every required completion row or retain a nonzero completion verdict.
-
-## 9. Review-unit rules
-
-- One primary failure domain per PR.
-- Ordinary PRs should normally remain below roughly 2,500 changed non-generated
-  source lines.
-- A public implementation package normally receives one consolidated internal
-  evidence update, not one record per commit or test target.
-- Do not add a new ADR for routine implementation detail.
-- Do not add a new planning document when an existing owner suffices.
-- Current plans do not carry per-PR SHAs, test counts, or workflow histories.
-- Terminal strategies remain terminal unless a materially new decision is
-  accepted.
-
-## 10. Stage-exit discipline
-
-A stage exits only when:
-
-- the product behavior is reachable;
-- the applicable source and tests pass;
-- the evidence class supports the claim;
-- the completion matrix agrees;
-- current status and user-facing claims agree;
-- negative and unavailable states are preserved.
-
-A component merge, local test count, no-go disposition, or review inventory is
-not a later-stage pass.
+| 0 | Charter, architecture, license, initial provider/region | No unresolved assumption blocks the intended bounded development |
+| 0.5 | Exact bounded transport capture | Reconstruct admitted records; report loss and failures |
+| 1 | Canonical input ledger and replay | Equivalent replay with explicit clocks |
+| 1.5 | Development corpus and later protected machinery | Reproducible inputs/rights/splits; protected controls before protected use |
+| 2 | Acquisition and metadata | Bounded, identity-safe SeedLink/miniSEED/StationXML paths |
+| 3 | Consumed causal representation and health | Gate A passes for one supported stream/processing class |
+| 4 | Detection and P/S picking | Continuous development evaluation, then protected baseline selection |
+| 5 | Incremental association | Multiple hypotheses, identity, split/merge, simultaneous-event tests |
+| 6 | Regional point-source location | Source uncertainty and first historical event/source vertical slice |
+| 7 | Evolving magnitude | Trajectories, saturation/clipping and growth scored |
+| 8 | Source-based and direct shaking | Ground-motion/intensity and site-impact vertical slice |
+| 9 | Large-event tracks | Finite-source/geodetic support where warranted |
+| 10 | Product fusion and alert policy | Disagreement, site outcomes, separate event/action lifecycles |
+| 11 | Signed distribution | Ordering, idempotency, expiry/cancel, reconnect and recovery |
+| 12 | Background service and desktop client | UI-independent, accessible, stale-safe behavior |
+| 13 | Reliability, security and packaging | Failure/recovery, review, supported platforms, SBOM and packaging |
+| 14 | Prospective shadow | Frozen lineages and independently reviewable exposure |
+| 15 | Region/sensor expansion | Repeat affected gates without inherited confidence |
+
+These are release dependencies, not a prohibition on useful engineering
+scaffolding. Do not consume an unvalidated scientific result downstream.
+The first profile uses conventional seismic input and a transparent detector;
+GNSS, DAS, broader response families, finite-source expansion, and speculative
+GIS do not block that slice.
+
+## 6. Near-term sequence
+
+The concrete cursor is in STATUS and the selectable backlog in GOAL_PROMPT.
+
+1. Finish the pending qualified-count production/reference engineering contract.
+2. Inspect and validate the narrow natural development path; fix diagnosed
+   defects with normal development iterations.
+3. Complete a bounded development acquisition integration using existing owners.
+4. Select a transparent detector/picker using continuous development and then
+   protected evaluation.
+5. Deliver revisioned association/location through the historical backend/UI.
+6. Continue through impact, decisions, live scientific shadow, and alert delivery.
+
+Items 2 and 3 can proceed independently where inputs permit. Do not substitute
+more host-verifier or review-preparation tooling for a blocked external review.
+Historical UI work is limited to concrete defects, accessibility, misleading
+state, and views needed by new authoritative products.
+
+## 7. Deployment gates stay strong
+
+External alerting must retain signed revisions, ordering, expiry/cancellation,
+reconnect recovery, stale-state rejection, UI-independent service behavior,
+bounded overload, clock visibility, and explicit degradation. Test failure
+modes at the actual distribution/device boundaries.
+
+Independent scientific/security/operations review, appropriate prospective
+exposure, accountability, rights, and release packaging apply before their
+specified pilot/public/protective-action stages. A developer smoke run is not a
+substitute. Registered RT0 qualification remains a separate optional evidence
+campaign until its prerequisites actually pass.
+
+## 8. Delivery record
+
+For routine work, retain code/tests and the commit/PR description. For a
+material scientific gate, retain one consolidated result/report and link it.
+Update STATUS once and only the completion rows affected. Use one ADR for a
+durable decision with alternatives, not for every implementation detail.
+
+A task is complete when its deliverable and relevant checks are complete.
+A stage exits when its usable behavior, evidence, capability row, and claims
+agree. Keep failures and limitations explicit without turning them into
+indefinite task continuation.

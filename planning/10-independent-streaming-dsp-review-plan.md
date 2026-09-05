@@ -1,6 +1,6 @@
 # Independent Streaming DSP Review Plan
 
-_Last substantive review: 2026-08-24._
+_Development workflow reviewed: 2026-09-05; numerical/streaming requirements retained._
 
 ## 1. Purpose
 
@@ -63,6 +63,11 @@ Gate A must pass before detector thresholds, features, or architecture are tuned
 on real data or a real-data development benchmark is interpreted scientifically.
 It does **not** block implementation of record types, bounded state machines, or
 synthetic invariants.
+
+It also permits inspection and diagnosis on the designated development set.
+Gate A is a repeatable development-readiness check, not a protected trial. Use
+normal engineering corrections and retain versioned results under ADR-0081.
+Private storage alone introduces no holdout or independent-review requirement.
 
 Gate A covers only the representation consumed by the first detector/picker:
 
@@ -135,95 +140,35 @@ comparison.
 
 ## 6. Reference harness
 
-Build one reproducible harness that can:
+Reuse the existing production exporter and offline references. One harness must
+select exact waveform/metadata inputs, execute the real production path, compare
+independent values/times/validity/reset state, and retain compact results plus
+useful diagnostics. Test recordization, replay speed, station order and reset
+boundaries. Do not introduce a simplified production pipeline for the test.
 
-1. select exact waveform and StationXML inputs by checksum;
-2. run the production chain in original-time, accelerated, step, and arbitrary-
-   chunk modes;
-3. run independent offline references;
-4. align outputs using explicit physical time and reported delay;
-5. compare values, validity, resets, health states, and provenance;
-6. emit compact machine-readable results and diagnostic plots;
-7. retain no provider data in Git.
+Bind samples to source identity, original record/sample ownership, metadata
+epoch, processing convention, time grid and declared delay. Where finite
+timestamp precision differs, retain both timestamps and the exact allowance.
+A coalesced trace start cannot substitute for a later record header. Never fit
+a lag, bridge a gap, interpolate, or alter identity silently to obtain agreement.
 
-Reuse production readers and exact capture verification. Do not create a
-simplified parallel waveform pipeline merely for tests.
+Gate A development runs are inspectable and repeatable under documents 03/09.
+Version inputs, code, configuration and comparison conventions. Inspect
+intermediate development values to diagnose disagreements. Preserve the
+unsuccessful result, correct a demonstrated defect, add a focused regression,
+and repeat. No new scientific strategy or execution-binding merge is required
+for a wrapper, serializer, diagnostic budget or reference-tool correction.
 
-Reference alignment is itself a frozen scientific convention. Exact timestamp
-equality is appropriate only when both sides name the same time representation.
-When production deliberately reconciles multiple finite-precision encoded
-times by semantic sample identity, a separately accepted reference may pair the
-same stream/window/sample ordinal only when it retains both timestamps, their
-signed residual, the exact representation-precision allowance, continuity, and
-one-to-one ownership. Build that plan without waveform amplitudes. Never fit a
-lag, relabel a timestamp, bridge a gap, or interpolate silently to make a
-comparison exist. ADR-0047 owns the first such development-only convention;
-its result cannot rewrite the earlier exact-join lineage.
+Keep metric computation/results separate from optional rendering where possible.
+Check resource requirements before a larger run. Missing required review or
+diagnostic evidence prevents that run from passing, but does not prohibit
+another development attempt. Freeze thresholds and exclusions for protected
+comparisons; do not weaken them after outcomes or recast earlier failures.
 
-EXP-0009 showed that an independently decoded whole-object trace may itself be
-too coarse an identity: ObsPy/libmseed can coalesce finite-precision adjacent
-records under the first record's trace start. ADR-0048 owns the successor
-record-aware convention. It pairs only an independently hashed raw record and
-source sample index, validates that record's corrected timestamp and precision,
-and processes explicit uninterrupted segments without resetting at transport
-boundaries. A coalesced trace start cannot stand in for a later record header.
-This convention requires the registered public Rust-exporter/Python-evaluator
-fixture before any private execution and cannot rewrite EXP-0009's result.
-
-EXP-0010 passes that entry fixture and then completes one exact-bound fresh
-offline comparison. All 346,800 targets map once, header/full topology agrees,
-transport records do not reset signal state, both station floors pass, best lag
-is zero everywhere, and all six response grids pass. Every natural channel,
-canonical axis, and station-vector slice still fails the frozen NRMSE and
-Pearson limits; PASC HHE/east additionally fails RMS ratio. The result closes
-EXP-0010 and C1 at `fail_stage_two_numerical_threshold`.
-
-ADR-0050 therefore adds a public-only prerequisite before any successor private
-lineage. Project-authored fixtures must isolate response-correction,
-preprocessing, causal filter/FIR state, validity edges, resampling,
-orientation, and segmentation at exact intermediate checkpoints for both
-registered response families. Do not choose production or the finalized
-reference as authoritative, relax a limit, or retry EXP-0010 from this outcome.
-
-Public PR #103 completes that prerequisite for all registered bounded-full root
-families. It binds the actual Rust cascade, residual FIR, state/reset, validity,
-resampling, and orientation to an independent SciPy fixture. Passband controls
-agree. The registered finalized reference's permanent 0.25/0.4/22/25 Hz taper
-alone produces a frozen low-transition failure in every family; removing only
-that spectral taper makes every control pass. This isolates a value-independent
-contract divergence without identifying physical authority or explaining any
-private EXP-0010 value.
-
-ADR-0051 and EXP-0011 register the successor before implementation. The new
-finalized oracle composes the full ObsPy evalresp inverse atomically with an
-independently designed fourth-order 0.5–20 Hz target and the fixed declared
-residual delay. It uses no water level, prefilter, zero-mean, time taper,
-production coefficient, or production value. Exact raw-record/sample identity,
-production DSP, corpus, response grids, natural limits, edges, review classes,
-and claims remain unchanged. A public cross-language gate and a later exact
-execution binding must merge before one wholly fresh private attempt.
-
-Public PR #104 completes that implementation and entry gate. All eighteen
-registered project-authored family/signal comparisons pass, the old-prefilter
-and response/target mutation controls fail, and Rust retains exact stage and
-record/sample bindings. The next boundary is the separately prepared exact
-execution binding; no private value or sealed prior artifact was accessed while
-it was authored.
-
-After the first binding merged, the fresh exporter completed but the evaluator
-refused before metrics: default SciPy next-fast length can be odd, while ObsPy
-evalresp includes the sample-interval Nyquist and NumPy's odd RFFT does not.
-ADR-0052/correction 1 require the first even next-fast length. The correction
-passes and merges publicly through PR #105, then additive binding 2 merges
-before an entirely fresh parent. Its exporter completes, but the evaluator
-again refuses before metrics. A public native-length 1–100,000 scan shows that
-ObsPy's `linspace` frequency constructor and NumPy's `rfftfreq` can differ by
-floating rounding for 344 of 1,197 distinct even fast lengths. ADR-0053 and
-correction 2 therefore require one exact NumPy RFFT array supplied directly to
-ObsPy's frequency-specific API and the independent target, with no tolerance,
-interpolation, or relabeling. Both exports are sealed and nonreusable. The new
-correction passes and merges publicly through PR #106. Additive binding 3 must
-merge before any further private reaccess.
+Historical lineage details remain in their canonical reports and ADRs 0047–0053
+and 0075–0080. Their exact registered outcomes remain unchanged. The current
+count-domain representation is owned by ADR-0080; current workflow is owned by
+ADR-0081. Running an old named registration still requires its full contract.
 
 ## 7. Differential test matrix
 
@@ -398,6 +343,11 @@ resampled output and delay, orientation, health/eligibility, and analyst onset
 intervals where available. Plots are review artifacts, not product UI.
 
 ## 10. Human review strategy
+
+Development inspection may be performed by the implementer. Record who inspected
+what; do not label it independent review. Human/blinded/independent review
+required by Gate B, a named registration, or deployment remains mandatory for
+that claim. An automated judgment cannot be presented as a human review.
 
 Do not claim that passing tests substitutes for reading stateful code. Do not
 also require one reviewer to read every generated line indiscriminately.

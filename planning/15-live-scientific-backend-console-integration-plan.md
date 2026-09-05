@@ -1,6 +1,6 @@
 # Scientific Backend, Historical UI, Live Detection, and Alert Integration Plan
 
-_Last reviewed: 2026-08-25._
+_Workflow reviewed: 2026-09-05; product and scientific promotion contracts retained._
 
 ## 1. Purpose and authority
 
@@ -47,36 +47,22 @@ The scientific and client tree also contains:
 - two bounded interpretable candidate methods with unselected thresholds;
 - AIC refinement and explicit P/S assessment;
 - `eew-station` integration and backend publication of station products;
-- Products/Stations inspection and exact schema-2 waveform markers;
+- Products/Stations inspection and current schema-3 waveform markers;
 - inert live-feed and local-notification presentation seams.
 
 Do not rebuild these foundations. Extend them with authoritative new products.
 
-## 3. Current blocking gate
+## 3. Scientific entry gate
 
-C1 has not passed for any natural waveform stream class.
+Gate A/C1 has no recorded passing natural stream class. Current result and
+implementation pointers live in STATUS; completed experiment narratives remain
+in their canonical reports.
 
-EXP-0005 and EXP-0008 close at `insufficient_evidence` under their frozen
-reference conventions. EXP-0009 also closes at `insufficient_evidence`: all six
-response grids pass, but all 346,800 semantic targets have a constant -93,000 ns
-residual outside the frozen 2,001 ns allowance. Natural comparison and every
-required physical-review class are unavailable. No same-lineage retry is
-authorized. ADR-0048/EXP-0010 then register a raw-record SHA/source-sample
-reference after a public fixture reproduces the exact residual and ObsPy record
-coalescing. Public PR #102 passes the complete entry gate, and an exact binding
-merges before one fresh offline attempt. Every target maps, topology and all six
-response grids pass, both station floors pass, and best lag is zero; every
-natural channel/axis/station comparison nevertheless fails the frozen NRMSE and
-Pearson limits. EXP-0010 and C1 close at `fail_stage_two_numerical_threshold`.
-ADR-0050 requires a public-only stage-contract audit before any successor
-private strategy. Public PR #103 completes that audit and isolates the existing
-reference's permanent 0.25/0.4/22/25 Hz taper as a value-independent target
-mismatch. ADR-0051/EXP-0011 register a bounded combined-target finalized oracle
-before implementation; C1 remains failed and no private reaccess is authorized
-until the public implementation and a separate exact binding merge.
-
-Only a C1-passing stream class may support real detector comparison, threshold
-tuning, baseline selection, or performance claims.
+A passing input representation is required before detector tuning and scientific
+interpretation. It does not block historical UI use, product-contract work, or
+inspection/debugging of designated development inputs under documents 03/09/10.
+The current first-detector representation is qualified native counts under
+ADR-0080. Historical frozen experiments keep their original verdicts.
 
 ## 4. Target runtime
 
@@ -161,29 +147,22 @@ mode.
 
 ## 6. Software-completion critical path
 
-### S1 — C1 disposition
+### S1 — Validate the consumed development path
 
-Preserve the completed EXP-0005/0008/0009/0010 lineages and their distinct
-verdicts. EXP-0010 has issued per-stream:
+Finish the existing product/reference contract, inspect the small development
+set, and validate identity, timing, units/epochs, causal state, validity and
+independent numerical agreement for the representation actually consumed.
+Reuse the current count-domain station seam and offline reference.
 
-```text
-pass
-fail
-insufficient_evidence
-excluded_with_reason
-```
+Diagnose failures through intermediate development values and focused tests.
+Record pass, fail, insufficient evidence and explicit exclusions honestly.
+A tooling/resource failure permits an engineering correction and development
+repeat; a substantive scientific mismatch blocks promotion until resolved or
+bounded. Do not drop a bad slice, fit away a timing error, or alter a protected
+threshold to obtain a pass.
 
-Do not repeatedly reinterpret the same private corpus, reference convention,
-or threshold to manufacture a pass. ADR-0050's public audit is complete and
-ADR-0051/EXP-0011 register the justified successor. Public PR #104 now merges
-the independent evalresp-composed fourth-order 0.5–20 Hz target and passing
-entry audit while preserving response correction, causal state, validity,
-resampling, orientation, segmentation, raw-record/sample identity, limits, and
-reviews. The first exact binding merged and one fresh exporter completed, but
-the evaluator refused before metrics on an odd FFT/evalresp grid mismatch.
-ADR-0052/correction 1 now require the current S1 action: implement and merge the
-even-grid correction publicly, merge a new binding, then use an entirely fresh
-no-clobber parent without reusing the first export.
+Named frozen registrations remain intact. Future engineering checks follow
+ADR-0081 instead of repeating old private-execution binding protocols.
 
 ### S2 — transparent detector/picker selection
 
@@ -398,21 +377,22 @@ A gate controls evidence use and promotion, not unrelated implementation.
 - Alert presentation remains inert until authoritative decision products exist.
 - Operational qualification remains separate from software completion.
 
-## 11. Cross-language and private-execution discipline
+## 11. Cross-language and evaluation discipline
 
-Before a private scientific run:
+For development, test actual producer output against the independent reference,
+use identified permitted development inputs, and keep original artifacts
+immutable. Fresh output directories prevent accidental replacement. Inspect
+local intermediate values and correct ordinary compatibility/tooling failures
+under documents 03/09/10. Keep provider data and private diagnostics out of Git.
 
-- public code and exact dependencies are merged;
-- registration and execution binding are merged;
-- synthetic end-to-end contract tests use actual producer output;
-- output parents are new, empty, no-clobber, and outside Git;
-- wrapper behavior is separately verified;
-- network, process, byte, time, and invocation counts are bounded;
-- partial outputs and private values are not inspected;
-- failures are retained without changing frozen criteria.
+For protected or explicitly registered execution, freeze the code/configuration,
+inputs, metrics, thresholds, limits and access sequence before access. Follow
+the exact registration and record every outcome. Do not inspect or repurpose a
+protected artifact merely by calling the run development.
 
-Private execution should test the registered scientific question rather than
-basic serialization, timestamp, hash, scope, or wrapper compatibility.
+Separate implementation integration from evaluation release: routine engineering
+can finish with its tests. An additional exact binding/merge is needed only when
+the chosen frozen registration requires it.
 
 ## 12. Review and churn controls
 
@@ -420,7 +400,8 @@ basic serialization, timestamp, hash, scope, or wrapper compatibility.
 - normally stay below about 2,500 changed non-generated source lines;
 - routine engineering uses code, tests, and a PR;
 - one ADR only for a durable decision with material alternatives;
-- one registration and one consolidated report per scientific comparison;
+- one registration and consolidated report per protected/promotion comparison;
+  routine development checks retain compact versioned results;
 - preserve negative evidence;
 - do not duplicate experiment history in current status or goal documents;
 - update the completion matrix only when a criterion changes state;
@@ -463,14 +444,13 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Retain the invalid first EXP-0011 attempt and nonreusable export. Implement and
-merge ADR-0052's even-grid correction on public fixtures, merge a new exact
-binding before private reaccess, then run another wholly fresh no-clobber
-exporter/evaluator attempt without partial inspection.
+Use STATUS for the current bounded task. Finish the existing count-domain
+production/reference engineering contract, then inspect and validate the
+consumed development path. Fix concrete failures through ordinary development
+iterations. Preserve old experiment results and protected evaluation rules.
 
-If C1 passes, begin the registered transparent detector/picker comparison.
-If C1 does not pass, close the lineage and register a genuinely new scientific
-strategy rather than patching the same comparison again.
+After Gate A passes, evaluate the transparent detector/picker on continuous
+development data, then perform the frozen protected comparison.
 
 The first major product milestone after C1 is the revisioned association,
 point-source, and P/S-arrival vertical slice.

@@ -6,6 +6,8 @@ Use zero-padded numbers such as `0001-first-region.md`. Never rewrite an accepte
 
 Accepted decisions:
 
+- [`0081-proportionate-development-and-bounded-task-completion.md`](0081-proportionate-development-and-bounded-task-completion.md) — current workflow authority. It supersedes blanket task continuation, routine acquisition registration, and development debugging restrictions; see its scope table. Earlier numbered audit/experiment/RT0 contracts below retain their historical results and named-run scope. This reverse index avoids modifying hash-bound decisions to add backlinks.
+
 - [`0001-groundwork-repository-architecture.md`](0001-groundwork-repository-architecture.md)
 - [`0002-iteration-0-provider-audit-boundary.md`](0002-iteration-0-provider-audit-boundary.md)
 - [`0003-internal-records-and-public-export-boundary.md`](0003-internal-records-and-public-export-boundary.md)

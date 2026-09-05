@@ -344,59 +344,43 @@ Open-source publication does not define who operates the feed, controls signing 
 
 **Mitigation:** remain at research/shadow stages until responsibility is explicit; do not imply that users should substitute the system for official alerts.
 
-### R19 — Natural-signal contracts can disagree after identity and response gates pass
+### R19 — Natural-signal contracts can disagree after component gates pass
 
-EXP-0010 maps all 346,800 registered targets exactly once, preserves continuous
-state across transport records, and passes all six response grids, yet every
-natural channel, canonical axis, and station-vector comparison fails the frozen
-NRMSE and Pearson limits. Exact sample identity and frequency-domain agreement
-therefore do not by themselves establish whole-chain causal waveform
-equivalence.
+Exact identity and response-grid agreement do not prove whole-chain natural
+waveform equivalence. Earlier registered comparisons failed or lacked complete
+evidence; the current passing-class status is recorded in STATUS.
 
-**Impact:** high. Detector development could be calibrated on a production
-representation whose whole-chain relationship to an independent reference is
-unresolved, or a finalized reference could be incorrectly treated as causal
-truth.
+**Impact:** high. An invalid production representation or mismatched finalized
+reference could corrupt detector tuning.
 
-**Retirement evidence:** the ADR-0050 public-only stage audit now isolates the
-permanent finalized-reference spectral prefilter as a value-independent target
-divergence while binding response correction, causal filter/FIR state, validity,
-resampling, orientation, and segmentation on project-authored fixtures. This
-diagnostic prerequisite passes but does not retire the risk. EXP-0011's
-independently registered bounded combined-target reference must pass C1 without
-outcome-selected tolerance, private-data-dependent identity, production
-coefficient reuse, or another hidden preprocessing target.
+**Retirement evidence:** independent agreement and real-record inspection for the
+consumed time/unit/epoch/state representation under document 10, with meaningful
+tolerances and explicit exclusions.
 
-**Mitigation:** keep C1 and real-data detector tuning closed; preserve distinct
-causal/finalized representations; do not relax thresholds, fit shifts, reuse
-sealed artifacts, or declare either implementation authoritative. The
-EXP-0011 registration and public implementation have merged in order; merge the
-exact execution binding before one fresh offline attempt. That attempt exposed
-a pre-metric odd-FFT/evalresp grid contradiction. ADR-0052 and additive
-correction 1 now require a public even-grid correction and new exact binding
-before any private reaccess; the first export is nonreusable.
+**Mitigation:** inspect designated development records, compare intermediate
+stages, reproduce defects, and repeat checks after engineering fixes. Preserve
+causal/finalized distinctions and old results. Gate A still precedes detector
+tuning; protected thresholds and holdouts stay fixed. ADR-0081 replaces
+indefinite successor-registration requirements for development diagnosis.
 
 ## 3. Open decisions requiring ADRs
 
 ### OQ1 — Who is the initial user?
 
-Choose among:
-
-- project researchers/operators;
-- trained invited testers;
-- public earthquake enthusiasts;
-- facilities/automation integrators;
-- regional network partners.
-
-The correct policy, reliability, privacy, and UI requirements differ.
+Settled for the current scope: project researchers/operators under ADR-0004.
+Invited/public/protective-action users require their later release gates; they
+are not additional approvals for every current development task.
 
 ### OQ2 — Which first region?
 
-Decide only after the current real-time data/provider audit. Record why rejected regions fail the initial objective.
+Settled by ADR-0026: metropolitan France/direct EPOS-France development path;
+ADR-0030 separates the Southern California scientific corpus. Do not repeat the
+region-selection audit unless new evidence invalidates that choice.
 
 ### OQ3 — Which licensing strategy?
 
-Apache clean-room core or copyleft-integrated platform. Include patent/FTO and contributor implications.
+Settled by ADR-0010: GPL-3.0-only for project-authored material. External-data,
+dependency, patent/FTO and release-clearance boundaries remain separate.
 
 ### OQ4 — What is the first deployable vertical slice?
 

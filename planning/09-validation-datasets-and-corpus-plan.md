@@ -215,12 +215,28 @@ real detector recall, false-pick rate, calibration, or warning value.
 A small development-only set selected by document 10 to validate the consumed
 waveform path. It is not a detector benchmark.
 
+It is inspectable and reusable. Gate A debugging does not consume this set or
+require a new scientific registration after each engineering failure.
+
 ### 8.2 Development corpus
 
 May be inspected and reused for implementation, threshold development, visual
 review, and failure discovery. It includes selected primary events and
 continuous blocks, representative hard negatives, and relevant transfer
 records.
+
+Private storage, provider restrictions, and statistical protection are separate
+properties. Use the existing manifest/split role and rights record; do not infer
+a holdout from a private path or a development role for an unknown input. An
+authorized development input can be reused across engineering runs, with fresh
+outputs and retained code/configuration/input identity. Local diagnostic values
+may be inspected under the same access/retention boundary; they stay out of Git.
+
+Preserve frozen experiment results unchanged. A prior failed development run
+does not require a different method before another developmental check. If
+protected outcomes influenced development, that exposure cannot subsequently
+support an untouched protected claim. Running a named frozen registration still
+requires its exact contract; ADR-0081 does not rewrite it.
 
 ### 8.3 Calibration corpus
 

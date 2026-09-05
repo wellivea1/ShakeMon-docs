@@ -68,7 +68,12 @@ Do not assume:
 
 ## 3. Machine-readable provenance inventory
 
-Every dependency, model, coefficient package, dataset, provider, and generated artifact must have a record containing at least:
+Maintain provenance for dependencies, models, coefficient packages, datasets,
+providers, and generated packages used in reproducible results or distribution.
+Reuse lockfiles, source manifests and parent-run references. A transient
+development plot or ordinary documentation request does not need a separate
+full inventory entry or review report. A reusable package record contains the
+applicable fields below; genuinely inapplicable fields need no invented review:
 
 ```yaml
 id: stable-project-id
@@ -143,11 +148,16 @@ At minimum define:
 
 One person may fill several roles during research, but approvals and conflicts must be explicit.
 
+Assign roles when the activity needs them. Routine development does not require
+a roster of independent reviewers. Independent approvals apply at the specified
+registered or deployment gate; they cannot be claimed from ordinary engineering.
+
 ## 7. Change control
 
 ### 7.1 Scientific changes
 
-A change to picker, association, source, magnitude, ground motion, site model, fusion, or policy requires:
+A candidate promotion or scientific claim about picker, association, source,
+magnitude, ground motion, site model, fusion, or policy requires:
 
 - model/coefficient/configuration version;
 - registered before/after replay;
@@ -156,6 +166,11 @@ A change to picker, association, source, magnitude, ground motion, site model, f
 - data leakage review;
 - rollback artifact;
 - prospective candidate lineage when promoted to shadow.
+
+Implementation and development fixes use appropriate focused/reference tests and
+recorded development results under planning/03. Do not reopen protected data or
+preregister every code correction. Preserve frozen outcomes and evaluate an
+integrated candidate at its actual promotion boundary.
 
 ### 7.2 Policy changes
 
@@ -173,8 +188,11 @@ Require:
 - compatibility statement;
 - old-reader/new-writer and new-reader/old-writer tests where supported;
 - migration and expiry behavior;
-- signed test vectors;
-- replay of previous alerts and cancellations.
+- signed test vectors for signed/authenticated external formats;
+- replay of previous alerts and cancellations when their semantics are affected.
+
+Internal tooling changes do not acquire alert-distribution requirements merely
+because they serialize data. Preserve readers for released formats.
 
 ## 8. Release stages
 
@@ -195,20 +213,23 @@ Required labeling:
 
 ### R1 — Live capture and internal shadow
 
-Allowed:
+Two scopes have different entry evidence under ADR-0081:
 
-- legally permitted real-time capture;
-- live internal processing;
-- operator/reference-client test alerts;
-- frozen candidate lineages.
+- **Development acquisition:** legally permitted bounded internal capture and
+  debugging under planning/03. Requires correct identity/clocks, parser and
+  failure checks, finite limits, integrity, loss accounting, permitted storage,
+  and a stop path. A concise provider/configuration record is sufficient process
+  documentation. No independent commissioning, complete scientific decision
+  ledger, monthly scorecard, or new activation ADR is required for this scope.
+- **Registered live shadow:** frozen candidate operation with the complete
+  applicable ledger/capture integrity, independent/operations approvals required
+  by its registration, monthly scorecards, incidents, explicit upstream versus
+  internal downtime, and no reinterpretation of frozen outputs.
 
-Required:
-
-- complete canonical ledger and capture integrity;
-- no general public call to action;
-- monthly scorecards and incident records;
-- explicit upstream versus internal downtime;
-- no retroactive reinterpretation of frozen outputs.
+Neither scope permits a general public call to action. Operator/reference-client
+test alerts require the relevant scientific and delivery gates. Existing RT0
+registrations retain their activation and retention rules. The development
+profile requires implementation before use; current binaries remain disabled.
 
 ### R2 — Closed pilot
 
