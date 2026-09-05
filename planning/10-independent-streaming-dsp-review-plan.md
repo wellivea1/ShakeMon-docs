@@ -167,8 +167,10 @@ comparisons; do not weaken them after outcomes or recast earlier failures.
 
 Historical lineage details remain in their canonical reports and ADRs 0047–0053
 and 0075–0080. Their exact registered outcomes remain unchanged. The current
-count-domain representation is owned by ADR-0080; current workflow is owned by
-ADR-0081. Running an old named registration still requires its full contract.
+count-domain representation retains ADR-0080's frozen zero-state path;
+ADR-0082 owns the versioned first-sample development conditioning. Current
+workflow is owned by ADR-0081. Running an old named registration still requires
+its full contract.
 
 ## 7. Differential test matrix
 

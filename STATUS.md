@@ -7,15 +7,15 @@ all required matrix criteria. The goal and milestone sequence remain in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-Current scientific iteration: 3; campaign milestone 1. The inspectable
-qualified-count development exporter/reference is implemented and exercised on
-the retained natural development data. Both streams pass numerical comparison;
-**Gate A remains insufficient evidence** pending reset-transient handling and
-integrated count-path invariants. The complete result and retained artifact
-identities are in the [development review](evidence/reports/2026-09-05-qualified-count-development-gate-a.md).
+Current scientific iteration: 3; campaign milestone 1. Versioned first-sample
+count conditioning resolves the demonstrated raw-offset reset artifact;
+integrated count-path invariants and both natural numerical comparisons pass.
+**Gate A remains insufficient evidence** for exact-source impulsive-arrival
+review coverage. The result and artifact identities are in the
+[development review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md).
 
-Source branch: codex/exp0018-count-export-evaluate. Source commit
-494f05c841c0b0097120c4442028131322a80479; the source worktree is clean.
+Source branch: codex/qualified-count-causal-anchor. Source commit
+982ecff8c9463ffab1b728692c32aa96a15cf667; the source worktree is clean.
 No push or merge was performed for this deliverable.
 
 ## Capability and last recorded checks
@@ -34,13 +34,14 @@ No push or merge was performed for this deliverable.
 
 Latest complete local aggregate, 2026-09-05:
 
-- source commit: 494f05c841c0b0097120c4442028131322a80479;
-- tree: 65edbaa0da4fe19a41867d13386e9dbebf497fce;
-- cargo xtask ci: pass; 1,774 Rust tests, 333 selected locked Python tests,
+- source commit: 982ecff8c9463ffab1b728692c32aa96a15cf667;
+- tree: 7a8b1c8d047d42e3c4616ba6f1312979286ccdd9;
+- cargo xtask ci: pass; 1,781 Rust tests, 334 selected locked Python tests,
   1 registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases, and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0;
-- 31 focused development/frozen-path tests pass; no new production DSP rule.
+- 11 focused core count, 4 station and 32 Python development/profile-plan tests
+  pass; ADR-0082 selects first-sample conditioning, with the v1 path retained.
 
 Hosted aggregate evidence remains incomplete. The last recorded PR #171
 annotation reported account billing/spending refusal. Do not poll unchanged
@@ -54,12 +55,18 @@ profiles occur across the retained windows. Quiet/noisy and catalog contexts,
 reset classes and rare profiles have inspectable bounded plots. This is
 historical scientific replay without latency claims, not detector accuracy.
 
-Visual inspection found raw-offset transients after zero-state resets. In an
-authored constant -5,000-count reference case, the first sample eligible after
-the 150-sample warmup is approximately +145 counts. Numerical equivalence does
-not settle this readiness concern. No replacement initialization, warmup or
-detector threshold has been selected. Count-product packetization, station
-interleaving, prefix and restart evidence also needs an integrated check.
+The versioned first-sample anchor makes authored constant offsets exactly zero
+while preserving raw ownership, native time and 150-sample warmup. Packetization,
+translation, station isolation/interleaving, prefix, reset, restart, unavailable
+recovery and rollback checks pass through the count composition. The independent
+SciPy oracle uses constant-prehistory SOS state on uncentered raw counts.
+
+Codex inspected 22 plots, without assigning phase/morphology labels. Provider
+metadata supplies an exact CI.PASC.00.HHZ emergent reference. A bounded 29-file
+search found no exact target impulsive reference; found impulsive labels use
+different channels or locations. Gate A needs an inspectable exact-source
+impulsive case with defensible morphology provenance, or qualified analyst
+classification of an existing exact-source case. Detector tuning remains gated.
 
 Frozen outcomes remain unchanged: EXP-0013 numerical failure; EXP-0014
 insufficient profile evidence; EXP-0015/0016 header/public qualification only;
@@ -83,23 +90,24 @@ and ADR-0081. Protected inputs and old results retain their recorded roles.
 - The prior [Windows host result](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md)
   remains no-go: unavailable clock offset/uncertainty and unresolved filesystem/
   ACL evidence. No host mutation or new live provider health was observed.
-- This task verified the 33 retained development objects and used them locally.
-  No provider contact, acquisition, protected access, retention change or
-  redistribution occurred. Private waveforms, sidecars and plots remain outside Git.
+- This task verified and locally replayed the same 33 development objects.
+  Separately retrieved 29 public SCEDC phase-metadata files / 220,582 bytes under
+  the existing source grant, with bounded requests and verified hashes. No new
+  waveform acquisition, protected access, live capture, host mutation or
+  redistribution occurred. Payloads, sidecars and plots remain outside Git.
 - H1 remains available for user testing. Public release, external warning
   qualification and protective action remain outside current authority.
 
 ## Completion boundary and one next bounded action
 
-The development tooling and comparison deliverable is implemented, checked and
-reviewable. Matrix criteria remain unchanged: 97 total / 96 required, zero
+The conditioning and invariant deliverable is implemented, checked and
+reviewable. Matrix states remain unchanged: 97 total / 96 required, zero
 invalid/stale rows, software complete false. Its incomplete assessment exit is
 expected. The overall campaign remains active.
 
-Diagnose cold-start/reset offset transients with authored constant,
-offset-plus-onset and discontinuity cases. Establish a reviewable causal
-initialization/eligibility choice and independent reference, and add the exact
-count-product metamorphic invariants before a changed natural rerun. Preserve
-the zero-state baseline and all frozen results; do not tune detectors or promote
-Gate A from numerical agreement alone. Bounded development acquisition remains
-an independent next milestone. Finish and check each increment under ADR-0081.
+Implement milestone 2's bounded development acquisition profile through existing
+application configuration and adapters, with focused failure tests and a permitted
+read-back-verifiable smoke run. Existing runtime activation restrictions remain
+until the development mode is implemented. Retain the specific Gate A morphology
+gap, zero-state baseline and all frozen results; do not tune detectors or promote
+Gate A from numerical agreement alone. Finish each increment under ADR-0081.

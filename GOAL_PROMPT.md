@@ -72,16 +72,16 @@ external inputs, report an incomplete blocked campaign, never completion.
 
 ## Current cursor — milestone 1
 
-The authored contract and inspectable development exporter/reference are
-implemented. Both natural streams pass numerical comparison in the retained
-main and supplemental windows. [The consolidated development review](evidence/reports/2026-09-05-qualified-count-development-gate-a.md)
-keeps Gate A insufficient: zero-state raw-offset transients remain eligible
-after the 150-sample warmup, and count-path metamorphic evidence is incomplete.
-Next: diagnose initialization/eligibility with authored constant, onset and
-discontinuity cases; check count-product packetization, station interleaving,
-prefix and restart relationships. Resolve that boundary before detector tuning.
-Milestone 2 can proceed independently. EXP-0018 remains not run; its exact
-contract and all old results are unchanged.
+Versioned first-sample conditioning and the station seam are implemented;
+natural numerical comparison and integrated count-path invariants pass.
+[The consolidated review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
+keeps Gate A insufficient for exact-source impulsive-arrival coverage. A bounded
+29-file metadata search found an exact emergent reference; impulsive references
+on different channels/locations cannot be transferred. Detector tuning remains
+gated. Next independent deliverable: milestone 2's bounded development acquisition
+profile, application configuration, failure tests and permitted read-back smoke
+run. Existing runtime restrictions apply until implemented. EXP-0018 and all old
+results remain unchanged; the whole completion campaign stays active.
 
 ## Each deliverable
 
