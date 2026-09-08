@@ -7,16 +7,16 @@ all required matrix criteria. The goal and milestone sequence remain in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-Campaign milestone 2: bounded development acquisition is implemented and a
-three-record provider capture passes readback. Application StationXML refresh
-and pinning remain open. Scientific iteration 3 retains the milestone 1
-first-sample conditioning result and passing natural numerical comparisons.
+Campaign milestone 2: bounded capture, independent HTTPS metadata refresh and
+pin-before-queue normalization are wired and tested. EPOS-France retrieval
+succeeds, but its StationXML conventions still prevent natural normalization.
+Scientific iteration 3 retains the milestone 1 count-conditioning result;
 **Gate A remains insufficient evidence** for exact-source impulsive-arrival
-review coverage. Scientific artifact identities remain in the
+coverage. Scientific identities remain in the
 [development review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md).
 
-Source branch: codex/development-seedlink-capture. Source commit
-c40daf0af5a84cf00103bb6c4e154a7f37388d73; the source worktree is clean.
+Source branch: codex/development-stationxml. Source commit
+da4b813d441801592651613af5cf0810c6211439; the source worktree is clean.
 No push or merge was performed for this deliverable.
 
 ## Capability and last recorded checks
@@ -27,7 +27,7 @@ No push or merge was performed for this deliverable.
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Station detection/picking | Engineering paths; thresholds unselected |
 | Gate A / C1 | Development numerical comparison passes; Gate A insufficient; registered C1 not run |
-| Live development capture profile | Schema 4 eewctl/eewd capture works; application metadata refresh pending |
+| Live development capture | Raw readback passes; HTTPS refresh and normalization owner integrated; natural metadata admission unavailable |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
 | Ground motion/decisions/public alerts/protective action | Absent |
@@ -35,23 +35,18 @@ No push or merge was performed for this deliverable.
 
 Latest complete local aggregate, 2026-09-08:
 
-- source commit: c40daf0af5a84cf00103bb6c4e154a7f37388d73;
-- tree: 5ed08eedaf6153a92b3389c8caaeddf3d26050d4;
-- cargo xtask ci: pass; 1,791 Rust tests, 334 selected locked Python tests,
+- source commit: da4b813d441801592651613af5cf0810c6211439;
+- tree: 6699c22e02d4a3fc6e87ac64d251a2669c64b488;
+- cargo xtask ci: pass; 1,797 Rust tests, 334 selected locked Python tests,
   1 registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases, and 43,785 deterministic parser cases;
-- platform: Windows x86_64 MSVC, Rust 1.97.0;
-- log: target/validation/development-capture-ci-cache-access-20260908.log;
-  SHA-256 e600353510ad1c851449ba72c1da460753a03f2f59b091d7389606181125aef0;
-- focused coverage includes schema isolation, read-only doctor, reconnect,
-  duplicate/gap handling, identity rejection, receipt-clock failure, ingress
-  bounds, storage preflight and persistence deadlines. Configuration received
-  Claude Opus 5 xhigh review; runtime review and validation were local.
-
-The initial parallel aggregate hit an existing 60-second fuzz-test timeout;
-the isolated test passed in 35 seconds. The final aggregate passed with one
-test worker and permission for the standard advisory cache. No test threshold
-or gate was relaxed. All eleven execution-source hashes match this commit.
+- platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
+- log: target/validation/development-stationxml-ci-20260908.log;
+  SHA-256 8e5499abf3e4206d30c89b3370b4e0a8409c5f2e68b0c9aa8da4a021f01d275d;
+- focused checks cover metadata profile isolation, stop before either contact,
+  failed HTTPS with durable raw preservation, queued pins across changed
+  snapshots, stale rejection, immutable normalization receipts, and identical
+  UTF-8 charset compatibility with conflicting encodings still rejected.
 
 Hosted aggregate evidence remains incomplete. The last recorded PR #171
 annotation reported account billing/spending refusal. Do not poll unchanged
@@ -61,81 +56,83 @@ account failure or claim that zero-step jobs tested the code.
 
 The natural main and supplemental runs compare 1,151,069 samples in total with
 zero samplewise tolerance violations and zero best-fit lag. All six observed
-profiles occur across the retained windows. Quiet/noisy and catalog contexts,
+profiles occur across retained windows. Quiet/noisy and catalog contexts,
 reset classes and rare profiles have inspectable bounded plots. This is
 historical scientific replay without latency claims, not detector accuracy.
 
-The versioned first-sample anchor makes authored constant offsets exactly zero
-while preserving raw ownership, native time and 150-sample warmup. Packetization,
-translation, station isolation/interleaving, prefix, reset, restart, unavailable
-recovery and rollback checks pass through the count composition. The independent
-SciPy oracle uses constant-prehistory SOS state on uncentered raw counts.
+Versioned first-sample conditioning preserves raw ownership, native time and
+150-sample warmup. Packetization, translation, station isolation/interleaving,
+prefix, reset, restart, unavailable recovery and rollback checks pass through
+the count composition. The independent SciPy oracle uses constant-prehistory
+SOS state on uncentered raw counts. The zero-state baseline remains retained.
 
-Codex inspected 22 plots, without assigning phase/morphology labels. Provider
+Codex inspected 22 plots without assigning phase/morphology labels. Provider
 metadata supplies an exact CI.PASC.00.HHZ emergent reference. A bounded 29-file
-search found no exact target impulsive reference; found impulsive labels use
-different channels or locations. Gate A needs an inspectable exact-source
+search found no exact target impulsive reference; labels on different channels
+or locations cannot be transferred. Gate A needs an inspectable exact-source
 impulsive case with defensible morphology provenance, or qualified analyst
 classification of an existing exact-source case. Detector tuning remains gated.
 
 Frozen outcomes remain unchanged: EXP-0013 numerical failure; EXP-0014
 insufficient profile evidence; EXP-0015/0016 header/public qualification only;
 EXP-0017 terminal insufficient evidence after the diagnostic cap; EXP-0018
-registered but not run. The current development outputs have distinct identities
-and cannot be presented as that frozen trial or independent human review.
+registered but not run. Development outputs have distinct identities and cannot
+be presented as frozen trials, protected evidence or independent human review.
 
-Permitted development inspection and retries follow planning/03, planning/09
-and ADR-0081. Protected inputs and old results retain their recorded roles.
+## Development acquisition and standing lanes
 
-## Development capture and standing lanes
-
-- Schema 4 uses the existing serial Rust capture owner, finite guard and
-  immutable writer. Each run requires a fresh root outside Git. Receipt UTC is
-  unqualified; offset, uncertainty and data age remain unknown. This is real
-  development acquisition, with no complete-exposure or scientific claim.
-- EPOS-France rtserve.resif.fr:18000, SeedLink 3 plaintext, FR.ABJF.00.HHZ:
+- The daemon's schema-4 metadata mode uses the existing direct HTTPS client,
+  durable refresh controller and bounded normalization owner. Each accepted job
+  retains its exact pin and immutable diagnostic receipt. Metadata failure,
+  staleness and queue pressure preserve raw input. A fresh run never restores
+  old freshness. CLI provider capture remains raw-only; validation is read-only.
+- Latest private prefix: C:/Users/Guardian/Documents/seismic-corpus-private/
+  epos-france/development-stationxml-20260908T133512Z. Its sibling config,
+  source/execution/outcome records and run start/result artifacts are retained.
+  All 17 execution-source hashes match the committed candidate.
+- EPOS-France FR.ABJF.00.HHZ, rtserve.resif.fr:18000, SeedLink 3 plaintext:
   one connection, three received/captured/decoded/readback-verified records,
-  1,560 transport bytes, six finalized raw files, zero observed exclusions,
-  transport failures or unresolved complete frames. Two wire-sequence
-  discontinuities do not establish missing waveform samples. Stopped at the
-  configured three-record cap; the legacy termination label does not mean RT0.
-- Run bounds: 60 seconds, 12 complete frames, 32,768 complete-frame bytes and
-  one retry. A bounded 325-byte public channel-metadata response identifies
-  100 Hz. This one-off retrieval is not application metadata refresh/pinning.
-  [Provider policy](https://seismology.epos-france.fr/data-policy/) records
-  open permanent FR data under CC BY 4.0; attribution: Epos-France (1962),
-  RLBP, DOI 10.15778/RESIF.FR. Retention is seven days, operator managed.
-- Private prefix: C:/Users/Guardian/Documents/seismic-corpus-private/epos-france/
-  development-smoke-20260908T120818Z. Sibling configuration and execution
-  records and the run's start/result/raw artifacts preserve provenance.
-  SHA-256 configuration: f4f0b141c073817d6a889e8279f65bc933a67b93235d1fca80787f710b15f2fc;
-  execution: dcebb23fca9bf3bf205ff75e3020fd0f5c80aac1ca23f4cac3bab818f64f264a;
-  result: 3242ff5f668a542ee765db56f56bc4a71337a04c35514c17c4e2c69292feba69.
-  Existing provider verify independently reverified all three raw records.
-  Payloads remain outside Git; no redistribution, protected access or RT0 run.
-- Application StationXML refresh remains disabled. Reuse the existing bounded
-  HTTPS client, refresh controller and metadata pin owner for development mode.
-- Registered RT0 remains blocked by named independent review, actual host
-  remediation/clock verification and all-pass activation. The [review inventory](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md)
-  retains mechanical/L1 pass, commissioning not_ready, independent review
-  not_run, G04 no_go and aggregate activation no_go.
-- The prior [Windows host result](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md)
-  remains no-go: unavailable clock offset/uncertainty and unresolved filesystem/
-  ACL evidence. No clock/ACL remediation occurred; the bounded smoke does not
-  establish standing-lane health or trusted data age.
+  1,560 transport bytes, no observed exclusions or transport failures, and zero
+  unresolved complete frames. Two wire-sequence discontinuities do not establish
+  missing waveform samples. The existing provider verifier independently passes.
+- One platform-verified HTTPS request to seisdata.epos-france.fr returns HTTP
+  200 and 25,060 body bytes. Identical repeated UTF-8 charset parameters are
+  accepted by a distinct development profile; legacy profile identities remain.
+  XML admission is rejected: zero snapshots, one verified failure transition,
+  three unavailable pins, zero normalized records. Metadata status is unavailable.
+- Configuration SHA-256: 553874ff3d13a9b067e15e269d268d09382408f33127e7375443a1610f0be707;
+  execution: a170ce1dc9ccd3b624a374837cb0105ed24d02d8bc3e0643941ff6e3ad256d18;
+  metadata result: 44e960c882069ebb81be5c6aaf1f16825f9b97d5a63edcded8d23d9f439029db.
+- Prior attempt 20260908T132451Z retains its media-type rejection. Its separate
+  bounded diagnostic GET retains 25,060 exact XML bytes with SHA-256
+  dbf227e7ea7642df3c3e6cd6601a17adf4be00f06d60064ce8a8291edd3b5999.
+  The current parser rejects its ASCII declaration; inspection also identifies
+  timezone-free timestamps and year-2500 end dates outside its accepted range.
+- Each waveform run was bounded to 60 seconds, three durable records, 12 complete
+  frames, 32,768 complete-frame bytes and one retry. Each daemon metadata run
+  allowed one request, 1 MiB and ten seconds. Receipt UTC remains unqualified;
+  offset/uncertainty/data age are unknown, and complete exposure is not claimed.
+- [Provider policy](https://seismology.epos-france.fr/data-policy/) makes metadata
+  public and records CC BY 4.0 use. Attribution: Epos-France (1962), RLBP,
+  DOI 10.15778/RESIF.FR. Seven-day retention is operator managed. No protected
+  access, redistribution, RT0 run or clock/ACL remediation occurred.
+- Registered RT0 remains blocked by independent review, host/clock remediation
+  and activation: [review inventory](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md)
+  and [host result](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md).
+  Short development runs do not establish standing-lane health or trusted age.
 - H1 remains available for user testing. Public release, external warning
   qualification and protective action remain outside current authority.
 
 ## Completion boundary and one next bounded action
 
-The bounded raw-acquisition deliverable is implemented, checked and
-reviewable. Matrix states remain unchanged: 97 total / 96 required, zero
-invalid/stale rows, software complete false. Its incomplete assessment exit is
-expected. The overall campaign remains active.
+The metadata application wiring is implemented, checked and reviewable; natural
+provider normalization remains unfinished. Matrix assessment: 97 total / 96
+required, zero invalid/stale rows, software complete false. Its incomplete exit
+is expected. The overall campaign remains active.
 
-Integrate the existing bounded HTTPS StationXML client and refresh controller
-into development mode, pinning exact metadata before the daemon's bounded
-normalization queue. Check refresh failure/staleness and raw preservation.
-Retain unknown clock/data age, the specific Gate A morphology gap, zero-state
-baseline, registered RT0 controls and all frozen results. Do not tune detectors
-or promote Gate A from numerical agreement. Finish each increment under ADR-0081.
+Resolve the observed StationXML admission gap against the saved development
+XML: ASCII-compatible encoding, the [FDSN UTC convention](https://docs.fdsn.org/projects/stationxml/en/v1.2/appendices.html#specifying-dates-and-times),
+and exact far-future epoch bounds. Preserve raw bytes, explicit admission
+provenance and released readers; do not silently turn a declared end into an
+absent bound. Add focused reference/failure checks before a fresh integrated
+provider check. Retain Gate A's morphology gap, RT0 controls and frozen results.

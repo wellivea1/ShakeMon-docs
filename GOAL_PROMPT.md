@@ -72,11 +72,11 @@ external inputs, report an incomplete blocked campaign, never completion.
 
 ## Current cursor — milestone 2
 
-Schema-4 bounded development capture now reaches the provider through the shared
-Rust transport/storage owners. Three EPOS-France records passed decoding and
-read-back; receipt-clock uncertainty and incomplete exposure remain explicit.
-Next: integrate bounded StationXML refresh and exact metadata pins into this
-development mode, reusing the existing controller and normalization owner.
+Schema-4 development capture now includes independent HTTPS refresh, exact
+metadata pins and bounded normalization receipts. Real EPOS-France capture and
+HTTPS retrieval pass, but provider StationXML admission remains unavailable.
+Next: support its ASCII declaration, timezone-free UTC timestamps and year-2500
+end dates with explicit provenance, compatible readers and focused input checks.
 Milestone 1's [count-conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
 retains Gate A insufficient for exact-source impulsive-arrival coverage; detector
 tuning remains gated. RT0 activation, all frozen experiments/results and the
