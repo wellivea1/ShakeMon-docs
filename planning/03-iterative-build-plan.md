@@ -79,10 +79,11 @@ Schema 4 now wires explicitly requested development provider capture through
 the existing serial SeedLink loop, finite run guard and immutable capture owner.
 The CLI and daemon require an enabled development profile; validation and doctor
 do not contact a provider or consume its new run directory. A three-record
-EPOS-France smoke runs have read-back evidence in STATUS. The daemon now owns
+EPOS-France smoke run has read-back evidence in STATUS. The daemon now owns
 bounded HTTPS refresh, durable metadata views, pin-before-queue normalization and
-per-record diagnostic receipts. EPOS-France input-format compatibility remains
-open; failed metadata admission preserves raw capture. Reuse the existing owners;
+per-record diagnostic receipts. Versioned admission now accepts the observed
+EPOS-France metadata conventions; an independent Steim sample mismatch remains
+open in STATUS. Failed metadata admission preserves raw capture. Reuse the existing owners;
 do not bypass RT0, relabel real input as synthetic, or add a second capture framework.
 
 The older G01–G11 activation, independently reviewed reference host, typed

@@ -72,11 +72,11 @@ external inputs, report an incomplete blocked campaign, never completion.
 
 ## Current cursor — milestone 2
 
-Schema-4 development capture now includes independent HTTPS refresh, exact
-metadata pins and bounded normalization receipts. Real EPOS-France capture and
-HTTPS retrieval pass, but provider StationXML admission remains unavailable.
-Next: support its ASCII declaration, timezone-free UTC timestamps and year-2500
-end dates with explicit provenance, compatible readers and focused input checks.
+Schema-4 capture, HTTPS refresh, exact metadata pins and bounded receipts pass
+the permitted EPOS-France smoke run. Versioned StationXML admission and independent
+native-date checks pass. A new ObsPy comparison fails all three saved Steim1 sample
+hashes: correct the decoder's initial-difference handling, with boundary/failure
+regressions, exact natural/reference checks and preserved legacy evidence.
 Milestone 1's [count-conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
 retains Gate A insufficient for exact-source impulsive-arrival coverage; detector
 tuning remains gated. RT0 activation, all frozen experiments/results and the

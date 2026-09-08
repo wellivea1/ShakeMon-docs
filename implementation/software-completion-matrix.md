@@ -8,9 +8,10 @@ Expected matrix rows: `97`
 
 Operationally qualified: `false`
 
-This is the long-term release inventory. All 97 IDs, criteria, and states are
-preserved by the 2026-09-05 refactor: 21 implemented, 25 partial, 50
-not_implemented, and 1 superseded. No capability is promoted by shorter prose.
+This is the long-term release inventory. All 97 IDs and criteria remain.
+Current states: 20 implemented, 26 partial, 50 not_implemented, and 1 superseded.
+SC-AD-01 is reopened after the independent natural Steim sample failure.
+No capability is promoted by shorter prose.
 
 Read only affected rows during a task. A task can finish one usable increment
 while a broader row stays partial. Future sensors/tracks remain on the roadmap
@@ -51,8 +52,8 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | Bounded SeedLink/miniSEED implementation and conformance exist. Schema-4 development capture now reaches one configured provider source with finite bounds and read-back; see [current checks](../STATUS.md). Registered RT0 remains separately gated; [original capture seam](../evidence/reports/2026-08-14-seedlink-capture-seam.md). |
-| SC-AD-02 | StationXML metadata | partial | Bounded development HTTPS retrieval, durable snapshot views and daemon pin-before-queue normalization are wired and tested. EPOS-France ASCII/date conventions still prevent natural metadata admission; see [current checks](../STATUS.md). Operational metadata evidence remains open; [conformance](../evidence/reports/2026-08-26-stationxml-xsd-conformance.md). |
+| SC-AD-01 | SeedLink and miniSEED waveform input | partial | Bounded transport, durable capture and read-back exist. A new independent natural check fails all three EPOS-France Steim1 sample hashes; the decoder applies the initial difference to X0. Correct decoding with reference/failure regression before scientific consumption; see [current checks](../STATUS.md). Existing conformance is insufficient for this case. Registered RT0 remains separately gated; [original capture seam](../evidence/reports/2026-08-14-seedlink-capture-seam.md). |
+| SC-AD-02 | StationXML metadata | partial | Versioned provider admission preserves ASCII bytes, UTC conventions and exact future epochs; legacy readers remain. Independent natural metadata comparison and daemon retrieval, durable snapshot and three pinned receipt checks pass; see [current checks](../STATUS.md) and [ADR-0083](../decisions/0083-exact-metadata-epochs-and-versioned-provider-admission.md). Physical calibration and operational metadata evidence remain open; [legacy conformance](../evidence/reports/2026-08-26-stationxml-xsd-conformance.md). |
 | SC-AD-03 | Terrestrial seismic channels | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-AD-04 | Strong-motion channels | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-AD-05 | Borehole channels where available | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
@@ -78,7 +79,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | Bounded development execution and independent metadata refresh preserve raw capture through admission failure, with explicit stop/deadline, read-back and clock/loss evidence; [current checks](../STATUS.md). Natural provider metadata compatibility remains open. Registered RT0 remains no-go under its [existing disposition](../evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md); development scope is owned by [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | Bounded development capture now integrates permitted HTTPS metadata admission and pinned receipts, with explicit stop/deadline, raw read-back and clock/loss evidence; [current checks](../STATUS.md). The independent sample comparison fails and no scientific qualification is inferred. Registered RT0 remains no-go under its [existing disposition](../evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md); development scope is owned by [planning/03](../planning/03-iterative-build-plan.md). |
 
 ## Waveform normalization and health
 
