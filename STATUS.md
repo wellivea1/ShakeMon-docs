@@ -7,27 +7,31 @@ all required matrix criteria. The sequence remains in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-Campaign milestone 2's metadata integration passes: a fresh bounded EPOS-France
-run retrieves and admits metadata, verifies three raw records and writes three
-pinned receipts. Versioned admission preserves ASCII bytes, timezone-free UTC
-conventions and the exact year-2500 end; [ADR-0083](decisions/0083-exact-metadata-epochs-and-versioned-provider-admission.md).
-An independent natural sample check now exposes a pre-existing Steim decoder
-defect. Scientific consumption of those records remains blocked.
+The Steim input defect is corrected: current Rust admission preserves X0,
+ignores D0, handles byte lanes/wrapping and checks Xn. Explicit legacy readers
+retain old behavior and raw identities. The [correction result](evidence/reports/2026-09-08-steim-decoder-correction.md)
+owns exact evidence; [ADR-0084](decisions/0084-versioned-project-owned-steim-decoding.md)
+owns the decoder boundary and compatibility decision.
 
-Source branch: codex/stationxml-provider-conventions. Source commit
-b926e179463d5223f6934a866d1f1fbbd610354a; source worktree clean.
+Next, bind decoder identity into conditioned-count basis/reset logic and rebuild
+the consumed development comparison. Earlier conditioned results use the wrong
+decoder on primary-region records and cannot qualify the current generation.
+
+Source branch: codex/steim-initial-difference. Source commit
+3ab1018f0038180dbd999823e8fb3d4ad88227b0; source worktree clean.
 No push or merge was performed for this deliverable.
 
 ## Capability and last recorded checks
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 26 partial / 50 not implemented / 1 superseded |
+| Completion rows | 21 implemented / 25 partial / 50 not implemented / 1 superseded |
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
+| Waveform input | Corrected versioned Steim admission; independent sample references pass |
+| Conditioned-count lineage | Decoder identity missing from basis/reset logic; integration remains open |
+| Gate A / C1 | Renewed consumed-path evidence pending; Gate A insufficient; C1 not run |
 | Station detection/picking | Engineering paths; thresholds unselected |
-| Gate A / C1 | Prior conditioning result retained; Gate A insufficient; registered C1 not run |
-| Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts pass |
-| Natural Steim1 samples | Three independent sample-hash comparisons fail; SC-AD-01 reopened |
+| Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
 | Ground motion/decisions/public alerts/protective action | Absent |
@@ -35,18 +39,18 @@ No push or merge was performed for this deliverable.
 
 Latest complete local aggregate, 2026-09-08:
 
-- source commit: b926e179463d5223f6934a866d1f1fbbd610354a;
-- tree: 3aa57ce0230b2c27e6738b759446dd4c6c9e6b45;
-- cargo xtask ci: pass; 1,801 Rust tests, 334 selected locked Python tests,
+- source commit: 3ab1018f0038180dbd999823e8fb3d4ad88227b0;
+- tree: f316760e8e5c826aab2d9973a2f42a4029018d26;
+- cargo xtask ci: pass; 1,808 Rust tests, 334 selected locked Python tests,
   1 registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases, and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/stationxml-provider-conventions-ci-20260908.log;
-  SHA-256 3117c851bac9ae69040d9676a88936a3d87d2bc336c7b79b286780d967170ecb;
-- focused checks cover exact wide/fractional epochs, parent containment, overlap,
-  encoding and precision rejection, versioned immutable snapshot reopening,
-  legacy defaults/hashes, refresh, development profiles and normalization.
-  The existing conformance corpus does not cover the newly failing natural D0.
+- log: target/validation/steim-correction-ci-20260908.log;
+  SHA-256 f458fa6acde6e122d1ad149a7b40c7be4c1bc9006416b9aa9f48a77d8f50c0bb;
+- focused checks: 22 miniSEED tests including seven added Steim regressions,
+  nine normalization tests, strict Clippy, and independent development checks.
+  Current decoding uses the existing bounded header/CRC parser and project-owned
+  Steim samples; other encodings keep dependency/header cross-checks.
 
 Hosted aggregate evidence remains incomplete. The last recorded PR #171
 annotation reported account billing/spending refusal. Do not poll unchanged
@@ -54,68 +58,64 @@ account failure or claim that zero-step jobs tested the code.
 
 ## Scientific cursor and exact blockers
 
-The prior [count-conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
-retains 1,151,069 compared samples with zero tolerance violations and zero best-fit
-lag across six observed profiles. It is historical scientific replay without
-latency claims. First-sample conditioning, 150-sample warmup and integrated
-identity/time/reset invariants remain implemented. Frozen outcomes are unchanged.
+The current decoder passes 64 external reference cases: 33 authored positive
+cases, 18 malformed cases and 13 natural records with 6,520 samples. Natural
+inputs cover six France records, all six observed primary header profiles and
+a consumed PASC record. Pinned libmseed 3.5.4 agrees on accepted samples,
+identity and timing; ObsPy 1.5.0 also agrees on accepted miniSEED 2 records.
+Twelve malformed cases are rejected by both readers; six Xn/control cases are
+explicitly stricter in Rust. Eleven authored little-payload-order warnings
+from ObsPy are retained. No reference offset is fitted or applied.
 
-Gate A remains insufficient for exact-source impulsive-arrival morphology
-coverage. Twenty-two plots were inspected without assigning phase labels.
+The legacy decoder disagrees on 12 of the 13 natural records, including every
+selected Southern California record. The prior [conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
+remains an unchanged historical Rust/SciPy comparison using that older admitted
+input. Its 1,151,069-sample numerical result does not validate the new parser.
+First-sample conditioning and 150-sample warmup remain implemented; the current
+consumed-path result must be regenerated after decoder lineage is bound.
+
+QualifiedCountInputBasis and StreamBasis currently omit decoder identity.
+Add it to public provenance and reset decisions, preserving released readers.
+The count path must not silently mix legacy and corrected interpretations of
+the same raw records or reuse an indistinguishable basis.
+
+Gate A also remains insufficient for exact-source impulsive morphology coverage.
+Twenty-two earlier plots were inspected without assigning phase labels.
 Provider metadata supplies an exact CI.PASC.00.HHZ emergent reference; a bounded
 29-file search found no exact target impulsive reference. Different channels or
 locations cannot supply that label. Detector tuning remains gated.
 
-New independent input check: original saved EPOS-France XML and three raw
-records (1,236 samples) agree with ObsPy 1.5.0 on exact metadata start/end,
-identity, units, rate, record timing and raw integrity. All three Rust sample-bit
-hashes fail. The locked miniSEED decoder applies the first Steim difference D0
-to X0; reference-plus-D0 digests match the Rust outputs at -7, -2 and -8 counts.
-This is an uncorrected decoder defect, not a permissible reference adjustment.
-Physical values also remain unavailable due to response_unit_chain_mismatch.
+The actual eewctl normalization path reprocessed the three originally failing
+France records: all 1,236 sample values now match ObsPy, with metadata dates,
+rates, units and timing unchanged. Physical calibration remains unavailable due
+to response_unit_chain_mismatch. This is input-reference evidence, not detector
+accuracy, latency, prospective operation or independent human review.
 
-Private evidence directory: C:/Users/Guardian/Documents/seismic-corpus-private/
-epos-france/stationxml-provider-conventions-20260908T141938Z.
-- obspy-reference-20260908T143056Z.json:
-  f1f8435a1b279576574787df2519386d678f0358117508eb2bd8aa21058f9487;
-- steim-d0-diagnostic-20260908T143618Z.json:
-  1283ea7cd8899f60b0cc767a157e54fd816be89cb3546eca0abeccf92f257d40.
-Raw inputs, failed output hashes and original frozen reports are unchanged.
-These development results are not protected evidence or independent human review.
+Final private reference directory:
+C:/Users/Guardian/Documents/seismic-corpus-private/steim-correction-20260908T152652Z.
+Result SHA-256: 723a6f621ab142ee7e3181aed089c47ab7a6b1a151634cc4c736f212b9cdbfbb.
+The canonical correction report links the source-object/record selections,
+normalization result, preceding execution, warnings and all immutable identities.
+No network acquisition or protected evaluation occurred in this increment.
 
 ## Development acquisition and standing lanes
 
-- Latest private prefix: C:/Users/Guardian/Documents/seismic-corpus-private/
-  epos-france/development-stationxml-20260908T143134Z. Sibling config,
-  source/execution/outcome records and run artifacts are retained. All 13 Rust
-  source/test hashes match the committed candidate; README later adds the
-  independently observed decoder limitation.
-- FR.ABJF.00.HHZ via rtserve.resif.fr:18000, SeedLink 3 plaintext: one connection,
-  three received/captured/read-back-verified records, 1,560 transport bytes,
-  zero exclusions or transport failures and zero unresolved complete frames.
-  Two wire-sequence discontinuities do not establish missing waveform samples.
-  The existing provider verifier independently confirms all three captures.
-- One platform-verified HTTPS request to seisdata.epos-france.fr returns HTTP
-  200 and 25,060 bytes; one snapshot and one transition verify. Three available
-  pins produce three immutable normalization receipts, with zero queue,
-  verification or persistence failures. Metadata is fresh at shutdown.
-  Physical calibration and sample correctness are not established by receipts.
-- Snapshot: 451820add3e6519c704d0463bdb6c7866cc2252225a70b2e5ac06148f291b92a.
-  Preflight/3 preserves end 16756761599000000000 nanoseconds as a decimal string
-  and records ASCII plus eight timezone-free UTC values. Legacy-v2 remains
-  the offline CLI default; catalogs reopen using their recorded parser identity.
-- Configuration SHA-256: 483768f20ce9b4598c7a70c9970d324e34d791ec5fd2bce5786b51c81bd4ad3a;
-  execution: 2111c95cf3217dbceb9172d3623d378a914b1a9b38392b6fce0b4c26113b96e9;
-  metadata result: 6a9d3508838692a0e755d3b37279a368fdf15f41a9b9af1a815b2c02e6451347.
-- The run stopped at three records after 12,689 monotonic milliseconds; configured
-  maxima were 60 seconds, 12 complete frames, 32,768 complete-frame bytes and
-  one retry. Metadata allowed one request, 1 MiB and ten seconds. Receipt UTC
-  remains unqualified; offset, uncertainty and trusted data age are unknown.
-  No complete exposure or latency claim is made.
-- [Provider policy](https://seismology.epos-france.fr/data-policy/) records public
+- The prior bounded daemon run remains under C:/Users/Guardian/Documents/
+  seismic-corpus-private/epos-france/development-stationxml-20260908T143134Z.
+  It used source b926e17: three raw records, 1,560 original bytes, one admitted
+  metadata snapshot and three pinned receipts. Metadata wiring and raw readback
+  pass; its old decoded receipts are retained as development evidence.
+- StationXML preflight/3 retains ASCII bytes, eight timezone-free UTC values and
+  the exact declared year-2500 end. Legacy metadata readers remain available;
+  [ADR-0083](decisions/0083-exact-metadata-epochs-and-versioned-provider-admission.md).
+  Current normalization carries miniSEED preflight/2+eew-steim/1 explicitly.
+- Receipt UTC remains unqualified. Clock offset/uncertainty and trusted data age
+  are unknown; complete exposure and latency are not claimed. Two wire-sequence
+  discontinuities in the prior run do not establish missing waveform samples.
+- [EPOS-France policy](https://seismology.epos-france.fr/data-policy/) records public
   metadata and CC BY 4.0 use. Attribution: Epos-France (1962), RLBP,
-  DOI 10.15778/RESIF.FR. Seven-day retention is operator managed. Earlier failed
-  attempts remain retained; no redistribution, RT0 run or host remediation occurred.
+  DOI 10.15778/RESIF.FR. Existing provider/retention boundaries remain; no
+  redistribution, RT0 run, host remediation or provider expansion occurred.
 - Registered RT0 remains blocked by independent review, host/clock remediation
   and activation: [review inventory](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md)
   and [host result](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md).
@@ -125,14 +125,12 @@ These development results are not protected evidence or independent human review
 
 ## Completion boundary and one next bounded action
 
-Versioned StationXML admission is implemented, checked and reviewable. Matrix
-assessment: 97 total / 96 required, zero invalid/stale rows, software complete
-false. SC-AD-01 is partial again because the new sample check exposes a real
-coverage gap. The full campaign remains active.
+The decoder repair is implemented, independently checked and reviewable.
+SC-AD-01 is implemented again; the downstream scientific integration is retained
+under SC-WN-01 and SC-SP-01. Matrix assessment: 97 total / 96 required,
+zero invalid/stale rows, software complete false. The full campaign remains active.
 
-Correct Steim initial-difference handling with explicit parser provenance and
-preserved released readers/evidence. Reuse existing conformance fixtures/tools;
-add nonzero-D0, first/last integration, overflow and failure regressions for the
-affected encodings, then repeat exact sample/reference checks on retained natural
-records. Do not alter an oracle to match the defect. Gate A morphology, RT0
-controls and frozen scientific results remain unchanged.
+Bind the selected miniSEED decoder into the qualified-count basis and resets,
+preserve older readers, then regenerate and compare the main/supplemental
+development outputs under corrected admission. Preserve all old results and
+keep the separate morphology, protected-evaluation and RT0 gates explicit.

@@ -78,9 +78,10 @@ identity handling, integrity/loss checks, safe local storage, and a stop path.
 It does not require independent operational commissioning or the old immutable
 RT0 activation bureaucracy.
 
-Current binaries do not implement this profile; they still reject provider
-execution. A focused tested application change must precede contact.
-Never bypass a registered activation check or label network input synthetic.
+Schema-4 binaries now implement bounded development capture and optional daemon
+metadata refresh. Provider execution requires the explicit enabled development
+profile and its configured bounds. Registered RT0 remains a separate gated mode;
+never bypass its activation checks or label network input synthetic.
 
 The existing registered RT0 activation, host, retention, logging, deletion and
 revocation contracts retain their named scope and current no-go verdicts.

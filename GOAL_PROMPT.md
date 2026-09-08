@@ -70,18 +70,17 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor — milestone 2
+## Current cursor — decoder lineage and Gate A
 
-Schema-4 capture, HTTPS refresh, exact metadata pins and bounded receipts pass
-the permitted EPOS-France smoke run. Versioned StationXML admission and independent
-native-date checks pass. A new ObsPy comparison fails all three saved Steim1 sample
-hashes: correct the decoder's initial-difference handling, with boundary/failure
-regressions, exact natural/reference checks and preserved legacy evidence.
-Milestone 1's [count-conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
-retains Gate A insufficient for exact-source impulsive-arrival coverage; detector
-tuning remains gated. RT0 activation, all frozen experiments/results and the
-whole software-completion contract remain unchanged. STATUS owns the latest
-code/check identities and exact blockers; do not replace the full campaign.
+Bounded capture and metadata integration pass. The [Steim correction](evidence/reports/2026-09-08-steim-decoder-correction.md)
+now passes native sample references in France and Southern California, with
+explicit legacy reproduction. Next bind decoder identity into the qualified-count
+basis and reset logic, then regenerate and compare the consumed development path.
+Earlier conditioning results apply to the old decoder and cannot qualify this
+generation. Gate A also retains its exact-source impulsive morphology gap;
+detector tuning stays gated. RT0 activation, frozen reports and the whole
+software-completion contract remain unchanged. STATUS owns current identities
+and blockers; do not replace the full campaign.
 
 ## Each deliverable
 

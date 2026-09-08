@@ -82,8 +82,9 @@ do not contact a provider or consume its new run directory. A three-record
 EPOS-France smoke run has read-back evidence in STATUS. The daemon now owns
 bounded HTTPS refresh, durable metadata views, pin-before-queue normalization and
 per-record diagnostic receipts. Versioned admission now accepts the observed
-EPOS-France metadata conventions; an independent Steim sample mismatch remains
-open in STATUS. Failed metadata admission preserves raw capture. Reuse the existing owners;
+EPOS-France metadata conventions. The Steim correction has independent input
+reference evidence; downstream count lineage and renewed replay remain in STATUS.
+Failed metadata admission preserves raw capture. Reuse the existing owners;
 do not bypass RT0, relabel real input as synthetic, or add a second capture framework.
 
 The older G01–G11 activation, independently reviewed reference host, typed
