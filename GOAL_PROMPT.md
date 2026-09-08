@@ -70,18 +70,18 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor — milestone 1
+## Current cursor — milestone 2
 
-Versioned first-sample conditioning and the station seam are implemented;
-natural numerical comparison and integrated count-path invariants pass.
-[The consolidated review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
-keeps Gate A insufficient for exact-source impulsive-arrival coverage. A bounded
-29-file metadata search found an exact emergent reference; impulsive references
-on different channels/locations cannot be transferred. Detector tuning remains
-gated. Next independent deliverable: milestone 2's bounded development acquisition
-profile, application configuration, failure tests and permitted read-back smoke
-run. Existing runtime restrictions apply until implemented. EXP-0018 and all old
-results remain unchanged; the whole completion campaign stays active.
+Schema-4 bounded development capture now reaches the provider through the shared
+Rust transport/storage owners. Three EPOS-France records passed decoding and
+read-back; receipt-clock uncertainty and incomplete exposure remain explicit.
+Next: integrate bounded StationXML refresh and exact metadata pins into this
+development mode, reusing the existing controller and normalization owner.
+Milestone 1's [count-conditioning review](evidence/reports/2026-09-05-first-sample-anchor-development-review.md)
+retains Gate A insufficient for exact-source impulsive-arrival coverage; detector
+tuning remains gated. RT0 activation, all frozen experiments/results and the
+whole software-completion contract remain unchanged. STATUS owns the latest
+code/check identities and exact blockers; do not replace the full campaign.
 
 ## Each deliverable
 

@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-09-05.
+Status date: 2026-09-08.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -51,7 +51,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | Bounded SeedLink/miniSEED implementation and conformance exist. Current application provider execution remains disabled; [SeedLink capture seam](../evidence/reports/2026-08-14-seedlink-capture-seam.md). |
+| SC-AD-01 | SeedLink and miniSEED waveform input | implemented | Bounded SeedLink/miniSEED implementation and conformance exist. Schema-4 development capture now reaches one configured provider source with finite bounds and read-back; see [current checks](../STATUS.md). Registered RT0 remains separately gated; [original capture seam](../evidence/reports/2026-08-14-seedlink-capture-seam.md). |
 | SC-AD-02 | StationXML metadata | partial | StationXML epochs, response retention and refresh-owner fixtures exist. Provider retrieval and operational metadata evidence remain open; [conformance](../evidence/reports/2026-08-26-stationxml-xsd-conformance.md). |
 | SC-AD-03 | Terrestrial seismic channels | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-AD-04 | Strong-motion channels | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
@@ -78,7 +78,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | Bounded capture/control components exist; registered RT0 remains no-go. Ordinary development integration is planned separately in [planning/03](../planning/03-iterative-build-plan.md); [RT0 disposition](../evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md). |
+| SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | Explicit bounded development execution, stop/deadline, read-back and honest clock/loss reporting are implemented; [current checks](../STATUS.md). Metadata integration remains open. Registered RT0 remains no-go under its [existing disposition](../evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md); development scope is owned by [planning/03](../planning/03-iterative-build-plan.md). |
 
 ## Waveform normalization and health
 

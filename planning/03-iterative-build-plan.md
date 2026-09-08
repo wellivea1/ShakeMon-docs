@@ -1,6 +1,6 @@
 # Iterative Implementation Plan
 
-_Last reviewed: 2026-09-05. Workflow authority: [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)._
+_Last reviewed: 2026-09-08. Workflow authority: [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)._
 
 ## 1. Finishable tasks
 
@@ -75,10 +75,13 @@ Definition of done for the first development acquisition integration:
 4. No scientific accuracy, latency improvement, warning, or prospective
    qualification is inferred from that run.
 
-Current binaries still reject provider execution; this profile is planned.
-A focused application/configuration change must support it before contact.
-Reuse existing bounds, readers, and storage owners. Do not bypass the registered
-RT0 path, relabel real input as synthetic, or start a second capture framework.
+Schema 4 now wires explicitly requested development provider capture through
+the existing serial SeedLink loop, finite run guard and immutable capture owner.
+The CLI and daemon require an enabled development profile; validation and doctor
+do not contact a provider or consume its new run directory. A three-record
+EPOS-France smoke run has read-back evidence in STATUS. Application metadata
+refresh/pinning remains the next integration step. Reuse the existing owners;
+do not bypass RT0, relabel real input as synthetic, or add a second capture framework.
 
 The older G01–G11 activation, independently reviewed reference host, typed
 revocation/deletion procedures, and frozen RT0 policies continue to govern
