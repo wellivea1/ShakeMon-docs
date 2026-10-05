@@ -74,10 +74,10 @@ first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
 The consolidated report owns natural comparisons, real-gap/reset evidence,
 streaming/rollback checks, provider provenance and automated inspection limits.
 C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
-Next evaluate the existing transparent candidate methods on continuous
-chronological primary-development exposure within that consumed representation,
-retaining unmatched candidates, coverage/reset/health accounting and exact
-provider references. Broader picking needs its own consumed-path qualification.
+The chronological pilot retains both unselected methods, health, validity,
+ownership and exposure; native boundaries cause frequent resets/warmup.
+Next build the primary phase-reference/exposure join and unmatched review plan
+before bounded tuning. Broader picking needs consumed-path qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
