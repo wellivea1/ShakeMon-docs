@@ -31,12 +31,17 @@ owns reset-heavy first-hour exposure and independent native-boundary references.
 
 The backend retains registered lifecycle ownership and immutable restart history;
 [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md) owns its limits.
+Anchored snapshots and eewctl lifecycle inspect read full journals without clock
+recovery or acknowledgement. Every acknowledgement must name a replayed commit;
+ledger/control directories stay bound across working-directory changes. Recorded
+leases remain unevaluated. [CLI and failure regressions](../apps/eewctl/tests/lifecycle_inspect.rs)
+and core/backend tests pass; no directory/power-loss qualification is claimed.
 Scientific association, source/protocol/full decision products and retention
 continuation remain open. Windows directory/power-loss qualification is absent.
 Explicit lifecycle startup enables offline bookkeeping, not warnings.
 
 Source branch: codex/steim-initial-difference. Source commit
-c651a5408b411faeb6c68bca383ebea20c46d539; source worktree clean.
+f955bc47ba871cbdd4e1c8ef827b9b89956dcf1b; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -49,7 +54,7 @@ No push or merge was performed. The campaign goal remains active.
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
-| Event lifecycle | Registered backend ownership/restart pass; scientific association/source products pending |
+| Event lifecycle | Registered ownership/restart and anchored full-journal inspection; continuation/scientific products pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -58,18 +63,19 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: c651a5408b411faeb6c68bca383ebea20c46d539;
-- tested/committed tree: 01d7084dba435b6762fa3e0333f6c40b291c3de0;
-- cargo xtask ci: pass; 1,844 Rust tests, 357 selected locked Python tests,
+- source commit: f955bc47ba871cbdd4e1c8ef827b9b89956dcf1b;
+- tested/committed tree: ca9de82d8b3bac5126dfd2fc19d62e766c356569;
+- cargo xtask ci: pass; 1,855 Rust tests, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/phase-exposure-final-ci-20261005.log;
-  SHA-256 65520cfb636e6f4be32eef0f691117568ec85d23b07368928cf981254f75252a;
-- focused checks: four additional Rust example regressions, 19 development and
-  19 reference-join Python tests; exact source/UTC/receipts, exposure/readiness,
-  legacy readers, unreviewed census, no-clobber and zero-state refusal;
-  both natural range censuses and unchanged first-hour instrumentation pass;
+- log: target/validation/lifecycle-snapshot-cwd-fixed-final-ci-20261005.log;
+  SHA-256 7ef7913474d07b95c00fe0aba8397c8cd81d322d37f92fc401db40cb5bb5a7f1;
+- focused checks: 31 core/backend/CLI lifecycle tests, including full capacity,
+  unchanged recorded leases/checkpoints, locks, old-format replay, unacknowledged
+  tails, corrupt intermediate acknowledgements and isolated directory changes;
+  failure artifacts and the initial passing aggregate remain in target/validation;
+  the confirmed directory-binding defect justified the corrected aggregate;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -122,8 +128,8 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next expose anchored read access to full lifecycle journals without recovery
-writes, as a prerequisite for immutable continuation. Scientific tuning still
+Next implement bounded immutable lifecycle continuation from a verified head,
+preserving namespace, revisions, retained history and anchors. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.

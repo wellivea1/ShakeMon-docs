@@ -77,8 +77,8 @@ C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
 The chronological pilot and phase-reference/exposure join retain both unselected
 methods, native owners and actual readiness; 93 candidates remain unreviewed.
 Tuning needs provisional warning-budget/matching rules, broader exposure and
-actual review. Next expose anchored read access to full lifecycle journals
-without recovery writes, before immutable continuation. Picking needs qualification.
+actual review. Anchored full-journal inspection passes without recovery writes;
+Next implement bounded immutable continuation preserving namespace, history and anchors; picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
