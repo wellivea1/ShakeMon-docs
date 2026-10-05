@@ -74,17 +74,17 @@ first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
 The consolidated report owns natural comparisons, real-gap/reset evidence,
 streaming/rollback checks, provider provenance and automated inspection limits.
 C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
-The chronological pilot retains both unselected methods, health, validity,
-ownership and exposure; native boundaries cause frequent resets/warmup.
-Next build the primary phase-reference/exposure join and unmatched review plan
-before bounded tuning. Broader picking needs consumed-path qualification.
+The chronological pilot and phase-reference/exposure join retain both unselected
+methods, native owners and actual readiness; 93 candidates remain unreviewed.
+Tuning needs provisional warning-budget/matching rules, broader exposure and
+actual review. Next expose anchored read access to full lifecycle journals
+without recovery writes, before immutable continuation. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
 Scientific association and source estimation remain separate S3 work;
 do not manufacture event/source products from station picks or claim C1/H2.
-RT0 activation, frozen reports and the whole software-completion contract remain
-unchanged. STATUS owns current identities and blockers; do not replace the campaign.
+STATUS owns identities/blockers; RT0 activation, frozen results and campaign scope remain unchanged.
 
 ## Each deliverable
 
