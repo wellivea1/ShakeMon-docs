@@ -81,10 +81,14 @@ follow-up found no exact target references; Gate A still needs exact-source
 impulsive morphology provenance or qualified classification. Detector tuning
 stays gated. The core lifecycle owner now provides revisioned identities,
 replacement lineage, leases and checkpoint recovery with synthetic/fault checks.
-Next implement durable retention of its immutable batches and checkpoint adoption,
-reusing applicable capture persistence primitives while keeping raw capture
-separate. The existing protocol journal is a bounded memory cache, not a durable
-decision ledger. Preserve atomic recovery and the event/alert-action boundary.
+The lifecycle ledger now retains batches and checkpoints in atomic immutable
+commits, verifies command replay on reopen, requires acknowledged integrity
+anchors and exposes the host flush boundary. Its bounded worker keeps storage
+off forwarding paths. [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md)
+owns that engineering subset; it is not the complete scientific decision ledger.
+Next integrate ledger ownership, creation registration, acknowledged anchor retention and recovery
+with the headless backend. Keep source/location products unavailable until
+scientific producers supply them, and preserve the event/alert-action boundary.
 Scientific association and source estimation remain separate S3 work;
 do not manufacture event/source products from station picks or claim C1/H2.
 RT0 activation, frozen reports and the whole software-completion contract remain
