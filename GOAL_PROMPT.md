@@ -68,7 +68,7 @@ Bounded capture and metadata integration pass. Versioned Steim decoding and coun
 lineage have retained references; STATUS owns current source/result identities.
 Registered backend lifecycle ownership/restart passes under
 [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md); scientific association,
-source/protocol/full decision products and retention continuation remain open.
+source/protocol/full decision products and broader retention remain open.
 Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
 first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
 The consolidated report owns natural comparisons, real-gap/reset evidence,
@@ -77,13 +77,14 @@ C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
 The chronological pilot and phase-reference/exposure join retain both unselected
 methods, native owners and actual readiness; 93 candidates remain unreviewed.
 Tuning needs provisional warning-budget/matching rules, broader exposure and
-actual review. Anchored full-journal inspection passes without recovery writes;
-Next implement bounded immutable continuation preserving namespace, history and anchors; picking needs qualification.
+actual review. Anchored inspection and bounded continuation preserve namespace,
+revisions, lineage, old bytes and chain anchors under [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md).
+Next publish adopted lifecycle records through a bounded backend/client view,
+with atomic replacement batches and reconnect snapshots; picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
-Scientific association and source estimation remain separate S3 work;
-do not manufacture event/source products from station picks or claim C1/H2.
+Scientific association/source estimation remain separate S3 work; never manufacture event/source products from station picks or claim C1/H2.
 STATUS owns identities/blockers; RT0 activation, frozen results and campaign scope remain unchanged.
 
 ## Each deliverable
