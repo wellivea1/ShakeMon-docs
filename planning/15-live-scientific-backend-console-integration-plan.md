@@ -54,7 +54,8 @@ Do not rebuild these foundations. Extend them with authoritative new products.
 
 ## 3. Scientific entry gate
 
-Gate A/C1 has no recorded passing natural stream class. Current result and
+Gate A passes for the declared native 100 Hz observed vertical count development
+representation; C1 is not run and Gate B is not assessed. Current scope and
 implementation pointers live in STATUS; completed experiment narratives remain
 in their canonical reports.
 
@@ -62,7 +63,8 @@ A passing input representation is required before detector tuning and scientific
 interpretation. It does not block historical UI use, product-contract work, or
 inspection/debugging of designated development inputs under documents 03/09/10.
 The current first-detector representation is qualified native counts under
-ADR-0080. Historical frozen experiments keep their original verdicts.
+ADR-0080/0082 and explicit development /3. ADR-0081 and document 10 govern new
+development checks. Historical frozen experiments keep their original verdicts.
 
 ## 4. Target runtime
 
@@ -166,7 +168,7 @@ ADR-0081 instead of repeating old private-execution binding protocols.
 
 ### S2 — transparent detector/picker selection
 
-For each C1-passing stream class:
+For each Gate-A-passing development representation, following document 08:
 
 - run both existing interpretable methods on continuous chronological
   development exposure;
@@ -177,6 +179,9 @@ For each C1-passing stream class:
 - tune only on development data;
 - freeze a chronological protected partition;
 - select one baseline only if the evidence supports selection.
+
+Protected comparison and production selection require Gate B and frozen criteria.
+Candidate evaluation does not qualify P/S picking or physical representations.
 
 Until then, `ThresholdBasis::Unselected` remains visible throughout the backend
 and UI.

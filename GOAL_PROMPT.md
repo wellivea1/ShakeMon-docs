@@ -62,25 +62,25 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor - Gate A scope audit and event lifecycle
+## Current cursor - continuous candidate evaluation and event lifecycle
 
 Bounded capture and metadata integration pass. Versioned Steim decoding and count
 lineage have retained references; STATUS owns current source/result identities.
 Registered backend lifecycle ownership/restart passes under
 [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md); scientific association,
 source/protocol/full decision products and retention continuation remain open.
-Next consolidate Gate A for the declared count representation. The exact DJJ
-impulsive reference is acquired; all 440 +97-us records now match libmseed and
-ObsPy. Explicit development pipeline /3 and two fresh natural comparisons pass
-on 108,000 eligible samples; 14 plots are inspected as automated implementation
-inspection, not independent human review. Registered six-profile/v1/v2 defaults
-remain unchanged. Reconcile/replay the prior GSC/PASC main and supplemental
-inputs under current /3 where required, audit document 10's consumed timing,
-units, passband, validity/reset and streaming-invariant requirements, then record
-an honest scoped Gate A verdict in the consolidated report. Do not tune before
-that audit passes. No protected threshold, provider cap or deployment gate is
-relaxed. If scientific promotion remains blocked, continue independent
-event/alert-action engineering.
+Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
+first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
+The consolidated report owns natural comparisons, real-gap/reset evidence,
+streaming/rollback checks, provider provenance and automated inspection limits.
+C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
+Next evaluate the existing transparent candidate methods on continuous
+chronological primary-development exposure within that consumed representation,
+retaining unmatched candidates, coverage/reset/health accounting and exact
+provider references. Broader picking needs its own consumed-path qualification.
+Protected selection stays behind Gate B and frozen criteria. No provider cap,
+protected threshold or deployment gate is relaxed. If scientific promotion is
+blocked, continue independent event/alert-action engineering.
 Scientific association and source estimation remain separate S3 work;
 do not manufacture event/source products from station picks or claim C1/H2.
 RT0 activation, frozen reports and the whole software-completion contract remain

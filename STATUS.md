@@ -7,18 +7,17 @@ all required matrix criteria. Sequence remains in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-DJJ's exact provider P/onset-i reference is retained. All 440 additional-profile
-records now match current Rust, libmseed and ObsPy; 445 natural records / 182,088
-samples including controls have exact values/identity/time agreement. Explicit
-count development pipeline /3 adds only that header signature; frozen six-profile
-classifiers and default v1/v2 behavior remain. Two fresh natural comparisons pass
-on 108,000 eligible samples with zero tolerance violations and zero lag.
-Fourteen plots were inspected as automated implementation inspection, not human,
-blinded or independent review. Original acquisition artifacts/objects remain intact.
-[Consolidated acquisition, qualification and DSP evidence](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
-owns identities, failed retries, clock/class limits and the current comparisons.
-Gate A still needs the consolidated consumed-scope audit across GSC/PASC/DJJ;
-no detector tuning, protected evaluation or new acquisition occurred.
+Gate A **passes within the declared development scope**: native 100 Hz observed
+vertical digital counts for GSC/PASC/DJJ, first-sample constant prehistory,
+seven exact profiles, explicit core/station /3. The consolidated audit records
+1,315,382 numerical comparison rows, zero tolerance violations and zero lag;
+these are not unique continuous exposure. A natural 2.37-second header gap remains
+empty and restarts anchor/warmup. Current /3 streaming/restart/rollback tests and
+the opt-in station adapter pass. Automated implementation inspection is recorded;
+no human, blinded or independent review is claimed. C1 is not run; Gate B is not
+assessed. [Consolidated scope, audit and evidence](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
+owns identities, limits, initial failures and unchanged historical results.
+No detector tuning, protected evaluation or new acquisition occurred.
 
 The backend retains registered lifecycle ownership and immutable restart history;
 [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md) owns its limits.
@@ -27,7 +26,7 @@ continuation remain open. Windows directory/power-loss qualification is absent.
 Explicit lifecycle startup enables offline bookkeeping, not warnings.
 
 Source branch: codex/steim-initial-difference. Source commit
-ddf67b09f7535849ef2efce1c05e46b451d9413c; source worktree clean.
+525c1eba3c2ebdc233a90bbe64d3c950c83cd0fe; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -38,8 +37,8 @@ No push or merge was performed. The campaign goal remains active.
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform input | Corrected versioned Steim admission with independent sample references |
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
-| Gate A / C1 | Natural comparisons pass; consolidated current consumed-scope audit pending / C1 not run |
-| Station detection/picking | Engineering paths; thresholds unselected |
+| Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
+| Station detection/picking | Engineering paths; thresholds unselected; continuous evaluation next |
 | Event lifecycle | Registered backend ownership/restart pass; scientific association/source products pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
@@ -49,17 +48,17 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: ddf67b09f7535849ef2efce1c05e46b451d9413c;
-- tested/committed tree: 39c74f057668b270bf311d38efaa1c486cecd0a3;
-- cargo xtask ci: pass; 1,843 Rust tests, 337 selected locked Python tests,
+- source commit: 525c1eba3c2ebdc233a90bbe64d3c950c83cd0fe;
+- tested/committed tree: 74a69db8f84d700f87fcb5429748dc14e9dd85f8;
+- cargo xtask ci: pass; 1,844 Rust tests, 337 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/djj-profile97-final-ci-20261005.log;
-  SHA-256 87f5b265869417ed6f295cb6183240350ef544588d41e9318506cb661ddb775f;
-- focused checks: 13 core count tests, one header-classifier regression and
-  18 development Python tests; explicit profile scope, frozen/default refusals,
-  anchored packetization/prefix/station order/restart/reset and failure atomicity;
+- log: target/validation/gate-a-v3-final-ci-20261005.log;
+  SHA-256 2311f22e9753fd99e02e9f6a9279c39a57c37201a6a1643b7eeb2df5e87ffc9b;
+- focused checks: 14 core count tests, four station integration tests and strict
+  core/station Clippy; actual /3 packetization/prefix/station order/restart/reset,
+  late-clock atomicity, adapter identity/initialization refusal and candidate lineage;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -70,29 +69,24 @@ failure or claim zero-step jobs tested this candidate.
 ## Scientific cursor and exact blockers
 
 The [Steim correction](evidence/reports/2026-09-08-steim-decoder-correction.md)
-owns 33 authored positive, 18 malformed and 13 natural records / 6,520 samples
-checked with libmseed 3.5.4 and applicable ObsPy 1.5.0. Current admission identifies
-miniseed-rs/0.2.1+eew-preflight/2+eew-steim/1; explicit legacy readers remain.
+owns the versioned current decoder and independent authored/natural references;
 [ADR-0084](decisions/0084-versioned-project-owned-steim-decoding.md) owns that boundary.
+The current audit replays the prior GSC/PASC main/supplement under /3 and retains
+all old results. DJJ's 445 records / 182,088 samples and two natural-gap records /
+942 samples match current Rust, libmseed and ObsPy. Provider onset-e/onset-i
+references remain uncertain provenance. PASC's emergent reference is inside a
+warmup exclusion; no detection success is inferred. Natural gap cause is unknown.
 
-The [renewed main/supplemental comparison](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md)
-passes on 1,151,069 eligible samples with zero tolerance violations and zero
-best-lag offset. Its SciPy reference uses admitted counts rather than independently
-decoding every waveform. Old objects/results remain retained. Twenty-two plots
-supply automated/implementer inspection, not independent human classification.
-The exact PASC00 emergent reference and new DJJ impulsive reference have provider
-provenance. DJJ's new profile is independently decoded and qualified, with consumed-path
-comparison and automated inspection. Consolidate current /3 scope next; no new
-morphology classification is inferred from waveforms.
-No C1/H2 claim or protected-threshold relaxation is authorized.
+Gate A excludes /3 zero-state, other rates/float samples, unknown profiles,
+unsupported metadata, physical/vector paths, response removal, resampling,
+learned/geodetic tracks and P/S picking. No detector accuracy, selected threshold,
+latency, C1/H2, protected comparison or prospective claim is established.
+France normalization has 1,236 samples matching ObsPy after the decoder repair;
+physical calibration still reports response_unit_chain_mismatch.
 
-France normalization has 1,236 samples matching ObsPy after the decoder repair.
-Physical calibration still reports response_unit_chain_mismatch. No detector
-accuracy, latency, prospective operation or independent human review is established.
-
-Fresh private DJJ development root:
-C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/qualified-count-impulsive-development-20261005.
-The report owns acquisition/raw-reference/export/comparison/inspection hashes.
+Fresh private audit root:
+C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/qualified-count-gate-a-v3-development-20261005.
+The report owns acquisition/reference/export/comparison/inspection/audit hashes.
 Provider terms and development splits remain; no protected access or redistribution.
 
 ## Development acquisition and standing lanes
@@ -112,11 +106,13 @@ Provider terms and development splits remain; no protected access or redistribut
 
 ## Completion boundary and one next bounded action
 
-SC-WN-01/SC-SP-01 remain partial: exact impulsive-source provenance is retained,
-with passing qualified /3 comparisons; consolidated scope audit remains. SC-SP-06/SC-RA-12
+SC-WN-01/SC-SP-01 remain partial: consumed-count Gate A passes, broader physical
+qualification and continuous detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next reconcile/replay the prior GSC/PASC main and supplemental inputs under /3
-where required; audit document 10 against the declared consumed representation
-and record a scoped Gate A verdict in the consolidated report. Tuning stays gated.
+Next evaluate the existing transparent candidate methods on continuous
+chronological primary-development exposure within the declared Gate A scope,
+retaining unmatched candidates, coverage/reset/health accounting and exact
+provider references. Picking requires its own consumed-path qualification;
+protected comparison remains behind Gate B and frozen criteria.
