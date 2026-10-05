@@ -149,3 +149,30 @@ Gate A remains insufficient: the exact-source impulsive morphology gap is
 not closed. Detector tuning, protected selection, C1/EXP-0018,
 physical calibration, RT0 and operational qualification remain separately gated.
 The software-completion campaign is active; this increment is not its completion.
+
+## Bounded morphology metadata follow-up — 2026-10-05
+
+A development-only follow-up retained 32 additional SCEDC phase files from the
+same five admitted days, including local earthquakes below the earlier M1.5
+search floor. Candidates were ranked by catalog distance to PASC, then origin
+and event identity; requests were sequential, capped at 32, with a 20-second
+timeout, no retries, 262,144 bytes per object and an 8 MiB aggregate ceiling.
+All requests returned HTTP 200: 108,931 bytes. None mentions PASC or GSC; no
+exact-source impulsive reference was found. This bounded negative search does
+not establish absence. No waveform acquisition, protected access, detector
+tuning or registered RT0 activation occurred.
+
+Provider configuration remains the direct SCEDC AWS grant
+`scedc-aws-direct-grant/2026-08-16`, with SCEDC DOI 10.7909/C3WD3xH1 and SCSN
+DOI 10.7914/SN/CI. The [SCEDC cloud documentation](https://scedc.caltech.edu/data/cloud.html)
+and [STP phase format](https://scedc.caltech.edu/data/stp/STP_Manual_v1.01.pdf)
+were rechecked. Onset labels belong to the exact network/station/location/channel;
+another channel cannot close this gap. Raw files and the bounded plan/result
+are retained at
+`C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/qualified-count-morphology-development-20261005`.
+Plan SHA-256: `706ababb64558164d10bfa6d925959abf040d112c8bd2523e5a755a0485b9c82`.
+Result SHA-256: `6ccf1d1b002687b531b12a07d726eb1e77c1f8d8059f62d8c863b105fcec5ba2`.
+The retained catalog SHA-256 is
+`912c84f31fd062450fc5269293b751edbfbeded15419dcfa5e0359808dfe000d`.
+Gate A remains insufficient; the next independent engineering increment owns
+event lifecycle bookkeeping without scientific association or warning claims.

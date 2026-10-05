@@ -70,16 +70,23 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor — Gate A morphology provenance
+## Current cursor — event lifecycle integration and Gate A provenance
 
 Bounded capture and metadata integration pass. The [Steim correction](evidence/reports/2026-09-08-steim-decoder-correction.md)
 has native sample references and explicit legacy reproduction. [Decoder lineage
 and renewed development conditioning](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md)
 now bind count basis/reset state and pass the corrected consumed comparison.
-Old conditioning results remain historical. Next resolve the exact-source
-impulsive morphology provenance gap for Gate A; detector tuning stays gated.
-If that needs external classification or unavailable input, continue independent
-record/state-machine engineering under planning/03 without claiming C1 or H2.
+Old conditioning results remain historical. The bounded 32-file phase-metadata
+follow-up found no exact target references; Gate A still needs exact-source
+impulsive morphology provenance or qualified classification. Detector tuning
+stays gated. The core lifecycle owner now provides revisioned identities,
+replacement lineage, leases and checkpoint recovery with synthetic/fault checks.
+Next implement durable retention of its immutable batches and checkpoint adoption,
+reusing applicable capture persistence primitives while keeping raw capture
+separate. The existing protocol journal is a bounded memory cache, not a durable
+decision ledger. Preserve atomic recovery and the event/alert-action boundary.
+Scientific association and source estimation remain separate S3 work;
+do not manufacture event/source products from station picks or claim C1/H2.
 RT0 activation, frozen reports and the whole software-completion contract remain
 unchanged. STATUS owns current identities and blockers; do not replace the campaign.
 

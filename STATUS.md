@@ -7,11 +7,12 @@ all required matrix criteria. The sequence remains in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-Decoder lineage is bound into qualified-count public/streaming bases, basis
-hashes and reset logic. Legacy/current transitions restart causal state, warmup
-and first-sample anchoring. Released bases without the field remain readable
-with unknown decoder lineage. The corrected comparison and renewed 22-plot
-inspection are in the [consolidated result](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md).
+The bounded Rust event lifecycle owner now handles birth, evidence revisions,
+state transitions, atomic split/merge/supersession, cancellation, retirement and
+monotonic expiry. Stable IDs, immutable revision batches, limits, explicit cache
+pruning and strict checkpoint recovery have synthetic/fault regressions.
+Scientific association, durable ledger adoption and backend products remain open.
+The existing protocol journal is a bounded memory cache, not durable retention.
 
 Main/supplemental comparisons pass on 1,151,069 eligible samples with zero
 tolerance violations and zero best-lag offset. All 33 development objects were
@@ -19,19 +20,21 @@ rehashed and all 86 prior artifacts remain unchanged. Gate A remains insufficien
 for exact-source impulsive morphology provenance; detector tuning stays gated.
 
 Source branch: codex/steim-initial-difference. Source commit
-9d8f835ed2e4bdfc9ee5b946c863bb8322e9a313; source worktree clean.
-No push or merge was performed. The current chat's campaign goal remains active.
+4d985c09b217b2a8975724fb62880610c94de90b; source worktree clean.
+No push or merge was performed.
+The current chat's campaign goal remains active.
 
 ## Capability and last recorded checks
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 21 implemented / 25 partial / 50 not implemented / 1 superseded |
+| Completion rows | 21 implemented / 26 partial / 49 not implemented / 1 superseded |
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform input | Corrected versioned Steim admission with independent sample references |
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
 | Gate A / C1 | Numerical comparison and automated inspection renewed; morphology insufficient / C1 not run |
 | Station detection/picking | Engineering paths; thresholds unselected |
+| Event lifecycle | Bounded core component; association/ledger/backend integration pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -40,23 +43,25 @@ No push or merge was performed. The current chat's campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 9d8f835ed2e4bdfc9ee5b946c863bb8322e9a313;
-- tree: 86b84d782098a76b3045826996bbbb924d69f199;
-- cargo xtask ci: pass; 1,809 Rust tests, 335 selected locked Python tests,
+- source commit: 4d985c09b217b2a8975724fb62880610c94de90b;
+- tested tree: fa6d43ad56a0d8df94745c9ab214aa668fb47c06; the commit was
+  authored after the passing working-tree aggregate, with the same source tree;
+- cargo xtask ci: pass; 1,820 Rust tests, 335 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases, and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/decoder-lineage-final-ci-20261005.log;
-  SHA-256 904196cdc4f8fb76f0522f4b5c2246e7a95c279298a08b73c3e446973d30bed0;
-- focused checks: 12 count-input Rust tests, 25 combined Python development/count
-  tests, 16 development tests after the test-import fix, strict Clippy/types/lint,
-  and 28 TLS/HTTPS integration tests.
+- log: target/validation/event-lifecycle-ci-20261005.log;
+  SHA-256 267a4797a11c09defb7a67e0ccd7a2f7f2aac58a5bbcbc2cc2e5d3d9b374c382;
+- focused checks: 11 lifecycle synthetic/fault tests, including concurrent IDs,
+  immutable revisions, atomic split/merge failures, terminal state rules,
+  monotonic/UTC divergence, stale revisions, malformed checkpoints and recovery;
+- formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
+  lint/types, typos, actionlint and taplo pass.
 
-The first aggregate exposed RUSTSEC-2026-0285 in rustls 0.23.42; the dependency
-is pinned to patched 0.23.45, with both lockfiles updated and no advisory exemption.
-A subsequent test-only typing error was corrected. Failed logs and the final
-pass are retained in the consolidated result. Count/DSP processing is unchanged
-by the TLS update; the development replay performs no provider contact.
+The prior decoder-lineage comparison and rustls repair remain in the
+[consolidated result](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md).
+No waveform/DSP change or scientific performance claim is made by the lifecycle
+component. Evidence class is fixed per owner; recovery cannot upgrade it.
 
 Hosted aggregate evidence remains incomplete: the last recorded PR #171
 annotation reported billing/spending refusal. Do not poll the unchanged account
@@ -78,9 +83,11 @@ while decoded/conditioned values change. Old frozen results and the
 remain historical evidence for legacy admission.
 
 The exact CI.PASC.00.HHZ emergent provider reference is retained. The prior
-bounded 29-file search found no exact target impulsive reference; different
-channels/locations cannot supply that label. Renewed plots assign no morphology
-or phase labels. Required evidence is an exactly admitted impulsive arrival with
+29-file search found no exact target impulsive reference. The new bounded
+32-file search retained 108,931 bytes and found no PASC/GSC references, as
+recorded in the [consolidated result](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md#bounded-morphology-metadata-follow-up--2026-10-05).
+Different channels/locations cannot supply that label. Renewed plots assign no
+morphology or phase labels. Required evidence is an exact impulsive arrival with
 defensible source provenance, or qualified classification of an existing exact
 source case. Threshold selection and protected evaluation remain gated.
 
@@ -115,12 +122,13 @@ no protected access or redistribution occurred.
 
 ## Completion boundary and one next bounded action
 
-Decoder lineage, compatible reading, renewed development comparison and the
-required TLS dependency repair are implemented, checked and committed. SC-WN-01
-and SC-SP-01 remain partial. Matrix assessment: 97 total / 96 required,
-zero invalid/stale rows, software complete false. The full campaign remains active.
+SC-SP-06 is partial: the core bookkeeping exists; scientific association and
+durable/backend integration remain incomplete. SC-WN-01 and SC-SP-01 remain
+partial. Matrix assessment: 97 total / 96 required, zero invalid/stale rows,
+software complete false. The full campaign stays active.
 
-Resolve Gate A's exact-source impulsive morphology provenance gap using bounded
-permitted development evidence or qualified classification. If the needed input
-is externally unavailable, continue independent record/state-machine engineering
-under planning/03 without claiming C1/H2, relaxing criteria or tuning detectors.
+Next implement bounded durable retention of lifecycle revision batches and
+checkpoint adoption using applicable immutable storage primitives, with explicit
+write failure and crash recovery. Keep raw capture and semantic decisions separate.
+Gate A still needs exact-source morphology provenance or qualified classification;
+no C1/H2 claim, detector tuning or protected-threshold relaxation is authorized.

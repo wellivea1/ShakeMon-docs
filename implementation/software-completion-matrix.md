@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 21 implemented, 25 partial, 50 not_implemented, and 1 superseded.
+Current states: 21 implemented, 26 partial, 49 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -102,7 +102,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-05 | Multiple simultaneous probabilistic event hypotheses | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-SP-06 | Event birth/update/split/merge/supersession/cancel/retire/expire | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-SP-06 | Event birth/update/split/merge/supersession/cancel/retire/expire | partial | [Bounded Rust lifecycle owner](../../crates/eew-core/src/event_lifecycle.rs) and [synthetic/fault regressions](../../crates/eew-core/src/event_lifecycle/tests.rs) provide stable revisioned IDs, atomic replacement lineage, cancellation/retirement, monotonic expiry and strict checkpoint recovery. Scientific association, durable decision-ledger integration and backend/source products remain open under [S3](../planning/15-live-scientific-backend-console-integration-plan.md#s3--first-revisioned-eventsource-vertical-slice); this is no C1/H2 or alert-action evidence. |
 | SC-SP-07 | Duplicate/merge, edge, and teleseismic association tests | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-08 | One canonical event-identity authority; no station-count-only alert eligibility | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-09 | Fast regional locator and global/out-of-region fallback | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
