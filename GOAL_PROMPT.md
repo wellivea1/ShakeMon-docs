@@ -70,17 +70,18 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor — decoder lineage and Gate A
+## Current cursor — Gate A morphology provenance
 
 Bounded capture and metadata integration pass. The [Steim correction](evidence/reports/2026-09-08-steim-decoder-correction.md)
-now passes native sample references in France and Southern California, with
-explicit legacy reproduction. Next bind decoder identity into the qualified-count
-basis and reset logic, then regenerate and compare the consumed development path.
-Earlier conditioning results apply to the old decoder and cannot qualify this
-generation. Gate A also retains its exact-source impulsive morphology gap;
-detector tuning stays gated. RT0 activation, frozen reports and the whole
-software-completion contract remain unchanged. STATUS owns current identities
-and blockers; do not replace the full campaign.
+has native sample references and explicit legacy reproduction. [Decoder lineage
+and renewed development conditioning](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md)
+now bind count basis/reset state and pass the corrected consumed comparison.
+Old conditioning results remain historical. Next resolve the exact-source
+impulsive morphology provenance gap for Gate A; detector tuning stays gated.
+If that needs external classification or unavailable input, continue independent
+record/state-machine engineering under planning/03 without claiming C1 or H2.
+RT0 activation, frozen reports and the whole software-completion contract remain
+unchanged. STATUS owns current identities and blockers; do not replace the campaign.
 
 ## Each deliverable
 

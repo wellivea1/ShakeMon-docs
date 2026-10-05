@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-09-08.
+Status date: 2026-10-05.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -85,7 +85,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths and first-sample conditioning exist. After the [Steim correction](../evidence/reports/2026-09-08-steim-decoder-correction.md), bind decoder identity into conditioned-count basis/reset logic and regenerate the consumed natural comparison. Earlier numerical results apply to the old decoder. Gate A's exact-source impulsive morphology gap and broader qualified live processing remain open. |
+| SC-WN-01 | Three-component grouping, orientation, epochs, units, response | partial | Supported component/epoch/response/orientation paths and first-sample conditioning exist. Decoder identity now participates in count provenance/basis hashes and resets. The [renewed development comparison](../evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md) passes on 1,151,069 eligible corrected-decoder samples, with legacy readers and results retained. Gate A's exact-source impulsive morphology gap and broader physical/qualified live processing remain open. |
 | SC-WN-02 | Separate causal and finalized processing | partial | Causal values, validity, delay and unavailable states are distinct. Broader finalized ground-motion processing remains open; [DSP review](../planning/10-independent-streaming-dsp-review-plan.md). |
 | SC-WN-03 | Detect gaps, overlaps, timing anomalies, clipping, saturation, stuck/noisy channels, metadata failures | partial | Digital faults, gaps and processing-basis changes are explicit on implemented paths. Operational/continuous-data qualification remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
 | SC-WN-04 | Station health affects downstream weighting | partial | Categorical eligibility/recommendations exist; calibrated scientific weighting remains open; [digital health](../evidence/reports/2026-08-14-causal-waveform-health.md). |
@@ -97,7 +97,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the qualified-count station seam exist. The [Steim correction](../evidence/reports/2026-09-08-steim-decoder-correction.md) requires explicit downstream decoder lineage and renewed consumed-path evidence. Gate A also lacks exact-source impulsive morphology coverage. Continuous evaluation, threshold selection and protected baseline selection remain gated. |
+| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the qualified-count station seam exist. [Decoder lineage, resets and the renewed conditioning comparison](../evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md) now pass; the small development plot selection is inspected. Gate A still lacks exact-source impulsive morphology provenance. Continuous evaluation, threshold selection and protected baseline selection remain gated. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
@@ -166,7 +166,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-RS-03 | Server/gateway/client/disk/GPU/network failure tests | partial | Injected acquisition/storage/control failure tests exist. Actual host crash/disk/permission, provider, gateway, GPU and client qualification remain open; [host no-go](../evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md). |
 | SC-RS-04 | No committed secrets | implemented | Existing secret-exclusion and source controls; [security policy](../policies/SECURITY.md). |
 | SC-RS-05 | Signed configuration/model artifacts | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-RS-06 | Dependency/license/advisory/source checks | implemented | Locked dependencies and provenance/advisory checks exist. Release clearance remains separate; [provenance inventory](../evidence/reports/2026-08-12-provenance-inventory.md). |
+| SC-RS-06 | Dependency/license/advisory/source checks | implemented | Locked dependencies and provenance/advisory checks exist. The [current increment](../evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md) updates rustls to 0.23.45 for RUSTSEC-2026-0285; focused TLS/HTTPS tests and advisory checks pass. Release clearance remains separate; [provenance inventory](../evidence/reports/2026-08-12-provenance-inventory.md). |
 | SC-RS-07 | Release provenance and SBOM | partial | License/NOTICE and machine inventory exist. Release SBOM, notices, source package, attestations and review remain open; [publishing](../policies/PUBLISHING.md). |
 | SC-RS-08 | Location/community-sensor privacy policy enforced | partial | Private local sites and deletion/stream-rotation behavior exist. Export, OS/geocoder, community-sensor and independent privacy review remain open; [site registry](../evidence/reports/2026-08-24-gis2-site-registry-and-protocol.md). |
 | SC-RS-09 | No silent failure | implemented | Existing paths have explicit errors, refusal/degradation and failure tests; [acquisition exposure](../evidence/reports/2026-08-28-acquisition-exposure-ledger.md). Future components must preserve this invariant. |
@@ -194,6 +194,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | Release legal, SBOM and authorship approval | Public distribution | Existing authorized private development |
 
 The registered RT0 mode retains its old activation requirements. The ordinary
-development acquisition profile is an unimplemented integration task under
-[planning/03](../planning/03-iterative-build-plan.md), not an all-pass result.
+development acquisition profile has bounded capture/metadata/normalization
+integration under [planning/03](../planning/03-iterative-build-plan.md); this
+does not qualify live clocks, complete exposure or RT0 operation.
 No raw data, protected outcome, reader, or frozen registration changes here.
