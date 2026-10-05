@@ -62,30 +62,29 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor - continuous candidate evaluation and event lifecycle
+## Current cursor - continuous candidate evaluation and independent lifecycles
 
-Bounded capture and metadata integration pass. Versioned Steim decoding and count
-lineage have retained references; STATUS owns current source/result identities.
-Registered backend lifecycle ownership/restart passes under
+Bounded capture/metadata and versioned count lineage pass; STATUS owns identities.
+Registered lifecycle ownership/restart passes under
 [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md); scientific association,
-source/protocol/full decision products and broader retention remain open.
+source/full decision products and broader retention remain open.
 Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
 first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
-The consolidated report owns natural comparisons, real-gap/reset evidence,
-streaming/rollback checks, provider provenance and automated inspection limits.
+The report owns natural/gap/streaming/rollback evidence and provenance/inspection limits.
 C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
 The chronological pilot and phase-reference/exposure join retain both unselected
 methods, native owners and actual readiness; 93 candidates remain unreviewed.
 Tuning needs provisional warning-budget/matching rules, broader exposure and
 actual review. Anchored inspection and bounded continuation preserve namespace,
 revisions, lineage, old bytes and chain anchors under [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md).
-Next publish adopted lifecycle records through a bounded backend/client view,
-with atomic replacement batches and reconnect snapshots; picking needs qualification.
+Acknowledged whole-owner views preserve replacement batches, reconnect state,
+degradation and background expiry under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
+Next implement a bounded independent local-decision lifecycle with evidence/policy
+references and authored transition/clock recovery checks. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
 Scientific association/source estimation remain separate S3 work; never manufacture event/source products from station picks or claim C1/H2.
-STATUS owns identities/blockers; RT0 activation, frozen results and campaign scope remain unchanged.
 
 ## Each deliverable
 

@@ -29,24 +29,24 @@ false-pick rate, threshold tuning or protected evaluation is claimed. The
 [original pilot](evidence/reports/2026-10-05-continuous-candidate-development-pilot.md)
 owns reset-heavy first-hour exposure and independent native-boundary references.
 
-The backend retains registered lifecycle ownership and immutable restart history.
-[ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md) extends
-[ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md) with explicit continuation
-across at most eight retained journals. Namespace, allocator, revisions, lineage,
-clock state and quotas carry forward from an exact replay-verified checkpoint.
-Predecessor locks/seals and registrations close the old writer; restart verifies
-the retained chain before clock recovery and acknowledged cache adoption.
-Inspection preserves recorded leases. CLI/daemon predecessor paths support exact
-interrupted-handoff recovery and tier relocation without rewriting old bytes.
-Review exposed fresh duplicate destinations with identical producer hashes;
-[backend/CLI regressions](../apps/eewctl/tests/lifecycle_inspect.rs) now refuse them
-after sealing while allowing existing matching retries. Scientific association,
-source/protocol/full decision products and broader retention remain open.
-Windows directory/power-loss and hostile mutation qualification are absent.
-Explicit lifecycle startup enables offline bookkeeping, not warnings.
+The backend publishes exact acknowledged lifecycle checkpoints to the console
+under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md). One bounded
+whole-owner view preserves split/merge replacements, allocation and pruning
+through deltas, catch-up and reconnect snapshots. The clock-free reader keeps
+recorded leases; storage and lease-clock failures retain prior state with explicit
+degradation. Oversized views show unavailable records; oversized catch-up requests
+resnapshot. Ephemeral transport history adds a 64 MiB serialized-product-byte
+bound. Background ticking adopts receipts and expires due leases while no UI is
+connected and while a frame is partial. An explicit new-root daemon demo adds one
+authored bookkeeping birth with a two-second lease; it has no scientific source.
+[Registered immutable history](decisions/0085-atomic-lifecycle-ledger-commits.md)
+and [eight-journal continuation](decisions/0086-bounded-immutable-lifecycle-continuation.md)
+retain their old bytes and anchors. Scientific association, source estimation,
+full decision products and broader retention remain open. Host UTC/data age,
+Windows power loss and hostile mutation remain unqualified; warnings are unavailable.
 
 Source branch: codex/steim-initial-difference. Source commit
-f876cc496d647fcf31b6c831a229d0101f13b01c; source worktree clean.
+2b3036510ac1488a83a8820bb484647b34fef0b8; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -59,7 +59,7 @@ No push or merge was performed. The campaign goal remains active.
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
-| Event lifecycle | Registered ownership/restart, anchored inspection and bounded immutable continuation; scientific/client products pending |
+| Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -68,20 +68,21 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: f876cc496d647fcf31b6c831a229d0101f13b01c;
-- tested/committed tree: f4a3da44ca40ae9223ec7dcab233b90dad33533e;
-- cargo xtask ci: pass; 1,863 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: 2b3036510ac1488a83a8820bb484647b34fef0b8;
+- tested/committed tree: cf38b7eec22a297e28d0efb7fc758126d7887296;
+- cargo xtask ci: pass; 1,874 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/lifecycle-continuation-duplicate-successor-fixed-final-ci-20261005.log;
-  SHA-256 ccb70988dc431b7e8678e963c1820250279c67924e695aa0ead6af7102ae0bbc;
-- focused checks: 22 core/14 backend storage/3 CLI lifecycle cases, daemon restart
-  and service mode checks; full commit/byte quotas, lineage/pruning, clock recovery,
-  interrupted handoffs, corrupt/missing predecessors, chain limits and old bytes;
-  the duplicate-successor probe and failing regression remain in target/validation;
-  the initial passing aggregate predates that confirmed defect; the corrected
-  aggregate above owns the committed candidate;
+- log: target/validation/lifecycle-view-advertisement-fixed-final-ci-20261005.log;
+  SHA-256 1fded56654818f9748eb867926920c1ae3c4f59af0696a99e8381dc144a0772f;
+- focused checks: 34 core lifecycle/20 backend lifecycle/8 journal cases,
+  14 framed-session cases, two native daemon restart/demo cases, two console
+  projection/accessibility cases and three deterministic-demo cases;
+- the initial aggregate in target/validation/lifecycle-view-final-ci-20261005.log
+  failed the demo snapshot fingerprint after the new capability advertisement;
+  the corrected regression removes only that advertisement and exactly reproduces
+  the retained old snapshot hash. Journal identity and released vectors remain;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -134,8 +135,9 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next publish adopted lifecycle records through a bounded backend/client view,
-preserving atomic replacement batches and reconnect snapshots. Scientific tuning still
+Next implement a bounded local-decision lifecycle owner separate from event
+ownership, with explicit evidence/policy references and authored transition/clock
+recovery checks. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.
