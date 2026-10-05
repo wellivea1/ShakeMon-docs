@@ -7,9 +7,11 @@ bound to newly retained channel-day waveforms and StationXML. The development
 exporter accepts an explicit one-station configuration, and the independent
 count reference obtains its unit contract from the exact StationXML epoch.
 Frozen registered configurations, source sets, profile signatures and results
-remain unchanged. Gate A remains **insufficient evidence**: DJJ's vertical
-channel-day contains 440 records with signatures outside the existing qualified set, so the
-export stops before its sample-processing step and emits no production bundle.
+remain unchanged. The initial DJJ export rejected 440 records outside the
+qualified set. The follow-up below independently verifies those records and
+adds explicit development pipeline /3; two fresh count replays now pass.
+Gate A remains **insufficient evidence** pending the consolidated audit across
+the consumed prior GSC/PASC representation and new DJJ scope.
 No detector tuning, protected access, independent human classification or
 scientific performance claim occurred.
 
@@ -129,3 +131,131 @@ Next inspect the rejected header signatures and independently decode representat
 natural records, then add only justified development qualification and repeat in
 a fresh private output directory. This is an engineering dependency, not grounds
 to relax frozen EXP-0017 qualification or to label the Gate A input accepted.
+
+
+## Profile-97 qualification and consumed-path follow-up — 2026-10-05
+
+The new normalized signature is
+39495b9151adc561130a2db7c6fa867c038366b144ae1cfe3651e3ce8974d128:
+applied correction +97 us, retained reserved octet 70. Selection was fixed from
+header bytes before waveform decoding: all 440 microsecond-97 records, first and
+last day records, and the provider-reference-containing record and neighbors.
+No network requests, new labels or protected inputs were used. The resulting
+445 natural records / 182,088 samples match current Rust admission, pinned
+libmseed 3.5.4 (commit d6e6ad306de5b7bdde072e5a5e3d58ddcc11abd8) and ObsPy 1.5.0
+exactly for samples, source identity, start time and sample rate. Rust/libmseed
+end boundaries also match. Reference execution retains binary/source/script
+hashes, 512-byte records, per-case arrays/warnings and original object offsets;
+448-case cap and ten-second subprocess deadlines. The reused current-ingest
+probe is rebuilt from retained source against the debug dependency artifacts;
+no production decoder change occurs in this increment.
+
+Private reference-97-v1/execution.json SHA-256:
+dc9c69271b88576d61c60defff038f29175fa0b2dac7bdf27c2a3820bc15bd93.
+Private reference-97-v1/result.json SHA-256:
+204a5b3ea2ee4d2dc7bdb58fdc34532414cc40c11ac2ee2f0ba4ee8bf86f1016.
+The same retained acquisition/phase identities and rights above still apply.
+
+### Explicit pipeline scope and engineering corrections
+
+The registered six-profile classifier remains unchanged. Development header
+inspection adds only the exact new signature after the same secondary-domain
+checks. Authored tests prove registered rejection, development acceptance,
+unknown correction/reserved-byte rejection, and unchanged quality/frame-count
+limits. The count analyzer needed its own explicit opt-in: the earlier
+supplemental export failed on an unavailable frame under its old six-profile
+scope. QualifiedCountDetectorInputConfig::with_development_profile97 selects
+pipeline eew-core/qualified-count-detector-input/3. Default configurations retain
+v1/v2 identities and unavailable behavior. Its false flag is omitted from old
+serialized configurations, preserving prior shapes. The causal filter,
+initialization options, warmup, units and reset policy are unchanged.
+
+The first /3 supplemental retry exposed an exporter check that still expected
+the initialization-only /2 identity; it was corrected to bind the actual selected
+configuration identity. Python product-statistics validation received an explicit
+caller-bound identity while its registered default stayed unchanged. Older
+v1/v2 development readers remain available. No failed output is overwritten.
+Failure logs: djj-profile97-supplement-export-20261005.log and
+ djj-profile97-supplement-repaired-export-20261005.log under target/validation.
+These are logged engineering fixes, not a changed scientific threshold.
+
+### Fresh natural comparisons
+
+The arrival window is 17:10–17:20 UTC. Its consumed records happen to use old
+qualified profiles, so a separate 16:05–16:15 UTC window also exercises profile
+97 end to end. Both reuse the same immutable channel-day and metadata. The latter
+configuration has hash
+1a7ae6722a02dbe644cf0da3c32530a870e86d9c5778eccd0f0a6d7b994178af.
+Both exports qualify all 20,326 headers before sample processing. Rust owns
+production counts; independently parsed StationXML and SciPy own the reference.
+The reference/inspection selection is frozen before opening candidate values.
+Values remain digital counts: no scaling, response removal, orientation,
+resampling, lookahead, fitted shift or latency claim is introduced.
+
+| Current /3 comparison | Arrival context | Profile-97 context |
+| --- | --- | --- |
+| Planned records | 151 | 150 |
+| Eligible comparison samples | 53,700 | 54,300 |
+| Tolerance violations / failed conditions | 0 / none | 0 / none |
+| Best lag (samples) | 0 | 0 |
+| Maximum absolute error (counts) | 4.838511813431978e-10 | 5.694378302223413e-11 |
+| Normalized RMSE | 4.494486253996162e-14 | 2.812377613358224e-13 |
+| Numerical verdict | pass | pass |
+
+The 108,000 eligible samples are historical DSP evidence, not detector accuracy,
+continuous exposure or independent waveform decoding of every consumed sample.
+The all-440 new-profile reference above is the separate raw-decoder comparison.
+No claim that prior v2 GSC/PASC comparisons automatically qualify the new /3
+scope is made; consolidate their current representation audit next.
+
+| Artifact relative to private root | SHA-256 |
+| --- | --- |
+| production-97-v2/manifest.json | 5e3b3dfdacb1791d91aa586965aecabc743778defbdd5a92dd99e195f4a0a201 |
+| comparison-97-v2.json | 5693065a38f880fd12d3902ac27fceb283096436b7a904313a370f3331af3fbc |
+| production-profile97-v3/manifest.json | 4a89ab0df86a417a655080f075cb2268c196f5f2b455482323cbfc2ef8d53c0a |
+| comparison-profile97-v3.json | 26326d800e0c9ec9c61904986e0fd16fb419af26bdf2d46f2b656c108a6e67f3 |
+| inspection-97-v1/context-provenance.json | 872bdd9ce4618109af47c9bb21f648fce94935ad95c3f5fa998cb87a649306a4 |
+
+The two reference freezes are af28c8957f427082b2a3d53a12acae61dc549d25c314c137745b68f8524f676b
+and bfdbe087b955f2a61a97ed7d53f2ec886ac97a9bd69eccef2bbf6517efd2700f.
+The intermediate production-97-v1/comparison-97-v1 artifacts are retained;
+current /3 evidence uses the fresh v2/v3 directories above.
+
+### Inspection and limits
+
+Codex performed automated implementation inspection of all 13 current diagnostic
+PNGs: seven arrival-window and six profile-window plots, covering quiet/noisy,
+catalog context, old/new profile examples and continuity resets. One additional
+3,000-sample close-up marks only the uncertain provider P reference (onset code
+i), with 2,700 eligible samples. It is derived from the bound native owner times,
+with no rounding, picking or morphology inference. Plot SHA-256:
+76394fb2481299e5809675fa2b961db0bbb550c2cd5fdb345311de52c2b4c4b9.
+
+Rust/SciPy traces overlap; residuals match the numerical scales above. Eligibility
+exclusions after profile/gap resets remain visible, including two 1.5-second
+exclusions after the provider-reference time in the close-up. This inspection is
+not human, blinded or independent review. Provider onset provenance is retained
+without reclassifying the waveforms. No new clipping, physical-motion, warning,
+prospective, operational, C1/H2 or protected-evaluation claim is established.
+
+Focused checks: 13 core count tests (including new scope, old anchored
+packetization/prefix/station order/restart/reset and atomic failure checks), one
+header-classifier regression and 18 development Python tests pass. The latter
+includes the explicit owner-profile reader and unchanged registered rejection.
+Full cargo xtask ci passes: 1,843 Rust tests, 337 selected Python tests (one
+registered-schema test deselected), unchanged 23 v1 / 30 v2 libmseed cases and
+43,785 deterministic parser cases. Formatting, strict Clippy, Rustdoc/doctests,
+dependency policy, Python lint/types, typos, actionlint and taplo pass.
+Source commit: ddf67b09f7535849ef2efce1c05e46b451d9413c.
+Tested/committed tree: 39c74f057668b270bf311d38efaa1c486cecd0a3.
+Log: target/validation/djj-profile97-final-ci-20261005.log, SHA-256
+87f5b265869417ed6f295cb6183240350ef544588d41e9318506cb661ddb775f.
+Original six acquisition/configuration artifacts and five downloaded objects
+were rehashed unchanged. No push or merge occurred. The initial aggregate above
+remains historical. Next consolidate the prior GSC/PASC and current DJJ consumed
+scope, then audit Gate A's requirements; no detector tuning precedes that pass.
+
+Current completion assessment: 21 implemented / 26 partial / 49 not implemented /
+one superseded, zero invalid/stale rows, software_complete=false. Retained JSON:
+target/validation/djj-profile97-completion-20261005.json. Its expected incomplete
+exit status does not fail this completed increment or satisfy the full campaign.
