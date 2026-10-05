@@ -67,6 +67,19 @@ bytes, commit count, command size and worker queue all have explicit bounds.
 Uncommitted temporary files are retained, counted and never replayed. No
 automatic history deletion, repair, compaction or format conversion occurs.
 
+The backend retains a canonical registration before genesis, including the
+deterministic expected genesis anchor, initial clock epoch, namespace and bounds.
+An interrupted registered genesis can finish only if no commits exist. Outside
+the ledger child, consecutive immutable acknowledgement records retain prior and
+new heads. The storage worker flushes the acknowledgement before returning a
+receipt for backend cache adoption; failure requires verified reopen. Existing
+registration and last acknowledgement bytes are checked before each new anchor.
+Compatible software/configuration producer identities may change while namespace,
+class and limits stay fixed. The daemon hashes its actual executable and encoded
+policy, initializes off-thread only with explicit `--lifecycle-root`, and uses a
+separate lifecycle clock. Backend mode gates preserve the evidence class. This
+does not add scientific source products or alter released local protocol shapes.
+
 ## Consequences
 
 ### Positive

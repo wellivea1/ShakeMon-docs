@@ -86,9 +86,17 @@ commits, verifies command replay on reopen, requires acknowledged integrity
 anchors and exposes the host flush boundary. Its bounded worker keeps storage
 off forwarding paths. [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md)
 owns that engineering subset; it is not the complete scientific decision ledger.
-Next integrate ledger ownership, creation registration, acknowledged anchor retention and recovery
-with the headless backend. Keep source/location products unavailable until
-scientific producers supply them, and preserve the event/alert-action boundary.
+The headless backend now owns registered lifecycle state and adopts batches only
+after immutable acknowledgements. Explicit daemon startup retains/reopens that
+namespace; mode gating and a separate lifecycle clock preserve its evidence class.
+Scientific source/protocol products and retention continuation remain open.
+Next pursue Gate A's concrete impulsive candidate: retained event 37829088 has
+an onset-i reference for CI.PASC.10.HHZ. Within recorded development/provider
+caps, acquire its exactly matching waveform and metadata in a fresh private
+location, admit the new source explicitly and run the consumed-input reference
+and inspection path. Never transfer its label to tested location 00, infer units
+or tune a detector before the input gate is satisfied. If that input is
+unavailable, continue independent event/alert-action state-machine engineering.
 Scientific association and source estimation remain separate S3 work;
 do not manufacture event/source products from station picks or claim C1/H2.
 RT0 activation, frozen reports and the whole software-completion contract remain

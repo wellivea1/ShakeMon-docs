@@ -7,14 +7,16 @@ all required matrix criteria. The sequence remains in
 [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05).
 Software completion remains distinct from operational qualification.
 
-The Rust lifecycle ledger now retains each complete revision batch and checkpoint
-in one immutable hash-linked commit. Startup replays commands and compares both
-outputs before adopting state, checks an externally retained acknowledgement
-anchor and records clock-epoch expiry as a new commit. A bounded storage worker
-provides explicit pressure/failure results and drains accepted work on close.
-[ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md) owns that subset.
-Scientific association, backend adoption, full decision products and retention
-continuation remain open. Windows directory/power-loss qualification is absent.
+The headless backend now owns registered lifecycle state. Immutable registration
+precedes genesis; external acknowledgement anchors precede cache adoption.
+Restart verifies history, preserves namespaces and records clock-epoch expiry.
+Mode gating and a separate lifecycle clock preserve the declared evidence class.
+Explicit `eewd --serve --lifecycle-root <private-new-directory>` initializes or
+reopens this engineering path off-thread, with actual executable/policy hashes.
+[ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md) owns its limits.
+Scientific association, source/protocol products, full decision products and
+retention continuation remain open. Windows directory/power-loss qualification
+is absent; no source products or warnings are enabled by the new option.
 
 Main/supplemental comparisons pass on 1,151,069 eligible samples with zero
 tolerance violations and zero best-lag offset. All 33 development objects were
@@ -22,7 +24,7 @@ rehashed and all 86 prior artifacts remain unchanged. Gate A remains insufficien
 for exact-source impulsive morphology provenance; detector tuning stays gated.
 
 Source branch: codex/steim-initial-difference. Source commit
-5bdeb0d37c727b7563918342ac2ae96ed258d84c; source worktree clean.
+c88afaa08858cdaa06fb977372a6ffdbd0f6c2f9; source worktree clean.
 No push or merge was performed.
 The current chat's campaign goal remains active.
 
@@ -36,7 +38,7 @@ The current chat's campaign goal remains active.
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
 | Gate A / C1 | Numerical comparison and automated inspection renewed; morphology insufficient / C1 not run |
 | Station detection/picking | Engineering paths; thresholds unselected |
-| Event lifecycle | Core owner and immutable ledger pass; association/backend integration pending |
+| Event lifecycle | Registered backend ownership and restart pass; scientific association/source products pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -45,20 +47,25 @@ The current chat's campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 5bdeb0d37c727b7563918342ac2ae96ed258d84c;
-- tested tree: 6fee21d96efe0a027c491f3002a01023a6d7ae94; the commit was
+- source commit: c88afaa08858cdaa06fb977372a6ffdbd0f6c2f9;
+- tested tree: 374b8730296c47997e5c00928304e91473b67f12; the commit was
   authored after the passing working-tree aggregate, with the same source tree;
-- cargo xtask ci: pass; 1,833 Rust tests, 335 selected locked Python tests,
+- cargo xtask ci: pass; 1,842 Rust tests, 335 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases, and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/event-lifecycle-ledger-ci-20261005.log;
-  SHA-256 d4dd1bfef001432d642200471dc67af896e2352f1a13451100ff2549be091e05;
-- focused checks: 24 core/ledger tests, including atomic replacement, lost
-  acknowledgements, corrupted history/checkpoint/anchors, quotas, writer locks,
-  blocked-worker pressure, immutable old bytes and actual child-process exit;
+- log: target/validation/backend-lifecycle-final-ci-20261005.log;
+  SHA-256 42295c45a1e1310e0a4679eee19fd4e54a5175e3cf67c5b08e1c300d4ce4832c;
+- focused checks: 25 core, seven backend and one daemon case; acknowledgement
+  failure, mode gating, interrupted genesis, runtime anchor tampering, drain,
+  compatible producer upgrade, namespace preservation and actual daemon restart;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
+
+The first aggregate stopped at the locked fuzz dependency graph. Offline repair
+added only the internal backend-to-capture edge; no package version changed.
+Retained log: target/validation/backend-lifecycle-ci-20261005.log, SHA-256
+55256beca17dbf1bf9b835433ba1beb1959ea91ac25d61742bf269821d6ec21a.
 
 The prior decoder-lineage comparison and rustls repair remain in the
 [consolidated result](evidence/reports/2026-10-04-qualified-count-decoder-lineage-development.md).
@@ -126,15 +133,15 @@ no protected access or redistribution occurred.
 
 ## Completion boundary and one next bounded action
 
-SC-SP-06 and SC-RA-12 are partial: core bookkeeping and lifecycle retention
-exist; scientific association, backend adoption and full decision products
+SC-SP-06 and SC-RA-12 are partial: backend lifecycle ownership and retention
+exist; scientific association, source/protocol and full decision products
 remain incomplete. SC-WN-01 and SC-SP-01 remain
 partial. Matrix assessment: 97 total / 96 required, zero invalid/stale rows,
 software complete false. The full campaign stays active.
 
-Next integrate lifecycle ledger ownership, creation registration, acknowledged
-anchor retention and recovery with the headless backend. Keep raw capture and
-semantic decisions separate and source/location products unavailable until
-scientific producers supply them. Preserve the event/alert-action boundary.
+Next pursue the retained event 37829088 onset-i reference for CI.PASC.10.HHZ:
+within existing development/provider caps, acquire its exact waveform/metadata
+in a fresh private location and validate/inspect the consumed count path. Admit
+the new source explicitly; never transfer this label to tested location 00.
 Gate A still needs exact-source morphology provenance or qualified classification;
 no C1/H2 claim, detector tuning or protected-threshold relaxation is authorized.
