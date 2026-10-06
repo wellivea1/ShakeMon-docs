@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-99b78dcb219b48fa759e55965161ab7317b68dc3; source worktree clean.
+3a007b564025add15df67c73faa2ea97d8d9fbf1; source worktree clean.
 No push or merge was performed.
 
 ## Capability and last recorded checks
@@ -56,7 +56,7 @@ No push or merge was performed.
 | --- | --- |
 | Completion rows | 21 implemented / 29 partial / 46 not implemented / 1 superseded |
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
-| Waveform/count lineage | Versioned Steim admission and exact source/reset/count provenance with released readers |
+| Waveform/count lineage | Versioned Steim and StationXML v4 count units; exact provenance and released readers |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two unselected methods and 93-record waveform/context packet; human reviews/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
@@ -69,20 +69,18 @@ No push or merge was performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 99b78dcb219b48fa759e55965161ab7317b68dc3;
-- tested/committed tree: 2fad9c677c9f9e8744b431daeb003145555f2f2e;
-- cargo xtask ci: pass; 1,931 nextest tests, one doctest, 375 selected locked Python
+- source commit: 3a007b564025add15df67c73faa2ea97d8d9fbf1;
+- tested/committed tree: d89ea2cdab86feaa64f2ae76a061adf7d6fce80d;
+- cargo xtask ci: pass; 1,933 nextest tests, one doctest, 375 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/development-proximity-bounded-final-ci-20261006.log;
-  SHA-256 fbbb70e95e0cf96f88cb77408d33fe9c0ccaf129d1ceb26eb854dd7675e180ef;
-- focused checks: 18 new proximity and 19 existing reference-join cases cover
-  exact window/clock boundaries, deterministic assignment and conserved review
-  state, source/phase/readiness exclusions, contradictory/over-bound input,
-  method inventory amplification and private hash/no-overwrite behavior;
-- natural repeat retains identical census outputs, unchanged criteria/joins and
-  complete execution provenance; no new waveform/phase retrieval or tuning;
+- log: target/validation/count-unit-final-ci-20261006.log;
+  SHA-256 e7ba3d95539c1dfafa350948193a667791add34913ce9416916c836ab13b2430;
+- focused checks: two unit-admission regressions, eleven immutable-store and two
+  development-configuration tests preserve old profiles and reject invalid units;
+- natural check: three France records / 1,236 samples match independent count,
+  time and sensitivity-normalized bit references; v3 bytes remain identical;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -104,8 +102,11 @@ Gate A excludes /3 zero-state, other rates/float samples, unknown profiles,
 unsupported metadata, physical/vector paths, response removal, resampling,
 learned/geodetic tracks and P/S picking. No selected threshold, calibrated
 uncertainty, accuracy, false-pick rate, C1/H2, protected or prospective claim is
-established. France's corrected decoder normalization matches 1,236 ObsPy samples;
-physical calibration still reports response_unit_chain_mismatch.
+established. [StationXML v4 count normalization](evidence/reports/2026-10-06-versioned-stationxml-count-unit-normalization.md)
+resolves France's declared count/counts mismatch: 1,236 samples match independent
+sensitivity-normalized m/s bit references. V2/v3 readers and old verdicts remain.
+Response removal and broader physical/vector qualification are still open; this
+component result does not expand the count-domain Gate A scope.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -137,7 +138,7 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next diagnose the retained France response_unit_chain_mismatch against explicit
-provider stage units and strict admission, distinguishing unsupported conventions
-from a real inconsistency. Human labels remain an external SC-SP-01 dependency;
-protected selection remains behind Gate B and frozen criteria.
+Next expose the existing picker-consumed physical/three-component production path
+through a bounded development export with exact values and basis/ownership
+lineage, enabling its natural reference check. Human labels remain an external
+SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

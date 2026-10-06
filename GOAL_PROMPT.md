@@ -72,18 +72,19 @@ Anchored continuation preserves namespace, old bytes and chain anchors under
 [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md). Whole-owner
 views preserve reconnect/degradation under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
 Independent decisions retain policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
-[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds registered
-storage/restart and receipt-gated adoption.
-Explicit daemon configuration, anchored read-only CLI inspection and complete
-acknowledged decision views now pass authored protocol/client checks. Policy
-integration remains. [Provisional proximity criteria and warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
+[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds registered storage/restart and receipt-gated adoption.
+Daemon configuration, anchored CLI inspection and acknowledged decision views
+pass protocol/client checks; policy integration remains.
+[Provisional proximity criteria and warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
 retain both unselected methods and two assignments to one uncertain nominal P
 point; all 93 candidates remain unreviewed. The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
-now provides waveform/reset/health/reference context; human/adjudication input is
-pending. Size broader exposure from actual review yield. Next diagnose retained
-France response-unit admission; picking needs physical/vector qualification.
-The planning budget establishes no warning latency.
-Protected selection stays behind Gate B and frozen criteria. No provider cap,
+provides waveform/reset/health/reference context; human/adjudication input is pending.
+Size broader exposure from actual review yield. France's versioned count
+units now pass a scoped sensitivity-normalization check. Next expose the actual
+picker-consumed physical/three-component path through a bounded development
+export with exact values/lineage for natural reference qualification.
+The planning budget establishes no warning latency. Protected selection stays
+behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
 Scientific association/source estimation remain separate S3 work; never manufacture event/source products from station picks or claim C1/H2.
