@@ -81,11 +81,13 @@ point; all 93 candidates remain unreviewed. The [private inspection packet](evid
 provides waveform/reset/health/reference context; human/adjudication input is pending.
 Size broader exposure from actual review yield. France's versioned count units
 retain their scoped sensitivity check. The [versioned complete anchor](evidence/reports/2026-10-06-versioned-complete-response-anchor.md)
-now admits DJJ's 0.03 Hz / 2/5 response under explicit /4, with legacy behavior
-and all bounds retained. Independent array/transfer checks pass; the short block
-does not meet unchanged edge/readiness criteria. Next compact the exact export
-to retain the original fifteen-minute block under the same bound, then check
-continuous validity, gaps/restarts and readiness before physical qualification.
+admits DJJ's 0.03 Hz / 2/5 response under explicit /4 with legacy behavior intact.
+The [compact /3 export](evidence/reports/2026-10-06-compact-physical-continuous-development-export.md)
+retains the original fifteen-minute block within the same byte limit. Independent
+array/transfer checks pass; 45 phase-seam segments leave 14,900 samples after
+unchanged edge exclusions, below the 30,000 floor. Next inspect and bound selected
+grid continuity across those seams, then qualify prefix, packetization,
+gap/restart and station-order behavior before physical qualification.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
