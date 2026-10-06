@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-814b1ed1d3f94056bee35828a832ff3792c30f3f; source worktree clean.
+3dbbc56710e291c85adfa9a5448eb3652b16b305; source worktree clean.
 No push or merge was performed.
 
 ## Capability and last recorded checks
@@ -69,18 +69,18 @@ No push or merge was performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 814b1ed1d3f94056bee35828a832ff3792c30f3f;
-- tested/committed tree: 219ccdaff99e79d7237e937f09a7e222ee342fba;
-- cargo xtask ci: pass; 1,935 nextest tests, one doctest, 384 selected locked Python
+- source commit: 3dbbc56710e291c85adfa9a5448eb3652b16b305;
+- tested/committed tree: 84da6d5c733a89db288d7f79e019c0ba4d421472;
+- cargo xtask ci: pass; 1,935 nextest tests, one doctest, 385 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/compact-physical-final-ci-20261006.log;
-  SHA-256 9856f6d0dcacc648bc25a7b275a4f9f973bfe5b8708c7cde2e01e1792d1e17ea;
-- focused checks: five Rust exporter tests for /1-/3 and nine Python reader tests
-  pass; exact reconstruction retains every float bit, owner and unavailable state;
-- natural check: 712 DJJ records; 271,210 corrected / 135,500 resampled / 135,300
-  canonical values match independent references; old formats and compact repeat are identical;
+- log: target/validation/precision-continuity-final-ci-20261006.log;
+  SHA-256 746a6357be2760914d0b828e8a4ada7b1ff16bfd9c10d471696927bea25dffd0;
+- focused checks: two segmentation regressions, legacy floor check, five exporter
+  tests for /1-/4 and ten Python reader tests pass; reset/ambiguity faults split;
+- natural check: all 906 frames / 4,343,518 compared floats are bit-identical;
+  legacy output and /4 repeat match; independent counters confirm 34,450 samples;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -106,12 +106,12 @@ established. [StationXML v4 count normalization](evidence/reports/2026-10-06-ver
 retains its scoped France sensitivity check and compatible v2/v3 readers.
 The [versioned complete anchor](evidence/reports/2026-10-06-versioned-complete-response-anchor.md)
 under [ADR-0090](decisions/0090-versioned-complete-response-sensitivity-anchor.md)
-admits DJJ's 0.03 Hz / 2/5 response under explicit /4. The [lossless compact /3 export](evidence/reports/2026-10-06-compact-physical-continuous-development-export.md)
-retains the original fifteen-minute block in 100,880,804 bytes under the unchanged
-128 MiB limit. Independent arrays/transfer/timing and byte repeat pass; five
-partial-boundary refusals remain. Its 44 selected-phase seams split 45 segments;
-14,900 of 43,468 valid vectors remain after unchanged edge exclusions, below the
-30,000 floor. Clock accuracy is unknown; full physical Gate A remains open.
+admits DJJ's 0.03 Hz / 2/5 response under explicit /4. The [admitted-continuity fix](evidence/reports/2026-10-06-precision-continuity-development-readiness.md)
+aligns development readiness with ADR-0036/0039 under artifact /4, retaining
+every value/time and /1-/3 result. The original fifteen-minute block has 34,450
+of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floor.
+Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
+remain. Source-clock accuracy is unknown; full physical Gate A remains open.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -143,7 +143,7 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next inspect and bound selected-grid continuity across the observed phase seams,
-then qualify prefix, packetization, gap/restart and station-order behavior with
-unchanged criteria. Human labels remain an external SC-SP-01 dependency;
-protected selection stays behind Gate B/frozen criteria.
+Next qualify the exact consumed /4 response/resampling/orientation path's prefix,
+packetization, gap/restart and station-order behavior against retained natural
+records. Human labels remain an external SC-SP-01 dependency; protected
+selection stays behind Gate B/frozen criteria.

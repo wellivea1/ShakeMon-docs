@@ -82,12 +82,11 @@ provides waveform/reset/health/reference context; human/adjudication input is pe
 Size broader exposure from actual review yield. France's versioned count units
 retain their scoped sensitivity check. The [versioned complete anchor](evidence/reports/2026-10-06-versioned-complete-response-anchor.md)
 admits DJJ's 0.03 Hz / 2/5 response under explicit /4 with legacy behavior intact.
-The [compact /3 export](evidence/reports/2026-10-06-compact-physical-continuous-development-export.md)
-retains the original fifteen-minute block within the same byte limit. Independent
-array/transfer checks pass; 45 phase-seam segments leave 14,900 samples after
-unchanged edge exclusions, below the 30,000 floor. Next inspect and bound selected
-grid continuity across those seams, then qualify prefix, packetization,
-gap/restart and station-order behavior before physical qualification.
+The [admitted-continuity /4 counter](evidence/reports/2026-10-06-precision-continuity-development-readiness.md)
+aligns readiness with ADR-0036/0039, preserving every value/time and legacy result.
+The original fifteen-minute block retains 34,450 samples under unchanged guards
+and the 30,000 floor. Next qualify the exact consumed path's prefix,
+packetization, gap/restart and station-order behavior before physical Gate A.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
