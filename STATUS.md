@@ -111,8 +111,9 @@ of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floo
 Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
 remain. [Whole-product checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md) supply prefix/packet/gap/restart invariants.
 [Bounded recovery and natural checks](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md) supply typed failures and GSC/PASC isolation.
-The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
-passes the unchanged 1e-8 coefficient criterion and preserves all masks/floors.
+The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md) passes the unchanged 1e-8 coefficient criterion and preserves masks/floors.
+The [natural /5 review](evidence/reports/2026-10-06-physical-natural-review-contexts.md) passes PASC onset-e and original GSC/PASC quiet/noisy arrays/floors.
+Old /3 count exclusion remains; physical /4-/5 masks match. Automated inspection only.
 Six phase barriers remain visible; full physical Gate A stays open. Source clock accuracy is unknown.
 
 Current private census root:
@@ -145,6 +146,5 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next check /5 on the retained PASC onset-e block, preserving reference uncertainty
-and warmup exclusion, then finish required natural slices before full Gate A.
+Next extend whole-product invariants and the retained natural 2.37-second gap check to /5.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

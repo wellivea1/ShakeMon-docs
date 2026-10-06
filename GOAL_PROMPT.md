@@ -90,8 +90,9 @@ pass prefix, packetization, station interleaving, cold restart and gap/reset cas
 The [bounded recovery and natural multi-station check](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md)
 passes exact-mode failures and GSC/PASC isolation with timing barriers retained.
 The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
-passes nine retained designs/arrays and the original DJJ floor. Next check /5 on
-the retained PASC onset-e block, preserving its reference uncertainty and warmup exclusion.
+passes nine retained designs/arrays and the original DJJ floor. The [natural /5 review](evidence/reports/2026-10-06-physical-natural-review-contexts.md)
+passes PASC onset-e and GSC/PASC quiet/noisy contexts while retaining the old /3 exclusion.
+Next extend whole-product invariants and the retained natural gap check to /5 before full Gate A.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
