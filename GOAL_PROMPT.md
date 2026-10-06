@@ -65,13 +65,9 @@ external inputs, report an incomplete blocked campaign, never completion.
 ## Current cursor - continuous candidate evaluation and independent lifecycles
 
 Bounded capture/metadata and versioned count lineage pass; STATUS owns identities.
-Registered lifecycle ownership/restart passes under [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md).
 Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
 first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
-The report owns natural/gap/streaming/rollback evidence and provenance/inspection limits.
 C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
-The chronological pilot and phase-reference/exposure join retain both unselected
-methods, native owners and actual readiness; 93 candidates remain unreviewed.
 Anchored continuation preserves namespace, old bytes and chain anchors under
 [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md). Whole-owner
 views preserve reconnect/degradation under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
@@ -80,9 +76,12 @@ Independent decisions retain policy/evidence under [ADR-0088](decisions/0088-ind
 storage/restart and receipt-gated adoption.
 Explicit daemon configuration, anchored read-only CLI inspection and complete
 acknowledged decision views now pass authored protocol/client checks. Policy
-integration remains. Next record provisional development timing/matching,
-duplicate and warning-budget criteria for the retained continuous candidates;
-actual review and broader exposure remain necessary. Picking needs qualification.
+integration remains. [Provisional proximity criteria and warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
+retain both unselected methods and two assignments to one uncertain nominal P
+point; all 93 candidates remain unreviewed. Next inspect that census with raw
+waveform/reset/health/reference context, distinguishing automated inspection from
+human/adjudicated labels. Size broader exposure from actual review yield.
+Picking needs qualification; the planning budget establishes no warning latency.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
