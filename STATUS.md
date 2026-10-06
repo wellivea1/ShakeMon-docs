@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 828e5c5270c39da5041fcfbf2ffec71f5e887011; no push or merge performed.
+Commit f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b; no push or merge performed.
 
 ## Capability and last recorded checks
 
@@ -68,18 +68,18 @@ Commit 828e5c5270c39da5041fcfbf2ffec71f5e887011; no push or merge performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 828e5c5270c39da5041fcfbf2ffec71f5e887011;
-- tested/committed tree: aebcf5860d264dad836310f86f80686459114b23;
-- cargo xtask ci: pass; 1,940 nextest tests, one doctest, 385 selected locked Python
+- source commit: f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b;
+- tested/committed tree: 7b29775268e7f421fb5145459ad7b903e9b51b9a;
+- cargo xtask ci: pass; 1,947 nextest tests, one doctest, 385 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/complete-anchor-product-final-ci-20261006.log;
-  SHA-256 05e5e2d7622e901ce0cdded3cf7ee8a4b62323d09bdc355be0b73608a205408f;
-- focused checks: five whole-product /4 regressions pass with valid post-warmup
-  output; packetization uses the actual coverage-watermark wrapper;
-- natural check: 119 prefix frames match all data/clocks/masks by bits; 406 gap
-  records pass independent raw/scalar/correction/resampling/orientation checks;
+- log: target/validation/complete-anchor-recovery-final-ci-v2-20261006.log;
+  SHA-256 95171d7ba7888a9361ac660d9a27dfb69896eb57fde36a9eab8dac49b8a3aab4;
+- focused checks: five capacity and nine exporter/run-generation cases pass under
+  profile ci; duplicate/late cases also pass without increasing any time limit;
+- natural check: GSC/PASC isolation matches 2,234,728 f64 values by bits;
+  71,277 raw/scalar and 34,800 canonical values pass independent checks;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -110,10 +110,10 @@ aligns development readiness with ADR-0036/0039 under artifact /4, retaining
 every value/time and /1-/3 result. The original fifteen-minute block has 34,450
 of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floor.
 Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
-remain. The [whole-product and natural-gap checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md)
-pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
-Three natural gaps leave four canonical windows empty; warmup masks the reset
-transient. Clock accuracy is unknown; full physical Gate A remains open.
+remain. [Whole-product checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md) supply prefix/packet/gap/restart invariants.
+[Bounded recovery and natural checks](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md) supply typed failures and GSC/PASC isolation.
+Six phase barriers remain visible. GSC FIR reference difference 2.23e-8 exceeds
+1e-8; full physical Gate A remains open. Source clock accuracy is unknown.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -145,6 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next audit exact-mode bounded failure/recovery and retained natural multi-station
-behavior before a scoped physical qualification verdict. Human labels remain an
-external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
+Next diagnose the GSC FIR reference coefficients under the unchanged criterion,
+then complete independent physical arrays and required natural slices. Human labels
+remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

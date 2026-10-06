@@ -87,8 +87,10 @@ aligns readiness with ADR-0036/0039, preserving every value/time and legacy resu
 The original fifteen-minute block retains 34,450 samples under unchanged guards
 and the 30,000 floor. [Whole-product/natural-gap checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md)
 pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
-Next audit exact-mode bounded failure/recovery and retained natural multi-station
-behavior before a scoped physical Gate A verdict.
+The [bounded recovery and natural multi-station check](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md)
+passes exact-mode failures and GSC/PASC isolation with timing barriers retained.
+Next diagnose the GSC FIR reference discrepancy under the unchanged criterion,
+then complete independent physical arrays and required natural slices before Gate A.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
