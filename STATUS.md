@@ -46,9 +46,8 @@ unavailability. Resource recovery and accessible Products details pass authored
 checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
-Source branch: codex/steim-initial-difference. Source commit
-3dbbc56710e291c85adfa9a5448eb3652b16b305; source worktree clean.
-No push or merge was performed.
+Source branch: codex/steim-initial-difference; source worktree clean.
+Commit 828e5c5270c39da5041fcfbf2ffec71f5e887011; no push or merge performed.
 
 ## Capability and last recorded checks
 
@@ -69,18 +68,18 @@ No push or merge was performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 3dbbc56710e291c85adfa9a5448eb3652b16b305;
-- tested/committed tree: 84da6d5c733a89db288d7f79e019c0ba4d421472;
-- cargo xtask ci: pass; 1,935 nextest tests, one doctest, 385 selected locked Python
+- source commit: 828e5c5270c39da5041fcfbf2ffec71f5e887011;
+- tested/committed tree: aebcf5860d264dad836310f86f80686459114b23;
+- cargo xtask ci: pass; 1,940 nextest tests, one doctest, 385 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/precision-continuity-final-ci-20261006.log;
-  SHA-256 746a6357be2760914d0b828e8a4ada7b1ff16bfd9c10d471696927bea25dffd0;
-- focused checks: two segmentation regressions, legacy floor check, five exporter
-  tests for /1-/4 and ten Python reader tests pass; reset/ambiguity faults split;
-- natural check: all 906 frames / 4,343,518 compared floats are bit-identical;
-  legacy output and /4 repeat match; independent counters confirm 34,450 samples;
+- log: target/validation/complete-anchor-product-final-ci-20261006.log;
+  SHA-256 05e5e2d7622e901ce0cdded3cf7ee8a4b62323d09bdc355be0b73608a205408f;
+- focused checks: five whole-product /4 regressions pass with valid post-warmup
+  output; packetization uses the actual coverage-watermark wrapper;
+- natural check: 119 prefix frames match all data/clocks/masks by bits; 406 gap
+  records pass independent raw/scalar/correction/resampling/orientation checks;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -111,7 +110,10 @@ aligns development readiness with ADR-0036/0039 under artifact /4, retaining
 every value/time and /1-/3 result. The original fifteen-minute block has 34,450
 of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floor.
 Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
-remain. Source-clock accuracy is unknown; full physical Gate A remains open.
+remain. The [whole-product and natural-gap checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md)
+pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
+Three natural gaps leave four canonical windows empty; warmup masks the reset
+transient. Clock accuracy is unknown; full physical Gate A remains open.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -143,7 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next qualify the exact consumed /4 response/resampling/orientation path's prefix,
-packetization, gap/restart and station-order behavior against retained natural
-records. Human labels remain an external SC-SP-01 dependency; protected
-selection stays behind Gate B/frozen criteria.
+Next audit exact-mode bounded failure/recovery and retained natural multi-station
+behavior before a scoped physical qualification verdict. Human labels remain an
+external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

@@ -85,8 +85,10 @@ admits DJJ's 0.03 Hz / 2/5 response under explicit /4 with legacy behavior intac
 The [admitted-continuity /4 counter](evidence/reports/2026-10-06-precision-continuity-development-readiness.md)
 aligns readiness with ADR-0036/0039, preserving every value/time and legacy result.
 The original fifteen-minute block retains 34,450 samples under unchanged guards
-and the 30,000 floor. Next qualify the exact consumed path's prefix,
-packetization, gap/restart and station-order behavior before physical Gate A.
+and the 30,000 floor. [Whole-product/natural-gap checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md)
+pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
+Next audit exact-mode bounded failure/recovery and retained natural multi-station
+behavior before a scoped physical Gate A verdict.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
