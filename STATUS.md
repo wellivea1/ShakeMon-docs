@@ -48,12 +48,14 @@ bootstrap/complete acknowledgement history, verifies restart and adopts exact
 receipt checkpoints after both barriers. Storage faults preserve the prior cache;
 full-capacity inspection, old bytes, accepted work and resolved paths survive
 process recovery. Independent service ownership/mode gates and background expiry
-pass authored checks, including an incomplete client frame. Explicit daemon/client
-configuration, reference-content verification, policy evaluation/hysteresis and
-full scientific products remain open. No notification or protective action is enabled.
+pass authored checks, including an incomplete client frame. Explicit offline
+[daemon ownership](../apps/eewd/src/serve/decision.rs) and [anchored CLI inspection](../apps/eewctl/tests/decision_inspect.rs)
+now preserve registered history, full-capacity reads and verified tails. Client
+projection, reference-content verification, policy evaluation/hysteresis and full
+scientific products remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-0d86c3ad486eefe22b5749a0881cffff5262b68c; source worktree clean.
+99e5f22a5f4c08eb75aa0dc7f423fc39cca2271b; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -67,7 +69,7 @@ No push or merge was performed. The campaign goal remains active.
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
-| Decision lifecycle | Registered backend/anchored ledger, exact acknowledged cache and background expiry; daemon/client/policy/delivery integration pending |
+| Decision lifecycle | Registered daemon/ledger, exact acknowledged cache, background expiry and anchored CLI inspection; client/policy/delivery integration pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -76,19 +78,18 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 0d86c3ad486eefe22b5749a0881cffff5262b68c;
-- tested/committed tree: dd6826b7738fdbfc08b0df6123850e04e7d2fa77;
-- cargo xtask ci: pass; 1,914 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: 99e5f22a5f4c08eb75aa0dc7f423fc39cca2271b;
+- tested/committed tree: 9cf5ff456c8ccec30c8a0ed57d863b483bb78740;
+- cargo xtask ci: pass; 1,921 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/backend-decision-owner-final-ci-20261005.log;
-  SHA-256 777a9d920fdf8fcff60e95bc722f277fd7a1b5dfaa5326f3336280bde545cbae;
-- focused checks: 14 new backend/service/stream cases, including a child helper. Coverage
-  includes exact receipt adoption, interrupted registration, unchanged old bytes,
-  complete acknowledgement history, anchored tail recovery, capacity/temporary
-  refusal, clock degradation, mode gates, unchanged events, accepted-work drain,
-  OS process-exit recovery, resolved-directory binding and incomplete framing;
+- log: target/validation/decision-cli-final-ci-20261005.log;
+  SHA-256 02b9387debad016b8620d472cf920b22db2c17bcd85760723e8f1be4e809830c;
+- focused checks: seven new daemon/CLI cases cover no-console expiry, logged
+  anchors, retained bytes and restart without reissue; refusal of unsupported
+  modes, nesting and aliases; full-capacity CLI recorded-state/tail preservation
+  and refusal of active writers, invalid anchors/history or absent roots;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -141,8 +142,8 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next add explicit daemon decision configuration and anchored read-only CLI
-inspection; client projection and policy integration remain. Scientific tuning still
+Next publish acknowledged decision state through the diagnostic protocol/client;
+policy integration remains. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.

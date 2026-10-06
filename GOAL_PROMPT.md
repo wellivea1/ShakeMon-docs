@@ -80,8 +80,9 @@ degradation and background expiry under [ADR-0087](decisions/0087-acknowledged-l
 Independent decision state retains policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
 [ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds anchored storage,
 registered backend ownership/restart and receipt-gated cache adoption.
-Next add explicit daemon decision configuration and anchored read-only CLI
-inspection; client projection and policy integration remain. Picking needs qualification.
+Explicit daemon configuration and anchored read-only CLI inspection now pass
+authored checks. Next publish acknowledged decision state through the diagnostic
+protocol/client; policy integration remains. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.

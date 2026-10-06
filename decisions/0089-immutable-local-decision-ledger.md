@@ -71,6 +71,21 @@ with a distinct typed decision commit format and bounded storage worker.
    after acknowledgement; storage faults preserve the last acknowledged cache
    and require verified reopen. No scientific products or warning capabilities
    are derived from these caller-authored references.
+10. `eewd --serve --decision-root` explicitly opens the offline decision owner on
+    a storage thread. Its bounded configuration records the running binary hash,
+    exact configuration identity and synthetic/fault class. Separate non-nested
+    roots are required against events/predecessors before either creates files.
+    `--decision-demo` requires a new absent root and issues exactly one authored
+    two-second bookkeeping decision; restart without that flag does not reissue.
+    Both flags refuse capture/dry-run modes. Informational startup logging exposes
+    registration and acknowledged-head anchors for retention outside the root.
+11. `eewctl decision inspect` requires independently retained registration/hash
+    and acknowledged sequence/hash. The versioned `eewctl.decision-snapshot/1`
+    reports recorded decisions/references and verified/acknowledged heads without
+    clock recovery, acknowledgement, initialization or tail adoption. Full-capacity
+    inspection remains available; active writers, invalid anchors and corrupt
+    control history refuse. Content verification, current leases, science, warnings
+    and protective-action capability are explicitly unevaluated/unavailable.
 
 ## Evidence and limits
 
@@ -84,13 +99,18 @@ control storage, receipt-gated adoption and process-exit/resolved-path recovery.
 [Service checks](../../crates/eew-backend/src/service.rs) preserve event state and
 mode gates; [stream checks](../../crates/eew-backend/tests/session.rs) persist
 decision expiry before an incomplete client frame finishes. [STATUS](../STATUS.md)
-owns the integrated result.
+owns the integrated result. [Daemon process checks](../../apps/eewd/tests/decision_restart.rs)
+verify expiry without a console, logged anchors, immutable restart and refusal
+before creation; [CLI checks](../../apps/eewctl/tests/decision_inspect.rs) verify
+full-capacity reads, retained bytes, unacknowledged tails and refusal paths.
 
 Evidence is local component/synthetic/fault and process recovery. File and Unix
 directory flush calls are exposed; Windows directory/power-loss qualification,
 hostile directory mutation, network filesystems, signatures and deployment review
-are absent. Broader retention/continuation, explicit daemon configuration/client
-projection, referenced-content verification, complete policy evaluation/hysteresis
-and delivery remain open. Registration is available through the trusted Rust
-backend API. No scientific, notification or protective-action gate is
+are absent. Broader retention/continuation, client projection, referenced-content
+verification, complete policy evaluation/hysteresis and delivery remain open.
+The daemon uses only synthetic/fault decision ownership; historical producer
+admission remains a separate integration. Startup anchors identify their retained
+prefix; stronger rollback protection needs newer externally retained anchors.
+No scientific, notification or protective-action gate is
 passed by this ledger. No new provider access or protected evaluation occurs.
