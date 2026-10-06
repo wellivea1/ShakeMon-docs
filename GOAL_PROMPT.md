@@ -75,8 +75,9 @@ and [natural review](evidence/reports/2026-10-06-physical-natural-review-context
 preserve original criteria, masks, phase barriers and fifteen-minute floors.
 The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md)
 adds whole-product/failure checks, exact prefix and retained natural comparisons.
-Next add a regression and correct the physical StationProcessor validity/timing
-handoff, then audit the declared /5 consumed scope before physical Gate A.
+The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
+Next regress and version precision-aware consumer continuity, preserving actual
+gaps/source times, then audit the /5 scope before physical Gate A.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
 detector/picker accuracy is established. Protected selection requires Gate B
 and frozen criteria; preserve provider, host, review and deployment gates.

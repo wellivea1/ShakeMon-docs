@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit d221dd02db81fbc15b330124149fadd3f5cf4b17; no push or merge performed.
+Commit 12478be9848374058679c2c41bc59a3c7cc84815; no push or merge performed.
 
 ## Capability and last recorded checks
 
@@ -68,18 +68,18 @@ Commit d221dd02db81fbc15b330124149fadd3f5cf4b17; no push or merge performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: d221dd02db81fbc15b330124149fadd3f5cf4b17;
-- tested/committed tree: 9827dc8a0e42466568409474df75dedbe8309f85;
-- cargo xtask ci: pass; 1,962 nextest tests, one doctest, 386 selected locked Python
+- source commit: 12478be9848374058679c2c41bc59a3c7cc84815;
+- tested/committed tree: d23bf41276e46da25de9d6df7f0f808addb76fc0;
+- cargo xtask ci: pass; 1,964 nextest tests, one doctest, 386 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/compensated-product-final-ci-20261006.log;
-  SHA-256 e42f007a42851f71e5bd9aa1988601c382bd8b3f31365052d87fcd2b4251307c;
-- focused checks: twelve /5 whole-product/failure cases pass under profile ci;
-  aggregate also preserves all twelve /4 cases; production source unchanged;
-- natural checks: exact /5 DJJ prefix/gap/repeat and GSC/PASC isolation pass;
-  gap diagnostic retains 14,650 vectors, below unchanged 30,000 floor;
+- log: target/validation/physical-station-validity-final-ci-20261006.log;
+  SHA-256 d0890f448d29b08c3ee0e4935d6bc2c30c5202a39b939db365ba757b24b6a907;
+- focused checks: invalid-mask/suffix UTC and pending-history recovery pass;
+  /5 export and real consumer mode pass with original admission/no-clobber gates;
+- natural checks: exact DJJ/gap/GSC/PASC consumed bits and loss counters pass;
+  embedded producers match; standalone DJJ producer remains byte-identical;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -115,11 +115,11 @@ The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-
 The [natural /5 review](evidence/reports/2026-10-06-physical-natural-review-contexts.md) passes PASC onset-e and original GSC/PASC quiet/noisy arrays/floors.
 Old /3 count exclusion remains; physical /4-/5 masks match. Automated inspection only.
 The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md) passes unchanged criteria.
-Physical StationProcessor does not gate canonical validity; candidate timing is absent.
-Six phase barriers remain; source clock accuracy is unknown.
+The [physical consumer /2 fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) gates canonical validity, preserves suffix UTC and discards invalid history.
+Prior timing-absence finding was wrong: observe already finalizes timing.
+All 56 extra DJJ time resets fit admitted precision; consumer continuity remains open. Six phase barriers and unknown source clock accuracy remain.
 
-Private inspection root: C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-census-inspection-development-20261006,
-entry packet-v2/index.html. The packet report owns integrity/layout checks and source/execution hashes.
+The private inspection packet remains at candidate-census-inspection-development-20261006/packet-v2/index.html; its report owns integrity/layout and provenance.
 Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
 exposure and qualification of the picker-consumed path remain. Reviewer requested.
 
@@ -145,6 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next add a regression and correct the physical station adapter validity/timing handoff,
-then audit the declared /5 consumed scope before a physical Gate A verdict.
+Next add a regression and versioned precision-aware physical consumer continuity,
+retaining actual gaps and source times, then audit the /5 scope before physical Gate A.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
