@@ -29,60 +29,60 @@ false-pick rate, threshold tuning or protected evaluation is claimed. The
 [original pilot](evidence/reports/2026-10-05-continuous-candidate-development-pilot.md)
 owns reset-heavy first-hour exposure and independent native-boundary references.
 
-The backend publishes exact acknowledged lifecycle checkpoints to the console
-under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md). One bounded
-whole-owner view preserves split/merge replacements, allocation and pruning
-through deltas, catch-up and reconnect snapshots. The clock-free reader keeps
-recorded leases; storage and lease-clock failures retain prior state with explicit
-degradation. Oversized views show unavailable records; oversized catch-up requests
-resnapshot. Ephemeral transport history adds a 64 MiB serialized-product-byte
-bound. Background ticking adopts receipts and expires due leases while no UI is
-connected and while a frame is partial. An explicit new-root daemon demo adds one
-authored bookkeeping birth with a two-second lease; it has no scientific source.
-[Registered immutable history](decisions/0085-atomic-lifecycle-ledger-commits.md)
-and [eight-journal continuation](decisions/0086-bounded-immutable-lifecycle-continuation.md)
-retain their old bytes and anchors. Scientific association, source estimation,
-full decision products and broader retention remain open. Host UTC/data age,
-Windows power loss and hostile mutation remain unqualified; warnings are unavailable.
+The backend's [acknowledged event view](decisions/0087-acknowledged-lifecycle-client-view.md)
+preserves complete replacements, allocator/pruning, recorded leases and explicit
+degradation across deltas/reconnect, with background expiry and bounded transport.
+[Immutable event history](decisions/0085-atomic-lifecycle-ledger-commits.md) and
+[eight-journal continuation](decisions/0086-bounded-immutable-lifecycle-continuation.md)
+retain old bytes and anchors. A separate bounded Rust local-decision owner now
+implements issue/update/escalate/downgrade, target-set expansion/contraction,
+cancellation and expiry under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md).
+Policy/evaluation/target/evidence hashes preserve caller provenance; policy version
+and class stay fixed within an episode. Rejected commands and expiry overflow
+preserve the entire prior state. Clock-free inspection and conservative epoch
+recovery retain identity, terminal state and allocation independently of events.
+This is an in-memory component: immutable decision storage, registered backend
+ownership, reference-content verification, policy evaluation/hysteresis and full
+scientific products remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-2b3036510ac1488a83a8820bb484647b34fef0b8; source worktree clean.
+2b3593100177e624ae349a0269f20e5947c5d287; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 21 implemented / 26 partial / 49 not implemented / 1 superseded |
+| Completion rows | 21 implemented / 29 partial / 46 not implemented / 1 superseded |
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform input | Corrected versioned Steim admission with independent sample references |
 | Conditioned-count lineage | Decoder identity, hashes, resets and compatible readers implemented |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
+| Decision lifecycle | Independent bounded Rust component; immutable storage/backend/policy/delivery integration pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
-| Ground motion/decisions/public alerts/protective action | Absent |
+| Ground motion/scientific policy/public alerts/protective action | Absent |
 | Software complete / operationally qualified | false / false |
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 2b3036510ac1488a83a8820bb484647b34fef0b8;
-- tested/committed tree: cf38b7eec22a297e28d0efb7fc758126d7887296;
-- cargo xtask ci: pass; 1,874 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: 2b3593100177e624ae349a0269f20e5947c5d287;
+- tested/committed tree: 34222e79c2a3f111807d83a84c3180065d39676a;
+- cargo xtask ci: pass; 1,885 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/lifecycle-view-advertisement-fixed-final-ci-20261005.log;
-  SHA-256 1fded56654818f9748eb867926920c1ae3c4f59af0696a99e8381dc144a0772f;
-- focused checks: 34 core lifecycle/20 backend lifecycle/8 journal cases,
-  14 framed-session cases, two native daemon restart/demo cases, two console
-  projection/accessibility cases and three deterministic-demo cases;
-- the initial aggregate in target/validation/lifecycle-view-final-ci-20261005.log
-  failed the demo snapshot fingerprint after the new capability advertisement;
-  the corrected regression removes only that advertisement and exactly reproduces
-  the retained old snapshot hash. Journal identity and released vectors remain;
+- log: target/validation/decision-lifecycle-core-final-ci-20261005.log;
+  SHA-256 d503b6b32f547dee9c835f320851afbe2d04444a8ebe8e20580351dcd7a3f3ac;
+- focused checks: 45 combined lifecycle/ledger cases, including 11 new decision
+  cases for all action families, event independence, deterministic stamped replay,
+  quotas, stale/foreign identities, malformed checkpoints, lease boundaries,
+  UTC/monotonic separation, clock failure/recovery and atomic overflow. Review
+  added the retained clock-floor invariant after pruning; strict Clippy's initial
+  narrowing-cast failure was fixed with a checked fixture conversion;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -135,9 +135,8 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next implement a bounded local-decision lifecycle owner separate from event
-ownership, with explicit evidence/policy references and authored transition/clock
-recovery checks. Scientific tuning still
+Next integrate immutable local-decision revision/checkpoint storage with replay,
+bounded persistence and persist-before-adopt acknowledgement. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.

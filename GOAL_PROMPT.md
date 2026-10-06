@@ -65,9 +65,7 @@ external inputs, report an incomplete blocked campaign, never completion.
 ## Current cursor - continuous candidate evaluation and independent lifecycles
 
 Bounded capture/metadata and versioned count lineage pass; STATUS owns identities.
-Registered lifecycle ownership/restart passes under
-[ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md); scientific association,
-source/full decision products and broader retention remain open.
+Registered lifecycle ownership/restart passes under [ADR-0085](decisions/0085-atomic-lifecycle-ledger-commits.md).
 Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
 first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
 The report owns natural/gap/streaming/rollback evidence and provenance/inspection limits.
@@ -79,8 +77,10 @@ actual review. Anchored inspection and bounded continuation preserve namespace,
 revisions, lineage, old bytes and chain anchors under [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md).
 Acknowledged whole-owner views preserve replacement batches, reconnect state,
 degradation and background expiry under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
-Next implement a bounded independent local-decision lifecycle with evidence/policy
-references and authored transition/clock recovery checks. Picking needs qualification.
+A bounded independent decision lifecycle retains policy/evidence references and
+passes authored transition/clock recovery checks under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md).
+Next integrate immutable decision revision/checkpoint storage, replay, bounded
+persistence and persist-before-adopt acknowledgement. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
