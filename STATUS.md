@@ -42,15 +42,18 @@ and class stay fixed within an episode. Rejected commands and expiry overflow
 preserve the entire prior state. Clock-free inspection and conservative epoch
 recovery retain identity, terminal state and allocation independently of events.
 The [immutable decision ledger](decisions/0089-immutable-local-decision-ledger.md)
-now stores complete revision/checkpoint commits with anchored replay, bounded
-inventory/queue, separate recovery commits and an acknowledgement-before-receipt
-worker. Old bytes and accepted work survive fault/process-exit recovery; resolved
-paths stay bound across working-directory changes. Registered backend ownership,
-reference-content verification, policy evaluation/hysteresis and full scientific
-products remain open. No notification or protective action is enabled.
+stores revision/checkpoint commits with anchored replay and bounded storage/queue.
+[Registered backend ownership](../crates/eew-backend/src/decision.rs) now retains
+bootstrap/complete acknowledgement history, verifies restart and adopts exact
+receipt checkpoints after both barriers. Storage faults preserve the prior cache;
+full-capacity inspection, old bytes, accepted work and resolved paths survive
+process recovery. Independent service ownership/mode gates and background expiry
+pass authored checks, including an incomplete client frame. Explicit daemon/client
+configuration, reference-content verification, policy evaluation/hysteresis and
+full scientific products remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-472f502388f9963945d9af26eee406e7c44debfc; source worktree clean.
+0d86c3ad486eefe22b5749a0881cffff5262b68c; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -64,7 +67,7 @@ No push or merge was performed. The campaign goal remains active.
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
-| Decision lifecycle | Independent owner and anchored immutable ledger/worker; registered backend/policy/delivery integration pending |
+| Decision lifecycle | Registered backend/anchored ledger, exact acknowledged cache and background expiry; daemon/client/policy/delivery integration pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -73,20 +76,19 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 472f502388f9963945d9af26eee406e7c44debfc;
-- tested/committed tree: ec736847c1ea4844fefc379e9f227991a1639388;
-- cargo xtask ci: pass; 1,900 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: 0d86c3ad486eefe22b5749a0881cffff5262b68c;
+- tested/committed tree: dd6826b7738fdbfc08b0df6123850e04e7d2fa77;
+- cargo xtask ci: pass; 1,914 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/decision-ledger-final-ci-20261005.log;
-  SHA-256 7db18a3931d4171510c76851d0022a4be13f8440f8990ac53d4797e1a3b35f57;
-- focused checks: 60 combined lifecycle/ledger cases, including 15 new decision
-  storage cases/child helpers. Coverage includes all-action replay/pruning,
-  unchanged old bytes, full-capacity inspection, corrupt trace/chain/checkpoint,
-  rollback anchors, quotas/temporaries, writer locks, bounded queues, stamped
-  submission, acknowledgement failure, dropped receivers, lost write returns,
-  OS process-exit recovery and resolved-directory binding;
+- log: target/validation/backend-decision-owner-final-ci-20261005.log;
+  SHA-256 777a9d920fdf8fcff60e95bc722f277fd7a1b5dfaa5326f3336280bde545cbae;
+- focused checks: 14 new backend/service/stream cases, including a child helper. Coverage
+  includes exact receipt adoption, interrupted registration, unchanged old bytes,
+  complete acknowledgement history, anchored tail recovery, capacity/temporary
+  refusal, clock degradation, mode gates, unchanged events, accepted-work drain,
+  OS process-exit recovery, resolved-directory binding and incomplete framing;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -139,8 +141,8 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next register decision ownership in the backend with bootstrap/acknowledgement
-history, verified restart and receipt-gated cache adoption. Scientific tuning still
+Next add explicit daemon decision configuration and anchored read-only CLI
+inspection; client projection and policy integration remain. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.

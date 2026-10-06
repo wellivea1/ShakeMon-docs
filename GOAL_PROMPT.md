@@ -78,9 +78,10 @@ revisions, lineage, old bytes and chain anchors under [ADR-0086](decisions/0086-
 Acknowledged whole-owner views preserve replacement batches, reconnect state,
 degradation and background expiry under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
 Independent decision state retains policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
-[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds anchored replay and bounded immutable storage/worker.
-Next register backend decision ownership, bootstrap/acknowledgement history,
-verified restart and receipt-gated cache adoption. Picking needs qualification.
+[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds anchored storage,
+registered backend ownership/restart and receipt-gated cache adoption.
+Next add explicit daemon decision configuration and anchored read-only CLI
+inspection; client projection and policy integration remain. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.

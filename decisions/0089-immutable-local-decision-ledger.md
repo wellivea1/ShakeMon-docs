@@ -35,8 +35,11 @@ with a distinct typed decision commit format and bounded storage worker.
    remains usable; required recovery refuses explicitly when no quota remains.
 4. Create only absent dedicated roots. A separately trusted deterministic genesis
    anchor permits exact interrupted initialization with no existing commits.
-   Refuse foreign objects/history; preserve recognized temporary bytes. Registered
-   backend bootstrap/acknowledgement control records are the next integration.
+   Refuse foreign objects/history; preserve recognized temporary bytes. The
+   backend retains canonical `eew.backend-decision.registration/1` before genesis
+   and `eew.backend-decision.acknowledgement/1` records before cache adoption.
+   Existing registrations preserve namespace, class and limits; compatible
+   software/configuration producer identities remain recorded per new commit.
 5. Inventory, commit bytes/count, cumulative logical bytes, command references
    and the worker queue are bounded. Reserve temporary plus final logical bytes
    before promotion. File paths bind to resolved roots; reject nonregular objects.
@@ -49,6 +52,25 @@ with a distinct typed decision commit format and bounded storage worker.
    Its caller acknowledgement callback must succeed before receipt delivery;
    callback failure blocks later commands until verified reopen. Receipt state
    is the exact committed checkpoint for subsequent cache adoption.
+7. Backend startup verifies registration, the complete acknowledgement chain and
+   every referenced ledger head before writer recovery. A lost acknowledgement
+   may adopt a verified later tail only after retaining its acknowledgement.
+   Read-only inspection requires registration/head anchors retained outside the
+   root, holds the writer lock and reads no clock. Ordinary startup trusts local
+   registration custody; hashes do not provide adversarial rollback protection
+   without independent anchors.
+8. Control records are at most 16 KiB, acknowledgement count is bounded by the
+   configured commit count (at most 4,096), and at most 16 recognized temporaries
+   are retained. Control bounds are separate from the ledger byte quota. Every
+   acknowledgement rechecks all retained control hashes on the storage worker;
+   alteration, missing history or no temporary headroom prevents receipt delivery.
+9. The backend service owns decisions separately from events. Trusted producer
+   actions require matching synthetic-demo or historical-replay mode. Background
+   ticks still expire accepted decisions through mode changes, absent/paused
+   clients and incomplete framing. Cache adoption replaces the exact owner only
+   after acknowledgement; storage faults preserve the last acknowledged cache
+   and require verified reopen. No scientific products or warning capabilities
+   are derived from these caller-authored references.
 
 ## Evidence and limits
 
@@ -56,12 +78,19 @@ with a distinct typed decision commit format and bounded storage worker.
 cover action history and pruning, clock recovery, retained old bytes, anchored
 tail recovery, corruption/rollback, quotas/temporaries, unknown objects, writer
 locks, barrier/queue refusal, dropped receivers, process-exit lock release and
-resolved-directory binding. [STATUS](../STATUS.md) owns the integrated result.
+resolved-directory binding. [Backend control/cache tests](../../crates/eew-backend/src/decision/tests.rs)
+add registered interruption/restart, complete control-history checks, bounded
+control storage, receipt-gated adoption and process-exit/resolved-path recovery.
+[Service checks](../../crates/eew-backend/src/service.rs) preserve event state and
+mode gates; [stream checks](../../crates/eew-backend/tests/session.rs) persist
+decision expiry before an incomplete client frame finishes. [STATUS](../STATUS.md)
+owns the integrated result.
 
 Evidence is local component/synthetic/fault and process recovery. File and Unix
 directory flush calls are exposed; Windows directory/power-loss qualification,
 hostile directory mutation, network filesystems, signatures and deployment review
-are absent. Broader retention/continuation, registered backend ownership,
-referenced-content verification, complete policy evaluation/hysteresis and
-delivery remain open. No scientific, notification or protective-action gate is
+are absent. Broader retention/continuation, explicit daemon configuration/client
+projection, referenced-content verification, complete policy evaluation/hysteresis
+and delivery remain open. Registration is available through the trusted Rust
+backend API. No scientific, notification or protective-action gate is
 passed by this ledger. No new provider access or protected evaluation occurs.
