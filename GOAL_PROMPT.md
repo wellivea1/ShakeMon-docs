@@ -56,13 +56,13 @@ governance/device gates; this goal grants no approval or RT0 contract change.
 When a dependency is unavailable, record the exact affected criterion, evidence
 needed, and responsible external input, then continue independent useful work.
 Current dependencies include registered RT0 independent review and host/clock
-readiness, hosted-CI account availability, and later protected/prospective data,
+readiness and later protected/prospective data,
 reviewers, devices/platforms, signing/operator identities and release clearance.
 Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor - physical consumer handoff and independent lifecycles
+## Current cursor - hosted platform fixes and physical consumer handoff
 
 STATUS owns current source/aggregate and blockers. Count /3 Gate A passes for
 native 100 Hz observed vertical counts, first-sample constant prehistory and seven
@@ -77,8 +77,8 @@ The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compens
 adds whole-product/failure checks, exact prefix and retained natural comparisons.
 The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
 The [physical precision /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false resets and preserves source UTC.
-Next regress/version complete physical configuration identity, then finish the
-/5 consumed-scope audit before physical Gate A.
+Next fix host-native absolute paths in synthetic RT0 verifier fixtures; resolve
+hosted failures, then physical configuration identity and the /5 scope audit.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
 detector/picker accuracy is established. Protected selection requires Gate B and frozen criteria; preserve provider, host, review and deployment gates.
 Independent event/decision lifecycles remain under ADR-0085–0089; content,

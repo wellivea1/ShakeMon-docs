@@ -4,8 +4,7 @@
 
 Active maintainer-requested campaign: experimental software completion against
 all 96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05)
-owns sequence and acceptance; software completion and operational qualification
-remain separate. The campaign remains active.
+owns sequence and acceptance; software completion and operational qualification remain separate.
 
 Gate A **passes within the declared development scope**: native 100 Hz observed
 vertical digital counts for GSC/PASC/DJJ, first-sample constant prehistory, seven
@@ -47,7 +46,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 736964743bb7f9014ff497d19c0f87e2af25ab46; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) published; no merge.
+Commit a3ba6d05b8ce41ee433c6b7556cf1561d689776d; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -68,25 +67,27 @@ Commit 736964743bb7f9014ff497d19c0f87e2af25ab46; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 736964743bb7f9014ff497d19c0f87e2af25ab46;
-- tested/committed tree: 5cf9c95d5a3eeb810fc153c3d1817d707524376b;
-- cargo xtask ci: pass; 1,969 nextest tests, one doctest, 386 selected locked Python
-  tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
-  libmseed cases and 43,785 deterministic parser cases;
+- source commit: a3ba6d05b8ce41ee433c6b7556cf1561d689776d;
+- tested/committed tree: fe9f8376e504e1ec2c2ad165e8ec10881c569362;
+- cargo xtask ci: pass; 1,969 nextest tests, one doctest, 388 locked Python tests / one deselected;
+  23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/physical-station-precision-final-ci-20261006.log;
-  SHA-256 d11d518510563a898204a46ba0315f629a77f813ca30bd8a3c183a64e7ef8dc9;
-- focused checks: precision continuity/source UTC and real discontinuity refusal pass;
-  /5 export and real consumer mode pass with original admission/no-clobber gates;
-- natural checks: all 56 precision resets removed; exact bits/loss/other resets pass;
-  embedded producers match; standalone DJJ producer remains byte-identical;
-- formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
-  typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
+- log: target/validation/pr174-public-audit-portability-final-ci-20261006.log;
+  SHA-256 fb24c57ae1301193996432f0595d8fbe95f2a686577a4d016e0d91fdd38bb051;
+- Python audit binds the actual immutable predecessor; four frozen fixtures,
+  exact configuration/verdicts and existing numerical bounds remain unchanged;
+  retained Linux predecessor conformance and changed-source/metadata refusals pass;
+- prior /3 station and /5 example/natural checks remain pinned to 7369647;
+  consumed Rust paths are unchanged in a3ba6d0. Reports own hashes and limits;
+- formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types,
+  typos, actionlint and taplo pass.
 
-Hosted PR #174 checks are queued/running at publication; no hosted pass claimed.
-The earlier PR #171 billing/spending refusal remains historical evidence.
-Completion assessment has zero invalid/stale rows; exit 1 is expected while
-the roadmap is incomplete.
+Hosted [7369647 run](https://github.com/wellivea1/seismic-code/actions/runs/37486690772): 18 jobs passed, five failed, one canceled.
+Python portability is fixed locally; [a3ba6d0 checks](https://github.com/wellivea1/seismic-code/actions/runs/37495958847) are queued/running.
+Unix fixture paths, macOS temp symlinks, capture inventory race, Linux fingerprints/
+daemon acknowledgement, Windows parser timeouts and sanitizer cancellation remain open.
+Both repositories retain private visibility; no complete hosted pass is claimed.
+Completion assessment has zero invalid/stale rows; exit 1 is expected for the incomplete roadmap.
 
 ## Scientific cursor and exact blockers
 
@@ -142,9 +143,8 @@ exposure and qualification of the picker-consumed path remain. Reviewer requeste
 
 SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
-retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
-software complete false.
+retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next regress/version the incomplete physical configuration digest, then finish
-the /5 consumed-scope audit before physical Gate A.
+Next fix host-native absolute paths in synthetic RT0 verifier fixtures; resolve
+hosted platform failures before the physical configuration digest/scope audit.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
