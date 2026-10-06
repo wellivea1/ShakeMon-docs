@@ -68,18 +68,17 @@ Commit f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b; no push or merge performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b;
-- tested/committed tree: 7b29775268e7f421fb5145459ad7b903e9b51b9a;
-- cargo xtask ci: pass; 1,947 nextest tests, one doctest, 385 selected locked Python
+- source commit: 9fe7b60f4d19ce9d1cf076d40eb85455374bb932;
+- tested/committed tree: ee79eb4116e803690fc37893e96d0b46d212f860;
+- cargo xtask ci: pass; 1,950 nextest tests, one doctest, 386 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/complete-anchor-recovery-final-ci-v2-20261006.log;
-  SHA-256 95171d7ba7888a9361ac660d9a27dfb69896eb57fde36a9eab8dac49b8a3aab4;
-- focused checks: five capacity and nine exporter/run-generation cases pass under
-  profile ci; duplicate/late cases also pass without increasing any time limit;
-- natural check: GSC/PASC isolation matches 2,234,728 f64 values by bits;
-  71,277 raw/scalar and 34,800 canonical values pass independent checks;
+- log: target/validation/compensated-response-final-ci-v2-20261006.log;
+  SHA-256 4a7c1fc739d16f7b61cacb2f25c93709c060fd593efd52088ecf72a2511cc543;
+- focused checks: four compensated/reference/streaming/export cases pass under profile ci; strengthened /5 assertion repeat passes;
+- natural checks: nine GSC/PASC/DJJ designs and independent consumed-component arrays pass;
+  /4 artifact byte-identical; original DJJ guards retain 34,450 samples;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -112,8 +111,9 @@ of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floo
 Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
 remain. [Whole-product checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md) supply prefix/packet/gap/restart invariants.
 [Bounded recovery and natural checks](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md) supply typed failures and GSC/PASC isolation.
-Six phase barriers remain visible. GSC FIR reference difference 2.23e-8 exceeds
-1e-8; full physical Gate A remains open. Source clock accuracy is unknown.
+The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
+passes the unchanged 1e-8 coefficient criterion and preserves all masks/floors.
+Six phase barriers remain visible; full physical Gate A stays open. Source clock accuracy is unknown.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -145,6 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next diagnose the GSC FIR reference coefficients under the unchanged criterion,
-then complete independent physical arrays and required natural slices. Human labels
-remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
+Next check /5 on the retained PASC onset-e block, preserving reference uncertainty
+and warmup exclusion, then finish required natural slices before full Gate A.
+Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

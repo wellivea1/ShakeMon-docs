@@ -89,8 +89,9 @@ and the 30,000 floor. [Whole-product/natural-gap checks](evidence/reports/2026-1
 pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
 The [bounded recovery and natural multi-station check](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md)
 passes exact-mode failures and GSC/PASC isolation with timing barriers retained.
-Next diagnose the GSC FIR reference discrepancy under the unchanged criterion,
-then complete independent physical arrays and required natural slices before Gate A.
+The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
+passes nine retained designs/arrays and the original DJJ floor. Next check /5 on
+the retained PASC onset-e block, preserving its reference uncertainty and warmup exclusion.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is

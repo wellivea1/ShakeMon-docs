@@ -89,3 +89,4 @@ Accepted decisions:
 - [`0079-treat-nonzero-blockette-1001-reserved-octets-as-explicit-legacy-compatibility.md`](0079-treat-nonzero-blockette-1001-reserved-octets-as-explicit-legacy-compatibility.md)
 - [`0080-use-qualified-count-domain-passband-for-first-detector-development.md`](0080-use-qualified-count-domain-passband-for-first-detector-development.md)
 - [`0085-atomic-lifecycle-ledger-commits.md`](0085-atomic-lifecycle-ledger-commits.md)
+- [`0091-versioned-compensated-response-design.md`](0091-versioned-compensated-response-design.md)
