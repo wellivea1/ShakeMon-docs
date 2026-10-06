@@ -27,6 +27,12 @@ remain unchanged across byte-identical repeats, including the logged method-boun
 engineering fix. Five of nine assumed budget cases miss the three-second planning
 objective; no measured warning opportunity is established. Thresholds are unselected.
 
+The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
+now contains all 93 waveform/context figures, full health/reset/basis metadata
+and a blank review worklist. Rust-exported slices match all 8,874 original frame
+hashes. Integrity/layout checks pass; human/adjudicated labels and reviewer input
+remain absent. Automated layout inspection supplies no scientific labels.
+
 The backend's [acknowledged event view](decisions/0087-acknowledged-lifecycle-client-view.md)
 and [immutable event history](decisions/0085-atomic-lifecycle-ledger-commits.md) retain
 complete replacement/reconnect state and background expiry. [Eight-journal continuation](decisions/0086-bounded-immutable-lifecycle-continuation.md)
@@ -52,7 +58,7 @@ No push or merge was performed.
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform/count lineage | Versioned Steim admission and exact source/reset/count provenance with released readers |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
-| Station detection/picking | Two unselected methods, nominal proximity criteria and provisional budget; 93 actual reviews/calibration pending |
+| Station detection/picking | Two unselected methods and 93-record waveform/context packet; human reviews/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
 | Decision lifecycle | Registered daemon/ledger, acknowledged client view, expiry and anchored CLI; content/policy/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
@@ -103,9 +109,11 @@ physical calibration still reports response_unit_chain_mismatch.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
-The report links the earlier reference/exposure and original pilot provenance.
-Actual waveform-context inspection/adjudication, sampling fraction/uncertainty,
-broader continuous exposure and qualification of the picker-consumed path remain.
+Inspection root: C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-census-inspection-development-20261006,
+entry packet-v2/index.html. The packet report owns 13 authored checks, 188 artifact
+and local-link checks, preserved version 1 and all source/execution hashes.
+Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
+exposure and qualification of the picker-consumed path remain. Reviewer requested.
 
 ## Development acquisition and standing lanes
 
@@ -129,7 +137,7 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next build an inspectable census packet from retained raw/conditioned waveform,
-reset, health and reference context. Keep automated engineering inspection
-separate from human/adjudicated labels; size broader exposure from actual review
-yield. Protected selection remains behind Gate B and frozen criteria.
+Next diagnose the retained France response_unit_chain_mismatch against explicit
+provider stage units and strict admission, distinguishing unsupported conventions
+from a real inconsistency. Human labels remain an external SC-SP-01 dependency;
+protected selection remains behind Gate B and frozen criteria.

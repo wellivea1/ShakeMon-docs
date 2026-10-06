@@ -78,10 +78,11 @@ Explicit daemon configuration, anchored read-only CLI inspection and complete
 acknowledged decision views now pass authored protocol/client checks. Policy
 integration remains. [Provisional proximity criteria and warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
 retain both unselected methods and two assignments to one uncertain nominal P
-point; all 93 candidates remain unreviewed. Next inspect that census with raw
-waveform/reset/health/reference context, distinguishing automated inspection from
-human/adjudicated labels. Size broader exposure from actual review yield.
-Picking needs qualification; the planning budget establishes no warning latency.
+point; all 93 candidates remain unreviewed. The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
+now provides waveform/reset/health/reference context; human/adjudication input is
+pending. Size broader exposure from actual review yield. Next diagnose retained
+France response-unit admission; picking needs physical/vector qualification.
+The planning budget establishes no warning latency.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.

@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-10-05.
+Status date: 2026-10-06.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 21 implemented, 26 partial, 49 not_implemented, and 1 superseded.
+Current states: 21 implemented, 29 partial, 46 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -97,7 +97,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the opt-in qualified-count /3 station seam exist; the [consolidated Gate A audit](../evidence/reports/2026-10-05-impulsive-source-development-admission.md) passes within declared development scope. The [reference/exposure join](../evidence/reports/2026-10-05-primary-reference-exposure-join.md) preserves exact source/UTC/provenance, actual detector readiness and a 93-record census plan across two chronological blocks; all candidates remain unreviewed. [Provisional proximity criteria and warning budget](../evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md) retain two assignments to one uncertain nominal P point and explicit unmet planning cases without accuracy/latency claims. Actual candidate review, broader exposure and bounded tuning remain. Protected selection requires Gate B/frozen criteria; no detector accuracy or phase-picking qualification is established. |
+| SC-SP-01 | Transparent classical causal detector | partial | Unselected classical detectors and the opt-in qualified-count /3 station seam exist; the [consolidated Gate A audit](../evidence/reports/2026-10-05-impulsive-source-development-admission.md) passes within declared development scope. The [reference/exposure join](../evidence/reports/2026-10-05-primary-reference-exposure-join.md) preserves source/UTC/provenance and actual readiness across two chronological blocks. [Provisional proximity criteria and warning budget](../evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md) retain two assignments to one uncertain nominal P point without accuracy/latency claims. The [93-record private inspection packet](../evidence/reports/2026-10-06-candidate-census-inspection-packet.md) adds raw/Rust-conditioned waveform, health/reset/basis and reference context with integrity/layout checks; all candidates remain unreviewed. Human/adjudicated review, broader exposure and bounded tuning remain. Protected selection requires Gate B/frozen criteria; no detector accuracy or phase-picking qualification is established. |
 | SC-SP-02 | Justified learned/advanced challenger with continuous-noise evaluation | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-03 | Calibrated P/S uncertainty, false picks per station-hour, difficult-condition tests | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-SP-04 | CPU fallback, bounded batching delay, reproducible models | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
