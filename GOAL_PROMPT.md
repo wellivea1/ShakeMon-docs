@@ -76,11 +76,11 @@ preserve original criteria, masks, phase barriers and fifteen-minute floors.
 The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md)
 adds whole-product/failure checks, exact prefix and retained natural comparisons.
 The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
-Next regress and version precision-aware consumer continuity, preserving actual
-gaps/source times, then audit the /5 scope before physical Gate A.
+The [physical precision /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false resets and preserves source UTC.
+Next regress/version complete physical configuration identity, then finish the
+/5 consumed-scope audit before physical Gate A.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
-detector/picker accuracy is established. Protected selection requires Gate B
-and frozen criteria; preserve provider, host, review and deployment gates.
+detector/picker accuracy is established. Protected selection requires Gate B and frozen criteria; preserve provider, host, review and deployment gates.
 Independent event/decision lifecycles remain under ADR-0085–0089; content,
 policy and delivery remain open. Continue independent engineering if scientific
 promotion is blocked. Scientific association/source estimation is separate S3

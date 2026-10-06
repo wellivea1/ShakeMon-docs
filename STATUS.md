@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 12478be9848374058679c2c41bc59a3c7cc84815; no push or merge performed.
+Commit 736964743bb7f9014ff497d19c0f87e2af25ab46; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) published; no merge.
 
 ## Capability and last recorded checks
 
@@ -68,25 +68,25 @@ Commit 12478be9848374058679c2c41bc59a3c7cc84815; no push or merge performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 12478be9848374058679c2c41bc59a3c7cc84815;
-- tested/committed tree: d23bf41276e46da25de9d6df7f0f808addb76fc0;
-- cargo xtask ci: pass; 1,964 nextest tests, one doctest, 386 selected locked Python
+- source commit: 736964743bb7f9014ff497d19c0f87e2af25ab46;
+- tested/committed tree: 5cf9c95d5a3eeb810fc153c3d1817d707524376b;
+- cargo xtask ci: pass; 1,969 nextest tests, one doctest, 386 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/physical-station-validity-final-ci-20261006.log;
-  SHA-256 d0890f448d29b08c3ee0e4935d6bc2c30c5202a39b939db365ba757b24b6a907;
-- focused checks: invalid-mask/suffix UTC and pending-history recovery pass;
+- log: target/validation/physical-station-precision-final-ci-20261006.log;
+  SHA-256 d11d518510563a898204a46ba0315f629a77f813ca30bd8a3c183a64e7ef8dc9;
+- focused checks: precision continuity/source UTC and real discontinuity refusal pass;
   /5 export and real consumer mode pass with original admission/no-clobber gates;
-- natural checks: exact DJJ/gap/GSC/PASC consumed bits and loss counters pass;
+- natural checks: all 56 precision resets removed; exact bits/loss/other resets pass;
   embedded producers match; standalone DJJ producer remains byte-identical;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
-Hosted aggregate evidence remains incomplete: PR #171 last reported billing/
-spending refusal. Do not poll the unchanged account failure or claim zero-step
-jobs tested this candidate. Completion assessment has zero invalid/stale rows;
-its exit 1 is the expected incomplete-roadmap result.
+Hosted PR #174 checks are queued/running at publication; no hosted pass claimed.
+The earlier PR #171 billing/spending refusal remains historical evidence.
+Completion assessment has zero invalid/stale rows; exit 1 is expected while
+the roadmap is incomplete.
 
 ## Scientific cursor and exact blockers
 
@@ -117,9 +117,9 @@ Old /3 count exclusion remains; physical /4-/5 masks match. Automated inspection
 The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md) passes unchanged criteria.
 The [physical consumer /2 fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) gates canonical validity, preserves suffix UTC and discards invalid history.
 Prior timing-absence finding was wrong: observe already finalizes timing.
-All 56 extra DJJ time resets fit admitted precision; consumer continuity remains open. Six phase barriers and unknown source clock accuracy remain.
+The [physical consumer /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false precision resets and retains source UTC/other resets.
+Configuration provenance and the complete consumed-scope audit remain open. Six phase barriers and unknown source clock accuracy remain.
 
-The private inspection packet remains at candidate-census-inspection-development-20261006/packet-v2/index.html; its report owns integrity/layout and provenance.
 Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
 exposure and qualification of the picker-consumed path remain. Reviewer requested.
 
@@ -145,6 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next add a regression and versioned precision-aware physical consumer continuity,
-retaining actual gaps and source times, then audit the /5 scope before physical Gate A.
+Next regress/version the incomplete physical configuration digest, then finish
+the /5 consumed-scope audit before physical Gate A.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
