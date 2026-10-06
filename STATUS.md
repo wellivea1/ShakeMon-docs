@@ -41,12 +41,16 @@ Policy/evaluation/target/evidence hashes preserve caller provenance; policy vers
 and class stay fixed within an episode. Rejected commands and expiry overflow
 preserve the entire prior state. Clock-free inspection and conservative epoch
 recovery retain identity, terminal state and allocation independently of events.
-This is an in-memory component: immutable decision storage, registered backend
-ownership, reference-content verification, policy evaluation/hysteresis and full
-scientific products remain open. No notification or protective action is enabled.
+The [immutable decision ledger](decisions/0089-immutable-local-decision-ledger.md)
+now stores complete revision/checkpoint commits with anchored replay, bounded
+inventory/queue, separate recovery commits and an acknowledgement-before-receipt
+worker. Old bytes and accepted work survive fault/process-exit recovery; resolved
+paths stay bound across working-directory changes. Registered backend ownership,
+reference-content verification, policy evaluation/hysteresis and full scientific
+products remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-2b3593100177e624ae349a0269f20e5947c5d287; source worktree clean.
+472f502388f9963945d9af26eee406e7c44debfc; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -60,7 +64,7 @@ No push or merge was performed. The campaign goal remains active.
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
-| Decision lifecycle | Independent bounded Rust component; immutable storage/backend/policy/delivery integration pending |
+| Decision lifecycle | Independent owner and anchored immutable ledger/worker; registered backend/policy/delivery integration pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -69,20 +73,20 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 2b3593100177e624ae349a0269f20e5947c5d287;
-- tested/committed tree: 34222e79c2a3f111807d83a84c3180065d39676a;
-- cargo xtask ci: pass; 1,885 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: 472f502388f9963945d9af26eee406e7c44debfc;
+- tested/committed tree: ec736847c1ea4844fefc379e9f227991a1639388;
+- cargo xtask ci: pass; 1,900 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/decision-lifecycle-core-final-ci-20261005.log;
-  SHA-256 d503b6b32f547dee9c835f320851afbe2d04444a8ebe8e20580351dcd7a3f3ac;
-- focused checks: 45 combined lifecycle/ledger cases, including 11 new decision
-  cases for all action families, event independence, deterministic stamped replay,
-  quotas, stale/foreign identities, malformed checkpoints, lease boundaries,
-  UTC/monotonic separation, clock failure/recovery and atomic overflow. Review
-  added the retained clock-floor invariant after pruning; strict Clippy's initial
-  narrowing-cast failure was fixed with a checked fixture conversion;
+- log: target/validation/decision-ledger-final-ci-20261005.log;
+  SHA-256 7db18a3931d4171510c76851d0022a4be13f8440f8990ac53d4797e1a3b35f57;
+- focused checks: 60 combined lifecycle/ledger cases, including 15 new decision
+  storage cases/child helpers. Coverage includes all-action replay/pruning,
+  unchanged old bytes, full-capacity inspection, corrupt trace/chain/checkpoint,
+  rollback anchors, quotas/temporaries, writer locks, bounded queues, stamped
+  submission, acknowledgement failure, dropped receivers, lost write returns,
+  OS process-exit recovery and resolved-directory binding;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -135,8 +139,8 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next integrate immutable local-decision revision/checkpoint storage with replay,
-bounded persistence and persist-before-adopt acknowledgement. Scientific tuning still
+Next register decision ownership in the backend with bootstrap/acknowledgement
+history, verified restart and receipt-gated cache adoption. Scientific tuning still
 needs provisional warning-budget/matching rules, broader exposure and actual
 candidate review. Picking needs consumed-path qualification; protected comparison
 remains behind Gate B and frozen criteria.

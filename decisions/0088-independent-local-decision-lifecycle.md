@@ -54,7 +54,8 @@ clock failure/backwards time, conservative recovery and atomic overflow.
 [STATUS](../STATUS.md) owns the exact integrated candidate and validation log.
 
 This is an in-memory latest-state component, with caller-managed persistence
-before adoption. Immutable decision-ledger integration, registered backend
+before adoption. The distinct [immutable ledger](0089-immutable-local-decision-ledger.md)
+now supplies atomic batches/checkpoints and replay. Registered backend
 authority, referenced-content verification, complete policy/science products,
 hysteresis/outcome evaluation and notification/distribution remain open. It is
 not an operational policy engine. C3 and protective-action gates are unchanged.
