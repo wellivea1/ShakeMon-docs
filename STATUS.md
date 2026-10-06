@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-3a007b564025add15df67c73faa2ea97d8d9fbf1; source worktree clean.
+f2c27f404fca9526b1c05b033bfca5dfe475be27; source worktree clean.
 No push or merge was performed.
 
 ## Capability and last recorded checks
@@ -69,18 +69,18 @@ No push or merge was performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 3a007b564025add15df67c73faa2ea97d8d9fbf1;
-- tested/committed tree: d89ea2cdab86feaa64f2ae76a061adf7d6fce80d;
+- source commit: f2c27f404fca9526b1c05b033bfca5dfe475be27;
+- tested/committed tree: 6c4aa8b1a1007b1ac575a3a038dd384f99c458af;
 - cargo xtask ci: pass; 1,933 nextest tests, one doctest, 375 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/count-unit-final-ci-20261006.log;
-  SHA-256 e7ba3d95539c1dfafa350948193a667791add34913ce9416916c836ab13b2430;
-- focused checks: two unit-admission regressions, eleven immutable-store and two
-  development-configuration tests preserve old profiles and reject invalid units;
-- natural check: three France records / 1,236 samples match independent count,
-  time and sensitivity-normalized bit references; v3 bytes remain identical;
+- log: target/validation/physical-development-final-ci-20261006.log;
+  SHA-256 a2fad90d179e8ea2c175aa5b0538f7a658f7bcfa4ba2b7e0ec871d7cb1a44cbe;
+- focused checks: fifteen product invariance checks and all sixty exporter example
+  tests pass, including exact correction retention and existing scope/format checks;
+- natural check: 96 DJJ records / 37,231 raw and scalar samples match independent
+  bits/times/sensitivity references; all 373 correction rows remain unavailable;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -103,10 +103,14 @@ unsupported metadata, physical/vector paths, response removal, resampling,
 learned/geodetic tracks and P/S picking. No selected threshold, calibrated
 uncertainty, accuracy, false-pick rate, C1/H2, protected or prospective claim is
 established. [StationXML v4 count normalization](evidence/reports/2026-10-06-versioned-stationxml-count-unit-normalization.md)
-resolves France's declared count/counts mismatch: 1,236 samples match independent
-sensitivity-normalized m/s bit references. V2/v3 readers and old verdicts remain.
-Response removal and broader physical/vector qualification are still open; this
-component result does not expand the count-domain Gate A scope.
+retains its scoped France sensitivity check and compatible v2/v3 readers.
+The [physical development export](evidence/reports/2026-10-06-physical-detector-input-development-export.md)
+now retains exact picker-consumed values, metadata, ownership and unavailable
+states. The two-minute DJJ check passes raw/scalar integrity; its 0.03 Hz
+sensitivity anchor is refused by the existing 0.5–20 Hz correction profile.
+There are zero corrected/resampled samples or canonical vectors. Original phase
+rejection and byte-limit attempts remain intact; no tolerance was relaxed.
+This does not expand Gate A. Full physical/vector qualification remains open.
 
 Current private census root:
 C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
@@ -138,7 +142,7 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next expose the existing picker-consumed physical/three-component production path
-through a bounded development export with exact values and basis/ownership
-lineage, enabling its natural reference check. Human labels remain an external
+Next inspect and implement a defensible versioned treatment for DJJ's observed
+out-of-passband sensitivity anchor, with analytical/reference and failure checks
+before repeating the same natural block. Human labels remain an external
 SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
