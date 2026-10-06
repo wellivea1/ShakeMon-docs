@@ -80,11 +80,12 @@ retain both unselected methods and two assignments to one uncertain nominal P
 point; all 93 candidates remain unreviewed. The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
 provides waveform/reset/health/reference context; human/adjudication input is pending.
 Size broader exposure from actual review yield. France's versioned count units
-retain their scoped sensitivity check. The [physical development export](evidence/reports/2026-10-06-physical-detector-input-development-export.md)
-now exposes the exact picker-consumed path: DJJ raw/scalar checks pass, while its
-0.03 Hz sensitivity anchor is refused by the existing 0.5–20 Hz correction profile.
-Next inspect and implement a defensible versioned anchor treatment, with
-analytical/reference and failure checks before repeating the same natural block.
+retain their scoped sensitivity check. The [versioned complete anchor](evidence/reports/2026-10-06-versioned-complete-response-anchor.md)
+now admits DJJ's 0.03 Hz / 2/5 response under explicit /4, with legacy behavior
+and all bounds retained. Independent array/transfer checks pass; the short block
+does not meet unchanged edge/readiness criteria. Next compact the exact export
+to retain the original fifteen-minute block under the same bound, then check
+continuous validity, gaps/restarts and readiness before physical qualification.
 The planning budget establishes no warning latency. Protected selection stays
 behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
