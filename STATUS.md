@@ -47,7 +47,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b; no push or merge performed.
+Commit d221dd02db81fbc15b330124149fadd3f5cf4b17; no push or merge performed.
 
 ## Capability and last recorded checks
 
@@ -68,17 +68,18 @@ Commit f9ce6f1340f47bea2fbdc3404a6dae2c21d8cb1b; no push or merge performed.
 
 Latest complete local aggregate, 2026-10-06:
 
-- source commit: 9fe7b60f4d19ce9d1cf076d40eb85455374bb932;
-- tested/committed tree: ee79eb4116e803690fc37893e96d0b46d212f860;
-- cargo xtask ci: pass; 1,950 nextest tests, one doctest, 386 selected locked Python
+- source commit: d221dd02db81fbc15b330124149fadd3f5cf4b17;
+- tested/committed tree: 9827dc8a0e42466568409474df75dedbe8309f85;
+- cargo xtask ci: pass; 1,962 nextest tests, one doctest, 386 selected locked Python
   tests / one registered-schema test deselected, 23 immutable-v1/30 current-v2
   libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/compensated-response-final-ci-v2-20261006.log;
-  SHA-256 4a7c1fc739d16f7b61cacb2f25c93709c060fd593efd52088ecf72a2511cc543;
-- focused checks: four compensated/reference/streaming/export cases pass under profile ci; strengthened /5 assertion repeat passes;
-- natural checks: nine GSC/PASC/DJJ designs and independent consumed-component arrays pass;
-  /4 artifact byte-identical; original DJJ guards retain 34,450 samples;
+- log: target/validation/compensated-product-final-ci-20261006.log;
+  SHA-256 e42f007a42851f71e5bd9aa1988601c382bd8b3f31365052d87fcd2b4251307c;
+- focused checks: twelve /5 whole-product/failure cases pass under profile ci;
+  aggregate also preserves all twelve /4 cases; production source unchanged;
+- natural checks: exact /5 DJJ prefix/gap/repeat and GSC/PASC isolation pass;
+  gap diagnostic retains 14,650 vectors, below unchanged 30,000 floor;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass. The consolidated report owns hashes and limits.
 
@@ -108,19 +109,17 @@ admits DJJ's 0.03 Hz / 2/5 response under explicit /4. The [admitted-continuity 
 aligns development readiness with ADR-0036/0039 under artifact /4, retaining
 every value/time and /1-/3 result. The original fifteen-minute block has 34,450
 of 43,468 valid vectors after unchanged edge exclusions, passing the 30,000 floor.
-Its 100,880,864 bytes fit the same 128 MiB cap; five partial-boundary refusals
-remain. [Whole-product checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md) supply prefix/packet/gap/restart invariants.
+Five partial-boundary refusals remain. [Whole-product checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md) supply prefix/packet/gap/restart invariants.
 [Bounded recovery and natural checks](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md) supply typed failures and GSC/PASC isolation.
 The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md) passes the unchanged 1e-8 coefficient criterion and preserves masks/floors.
 The [natural /5 review](evidence/reports/2026-10-06-physical-natural-review-contexts.md) passes PASC onset-e and original GSC/PASC quiet/noisy arrays/floors.
 Old /3 count exclusion remains; physical /4-/5 masks match. Automated inspection only.
-Six phase barriers remain visible; full physical Gate A stays open. Source clock accuracy is unknown.
+The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md) passes unchanged criteria.
+Physical StationProcessor does not gate canonical validity; candidate timing is absent.
+Six phase barriers remain; source clock accuracy is unknown.
 
-Current private census root:
-C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-proximity-development-20261005.
-Inspection root: C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-census-inspection-development-20261006,
-entry packet-v2/index.html. The packet report owns 13 authored checks, 188 artifact
-and local-link checks, preserved version 1 and all source/execution hashes.
+Private inspection root: C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/candidate-census-inspection-development-20261006,
+entry packet-v2/index.html. The packet report owns integrity/layout checks and source/execution hashes.
 Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
 exposure and qualification of the picker-consumed path remain. Reviewer requested.
 
@@ -146,5 +145,6 @@ detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required,
 software complete false.
 
-Next extend whole-product invariants and the retained natural 2.37-second gap check to /5.
+Next add a regression and correct the physical station adapter validity/timing handoff,
+then audit the declared /5 consumed scope before a physical Gate A verdict.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.

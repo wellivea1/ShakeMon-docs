@@ -62,42 +62,28 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor - continuous candidate evaluation and independent lifecycles
+## Current cursor - physical consumer handoff and independent lifecycles
 
-Bounded capture/metadata and versioned count lineage pass; STATUS owns identities.
-Gate A passes for explicit core/station /3 native 100 Hz observed vertical counts,
-first-sample constant prehistory and seven exact profiles across GSC/PASC/DJJ.
-C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
-Anchored continuation preserves namespace, old bytes and chain anchors under
-[ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md). Whole-owner
-views preserve reconnect/degradation under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
-Independent decisions retain policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
-[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds registered storage/restart and receipt-gated adoption.
-Daemon configuration, anchored CLI inspection and acknowledged decision views
-pass protocol/client checks; policy integration remains.
-[Provisional proximity criteria and warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
-retain both unselected methods and two assignments to one uncertain nominal P
-point; all 93 candidates remain unreviewed. The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
-provides waveform/reset/health/reference context; human/adjudication input is pending.
-Size broader exposure from actual review yield. France's versioned count units
-retain their scoped sensitivity check. The [versioned complete anchor](evidence/reports/2026-10-06-versioned-complete-response-anchor.md)
-admits DJJ's 0.03 Hz / 2/5 response under explicit /4 with legacy behavior intact.
-The [admitted-continuity /4 counter](evidence/reports/2026-10-06-precision-continuity-development-readiness.md)
-aligns readiness with ADR-0036/0039, preserving every value/time and legacy result.
-The original fifteen-minute block retains 34,450 samples under unchanged guards
-and the 30,000 floor. [Whole-product/natural-gap checks](evidence/reports/2026-10-06-complete-anchor-product-invariants-and-natural-gap.md)
-pass prefix, packetization, station interleaving, cold restart and gap/reset cases.
-The [bounded recovery and natural multi-station check](evidence/reports/2026-10-06-complete-anchor-bounded-recovery-and-multistation.md)
-passes exact-mode failures and GSC/PASC isolation with timing barriers retained.
-The [compensated /5 reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
-passes nine retained designs/arrays and the original DJJ floor. The [natural /5 review](evidence/reports/2026-10-06-physical-natural-review-contexts.md)
-passes PASC onset-e and GSC/PASC quiet/noisy contexts while retaining the old /3 exclusion.
-Next extend whole-product invariants and the retained natural gap check to /5 before full Gate A.
-The planning budget establishes no warning latency. Protected selection stays
-behind Gate B and frozen criteria. No provider cap,
-protected threshold or deployment gate is relaxed. If scientific promotion is
-blocked, continue independent event/alert-action engineering.
-Scientific association/source estimation remain separate S3 work; never manufacture event/source products from station picks or claim C1/H2.
+STATUS owns current source/aggregate and blockers. Count /3 Gate A passes for
+native 100 Hz observed vertical counts, first-sample constant prehistory and seven
+exact GSC/PASC/DJJ profiles; C1 is not run and Gate B is not assessed.
+The [93-record inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
+retains unselected methods and uncertain provider references; human/adjudicated
+labels remain pending. Size broader exposure from actual review yield.
+The [compensated reference](evidence/reports/2026-10-06-compensated-response-design-and-natural-reference.md)
+and [natural review](evidence/reports/2026-10-06-physical-natural-review-contexts.md)
+preserve original criteria, masks, phase barriers and fifteen-minute floors.
+The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compensated-product-invariants-and-natural-gap.md)
+adds whole-product/failure checks, exact prefix and retained natural comparisons.
+Next add a regression and correct the physical StationProcessor validity/timing
+handoff, then audit the declared /5 consumed scope before physical Gate A.
+The short gap diagnostic still fails its 30,000 floor; no warning latency or
+detector/picker accuracy is established. Protected selection requires Gate B
+and frozen criteria; preserve provider, host, review and deployment gates.
+Independent event/decision lifecycles remain under ADR-0085–0089; content,
+policy and delivery remain open. Continue independent engineering if scientific
+promotion is blocked. Scientific association/source estimation is separate S3
+work; never manufacture it from station picks or claim C1/H2.
 
 ## Each deliverable
 
