@@ -86,6 +86,18 @@ with a distinct typed decision commit format and bounded storage worker.
     inspection remains available; active writers, invalid anchors and corrupt
     control history refuse. Content verification, current leases, science, warnings
     and protective-action capability are explicitly unevaluated/unavailable.
+12. `eew.backend-decision.view/1` carries the complete acknowledged checkpoint,
+    registration/head/checkpoint identities, current writer and storage/lease-clock
+    degradation through protocol-3 diagnostic products. The read-only client
+    validates canonical bytes, authority, evidence class and limits without
+    recovery or reference verification. Qualification flags remain false. Event
+    and decision replacements share one delta when both change. Joint snapshot,
+    delta-count and sequence preflight precedes store mutation; bounded views
+    retain metadata without partial records and retry when publication capacity
+    changes. Unchanged unavailable views create no idle revisions. Ephemeral
+    serialized transport history retains its 64 MiB bound. Products displays
+    recorded decision actions, references and clocks without countdowns or
+    delivery state; mode-incompatible views expose unavailability.
 
 ## Evidence and limits
 
@@ -103,11 +115,20 @@ owns the integrated result. [Daemon process checks](../../apps/eewd/tests/decisi
 verify expiry without a console, logged anchors, immutable restart and refusal
 before creation; [CLI checks](../../apps/eewctl/tests/decision_inspect.rs) verify
 full-capacity reads, retained bytes, unacknowledged tails and refusal paths.
+[Whole-view publication checks](../../crates/eew-backend/src/service/lifecycle_view/decision_tests.rs)
+cover pre-acknowledgement exclusion, combined deltas, reconnect/catch-up/pruning,
+expiry, clock/storage degradation, mode changes and resource recovery. The
+partial-frame check now observes the expiry delta before finishing the command;
+the real daemon reconnect check reads its exact expired acknowledged head.
+[Typed client projection](../../apps/eew-console/src/projection/decision.rs)
+rejects corrupt or inflated qualification state; [accessibility checks](../../apps/eew-console/src/a11y.rs)
+verify recorded details and claim limits in the accessible tree. These checks
+provide no rendered native-window or independent accessibility qualification.
 
 Evidence is local component/synthetic/fault and process recovery. File and Unix
 directory flush calls are exposed; Windows directory/power-loss qualification,
 hostile directory mutation, network filesystems, signatures and deployment review
-are absent. Broader retention/continuation, client projection, referenced-content
+are absent. Broader retention/continuation, referenced-content
 verification, complete policy evaluation/hysteresis and delivery remain open.
 The daemon uses only synthetic/fault decision ownership; historical producer
 admission remains a separate integration. Startup anchors identify their retained

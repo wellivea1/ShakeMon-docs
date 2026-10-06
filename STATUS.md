@@ -37,25 +37,26 @@ degradation across deltas/reconnect, with background expiry and bounded transpor
 retain old bytes and anchors. A separate bounded Rust local-decision owner now
 implements issue/update/escalate/downgrade, target-set expansion/contraction,
 cancellation and expiry under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md).
-Policy/evaluation/target/evidence hashes preserve caller provenance; policy version
-and class stay fixed within an episode. Rejected commands and expiry overflow
-preserve the entire prior state. Clock-free inspection and conservative epoch
-recovery retain identity, terminal state and allocation independently of events.
+Caller references and fixed episode policy/class survive atomic rejection,
+clock-free inspection and conservative epoch recovery independently of events.
 The [immutable decision ledger](decisions/0089-immutable-local-decision-ledger.md)
 stores revision/checkpoint commits with anchored replay and bounded storage/queue.
 [Registered backend ownership](../crates/eew-backend/src/decision.rs) now retains
-bootstrap/complete acknowledgement history, verifies restart and adopts exact
-receipt checkpoints after both barriers. Storage faults preserve the prior cache;
-full-capacity inspection, old bytes, accepted work and resolved paths survive
-process recovery. Independent service ownership/mode gates and background expiry
-pass authored checks, including an incomplete client frame. Explicit offline
+complete acknowledgement history and adopts exact receipts after verified restart.
+Faults preserve the prior cache; background expiry/process recovery pass authored
+checks, including an incomplete client frame. Explicit offline
 [daemon ownership](../apps/eewd/src/serve/decision.rs) and [anchored CLI inspection](../apps/eewctl/tests/decision_inspect.rs)
 now preserve registered history, full-capacity reads and verified tails. Client
-projection, reference-content verification, policy evaluation/hysteresis and full
-scientific products remain open. No notification or protective action is enabled.
+projection now carries complete acknowledged decision checkpoints through one
+combined event/decision delta, catch-up and reconnect. Canonical typed readers
+reject corruption and qualification inflation; recorded actions, references,
+clocks and degradation reach the accessible Products view. Resource-bounded
+views retain metadata and recover when space returns without idle revisions.
+Reference-content verification, policy evaluation/hysteresis, full scientific
+products and delivery remain open. No protective action is enabled.
 
 Source branch: codex/steim-initial-difference. Source commit
-99e5f22a5f4c08eb75aa0dc7f423fc39cca2271b; source worktree clean.
+c0ff6bfeae4022fbf93493ec5817d36e03372dfd; source worktree clean.
 No push or merge was performed. The campaign goal remains active.
 
 ## Capability and last recorded checks
@@ -69,7 +70,7 @@ No push or merge was performed. The campaign goal remains active.
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
 | Station detection/picking | Two-method readiness/reference join and 93-record census plan; actual review/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable restart/continuation; scientific products pending |
-| Decision lifecycle | Registered daemon/ledger, exact acknowledged cache, background expiry and anchored CLI inspection; client/policy/delivery integration pending |
+| Decision lifecycle | Registered daemon/ledger, acknowledged protocol/client view, background expiry and anchored CLI inspection; content verification/policy/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -78,18 +79,19 @@ No push or merge was performed. The campaign goal remains active.
 
 Latest complete local aggregate, 2026-10-05:
 
-- source commit: 99e5f22a5f4c08eb75aa0dc7f423fc39cca2271b;
-- tested/committed tree: 9cf5ff456c8ccec30c8a0ed57d863b483bb78740;
-- cargo xtask ci: pass; 1,921 nextest tests, one doctest, 357 selected locked Python tests,
+- source commit: c0ff6bfeae4022fbf93493ec5817d36e03372dfd;
+- tested/committed tree: a3f6cffe14d27d20d7c580fd181928ea776615b4;
+- cargo xtask ci: pass; 1,931 nextest tests, one doctest, 357 selected locked Python tests,
   one registered-schema test deselected, 23 immutable-v1/30 current-v2 libmseed
   cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/decision-cli-final-ci-20261005.log;
-  SHA-256 02b9387debad016b8620d472cf920b22db2c17bcd85760723e8f1be4e809830c;
-- focused checks: seven new daemon/CLI cases cover no-console expiry, logged
-  anchors, retained bytes and restart without reissue; refusal of unsupported
-  modes, nesting and aliases; full-capacity CLI recorded-state/tail preservation
-  and refusal of active writers, invalid anchors/history or absent roots;
+- log: target/validation/decision-view-final-ci-20261005.log;
+  SHA-256 0a9d34abe997c884296a6b5928051275feb1ec7afd50104e9f47fb80b315e4d1;
+- focused checks: eight new backend view cases and two typed/accessibility cases
+  cover exact checkpoints, pre-acknowledgement exclusion, combined deltas,
+  reconnect/pruning, clock/storage/mode degradation and publication recovery.
+  Extended daemon/partial-frame checks read the published expired owner. Legacy
+  snapshot fingerprints are reproduced after removing only the new advertisement;
 - formatting, strict Clippy, doctests/Rustdoc, dependency policy, Python
   lint/types, typos, actionlint and taplo pass.
 
@@ -142,8 +144,7 @@ qualification and labelled detector/picker evaluation remain. SC-SP-06/SC-RA-12
 remain partial for scientific source/protocol/full decision products and broader retention.
 Matrix: 97 total / 96 required, zero invalid/stale rows, software complete false.
 
-Next publish acknowledged decision state through the diagnostic protocol/client;
-policy integration remains. Scientific tuning still
-needs provisional warning-budget/matching rules, broader exposure and actual
-candidate review. Picking needs consumed-path qualification; protected comparison
-remains behind Gate B and frozen criteria.
+Next record provisional development warning-budget, timing/matching and duplicate
+criteria for the retained continuous candidates. Broader exposure and actual
+candidate review remain necessary. Picking needs consumed-path qualification;
+protected comparison remains behind Gate B and frozen criteria.

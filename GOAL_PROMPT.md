@@ -72,17 +72,17 @@ The report owns natural/gap/streaming/rollback evidence and provenance/inspectio
 C1 is not run and Gate B is not assessed; historical verdicts remain unchanged.
 The chronological pilot and phase-reference/exposure join retain both unselected
 methods, native owners and actual readiness; 93 candidates remain unreviewed.
-Tuning needs provisional warning-budget/matching rules, broader exposure and
-actual review. Anchored inspection and bounded continuation preserve namespace,
-revisions, lineage, old bytes and chain anchors under [ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md).
-Acknowledged whole-owner views preserve replacement batches, reconnect state,
-degradation and background expiry under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
-Independent decision state retains policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
-[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds anchored storage,
-registered backend ownership/restart and receipt-gated cache adoption.
-Explicit daemon configuration and anchored read-only CLI inspection now pass
-authored checks. Next publish acknowledged decision state through the diagnostic
-protocol/client; policy integration remains. Picking needs qualification.
+Anchored continuation preserves namespace, old bytes and chain anchors under
+[ADR-0086](decisions/0086-bounded-immutable-lifecycle-continuation.md). Whole-owner
+views preserve reconnect/degradation under [ADR-0087](decisions/0087-acknowledged-lifecycle-client-view.md).
+Independent decisions retain policy/evidence under [ADR-0088](decisions/0088-independent-local-decision-lifecycle.md);
+[ADR-0089](decisions/0089-immutable-local-decision-ledger.md) adds registered
+storage/restart and receipt-gated adoption.
+Explicit daemon configuration, anchored read-only CLI inspection and complete
+acknowledged decision views now pass authored protocol/client checks. Policy
+integration remains. Next record provisional development timing/matching,
+duplicate and warning-budget criteria for the retained continuous candidates;
+actual review and broader exposure remain necessary. Picking needs qualification.
 Protected selection stays behind Gate B and frozen criteria. No provider cap,
 protected threshold or deployment gate is relaxed. If scientific promotion is
 blocked, continue independent event/alert-action engineering.
