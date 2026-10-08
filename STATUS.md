@@ -1,4 +1,4 @@
-# Project status — 2026-10-06
+# Project status — 2026-10-08
 
 ## Current goal and milestone
 
@@ -46,7 +46,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit a3ba6d05b8ce41ee433c6b7556cf1561d689776d; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit cfd513923da77e4d21cab908b8c0705dfb743371; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -65,27 +65,27 @@ Commit a3ba6d05b8ce41ee433c6b7556cf1561d689776d; [draft PR #174](https://github.
 | Ground motion/scientific policy/public alerts/protective action | Absent |
 | Software complete / operationally qualified | false / false |
 
-Latest complete local aggregate, 2026-10-06:
+Latest complete local aggregate, 2026-10-08:
 
-- source commit: a3ba6d05b8ce41ee433c6b7556cf1561d689776d;
-- tested/committed tree: fe9f8376e504e1ec2c2ad165e8ec10881c569362;
-- cargo xtask ci: pass; 1,969 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- source commit: cfd513923da77e4d21cab908b8c0705dfb743371;
+- tested/committed tree: c16e5ad038070ee62a403ae4c3eb5a6f392b7182;
+- cargo xtask ci: pass; 1,974 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/pr174-public-audit-portability-final-ci-20261006.log;
-  SHA-256 fb24c57ae1301193996432f0595d8fbe95f2a686577a4d016e0d91fdd38bb051;
-- Python audit binds the actual immutable predecessor; four frozen fixtures,
-  exact configuration/verdicts and existing numerical bounds remain unchanged;
-  retained Linux predecessor conformance and changed-source/metadata refusals pass;
+- log: target/validation/platform-fixtures-capture-final-ci-20261008.log;
+  SHA-256 0fc2d03f5ad0a1a1e52b9700e6f7841fd92f58480044d34a90b61418fc040974;
+- focused: 20 storage, 19 acquisition-owner, six RT0 and two full parser checks pass;
+  fresh non-following metadata and at most three whole observations preserve
+  finalized-file, permission/type and exhausted-retry failures; native fixture paths refuse relatives;
 - prior /3 station and /5 example/natural checks remain pinned to 7369647;
-  consumed Rust paths are unchanged in a3ba6d0. Reports own hashes and limits;
+  station/DSP source is unchanged in cfd5139. Reports own hashes and limits;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass.
 
-Hosted [7369647 run](https://github.com/wellivea1/seismic-code/actions/runs/37486690772): 18 jobs passed, five failed, one canceled.
-Python portability is fixed locally; [a3ba6d0 checks](https://github.com/wellivea1/seismic-code/actions/runs/37495958847) are queued/running.
-Unix fixture paths, macOS temp symlinks, capture inventory race, Linux fingerprints/
-daemon acknowledgement, Windows parser timeouts and sanitizer cancellation remain open.
+Hosted [a3ba6d0 run](https://github.com/wellivea1/seismic-code/actions/runs/37495958847): 19 jobs passed, four failed, one canceled; Linux Python passed.
+[cfd5139 checks](https://github.com/wellivea1/seismic-code/actions/runs/37795158741) are queued/running: native fixtures, canonical macOS TMPDIR,
+storage recovery and one worker await hosted confirmation. Context-package job keeps 100,000 cases/limits with a 120-minute budget.
+Demo fingerprints/Linux daemon restart remain open; eager fixture parsing explains unnecessary context-harness work.
 Both repositories retain private visibility; no complete hosted pass is claimed.
 Completion assessment has zero invalid/stale rows; exit 1 is expected for the incomplete roadmap.
 
@@ -145,6 +145,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next fix host-native absolute paths in synthetic RT0 verifier fixtures; resolve
-hosted platform failures before the physical configuration digest/scope audit.
+Next remove eager bundled-fixture parsing from the context-package fuzz harness,
+preserving all cases/limits; then resolve hosted failures before the physical digest/scope audit.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
