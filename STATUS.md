@@ -46,7 +46,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit cfd513923da77e4d21cab908b8c0705dfb743371; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit 6b6ebc3f2b63e3907a632312204f381c2365d148; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -67,25 +67,25 @@ Commit cfd513923da77e4d21cab908b8c0705dfb743371; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-08:
 
-- source commit: cfd513923da77e4d21cab908b8c0705dfb743371;
-- tested/committed tree: c16e5ad038070ee62a403ae4c3eb5a6f392b7182;
-- cargo xtask ci: pass; 1,974 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- source commit: 6b6ebc3f2b63e3907a632312204f381c2365d148;
+- tested/committed tree: ba28ebdc89e081318e195eb1855786c2a554fbe5;
+- cargo xtask ci: pass; 1,975 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/platform-fixtures-capture-final-ci-20261008.log;
-  SHA-256 0fc2d03f5ad0a1a1e52b9700e6f7841fd92f58480044d34a90b61418fc040974;
-- focused: 20 storage, 19 acquisition-owner, six RT0 and two full parser checks pass;
-  fresh non-following metadata and at most three whole observations preserve
-  finalized-file, permission/type and exhausted-retry failures; native fixture paths refuse relatives;
+- log: target/validation/context-harness-lazy-fixture-final-ci-v2-20261008.log;
+  SHA-256 3da0b36a715ee80256f1d8476f10ce9284636944be486f01b9fab2b3ddb7a657;
+- five focused context-harness checks pass: raw/unknown inputs skip fixture decoding;
+  valid raw input still reaches production admission/integrity/parser checks;
+  all seven mutations, maximum-plus-one refusal, corpus and campaign limits remain;
 - prior /3 station and /5 example/natural checks remain pinned to 7369647;
-  station/DSP source is unchanged in cfd5139. Reports own hashes and limits;
+  station/DSP source is unchanged in 6b6ebc3. Reports own hashes and limits;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass.
 
-Hosted [a3ba6d0 run](https://github.com/wellivea1/seismic-code/actions/runs/37495958847): 19 jobs passed, four failed, one canceled; Linux Python passed.
-[cfd5139 checks](https://github.com/wellivea1/seismic-code/actions/runs/37795158741) are queued/running: native fixtures, canonical macOS TMPDIR,
-storage recovery and one worker await hosted confirmation. Context-package job keeps 100,000 cases/limits with a 120-minute budget.
-Demo fingerprints/Linux daemon restart remain open; eager fixture parsing explains unnecessary context-harness work.
+Hosted [cfd5139 run](https://github.com/wellivea1/seismic-code/actions/runs/37795158741): Linux/coverage each fail only two demo fingerprints; prior storage/RT0/daemon/parser checks pass.
+macOS: 1,972/1,975 pass; two demo fingerprints and native non-UTF-8 fixture creation fail.
+Windows: 1,973/1,974 pass; native collector deadline fails. Coverage reports 28 MB of free space.
+[6b6ebc3 checks](https://github.com/wellivea1/seismic-code/actions/runs/37801895935) are queued/running; old context campaign was superseded; 100,000 cases/limits remain.
 Both repositories retain private visibility; no complete hosted pass is claimed.
 Completion assessment has zero invalid/stale rows; exit 1 is expected for the incomplete roadmap.
 
@@ -145,6 +145,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next remove eager bundled-fixture parsing from the context-package fuzz harness,
-preserving all cases/limits; then resolve hosted failures before the physical digest/scope audit.
+Next adapt the non-UTF-8 fixture to native filesystem constraints while testing
+the same Rust refusal; then demo/collector/disk failures before the physical digest/scope audit.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
