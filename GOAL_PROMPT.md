@@ -77,8 +77,8 @@ The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compens
 adds whole-product/failure checks, exact prefix and retained natural comparisons.
 The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
 The [physical precision /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false resets and preserves source UTC.
-Next adapt the non-UTF-8 fixture to native filesystem constraints with the same Rust refusal;
-then demo/collector/disk failures, physical configuration identity and /5 scope audit.
+Next diagnose product-level demo fingerprints while preserving pinned results;
+then hosted fixture/coverage/collector checks, physical configuration identity and /5 scope audit.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
 detector/picker accuracy is established. Protected selection requires Gate B and frozen criteria; preserve provider, host, review and deployment gates.
 Independent event/decision lifecycles remain under ADR-0085–0089; content,
