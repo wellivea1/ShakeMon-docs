@@ -28,11 +28,12 @@ remain unchanged across byte-identical repeats, including the logged method-boun
 engineering fix. Five of nine assumed budget cases miss the three-second planning
 objective; no measured warning opportunity is established. Thresholds are unselected.
 
-The [private inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
-now contains all 93 waveform/context figures, full health/reset/basis metadata
-and a blank review worklist. Rust-exported slices match all 8,874 original frame
-hashes. Integrity/layout checks pass; human/adjudicated labels and reviewer input
-remain absent. Automated layout inspection supplies no scientific labels.
+The [count inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
+retains all 93 count-domain figures. The [physical review packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md)
+now contains all 284 waveform/context figures, complete products/typed declines,
+shared health/reset/basis context and a blank 284-row worklist. Integrity,
+ownership/grid/mask, exact parent/CSV and automated layout checks pass.
+Human/adjudicated labels and reviewer input remain absent; no labels are inferred.
 
 The backend's [acknowledged event view](decisions/0087-acknowledged-lifecycle-client-view.md)
 and [immutable event history](decisions/0085-atomic-lifecycle-ledger-commits.md) retain
@@ -58,7 +59,7 @@ Commit 6a6796fbc6902bf8f9f660b6c0b050069b20abe0; [draft PR #174](https://github.
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform/count lineage | Versioned Steim and StationXML v4 count units; exact provenance and released readers |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
-| Station detection/picking | Count packet and actual physical census: 284 candidates / 52 unreviewed picks; actual state ranges/refusals available; labels/calibration pending |
+| Station detection/picking | Count and physical review packets ready: 284 physical candidates / 52 unreviewed picks; exact products/state/refusals retained; labels/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
 | Decision lifecycle | Registered daemon/ledger, acknowledged client view, expiry and anchored CLI; content/policy/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
@@ -81,6 +82,9 @@ Latest complete local aggregate, 2026-10-09:
   all 232 declines now have typed reasons/measurement bits; 284 candidates / 52 picks remain unreviewed; no calibrated readiness or accuracy is claimed;
 - original demo trace/four pins remain unchanged; JUnit has 1,995 cases, no errors/failures;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types and repository lints pass.
+
+Latest preparation: [physical inspection packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md), 576 files / 697,007,129 bytes;
+all 284 figures and exact blank CSV checked. Source is unchanged; the aggregate above remains applicable.
 
 Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013): Windows completes tests/docs/parser smoke and uploads usable JUnit (1,977 pass).
 Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
@@ -134,6 +138,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next prepare the physical product/context review packet using the actual diagnostic ranges and candidate dispositions.
+Next implement bounded referenced-content verification for recorded local-decision provenance (SC-AP-04).
 Hosted execution waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
