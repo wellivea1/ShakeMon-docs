@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-10-08.
+Status date: 2026-10-09.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 21 implemented, 29 partial, 46 not_implemented, and 1 superseded.
+Current states: 20 implemented, 30 partial, 46 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -179,7 +179,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-QG-01 | Rust formatting/check/Clippy/nextest/doctest/Rustdoc/deny | implemented | Configured full Rust/code gate and prior passing runs exist; latest recorded aggregate in [STATUS](../STATUS.md). No new test result is implied by this document refactor. |
 | SC-QG-02 | Documentation check command | superseded | ADR-0003 removed the aggregate document validator; [publication boundary](../policies/PUBLISHING.md). |
 | SC-QG-03 | Maintained Python locked/linted/typed/tested | implemented | Locked offline sync, format/lint/type/test tooling exists; [Python gate](../evidence/reports/2026-08-26-python-quality-gate.md). |
-| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | implemented | Supported-OS CI/artifacts retain historical execution evidence. [6b6ebc3 execution](https://github.com/wellivea1/seismic-code/actions/runs/37801895935) completes all 16 sanitizer jobs, including 100,000 context cases; Linux/macOS demo fingerprints, native filename fixture and coverage disk pressure remain. d758420 tests the same native Rust filename refusal and limits coverage build storage; full local CI passes, [hosted verification](https://github.com/wellivea1/seismic-code/actions/runs/37807611471) pending. Prior Windows collector deadline remains unclosed; [STATUS](../STATUS.md) owns current evidence. No complete hosted pass is claimed; [CI contract](ci-and-branch-protection.md). |
+| SC-QG-04 | Supported-OS CI and diagnosable JUnit/coverage artifacts | partial | [d758420 execution](https://github.com/wellivea1/seismic-code/actions/runs/37807611471) passes all 16 sanitizer jobs and Windows Rust tests/collector; Windows docs/parser completion and Linux/macOS demo pins remain. JUnit emitted into a nested path and was not uploaded; prior implemented state overstated current artifact evidence. e335177 fixes the path and gives only Windows a 60-minute job budget, preserving per-test/collector limits. Local XML/focused checks pass; [current hosted verification](https://github.com/wellivea1/seismic-code/actions/runs/37907055013) and usable JUnit/coverage artifacts remain required. Exact-byte synthetic demo traces are retained for diagnosis; [STATUS](../STATUS.md), [CI contract](ci-and-branch-protection.md). |
 | SC-QG-05 | Versioned gate inventory, metric freeze, protected access, and result contracts | implemented | Gate inventory, registration/result/access schemas and validation exist; [gate registry](../evidence/reports/2026-08-12-gate-registry.md). Individual scientific/qualification verdicts remain separate. |
 
 ## External inputs and scope

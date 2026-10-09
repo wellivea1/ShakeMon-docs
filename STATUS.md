@@ -1,4 +1,4 @@
-# Project status — 2026-10-08
+# Project status — 2026-10-09
 
 ## Current goal and milestone
 
@@ -46,13 +46,13 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit d7584206373e37ce6cea34d194c9fbc8f5b0856b; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit e335177229dbc0da25ccb2a94d0a3237715a668e; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 21 implemented / 29 partial / 46 not implemented / 1 superseded |
+| Completion rows | 20 implemented / 30 partial / 46 not implemented / 1 superseded |
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform/count lineage | Versioned Steim and StationXML v4 count units; exact provenance and released readers |
 | Gate A / C1 / Gate B | Scoped /3 development pass / not run / not assessed |
@@ -67,27 +67,27 @@ Commit d7584206373e37ce6cea34d194c9fbc8f5b0856b; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-08:
 
-- source commit: d7584206373e37ce6cea34d194c9fbc8f5b0856b;
-- tested/committed tree: 5bd9e946673f3096ed38103378c751a6ec0b86b3;
-- cargo xtask ci: pass; 1,976 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- code/aggregate commit: d50407306189f1db15bf7ffdf1d2d7c87a3708dd;
+- tested/committed tree: 8a92753def43b7cddc8659214c66380e1b68e303;
+- cargo xtask ci: pass; 1,977 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/native-filename-coverage-final-ci-20261008.log;
-  SHA-256 e105a2fc6ddba24e427fa73c3aea149ac4a13c82bc210f8250fd6802c106517c;
-- ten focused topology checks pass: native invalid-name conversion refuses both roots;
-  valid Unicode is preserved; macOS EILSEQ creation refusal now follows the Rust check;
-  coverage uses limited debug symbols/no incremental cache; hosted verification pending;
+- log: target/validation/bundled-demo-trace-final-ci-20261008.log;
+  SHA-256 90b708979a5e9721e4437851f77233d3ee4785656723a714e551c3b945ce8eb4;
+- four focused demo checks pass; exact journal/snapshot export retains all four pins;
+  independent rehashing agrees; trace contains 17 synthetic products and refuses overwrite;
+  e335177 changes only CI configuration: four cases/XML at upload path and lint checks pass;
 - prior /3 station and /5 example/natural checks remain pinned to 7369647;
-  station/DSP source is unchanged in d758420. Reports own hashes and limits;
+  station/DSP source is unchanged in e335177. Reports own hashes and limits;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass.
 
-Hosted [6b6ebc3 run](https://github.com/wellivea1/seismic-code/actions/runs/37801895935): all 16 sanitizer jobs pass, including the full 100,000-case context campaign.
-Linux/coverage: 1,974/1,976 pass; only two demo fingerprints fail. Coverage reports 46 MB free.
-macOS: 1,973/1,976 pass; two demo fingerprints and native invalid-name creation fail.
-Prior cfd5139 Windows collector deadline remains unclosed; 6b6ebc3 Windows was superseded: 1,374 pass / one abort / 600 unrun.
-[d758420 checks](https://github.com/wellivea1/seismic-code/actions/runs/37807611471) are pending. Both repositories remain private; no complete hosted pass is claimed.
-Completion assessment has zero invalid/stale rows; exit 1 is expected for the incomplete roadmap.
+Hosted [d758420 run](https://github.com/wellivea1/seismic-code/actions/runs/37807611471): all 16 sanitizer jobs pass, including the complete 100,000-case context campaign.
+Linux/macOS/coverage: 1,975/1,977 pass; only two demo pins fail. macOS filename checks now pass.
+Windows: all 1,976 Rust tests/collector pass; doctests canceled at about 45 minutes; parser smoke unrun.
+JUnit was emitted into a nested path and not uploaded. Coverage has no low-disk warning; its artifact remains unverified.
+[e335177 checks](https://github.com/wellivea1/seismic-code/actions/runs/37907055013) have started. Both repositories remain private; no complete hosted pass is claimed.
+SC-QG-04 is partial until artifact/platform verification; assessment has zero invalid/stale rows, expected exit 1.
 
 ## Scientific cursor and exact blockers
 
@@ -145,6 +145,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next diagnose product-level demo fingerprints without changing pinned results;
-then hosted fixture/coverage/collector checks before the physical digest/scope audit.
+Next retrieve and compare native demo traces while preserving the four pinned expectations;
+verify JUnit/Windows completion, then the physical configuration digest/scope audit.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
