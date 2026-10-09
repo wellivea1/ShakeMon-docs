@@ -46,7 +46,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 1d1fb5babe4cd95cf77f0000f63e12750d1a7649; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit f7bf96ab4560429a40c432099ee04311faf39f40; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -67,23 +67,23 @@ Commit 1d1fb5babe4cd95cf77f0000f63e12750d1a7649; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-09:
 
-- code/aggregate commit: 1d1fb5babe4cd95cf77f0000f63e12750d1a7649; tree: f9468cdcf5c4d7d97a6f1287d941b5beb4dc438c;
-- cargo xtask ci: pass; 1,985 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- code/aggregate commit: f7bf96ab4560429a40c432099ee04311faf39f40; tree: 1309fc0b49b0ca909414c2613016c2acbdee8bab;
+- cargo xtask ci: pass; 1,988 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/physical-configuration-final-ci-v2-20261009.log;
-  SHA-256 7321c37e9843b0f72dc57f38da4549f168686d796d3fd0874e7a95724e3c6b83;
-- 127 focused checks/two exporters pass; /4 binds full settings/actual detector and rebuilds rate-derived state;
+- log: target/validation/physical-rollback-final-ci-20261009.log;
+  SHA-256 e4238bb04cfb58a0bb709793477a936439620a506750101a8a4b52dfef9ca170;
+- 130 focused checks/two exporters pass; /5 restores failed-frame scientific state/counters and exact picks on retry;
 - retained natural checks pass 2,608,879 exact f64 comparisons; all consumed bits,
-  times/loss/resets match /3 except three version identities; producer bytes match;
-- original demo trace/four pins remain unchanged; JUnit has 1,985 cases, no errors/failures;
+  times/loss/resets match /4 except three version identities; producer bytes match;
+- original demo trace/four pins remain unchanged; JUnit has 1,988 cases, no errors/failures;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types and repository lints pass.
 
 Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013): Windows completes tests/docs/parser smoke and uploads usable JUnit (1,977 pass).
 Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
 Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
 All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
-The [1d1fb5b run](https://github.com/wellivea1/seismic-code/actions/runs/37924001355) refuses all 24 jobs before steps: account payment/spending-limit failure.
+The [f7bf96a run](https://github.com/wellivea1/seismic-code/actions/runs/37930656983) refuses all 24 jobs before steps: account payment/spending-limit failure.
 This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
 Both repositories remain private; no complete hosted pass or merge is claimed.
 Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
@@ -119,7 +119,8 @@ The [physical consumer /2 fix](evidence/reports/2026-10-06-physical-station-vali
 Prior timing-absence finding was wrong: observe already finalizes timing.
 The [physical consumer /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false precision resets and retains source UTC/other resets.
 [Physical /4 provenance](evidence/reports/2026-10-09-physical-station-configuration-provenance.md) binds full configuration and rebuilds rate-derived state; natural bits/receipts match.
-Consumed-scope/late completion-clock failure recovery remain open; six phase barriers and unknown source clock accuracy remain.
+[Physical consumer /5 recovery](evidence/reports/2026-10-09-physical-station-frame-rollback.md) restores failed-frame state/counters and preserves natural bits/receipts.
+Consumed-scope qualification remains open; six phase barriers and unknown source clock accuracy remain.
 
 Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
 exposure and qualification of the picker-consumed path remain. Reviewer requested.
@@ -145,6 +146,5 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next reproduce and bound physical /4 late completion-clock/timing failure recovery;
-then finish the /5 consumed-scope audit. Hosted execution waits for owner billing correction.
+Next finish the consolidated /5 consumed-scope audit. Hosted execution waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
