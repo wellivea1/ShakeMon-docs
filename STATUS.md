@@ -46,12 +46,13 @@ Complete event/decision views share one delta; typed console readers preserve
 recorded actions/clocks and explicit storage, lease-clock, mode and resource
 unavailability. Resource recovery and accessible Products details pass authored
 checks. [Offline reference byte verification](decisions/0092-offline-decision-reference-content-verification.md)
-covers all retained commits, pruned decisions and earlier producers without
-qualifying custody or semantics. Policy/hysteresis, scientific products and
+covers complete retained references. [Decision continuation](decisions/0093-bounded-immutable-decision-continuation.md) now preserves
+eight journals, exact revisions/allocator/references and predecessor locks through
+handoff, restart and byte audit. Custody/semantics, policy, scientific products and
 delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 0d90e96863286cc3f663a2e8f37dfee49cf17f95; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) remains draft; no merge.
+Commit 4a52a1eaa46b3e05b046d835130fe5b1e1db0e52; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) remains draft; no merge.
 
 ## Capability and last recorded checks
 
@@ -63,7 +64,7 @@ Commit 0d90e96863286cc3f663a2e8f37dfee49cf17f95; [draft PR #174](https://github.
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Count and physical review packets ready: 284 physical candidates / 52 unreviewed picks; exact products/state/refusals retained; labels/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
-| Decision lifecycle | Registered ledger/client view/expiry, anchored CLI and complete retained-reference byte audit; custody/semantics/policy/delivery pending |
+| Decision lifecycle | Registered ledger/client view/expiry, eight-journal continuation and full-chain byte audit; custody/semantics/policy/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -72,19 +73,20 @@ Commit 0d90e96863286cc3f663a2e8f37dfee49cf17f95; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-09:
 
-- code/aggregate commit: 0d90e96863286cc3f663a2e8f37dfee49cf17f95; tree: 95634f35ad107f1097fecbe2493e93efb3ae5a2a;
-- cargo xtask ci: pass; 2,003 nextest tests, one doctest, 388 locked Python tests / one deselected;
-  23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
-- platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/decision-content-final-ci-retry-20261009.log;
-  SHA-256 a8155fbe702a602194b4096435da2e0727bc508a07a9a94083fe607fa83a6a07;
-- twenty ledger tests, six CLI tests and strict package Clippy pass; all declared artifact roles, historical/pruned state,
-  producer changes, source/artifact bytes, missing/corrupt/oversized content, limits/deadlines and verified tails are checked;
-- [ADR-0092](decisions/0092-offline-decision-reference-content-verification.md) owns the opt-in raw-SHA-256 profile and limits;
-  logical target/event binding, custody and policy/scientific validity remain unverified; no warning capability is inferred;
-- initial aggregate failed only unescaped CLI Rustdoc markup after all 2,003 Rust tests passed; repair and full retry pass;
-  both run logs/JUnit remain. Final retained JUnit has 2,003 cases and zero errors/failures;
-- formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types and repository lints pass.
+- aggregate commit: 2e70969059c5a35e019e1e605b5bbb86adfc372b; tree: aa9f4b6193ac84cc8ec0ac9ddc4b66570c704dfd;
+- cargo xtask ci: pass; 2,015 nextest tests, one doctest, 388 locked Python tests / one deselected;
+  23 legacy/30 current libmseed cases and 43,785 deterministic parser cases;
+- Windows x86_64 MSVC / Rust 1.97.0, one compilation job and one test worker;
+- log: target/validation/decision-continuation-final-ci-retry-20261009.log;
+  SHA-256 63a759e7122f3c0646507c05bd0030a4ce809ad830025d1ec6d3241c5371d523;
+- retained JUnit: 2,015 cases, zero errors/failures; SHA-256 a7919ae0ad7e784ea048a89012ca182cb62fe1c9b48f1c319beecfe11b7bd5f0;
+- 54 focused checks pass: full quotas, exact state/bytes, revisions/policy/targets/pruning, lost acknowledgements,
+  interruption/conflict, eight-journal locks/audit and actual daemon restart; [ADR-0093](decisions/0093-bounded-immutable-decision-continuation.md) owns limits/readers;
+- initial aggregate failed before tests on host paging capacity; one confirmed idle task linker was stopped
+  after five minutes. Serial retry passes with unchanged source/criteria; both logs remain;
+- subsequent 4a52a1e restores existing UTF-8 README text and one CLI separator; all 80 CLI cases, format/spelling/diff
+  checks pass. No scientific/continuation behavior changes; the full aggregate is pinned to 2e70969 above;
+- strict Clippy/Rustdoc, dependency policy, Python lint/types and repository checks pass.
 
 Prior [actual physical diagnostics](evidence/reports/2026-10-09-actual-physical-station-diagnostics.md) retain exact products,
 source-grid ranges and typed dispositions. The [physical inspection packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md)
@@ -94,7 +96,7 @@ Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/run
 Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
 Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
 All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
-The [0d90e96 run](https://github.com/wellivea1/seismic-code/actions/runs/37966199675) refuses all 24 jobs before steps: account payment/spending-limit failure.
+The [4a52a1e run](https://github.com/wellivea1/seismic-code/actions/runs/37974260605) refuses all 24 jobs before steps: account payment/spending-limit failure.
 This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
 Both repositories remain private; no complete hosted pass or merge is claimed.
 Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
@@ -142,6 +144,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next implement bounded immutable continuation for stopped registered local-decision storage (SC-RA-12).
+Next implement declared versioned schema/identity checks for offline decision references (SC-AP-04).
 Hosted execution waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
