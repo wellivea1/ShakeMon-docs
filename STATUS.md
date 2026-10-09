@@ -7,7 +7,8 @@ Maintainer-authorized campaign: experimental software completion against all
 M1–M7; software completion and operational qualification remain separate.
 The [Opus 5.5 Max consultation](evidence/reports/2026-10-09-implementation-architecture-consultation.md)
 reorders implementation toward actual historical event/source products. M1/D1
-is current; it has not been delivered. [Planning/15](planning/15-live-scientific-backend-console-integration-plan.md#15-immediate-action)
+is current; its external phase-input/session boundary is implemented, while
+association/location/arrival producers remain pending. [Planning/15](planning/15-live-scientific-backend-console-integration-plan.md#15-immediate-action)
 owns D1/D2. S2 scientific selection proceeds independently; qualified H2 remains
 pending. Existing ledger/audit/host/registration expansion is frozen except
 concrete defects or real consumer needs. Full validation is batched at integrated
@@ -17,11 +18,12 @@ feature/milestone delivery; final all-required campaign acceptance is unchanged.
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 30 partial / 46 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 31 partial / 45 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | User-testable backend, waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Unselected; 284 physical candidates / 52 unreviewed picks: 19 S, 33 indeterminate, zero P; human labels pending |
 | Event/decision lifecycle | Existing acknowledged owners, immutable eight-journal continuation, byte audits and event-reference binding; actual science/policy/custody/delivery pending |
+| External phase input | Bounded STP reader/session /3; exact origin/offset, metadata epoch support/refusals; amplitudes and scientific consumers pending |
 | Association/location/magnitude | No authoritative data-derived end-to-end implementation |
 | Ground motion/scientific policy/public alerts/protective action | Absent |
 | Software complete / operationally qualified | false / false |
@@ -56,10 +58,10 @@ claim follows. Broader response-removal/live qualification remains open.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Last runtime candidate: b4820772b77810b6aa5a566f3c90f1a16a36837b;
-tree 6f4e70fc4e93957129060ee381b9b20660d411a6. Current deliverable changes only
-process/planning documents. Own unreleased travel wrapper was archived and removed;
-its exact files, numerical finding and failed checks remain in the consultation.
+Last full local aggregate candidate: b4820772b77810b6aa5a566f3c90f1a16a36837b;
+tree 6f4e70fc4e93957129060ee381b9b20660d411a6. Current draft increment:
+4bbd1d5b8854ba03d5ff35945b98a920e33112c0, external STP phase/session admission.
+The earlier travel wrapper remains archived; no standalone travel capability.
 
 - `cargo xtask ci` passed on that runtime candidate: 2,023 Rust tests, one doctest,
   388 locked Python tests / one deselected, 23 legacy/30 current libmseed cases,
@@ -76,17 +78,28 @@ its exact files, numerical finding and failed checks remain in the consultation.
   own compatible continuation and byte audit. None qualifies scientific policy.
 - Initial aggregate failed before tests from disk exhaustion; package-scoped
   xtask cleanup reclaimed 56.0 GiB, then the same-source serial retry passed.
-- Completion assessment remains expected incomplete exit 1; no rows changed here.
-- Rework checks pass: seven UTF-8 documents, spelling/diffs, 36 local links,
-  four retained hashes and all 16 archived file hashes. Runtime/matrix/frozen
-  records are unchanged; no new full aggregate was needed for these documents.
+- Current draft checks: 157 backend tests, three authored STP checks and one
+  explicitly executed natural conformance test: all 477 observations in five
+  existing permitted development files match the independent Python reader.
+  Original phase/receipt hashes remain unchanged. Strict Clippy passes for
+  ingest/backend/CLI/daemon/console; formats, spelling and diffs pass.
+- Compact record: target/validation/stp-phase-boundary-validation-20261009.json.
+  Phase references retain their own origin, raw rows and uncalibrated quality;
+  catalog disagreements do not rebase arrivals. Missing/ambiguous metadata and
+  out-of-session observations refuse support; external sources need no waveform.
+- Schema 3 adds phase references; schemas 1/2 and default waveform /2 remain.
+  An initial output-capability entry changed the pinned demo; it was removed,
+  and unchanged demo fingerprints pass. Full aggregate is deferred to the
+  integrated M1/D1 candidate; this draft increment is not that acceptance.
+- SC-AD-09 is now partial; amplitudes/other providers and scientific consumption
+  remain open. Completion assessment remains expected incomplete exit 1.
 
 [Earlier hosted execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013)
 passed Windows tests/docs/parser (1,977 Rust cases) and all 16 sanitizers, including
 100,000 context cases. Linux/macOS/coverage failed the old demo byte-pin comparison;
 the subsequent conformance fix retains exact structure and the existing numerical
 bound. These earlier-head results are not complete current-head native/coverage evidence.
-[Runtime-head hosted run](https://github.com/wellivea1/seismic-code/actions/runs/37983430876)
+[Last-aggregate hosted run](https://github.com/wellivea1/seismic-code/actions/runs/37983430876)
 refused all 24 jobs before steps for account payment/spending-limit failure.
 SC-QG-04 stays partial; owner billing correction and applicable native/coverage
 execution remain required. Do not repeatedly retry unchanged billing failures.
@@ -111,9 +124,9 @@ Both repositories remain private; no merge or complete hosted pass is claimed.
 
 ## One next bounded action
 
-Implement the D1 external STP phase-input/session boundary with focused Python
-reference, identity/epoch/time and refusal checks, as the first consumer-backed
-increment of the historical association/location/arrival feature. Then continue
-that feature through existing lifecycle/backend/client owners; retain retrospective
-reference/modeled availability labels. No standalone travel-time CLI or new audit
-framework. All 96 required criteria and applicable scientific/deployment gates remain.
+Implement the scoped Rust association/location consumer for admitted external
+phase onsets, sharing arrival arithmetic and existing lifecycle/backend/client
+owners. Derive hypotheses and source estimates from observations, keeping provider
+header grouping/origin/geometry as comparison references rather than inferred
+answers. Retain modeled availability and uncalibrated/unknown uncertainty.
+All 96 required criteria and scientific/deployment gates remain; M1 is incomplete.
