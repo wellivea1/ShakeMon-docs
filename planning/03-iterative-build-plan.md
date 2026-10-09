@@ -1,6 +1,6 @@
 # Iterative Implementation Plan
 
-_Last reviewed: 2026-09-08. Workflow authority: [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)._
+_Last reviewed: 2026-10-09 under maintainer direction and the [implementation consultation](../evidence/reports/2026-10-09-implementation-architecture-consultation.md). Workflow authority: [ADR-0081](../decisions/0081-proportionate-development-and-bounded-task-completion.md)._
 
 ## 1. Finishable tasks
 
@@ -30,9 +30,11 @@ Engineering tests are evidence without a separate research registration.
 Versioned run settings and results normally provide enough development lineage.
 Scientific claims still require the evidence class and clocks in document 02.
 
-Use focused tests while editing and the configured full aggregate once for the
-integrated code merge candidate. Rerun only for changes or failures that affect
-it. Documentation-only tasks use links, consistency, and diff checks.
+Use focused package/consumer tests and relevant Clippy while editing. Run the
+configured full aggregate once at integrated feature/milestone exit, before PR
+readiness, merge or release, and after relevant cross-cutting changes. A draft
+increment is not a new aggregate candidate. Repeat only for relevant changes or
+failures. Documentation-only tasks use links, consistency, and diff checks.
 Full-system completion, new sanitizer campaigns, and scientific replays are
 not automatic checks for every edit.
 
@@ -150,8 +152,10 @@ not inherit its one-shot/private-execution protocol.
 | 14 | Prospective shadow | Frozen lineages and independently reviewable exposure |
 | 15 | Region/sensor expansion | Repeat affected gates without inherited confidence |
 
-These are release dependencies, not a prohibition on useful engineering
-scaffolding. Do not consume an unvalidated scientific result downstream.
+These are promotion dependencies. Development implementation may consume
+explicitly labelled authored, external-reference or unselected inputs. No
+scientific claim may rely on an unvalidated upstream result. Retrospective
+references and assumed availability do not establish causal system detection.
 The first profile uses conventional seismic input and a transparent detector;
 GNSS, DAS, broader response families, finite-source expansion, and speculative
 GIS do not block that slice.
@@ -160,19 +164,35 @@ GIS do not block that slice.
 
 The concrete cursor is in STATUS and the selectable backlog in GOAL_PROMPT.
 
-1. Finish the pending qualified-count production/reference engineering contract.
-2. Inspect and validate the narrow natural development path; fix diagnosed
-   defects with normal development iterations.
-3. Complete a bounded development acquisition integration using existing owners.
-4. Select a transparent detector/picker using continuous development and then
-   protected evaluation.
-5. Deliver revisioned association/location through the historical backend/UI.
-6. Continue through impact, decisions, live scientific shadow, and alert delivery.
+1. M1: deliver actual historical event/source products through the backend and
+   console. D1 adds bounded external phase input, multi-hypothesis association,
+   point-source location and shared arrival arithmetic. D2 explicitly selects
+   admitted /5 development processing, adds unselected system-onset hypotheses
+   and independent causal station motion. See [planning/15](15-live-scientific-backend-console-integration-plan.md#15-immediate-action).
+2. M2: evolving provisional magnitude, source prediction, independent observed
+   motion, explicit fusion/disagreement, intensity and site impact.
+3. M3: site policy into existing decision records and local preview/timeline;
+   applicable C3/mode gates still control notification presentation.
+4. M4: signed distribution, expiry/cancel, reconnect, reconstruction and
+   separate post-event outcomes with boundary failure/recovery checks.
+5. M5: the same pipeline in an authorized bounded development live-shadow mode;
+   no new activation, provider request or qualified timing claim is implied.
+6. M6: remaining required adapters, sensor/source tracks and fallback, retaining
+   all matrix commitments and repeating the gates affected by each expansion.
+7. M7: reliability, review, supported platforms, packaging, SBOM/provenance and
+   final all-required software-completion evidence.
 
-Items 2 and 3 can proceed independently where inputs permit. Do not substitute
-more host-verifier or review-preparation tooling for a blocked external review.
-Historical UI work is limited to concrete defects, accessibility, misleading
-state, and views needed by new authoritative products.
+S2 proceeds as an independent selection lane: human labels, continuous exposure,
+Gate B, frozen protected evaluation, challengers and calibration. It gates
+promotion and qualified H2 claims, not labelled S3–S6 development integration.
+Natural diagnostics require actual permitted coincident multi-station inputs;
+authored fixtures cannot substitute for natural evidence.
+
+Freeze lifecycle, ledger, audit, host and registration expansion except a
+demonstrated defect or a consuming feature need. Do not substitute more review
+preparation for unavailable reviewers. Reuse existing scientific kernels and
+consumer provenance; add an intermediate schema or CLI only for an actual use.
+Historical UI work serves concrete defects, accessibility and new product views.
 
 ## 7. Deployment gates stay strong
 
@@ -191,8 +211,13 @@ campaign until its prerequisites actually pass.
 
 For routine work, retain code/tests and the commit/PR description. For a
 material scientific gate, retain one consolidated result/report and link it.
-Update STATUS once and only the completion rows affected. Use one ADR for a
+Update STATUS at feature/milestone delivery or a blocker change; update affected
+completion rows when state, evidence or remaining work changes materially.
+GOAL_PROMPT remains stable, without a cursor or chronology. Use one ADR for a
 durable decision with alternatives, not for every implementation detail.
+Batch publication around coherent feature milestones. Routine milestones do
+not require a report; material scientific evaluations retain one consolidated
+report. Keep the final campaign aggregate and evidence requirements intact.
 
 A task is complete when its deliverable and relevant checks are complete.
 A stage exits when its usable behavior, evidence, capability row, and claims

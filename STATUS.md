@@ -2,148 +2,118 @@
 
 ## Current goal and milestone
 
-Active maintainer-requested campaign: experimental software completion against
-all 96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md#active-completion-campaign--2026-09-05)
-owns sequence and acceptance; software completion and operational qualification remain separate.
+Maintainer-authorized campaign: experimental software completion against all
+96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md) owns stable acceptance and
+M1–M7; software completion and operational qualification remain separate.
+The [Opus 5.5 Max consultation](evidence/reports/2026-10-09-implementation-architecture-consultation.md)
+reorders implementation toward actual historical event/source products. M1/D1
+is current; it has not been delivered. [Planning/15](planning/15-live-scientific-backend-console-integration-plan.md#15-immediate-action)
+owns D1/D2. S2 scientific selection proceeds independently; qualified H2 remains
+pending. Existing ledger/audit/host/registration expansion is frozen except
+concrete defects or real consumer needs. Full validation is batched at integrated
+feature/milestone delivery; final all-required campaign acceptance is unchanged.
 
-Gate A passes for two declared development representations: native 100 Hz
-observed vertical counts with /3 first-sample conditioning and seven profiles
-under the [count audit](evidence/reports/2026-10-05-impulsive-source-development-admission.md),
-and exact GSC/PASC/DJJ physical /5 configurations under the [consumed-scope audit](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md).
-The physical scope is 100-to-50 Hz, 0.5–20 Hz, supported response families and
-canonical Z/N/E on Windows MSVC, with station /5 validity, source-time, complete
-product/state and rollback checks. Original masks, floors, gap and unavailable
-states remain. These passes establish development readiness, not picker accuracy
-or warning capability. Automated implementer inspection only; C1 not run,
-Gate B not assessed, no human/blinded/independent review claimed.
-
-The [reference/exposure join](evidence/reports/2026-10-05-primary-reference-exposure-join.md)
-owns exact provider phase provenance, actual method readiness and two chronological
-DJJ blocks. The [proximity census and provisional warning budget](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
-now retain two method-specific assignments to one uncertain nominal P point.
-Crossings are +10.394/+20.394 ms; confirmation wait is 50 ms for all 93 candidates.
-Every candidate remains unreviewed. These sample-domain offsets are not pick
-error, P identification, EEW latency or accuracy. Criteria and original joins
-remain unchanged across byte-identical repeats, including the logged method-bound
-engineering fix. Five of nine assumed budget cases miss the three-second planning
-objective; no measured warning opportunity is established. Thresholds are unselected.
-
-The [count inspection packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
-retains all 93 count-domain figures. The [physical review packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md)
-now contains all 284 waveform/context figures, complete products/typed declines,
-shared health/reset/basis context and a blank 284-row worklist. Integrity,
-ownership/grid/mask, exact parent/CSV and automated layout checks pass.
-Human/adjudicated labels and reviewer input remain absent; no labels are inferred.
-
-The backend's [acknowledged event view](decisions/0087-acknowledged-lifecycle-client-view.md)
-and [immutable event history](decisions/0085-atomic-lifecycle-ledger-commits.md) retain
-complete replacement/reconnect state and background expiry. [Eight-journal continuation](decisions/0086-bounded-immutable-lifecycle-continuation.md)
-preserves old bytes and anchors. A distinct [local-decision owner](decisions/0088-independent-local-decision-lifecycle.md)
-and [registered immutable ledger](decisions/0089-immutable-local-decision-ledger.md)
-retain caller-authored actions, policy/evidence provenance, acknowledged receipts,
-restart, explicit daemon ownership and anchored clock-free CLI inspection.
-Complete event/decision views share one delta; typed console readers preserve
-recorded actions/clocks and explicit storage, lease-clock, mode and resource
-unavailability. Resource recovery and accessible Products details pass authored
-checks. [Offline reference byte verification](decisions/0092-offline-decision-reference-content-verification.md)
-covers complete retained references. [Decision continuation](decisions/0093-bounded-immutable-decision-continuation.md) preserves
-eight journals, exact state/references and predecessor locks through handoff/restart.
-[Anchored event binding](decisions/0094-anchored-decision-event-reference-binding.md) resolves complete retained/pruned histories against
-exact revisions, producer/record hashes and original acknowledgement prefixes under both chains' locks.
-Custody, target/policy schemas, scientific products and delivery remain open. No notification or protective action is enabled.
-
-Source branch: codex/steim-initial-difference; source worktree clean.
-Commit b4820772b77810b6aa5a566f3c90f1a16a36837b; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) remains draft; no merge.
-
-## Capability and last recorded checks
+## Capability and last valid scientific gate
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 30 partial / 46 not implemented / 1 superseded |
-| Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
-| Waveform/count lineage | Versioned Steim and StationXML v4 count units; exact provenance and released readers |
+| Completion rows | 20 implemented / 30 partial / 46 not implemented / 1 superseded; zero invalid/stale |
+| Historical playback | User-testable backend, waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
-| Station detection/picking | Count and physical review packets ready: 284 physical candidates / 52 unreviewed picks; exact products/state/refusals retained; labels/calibration pending |
-| Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
-| Decision lifecycle | Registered ledger/client view/expiry, eight-journal continuation, byte audit and exact event-reference binding; target/policy/custody/science/delivery pending |
-| Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
-| Registered RT0 provider run | No recorded run; activation remains no-go |
-| Association/location/magnitude | No authoritative end-to-end implementation |
+| Station detection/picking | Unselected; 284 physical candidates / 52 unreviewed picks: 19 S, 33 indeterminate, zero P; human labels pending |
+| Event/decision lifecycle | Existing acknowledged owners, immutable eight-journal continuation, byte audits and event-reference binding; actual science/policy/custody/delivery pending |
+| Association/location/magnitude | No authoritative data-derived end-to-end implementation |
 | Ground motion/scientific policy/public alerts/protective action | Absent |
 | Software complete / operationally qualified | false / false |
 
-Latest complete local aggregate, 2026-10-09:
+[Count Gate A](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
+is native 100 Hz observed vertical counts, /3 first-sample constant prehistory,
+seven exact GSC/PASC/DJJ profiles. [Physical Gate A](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md)
+is exact /5 development configurations: 100-to-50 Hz, 0.5–20 Hz, admitted
+response families/units, canonical Z/N/E and Windows MSVC. Identity, epochs,
+causality, source time, validity, product/state and rollback checks pass in scope.
+Backend still defaults to the legacy physical response profile; exact /5
+application selection is a demonstrated D2 gap, not a completed capability.
+These input passes establish development readiness, not picker accuracy/warnings.
 
-- aggregate commit: b4820772b77810b6aa5a566f3c90f1a16a36837b; tree: 6f4e70fc4e93957129060ee381b9b20660d411a6;
-- cargo xtask ci: pass; 2,023 nextest tests, one doctest, 388 locked Python tests / one deselected;
-  23 legacy/30 current libmseed cases and 43,785 deterministic parser cases;
-- Windows x86_64 MSVC / Rust 1.97.0, one compilation job and one test worker;
-- log: target/validation/decision-event-binding-final-ci-retry-20261009.log;
-  SHA-256 8df6404d0f6580cd5be81cdbd05adaf15636c7d3a0b70bad6ada3a0901020173;
-- retained JUnit: 2,023 cases, zero errors/failures; SHA-256 ae48ea797733d40c337af5f5421ec9b6f13ca2d8b918312be556e3d762858ce7;
-- 97 focused checks pass: pruned/continued histories, exact schemas/producer/record hashes,
-  missing/foreign identities, mixed classes, tail prefixes, retained locks and bounds; [ADR-0094](decisions/0094-anchored-decision-event-reference-binding.md) owns scope/readers;
-- initial aggregate ran no tests: host disk filled while compiling xtask. Package-scoped development
-  cleanup reclaimed 56.0 GiB; same-source serial retry passes with unchanged criteria. Both logs remain;
-- strict Clippy/Rustdoc, dependency policy, Python lint/types and repository checks pass.
+The [physical census](evidence/reports/2026-10-09-physical-classical-station-products-development-census.md)
+uses four single-station contexts on different days; no coincident multi-station
+natural association window is established. [Actual diagnostics](evidence/reports/2026-10-09-actual-physical-station-diagnostics.md)
+retain products, ranges and typed dispositions. The [physical packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md)
+has all 284 figures/context records and a blank worklist; the [count packet](evidence/reports/2026-10-06-candidate-census-inspection-packet.md)
+has all 93 figures. Human/adjudicated/blinded/independent labels remain absent.
+The [reference join](evidence/reports/2026-10-05-primary-reference-exposure-join.md)
+and [proximity/budget diagnostic](evidence/reports/2026-10-05-primary-development-proximity-and-warning-budget.md)
+retain uncertain provider references and unselected methods; sample-domain offsets
+and assumed warning budgets establish no accuracy or measured warning opportunity.
 
-Prior [actual physical diagnostics](evidence/reports/2026-10-09-actual-physical-station-diagnostics.md) retain exact products,
-source-grid ranges and typed dispositions. The [physical inspection packet](evidence/reports/2026-10-09-physical-candidate-inspection-packet.md)
-retains all 284 figures/context records and blank worklist; human review remains absent. Scientific input paths/settings are unchanged.
+Four original fifteen-minute floors pass; the short natural-gap diagnostic still
+fails 30,000 with 14,650 remaining. PASC count warmup exclusion, six phase barriers,
+unknown source clock accuracy and original masks remain. No selected threshold,
+calibrated coverage, false-pick rate, C1/H2, protected/prospective or warning-latency
+claim follows. Broader response-removal/live qualification remains open.
 
-Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013): Windows completes tests/docs/parser smoke and uploads usable JUnit (1,977 pass).
-Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
-Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
-All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
-The [b482077 run](https://github.com/wellivea1/seismic-code/actions/runs/37983430876) refused all 24 jobs before steps: account payment/spending-limit failure.
-This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
-Both repositories remain private; no complete hosted pass or merge is claimed.
-Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
+## Source and last recorded checks
 
-## Scientific cursor and exact blockers
+Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
+Last runtime candidate: b4820772b77810b6aa5a566f3c90f1a16a36837b;
+tree 6f4e70fc4e93957129060ee381b9b20660d411a6. Current deliverable changes only
+process/planning documents. Own unreleased travel wrapper was archived and removed;
+its exact files, numerical finding and failed checks remain in the consultation.
 
-The [Steim correction](evidence/reports/2026-09-08-steim-decoder-correction.md) and
-[ADR-0084](decisions/0084-versioned-project-owned-steim-decoding.md) own current
-sample admission and compatible legacy readers. The Gate A audit retains prior
-GSC/PASC results and DJJ natural/gap references. PASC's emergent reference remains
-inside warmup; no success is inferred. Provider reference uncertainty and natural
-gap cause remain unknown.
+- `cargo xtask ci` passed on that runtime candidate: 2,023 Rust tests, one doctest,
+  388 locked Python tests / one deselected, 23 legacy/30 current libmseed cases,
+  43,785 deterministic parser cases; strict Clippy/Rustdoc, dependency and repository checks.
+- Windows x86_64 MSVC / Rust 1.97.0; one build job and one test worker.
+- Log: target/validation/decision-event-binding-final-ci-retry-20261009.log;
+  SHA-256 8df6404d0f6580cd5be81cdbd05adaf15636c7d3a0b70bad6ada3a0901020173.
+- JUnit: 2,023 cases, zero failures/errors; SHA-256
+  ae48ea797733d40c337af5f5421ec9b6f13ca2d8b918312be556e3d762858ce7.
+- 97 focused event-reference checks pass; [ADR-0094](decisions/0094-anchored-decision-event-reference-binding.md)
+  owns exact emitted revisions, complete/pruned histories, original acknowledgement
+  prefixes and retained locks. [ADR-0093](decisions/0093-bounded-immutable-decision-continuation.md)
+  and [ADR-0092](decisions/0092-offline-decision-reference-content-verification.md)
+  own compatible continuation and byte audit. None qualifies scientific policy.
+- Initial aggregate failed before tests from disk exhaustion; package-scoped
+  xtask cleanup reclaimed 56.0 GiB, then the same-source serial retry passed.
+- Completion assessment remains expected incomplete exit 1; no rows changed here.
+- Rework checks pass: seven UTF-8 documents, spelling/diffs, 36 local links,
+  four retained hashes and all 16 archived file hashes. Runtime/matrix/frozen
+  records are unchanged; no new full aggregate was needed for these documents.
 
-The count /3 scope excludes zero-state, other rates/float samples, unsupported
-profiles and physical/vector paths. The [physical /5 scope audit](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md)
-owns exact response/unit/time/delay, natural-set, complete-product and failure
-proofs plus exclusions. Four original fifteen-minute input floors pass; the
-short-gap diagnostic still fails 30,000 with 14,650 remaining. Original count
-PASC warmup exclusion, six phase barriers and unknown source clock accuracy
-remain. No selected threshold, calibrated uncertainty, accuracy, false-pick
-rate, C1/H2, protected/prospective or measured warning-latency claim follows.
-Broader response-removal/live qualification and detector/picker evaluation remain.
+[Earlier hosted execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013)
+passed Windows tests/docs/parser (1,977 Rust cases) and all 16 sanitizers, including
+100,000 context cases. Linux/macOS/coverage failed the old demo byte-pin comparison;
+the subsequent conformance fix retains exact structure and the existing numerical
+bound. These earlier-head results are not complete current-head native/coverage evidence.
+[Runtime-head hosted run](https://github.com/wellivea1/seismic-code/actions/runs/37983430876)
+refused all 24 jobs before steps for account payment/spending-limit failure.
+SC-QG-04 stays partial; owner billing correction and applicable native/coverage
+execution remain required. Do not repeatedly retry unchanged billing failures.
+Both repositories remain private; no merge or complete hosted pass is claimed.
 
-Actual human/adjudication input, sampling fraction/uncertainty, broader continuous
-exposure and qualification of the picker-consumed path remain. Reviewer requested.
+## External dependencies and standing lanes
 
-## Development acquisition and standing lanes
+- Human/adjudication input, sampling uncertainty and broader continuous exposure
+  gate S2 selection/calibration and stronger SC-SP-01 evidence. Do not tune on
+  protected data or manufacture labels. They do not block labelled M1 development.
+- Registered RT0 remains no-go pending [independent review](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md),
+  [host/clock remediation](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md)
+  and activation. No new host mutation or live run occurred.
+- Last bounded EPOS-France capture remains September 8: three records / 1,560
+  bytes, one metadata snapshot and three pinned receipts. Read-back/metadata
+  wiring passed; receipt UTC, trusted age and complete exposure remain unqualified.
+  Standing health is absent; no active capture handle is established.
+- EPOS-France: CC BY 4.0, Epos-France (1962), RLBP, DOI 10.15778/RESIF.FR.
+  SCEDC retains separate private terms. Any new acquisition needs actual authority.
+- H1 user testing remains available. Public release/visibility, redistribution,
+  external warning, notification qualification and protective action remain gated.
 
-- Last bounded EPOS-France daemon run remains September 8: three raw records /
-  1,560 bytes, one metadata snapshot and three pinned receipts. Read-back and
-  metadata wiring pass; receipt UTC, trusted age and complete exposure are
-  unqualified/unknown. Standing health is absent.
-- EPOS-France retains CC BY 4.0/provider attribution: Epos-France (1962), RLBP,
-  DOI 10.15778/RESIF.FR. SCEDC retains its separate private source-terms identity.
-- Registered RT0 remains blocked by independent review, host/clock remediation
-  and activation: [review inventory](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md)
-  and [host result](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md).
-  No host remediation or new live run occurred in this increment.
-- H1 remains available for user testing. Public release, external warning
-  qualification and protective action remain outside current authority.
+## One next bounded action
 
-## Completion boundary and one next bounded action
-
-SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
-detector/picker evaluation. Scientific source/full decision products and broader
-retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
-
-Next add bounded model-identified P/S travel-time queries for the S3 locator (SC-SP-09/10),
-reusing the existing reference model with explicit scope and refusal states.
-Hosted execution waits for owner billing correction.
-Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
+Implement the D1 external STP phase-input/session boundary with focused Python
+reference, identity/epoch/time and refusal checks, as the first consumer-backed
+increment of the historical association/location/arrival feature. Then continue
+that feature through existing lifecycle/backend/client owners; retain retrospective
+reference/modeled availability labels. No standalone travel-time CLI or new audit
+framework. All 96 required criteria and applicable scientific/deployment gates remain.

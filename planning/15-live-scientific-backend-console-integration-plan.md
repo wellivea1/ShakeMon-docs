@@ -1,6 +1,6 @@
 # Scientific Backend, Historical UI, Live Detection, and Alert Integration Plan
 
-_Workflow reviewed: 2026-09-05; product and scientific promotion contracts retained._
+_Workflow reviewed: 2026-10-09 under maintainer direction and the [implementation consultation](../evidence/reports/2026-10-09-implementation-architecture-consultation.md); product and scientific promotion contracts retained._
 
 ## 1. Purpose and authority
 
@@ -55,16 +55,19 @@ Do not rebuild these foundations. Extend them with authoritative new products.
 ## 3. Scientific entry gate
 
 Gate A passes for the declared native 100 Hz observed vertical count development
-representation; C1 is not run and Gate B is not assessed. Current scope and
+representation and exact physical /5 development configurations; C1 is not run
+and Gate B is not assessed. The backend currently defaults to the legacy response
+profile; explicit /5 application selection is D2 work. Current scope and
 implementation pointers live in STATUS; completed experiment narratives remain
 in their canonical reports.
 
 A passing input representation is required before detector tuning and scientific
 interpretation. It does not block historical UI use, product-contract work, or
 inspection/debugging of designated development inputs under documents 03/09/10.
-The current first-detector representation is qualified native counts under
-ADR-0080/0082 and explicit development /3. ADR-0081 and document 10 govern new
-development checks. Historical frozen experiments keep their original verdicts.
+Count development /3 remains scoped under ADR-0080/0082. Physical /5 admission
+does not transfer automatically to an application using a different profile.
+ADR-0081 and document 10 govern new development checks. Historical frozen
+experiments keep their original verdicts.
 
 ## 4. Target runtime
 
@@ -131,6 +134,16 @@ mode.
 - external reference and system products remain distinct;
 - arrival, shaking, site-impact, and decision products appear only when their
   producers and gates exist.
+
+### Historical development event/source integration
+
+- authored observations, explicitly external phase references or unselected
+  system onsets exercise the same association/source/backend/client path;
+- producer identity, evidence class, phase assumptions and threshold basis stay
+  visible; system detections and external references remain separate;
+- retrospective phase files use declared modeled availability, never inferred
+  real-time availability or a captured-latency claim;
+- this development milestone is not qualified H2 or warning capability.
 
 ### L1 live shadow
 
@@ -213,11 +226,18 @@ Required behavior:
 - external reviewed reference remains separate;
 - the console renders products but computes none of them.
 
-This is the next substantive application milestone after C1.
+S3 development integration is the current product milestone. It can proceed on
+labelled authored, external-reference and unselected observations. C1, S2/Gate B
+and the relevant source evidence still gate promotion and qualified H2 claims.
+Use the existing lifecycle owner for event identity/revisions; do not introduce
+a competing event authority. A pure `eew-source` module/crate should serve the
+actual association/locator consumer and share travel arithmetic with arrivals.
 
 ### S4 — ground motion, intensity, and monitored-site impact
 
-After an authoritative source exists:
+Direct observed station motion is independent of source association and may be
+implemented first. Source predictions and source-based site impact require an
+authoritative source:
 
 ```text
 causal station PGA/PGV observations
@@ -375,11 +395,14 @@ User observations are engineering and UX evidence, not scientific validation.
 A gate controls evidence use and promotion, not unrelated implementation.
 
 - C1 blocks real detector tuning and natural-record performance claims.
+- C1 and Gate B do not block labelled S3–S6 development integration; outputs
+  retain their actual evidence class and cannot support qualified H2 claims.
 - A C1 failure does not invalidate H1 playback or deterministic UI testing.
 - Detector-selection evidence does not create association or source authority.
 - Association evidence does not create shaking or decision authority.
 - Live shadow requires measured live provider behavior.
-- Alert presentation remains inert until authoritative decision products exist.
+- Alert presentation remains inert until authoritative decision products and
+  applicable C3/mode gates exist. Development previews are not notifications.
 - Operational qualification remains separate from software completion.
 
 ## 11. Cross-language and evaluation discipline
@@ -401,15 +424,25 @@ the chosen frozen registration requires it.
 
 ## 12. Review and churn controls
 
-- one primary failure domain per PR;
-- normally stay below about 2,500 changed non-generated source lines;
+- one coherent feature/milestone per new PR; split for understandable review and
+  dependencies, rather than an arbitrary line quota;
+- focused package/consumer tests and relevant Clippy per increment; one full
+  aggregate at integrated feature/milestone exit, before PR readiness, merge or
+  release, and after relevant cross-cutting changes; do not repeat it for each
+  draft increment;
 - routine engineering uses code, tests, and a PR;
 - one ADR only for a durable decision with material alternatives;
 - one registration and consolidated report per protected/promotion comparison;
   routine development checks retain compact versioned results;
 - preserve negative evidence;
 - do not duplicate experiment history in current status or goal documents;
-- update the completion matrix only when a criterion changes state;
+- update STATUS at feature/milestone delivery or a blocker change, and affected
+  completion rows when state, evidence or remaining work changes materially;
+- GOAL_PROMPT is stable; no per-increment cursor, chronology, report or ADR;
+- freeze lifecycle, ledger, audit, host and registration expansion except a
+  demonstrated defect or consuming feature need; preserve readers and controls;
+- avoid new intermediate formats or CLIs without an actual consumer; use
+  existing provenance and original model/config byte identities;
 - no new map-format or broad UI campaign before S3 unless a concrete regression
   requires it;
 - hosted CI is unobserved until jobs execute;
@@ -419,6 +452,7 @@ the chosen frozen registration requires it.
 
 ```text
 H1 — historical playback application                 passed
+Historical development event/source integration      current D1/D2; not delivered
 H2 — historical system-detection application         pending S2/S3
 L1 — live-shadow application                         pending S6
 A1 — opt-in local experimental alert presentation    pending S5/S6
@@ -449,13 +483,46 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Use STATUS for the current bounded task. Finish the existing count-domain
-production/reference engineering contract, then inspect and validate the
-consumed development path. Fix concrete failures through ordinary development
-iterations. Preserve old experiment results and protected evaluation rules.
+Use STATUS for the next bounded increment within M1. Preserve old results and
+protected rules. Do not publish a standalone travel-time wrapper before its
+locator/arrival consumer exists.
 
-After Gate A passes, evaluate the transparent detector/picker on continuous
-development data, then perform the frozen protected comparison.
+### D1 — historical event/source products from external phase references
 
-The first major product milestone after C1 is the revisioned association,
-point-source, and P/S-arrival vertical slice.
+1. Add a bounded Rust STP phase reader for SC-AD-09, cross-checked against
+   `primary_development_join.parse_phase` in the existing Python reference.
+   Preserve decimal UTC, full station/channel/provider identity and the provider
+   origin; report malformed/ambiguous records and catalog differences explicitly.
+2. Admit an optional hashed phase reference through the existing historical
+   session reference owner. Resolve coordinates from exact admitted StationXML
+   epochs; refuse missing/ambiguous epochs and validate geographic coordinates.
+3. Implement bounded multi-hypothesis association and scoped point-source
+   origin/location in pure Rust. Share the travel kernel with arrival products,
+   retain actual model/config identities, and declare all region/depth/distance
+   limits. Report residuals, support, geometry and convergence. Fixed depth,
+   unavailable magnitude and uncalibrated/unknown uncertainty remain explicit.
+4. Drive existing event lifecycle authority and publish actual EventHypothesis,
+   SourceRevision and ArrivalField products through the backend/protocol/console.
+   Schedule external references at declared modeled availability; retrospective
+   phase timestamps alone do not prove real-time availability or system picking.
+5. Check authored recovery, simultaneous events, assignment revisions,
+   split/merge/cancel/expiry, bounds/refusals and deterministic replay. Diagnose
+   one actual coincident multi-station development window with uncertain provider
+   references when permitted inputs are available. Reuse recorded development
+   inputs under their rights; any new acquisition needs its actual authorization.
+
+### D2 — system-onset hypotheses and independent station motion
+
+1. Add explicit labelled H1 development selection of the exact admitted /5
+   configuration, recorded in DetectionRunSummary. Preserve released legacy
+   defaults/readers; admission applies only to the selected exact scope.
+2. Connect the same associator to unselected system onsets under a distinct
+   producer. Any P hypothesis from an indeterminate onset retains the original
+   assessment and an explicit phase assumption. Never recast S as P or tune
+   classification thresholds from this inspection.
+3. Publish causal station PGA/PGV independently of association (SC-SP-16), with
+   unit/time/validity/failure tests and representative natural-reference checks.
+4. On the same permitted window, retain system/reference/catalog comparisons as
+   development diagnostics. No accuracy, calibrated coverage, qualified H2 or
+   warning-latency claim follows. S2 labels/continuous evaluation/Gate B/frozen
+   protected selection proceed as a separate lane.

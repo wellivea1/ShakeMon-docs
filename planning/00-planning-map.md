@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-09-05._
+_Last reviewed: 2026-10-09._
 
 ## Authority and current process
 
@@ -53,7 +53,7 @@ scientific values.
 
 ## Evidence and document ownership
 
-- STATUS: current iteration/task, last valid gate, blockers, standing lanes, and
+- STATUS: current feature/milestone, last valid gate, blockers, standing lanes, and
   one next action; target at most 150 lines.
 - GOAL_PROMPT: stable instructions for choosing and completing a backlog task;
   target at most 100 lines; no duplicate experiment chronology.
@@ -68,17 +68,17 @@ boundary or scientific comparison may need one consolidated result/report.
 Create an ADR only for a durable choice with material alternatives. Public-page
 fetches, ordinary retries, plot encoding, and serialization fixes do not need one.
 
-## Update once
+## Delivery cadence
 
 ~~~text
-implement the requested behavior
-→ run applicable checks
-→ update affected requirement rows if necessary
-→ update STATUS once
-→ commit and deliver the task
+implement a coherent increment → focused checks → commit
+integrated feature/milestone → applicable aggregate → deliver
+milestone/blocker/evidence change → update STATUS and affected rows once
 ~~~
 
-Edit a durable plan only when a requirement changes. Do not repeat evidence in
-README, STATUS, GOAL, the matrix, and multiple reports. Use existing history
+GOAL_PROMPT has no current cursor; routine increments need no report or ADR.
+Completion rows change when state, evidence or remaining work changes materially.
+Edit a durable plan only when requirements or execution strategy change. Do not
+repeat evidence in README, STATUS, GOAL, the matrix, and multiple reports. Use existing history
 instead of generating archive copies. Review preparation ends when the package
 is ready; more work requires a concrete finding or missing implementation.
