@@ -56,8 +56,9 @@ Do not rebuild these foundations. Extend them with authoritative new products.
 
 Gate A passes for the declared native 100 Hz observed vertical count development
 representation and exact physical /5 development configurations; C1 is not run
-and Gate B is not assessed. The backend currently defaults to the legacy response
-profile; explicit /5 application selection is D2 work. Current scope and
+and Gate B is not assessed. The backend defaults to the legacy response profile;
+schema 5 now explicitly selects the admitted /5 development configuration and
+records selection in summary /3. Current scope and
 implementation pointers live in STATUS; completed experiment narratives remain
 in their canonical reports.
 
@@ -513,9 +514,11 @@ locator/arrival consumer exists.
 
 ### D2 — system-onset hypotheses and independent station motion
 
-1. Add explicit labelled H1 development selection of the exact admitted /5
-   configuration, recorded in DetectionRunSummary. Preserve released legacy
-   defaults/readers; admission applies only to the selected exact scope.
+1. Delivered: explicit labelled H1 development selection of the exact admitted
+   /5 configuration, recorded in DetectionRunSummary /3. Legacy defaults/readers
+   remain. Authored replay/refusal checks and four retained natural contexts
+   match configuration hashes and exact candidate/pick onset grids. Admission
+   applies only to the selected exact scope; see STATUS for current checks.
 2. Connect the same associator to unselected system onsets under a distinct
    producer. Any P hypothesis from an indeterminate onset retains the original
    assessment and an explicit phase assumption. Never recast S as P or tune
