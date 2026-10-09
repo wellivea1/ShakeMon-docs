@@ -46,7 +46,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit e335177229dbc0da25ccb2a94d0a3237715a668e; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit 3f003297b46343b837bc1d360efab708a1dde208; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -65,29 +65,29 @@ Commit e335177229dbc0da25ccb2a94d0a3237715a668e; [draft PR #174](https://github.
 | Ground motion/scientific policy/public alerts/protective action | Absent |
 | Software complete / operationally qualified | false / false |
 
-Latest complete local aggregate, 2026-10-08:
+Latest complete local aggregate, 2026-10-09:
 
-- code/aggregate commit: d50407306189f1db15bf7ffdf1d2d7c87a3708dd;
-- tested/committed tree: 8a92753def43b7cddc8659214c66380e1b68e303;
-- cargo xtask ci: pass; 1,977 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- code/aggregate commit: 3f003297b46343b837bc1d360efab708a1dde208; tree: 1826a5cd52f811b097462e3ca933bb059f546326;
+- cargo xtask ci: pass; 1,979 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/bundled-demo-trace-final-ci-20261008.log;
-  SHA-256 90b708979a5e9721e4437851f77233d3ee4785656723a714e551c3b945ce8eb4;
-- four focused demo checks pass; exact journal/snapshot export retains all four pins;
-  independent rehashing agrees; trace contains 17 synthetic products and refuses overwrite;
-  e335177 changes only CI configuration: four cases/XML at upload path and lint checks pass;
-- prior /3 station and /5 example/natural checks remain pinned to 7369647;
-  station/DSP source is unchanged in e335177. Reports own hashes and limits;
+- log: target/validation/bundled-demo-reference-final-ci-20261009.log;
+  SHA-256 b8ea92a02bf4f6f68546cc498e6ddb434bae9b6ddc4b2c397ee3eb9da3caf16a;
+- six focused demo checks/both retained native traces pass; original Windows trace/four pins and runtime hashes are unchanged;
+  named calculated fields use the existing 2e-9 product bound, all other values exact;
+- JUnit retains 1,979 cases, zero errors/failures; source change is test/fixture only;
+  prior /3 station and /5 natural checks remain pinned; production math is unchanged;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types,
   typos, actionlint and taplo pass.
 
-Hosted [d758420 run](https://github.com/wellivea1/seismic-code/actions/runs/37807611471): all 16 sanitizer jobs pass, including the complete 100,000-case context campaign.
-Linux/macOS/coverage: 1,975/1,977 pass; only two demo pins fail. macOS filename checks now pass.
-Windows: all 1,976 Rust tests/collector pass; doctests canceled at about 45 minutes; parser smoke unrun.
-JUnit was emitted into a nested path and not uploaded. Coverage has no low-disk warning; its artifact remains unverified.
-[e335177 checks](https://github.com/wellivea1/seismic-code/actions/runs/37907055013) have started. Both repositories remain private; no complete hosted pass is claimed.
-SC-QG-04 is partial until artifact/platform verification; assessment has zero invalid/stale rows, expected exit 1.
+Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013): Windows completes tests/docs/parser smoke and uploads usable JUnit (1,977 pass).
+Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
+Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
+All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
+The [3f00329 run](https://github.com/wellivea1/seismic-code/actions/runs/37915612729) refuses all 24 jobs before steps: account payment/spending-limit failure.
+This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
+Both repositories remain private; no complete hosted pass or merge is claimed.
+Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
 
 ## Scientific cursor and exact blockers
 
@@ -145,6 +145,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next retrieve and compare native demo traces while preserving the four pinned expectations;
-verify JUnit/Windows completion, then the physical configuration digest/scope audit.
+Next bind every physical adapter field and instantiated detector configuration;
+then audit the /5 consumed scope. Hosted verification waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
