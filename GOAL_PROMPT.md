@@ -62,7 +62,7 @@ Check availability when needed; do not repeatedly poll an unchanged failure or
 manufacture replacement review frameworks. If all remaining work depends on
 external inputs, report an incomplete blocked campaign, never completion.
 
-## Current cursor - hosted platform fixes and physical consumer handoff
+## Current cursor - physical development admission and classical census
 
 STATUS owns current source/aggregate and blockers. Count /3 Gate A passes for
 native 100 Hz observed vertical counts, first-sample constant prehistory and seven
@@ -78,7 +78,7 @@ adds whole-product/failure checks, exact prefix and retained natural comparisons
 The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
 The [physical precision /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false resets and preserves source UTC.
 [Physical /4 provenance](evidence/reports/2026-10-09-physical-station-configuration-provenance.md) binds full settings and rebuilds rate-derived state.
-[Physical consumer /5 recovery](evidence/reports/2026-10-09-physical-station-frame-rollback.md) restores failed-frame state/counters and preserves exact natural consumption. Next finish the consolidated /5 consumed-scope audit; hosted execution awaits owner billing correction.
+[Physical consumed-scope Gate A](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md) passes within exact /5 development configurations. Next produce the actual physical classical candidate/pick census on retained continuous contexts with fixed unselected settings; hosted execution awaits owner billing correction.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
 detector/picker accuracy is established. Protected selection requires Gate B and frozen criteria; preserve provider, host, review and deployment gates.
 Independent event/decision lifecycles remain under ADR-0085–0089; content,
