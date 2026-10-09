@@ -77,8 +77,8 @@ The [direct /5 product/gap/isolation result](evidence/reports/2026-10-06-compens
 adds whole-product/failure checks, exact prefix and retained natural comparisons.
 The [physical validity fix](evidence/reports/2026-10-06-physical-station-validity-consumption.md) passes masks/UTC/recovery; timing was already finalized.
 The [physical precision /3 fix](evidence/reports/2026-10-06-physical-station-precision-continuity.md) removes all 56 false resets and preserves source UTC.
-Next bind every physical adapter field and instantiated detector configuration, then
-audit the /5 consumed scope; hosted execution awaits owner billing correction.
+[Physical /4 provenance](evidence/reports/2026-10-09-physical-station-configuration-provenance.md) binds full settings and rebuilds rate-derived state.
+Next bound late completion-clock/timing recovery before the /5 scope audit; hosted execution awaits owner billing correction.
 The short gap diagnostic still fails its 30,000 floor; no warning latency or
 detector/picker accuracy is established. Protected selection requires Gate B and frozen criteria; preserve provider, host, review and deployment gates.
 Independent event/decision lifecycles remain under ADR-0085–0089; content,
