@@ -99,7 +99,7 @@ prototype remains archived; this producer consumes shared arrival arithmetic.
 [Earlier hosted execution](https://github.com/wellivea1/seismic-code/actions/runs/37907055013)
 passed Windows tests/docs/parser and all 16 sanitizers. Its Linux/macOS/coverage
 demo pin failures preceded the numerical conformance fix; these are earlier-head
-results. [Latest published STP run](https://github.com/wellivea1/seismic-code/actions/runs/37993574518)
+results. [Current D1 hosted run](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
 refused all 24 jobs before steps for account payment/spending limits. SC-QG-04
 stays partial; owner billing correction and current native/coverage execution
 remain required. Do not repeatedly retry unchanged billing failure. Both
