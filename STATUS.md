@@ -46,13 +46,14 @@ Complete event/decision views share one delta; typed console readers preserve
 recorded actions/clocks and explicit storage, lease-clock, mode and resource
 unavailability. Resource recovery and accessible Products details pass authored
 checks. [Offline reference byte verification](decisions/0092-offline-decision-reference-content-verification.md)
-covers complete retained references. [Decision continuation](decisions/0093-bounded-immutable-decision-continuation.md) now preserves
-eight journals, exact revisions/allocator/references and predecessor locks through
-handoff, restart and byte audit. Custody/semantics, policy, scientific products and
-delivery remain open. No notification or protective action is enabled.
+covers complete retained references. [Decision continuation](decisions/0093-bounded-immutable-decision-continuation.md) preserves
+eight journals, exact state/references and predecessor locks through handoff/restart.
+[Anchored event binding](decisions/0094-anchored-decision-event-reference-binding.md) resolves complete retained/pruned histories against
+exact revisions, producer/record hashes and original acknowledgement prefixes under both chains' locks.
+Custody, target/policy schemas, scientific products and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 4a52a1eaa46b3e05b046d835130fe5b1e1db0e52; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) remains draft; no merge.
+Commit b4820772b77810b6aa5a566f3c90f1a16a36837b; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) remains draft; no merge.
 
 ## Capability and last recorded checks
 
@@ -64,7 +65,7 @@ Commit 4a52a1eaa46b3e05b046d835130fe5b1e1db0e52; [draft PR #174](https://github.
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Count and physical review packets ready: 284 physical candidates / 52 unreviewed picks; exact products/state/refusals retained; labels/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
-| Decision lifecycle | Registered ledger/client view/expiry, eight-journal continuation and full-chain byte audit; custody/semantics/policy/delivery pending |
+| Decision lifecycle | Registered ledger/client view/expiry, eight-journal continuation, byte audit and exact event-reference binding; target/policy/custody/science/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
 | Registered RT0 provider run | No recorded run; activation remains no-go |
 | Association/location/magnitude | No authoritative end-to-end implementation |
@@ -73,19 +74,17 @@ Commit 4a52a1eaa46b3e05b046d835130fe5b1e1db0e52; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-09:
 
-- aggregate commit: 2e70969059c5a35e019e1e605b5bbb86adfc372b; tree: aa9f4b6193ac84cc8ec0ac9ddc4b66570c704dfd;
-- cargo xtask ci: pass; 2,015 nextest tests, one doctest, 388 locked Python tests / one deselected;
+- aggregate commit: b4820772b77810b6aa5a566f3c90f1a16a36837b; tree: 6f4e70fc4e93957129060ee381b9b20660d411a6;
+- cargo xtask ci: pass; 2,023 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 legacy/30 current libmseed cases and 43,785 deterministic parser cases;
 - Windows x86_64 MSVC / Rust 1.97.0, one compilation job and one test worker;
-- log: target/validation/decision-continuation-final-ci-retry-20261009.log;
-  SHA-256 63a759e7122f3c0646507c05bd0030a4ce809ad830025d1ec6d3241c5371d523;
-- retained JUnit: 2,015 cases, zero errors/failures; SHA-256 a7919ae0ad7e784ea048a89012ca182cb62fe1c9b48f1c319beecfe11b7bd5f0;
-- 54 focused checks pass: full quotas, exact state/bytes, revisions/policy/targets/pruning, lost acknowledgements,
-  interruption/conflict, eight-journal locks/audit and actual daemon restart; [ADR-0093](decisions/0093-bounded-immutable-decision-continuation.md) owns limits/readers;
-- initial aggregate failed before tests on host paging capacity; one confirmed idle task linker was stopped
-  after five minutes. Serial retry passes with unchanged source/criteria; both logs remain;
-- subsequent 4a52a1e restores existing UTF-8 README text and one CLI separator; all 80 CLI cases, format/spelling/diff
-  checks pass. No scientific/continuation behavior changes; the full aggregate is pinned to 2e70969 above;
+- log: target/validation/decision-event-binding-final-ci-retry-20261009.log;
+  SHA-256 8df6404d0f6580cd5be81cdbd05adaf15636c7d3a0b70bad6ada3a0901020173;
+- retained JUnit: 2,023 cases, zero errors/failures; SHA-256 ae48ea797733d40c337af5f5421ec9b6f13ca2d8b918312be556e3d762858ce7;
+- 97 focused checks pass: pruned/continued histories, exact schemas/producer/record hashes,
+  missing/foreign identities, mixed classes, tail prefixes, retained locks and bounds; [ADR-0094](decisions/0094-anchored-decision-event-reference-binding.md) owns scope/readers;
+- initial aggregate ran no tests: host disk filled while compiling xtask. Package-scoped development
+  cleanup reclaimed 56.0 GiB; same-source serial retry passes with unchanged criteria. Both logs remain;
 - strict Clippy/Rustdoc, dependency policy, Python lint/types and repository checks pass.
 
 Prior [actual physical diagnostics](evidence/reports/2026-10-09-actual-physical-station-diagnostics.md) retain exact products,
@@ -96,7 +95,7 @@ Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/run
 Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
 Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
 All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
-The [4a52a1e run](https://github.com/wellivea1/seismic-code/actions/runs/37974260605) refuses all 24 jobs before steps: account payment/spending-limit failure.
+The [b482077 run](https://github.com/wellivea1/seismic-code/actions/runs/37983430876) refused all 24 jobs before steps: account payment/spending-limit failure.
 This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
 Both repositories remain private; no complete hosted pass or merge is claimed.
 Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
@@ -144,6 +143,7 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next implement declared versioned schema/identity checks for offline decision references (SC-AP-04).
+Next add bounded model-identified P/S travel-time queries for the S3 locator (SC-SP-09/10),
+reusing the existing reference model with explicit scope and refusal states.
 Hosted execution waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
