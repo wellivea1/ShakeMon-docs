@@ -48,7 +48,7 @@ checks. Referenced-content verification, policy/hysteresis, scientific products
 and delivery remain open. No notification or protective action is enabled.
 
 Source branch: codex/steim-initial-difference; source worktree clean.
-Commit 757ec58e37f3335d9f08a47f53a2428af383a9a8; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
+Commit 9bac123efacaaff443fd3aeb322d0c54a9f22a86; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174) updated; no merge.
 
 ## Capability and last recorded checks
 
@@ -58,7 +58,7 @@ Commit 757ec58e37f3335d9f08a47f53a2428af383a9a8; [draft PR #174](https://github.
 | Historical playback | User-testable backend, waveform, station products, console, GIS and private sites |
 | Waveform/count lineage | Versioned Steim and StationXML v4 count units; exact provenance and released readers |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
-| Station detection/picking | Two unselected methods and 93-record waveform/context packet; human reviews/calibration pending |
+| Station detection/picking | Count packet and actual physical census: 284 candidates / 52 unreviewed picks; readiness diagnostics, labels/calibration pending |
 | Event lifecycle | Acknowledged client view/background expiry and immutable continuation; scientific products pending |
 | Decision lifecycle | Registered daemon/ledger, acknowledged client view, expiry and anchored CLI; content/policy/delivery pending |
 | Live development capture | Bounded raw capture, HTTPS metadata admission and pinned receipts implemented |
@@ -69,15 +69,16 @@ Commit 757ec58e37f3335d9f08a47f53a2428af383a9a8; [draft PR #174](https://github.
 
 Latest complete local aggregate, 2026-10-09:
 
-- code/aggregate commit: 757ec58e37f3335d9f08a47f53a2428af383a9a8; tree: e5cad316fba622dd01248f711b4cbccd086bd0be;
+- code/aggregate commit: 9bac123efacaaff443fd3aeb322d0c54a9f22a86; tree: 91552556d29e0e8bba1902551b9399d94419c5fe;
 - cargo xtask ci: pass; 1,990 nextest tests, one doctest, 388 locked Python tests / one deselected;
   23 immutable-v1/30 current-v2 libmseed cases and 43,785 deterministic parser cases;
 - platform: Windows x86_64 MSVC, Rust 1.97.0; one test worker;
-- log: target/validation/physical-scope-final-ci-20261009.log;
-  SHA-256 7877a5ba3b251ca5f758d753d4d708e2fd16040550568154ecca8364ab7b6f2f;
-- 132 focused checks/strict Clippy pass; complete station prefix/isolation and scientific packetization are checked under explicit /5;
-- three added natural consumer contexts pass 4,037,168 exact producer f64 comparisons and consumed bits/counts/precision receipts;
-  prior DJJ/gap/isolation 2,608,879 comparisons remain applicable: production is unchanged; masks/guards/floors remain;
+- log: target/validation/physical-products-final-ci-20261009.log;
+  SHA-256 1a96dc2e87ae362153fba7f750d80aed20f6ce0db89f468a386800442722cc8e;
+- 16 physical exporter examples pass, including actual synthetic products/configuration/ownership and /4/protected/hash/no-clobber refusal;
+- the [physical classical census](evidence/reports/2026-10-09-physical-classical-station-products-development-census.md) retains complete products from four fifteen-minute contexts plus exact DJJ repeat;
+  6,745,386 exact producer f64 comparisons pass without excluded fields; input masks, floors and all bounds remain;
+  284 candidates / 52 picks / 232 declines across distinct contexts, all unreviewed; warmup/readiness and individual refusal reasons unavailable;
 - original demo trace/four pins remain unchanged; JUnit has 1,990 cases, no errors/failures;
 - formatting, strict Clippy/Rustdoc, dependency policy, Python lint/types and repository lints pass.
 
@@ -85,7 +86,7 @@ Hosted [e335177 execution](https://github.com/wellivea1/seismic-code/actions/run
 Linux/macOS/coverage each fail only the original demo byte-pin test; same-runtime hashes pass.
 Independent trace comparison finds only calculated float differences (at most seven ulps); exact metadata/categories match.
 All 16 sanitizer jobs pass, including all 100,000 context-package cases. Coverage artifact remains unverified.
-The [757ec58 run](https://github.com/wellivea1/seismic-code/actions/runs/37936539145) refuses all 24 jobs before steps: account payment/spending-limit failure.
+The [9bac123 run](https://github.com/wellivea1/seismic-code/actions/runs/37944170802) refuses all 24 jobs before steps: account payment/spending-limit failure.
 This is no executed current-head evidence. SC-QG-04 stays partial; owner billing correction and native/coverage execution remain required.
 Both repositories remain private; no complete hosted pass or merge is claimed.
 Completion assessment: zero invalid/stale rows, expected incomplete exit 1.
@@ -133,6 +134,6 @@ SC-WN-01/SC-SP-01 remain partial for broader physical qualification and labelled
 detector/picker evaluation. Scientific source/full decision products and broader
 retention remain open in SC-SP-06/SC-RA-12. Matrix: 97 total / 96 required; software complete false.
 
-Next produce the actual physical classical candidate/pick census on retained continuous development contexts with fixed unselected settings.
+Next expose bounded actual method readiness and individual pick refusal diagnostics for the physical classical census.
 Hosted execution waits for owner billing correction.
 Human labels remain an external SC-SP-01 dependency; protected selection stays behind Gate B/frozen criteria.
