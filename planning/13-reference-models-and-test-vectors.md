@@ -81,11 +81,20 @@ the same contract.
 
 ### 5.1 MMI
 
-The package implements the Worden et al. (2012) piecewise PGA and PGV conversion
-with optional magnitude/distance residuals and published conversion sigma.
+The scalar Rust/Python reference implements the Worden et al. (2012) bilinear
+PGA and PGV conversion with published conversion sigma. The existing functions
+do not apply the optional magnitude/distance residual terms.
 
-PGA input is in `g`; PGV input is in `cm/s`. The output is clipped to MMI 1–10,
+The scalar APIs take PGA in `cm/s^2` and PGV in `cm/s`; callers with SI or `g`
+must convert explicitly. The output is clipped to MMI 1–10,
 matching the reference implementation.
+
+The opt-in backend/client finite-window MMI consumer is owned by
+[ADR-0097](../decisions/0097-finite-window-development-station-mmi.md). It keeps
+the PGA and PGV bases separate, declares its horizontal component measure,
+binds the original motion revision and actual coefficient bits, and exposes
+relation scatter separately from unknown total uncertainty. This development
+application does not establish regional, band, window or instrument calibration.
 
 ### 5.2 JMA
 

@@ -238,15 +238,25 @@ actual association/locator consumer and share travel arithmetic with arrivals.
 
 Direct observed station motion is independent of source association and may be
 implemented first. Source predictions and source-based site impact require an
-authoritative source:
+authoritative source.
+
+Independent station motion now has an opt-in finite-window development MMI
+inspection through the backend and client; [ADR-0097](../decisions/0097-finite-window-development-station-mmi.md)
+owns its distinct PGA/PGV bases, original-input binding and unknown total
+uncertainty. Source magnitude/prediction, spatial direct nowcast, observation
+update/fusion and monitored-site impact remain open. This station conversion
+does not depend on completing the source-prediction branch below.
 
 ```text
 causal station PGA/PGV observations
-→ source-based regional prediction
-→ direct observed-motion nowcast
+├─ finite-window station MMI inspection (separate PGA/PGV bases)
+└─ direct observed-motion nowcast
+source revisions + evolving provisional magnitude
+└─ source-based regional prediction
+observed nowcast + source prediction
 → transparent observation update
 → explicit product disagreement
-→ intensity products
+→ intensity products with declared semantics
 → monitored-site impact
 ```
 
