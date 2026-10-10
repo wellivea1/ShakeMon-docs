@@ -1,6 +1,6 @@
 # Offline Reference Models, Fault Injection, and Visualization Test Vectors
 
-_Last reviewed: 2026-08-18._
+_Last reviewed: 2026-10-10._
 
 ## 1. Purpose
 
@@ -95,6 +95,20 @@ the PGA and PGV bases separate, declares its horizontal component measure,
 binds the original motion revision and actual coefficient bits, and exposes
 relation scatter separately from unknown total uncertainty. This development
 application does not establish regional, band, window or instrument calibration.
+
+### Development local magnitude
+
+[ADR-0098](../decisions/0098-causal-development-local-magnitude.md) owns the Rust
+waveform consumer. Its gain-2080, period-0.8 s, damping-0.7 Wood–Anderson response
+uses 201 taps from a 50 Hz bilinear impulse response; actual ordered coefficient
+bits and output-vector hashes are retained. Independent SciPy vectors and
+natural-record consumed-input comparisons test this finite computation.
+The Hutton/Boore relation consumes trace millimetres and hypocentral kilometres,
+not scalar PGA/PGV, epicentral distance or vertical amplitude. Its site/component
+aggregation is explicit; published study residuals do not supply total uncertainty
+for this causal band/window/instrument application. The final CISN model has
+additional terms absent from this development relation. Numerical conformance
+and authored source replay do not establish natural-event magnitude accuracy.
 
 ### 5.2 JMA
 

@@ -243,9 +243,14 @@ authoritative source.
 Independent station motion now has an opt-in finite-window development MMI
 inspection through the backend and client; [ADR-0097](../decisions/0097-finite-window-development-station-mmi.md)
 owns its distinct PGA/PGV bases, original-input binding and unknown total
-uncertainty. Source magnitude/prediction, spatial direct nowcast, observation
-update/fusion and monitored-site impact remain open. This station conversion
-does not depend on completing the source-prediction branch below.
+uncertainty. Opt-in causal waveform local magnitude now revises the actual source
+owner and reaches client inspection; [ADR-0098](../decisions/0098-causal-development-local-magnitude.md)
+owns its original ML scale, finite WA response, source-conditioned windows,
+correlated support, clipping/refusal and unknown total uncertainty. Magnitude-only
+updates preserve the source lease and reuse unchanged arrival identities.
+Calibrated magnitude distributions/saturation, source prediction, spatial direct
+nowcast, observation update/fusion and monitored-site impact remain open. The
+station conversion does not depend on completing the source-prediction branch below.
 
 ```text
 causal station PGA/PGV observations

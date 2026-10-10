@@ -13,8 +13,11 @@ owns development scope and unknown coverage. D2 has explicit compensated
 /5 processing and schema-6 unselected system-onset association under a distinct
 producer/authority. Independent finite-window station PGA/PGV now reaches the
 backend/client under [ADR-0096](decisions/0096-independent-development-station-motion.md).
-M2 adds source-independent causal development MMI inspection with separate PGA/PGV
-bases; [ADR-0097](decisions/0097-finite-window-development-station-mmi.md).
+M2 has separate causal development MMI bases under
+[ADR-0097](decisions/0097-finite-window-development-station-mmi.md), and opt-in
+waveform local ML through actual source revisions and client inspection under
+[ADR-0098](decisions/0098-causal-development-local-magnitude.md). Total uncertainty,
+calibration, saturation and source prediction/fusion remain open.
 Two fixed coincident DJJ/PASC/GSC development windows have run with exact
 per-file StationXML provenance. Three stations remain below the four-station
 fitter minimum; no source is inferred. Original phase assessments remain.
@@ -26,7 +29,7 @@ at integrated feature/milestone delivery. M1 remains incomplete.
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 39 partial / 37 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 41 partial / 35 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Unselected; original physical census has 284 candidates / 52 unreviewed picks: 19 S, 33 indeterminate, zero P |
@@ -34,7 +37,8 @@ at integrated feature/milestone delivery. M1 remains incomplete.
 | External phases/source | STP/session /3, source /4, explicit processing /5 and distinct system-onset consumer /6 |
 | Association/location | External/system development multi-hypothesis fixed-depth constant-velocity fit; regional calibration absent |
 | Independent station motion/intensity | Development-band native/converted PGA/PGV /2 and opt-in causal MMI /1; unknown total uncertainty/clock accuracy |
-| Magnitude/prediction/fusion/scientific policy/public alerts/protective action | Absent as an authoritative end-to-end system |
+| Magnitude | Opt-in causal development waveform ML; original scale and unknown uncertainty; no calibrated distribution |
+| Prediction/fusion/scientific policy/public alerts/protective action | Absent as an authoritative end-to-end system |
 | Software complete / operationally qualified | false / false |
 
 [Count Gate A](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
@@ -60,57 +64,50 @@ false-pick rate, H2, protected/prospective or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 9fe091343877feac0f3c57ee49b3153fc0a9f63d;
-tree 698f4391e71d5f6a9d35d45afbfa33d64bca2e57.
+Latest source: 707757c6f261aeef1d7afc6398d3be6d8900b7eb;
+tree f8b5b671dbc93cf4b70669316a748825d520c0d4.
 
-- This integrated candidate passes `cargo xtask ci`: 2,073 Rust tests / six default
+- This exact candidate passes `cargo xtask ci`: 2,082 Rust tests / eight default
   opt-in skips, one doctest, 392 locked Python tests / one deselected, 23 legacy/
   30 current libmseed cases, 43,785 parser smoke cases, strict Clippy/Rustdoc,
   dependency, formatting, spelling and repository checks. Windows x86_64 MSVC /
-  Rust 1.97.0; one build/test worker. JUnit records 2,073 selected tests and zero
-  skipped entries; opt-in skips are reported by nextest selection.
-- Final focused MMI numerical, refusal, coefficient/default-config identity,
-  actual publication, replay/reconnect/expiry, complete-run limit and accessible
-  client checks pass. Released defaults and motion observation /1 and /2 remain.
-  The original motion revision/payload digest and actual conversion bits are
-  bound. Zero, unavailable history, clipping and range clamping remain distinct.
-  Relation scatter is separate from unknown total uncertainty and applicability.
-- Two fixed permitted March 14 DJJ/PASC/GSC windows preserve all 18 input pins,
-  original grids/masks and the 5,436-frame / 68-candidate / 19-pick census: zero P,
-  seven S and twelve indeterminate. MMI emits 5,436 windows and six expiries.
-  Independent Python checks 8,648 available conversions and 2,236 unavailable
-  outcomes with maximum numerical difference zero. The final Rust reader checks
-  all 5,442 emitted records. No threshold tuning or new acquisition occurred.
-- Both system phase policies and external references still yield zero sources:
-  three stations remain below the unchanged four-station fitter minimum. Original
-  assessments remain. Per-file StationXML URLs preserve retrieval provenance;
-  fallback and schema/kind/invalid-URL refusal checks pass. The earlier coincident
-  diagnostic retains 660 in-window phase rows, six metadata-supported, and six
-  matching STP/catalog origin joins; no accuracy labels or H2 claim follows.
-- Current compact result: target/validation/station-mmi-natural-20261010/validation.json.
-  It pins focused/natural outputs, the aggregate log and a retained JUnit copy.
-  Evidence is historical development numerical replay with modeled complete-
-  record/frame-ready availability and zero modeled motion handoff/compute, not
-  measured latency, calibrated amplitude/intensity accuracy or picking evidence.
-- Earlier station-motion references retain four contexts, 3,613 frames and 32,480
-  independent SciPy scalar checks; target/validation/station-motion-validation-20261009.json.
-  Its original aggregate spellcheck failure and subsequent narrow repair remain
-  historical evidence. Native/converted motion stays independent of association;
-  full 33/513-tap history adds 0.32/5.12 s signal delay. The retained 2-microsecond
-  UTC overlap resets history without retiming. Explicit expiry prevents stale
-  owned products remaining active. Source /2 still has unavailable magnitude.
-  Unselected classifier sample/frame-offset sensitivity remains open.
-- Persistent event/decision bookkeeping remains separate from scientific policy,
-  live source continuity and custody qualification; [ADR-0092](decisions/0092-offline-decision-reference-content-verification.md),
+  Rust 1.97.0; one build/test worker. Retained JUnit has 2,082 selected cases,
+  zero failures/errors and zero skipped entries; selection reports the eight skips.
+- Actual authored source replay passes waveform ML publication, original scale,
+  parent-payload binding, deterministic replay, unchanged lease on waveform-only
+  revisions, and terminal replay at the declared 120-second end. Expired/cancelled
+  children carry protocol reasons and validate before preparation adoption.
+  Accessible client inspection and rejection of false precision pass.
+- Native velocity/acceleration WA response has frozen independent vectors and
+  analytic transfer checks. Focused consumer tests cover clipped/stale/future/
+  zero/ambiguous/unaligned inputs. Unknown clipping survives mixed contributors;
+  the reader rejects a contradictory clean assessment. Released defaults remain.
+- Two pinned March 14 DJJ/PASC/GSC contexts retain 5,436 frames / 68 candidates /
+  19 picks. Actual consumed WA outputs pass 445,308 independent SciPy scalar
+  checks over 148,436 vectors; max absolute difference 5.2042e-18 metres.
+  Numerical conformance only: current vector checks do not establish natural
+  source or magnitude accuracy. No acquisition, protected access or tuning.
+- Current compact result: target/validation/local-magnitude-natural-20261010/validation.json.
+  It pins the fixture, paired numerical exports/comparison, focused checks,
+  aggregate and retained JUnit. Superseded interrupted aggregates remain recorded;
+  no pass is claimed for them. Evidence is authored engineering or historical
+  development replay with modeled complete-record/frame-ready availability,
+  not captured/prospective latency or calibrated magnitude evidence.
+- Earlier MMI delivery at 9fe0913 retains 8,648 available conversions / 2,236
+  unavailable outcomes, max difference zero, and 5,442 valid emitted records;
+  target/validation/station-mmi-natural-20261010/validation.json. That source
+  replay had zero sources: three stations are below the four-station fitter
+  minimum. Original assessments and unselected classifier sensitivity remain.
+- Event/decision bookkeeping stays separate from scientific policy and live
+  continuity qualification; [ADR-0092](decisions/0092-offline-decision-reference-content-verification.md),
   [ADR-0093](decisions/0093-bounded-immutable-decision-continuation.md),
   [ADR-0094](decisions/0094-anchored-decision-event-reference-binding.md).
 
 Hosted execution remains blocked by account payment/spending limits: last inspected
 [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
-refused all 24 jobs before steps at the D1 head. Earlier platform/sanitizer passes
-are earlier-head evidence. SC-QG-04 stays partial; owner billing correction and
-applicable current platform/coverage execution remain required. Do not repeatedly
-retry unchanged billing. Both repositories remain private; PR remains draft.
+refused all 24 jobs before steps at the earlier D1 head. SC-QG-04 stays partial;
+owner billing correction and current platform/coverage evidence remain required.
+Both repositories remain private; PR remains draft. No repeated billing retry.
 
 ## External dependencies and standing lanes
 
@@ -130,11 +127,9 @@ retry unchanged billing. Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Implement an opt-in causal waveform Wood-Anderson amplitude measure and an
-explicitly uncalibrated local-magnitude source consumer. Select a named regional
-relation from primary references; retain original scale, source-conditioned
-windows/revisions, clipping, reset/history support and unknown total uncertainty.
-Do not infer waveform amplitude from scalar PGA/PGV or convert ML to Mw without
-an accepted relation. Source prediction/fusion and site impact remain open. M1's
-natural source fit still needs at least four supported stations. S2 stays
-independent; all 96 criteria and scientific/deployment gates remain.
+Implement an opt-in bounded direct observed-motion nowcast from existing station
+PGA/PGV/MMI products through the backend/client. Declare local spatial support,
+ages, clocks, correlation, quality, expiry and unknown total uncertainty. Reuse
+existing Rust/reference owners; keep source prediction/fusion separate. No ML-to-Mw
+conversion without an accepted relation. M1 natural source fitting still needs at
+least four supported stations; S2 and all 96 required criteria remain.
