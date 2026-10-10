@@ -62,6 +62,21 @@ origin/location bounds. Keep schema 1 readable and unchanged.
 
 ## Validation, limitations and rollback
 
+The schema-6 system-onset extension reuses this fitter/lifecycle/publisher under
+`eew-backend/system-onset-source`, with a separate authority/configuration and
+original pick/candidate product provenance. It requires explicit compensated /5
+processing, current immutable unselected station products and exact contributing
+metadata epochs. Availability is original pick publication, after its candidate;
+the external-reference delay must be zero for this path. The system preparation
+shares one cooperative 60-second deadline across admission and fitting.
+
+Indeterminate assessments are excluded by default. Explicit `assume_p` permits
+a conditional P interpretation with the original assessment and assumption
+retained in each input. S remains S. External and system tracks can coexist;
+neither supplies calibrated probability, picking accuracy or warning authority.
+Product digests name the original producer JSON representation and do not claim
+protocol canonical content. Retain schemas 1–5/default behavior and readers.
+
 Authored tests cover inverse recovery, concurrent events, deterministic assignment,
 distinct station support, work refusal, split/merge/cancel/expiry, repeated/backward
 seek and framed reconnect. The frozen independent Python arrival vector checks
@@ -74,8 +89,9 @@ The consumer produces no source. Natural multi-station fitting evidence therefor
 remains absent; no phase-row coordinates are substituted for missing metadata.
 Original raw/receipt pins, provider rights and protected roles remain unchanged.
 
-Omit `source_development` to restore the prior historical behavior. Retain source
-schema 2/session schema 4 readers once published. Regional models/corrections,
-probabilistic association, calibration, global fallback, system picking, magnitude,
+Omit both `source_development` and `system_source_development` to disable the
+development source tracks. Retain source schema 2/session schema 4–6 readers once
+published. Regional models/corrections, probabilistic association, calibration,
+global fallback, validated system picking, magnitude,
 qualified H2, external alerts and protective action remain open. All 96 required
 criteria remain; this decision supplies no gate pass or deployment authority.

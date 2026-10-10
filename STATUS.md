@@ -9,9 +9,10 @@ The [Opus 5.5 Max consultation](evidence/reports/2026-10-09-implementation-archi
 prioritizes actual scientific consumers and milestone validation. M1/D1 has
 external-phase association, fixed-depth sources and conditional arrivals through
 backend/client; [ADR-0095](decisions/0095-development-historical-source-estimates.md)
-owns development scope and unknown coverage. D2 now has explicit compensated
-/5 processing selection in the backend and console. System-onset association,
-independent station motion and coincident natural source diagnostics remain.
+owns development scope and unknown coverage. D2 has explicit compensated
+/5 processing and schema-6 unselected system-onset association under a distinct
+producer/authority. Independent station motion and coincident natural source
+diagnostics remain.
 Audit/ledger/host/registration expansion stays frozen except concrete defects or
 consuming features. Routine increments use focused checks; full aggregates run
 at integrated feature/milestone delivery. M1 remains incomplete.
@@ -25,8 +26,8 @@ at integrated feature/milestone delivery. M1 remains incomplete.
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Unselected; original physical census has 284 candidates / 52 unreviewed picks: 19 S, 33 indeterminate, zero P |
 | Event/decision lifecycle | Persistent bookkeeping owners; separate development source assignments drive historical lifecycle products |
-| External phases/source | STP/session /3 and source configuration /4; /5 inherits both and adds explicit station processing |
-| Association/location | Development multi-hypothesis fixed-depth constant-velocity fit; system-pick consumer and regional calibration absent |
+| External phases/source | STP/session /3, source /4, explicit processing /5 and distinct system-onset consumer /6 |
+| Association/location | External/system development multi-hypothesis fixed-depth constant-velocity fit; regional calibration absent |
 | Magnitude/ground motion/scientific policy/public alerts/protective action | Absent as an authoritative end-to-end system |
 | Software complete / operationally qualified | false / false |
 
@@ -53,30 +54,37 @@ false-pick rate, H2, protected/prospective or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest profile increment: 66ce1529d23dbf5a8d4780f23909cd1708cca4c4;
-tree 238b7f66eeb31838d3987b487a81b976fa49d1f0.
+Latest integrated source: d42fc7c19b7a43bc35eddfa138069e13c5947911;
+tree 674e5ff777dbc89423c4db6d72efc260c07bfe9a.
 
-- Focused all-feature backend/client checks: 295 tests passed / two default skips;
-  strict all-target/all-feature Clippy and format/diff checks pass. Authored checks
-  cover legacy defaults on schemas 2/5, schema-1–4 selection refusal, unavailable
-  registry/raw fallback, configuration provenance and exact repeat/backward seek.
-- Four retained natural contexts through the actual STA/LTA backend match 60
-  candidates / 17 picks, exact crossing/onset UTC, original phase assessments,
-  station configuration SHA 2472998246568f5914c80ae6ff407e51ca8d65842b00103488bc9386eca915f9,
-  and 3,613 consumed frames. Pipeline emission counts remain separately visible.
-  All 42 input/reference pins are unchanged. No acquisition or protected access.
-- Compact record: target/validation/compensated-backend-validation-20261009.json;
-  natural cases/results/input pins: target/validation/compensated-backend-natural-v4-20261009/.
+- Focused all-feature backend/client checks: 299 tests passed / two default skips;
+  strict all-target/all-feature Clippy passed. Authored checks cover original S,
+  explicit indeterminate interpretation, source clocks, track coexistence,
+  repeat/backward seek, expiry and unchanged-state work/configuration refusal.
+  Original schemas 1–5/default readers and source /1 readers remain.
+- Four retained natural contexts match 60 candidates / 17 picks, exact onset/
+  crossing grids, original phases and 3,613 consumed frames. Exclusion admits
+  seven S assessments; explicit conditional P admits all 17, retaining the seven
+  S assessments and ten original indeterminate assessments. All four single-
+  station contexts yield zero sources. All 42 input/reference pins are unchanged.
+  No acquisition, protected access, threshold tuning or labels occurred.
+- Compact record: target/validation/system-source-validation-20261009.json;
+  actual natural results: target/validation/system-source-natural-20261009/;
+  original pins/cases: target/validation/compensated-backend-natural-v4-20261009/.
   Config SHA: 33313de296d49ed45b7d38b8d3c3baaf3de77d671d5cd4fd25a24ad4a58989cb.
-  Preparation/counter-boundary failures are retained; no numerical or scientific
-  threshold changed. This is a focused draft increment, not full D2 delivery.
-- Last full `cargo xtask ci`: 82fd39b19f49f39bdfefd74b82e06d330458ecc0,
-  tree 4768a0c85702ef79a2b87d6b82be9bba2c345386. Passed 2,049 Rust tests / two skips,
-  one doctest, 388 locked Python tests / one deselected, 23 legacy/30 current
-  libmseed cases and 43,785 parser cases; strict Clippy/Rustdoc and repository/
-  dependency checks pass. Windows x86_64 MSVC / Rust 1.97.0; one build/test worker.
-  Log SHA 3549520cc497bf95a7bbe87c571e397d69ebe481df0d5aac85d3de803cefee12;
-  JUnit SHA 757af7062321225d72250e52eecf9eab94e7fc47e1213a0f03ee8a0826e8c681.
+  Evidence is historical scientific replay with modeled complete-record
+  availability and zero modeled station handoff/compute, not measured latency.
+- Failed authored fixtures retain unselected classifier sample/frame-offset
+  sensitivity. The final S-consumer fixture uses a shared authored offset to
+  isolate consumption; it establishes no picking accuracy. Original natural
+  masks, input bytes, references and scientific criteria remain unchanged.
+- Full `cargo xtask ci` passed at the current head/tree: 2,054 Rust tests /
+  three default skips, one doctest, 388 locked Python tests / one deselected,
+  23 legacy/30 current libmseed cases and 43,785 deterministic parser cases.
+  Strict Clippy/Rustdoc, repository and dependency checks pass. Windows x86_64
+  MSVC / Rust 1.97.0; one build/test worker. Log/JUnit identities:
+  d88d0892ed8d155ad0cff132d31468c93361f46a1da53a9e3c2e3600cbd4d3f6;
+  f82dbfc058aeb492b989aff9ee980a6662e1c4dcb5c032715f6f1b9b571a5098.
 - D1 authored inverse/concurrency, lifecycle, seek/expiry/refusal and framed-client
   checks pass; source /2 retains null calibrated bounds and unavailable magnitude.
   Five permitted STP files have 477 observations: supplied DJJ metadata supports
@@ -112,8 +120,8 @@ retry unchanged billing. Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect the selected /5 unselected system onsets to the existing source owner
-under a distinct basis. Preserve original S/indeterminate assessment and any
-explicit P assumption. Then publish independent causal station PGA/PGV.
-Use permitted coincident natural inputs when available; S2 remains independent.
-All 96 required criteria and scientific/deployment gates remain. M1 is incomplete.
+Publish independent causal station PGA/PGV from the same admitted physical
+frames, with explicit units, valid windows, conversion/state/delay provenance,
+unknown uncertainty, failure/recovery and natural-reference checks. Preserve
+released observation readers. S2 remains independent; all 96 required criteria
+and scientific/deployment gates remain. M1 is incomplete.

@@ -519,10 +519,11 @@ locator/arrival consumer exists.
    remain. Authored replay/refusal checks and four retained natural contexts
    match configuration hashes and exact candidate/pick onset grids. Admission
    applies only to the selected exact scope; see STATUS for current checks.
-2. Connect the same associator to unselected system onsets under a distinct
-   producer. Any P hypothesis from an indeterminate onset retains the original
-   assessment and an explicit phase assumption. Never recast S as P or tune
-   classification thresholds from this inspection.
+2. Delivered: schema-6 unselected system onsets use the same associator and
+   publisher under a distinct producer/authority. Original P/S assessment remains;
+   indeterminate exclusion is default and conditional P interpretation is explicit.
+   S is never recast as P. Authored coexistence, timing, replay/expiry/refusal and
+   natural single-station checks are linked from STATUS; no classification tuning.
 3. Publish causal station PGA/PGV independently of association (SC-SP-16), with
    unit/time/validity/failure tests and representative natural-reference checks.
 4. On the same permitted window, retain system/reference/catalog comparisons as
