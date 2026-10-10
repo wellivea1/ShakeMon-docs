@@ -524,8 +524,13 @@ locator/arrival consumer exists.
    indeterminate exclusion is default and conditional P interpretation is explicit.
    S is never recast as P. Authored coexistence, timing, replay/expiry/refusal and
    natural single-station checks are linked from STATUS; no classification tuning.
-3. Publish causal station PGA/PGV independently of association (SC-SP-16), with
-   unit/time/validity/failure tests and representative natural-reference checks.
+3. Implemented development scope: independent causal finite-window station PGA/PGV
+   (SC-SP-16), native and fixed-FIR conversion, original units/grids/health,
+   explicit delay/history, unknown uncertainty, renewable revisions/expiry and
+   client inspection. [ADR-0096](../decisions/0096-independent-development-station-motion.md)
+   owns the operator choice; STATUS owns integrated validation and four retained
+   natural-context convolution checks. Spatial nowcast, broader amplitude
+   qualification, calibration and live continuity remain open.
 4. On the same permitted window, retain system/reference/catalog comparisons as
    development diagnostics. No accuracy, calibrated coverage, qualified H2 or
    warning-latency claim follows. S2 labels/continuous evaluation/Gate B/frozen
