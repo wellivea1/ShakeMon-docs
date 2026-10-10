@@ -204,8 +204,17 @@ Whole-event GMRotI50 PGA/PGV/selected 5%-damped PSA medians are not finite-windo
 observations. Published conditional aleatory components remain separate from
 unknown total source/site/applicability uncertainty. Children follow the parent
 revision, cancellation and lease without renewal. Compatible natural Mw,
-regional selection, measured site response, GMICE/intensity, finite-fault
-distances, live continuity and calibrated uncertainty remain open.
+regional selection, measured site response, finite-fault distances, live
+continuity and calibrated uncertainty remain open.
+
+An independently enabled conditional source-intensity child preserves each
+original PGA/PGV prediction and its payload identity. The named Boore-Kishida
+component conversion precedes California Worden bilinear/no-residuals GMICE;
+point-hypocentral Rrup and its explicit reference floor remain distinct from
+BA08 surface-projection Rjb. Separate bases, scatter units, clipping, expiry and
+unavailable outcomes are inspectable on the original native grid. Total MMI
+uncertainty and regional applicability remain unqualified; no fusion or
+observed-intensity claim follows. [Numerical basis](13-reference-models-and-test-vectors.md#development-conditional-source-intensity).
 
 ### 7.2 Observation update
 

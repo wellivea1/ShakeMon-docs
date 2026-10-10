@@ -146,7 +146,7 @@ assumed zero-area point rupture and uniform labelled Vs30 reference scenario,
 not inferred finite geometry or measured site data. Original source revisions
 and native magnitudes remain in the actual child payloads. Model within-event,
 between-event and published aleatory scatter are retained; total uncertainty
-stays unknown. No observation update, fusion, GMICE or warning follows.
+stays unknown. No observation update, fusion or warning follows.
 
 All 440 in-scope pinned USGS regression cases and 161 independent Python vectors
 cover the supported PGA/PGV/21 SA rows and nonlinear branches. Authored backend /
@@ -154,6 +154,33 @@ client checks and one retained natural negative source diagnostic accompany the
 [compact engineering receipt](../../target/validation/source-prediction-validation-20261010.json).
 The natural diagnostic has incomplete station support and produces no source /
 prediction values; it establishes no natural prediction accuracy or Mw coverage.
+
+### Development conditional source intensity
+
+The opt-in source-intensity child consumes each original PGA/PGV prediction
+separately. Boore-Kishida (2017) converts GMRotI50 to the larger horizontal
+component before the existing California Worden (2012) bilinear/no-residuals
+relation. USGS-authored ShakeMap commit
+`24eb3ff3274a475f4189160a3eb37b90114770ed` pins the public-domain/CC0 LargerGM50
+rows and twelve primary expected log amplitudes; 180 independent Python vectors
+exercise both bases, magnitude/distance terms, the explicit 0.01 km floor and
+MMI clipping. [Primary component publication](https://pubs.usgs.gov/publication/70191692);
+[Worden publication](https://pubs.usgs.gov/publication/70044008).
+
+The component relation uses an explicitly assumed point-hypocentral rupture
+distance, distinct from the BA08 point surface-projection Rjb scenario. It refuses
+Mw outside 2-9 and Rrup outside 0-400 km; the narrower original prediction scope
+still applies. Its floor is recorded, with no silent upper/magnitude clamp.
+The original complete prediction, source identity and native grid remain in the
+child. Input-model ln scatter, component-conversion ln scatter and GMICE MMI
+scatter stay separate; correlation and total MMI uncertainty remain unknown.
+Conversion at a conditional median is not a calibrated intensity distribution.
+No SA-to-MMI relation, PGA/PGV fusion, observed intensity, JMA, damage or warning
+claim follows. The released source-prediction-field/1 reader is unchanged.
+Backend publication/replay and client native-cell inspection consume the new
+child; native ML and unavailable/withdrawn inputs produce explicit unavailable
+outcomes. The retained natural negative has no compatible source and establishes
+no natural intensity accuracy. [Compact receipt](../../target/validation/source-intensity-validation-20261010.json).
 
 ### 5.3 Spatial fields
 
