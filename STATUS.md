@@ -1,4 +1,4 @@
-# Project status — 2026-10-09
+# Project status — 2026-10-10
 
 ## Current goal and milestone
 
@@ -13,8 +13,9 @@ owns development scope and unknown coverage. D2 has explicit compensated
 /5 processing and schema-6 unselected system-onset association under a distinct
 producer/authority. Independent finite-window station PGA/PGV now reaches the
 backend/client under [ADR-0096](decisions/0096-independent-development-station-motion.md).
-Coincident natural diagnostics remain; the retained inventory has three stations
-against the fitter's four-station minimum.
+Two fixed coincident DJJ/PASC/GSC development windows have run with exact
+per-file StationXML provenance. Three stations remain below the four-station
+fitter minimum; no source is inferred. Original phase assessments remain.
 Audit/ledger/host/registration expansion stays frozen except concrete defects or
 consuming features. Routine increments use focused checks; full aggregates run
 at integrated feature/milestone delivery. M1 remains incomplete.
@@ -57,11 +58,25 @@ false-pick rate, H2, protected/prospective or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 70b963158d178f443b8fbd5c7632aafba2c99363;
-tree ab9769297347569b1793091993421a75d1d7c612.
-Application/tests/fixtures were checked at bf7b7addb5129c4e9d536e169ef2e25c5deacf67
-(tree 8792162aabb136861ea5d543a7c78e5b9312e1ea). The sole subsequent change is a
-fixture-specific spelling rule in typos.toml; numerical and application bytes match.
+Latest source: f02aa5f4fb9726f450c0c40bc590c1b4c981f841;
+tree 9efb644c2ac80577061105280b67519b8fa5e92f.
+Schema 6 permits per-file StationXML retrieval URLs, with legacy global fallback,
+explicit invalid-URL refusal and rejection on earlier schemas or other file kinds.
+This increment passes 172 backend tests / four opt-in skips, strict backend/daemon/
+console Clippy, formatting, spelling and diff checks. The opt-in coincident test
+passes separately; its later export-only narrowing is compiled and independently
+checked against the original output, without repeating numerical processing.
+
+- Two original fifteen-minute March 14 windows consume 5,436 frames, 68 candidates
+  and 19 unselected picks (zero P / seven S / twelve indeterminate). Motion remains
+  available independently. Both system phase policies and external references
+  yield zero sources with the four-station minimum unchanged. Exact channel/time
+  inspection retains 660 in-window phase rows: six metadata-supported and 654
+  missing epochs. All six STP/catalog origin joins agree; no correctness labels,
+  calibration, H2, measured latency or threshold selection follows. Initial day-
+  start grid declarations failed; the corrected overlapping-record declarations
+  preserve the original anchor phases, encoded UTC and existing barriers.
+  Result: target/validation/coincident-development-fixed-v2-20261009/validation.json.
 
 - Eleven focused motion/core/product/backend/client tests pass. Final framed first/
   reconnect and accessible-client checks pass. Native and converted values, zero/
@@ -71,7 +86,7 @@ fixture-specific spelling rule in typos.toml; numerical and application bytes ma
 - Four retained natural contexts preserve 3,613 frames, 60 candidates, 17 picks
   and all 42 original input/reference hashes. Independent SciPy convolution/window
   checks pass for 32,480 scalar peaks. Original masks, phases and thresholds remain.
-  These are historical development numerical checks with modeled complete-record/
+  These earlier-head checks are historical development numerical checks with modeled complete-record/
   frame-ready availability and zero modeled motion handoff/compute, not measured
   latency, calibrated broadband/strong-motion accuracy or picking evidence.
 - Native/converted PGA/PGV are independent of source association. Unknown sigma,
@@ -79,19 +94,16 @@ fixture-specific spelling rule in typos.toml; numerical and application bytes ma
   33/513-tap conversion needs full valid history and adds 0.32/5.12 s signal delay.
   A retained later-window 2-microsecond UTC overlap resets history without retiming;
   explicit expiry operations prevent stale owned products remaining active.
-- Aggregate at bf7b7ad passed 2,065 Rust tests / four default opt-in skips, one
+- Earlier-head aggregate at bf7b7ad passed 2,065 Rust tests / four default opt-in skips, one
   doctest, 390 locked Python tests / one deselected, 23 legacy/30 current libmseed
-  cases, 43,785 parser cases, strict Clippy/Rustdoc and dependency checks. Windows
-  x86_64 MSVC / Rust 1.97.0; one build/test worker. The command exited 2 at its
-  final spellcheck, which read immutable hex words as English. A narrow token rule
-  repairs that defect; typos/actionlint/Taplo pass, and a control still rejects
-  misspelled prose. Original aggregate failure is retained; unchanged code stages
-  plus the affected repository recheck supply this increment's validation.
+  cases, 43,785 parser cases, strict Clippy/Rustdoc and dependency checks. It exited
+  2 at final spellcheck of hex tokens; the narrow rule and affected repository
+  checks pass, with a prose-rejection control. Original failure remains. Windows
+  x86_64 MSVC / Rust 1.97.0, one worker; this is earlier-head evidence.
 - Compact result: target/validation/station-motion-validation-20261009.json;
   natural results: target/validation/station-motion-natural-fixed-20261009/;
   original pins/cases: target/validation/compensated-backend-natural-v4-20261009/.
-  Aggregate log SHA: a5ccd7aa1f36dd090bbd79e629eb25bcbdab8547a8a245d386837570a99f5aba;
-  JUnit SHA: 67856444a64f4c24388e3de9fa891577ed331368d3bd19d9802331260fd8fd87.
+  Exact aggregate/JUnit identities remain in that compact validation record.
 - The prior uninterrupted aggregate at d42fc7c remains earlier-head evidence.
   Unselected classifier sample/frame-offset sensitivity, missing reviewed labels,
   calibrated source coverage and natural multi-station fits remain open. Existing
@@ -127,11 +139,10 @@ retry unchanged billing. Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Run a coincident three-station development diagnostic using the pinned retained
-March 14 DJJ/PASC/GSC files and original reference roles. Keep the four-station
-fitter minimum, original classifications and uncertainty; report insufficient
-support rather than infer a source. The local input inventory is
-target/validation/coincident-three-station-input-inventory-20261009.json.
-S2 stays independent; all 96 criteria and scientific/deployment gates remain.
-M1 is incomplete. Continue independent M2 work while larger coincident support
-and external qualification inputs remain unavailable.
+Begin M2 by consuming independent station PGA/PGV in an explicitly finite-window
+development MMI inspection using the existing Worden conversion owner/reference.
+Preserve native/converted provenance, unknown overall uncertainty and causal
+scope; no spatial extrapolation or warning claim. Magnitude/source prediction
+remain open. M1's natural source fit still needs at least four supported stations;
+the completed diagnostic is insufficient evidence for that fit. S2 stays
+independent; all 96 criteria and scientific/deployment gates remain.

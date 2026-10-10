@@ -531,7 +531,11 @@ locator/arrival consumer exists.
    owns the operator choice; STATUS owns integrated validation and four retained
    natural-context convolution checks. Spatial nowcast, broader amplitude
    qualification, calibration and live continuity remain open.
-4. On the same permitted window, retain system/reference/catalog comparisons as
-   development diagnostics. No accuracy, calibrated coverage, qualified H2 or
+4. Delivered development diagnostics on two fixed coincident DJJ/PASC/GSC
+   windows, retaining exact system/reference/catalog identity and time comparisons.
+   Per-file schema-6 StationXML URLs preserve retrieval provenance; original
+   assessments and the four-station fitter minimum remain. Three retained stations
+   produce no source; larger supported coverage is still needed for a natural fit.
+   STATUS owns the compact result. No accuracy, calibrated coverage, qualified H2 or
    warning-latency claim follows. S2 labels/continuous evaluation/Gate B/frozen
    protected selection proceed as a separate lane.
