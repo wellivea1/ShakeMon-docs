@@ -15,7 +15,8 @@ Independent finite-window station motion, MMI and original-scale local ML use
 [ADR-0098](decisions/0098-causal-development-local-magnitude.md).
 M2 now has separate bounded direct-motion envelopes and opt-in original BA08
 source reference children through native-grid client maps/inspection, plus opt-in
-component-aware conditional source MMI through backend/native-cell inspection. The
+component-aware conditional source MMI and backend nominal-site motion references
+through the saved-site consumer. The
 [reference basis](planning/13-reference-models-and-test-vectors.md#development-source-prediction-reference)
 requires full Mw, explicit point-rupture distance and labelled uniform Vs30.
 Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
@@ -59,26 +60,25 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 0f74622d6dcff9b17521a9693b03e3b846b5fb56;
-tree 3c6990083bfce677394bdfc57fdc5b2000aa313b.
+Latest source: 7db39dd0cba4ef1394c9bf55756e857feb66f185;
+tree 5d7c7981fb226afd3c56fe280ff60f3aaec9a9fe.
 
-- Last full `cargo xtask ci`, at 4bcabbb / code candidate 0f5e297, passed
-  with terminal exit 0: 2,102 Rust
-  tests / eight default opt-in skips, one doctest, 406 locked Python tests / one
-  deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases.
-  Workspace/fuzz strict Clippy, full original Rustdoc, dependency and repository
-  checks pass. Windows x86_64 MSVC / Rust 1.97.0; one worker. Retained integrated
-  JUnit has 2,102 cases and zero failures/errors. The candidate code commit is
-  0f5e297; the final companion changes only README and passes document checks.
-- The current draft site-inspection increment passes 433 affected Rust tests /
-  three default opt-in skips, strict affected Clippy/Rustdoc, repository/document
-  checks and accessibility/native-grid/refusal regressions. Its two retained
-  natural contexts cover 52 original field records / 832 native-cell lookups:
-  128 supported and 704 unavailable, zero numerical difference and no rewritten
-  payloads. No coordinate uncertainty propagation or authoritative site impact
-  is claimed. [Focused receipt](../target/validation/site-field-references-validation-20261010.json)
-  pins current source and checks; no new full aggregate is claimed for this
-  draft increment. The previous milestone aggregate remains at its own commit.
+- Full `cargo xtask ci` at `7db39dd` passed with terminal exit 0: 2,110 Rust tests / ten default opt-in skips, one doctest, 406 locked Python tests / one deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases. Workspace/fuzz strict Clippy, original Rustdoc, dependency and repository checks pass on Windows x86_64 MSVC / Rust 1.97.0 with one worker.
+- Backend nominal-site references use original inputs through shared Rust
+  operators, with separate source/direct bases, exact site/parent-set joining,
+  raw hashes, leases, known scatter and unknown total uncertainty. Location
+  radius/elevation are excluded from conditional surface references; qualified
+  impact remains unavailable. Retry, edit, rewind, reconnect, privacy deletion,
+  input capacity, message pressure and accessibility withholding pass. The
+  [compact engineering record](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
+  retains 52 natural fields / 1,128 point checks: 352 supported, 776 unavailable,
+  unchanged inputs, exact support/winner/age/clipping and independent scalar
+  differences at rounding level. Compatible natural Mw and four-station natural
+  sources remain absent. No selection or qualified impact/latency claim.
+- Native-cell inspection remains alongside point references, preserving separate
+  original grids and cells. Earlier
+  [native-cell receipt](../target/validation/site-field-references-validation-20261010.json)
+  retains its own focused candidate/evidence scope unchanged.
 - Source reference conformance retains 440 pinned primary USGS cases and 161
   independent Python vectors. Component-aware source MMI adds 12 primary USGS
   expectations and 180 independent vectors across PGA/PGV, explicit rupture
@@ -128,8 +128,8 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Implement backend nominal-site source/direct motion references using the shared
-Rust scientific operators and actual original inputs, with separate bases,
-location-uncertainty treatment, revisions and expiry; connect the saved-site
-consumer while preserving the released unavailable-impact reader. Fusion,
-compatible natural Mw, four-station natural sources, S2 and all 96 criteria remain.
+Connect backend source/direct compatibility and disagreement states to the saved-
+site inspector using the existing original parent tracks. Declare component,
+band/window and uncertainty conflicts before any fusion, retain separate bases,
+and withhold unsupported updates. Compatible natural Mw, four-station natural
+sources, S2, qualified impact/policy and all 96 criteria remain incomplete.

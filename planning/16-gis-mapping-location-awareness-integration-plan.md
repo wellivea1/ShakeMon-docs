@@ -60,8 +60,9 @@ It is still not a complete GIS subsystem:
   protocol commands, value-free unavailable-impact product, and the complete
   client-local transient/save interaction, typed projection, live marks,
   inspector, persistence, and edit/delete/select path exist;
-- no available site-impact product exists because authoritative source/arrival/
-  shaking inputs and uncertainty propagation remain absent.
+- backend conditional nominal-surface source/direct motion references exist;
+  qualified site-impact arrivals, scientific applicability and uncertainty
+  propagation remain incomplete.
 
 GIS work should provide geographic comprehension without altering scientific
 products or blocking the scientific thread.
@@ -722,8 +723,33 @@ into the reference lookup; source-clock accuracy and total uncertainty stay
 unknown. Missing clocks, non-current snapshots, inactive sites, future/withdrawn/
 expired inputs and stale contributors withhold values. Zero and unsupported cells
 remain distinct. Authored and retained natural-field checks cover this consumer;
-an authoritative nominal-site producer and location-uncertainty handling remain
-required before available site-impact claims.
+qualified site-impact claims still require applicable location and scientific
+uncertainty evidence.
+
+Historical replay now has a backend nominal-surface reference producer in
+`eew-backend::site::motion`, consumed by the saved-site panel through
+`eew.product.nominal-site-motion/1`. It evaluates the shared Rust source,
+component/GMICE and direct-motion operators at the actual nominal coordinate
+using original parent inputs. It does not sample the native grid. One product
+per site keeps up to 64 separate current parent tracks, their raw payload hashes,
+configurations, measures, support and original leases. Own product revision is
+distinct from site and parent revisions; retry, rewind, edit and deletion follow
+the existing store/stream. Expired or withdrawn parents leave the current set;
+unsupported and stale samples have no value. Input validation/capacity and
+message-budget refusals remain explicit where a refusal fits. When no reference
+fits the remaining byte/change budget, scientific publication continues and
+the client withholds obsolete references by site/parent revisions and leases.
+
+Exact coordinates and coordinate hashes are omitted from this reference payload;
+the private site-state contract remains the sole coordinate-bearing owner.
+The exclusion basis is conditional evaluation at a fixed nominal surface point:
+horizontal radius, elevation, measured site response, source/model applicability
+and total uncertainty are not propagated. Component/model/GMICE scatter remains
+separate and cannot be treated as total uncertainty. The original unavailable
+site-impact reader remains supported; this reference does not feed qualified
+impact, fusion or protective policy. The reader binds current site revision and
+original parent hashes/schema/configuration/measure/lease, and withholds values
+for missing clocks, stale snapshots, future evaluations and expired/stale inputs.
 
 
 ### 9.4 Privacy
