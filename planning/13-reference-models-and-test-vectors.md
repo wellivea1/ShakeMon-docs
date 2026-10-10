@@ -126,6 +126,35 @@ The package implements the finalized three-component frequency-domain reference:
 It is not a causal live approximation. The production UI and schema must preserve
 that distinction.
 
+### Development source prediction reference
+
+Rust `eew-source::ground_motion` and an independent locked Python implementation
+now reproduce the original Boore–Atkinson (2008) conditional reference, using
+USGS nshmp-haz commit `35e140b8eb665e35d373dbd4a96d2204ce7f2592`.
+The public-domain coefficient and oracle provenance is in source and NOTICE;
+[primary publication](https://pubs.usgs.gov/publication/70000554).
+This is the original 2008 version, without the 2011 adjustment. It is a named
+conformance target, not the selected operational model. The
+[2011 revision](https://pubs.usgs.gov/publication/70033849) and other appropriate
+regional relations remain comparisons for a later selection exercise.
+
+The published component is whole-event GMRotI50 average horizontal PGA/PGV or
+5%-damped pseudo-spectral acceleration. Native g and cm/s medians are converted
+to SI explicitly. Scope is full Mw 5–8, Rjb <200 km and Vs30 180–<1300 m/s;
+ML/Mlr/lower bounds are not converted. Backend development uses an explicitly
+assumed zero-area point rupture and uniform labelled Vs30 reference scenario,
+not inferred finite geometry or measured site data. Original source revisions
+and native magnitudes remain in the actual child payloads. Model within-event,
+between-event and published aleatory scatter are retained; total uncertainty
+stays unknown. No observation update, fusion, GMICE or warning follows.
+
+All 440 in-scope pinned USGS regression cases and 161 independent Python vectors
+cover the supported PGA/PGV/21 SA rows and nonlinear branches. Authored backend /
+client checks and one retained natural negative source diagnostic accompany the
+[compact engineering receipt](../../target/validation/source-prediction-validation-20261010.json).
+The natural diagnostic has incomplete station support and produces no source /
+prediction values; it establishes no natural prediction accuracy or Mw coverage.
+
 ### 5.3 Spatial fields
 
 The Gaussian updater is a transparent baseline:

@@ -251,8 +251,12 @@ updates preserve the source lease and reuse unchanged arrival identities.
 An opt-in local direct-motion envelope now consumes actual independent station
 motion through backend revisions, sample-age deadlines, expiry and client maps/
 inspection. Planning/12 section 7.3 owns its authored operator, unknown uncertainty,
-correlated support and limits. Calibrated magnitude distributions/saturation,
-source prediction, observation update/fusion, spatial/site applicability and
+correlated support and limits. Original BA08 source reference scenarios now follow actual source revisions and
+leases through backend/client, with explicit Mw compatibility, point-surface
+distance, declared uniform Vs30 and unknown total uncertainty; planning/13 owns
+the numerical reference. Current native ML cannot supply Mw. Calibrated magnitude
+distributions/saturation, selected regional source prediction/intensity,
+observation update/fusion, spatial/site applicability and
 monitored-site impact remain open. The
 station conversion does not depend on completing the source-prediction branch below.
 

@@ -193,6 +193,20 @@ A source-based prior uses a versioned regional GMPE/GMICE, source geometry,
 path/distance metric, and site model. Point-source and finite-fault distance
 metrics must be explicit.
 
+Opt-in historical source configurations now expose the named original BA08
+reference through actual source-child products and client native-grid maps /
+inspection. [Planning/13](13-reference-models-and-test-vectors.md#development-source-prediction-reference)
+owns its pinned numerical basis. It uses explicit zero-area point-rupture
+surface-projection distance and a labelled uniform Vs30 reference scenario,
+retaining the original source magnitude and payload identity. Native ML,
+lower-bound Mw, unsupported geometry and out-of-scope parameters are unavailable.
+Whole-event GMRotI50 PGA/PGV/selected 5%-damped PSA medians are not finite-window
+observations. Published conditional aleatory components remain separate from
+unknown total source/site/applicability uncertainty. Children follow the parent
+revision, cancellation and lease without renewal. Compatible natural Mw,
+regional selection, measured site response, GMICE/intensity, finite-fault
+distances, live continuity and calibrated uncertainty remain open.
+
 ### 7.2 Observation update
 
 A transparent baseline may update log ground-motion residuals spatially using
