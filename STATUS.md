@@ -17,7 +17,9 @@ M2 has separate causal development MMI bases under
 [ADR-0097](decisions/0097-finite-window-development-station-mmi.md), and opt-in
 waveform local ML through actual source revisions and client inspection under
 [ADR-0098](decisions/0098-causal-development-local-magnitude.md). Total uncertainty,
-calibration, saturation and source prediction/fusion remain open.
+calibration, saturation and source prediction/fusion remain open. A bounded opt-in
+source-independent spatial envelope now reaches actual backend revisions and client
+maps/inspection; [engineering note](evidence/reports/2026-10-10-direct-observed-motion-development-integration.md).
 Two fixed coincident DJJ/PASC/GSC development windows have run with exact
 per-file StationXML provenance. Three stations remain below the four-station
 fitter minimum; no source is inferred. Original phase assessments remain.
@@ -29,7 +31,7 @@ at integrated feature/milestone delivery. M1 remains incomplete.
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 41 partial / 35 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 42 partial / 34 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Station detection/picking | Unselected; original physical census has 284 candidates / 52 unreviewed picks: 19 S, 33 indeterminate, zero P |
@@ -64,15 +66,24 @@ false-pick rate, H2, protected/prospective or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 707757c6f261aeef1d7afc6398d3be6d8900b7eb;
-tree f8b5b671dbc93cf4b70669316a748825d520c0d4.
+Latest source: 40ad31d220dc3a178513c769da999cf4f60b698c;
+tree c09d178ec4bedf5b512ff576d491a36743815cb2.
 
-- This exact candidate passes `cargo xtask ci`: 2,082 Rust tests / eight default
-  opt-in skips, one doctest, 392 locked Python tests / one deselected, 23 legacy/
-  30 current libmseed cases, 43,785 parser smoke cases, strict Clippy/Rustdoc,
-  dependency, formatting, spelling and repository checks. Windows x86_64 MSVC /
-  Rust 1.97.0; one build/test worker. Retained JUnit has 2,082 selected cases,
-  zero failures/errors and zero skipped entries; selection reports the eight skips.
+- Integrated `cargo xtask ci` passes: 2,087 Rust tests / eight default opt-in
+  skips, one doctest, 392 locked Python tests / one deselected, 23 legacy / 30
+  current libmseed cases, 43,785 parser smoke cases, strict Clippy/Rustdoc and
+  repository checks. The final native-grid client fix then passes all 335 affected
+  tests / one opt-in skip and strict Clippy; 2,088 distinct Rust tests are covered.
+  Windows x86_64 MSVC / Rust 1.97.0; one build/test worker. Retained aggregate and
+  final-client JUnit have zero failures/errors; skipped opt-ins are not XML cases.
+- The new direct-motion consumer passes source-independent revision/expiry,
+  replay/seek/reconnect, zero/missing/stale/clipped/ambiguous input, accessibility,
+  native-grid placement and inspection checks. Two retained natural contexts keep
+  5,436 frames / 68 candidates / 19 original picks and zero sources. Independent
+  checks match 6,008 field records, 96,128 cells and 17,996 original-input
+  revision/hash references with zero numerical difference. The initial preparation
+  refusal and bounded engineering correction remain recorded in the linked note.
+  Compact receipt: target/validation/direct-motion-natural-20261010/validation.json.
 - Actual authored source replay passes waveform ML publication, original scale,
   parent-payload binding, deterministic replay, unchanged lease on waveform-only
   revisions, and terminal replay at the declared 120-second end. Expired/cancelled
@@ -127,9 +138,10 @@ Both repositories remain private; PR remains draft. No repeated billing retry.
 
 ## One next bounded action
 
-Implement an opt-in bounded direct observed-motion nowcast from existing station
-PGA/PGV/MMI products through the backend/client. Declare local spatial support,
-ages, clocks, correlation, quality, expiry and unknown total uncertainty. Reuse
-existing Rust/reference owners; keep source prediction/fusion separate. No ML-to-Mw
-conversion without an accepted relation. M1 natural source fitting still needs at
+Implement opt-in source-based regional prediction from actual source/magnitude
+products through existing Rust/reference and client owners. Require explicit
+model, magnitude-scale, units and site-basis compatibility; retain unknown
+uncertainty and native geometry. Start with appropriate reference/conformance
+inputs, keep source prediction/direct motion/fusion separate and do not convert
+ML to Mw without an accepted relation. M1 natural source fitting still needs at
 least four supported stations; S2 and all 96 required criteria remain.

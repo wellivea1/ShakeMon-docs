@@ -248,8 +248,12 @@ owner and reaches client inspection; [ADR-0098](../decisions/0098-causal-develop
 owns its original ML scale, finite WA response, source-conditioned windows,
 correlated support, clipping/refusal and unknown total uncertainty. Magnitude-only
 updates preserve the source lease and reuse unchanged arrival identities.
-Calibrated magnitude distributions/saturation, source prediction, spatial direct
-nowcast, observation update/fusion and monitored-site impact remain open. The
+An opt-in local direct-motion envelope now consumes actual independent station
+motion through backend revisions, sample-age deadlines, expiry and client maps/
+inspection. Planning/12 section 7.3 owns its authored operator, unknown uncertainty,
+correlated support and limits. Calibrated magnitude distributions/saturation,
+source prediction, observation update/fusion, spatial/site applicability and
+monitored-site impact remain open. The
 station conversion does not depend on completing the source-prediction branch below.
 
 ```text

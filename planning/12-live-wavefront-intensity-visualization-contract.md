@@ -214,6 +214,20 @@ requiring source association, but it must not be called JMA PLUM unless it is an
 independently validated implementation of that method. Its radius, attenuation,
 latency, and uncertainty are versioned and scored separately.
 
+The opt-in backend/client development implementation reuses planning/13's authored
+local horizontal power-distance envelope. It emits separate PGA/PGV under
+`eew.product.direct-motion-nowcast/1`, because the released grid requires known
+sigma and cannot encode this path's unknown uncertainty. Original motion inputs,
+revisions/hashes, availability, oldest contributor age, clipping, winning/support
+indices, hard radius, extrapolation radius and explicit expiry remain inspectable.
+Optional MMI is a relation-only conversion of the envelope; total uncertainty
+stays unknown. Eligible duplicate instrument groups at one site are withheld.
+Age deadlines and input changes revise the field; correlated windows are not
+weighted as independent samples. The client preserves missing versus zero and
+labels the field observation-derived. Source prediction/fusion and calibrated
+spatial/site applicability remain separate qualification work.
+
+
 ### 7.4 Fusion
 
 Source prediction, direct observed motion, and finalized observations are first
