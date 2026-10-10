@@ -15,15 +15,15 @@ Independent finite-window station motion, MMI and original-scale local ML use
 [ADR-0098](decisions/0098-causal-development-local-magnitude.md).
 M2 now has separate bounded direct-motion envelopes and opt-in original BA08
 source reference children through native-grid client maps/inspection, plus opt-in
-component-aware conditional source MMI and backend nominal-site motion references
-through the saved-site consumer. The
+component-aware conditional source MMI, backend nominal-site references and a named
+submitted-amplitude maximum through the saved-site consumer. [ADR-0099](decisions/0099-development-submitted-motion-maximum.md)
+retains original bases and conflicts; no posterior or physical-shaking bound. The
 [reference basis](planning/13-reference-models-and-test-vectors.md#development-source-prediction-reference)
 requires full Mw, explicit point-rupture distance and labelled uniform Vs30.
 Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
 Private-site inspection now references each source/direct native cell with
-original identity, centre, basis, age, expiry and explicit withholding. Backend
-nominal-site computation, compatible natural Mw, regional selection, measured
-site response, fusion and calibration remain open. M1 remains incomplete: the two
+original identity, centre, basis, age, expiry and explicit withholding. Compatible
+natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
 coincident DJJ/PASC/GSC windows have three stations, below the four-station minimum.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
@@ -31,7 +31,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 44 partial / 32 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 45 partial / 31 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Detection/picking | Unselected; original physical census: 284 candidates / 52 unreviewed picks, 19 S / 33 indeterminate / zero P |
@@ -60,9 +60,17 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 7db39dd0cba4ef1394c9bf55756e857feb66f185;
-tree 5d7c7981fb226afd3c56fe280ff60f3aaec9a9fe.
+Latest source: 66a95f8b6c5ba90fec2391464f2b7e784a0d3603;
+tree 7457d56fcf0d39f5a8b86d31d46352691f28d3fd.
 
+- New draft source/direct submitted-maximum increment: 436 affected-package cases
+  passed; the sole failed service fixture passes after correcting acquisition
+  time and testing recovery after delta-budget withholding. Final strict Clippy,
+  formatting, reader/accessibility, default capability/config and local links pass.
+  The [compact numerical receipt](evidence/reports/2026-10-10-submitted-motion-maximum-development-integration.json)
+  retains 14 independent scalar cases and 52 natural fields / 1,128 site points
+  (352 supported / 776 unavailable), original hashes/leases and unchanged inputs.
+  Full aggregate is not rerun for this draft increment; its prior scope follows.
 - Full `cargo xtask ci` at `7db39dd` passed with terminal exit 0: 2,110 Rust tests / ten default opt-in skips, one doctest, 406 locked Python tests / one deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases. Workspace/fuzz strict Clippy, original Rustdoc, dependency and repository checks pass on Windows x86_64 MSVC / Rust 1.97.0 with one worker.
 - Backend nominal-site references use original inputs through shared Rust
   operators, with separate source/direct bases, exact site/parent-set joining,
@@ -128,8 +136,7 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect backend source/direct compatibility and disagreement states to the saved-
-site inspector using the existing original parent tracks. Declare component,
-band/window and uncertainty conflicts before any fusion, retain separate bases,
-and withhold unsupported updates. Compatible natural Mw, four-station natural
-sources, S2, qualified impact/policy and all 96 criteria remain incomplete.
+Advance M3 saved-site impact/policy inspection from the original source/direct
+tracks. Make unsupported basis, covariance/total uncertainty and operational
+readiness explicit while keeping qualified impact and protective action disabled.
+Compatible natural Mw, four-station sources, S2 and all 96 criteria remain open.

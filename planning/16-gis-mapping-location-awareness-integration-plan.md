@@ -751,6 +751,14 @@ impact, fusion or protective policy. The reader binds current site revision and
 original parent hashes/schema/configuration/measure/lease, and withholds values
 for missing clocks, stale snapshots, future evaluations and expired/stale inputs.
 
+An opt-in separately revisioned `eew.product.nominal-motion-envelope/1` child now
+serves the same saved-site inspector. [ADR-0099](../decisions/0099-development-submitted-motion-maximum.md)
+fixes the named submitted-amplitude maximum and its explicit conflicts. Original
+reference hash/configuration/pair set and inherited expiry are checked; held
+values also lose availability at the original direct sample-age deadline. This
+adds no coordinates, posterior, qualified impact or alert-policy input.
+
+
 
 ### 9.4 Privacy
 

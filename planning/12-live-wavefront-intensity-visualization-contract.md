@@ -258,6 +258,17 @@ scored independently. Fusion requires an explicit accepted policy. Taking the
 maximum may be retained as a named conservative envelope, but not silently
 presented as a calibrated posterior.
 
+The opt-in historical saved-site baseline is
+[ADR-0099](../decisions/0099-development-submitted-motion-maximum.md): a named
+maximum of submitted larger-horizontal PGA or PGV amplitudes, with all original
+source/direct pairs, conversion refusal and structured band/window/site/uncertainty
+conflicts. Separate original bases remain inspectable. Descriptive log amplitude
+separation is not a residual or statistical disagreement. This heterogeneous
+maximum does not bound actual shaking, supply a calibrated posterior or feed
+qualified impact/policy. Independent scoring, calibrated covariance and total
+uncertainty remain required for a qualified fusion model.
+
+
 ## 8. Grid contract for live rendering
 
 A grid frame includes:

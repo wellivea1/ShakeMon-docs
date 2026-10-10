@@ -1,0 +1,128 @@
+{
+  "date": "2026-10-10",
+  "record_kind": "compact_development_numerical_integration",
+  "source_commit": "66a95f8b6c5ba90fec2391464f2b7e784a0d3603",
+  "source_tree": "7457d56fcf0d39f5a8b86d31d46352691f28d3fd",
+  "decision": "ADR-0099",
+  "policy": "larger-horizontal-heterogeneous-submitted-maximum/1",
+  "boundary": "submitted nominal-surface SI amplitudes; source GMRotI50 conversion and independent direct finite-window envelope retain original meanings; no posterior, statistical residual, physical-shaking bound or qualified policy",
+  "checks": [
+    {
+      "command": "cargo nextest run -p eew-products -p eew-source -p eew-backend -p eew-console --no-fail-fast --failure-output immediate",
+      "exit": 100,
+      "passed": 436,
+      "failed": 1,
+      "default_opt_in_skipped": 9,
+      "resolution": "Only service fixture failed; production libraries unchanged during subsequent repair. Large-seek delta capacity correctly withholds the old value-free reference; assert recovery on next tick. All 436 other cases passed, including pinned default capability/config and scalar/reference/reader/accessibility checks."
+    },
+    {
+      "command": "cargo nextest run -p eew-backend -E 'test(direct_motion_nowcast_revises_expires_reconnects_and_never_requires_a_source)' --failure-output immediate",
+      "exit": 0,
+      "passed": 1,
+      "covers": [
+        "budget withholding/recovery",
+        "configured opt-in private site",
+        "source-independent positive PGA/PGV",
+        "reconnect",
+        "deterministic rewind"
+      ]
+    },
+    {
+      "command": "cargo clippy -p eew-products -p eew-source -p eew-backend -p eew-console --all-targets -- -D warnings",
+      "exit": 0
+    },
+    {
+      "command": "cargo test -p eew-backend --lib retained_natural_nominal_site_references_match_independent_operator -- --ignored --exact site::motion::tests::retained_natural_nominal_site_references_match_independent_operator",
+      "exit": 0,
+      "environment": "EEW_NOMINAL_ENVELOPE=1; absolute retained cases/reference/result paths"
+    },
+    {
+      "command": "cargo fmt --all --check; source/internal diff checks; three changed-document local-link checks",
+      "exit": 0
+    },
+    {
+      "command": "cargo xtask completion-status --json",
+      "exit": 1,
+      "expected_incomplete": true,
+      "counts": {
+        "total_rows": 97,
+        "required_rows": 96,
+        "implemented": 20,
+        "partial": 45,
+        "not_implemented": 31,
+        "externally_blocked": 0,
+        "superseded": 1,
+        "invalid_or_stale": 0
+      }
+    }
+  ],
+  "independent_scalar_cases": 14,
+  "natural_reference_result": {
+    "boundary": "retained original finite-window inputs and modeled frame-ready replay UTC; nominal surface references, not captured latency, source inference or selection",
+    "evidence_class": "historical_scientific_replay",
+    "maximum_absolute_distance_difference_km": 8.526512829121202e-14,
+    "maximum_absolute_mmi_difference": 0.0,
+    "maximum_absolute_si_difference": 3.3881317890172014e-21,
+    "named_maximum_checked": true,
+    "original_payloads_unchanged": true,
+    "points": 1128,
+    "records": 52,
+    "source_sha256": "4a551d360ffb4de045e20f56b5fd9c9423c7d735b0d80508d580e5409cdb45f1",
+    "supported": 352,
+    "unavailable": 776
+  },
+  "identities": {
+    "crates/eew-source/tests/fixtures/submitted-motion-maximum-reference.json": {
+      "bytes": 2337,
+      "sha256": "61d5af9d5490043579ad97f26edbb082d9efe28de194a060136ee40de481e3b7"
+    },
+    "target/validation/motion-envelope-packages-repaired-20261010.log": {
+      "bytes": 57509,
+      "sha256": "892df9fb071f7d5dd1593127abdc380bd8df8fd0dbd5a280538632eb4e585abb"
+    },
+    "target/validation/motion-envelope-service-final-20261010.log": {
+      "bytes": 592,
+      "sha256": "61428bb071fa266a1c7b306c441989c95aea80adf89ed6a707e73beb1b0a67ad"
+    },
+    "target/validation/motion-envelope-final-clippy-20261010.log": {
+      "bytes": 262,
+      "sha256": "d6363ffc0522e6c1fb22095c490618397c767bc5198e8101c689a6ecefea795d"
+    },
+    "target/validation/motion-envelope-natural-final-20261010.log": {
+      "bytes": 383,
+      "sha256": "46748455c35ef8ec0246302d29bf24055e6ae475a71f8de3fd41306c61bff450"
+    },
+    "target/validation/motion-envelope-natural-result-20261010.json": {
+      "bytes": 632,
+      "sha256": "8fcfda8af52d40420471cf11fe0a633021a8c695488c612ffce316cf643051ae"
+    },
+    "target/validation/site-field-references-natural-20261010.json": {
+      "bytes": 921048,
+      "sha256": "4a551d360ffb4de045e20f56b5fd9c9423c7d735b0d80508d580e5409cdb45f1"
+    },
+    "target/validation/nominal-site-natural-reference-20261010.json": {
+      "bytes": 366904,
+      "sha256": "a98cd6e9f44e6e8c4b98419713a52554062e02b3436c8574d00ae4305743c474"
+    },
+    "target/validation/motion-envelope-completion-status-20261010.json": {
+      "bytes": 5228,
+      "sha256": "5554a2103243d24faf849a192f4c215a0d2e6e721c26ae70f52be2bf45442679"
+    }
+  },
+  "retained_engineering_failures": [
+    "Initial service fixture used acquisition after command creation; corrected timestamp without weakening validation.",
+    "Natural-test relative paths were resolved against crate directory; repeated with absolute paths.",
+    "All failed logs are retained in target/validation/motion-envelope-*; no frozen result was replaced."
+  ],
+  "aggregate_scope": {
+    "last_full_pass_commit": "7db39dd0cba4ef1394c9bf55756e857feb66f185",
+    "new_full_aggregate": false,
+    "reason": "Draft M2 increment uses relevant packages and natural consumed-path checks; full aggregate remains required for integrated milestone/PR readiness."
+  },
+  "limitations": [
+    "Compatible natural full Mw absent; positive source cases authored only.",
+    "Regional selection, site response, covariance and calibrated total uncertainty absent.",
+    "Historical modeled frame-ready clock; no captured/prospective latency or natural accuracy claim.",
+    "Qualified impact, alert delivery and protective action remain disabled."
+  ]
+}
