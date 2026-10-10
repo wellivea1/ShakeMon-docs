@@ -709,6 +709,23 @@ A site-impact producer must propagate location uncertainty when it is material,
 or state why the location term was excluded. The UI never samples a rendered
 texture to estimate site shaking.
 
+The current private-site inspector separately references original source-motion,
+source-MMI and direct-motion cells containing the saved nominal coordinate. Each
+lookup uses that product's own native EPSG:4326 grid and identifies its cell
+centre, distance from the coordinate, original revision/configuration/parent
+identity, component/window basis, publication/sample age and lease. It performs
+no interpolation, model call, resampling or fusion. A shared native-cell lookup
+also serves map inspection; differing resolutions are retained. These values
+remain cell-centre references, while the released value-free site-impact statement
+remains unchanged. Horizontal coordinate uncertainty is explicitly not propagated
+into the reference lookup; source-clock accuracy and total uncertainty stay
+unknown. Missing clocks, non-current snapshots, inactive sites, future/withdrawn/
+expired inputs and stale contributors withhold values. Zero and unsupported cells
+remain distinct. Authored and retained natural-field checks cover this consumer;
+an authoritative nominal-site producer and location-uncertainty handling remain
+required before available site-impact claims.
+
+
 ### 9.4 Privacy
 
 - no automatic external transmission;

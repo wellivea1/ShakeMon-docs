@@ -19,8 +19,10 @@ component-aware conditional source MMI through backend/native-cell inspection. T
 [reference basis](planning/13-reference-models-and-test-vectors.md#development-source-prediction-reference)
 requires full Mw, explicit point-rupture distance and labelled uniform Vs30.
 Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
-Compatible natural Mw, regional selection, measured site response, source/direct
-comparison, fusion and calibration remain open. M1 remains incomplete: the two
+Private-site inspection now references each source/direct native cell with
+original identity, centre, basis, age, expiry and explicit withholding. Backend
+nominal-site computation, compatible natural Mw, regional selection, measured
+site response, fusion and calibration remain open. M1 remains incomplete: the two
 coincident DJJ/PASC/GSC windows have three stations, below the four-station minimum.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
@@ -57,16 +59,26 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 4bcabbbebaed6085341936f5fceb050afbdcffbf;
-tree 7e2308845f34e3299d9f521d4921d2489e04b5da.
+Latest source: 0f74622d6dcff9b17521a9693b03e3b846b5fb56;
+tree 3c6990083bfce677394bdfc57fdc5b2000aa313b.
 
-- The full `cargo xtask ci` aggregate passed with terminal exit 0: 2,102 Rust
+- Last full `cargo xtask ci`, at 4bcabbb / code candidate 0f5e297, passed
+  with terminal exit 0: 2,102 Rust
   tests / eight default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases.
   Workspace/fuzz strict Clippy, full original Rustdoc, dependency and repository
   checks pass. Windows x86_64 MSVC / Rust 1.97.0; one worker. Retained integrated
   JUnit has 2,102 cases and zero failures/errors. The candidate code commit is
   0f5e297; the final companion changes only README and passes document checks.
+- The current draft site-inspection increment passes 433 affected Rust tests /
+  three default opt-in skips, strict affected Clippy/Rustdoc, repository/document
+  checks and accessibility/native-grid/refusal regressions. Its two retained
+  natural contexts cover 52 original field records / 832 native-cell lookups:
+  128 supported and 704 unavailable, zero numerical difference and no rewritten
+  payloads. No coordinate uncertainty propagation or authoritative site impact
+  is claimed. [Focused receipt](../target/validation/site-field-references-validation-20261010.json)
+  pins current source and checks; no new full aggregate is claimed for this
+  draft increment. The previous milestone aggregate remains at its own commit.
 - Source reference conformance retains 440 pinned primary USGS cases and 161
   independent Python vectors. Component-aware source MMI adds 12 primary USGS
   expectations and 180 independent vectors across PGA/PGV, explicit rupture
@@ -116,8 +128,8 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect the existing site inspector to actual separate source-prediction and
-independent direct-motion values on their own native grids, with explicit
-availability, age, component/window differences and unknown uncertainty before
-any fusion. Compatible natural Mw, four-station natural sources, S2 and all 96
-criteria remain required.
+Implement backend nominal-site source/direct motion references using the shared
+Rust scientific operators and actual original inputs, with separate bases,
+location-uncertainty treatment, revisions and expiry; connect the saved-site
+consumer while preserving the released unavailable-impact reader. Fusion,
+compatible natural Mw, four-station natural sources, S2 and all 96 criteria remain.
