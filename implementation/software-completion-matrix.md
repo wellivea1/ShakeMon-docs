@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-10-10.
+Status date: 2026-10-11.
 
 Completion contract schema: `eew.software-completion-contract/1`
 
@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 20 implemented, 39 partial, 37 not_implemented, and 1 superseded.
+Current states: 20 implemented, 49 partial, 27 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -132,8 +132,8 @@ methods and negative outcomes. Do not append per-PR histories here.
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
 | SC-DP-01 | Versioned language-neutral internal schemas for all products/health | partial | Local revision/product/site contracts exist. Complete event, magnitude, intensity, decision and external schemas remain open; [backend integration](../planning/15-live-scientific-backend-console-integration-plan.md). |
-| SC-DP-02 | Ordered, idempotent, expiring revisions with stable IDs/provenance/uncertainty | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-DP-03 | Signing, replay protection, reconnect, and state recovery | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-DP-02 | Ordered, idempotent, expiring revisions with stable IDs/provenance/uncertainty | partial | Opt-in [signed local /3 messages](../../crates/eew-protocol/src/signed.rs) retain original identities, payloads, revisions, provenance and unknown uncertainty through the daemon/console reducer. Contiguous connection sequences, exact duplicate suppression, bounded freshness, policy expiry and snapshot recovery are exercised; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md). Complete external decision semantics, durable policy/science reconstruction and qualified delivery remain open. |
+| SC-DP-03 | Signing, replay protection, reconnect, and state recovery | partial | The actual daemon signs Ed25519 messages and the console pins out-of-band public keys, verifies original bytes and a fresh connection challenge, and reconstructs with existing snapshot/delta readers; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md). Tampering, wrong/revoked pins, unsigned fallback, sequence conflicts/gaps, replay, expiry and queued clock changes refuse. Development keys and host UTC are unqualified; automated trust rotation/revocation, operator custody, durable science recovery, external adapters and applicable review/platform gates remain open. |
 | SC-DP-04 | Appropriate external adapters without dictating internal model | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-DP-05 | Distribution latency separate from scientific latency | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 

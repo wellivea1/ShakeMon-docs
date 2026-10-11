@@ -26,6 +26,12 @@ nominal-arrival profiles through existing volatile replay decision records and
 the saved-site timeline; [ADR-0100](decisions/0100-development-site-policy-replay-previews.md).
 Classes/levels/hysteresis are explicit; calibrated policy, polygon expansion,
 full target custody, durable delivery and operational qualification remain open.
+M4 authenticates original local /3 messages through the daemon and pinned console;
+[ADR-0101](decisions/0101-development-signed-local-state-messages.md). Fresh
+challenges, ordering, duplicate suppression, bounded freshness, queued admission
+and coherent reconnect preserve products and scientific clocks. Keys/host UTC
+remain unqualified; durable reconstruction, automated trust governance, external
+semantics/adapters and post-event outcomes remain open.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -36,7 +42,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 47 partial / 29 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 49 partial / 27 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Detection/picking | Unselected; original physical census: 284 candidates / 52 unreviewed picks, 19 S / 33 indeterminate / zero P |
@@ -65,40 +71,34 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 0caad04be9e4f4de71df9c58dc9ac1d1da003f01;
-tree 3704aa8db04d63634d2946ec91bc253aa44d879a.
+Latest source: 3d26a3897e95f50c035bc989b1df5e2782f8c6d7;
+tree 99ac374dff4004ed1985ef86535b5983de2dc5f8.
 
-- M3 focused kernel, lifecycle, original-input wire/hash, service reconnect/rewind,
-  reader/accessibility, natural consumed-path and strict Clippy checks pass.
-  The [compact engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json)
-  retains eight independent normal-tail cases, exact JSON float decoding and
-  52 natural fields / 1,128 policy points (352 supported / 776 unavailable).
-  Source-positive policy cases remain authored; no threshold selection or
-  qualified probability/physical-warning-time claim follows.
-- Full `cargo xtask ci` at `0caad04` passed with terminal exit 0: 2,124 Rust tests / 11 default opt-in skips, one doctest, 406 locked Python tests / one deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases. Workspace/fuzz strict Clippy, Rustdoc, dependency and repository checks pass on Windows x86_64 MSVC / Rust 1.97.0 with one worker. The receipt retains the initial disk failure, package-scoped cache cleanup and fuzz-lock repair.
-- Backend nominal-site references use original inputs through shared Rust
-  operators, with separate source/direct bases, exact site/parent-set joining,
-  raw hashes, leases, known scatter and unknown total uncertainty. Location
-  radius/elevation are excluded from conditional surface references; qualified
-  impact remains unavailable. Retry, edit, rewind, reconnect, privacy deletion,
-  input capacity, message pressure and accessibility withholding pass. The
-  [compact engineering record](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
-  retains 52 natural fields / 1,128 point checks: 352 supported, 776 unavailable,
-  unchanged inputs, exact support/winner/age/clipping and independent scalar
-  differences at rounding level. Compatible natural Mw and four-station natural
-  sources remain absent. No selection or qualified impact/latency claim.
-- Native-cell inspection remains alongside point references, preserving separate
-  original grids and cells. Earlier
-  [native-cell receipt](../target/validation/site-field-references-validation-20261010.json)
-  retains its own focused candidate/evidence scope unchanged.
-- Source reference conformance retains 440 pinned primary USGS cases and 161
-  independent Python vectors. Component-aware source MMI adds 12 primary USGS
-  expectations and 180 independent vectors across PGA/PGV, explicit rupture
-  distance/floor and MMI clipping. Original complete prediction payloads/hashes,
-  separate bases, source leases/revisions, unknown total uncertainty, unavailable
-  native ML/withdrawal, reader refusal and native-cell client inspection pass.
-  Input-model/component ln scatter and GMICE MMI scatter remain separate.
-  This is engineering conformance, not regional selection or natural accuracy.
+- Full `cargo xtask ci` at `3d26a38` passed with terminal exit 0: 2,134 Rust
+  tests / 11 default opt-in skips, one doctest, 406 locked Python tests / one
+  deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
+  repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
+  Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
+- M4 focused checks passed 510 package/consumer tests / nine opt-in skips,
+  key-loader refusal, RFC primitive, signed snapshot/policy-expiry, command
+  ordering, reconnect and queued admission. Independent Python signing-byte
+  reconstruction verifies one signature and refuses three altered inputs.
+  [Natural integrity result](../target/validation/signed-local-natural-integrity-20261011.json):
+  52 signed historical drafts / 1,128 policy points with exact product equality;
+  no live-publication or latency evidence. The full aggregate log is
+  `target/validation/signed-local-integrated-ci-20261011.log`.
+- M3 checks remain in the unchanged [engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json).
+  Source-positive cases remain authored; probability/physical-warning-time
+  qualification and selection remain open.
+- [Nominal-site evidence](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
+  retains 52 natural fields / 1,128 independent point checks: 352 supported and
+  776 unavailable. Original bases, hashes, leases, support/age/clipping, refusal,
+  privacy and accessible client checks remain; compatible natural Mw is absent.
+- Source conformance retains 440 primary USGS cases / 161 independent vectors;
+  component-aware MMI adds 12 primary expectations / 180 independent vectors.
+  Original payloads, separate bases/scatter, revisions, leases, unknown total
+  uncertainty and unavailable ML/withdrawal remain visible. Engineering
+  conformance establishes no regional selection or natural accuracy.
 - One retained natural negative diagnostic admits two phase references and
   refuses 475 for metadata support; one station is below the four-station
   minimum. Under unchanged fitting rules it emits zero sources/predictions/MMI.
@@ -140,7 +140,8 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Advance M4 with one bounded local signed decision-distribution/reconstruction
-consumer, preserving ordered revisions, cancellation/expiry and reconnect in an
-explicit development namespace. External delivery and protective action remain
-disabled; compatible natural Mw, four-station sources, S2 and all 96 criteria remain open.
+Reuse existing recorded policy checkpoints for bounded historical reconstruction
+through the backend/client, preserving replay namespace, original reference
+bindings and clock meaning; test restart and refusal. External delivery and
+protective action remain disabled; natural Mw, four-station sources, S2 and all
+96 required criteria remain open.

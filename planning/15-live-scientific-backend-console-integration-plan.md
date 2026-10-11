@@ -306,6 +306,16 @@ is separate from the immutable host-clock delivery ledger. This adds no default
 threshold, posterior/total-uncertainty qualification or notification authority.
 Regional/qualified policy, durable reconstruction and applicable C3 gates remain.
 
+M4 now has an opt-in platform-local signing consumer in the existing daemon and
+console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).
+Original /3 message bytes, product identities and replay clocks remain intact.
+Pinned Ed25519 readers enforce a fresh connection challenge, contiguous sequence,
+duplicate suppression, expiry and host UTC/monotonic continuity before the
+existing reducer adopts state. Reconnect uses its coherent snapshot. Development
+keys permit manual pin overlap; automated trust governance, durable policy/science
+reconstruction, external message semantics, post-event outcomes and qualified
+distribution latency remain open. This consumer adds no delivery authority.
+
 ### S6 — live shadow
 
 Register one exact live stream profile and measure actual provider behavior:
