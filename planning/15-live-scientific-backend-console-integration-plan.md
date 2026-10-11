@@ -321,6 +321,22 @@ host-clock authorities remain separate. Automated trust governance, complete dur
 reconstruction, external message semantics, post-event outcomes and qualified
 distribution latency remain open. This consumer adds no delivery authority.
 
+The opt-in [post-session station review](../../schemas/post-event-station-motion/v1/README.md)
+now retains original causal-window PGA/PGV maxima as separate final/review-only
+products, with complete original payloads, clocks, hashes and missing/clipped
+support. The backend/client preserve original science and policy history and
+exclude these payloads from current motion/policy parents. Review readiness can
+extend modeled playback beyond the raw-session end. This is not finalized
+acausal DSP, JMA, a spatial impact field or damage assessment; broader post-event
+site/field and original-time evaluation profiles remain open.
+
+Before post-event site comparisons, retain the original policy evaluation bodies
+at their decision cuts. Existing decision records bind evaluation/evidence hashes,
+but the current preview retains only its latest evaluation bodies. Reconstructing
+an earlier score from later motion or a changed site would rewrite its meaning.
+Use the existing owner bounds, private-site deletion and recovery controls for
+this actual consumer; keep later observations and original decisions distinct.
+
 ### S6 — live shadow
 
 Register one exact live stream profile and measure actual provider behavior:

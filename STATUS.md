@@ -33,7 +33,9 @@ and coherent reconnect preserve products and scientific clocks. Keys/host UTC
 remain unqualified. Explicit private replay reconstruction now re-verifies inputs
 and software, retains science/policy state, and resumes paused at a fresh transport
 epoch; [ADR-0102](decisions/0102-development-private-replay-reconstruction.md).
-Qualified durability, trust governance, external adapters and post-event outcomes remain open.
+Separate final post-session station review retains original causal-window peaks,
+payloads and clocks without rewriting science/policy history. Broader finalized
+DSP, site/field outcomes, qualified durability, trust and external adapters remain open.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -44,7 +46,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 49 partial / 27 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 52 partial / 24 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Detection/picking | Unselected; original physical census: 284 candidates / 52 unreviewed picks, 19 S / 33 indeterminate / zero P |
@@ -73,11 +75,11 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 70655ca34e12ab8601ab1bdcefbb7f0079a2e25a;
-tree 36b62242459c59a31890402535dc84f7c5faac20.
+Latest source: fb0ab49b060ce3f2292df37b7df7adee80338d5d;
+tree 9a8b0a7c4ce5c7164393892fd8958ffcc1ada95d.
 
-- Full `cargo xtask ci` at `70655ca` passed with terminal exit 0: 2,142 Rust
-  tests / 11 default opt-in skips, one doctest, 406 locked Python tests / one
+- Full `cargo xtask ci` at `fb0ab49` passed with terminal exit 0: 2,145 Rust
+  tests / 12 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
@@ -89,9 +91,12 @@ tree 36b62242459c59a31890402535dc84f7c5faac20.
   [Natural integrity](../target/validation/replay-reconstruction-natural-integrity-20261011.json):
   52 restored policy checkpoints / 1,128 points / 52 signed drafts, original
   payloads unchanged, zero SI/MMI difference; no selection or latency claim.
+- Post-session consumers/accessibility and strict Clippy pass. Four retained
+  natural contexts preserve 3,613 original windows and frames, zero SI difference;
+  [compact integrity](../target/validation/post-event-natural-integrity-20261011.json).
+  Fuzz lock drift is repaired; redundant check passes are removed before strict Clippy.
 - M3 checks remain in the unchanged [engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json).
-  Source-positive cases remain authored; probability/physical-warning-time
-  qualification and selection remain open.
+  Source-positive cases are authored; calibrated policy/selection remain open.
 - [Nominal-site evidence](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
   retains 52 natural fields / 1,128 independent point checks: 352 supported and
   776 unavailable. Original bases, hashes, leases, support/age/clipping, refusal,
@@ -107,16 +112,12 @@ tree 36b62242459c59a31890402535dc84f7c5faac20.
   Historical/modeled availability only; no new acquisition, tuning, natural Mw
   coverage or captured/prospective accuracy/latency claim.
   [Compact receipt](../target/validation/source-intensity-validation-20261010.json)
-  pins reference/input/check identities and the full aggregate result. Earlier
-  [source-prediction receipt](../target/validation/source-prediction-validation-20261010.json)
-  preserves the previous failed aggregate attempt and repairs unchanged.
+  pins original reference/input/check identities and earlier aggregate results.
 - Earlier [direct-motion integration](evidence/reports/2026-10-10-direct-observed-motion-development-integration.md)
-  retains 6,008 field records / 96,128 cells / 17,996 original-input hash checks
-  with zero numerical difference; 5,436 frames / 68 candidates / 19 picks and zero
-  sources. [Local-magnitude conformance](../target/validation/local-magnitude-natural-20261010/validation.json)
+  retains unchanged direct-field and original-input checks. [Local-magnitude conformance](../target/validation/local-magnitude-natural-20261010/validation.json)
   retains 445,308 independent checks over 148,436 WA vectors, max difference
   5.2042e-18 m. [MMI receipt](../target/validation/station-mmi-natural-20261010/validation.json)
-  retains separate PGA/PGV conversion bases. No source/magnitude accuracy claim.
+  retains separate PGA/PGV bases. No source/magnitude accuracy claim.
 
 Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
 refused all 24 jobs before steps due to account payment/spending limits. No new
@@ -142,6 +143,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Add separate post-event review products through existing backend/client consumers,
-preserving original-time products and alert records. The 96-criterion campaign
-continues; public delivery and protective action remain disabled.
+Retain original policy evaluation bodies at their decision cuts for post-event
+site/field review, using existing bounds, privacy and recovery controls. The
+96-criterion campaign continues; warning/protective action remain disabled.

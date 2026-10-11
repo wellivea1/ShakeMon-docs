@@ -153,9 +153,9 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-PE-01 | Warning and later impact products remain separate | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-PE-02 | Post-event products cannot rewrite alert record | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-PE-03 | Final products labeled and original-time evaluation preserved | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-PE-01 | Warning and later impact products remain separate | partial | Opt-in [post-session station review](../../crates/eew-backend/src/post_event.rs) publishes separate final review-only IDs through backend/console; [contract](../../schemas/post-event-station-motion/v1/README.md). Retained causal PGA/PGV maxima preserve missing/clipped support and original inputs, and cannot enter nominal-site or policy parents. Authored consumers and four retained natural contexts preserve 3,613 original windows exactly. Broader finalized processing, spatial/site impact and required profiles remain open. |
+| SC-PE-02 | Post-event products cannot rewrite alert record | partial | The [actual backend regression](../../crates/eew-backend/tests/detection_publication.rs) compares original science and nonempty policy history exactly before and after review admission, with distinct product IDs and existing terminal-store rules. Complete original payloads, clocks and hashes remain inspectable. Reviews do not revise decision owners; complete external alert-record/evaluation profiles and qualification remain open. |
+| SC-PE-03 | Final products labeled and original-time evaluation preserved | partial | [Console review inspection](../../apps/eew-console/src/views.rs) labels final/review-only products, retains original created/effective windows and unknown uncertainty, and rejects tampering or warning-capable payloads. Modeled review readiness extends playback independently of raw viewport bounds. Natural payload readers, observed zero/unavailable and accessibility checks pass; broader finalized reference fields, original-time evaluation profiles and impacts remain open. |
 
 ## Reliability, security and governance
 
