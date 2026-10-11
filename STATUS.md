@@ -30,8 +30,10 @@ M4 authenticates original local /3 messages through the daemon and pinned consol
 [ADR-0101](decisions/0101-development-signed-local-state-messages.md). Fresh
 challenges, ordering, duplicate suppression, bounded freshness, queued admission
 and coherent reconnect preserve products and scientific clocks. Keys/host UTC
-remain unqualified; durable reconstruction, automated trust governance, external
-semantics/adapters and post-event outcomes remain open.
+remain unqualified. Explicit private replay reconstruction now re-verifies inputs
+and software, retains science/policy state, and resumes paused at a fresh transport
+epoch; [ADR-0102](decisions/0102-development-private-replay-reconstruction.md).
+Qualified durability, trust governance, external adapters and post-event outcomes remain open.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -71,22 +73,22 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 3d26a3897e95f50c035bc989b1df5e2782f8c6d7;
-tree 99ac374dff4004ed1985ef86535b5983de2dc5f8.
+Latest source: 70655ca34e12ab8601ab1bdcefbb7f0079a2e25a;
+tree 36b62242459c59a31890402535dc84f7c5faac20.
 
-- Full `cargo xtask ci` at `3d26a38` passed with terminal exit 0: 2,134 Rust
+- Full `cargo xtask ci` at `70655ca` passed with terminal exit 0: 2,142 Rust
   tests / 11 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
-- M4 focused checks passed 510 package/consumer tests / nine opt-in skips,
-  key-loader refusal, RFC primitive, signed snapshot/policy-expiry, command
-  ordering, reconnect and queued admission. Independent Python signing-byte
-  reconstruction verifies one signature and refuses three altered inputs.
-  [Natural integrity result](../target/validation/signed-local-natural-integrity-20261011.json):
-  52 signed historical drafts / 1,128 policy points with exact product equality;
-  no live-publication or latency evidence. The full aggregate log is
-  `target/validation/signed-local-integrated-ci-20261011.log`.
+- M4 focused checks pass actual daemon kill/restart, original products/policy,
+  journal-origin bootstrap, input/reference/authority refusal, signed storage
+  failure, native writer/late-worker leases, Windows path aliases and privacy.
+  Six-package strict Clippy passes. The bounded one-station recovery fixture
+  passes the unchanged 60-second CI limit; the earlier timeout log is preserved.
+  [Natural integrity](../target/validation/replay-reconstruction-natural-integrity-20261011.json):
+  52 restored policy checkpoints / 1,128 points / 52 signed drafts, original
+  payloads unchanged, zero SI/MMI difference; no selection or latency claim.
 - M3 checks remain in the unchanged [engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json).
   Source-positive cases remain authored; probability/physical-warning-time
   qualification and selection remain open.
@@ -140,8 +142,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Reuse existing recorded policy checkpoints for bounded historical reconstruction
-through the backend/client, preserving replay namespace, original reference
-bindings and clock meaning; test restart and refusal. External delivery and
-protective action remain disabled; natural Mw, four-station sources, S2 and all
-96 required criteria remain open.
+Add separate post-event review products through existing backend/client consumers,
+preserving original-time products and alert records. The 96-criterion campaign
+continues; public delivery and protective action remain disabled.

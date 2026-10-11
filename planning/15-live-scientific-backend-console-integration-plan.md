@@ -301,10 +301,11 @@ The opt-in saved-site replay consumer connects explicit observed-motion threshol
 and conditional source-model probability/nominal-arrival profiles to those existing
 Rust decision records; [ADR-0100](../decisions/0100-development-site-policy-replay-previews.md).
 Original inputs, separate producer episodes, hysteresis, replay leases and bounded
-recorded history remain visible in the site panel. The volatile replay namespace
-is separate from the immutable host-clock delivery ledger. This adds no default
+recorded history remain visible in the site panel. The default volatile replay namespace
+is separate from the immutable host-clock delivery ledger. Explicit private development
+reconstruction reuses its original owner; [ADR-0102](../decisions/0102-development-private-replay-reconstruction.md). This adds no default
 threshold, posterior/total-uncertainty qualification or notification authority.
-Regional/qualified policy, durable reconstruction and applicable C3 gates remain.
+Regional/qualified policy, qualified durability and applicable C3 gates remain.
 
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).
@@ -312,7 +313,11 @@ Original /3 message bytes, product identities and replay clocks remain intact.
 Pinned Ed25519 readers enforce a fresh connection challenge, contiguous sequence,
 duplicate suppression, expiry and host UTC/monotonic continuity before the
 existing reducer adopts state. Reconnect uses its coherent snapshot. Development
-keys permit manual pin overlap; automated trust governance, durable policy/science
+keys permit manual pin overlap. An explicit private checkpoint now re-verifies
+original inputs and software, retains science/policy state and resumes paused
+through the existing snapshot reader with a fresh transport epoch. File flush and
+atomic replacement are distinct from open directory/power-loss qualification;
+host-clock authorities remain separate. Automated trust governance, complete durable
 reconstruction, external message semantics, post-event outcomes and qualified
 distribution latency remain open. This consumer adds no delivery authority.
 
@@ -526,7 +531,7 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Use STATUS for the next bounded increment within M1. Preserve old results and
+Use STATUS for the next bounded increment within the active M1–M7 campaign. Preserve old results and
 protected rules. Do not publish a standalone travel-time wrapper before its
 locator/arrival consumer exists.
 
