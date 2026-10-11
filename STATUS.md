@@ -1,4 +1,4 @@
-# Project status — 2026-10-10
+# Project status — 2026-10-11
 
 ## Current goal and milestone
 
@@ -21,6 +21,11 @@ retains original bases and conflicts; no posterior or physical-shaking bound. Th
 [reference basis](planning/13-reference-models-and-test-vectors.md#development-source-prediction-reference)
 requires full Mw, explicit point-rupture distance and labelled uniform Vs30.
 Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
+M3 now has opt-in observed-motion and conditional source-model probability /
+nominal-arrival profiles through existing volatile replay decision records and
+the saved-site timeline; [ADR-0100](decisions/0100-development-site-policy-replay-previews.md).
+Classes/levels/hysteresis are explicit; calibrated policy, polygon expansion,
+full target custody, durable delivery and operational qualification remain open.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -31,7 +36,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 45 partial / 31 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 20 implemented / 47 partial / 29 not implemented / 1 superseded; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Detection/picking | Unselected; original physical census: 284 candidates / 52 unreviewed picks, 19 S / 33 indeterminate / zero P |
@@ -39,7 +44,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 | Motion/intensity | Independent development-band PGA/PGV, causal MMI and direct envelope; unknown total uncertainty/clock accuracy |
 | Magnitude | Original causal development waveform ML; calibration/distribution/saturation open |
 | Source prediction / intensity | Named original BA08 PGA/PGV/selected PSA plus separate component-aware conditional MMI; current ML unavailable to model |
-| Fusion/policy/public alerts/protective action | Absent as an authoritative end-to-end system |
+| Policy preview / public alerts / protective action | Opt-in original-track replay profiles and recorded timeline / disabled / disabled |
 | Software complete / operationally qualified | false / false |
 
 [Count Gate A](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
@@ -60,18 +65,17 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 66a95f8b6c5ba90fec2391464f2b7e784a0d3603;
-tree 7457d56fcf0d39f5a8b86d31d46352691f28d3fd.
+Latest source: 0caad04be9e4f4de71df9c58dc9ac1d1da003f01;
+tree 3704aa8db04d63634d2946ec91bc253aa44d879a.
 
-- New draft source/direct submitted-maximum increment: 436 affected-package cases
-  passed; the sole failed service fixture passes after correcting acquisition
-  time and testing recovery after delta-budget withholding. Final strict Clippy,
-  formatting, reader/accessibility, default capability/config and local links pass.
-  The [compact numerical receipt](evidence/reports/2026-10-10-submitted-motion-maximum-development-integration.json)
-  retains 14 independent scalar cases and 52 natural fields / 1,128 site points
-  (352 supported / 776 unavailable), original hashes/leases and unchanged inputs.
-  Full aggregate is not rerun for this draft increment; its prior scope follows.
-- Full `cargo xtask ci` at `7db39dd` passed with terminal exit 0: 2,110 Rust tests / ten default opt-in skips, one doctest, 406 locked Python tests / one deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases. Workspace/fuzz strict Clippy, original Rustdoc, dependency and repository checks pass on Windows x86_64 MSVC / Rust 1.97.0 with one worker.
+- M3 focused kernel, lifecycle, original-input wire/hash, service reconnect/rewind,
+  reader/accessibility, natural consumed-path and strict Clippy checks pass.
+  The [compact engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json)
+  retains eight independent normal-tail cases, exact JSON float decoding and
+  52 natural fields / 1,128 policy points (352 supported / 776 unavailable).
+  Source-positive policy cases remain authored; no threshold selection or
+  qualified probability/physical-warning-time claim follows.
+- Full `cargo xtask ci` at `0caad04` passed with terminal exit 0: 2,124 Rust tests / 11 default opt-in skips, one doctest, 406 locked Python tests / one deselected, 23 legacy / 30 current libmseed cases and 43,785 parser smoke cases. Workspace/fuzz strict Clippy, Rustdoc, dependency and repository checks pass on Windows x86_64 MSVC / Rust 1.97.0 with one worker. The receipt retains the initial disk failure, package-scoped cache cleanup and fuzz-lock repair.
 - Backend nominal-site references use original inputs through shared Rust
   operators, with separate source/direct bases, exact site/parent-set joining,
   raw hashes, leases, known scatter and unknown total uncertainty. Location
@@ -136,7 +140,7 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Advance M3 saved-site impact/policy inspection from the original source/direct
-tracks. Make unsupported basis, covariance/total uncertainty and operational
-readiness explicit while keeping qualified impact and protective action disabled.
-Compatible natural Mw, four-station sources, S2 and all 96 criteria remain open.
+Advance M4 with one bounded local signed decision-distribution/reconstruction
+consumer, preserving ordered revisions, cancellation/expiry and reconnect in an
+explicit development namespace. External delivery and protective action remain
+disabled; compatible natural Mw, four-station sources, S2 and all 96 criteria remain open.

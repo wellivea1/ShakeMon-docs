@@ -1,0 +1,82 @@
+# ADR-0100 — Development site policy and replay decision previews
+
+- Status: accepted development implementation; no scientific policy selection
+- Date: 2026-10-11
+- Decision owners: maintainer-authorized M3 campaign
+- Related criteria: SC-AP-01–04; S5 in planning/15
+- Supersedes: none
+
+## Context and alternatives
+
+Original nominal-site tracks now reach the backend. Existing decision records
+have callers, storage and a client view, but no site-policy evaluator. Source
+model aleatory scatter is known conditionally; total source/site/region/location
+uncertainty, hypothesis confidence and warning-time distributions are not
+calibrated. Direct motion has a separate finite-window/component basis.
+
+A calibrated posterior policy needs missing selection and uncertainty evidence.
+A bookkeeping-only demo does not connect actual scientific inputs. Feeding replay
+positions into the registered host-clock ledger would conflate clocks and imply
+custody and durability that this replay consumer does not provide.
+
+## Decision
+
+Use explicit opt-in historical policy profiles with no default thresholds.
+Observed profiles compare original supported finite-window PGA or PGV against
+SI issue/retain levels. Conditional source profiles use the original GMRotI50
+median and model aleatory ln sigma for a lognormal exceedance probability, plus
+a policy-declared constant-velocity nominal S-arrival requirement. This excludes
+source/hypothesis, magnitude, regional, site, coordinate and total uncertainty.
+A nominal lead failure does not classify a site as physically unwarnable.
+
+PGA/PGV and all source/direct producers remain separate episodes. Profiles declare
+human, fixed-asset or protective classes and increasing ordinal levels with
+explicit hysteresis; these classes grant no execution capability. Preserve
+original synthetic or historical-scientific evidence classes and refuse input
+class mismatches. Do not consume the heterogeneous submitted maximum as policy.
+
+Reuse the Rust decision lifecycle owner for volatile replay issue, update,
+escalation, downgrade, cancellation and expiry. UTC and monotonic stamps explicitly
+represent modeled replay UTC and replay position. Keep the host-clock immutable
+decision/delivery ledger separate. Rewind changes the explicit replay namespace.
+Input leases, sample-age deadlines and nominal arrival requirements cap leases.
+Expired unchanged evidence cannot resurrect an episode; a new original input
+may start a new episode.
+
+The saved-site consumer receives `eew.product.site-policy-preview/1` with original
+reference hashes, profiles, evaluations, the existing /1 checkpoint and recorded
+history. It validates received values against original inputs and shows backend
+values. It neither chooses a level nor authors a decision. Stale clocks, snapshots
+or input/reference bindings withhold current scores. Recorded cancellation and
+expiry remain visible even without current numeric rows.
+
+## Bounds, privacy and remaining work
+
+Keep 1–16 profiles, 1–16 levels, at most 128 evaluated episodes and the latest 512
+history records, with an explicit omitted count. Capacity/message refusals adopt
+no partial prefix; scientific parents continue. Add no persistence machinery or
+registration. Exact private coordinates and coordinate hashes stay in their
+existing private owner. Target references bind an explicitly redacted site
+identity/revision applicability definition; they do not establish full target
+geometry custody or a deployment target snapshot.
+
+Regional policy, calibrated costs/thresholds and warning-time uncertainty, polygon
+expansion, durable reconstruction, full target schemas/custody, separated outcome
+metrics and applicable C3/device/governance qualification remain open. Warning
+and protective-action capabilities stay false. Keep released readers.
+
+## Validation and rollback
+
+Use focused kernel/reference, action/hysteresis, missing/zero, lease/clock,
+capacity/atomicity, original-input/class, configured backend/reconnect/rewind,
+serialized reader and accessibility checks. Retained permitted development inputs
+may check engineering behavior without threshold selection or protected/prospective
+claims. Disable the optional profile configuration to stop preview production;
+retain its reader. STATUS and the task receipt own completed checks and delivery.
+
+## Provenance
+
+Planning/12–13 own existing BA08 and direct-motion operators. The lognormal tail
+uses pinned libm 0.2.16, already present in the locked dependency graph:
+[erfc documentation](https://docs.rs/libm/0.2.16/libm/fn.erfc.html).
+Independent Python `math.erfc` values check central and tiny normal tails.

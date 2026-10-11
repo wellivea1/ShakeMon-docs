@@ -1,0 +1,246 @@
+{
+  "date": "2026-10-11",
+  "record_kind": "compact_development_numerical_integration",
+  "source_commit": "0caad04be9e4f4de71df9c58dc9ac1d1da003f01",
+  "source_tree": "3704aa8db04d63634d2946ec91bc253aa44d879a",
+  "focused_source_commit": "0b28a89ac8bc4792be842ce08737dbb74fbd1924",
+  "decision": "ADR-0100",
+  "schema": "eew.product.site-policy-preview/1",
+  "boundary": "Original nominal-surface direct finite-window SI thresholds and separate source GMRotI50 conditional model-aleatory lognormal exceedance probabilities. Source lead is a policy-declared constant-velocity nominal S-arrival scenario. Existing decision records use explicit modeled replay UTC and replay position in a volatile namespace, separate from host-clock immutable delivery records.",
+  "warning_capability": false,
+  "protective_action_capability": false,
+  "kernel": {
+    "libm": "0.2.16",
+    "independent_python_erfc_cases": 8,
+    "normal_z": [
+      -8,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      8,
+      12
+    ],
+    "relative_tolerance": 3e-14,
+    "tiny_tail_at_z_12": 1.776482112077702e-33,
+    "reference_sha256": "40377f36961981e3a03b11296bce8e4b547ecd02721c88820052dd7812407461",
+    "overflowing_amplitude_ratios_and_invalid_parameters_checked": true
+  },
+  "json_wire_boundary": {
+    "serde_json": "1.0.151",
+    "feature": "float_roundtrip",
+    "observed_distinct_fixture_numbers": 69,
+    "one_ulp_changes_before_fix": 8,
+    "committed_binary64_and_payload_sha_regression_values": 14,
+    "serialized_configured_client_rows_bound_after_fix": 2,
+    "original_hash_checks_retained": true,
+    "primary_reference": "https://github.com/serde-rs/json/blob/master/tests/test.rs"
+  },
+  "checks": [
+    {
+      "command": "cargo test -p eew-backend site::policy -- --nocapture",
+      "exit": 0,
+      "passed": 7
+    },
+    {
+      "command": "cargo test -p eew-protocol scientific_payload_floats_and_digest_survive_json_wire_round_trip -- --nocapture",
+      "exit": 0,
+      "passed": 1
+    },
+    {
+      "command": "cargo test -p eew-backend --test detection_publication direct_motion_nowcast_revises_expires_reconnects_and_never_requires_a_source -- --exact --nocapture",
+      "exit": 0,
+      "passed": 1
+    },
+    {
+      "command": "cargo test -p eew-console configured_policy_wire_reader -- --ignored --nocapture",
+      "exit": 0,
+      "passed": 1,
+      "environment": "EEW_SITE_POLICY_CLIENT_INPUT: absolute final configured backend fixture"
+    },
+    {
+      "command": "cargo test -p eew-backend retained_natural_nominal_site_references -- --ignored --nocapture",
+      "exit": 0,
+      "passed": 1,
+      "environment": "EEW_NOMINAL_ENVELOPE=1; EEW_NOMINAL_SITE_POLICY=1; absolute retained cases/reference/result paths"
+    },
+    {
+      "command": "cargo clippy -p eew-source -p eew-protocol -p eew-backend -p eew-console --all-targets -- -D warnings",
+      "exit": 0
+    }
+  ],
+  "natural_reference_result": {
+    "evidence_class": "historical_scientific_replay",
+    "boundary": "retained original finite-window inputs and modeled frame-ready replay UTC; engineering comparison, no selection or captured latency",
+    "records": 52,
+    "points": 1128,
+    "policy_rows_checked": 1128,
+    "supported": 352,
+    "unavailable": 776,
+    "maximum_absolute_si_difference": 0.0,
+    "maximum_absolute_distance_difference_km": 5.684341886080802e-14,
+    "maximum_absolute_mmi_difference": 0.0,
+    "original_payloads_unchanged": true,
+    "source_sha256": "4a551d360ffb4de045e20f56b5fd9c9423c7d735b0d80508d580e5409cdb45f1",
+    "independent_reference_sha256": "a98cd6e9f44e6e8c4b98419713a52554062e02b3436c8574d00ae4305743c474",
+    "policy_threshold_scope": "fixed authored engineering issue=0.001 / retain=0.0008 in each original measure's SI units; one-second maximum lease; no calibration"
+  },
+  "failure_recovery_checked": [
+    "issue, update, escalation, downgrade, cancellation and expiry with explicit hysteresis",
+    "supported zero, missing support, mismatched evidence class and unknown physical opportunity",
+    "repeated evaluations do not invent updates; expired unchanged inputs do not resurrect episodes",
+    "old point references include elapsed replay UTC in data-age lease caps",
+    "capacity refuses the entire prefix; 128 episodes can be replaced after pruning prior terminals",
+    "history is bounded to 512 records with explicit omitted count; cancellation survives loss of current rows",
+    "message pressure adopts no partial owner state; scientific products remain available",
+    "configured service rewind, expiry and exact reconnect; serialized original-input binding and accessible score withholding",
+    "qualification, capability, evidence-class and uncertainty tampering refused"
+  ],
+  "retained_failures": {
+    "wire_decoder": "Actual serialized client initially refused original nominal references because eight binary64 numbers changed by one ULP. Exact decoder feature and a committed payload-hash regression repair the boundary without weakening hashes.",
+    "lifecycle": "Expanded checks exposed duplicate updates from unsorted evidence references and a stale point-reference data-age lease extension. Canonical reference order, repeat suppression and elapsed-age subtraction repair these defects. One test expectation was corrected to include the original 20 ms window age.",
+    "aggregate_first_attempt": "cargo xtask ci exited 101 during workspace Clippy: Windows os error 112, no free disk space. Prior workspace all-target/all-feature check passed. Package-scoped cargo clean -p eew-backend removed 82,869 regenerable files / 57.8 GiB; source and validation evidence were preserved. Recursive cache deletion was rejected by automatic review; narrower Cargo cleanup succeeded. No scientific criteria changed.",
+    "aggregate_second_attempt": "Workspace checks and strict Clippy passed, then the separate fuzz --locked check refused a missing direct libm dependency. Offline Cargo synchronization added only libm 0.2.16 and its source dependency entry, with no dependency upgrades or production source changes. The offline all-target fuzz check passed."
+  },
+  "aggregate": {
+    "command": "cargo xtask ci",
+    "exit": 0,
+    "source_commit": "0caad04be9e4f4de71df9c58dc9ac1d1da003f01",
+    "rust_passed": 2124,
+    "default_opt_in_skipped": 11,
+    "rust_test_seconds": 796.193,
+    "doctests_passed": 1,
+    "python_passed": 406,
+    "python_deselected": 1,
+    "python_seconds": 253.54,
+    "legacy_libmseed_cases": 23,
+    "current_libmseed_cases": 30,
+    "parser_smoke_cases": 43785,
+    "checks": [
+      "workspace/fuzz all-target checks and strict Clippy",
+      "Rustdoc",
+      "dependency/advisory/license checks",
+      "locked offline Python Ruff/mypy/pytest",
+      "typos/actionlint/taplo"
+    ],
+    "platform": "Windows x86_64 MSVC; Rust 1.97.0; Python 3.14.7; one worker"
+  },
+  "remaining": [
+    "compatible natural full Mw and four-station natural sources; positive source-policy cases remain authored",
+    "selected regional/class-specific costs and thresholds, calibrated source/site/hypothesis/total uncertainty and warning-time distributions",
+    "physical-unwarnability classification, polygon target expansion and full target geometry custody",
+    "durable policy/science reconstruction, signed delivery, separated outcomes and applicable operational/device/governance gates",
+    "all 96 required software criteria and independent S2 evidence; no completion or operational qualification claim"
+  ],
+  "completion": {
+    "command": "target/debug/xtask.exe completion-status --json",
+    "exit": 1,
+    "expected_incomplete": true,
+    "counts": {
+      "total_rows": 97,
+      "required_rows": 96,
+      "implemented": 20,
+      "partial": 47,
+      "not_implemented": 29,
+      "externally_blocked": 0,
+      "superseded": 1,
+      "invalid_or_stale": 0
+    },
+    "software_complete": false,
+    "operationally_qualified": false
+  },
+  "documentation_checks": {
+    "changed_markdown_files": 4,
+    "local_links_checked": 215,
+    "missing_links": 0,
+    "diff_checks": "pass"
+  },
+  "artifacts": [
+    {
+      "path": "target/validation/site-policy-owner-expanded-repaired-20261011.log",
+      "bytes": 2506,
+      "sha256": "fd477fd3224e6111a4fae9dac66fbfea799127b0156f8ee98763f1354eada202"
+    },
+    {
+      "path": "target/validation/site-policy-wire-roundtrip-final-20261011.log",
+      "bytes": 744,
+      "sha256": "8ec3076d020f445efae6616963ee197d06a1ce45cf45f085b36d38d294db531c"
+    },
+    {
+      "path": "target/validation/site-policy-service-final-20261011.log",
+      "bytes": 391,
+      "sha256": "f706af037007b0431a1f12e4443330950585ac8cb0c32f8761188f8da532bf7b"
+    },
+    {
+      "path": "target/validation/site-policy-client-final-20261011.log",
+      "bytes": 786,
+      "sha256": "cc8d9189c7c37494068a593c11f19e0dcfd4be86441d92101657b2d52db9144a"
+    },
+    {
+      "path": "target/validation/site-policy-focused-clippy-final-20261011.log",
+      "bytes": 261,
+      "sha256": "9aa81482fbe2ad614edfc474241885eaedb5134cc5bb97a789d081cec77aeb97"
+    },
+    {
+      "path": "target/validation/site-policy-natural-20261011.log",
+      "bytes": 1761,
+      "sha256": "2fa2b48219fabffe7f3744981b8d9a25e4f5cb01605cc4cf5094facb2055dc15"
+    },
+    {
+      "path": "target/validation/site-policy-natural-result-20261011.json",
+      "bytes": 644,
+      "sha256": "aa09fa6f05c3da352cdc74e8f375182b08c893ab3bd2f76a7ed2fb9d5a63f0fb"
+    },
+    {
+      "path": "target/validation/site-policy-configured-client-final-20261011.json",
+      "bytes": 1042199,
+      "sha256": "738651ebe1ab451595ebf6f8216e57503d012249cee4e8b95c463ca29cc1e7b8"
+    },
+    {
+      "path": "target/validation/site-policy-independent-kernel-reference-20261011.json",
+      "bytes": 738,
+      "sha256": "40377f36961981e3a03b11296bce8e4b547ecd02721c88820052dd7812407461"
+    },
+    {
+      "path": "target/validation/site-policy-float-vectors-before-repaired-20261011.log",
+      "bytes": 1309,
+      "sha256": "9a2537dca8bc4a3a001a02668ff0cde75c2d5079a075ae31f7faa86dea954b25"
+    },
+    {
+      "path": "target/validation/site-policy-client-diagnostic2-20261011.log",
+      "bytes": 3284,
+      "sha256": "40364ecc92b69afe1fd1c2495331220810cc6109682e042d510f115f9bd868b8"
+    },
+    {
+      "path": "target/validation/site-policy-owner-expanded-20261011.log",
+      "bytes": 2807,
+      "sha256": "2715a72a802e4a2cc8a3a251edc166946c88a3df36273aa875510641a4a6c6ba"
+    },
+    {
+      "path": "target/validation/site-policy-integrated-ci-20261011.log",
+      "bytes": 3403,
+      "sha256": "f2d6a80b114a1b113cdd3edbd2eb44f0a2a32c213167e798a87b5a37d532ff5a"
+    },
+    {
+      "path": "target/validation/site-policy-integrated-ci-repaired-20261011.log",
+      "bytes": 4373,
+      "sha256": "290f4e2445e7191175eced1f84eb87e2f99094457d97ad52b99fc8340125cbec"
+    },
+    {
+      "path": "target/validation/site-policy-fuzz-lock-repair-20261011.log",
+      "bytes": 1607,
+      "sha256": "9f2a5eabbcb325be94cf418f7d93dd45de2c459dad948a27e66c79fb9dcc4bf1"
+    },
+    {
+      "path": "target/validation/site-policy-integrated-ci-final-20261011.log",
+      "bytes": 514620,
+      "sha256": "92480181995136ede17e5a7bec2a42f51e48d3ca214d07acbad1cd4f84138fb0"
+    },
+    {
+      "path": "target/validation/site-policy-completion-status-final-20261011.json",
+      "bytes": 5228,
+      "sha256": "f0e1a6eb267d3dbfaa30e6244726c7ee52228196bb2dcf46de4ba19dd8c5e3a3"
+    }
+  ]
+}

@@ -297,6 +297,15 @@ local experimental decision:
 The notification router consumes decision products. It cannot issue or alter a
 decision.
 
+The opt-in saved-site replay consumer connects explicit observed-motion thresholds
+and conditional source-model probability/nominal-arrival profiles to those existing
+Rust decision records; [ADR-0100](../decisions/0100-development-site-policy-replay-previews.md).
+Original inputs, separate producer episodes, hysteresis, replay leases and bounded
+recorded history remain visible in the site panel. The volatile replay namespace
+is separate from the immutable host-clock delivery ledger. This adds no default
+threshold, posterior/total-uncertainty qualification or notification authority.
+Regional/qualified policy, durable reconstruction and applicable C3 gates remain.
+
 ### S6 — live shadow
 
 Register one exact live stream profile and measure actual provider behavior:
