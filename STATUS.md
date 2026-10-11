@@ -34,9 +34,10 @@ and coherent reconnect preserve products and scientific clocks. Keys/host UTC
 remain unqualified. Explicit private replay reconstruction now re-verifies inputs
 and software, retains science/policy state, and resumes paused at a fresh transport
 epoch; [ADR-0102](decisions/0102-development-private-replay-reconstruction.md).
-Separate final post-session station review retains original causal-window peaks,
-payloads and clocks without rewriting science/policy history. Broader finalized
-DSP, site/field outcomes, qualified durability, trust and external adapters remain open.
+Separate final station and saved-site reviews retain original peaks, native
+source/direct/MMI tracks, support, site snapshots and a frozen policy cut.
+The client withholds changed-site/missing-body comparisons. Finalized DSP/JMA,
+complete natural outcomes, calibrated impacts, trust and external adapters remain open.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -76,18 +77,17 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: bf667f0d44411a9e4aa919ffffaab669254902ba; tree 7548544b25ed685a9ea0982d4e26ff2acc04701d.
+Latest source: 39a54dfa0c6e0ff4082705e3567ef9d49c301256; tree a3f7dd5344bb6e6d398a1846a56d0abaa1af38c3.
 
-- Full `cargo xtask ci` at `bf667f0` passed with terminal exit 0: 2,147 Rust
-  tests / 12 default opt-in skips, one doctest, 406 locked Python tests / one
+- Full `cargo xtask ci` at `39a54df` passed with terminal exit 0: 2,152 Rust
+  tests / 13 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
 - M4 focused checks pass actual daemon kill/restart, original products/policy,
   journal-origin bootstrap, input/reference/authority refusal, signed storage
   failure, native writer/late-worker leases, Windows path aliases and privacy.
-  The bounded one-station recovery passes the unchanged 60-second CI limit;
-  the earlier timeout log is preserved.
+  Bounded one-station recovery passes the unchanged 60-second CI limit; earlier timeout logs remain.
   [Natural integrity](../target/validation/replay-reconstruction-natural-integrity-20261011.json):
   52 restored policy checkpoints / 1,128 points / 52 signed drafts, original
   payloads unchanged, zero SI/MMI difference; no selection or latency claim.
@@ -95,11 +95,11 @@ Latest source: bf667f0d44411a9e4aa919ffffaab669254902ba; tree 7548544b25ed685a9e
   natural contexts preserve 3,613 original windows and frames, zero SI difference;
   [compact integrity](../target/validation/post-event-natural-integrity-20261011.json).
   Fuzz lock drift is repaired; redundant check passes are removed before strict Clippy.
-- Original evaluation custody passes 11 policy/recovery/wire tests, accessible
-  client and strict backend/console Clippy; [compact validation](../target/validation/evaluation-custody-validation-20261011.json).
-  Retained natural checks preserve 52 original fields / 1,128 point-policy rows,
-  52 recovered histories/signed drafts, zero SI/MMI difference; legacy gaps,
-  tamper/byte/slot refusal and privacy are explicit; no calibration claim.
+- [Saved-site review validation](../target/validation/post-event-site-validation-20261011.json)
+  passes six authored source/direct/MMI, timing/bounds, original-cut and recovery
+  checks plus accessible client and strict Clippy. Fifty-two retained reference-field
+  subsets check 1,128 points, zero SI difference, 352 supported / 776 unavailable;
+  no complete natural-session outcome, calibration, exposure or latency claim.
 - [Nominal-site evidence](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
   retains 52 natural fields / 1,128 independent point checks: 352 supported and
   776 unavailable. Original bases, hashes, leases, support/age/clipping, refusal,
@@ -145,6 +145,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Add a separate post-event saved-site comparison using the retained decision-cut
-evaluations, with original applicability and unavailable cases explicit. The
+Guard review work before byte accounting so disabled/unfinished review paths do
+not serialize the scientific batch again; verify unchanged products. The
 96-criterion campaign continues; warning/protective action remain disabled.

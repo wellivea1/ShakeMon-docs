@@ -336,8 +336,16 @@ Original scores, profile/parent/reference hashes, site revision and clocks bind
 to the existing records and appear in the saved-site timeline. Shared byte/slot
 admission, history bounds, private-site deletion and reconstruction apply.
 Older missing bodies remain explicit; later motion or changed sites cannot fill
-them. Full original geometry custody, independent historical-command attestation
-and separate post-event site/field comparisons remain open.
+them. The separate [post-session saved-site review](../../schemas/post-event-site-motion/v1/README.md)
+now evaluates submitted native windows with the existing point operator at their
+original clocks, retaining separate source, source-MMI and direct tracks. Winning
+original envelopes, support counts, site snapshots and the frozen policy cut
+survive private reconstruction. The client compares original/later amplitude
+references only for unchanged site revisions and compatible tracks; absence and
+changed applicability remain unavailable. Work/byte limits, final identities and
+privacy deletion apply. Full original geometry custody, independent historical-command
+attestation, complete natural-session outcome evidence, finalized DSP/JMA, calibrated
+spatial impacts and damage profiles remain open.
 
 ### S6 — live shadow
 
