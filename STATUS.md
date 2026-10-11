@@ -24,8 +24,9 @@ Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
 M3 now has opt-in observed-motion and conditional source-model probability /
 nominal-arrival profiles through existing volatile replay decision records and
 the saved-site timeline; [ADR-0100](decisions/0100-development-site-policy-replay-previews.md).
-Classes/levels/hysteresis are explicit; calibrated policy, polygon expansion,
-full target custody, durable delivery and operational qualification remain open.
+Classes/levels/hysteresis are explicit. Bounded original evaluation bodies now
+survive later scores/restart and appear with original site revision and clocks.
+Calibrated policy, full geometry custody, polygon expansion and delivery remain open.
 M4 authenticates original local /3 messages through the daemon and pinned console;
 [ADR-0101](decisions/0101-development-signed-local-state-messages.md). Fresh
 challenges, ordering, duplicate suppression, bounded freshness, queued admission
@@ -75,10 +76,9 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: fb0ab49b060ce3f2292df37b7df7adee80338d5d;
-tree 9a8b0a7c4ce5c7164393892fd8958ffcc1ada95d.
+Latest source: bf667f0d44411a9e4aa919ffffaab669254902ba; tree 7548544b25ed685a9ea0982d4e26ff2acc04701d.
 
-- Full `cargo xtask ci` at `fb0ab49` passed with terminal exit 0: 2,145 Rust
+- Full `cargo xtask ci` at `bf667f0` passed with terminal exit 0: 2,147 Rust
   tests / 12 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
@@ -86,8 +86,8 @@ tree 9a8b0a7c4ce5c7164393892fd8958ffcc1ada95d.
 - M4 focused checks pass actual daemon kill/restart, original products/policy,
   journal-origin bootstrap, input/reference/authority refusal, signed storage
   failure, native writer/late-worker leases, Windows path aliases and privacy.
-  Six-package strict Clippy passes. The bounded one-station recovery fixture
-  passes the unchanged 60-second CI limit; the earlier timeout log is preserved.
+  The bounded one-station recovery passes the unchanged 60-second CI limit;
+  the earlier timeout log is preserved.
   [Natural integrity](../target/validation/replay-reconstruction-natural-integrity-20261011.json):
   52 restored policy checkpoints / 1,128 points / 52 signed drafts, original
   payloads unchanged, zero SI/MMI difference; no selection or latency claim.
@@ -95,8 +95,11 @@ tree 9a8b0a7c4ce5c7164393892fd8958ffcc1ada95d.
   natural contexts preserve 3,613 original windows and frames, zero SI difference;
   [compact integrity](../target/validation/post-event-natural-integrity-20261011.json).
   Fuzz lock drift is repaired; redundant check passes are removed before strict Clippy.
-- M3 checks remain in the unchanged [engineering receipt](evidence/reports/2026-10-11-site-policy-development-integration.json).
-  Source-positive cases are authored; calibrated policy/selection remain open.
+- Original evaluation custody passes 11 policy/recovery/wire tests, accessible
+  client and strict backend/console Clippy; [compact validation](../target/validation/evaluation-custody-validation-20261011.json).
+  Retained natural checks preserve 52 original fields / 1,128 point-policy rows,
+  52 recovered histories/signed drafts, zero SI/MMI difference; legacy gaps,
+  tamper/byte/slot refusal and privacy are explicit; no calibration claim.
 - [Nominal-site evidence](evidence/reports/2026-10-10-nominal-site-motion-development-integration.md)
   retains 52 natural fields / 1,128 independent point checks: 352 supported and
   776 unavailable. Original bases, hashes, leases, support/age/clipping, refusal,
@@ -124,7 +127,6 @@ refused all 24 jobs before steps due to account payment/spending limits. No new
 hosted result is claimed or repeated billing retry made. SC-QG-04 remains partial;
 owner correction and current platform/coverage evidence remain required.
 Both repositories remain private; PR remains draft.
-
 ## External dependencies and standing lanes
 
 - Human labels, sampling uncertainty and continuous exposure gate S2 selection /
@@ -143,6 +145,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Retain original policy evaluation bodies at their decision cuts for post-event
-site/field review, using existing bounds, privacy and recovery controls. The
+Add a separate post-event saved-site comparison using the retained decision-cut
+evaluations, with original applicability and unavailable cases explicit. The
 96-criterion campaign continues; warning/protective action remain disabled.

@@ -330,12 +330,14 @@ extend modeled playback beyond the raw-session end. This is not finalized
 acausal DSP, JMA, a spatial impact field or damage assessment; broader post-event
 site/field and original-time evaluation profiles remain open.
 
-Before post-event site comparisons, retain the original policy evaluation bodies
-at their decision cuts. Existing decision records bind evaluation/evidence hashes,
-but the current preview retains only its latest evaluation bodies. Reconstructing
-an earlier score from later motion or a changed site would rewrite its meaning.
-Use the existing owner bounds, private-site deletion and recovery controls for
-this actual consumer; keep later observations and original decisions distinct.
+The bounded [original policy evaluation companion](../../schemas/site-policy-evaluations/v1/README.md)
+now retains bodies at their decision cuts, separately from the released preview.
+Original scores, profile/parent/reference hashes, site revision and clocks bind
+to the existing records and appear in the saved-site timeline. Shared byte/slot
+admission, history bounds, private-site deletion and reconstruction apply.
+Older missing bodies remain explicit; later motion or changed sites cannot fill
+them. Full original geometry custody, independent historical-command attestation
+and separate post-event site/field comparisons remain open.
 
 ### S6 — live shadow
 
