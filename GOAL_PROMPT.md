@@ -51,6 +51,10 @@ is the initial provider transfer path. Read affected contracts at their boundary
 Implement a consumer-visible feature using existing owners, product contracts
 and readers. Freeze audit/ledger/host/registration expansion except defects or
 real consumer needs. Reuse shared scientific kernels; avoid wrapper-only formats.
+Continue native UI integration through the same client: explicit replay versus
+live clocks, idle lease withholding, readable independent tracks and private
+saved-site workflows. [Planning/14](planning/14-native-console-ui-design-specification.md)
+owns presentation and concept references; images never author scientific values.
 Per increment, run focused package/consumer tests and relevant Clippy, then commit
 coherent changes. At integrated feature/milestone delivery run one full aggregate;
 repeat only for relevant changes/failures. Documentation uses link/consistency/diff

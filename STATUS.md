@@ -21,23 +21,17 @@ retains original bases and conflicts; no posterior or physical-shaking bound. Th
 [reference basis](planning/13-reference-models-and-test-vectors.md#development-source-prediction-reference)
 requires full Mw, explicit point-rupture distance and labelled uniform Vs30.
 Native ML is retained and cannot supply Mw; total uncertainty remains unknown.
-M3 now has opt-in observed-motion and conditional source-model probability /
-nominal-arrival profiles through existing volatile replay decision records and
-the saved-site timeline; [ADR-0100](decisions/0100-development-site-policy-replay-previews.md).
-Classes/levels/hysteresis are explicit. Bounded original evaluation bodies now
-survive later scores/restart and appear with original site revision and clocks.
-Calibrated policy, full geometry custody, polygon expansion and delivery remain open.
-M4 authenticates original local /3 messages through the daemon and pinned console;
-[ADR-0101](decisions/0101-development-signed-local-state-messages.md). Fresh
-challenges, ordering, duplicate suppression, bounded freshness, queued admission
-and coherent reconnect preserve products and scientific clocks. Keys/host UTC
-remain unqualified. Explicit private replay reconstruction now re-verifies inputs
-and software, retains science/policy state, and resumes paused at a fresh transport
-epoch; [ADR-0102](decisions/0102-development-private-replay-reconstruction.md).
-Separate final station and saved-site reviews retain original peaks, native
-source/direct/MMI tracks, support, site snapshots and a frozen policy cut.
-The client withholds changed-site/missing-body comparisons. Finalized DSP/JMA,
-complete natural outcomes, calibrated impacts, trust and external adapters remain open.
+M3 has original-track opt-in replay policy profiles, hysteresis and recorded
+saved-site timelines; [ADR-0100](decisions/0100-development-site-policy-replay-previews.md).
+Original evaluation bodies/site revisions survive later scores and restart.
+Calibration, geometry custody, polygon expansion and delivery remain open.
+M4 signs ordered bounded-fresh local /3 messages with development keys;
+[ADR-0101](decisions/0101-development-signed-local-state-messages.md).
+Private reconstruction re-verifies inputs/software and resumes paused at a fresh
+transport epoch; [ADR-0102](decisions/0102-development-private-replay-reconstruction.md).
+Separate final station/site reviews retain original peaks, native tracks and
+policy cuts; changed-site/missing-body comparisons are withheld. Finalized
+DSP/JMA, natural outcomes, trust and external adapters remain open.
 M5 connects default-off finite station processing through the background service
 and console: original picks, independent station motion, authored direct grids
 and bounded source hypotheses/location/conditional arrivals retain separate
@@ -47,13 +41,20 @@ pick/candidate/metadata identities are retained. Reserved native history support
 original-body capture-failure withdrawal without a worker lock. Client display
 leases withhold disconnected/stale fields without changing native bodies; a
 backwards UTC jump cannot prevent monotonic source expiry. Replay/reconstruction
-authority is refused. Live magnitude/prediction/policy children, saved-site clocks,
-representative continuity and qualification remain open. The fixed 250 ms DJJ
+authority is refused. Saved-site nominal P/S now uses the actual saved surface
+point, original source/arrival hashes and minimum parent live lease. Live
+magnitude/prediction, motion-site/policy clocks, continuity and qualification
+remain open. The fixed 250 ms DJJ
 negative diagnostic remains; backlog checks establish no timely live coverage.
 Private sites inspect original source/direct cells with basis, age and withholding.
 Compatible natural Mw, regional selection, measured site response and calibrated
 fusion/uncertainty remain open. M1 is incomplete: retained coincident contexts have
 three stations, below the unchanged four-station minimum.
+Native UI integration follows the maintainer-selected clear selection plus compact
+panels; [UI direction and concepts](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation).
+Sites has focused tabs and private Details; live inspection has no countdown,
+idle lease expiry schedules repaint, and source stars differ from site diamonds.
+Physical native-window review and broader station/track selection remain open.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -89,34 +90,34 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 2f40662a5aef1feccafd5324f6a765036354f70d; tree 58c39b07434ecdd752a02c633df0c8d39193278b.
+Latest source: 4a90c27dc8dc5d6261d556469cc5605a8ddfbb80; tree 27d542a2beb9d97fbf35e1c7459cbc2fdffda42f.
 
-- Full `cargo xtask ci` on `2f40662` passed with terminal exit 0;
-  [compact validation](../target/validation/live-source-validation-20261012.json)
-  pins exact source/tree, raw logs, terminal summaries and retained configurations.
+- Full `cargo xtask ci` on `65c74d1` passed with terminal exit 0;
+  [compact validation](../target/validation/ui-integrated-validation-20261012.json)
+  pins source/tree, raw logs, configurations and terminal results: 2197 Rust
+  passes / 15 opt-in skips; 406 Python passes / 1 deselected.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result.
-- Live source: 51 focused tests and strict package/consumer Clippy pass. Actual
-  authored six-station input produces original unselected S/explicit assumed-P
-  hypotheses, sources and arrivals with exact repeats. Tampered hash/phase/clock,
-  invented coverage and altered arrivals refuse atomically. Monotonic expiry
-  survives backwards UTC; capture failure survives a held worker lock and bounded
-  history reserves original withdrawals. These are engineering checks.
-- Four retained raw-to-native prefixes / 375 records preserve 480 original motion
-  envelopes and repeat exactly. Exact epochs are registered; no source is born
-  under insufficient station support. Authored backlogged clocks qualify no live
-  coverage, picking accuracy, calibrated location or latency.
-- [Direct-grid validation](../target/validation/live-nowcast-validation-20261012.json)
-  retains 3,808 independently checked cells / 2,428 populated (maximum relative
-  error 0), unsupported batched latest cuts and original withdrawals.
-- [Motion validation](../target/validation/live-motion-validation-20261012.json)
-  retains 476 windows / 453 supported frames and 16 input hashes. Quiet contexts
-  match 289 frozen SciPy-checked measurements / 1,445 peaks; onset consumed
-  identities differ, so equivalence remains insufficient there. No kernel changed.
-- Earlier [reconstruction](../target/validation/replay-reconstruction-natural-integrity-20261011.json),
-  [saved-site](../target/validation/post-event-site-validation-20261011.json) and
-  [source negative diagnostic](../target/validation/source-intensity-validation-20261010.json)
-  retain original policy cuts, recovery, privacy and evidence limits. Compatible
-  natural Mw, calibration and warning latency remain open.
+- Final label-only live inspector correction and regression on `4a90c27`
+  passed focused console checks and strict Clippy; aggregate evidence stays on
+  its original parent. No numerical/protocol/backend code changed in this increment.
+- Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
+  vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
+  pass. Actual authored six-station live input produces point references; idle
+  retries do not revise. Monotonic expiry and private deletion retain native bodies.
+- Four retained prefixes / 375 records preserve 480 original motion envelopes,
+  repeat exactly and report no current site source. Support is insufficient for
+  source birth. Authored backlogged clocks qualify no captured/prospective latency.
+- UI: 249 focused/render/AccessKit checks and strict console/viz Clippy pass.
+  Missing replay clocks cannot produce live countdowns/fronts; lease scheduling,
+  privacy, mode/provenance, original observation counts and focused tabs are checked.
+  [Opus 5.5 Max advisory and concept direction](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation)
+  do not replace independent qualification or the pending physical-window pass.
+- Earlier [live source](../target/validation/live-source-validation-20261012.json),
+  [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
+  [motion](../target/validation/live-motion-validation-20261012.json) and
+  [private reconstruction](../target/validation/replay-reconstruction-natural-integrity-20261011.json)
+  retain original clocks, natural checks, reference limits and failures. Compatible
+  natural Mw, calibrated impacts/uncertainty and warning latency remain open.
 
 Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
 refused all 24 jobs before steps due to account payment/spending limits. No new
@@ -141,7 +142,7 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect existing nominal saved-site source/arrival references to finite live
-source revisions with explicit clock and display-lease withholding. Keep policy,
-warning delivery and protective action disabled; the 96-criterion campaign remains
-incomplete and scientific/operational gates remain unchanged.
+Implement a compact independent-track summary and motion-station selection using
+original admitted receiver metadata, following the selected map concepts. Keep
+privacy, missing values, original revisions and explicit clock/lease withholding;
+the 96-criterion campaign remains incomplete and qualification gates unchanged.

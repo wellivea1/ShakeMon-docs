@@ -389,7 +389,16 @@ failure withdraw products; reserved bounded output survives a held worker lock.
 Client display leases withhold stale/disconnected fields without changing their
 original bodies. No live magnitude/prediction/policy children, calibrated coverage,
 qualified timing or warning capability follows from this consumer.
-Source integration, saved-site/policy live clock contracts, complete loss/age
+Saved-site conditional nominal P/S references now consume original finite live
+source /3 revisions using explicit backend completion/publication clocks,
+original parent hashes and minimum monotonic display leases. The native console
+schedules idle lease repaint, uses reference-only arrivals without a replay
+clock, and distinguishes live mode/provenance from replay. Its Sites workspace
+retains the existing private workflow in focused tabs; exact coordinates remain
+in Details. [Presentation direction](14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation)
+and [site reference contract](16-gis-mapping-location-awareness-integration-plan.md#93-site-impact-estimate)
+own remaining integration. Live magnitude/prediction, motion-site/policy clocks,
+complete loss/age
 observability and qualification remain open. Retained natural complete-record prefixes under
 authored ingress/processing clocks are development checks, not captured or
 prospective latency evidence; original archive receipt lineage remains intact.

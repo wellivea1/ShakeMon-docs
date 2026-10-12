@@ -1,0 +1,35 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "use_case": "ui-mockup",
+  "role": "authored presentation concepts; not scientific or physical UI evidence",
+  "assets": [
+    {
+      "file": "sites-workspace.png",
+      "sha256": "cb8d0afd871bff3bc92f26346c9516a8f753ba10510766e8cd0fec4200fe2214",
+      "original": "C:\\Users\\Guardian\\.codex\\generated_images\\01a10a11-af10-74f2-b062-43f7ccf54dc7\\exec-c6595876-7da7-4654-b9fc-c50098176974.png"
+    },
+    {
+      "file": "map-selection.png",
+      "sha256": "595495abb0a7620cc801765e7a8c96b1671b57995381968f63c94c0cc87e2e51",
+      "original": "C:\\Users\\Guardian\\.codex\\generated_images\\01a10a11-af10-74f2-b062-43f7ccf54dc7\\exec-c95eb684-1884-48f6-a190-b175c52d1d52.png"
+    },
+    {
+      "file": "map-compact-inspector.png",
+      "sha256": "9d11939b8ea5bb9eabfcb816614893bab6538fcd71882145c5582fece94ff8d2",
+      "original": "C:\\Users\\Guardian\\.codex\\generated_images\\01a10a11-af10-74f2-b062-43f7ccf54dc7\\exec-483228ce-5d27-49cf-a829-22318ddeddd4.png"
+    }
+  ],
+  "references": [
+    {
+      "original": "C:\\Users\\Guardian\\Desktop\\EEW UI plan\\UI examples 2\\ChatGPT Image Aug 19, 2026, 04_09_22 AM (generally preferred design).png",
+      "sha256": "bf7171c943ad30f5ce1f6a9a3796c78995740198a4f08651587c02f5e9cc5f7d",
+      "role": "preferred density and hierarchy"
+    },
+    {
+      "original": "C:\\Users\\Guardian\\Desktop\\EEW UI plan\\UI examples 1\\Only utilize this one for the left side nav menu design.png",
+      "sha256": "dddafa1d05a6f512261a1f71edba85dc855e5fff9dd3e922dc207cba4a64eded",
+      "role": "navigation rail only"
+    }
+  ],
+  "limits": "Illustrative data, geography, units, icons and affordances require implementation review. Original products and native grids remain authoritative; concepts do not establish source accuracy, observed coverage, qualified impact, accessibility or latency."
+}

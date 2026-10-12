@@ -122,8 +122,13 @@ Actual fitting, publication and monotonic expiry clocks travel with the product;
 source/host UTC accuracy and data age remain unqualified. Conditional P/S arrival
 fields retain the existing /1 operator, original source revision and unknown
 calibrated coverage. They authorize inspection only. The client withholds these
-fields after a missing clock, disconnect or elapsed display lease and does not
-animate a qualified live countdown. Source, direct motion and alert action remain
+fields after a missing clock, disconnect or elapsed display lease, scheduling
+idle repaint at the original monotonic boundary. Without an explicit replay
+clock, arrival inspection is reference-only and time-dependent fronts, bands
+and rupture animation are suppressed. No live countdown is shown. Saved-site
+nominal P/S references retain original source/P/S hashes, actual point evaluation
+and their minimum live lease; model sensitivity is not calibrated uncertainty.
+Source, direct motion and alert action remain
 separate owners. [Source /3](../../schemas/source-revision/v3/README.md) and
 [health /4](../../schemas/development-station-health/v4/README.md) define this
 bounded reader/clock extension; old readers remain supported.

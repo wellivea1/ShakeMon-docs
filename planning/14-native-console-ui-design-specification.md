@@ -918,8 +918,55 @@ grayscale-distinctness test compared total painted pixels, which stayed valid
 while the front was visibly broken because casing pixels count as painted, and
 now measures the run-length structure a reader without colour actually uses.
 
+### 14.2 Current integration direction and consultation
+
+On 2026-10-12 the maintainer requested native UI integration and further image
+concepts using the original Desktop/EEW UI plan references. The selected
+[concepts and prompts](../design/ui-20261012/README.md) guide density, hierarchy
+and affordance; they are authored illustrations, not product or physical UI
+evidence. Combine clear selection with compact panels. Preserve original native
+grids, independent source/motion tracks, accessible controls and privacy.
+
+Read-only Claude CLI 2.1.296 consultation used `claude-opus-5-5`, effort `max`,
+and Read/Grep/Glob, completing successfully in 703.64 seconds. The actual model
+was verified from output. The [raw review](../../target/validation/claude-opus-5-5-ui-review-20261012.txt)
+has SHA-256 `9a77d404f3f0d9b151465e195284217ab9e18d4725713b1640e02698a4419de2`;
+[execution metadata](../../target/validation/claude-opus-5-5-ui-review-20261012-execution.json)
+retains the prompt, CLI arguments and result. It is an implementation advisory,
+not independent scientific, security or accessibility qualification.
+
+The first slice addresses actual consumer defects: idle live-lease expiry
+schedules a repaint; absence of a replay clock renders reference-only arrival
+text and suppresses time-dependent fronts/bands/rupture; mode/provenance and
+pipeline text distinguish finite live shadow from replay; independent motion
+windows count as original observations. Modelled source points have cased stars
+and a matching generated legend/control, distinct from private site diamonds.
+Camera refits/resizes resynchronize held cells, and explicit map selection opens
+the inspector. Frame-report collection accepts a populated live view without
+issuing a replay seek. This does not establish a new performance result.
+
+Sites has a navigation destination using the existing private workflow. Its
+Overview, Arrivals, Motion, Policy, Review and Details tabs keep original bases
+separate. Edit/delete actions precede detail content; exact coordinates are
+limited to Details rather than the default overview. Original clocks/identities
+remain inspectable. Backend state and leases still decide value availability.
+
+Next slices improve the compact track summary and selection hierarchy, then
+place independent station motion using admitted original receiver metadata.
+Live arrival visuals require explicitly reference-only semantics and each
+field's native grid. Fit-to-all-products and projection memoization wait for
+measured need. Full qualification, devices/platforms, packaging and the all-96
+completion campaign remain unchanged.
+
+Use existing scene, AccessKit and product regressions for focused increments;
+run one aggregate at the integrated slice exit. Record physical review and
+remaining visual gaps in its commit/PR rather than adding a pass chronology
+here. No new verifier, ledger, schema, ADR or scientific evaluation is needed
+for routine presentation changes. A physical native-window pass remains open
+for the new workspace; headless/render checks do not imply that pass.
+
 ## 15. Explicitly deferred
 
-Docking/multi-window, live-mode chrome (blocked by claim boundary until its
-gates), waveform annotation editing/export and advanced trace controls, i18n,
+Docking/multi-window, qualified warning presentation pending its applicable
+gates, waveform annotation editing/export and advanced trace controls, i18n,
 theming beyond Console + print.

@@ -751,6 +751,22 @@ impact, fusion or protective policy. The reader binds current site revision and
 original parent hashes/schema/configuration/measure/lease, and withholds values
 for missing clocks, stale snapshots, future evaluations and expired/stale inputs.
 
+Saved-site conditional P/S references now have a separate bounded backend
+[producer and reader](../../schemas/nominal-site-arrivals/v1/README.md) for
+historical sources /2 and finite live sources /3. The shared constant-velocity
+operator evaluates the actual saved nominal surface point using the original
+source epoch and literal model/configuration identity, rather than sampling an
+arrival grid. Original source and P/S envelope hashes/revisions are retained;
+live completion/publication clocks and the minimum original monotonic lease
+govern display withholding. Fast/nominal/slow model sensitivities exclude
+source/clock/location-radius/elevation uncertainty and are not calibrated
+coverage or a countdown. No-current-source, inactive, input/byte refusal and
+expired/mismatched-parent states remain explicit. Private deletion rebuilds the
+stream while retaining original live native science. The value-free site-impact
+reader is unchanged; live motion-site/policy clocks and qualified impact remain
+open. The native Sites workspace separates these references from Motion, Policy,
+Review and private Details; [presentation owner](14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation).
+
 An opt-in separately revisioned `eew.product.nominal-motion-envelope/1` child now
 serves the same saved-site inspector. [ADR-0099](../decisions/0099-development-submitted-motion-maximum.md)
 fixes the named submitted-amplitude maximum and its explicit conflicts. Original
