@@ -352,10 +352,18 @@ spatial impacts and damage profiles remain open.
 The default-off finite daemon station option now consumes reverified, exactly
 pinned normalized records through the shared /5 DSP, deadline assembly and
 unselected station processor. Native candidate/pick envelopes use the existing
-product-store admission rules and bounded private output. This first consumer
-increment is engineering integration: the live backend/client, station metadata
-views, source/direct-motion consumers, complete loss/age observability and
-qualification remain open. Retained natural complete-record prefixes under
+product-store admission rules and bounded private output. Explicit
+`eewd --serve --development-live-shadow` connects this same owner to the background
+backend and console, under the configured finite development profile. A bounded
+[station-health product](../../schemas/development-station-health/v1/README.md)
+retains exact admitted metadata/capture identities, original clocks, support and
+failures without authoring motion or uncertainty. Actual transport events and
+declared monotonic receipt silence are separate; host-UTC age is unqualified.
+Fresh-epoch attachment, atomic refusal, full native-prefix coalescing, signed idle
+updates/reconnect and UI-independent failure publication have authored checks.
+Replay controls and replay-reconstruction authority are excluded in this mode.
+Source/direct-motion consumers, complete loss/age observability and qualification
+remain open. Retained natural complete-record prefixes under
 authored ingress/processing clocks are development checks, not captured or
 prospective latency evidence; original archive receipt lineage remains intact.
 

@@ -38,10 +38,12 @@ Separate final station and saved-site reviews retain original peaks, native
 source/direct/MMI tracks, support, site snapshots and a frozen policy cut.
 The client withholds changed-site/missing-body comparisons. Finalized DSP/JMA,
 complete natural outcomes, calibrated impacts, trust and external adapters remain open.
-M5 now has default-off finite daemon station processing from verified, pinned
-records through shared /5 DSP and unselected candidates/picks. Native output is
-bounded, read back and admitted under existing duplicate/conflict rules. Live
-backend/client integration and clock/loss qualification remain open. Spread-out
+M5 now connects default-off finite station processing through the background
+live-shadow backend and console. Typed input health retains exact metadata/capture
+identities, original clocks, support and failures; native candidates/picks survive
+coalescing and signed reconnect. Capture/failure publication survives UI closure;
+replay controls and reconstruction authority are refused in this mode. Source /
+direct-motion consumers and clock/loss qualification remain open. Spread-out
 DJJ arrivals yield no supported frames under the unchanged 250 ms deadline;
 backlogged natural prefixes establish only the engineering consumer path.
 Private-site inspection now references each source/direct native cell with
@@ -83,14 +85,19 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 8c709de4302ebd09c41ce75b4d6c3f46dda94b24; tree 3b76212651e837bb141e1e1c113e530dca3025e3.
+Latest source: 3b68d3966b5a2efdbfd9cd25758bc452389e6114; tree f6fc977eb99d9dd2472a80c6b0654ab10f3e2f85.
 
-- Full `cargo xtask ci` at `8c709de` passed with terminal exit 0: 2,157 Rust
+- Full `cargo xtask ci` at `3b68d39` passed with terminal exit 0: 2,166 Rust
   tests / 14 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
-- Current station increment: 18 focused checks and strict Clippy pass; four
+- Current live-shadow increment: 17 focused checks pass; four retained natural
+  prefixes preserve all eight original native envelopes through the backend,
+  with exact repeats, unchanged prior result fields and 16 verified file references.
+  [Compact validation](../target/validation/live-station-validation-20261011.json)
+  records terminal checks, hashes and clock/evidence limits. No new provider run occurred.
+- Prior finite station increment: 18 focused checks and strict Clippy pass; four
   complete-record prefixes within the first 120 sample seconds pass with authored
   backlogged ingress/processing clocks and exact reset repeat. No live coverage,
   timing or accuracy claim; the earlier spread-out diagnostic remains retained.
@@ -147,6 +154,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect the finite native station consumer to the existing live-shadow backend
-and console, with explicit station metadata, clocks, support and feed degradation.
+Reuse the independent motion observer on the same live frames, retaining original
+motion products through the bounded native/backend/client path and loss resets.
 The 96-criterion campaign continues; warning/protective action remain disabled.
