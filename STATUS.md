@@ -92,14 +92,14 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: b4be759e6a3b1e46f870e518d631daf599800df9; tree c5db544a199227a498ad6b45aadbd1c09c9c6b0c.
+Source main; [merged PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: f5cb6d72993bf175ce470328452929a694d23f76; tree c5db544a199227a498ad6b45aadbd1c09c9c6b0c.
 
-- Full `cargo xtask ci` on `a8a38df` passed with terminal exit 0;
-  [motion-only validation](../target/validation/ui-motion-only-map-validation-20261012.json)
-  binds source/tree, raw logs and results: 2202 Rust passes / 15 opt-in skips;
+- Full `cargo xtask ci` on `b4be759` passed with terminal exit 0;
+  [merge validation](../target/validation/pr174-merge-validation-20261012.json)
+  binds source/tree and logs: 2205 Rust passes / 15 opt-in skips;
   406 Python passes / 1 deselected; doctests, workspace/fuzz strict Clippy,
-  Rustdoc, dependency/license, repository and original libmseed/parser smoke.
-  Windows x86_64 MSVC / Rust 1.97.0, one worker; session 29281 is closed.
+  Rustdoc, dependency/license and repository checks. Merged tree is identical.
+  Windows x86_64 MSVC / Rust 1.97.0, one worker; session 15230 is closed.
 - Motion-only integration: 354 console/viz passes / 5 opt-in skips and strict
   Clippy; original-point controls, regional refusal and last-lease withdrawal;
   original native fields/golden frames unchanged. [Earlier selection](../target/validation/ui-motion-selection-validation-20261012.json)
@@ -123,10 +123,10 @@ Source codex/steim-initial-difference; [draft PR #174](https://github.com/welliv
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
+Last inspected hosted [run 38284163743](https://github.com/wellivea1/seismic-code/actions/runs/38284163743)
 refused all 24 jobs before steps for billing. No new hosted claim or deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; PR remains draft.
+Both repositories remain private; PR #174 merged with its original commit history.
 ## External dependencies and standing lanes
 
 - Human labels, sampling uncertainty and continuous exposure gate S2 selection /
@@ -145,6 +145,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Review the Sites/waveform and live motion-only windows with actual screenshots,
-then extend original source/hypothesis selection while preserving independent
-bases and clock/lease withholding. All-96 and qualification gates remain unchanged.
+Start a fresh small UI PR for actual Sites-window screenshot review and fixes.
+Keep subsequent waveform/motion-window and source/hypothesis work in bounded PRs,
+preserving independent bases and clock/lease withholding. All-96 gates remain unchanged.
