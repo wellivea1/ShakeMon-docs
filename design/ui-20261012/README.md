@@ -79,7 +79,40 @@ under `target/validation/sites-review-v1-20261012` and `sites-review-v2-20261012
 
 A fresh read-only Opus 5.5 Max attempt was refused by the CLI session limit;
 [unusable attempt](../../../target/validation/claude-opus-5-5-sites-screenshot-review-20261012-execution.json).
-The previous verified Opus UI advisory remains the design input. No new successful
-consultation or independent review is claimed. These six frames are inspection/demo
-evidence; populated scientific site references, editor/delete interaction, other
-devices/scales and independent assistive technology still need their relevant checks.
+The retry after its stated reset succeeded with actual `claude-opus-5-5`, effort
+`max`, in 386.203 seconds. It reviewed the published e4979f0 implementation and
+its five supplied native frames using only Read/Grep/Glob. The exact
+[advisory](sites-review-refined/opus-review.txt) and
+[CLI execution](sites-review-refined/opus-execution.json) remain advisory evidence.
+
+The refinement uses deliberate two-line site captions, a readable original-case
+title and bounded left-aligned wrapping fields. A long original identity value
+overlapped its label at 360 points; a paint regression reproduced the failure
+and passes at both 360 and 680 points after the fix. Selecting a different site
+from the list or map resets Details to Overview, requiring a fresh coordinate
+disclosure choice. Selecting the same site retains its tab, and other tabs remain
+unchanged. The disconnected mutation reason precedes detail content and armed
+deletion has a warning colour. The Policy recapture exposed a blank absent-preview
+state; it now explicitly says no recorded preview is available or inferred.
+
+The ten final actual native frames bind source 7206384 and unchanged authored
+registry bytes; earlier captures and the first published six frames remain intact.
+
+- [Overview at 1280×800](sites-review-refined/overview-small.png) and [1440×900](sites-review-refined/overview-large.png).
+- [Arrivals](sites-review-refined/arrivals-small.png), [Motion](sites-review-refined/motion-large.png),
+  [Details](sites-review-refined/details-small.png), [inactive selection](sites-review-refined/inactive-small.png),
+  [Policy](sites-review-refined/policy-small.png) and [Review](sites-review-refined/review-small.png).
+- Map Sites [Overview](sites-review-refined/map-overview.png) and [Details](sites-review-refined/map-details.png)
+  requests show the catalogue in the existing resizable scroll pane. Selected
+  detail starts below its initial fold; these frames do not prove native map
+  detail readability. The narrow field paint test and both-layout accessibility
+  checks cover their stated boundaries.
+- [Final execution and hashes](sites-review-refined/execution.json);
+  [authored registry](sites-review-refined/authored-site-registry.json).
+
+These frames are Windows inspection/demo evidence, not scientific or independent
+qualification. Populated scientific site references, editor/delete interaction,
+disconnected native windows, many sites, narrow/scaled devices and independent
+assistive technology still need their relevant checks. The capture setup remains
+bounded to this authored replay with map context; generic live/no-map readiness
+is not established.

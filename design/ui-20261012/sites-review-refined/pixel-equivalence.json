@@ -1,0 +1,92 @@
+[
+  {
+    "image": "arrivals-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "a1665c45152d2edcfd80de5573ee53a71e24d06266aad33b74d2706c385be328"
+  },
+  {
+    "image": "details-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "cf294ad135c3b9a0d3b3b0050772f4772e5f193adcda841df79b4a965ae82415"
+  },
+  {
+    "image": "inactive-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "849eb3973db5f5c99d9acaa1e466761e34e3de5e454b69817d4bfd5ee3ebf88f"
+  },
+  {
+    "image": "map-details.png",
+    "size": [
+      1440,
+      900
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "ea874cfa06b0d69a08d6e13119bcb562484d7d1e5763f41508d16a0d16b6b6db"
+  },
+  {
+    "image": "map-overview.png",
+    "size": [
+      1440,
+      900
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "ea874cfa06b0d69a08d6e13119bcb562484d7d1e5763f41508d16a0d16b6b6db"
+  },
+  {
+    "image": "motion-large.png",
+    "size": [
+      1440,
+      900
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "6a4d2115ce2017e871404b4e80d4539c4b3f94fe296ffb4ff1d42bf6fd8b4f06"
+  },
+  {
+    "image": "overview-large.png",
+    "size": [
+      1440,
+      900
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "948f7c0c4b57159f4d7876956ce21b3a17a8296a0a84bb63a13cedd12cdb32b0"
+  },
+  {
+    "image": "overview-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "362a4cb5e5fbfcfa07c0172fc44adebd2df273e82ef2a854a883d8fda5b9e20c"
+  },
+  {
+    "image": "policy-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": false,
+    "pixel_sha256": "37d1cc878b42ce06912fb62927124e45e70f2047bb8afd1acafa90072840ab0d"
+  },
+  {
+    "image": "review-small.png",
+    "size": [
+      1280,
+      800
+    ],
+    "same_decoded_pixels_as_reviewed_v4": true,
+    "pixel_sha256": "3cc7a1a6d21c7b80e0130e5e32eb6b86448546f2007e3ae34981de9cfc8de65e"
+  }
+]

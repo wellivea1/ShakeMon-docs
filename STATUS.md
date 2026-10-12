@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellivea1/seismic-code/pull/175); latest source: e4979f05a0d9d9c6546108c1931afbc9255be416; tree 4e04453c7dfed7c290995d2bc737e691b44218f6.
+Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellivea1/seismic-code/pull/175); latest source: 720638486c1b0af773fee91763157096bf675bf4; tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` on `b4be759` passed with terminal exit 0;
   [merge validation](../target/validation/pr174-merge-validation-20261012.json)
@@ -100,10 +100,10 @@ Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellive
   406 Python passes / 1 deselected; doctests, workspace/fuzz strict Clippy,
   Rustdoc, dependency/license and repository checks. Merged tree is identical.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; session 15230 is closed.
-- [Sites UI validation](../target/validation/sites-screenshot-validation-20261012.json): 358 passes / 5 opt-in skips; strict Clippy/build pass.
-  Six actual Windows frames use unchanged authored site-registry bytes. Catalogue
-  clipping regression fails before/fixes after; both layouts retain Details privacy.
-  This routine UI draft has focused evidence; prior aggregate remains unchanged.
+- [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
+  Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
+  Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
+  Verified Opus 5.5 Max advice applied; this routine draft retains the prior aggregate unchanged.
 - Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
   vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
   pass. Actual authored six-station live input produces point references; idle
@@ -123,8 +123,8 @@ Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellive
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38284163743](https://github.com/wellivea1/seismic-code/actions/runs/38284163743)
-refused all 24 jobs before steps for billing. No new hosted claim or deliberate
+Last inspected hosted [run 38296064064](https://github.com/wellivea1/seismic-code/actions/runs/38296064064)
+refused all 24 jobs before steps for billing on Sites head 7206384. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
 Both repositories remain private; #174 is merged; the bounded Sites increment is draft #175.
 ## External dependencies and standing lanes

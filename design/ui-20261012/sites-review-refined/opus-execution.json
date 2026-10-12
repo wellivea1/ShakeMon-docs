@@ -1,0 +1,35 @@
+{
+  "requested_model": "claude-opus-5-5",
+  "effort": "max",
+  "command": [
+    "C:/Users/Guardian/.local/bin/claude.exe",
+    "--print",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "max",
+    "--safe-mode",
+    "--permission-mode",
+    "plan",
+    "--tools",
+    "Read,Grep,Glob",
+    "--allowedTools",
+    "Read,Grep,Glob",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--output-format",
+    "stream-json",
+    "--verbose"
+  ],
+  "read_only": true,
+  "prompt_sha256": "2fd70a61b2297d198bde9fc5736e18402f187530e415b41ca32838001eeb0081",
+  "started_utc": "2026-10-12T18:51:28.153009+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 386.2029999999795,
+  "actual_models": [
+    "claude-opus-5-5"
+  ],
+  "result_subtype": "success",
+  "review_sha256": "6495b406d583520579e76d32d106991f8dc308c7ca7a26b20908658cf12326fc",
+  "finished_utc": "2026-10-12T18:57:54.352037+00:00"
+}

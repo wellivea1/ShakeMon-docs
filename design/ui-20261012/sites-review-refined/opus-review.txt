@@ -1,0 +1,44 @@
+The two-column workspace holds up at both captured sizes. Three small fixes, about 45 lines in total, are still worth making: the inactive catalogue row, the gap between labels and values, and the detail header. This review is advisory only and is not independent qualification.
+
+## What the screenshots prove
+- **Layout:** at 1280×800 and 1440×900 (apparently 1.0 scale, status sidebar open), the workspace shows a 280 px site list and a detail pane of about 620/680 px. Both sites are drawn in full in all five frames, so the empty-list bug doesn't appear in these states.
+- **Selection and actions:** the highlight follows the chosen site (analyst site in four frames, inactive site in one). Edit, Delete and all six tabs are visible on Overview, Arrivals and Details.
+- **Privacy:** exact coordinates appear only in Details. Overview (both sites) and Arrivals show none, and the exact-location warning is on every frame.
+- **Missing and inactive states:** missing data reads as words ("unavailable", "not produced", "withheld…"), never zero. The inactive site's withholding and impact reason are spelled out.
+
+## Recommended changes (existing widgets only)
+
+1. **Site list rows** (`apps/eew-console/src/site_ui.rs:625-644`, ~12 lines)
+   - The inactive row wraps in the middle of its separator ("…site · r1 ·" / "inactive"), and long site names will do the same.
+   - Fix: make the caption two lines on purpose, `"{label}\nr{rev} · active|inactive"`. It stays one `selectable_label`, both rows show their state, and the existing clip test still finds the label.
+   - Privacy fix in the same place: `detail_tab` currently carries over between sites. If Details is open and you click another site, or its map marker (`apps/eew-console/src/site_ui.rs:291`), that site's exact coordinates appear without a deliberate Details click. Switch Details back to Overview when the selected site changes, in both of those paths only.
+
+2. **`exact_field`** (`apps/eew-console/src/site_ui.rs:1994`, ~20 lines)
+   - Values sit at the pane's right edge, so "Monitoring … active" is more than 500 px apart with nothing to guide the eye.
+   - Fix: a fixed-width label column, `(available * 0.4).min(180.0)`, using the same `allocate_ui_with_layout` + `set_width` pattern `workspace` already uses. Follow it with a left-aligned `Label::new(…).wrap()` inside `horizontal_top`.
+   - This also fixes a hidden overlap. The current right-to-left layout doesn't wrap (no global `wrap_mode` is set), so a long value grows leftward over its label. The Arrivals "Original source / revision / hash" line (`apps/eew-console/src/site_ui.rs:1112-1119`) is about 90+ monospace characters and will likely overlap in a 620 px pane once references exist.
+
+3. **Detail header** (`selected_detail`, `apps/eew-console/src/site_ui.rs:671-744`, ~15 lines, mostly moves)
+   - **Title:** draw it with a plain, larger `RichText` instead of `heading()`. Today the site name is uppercased into the same small monospace style as "MONITORING STATE", so it doesn't stand out and doesn't match the list's spelling.
+   - **Disconnected note:** move "Site mutations are unavailable…" (`:738-744`) to the top of `selected_detail`. It currently comes after all tab content or the editor, and the 1280×800 Overview already fills the screen. When disconnected, the reason Confirm delete and Save are disabled would be off-screen, while Edit stays enabled.
+   - **Delete:** colour the armed "Confirm delete" with `status::FAIL`.
+
+**No change needed:** the column split and 680 px cap; the tab strip; Edit/Delete above the tabs; the header privacy text; the missing/inactive wording; keeping coordinates in Details and out of Overview.
+
+## Implementation and churn risks
+- **`exact_field` reach:** it has about 130 call sites and is shared with the map inspector `panel`. It's one function edit but a global visual change, so don't tweak call sites individually, and recapture every view. Latitude and longitude lose their right-edge decimal alignment, which is acceptable.
+- **`heading()`:** don't change the function itself, since every section heading uses it. Change only the title call.
+- **Caption styling:** keep the plain-newline caption. A `LayoutJob` with explicit colours would override egui's selected-text colour and need a contrast check.
+- **Existing scroll behaviour:** the list height comes from `clip_rect().bottom() - cursor().top()` inside the page `ScrollArea`, so the nested list grows as the page scrolls. That's harmless with two sites; leave it unless a capture with many sites shows a problem. The regression test only checks that two names are drawn inside the visible area.
+- **Tests:** the `detail.rs` tests check text and clipping, not positions, so they should still pass. I didn't read the `site_ui.rs` test module. Add one test for the Details→Overview switch.
+- **Other selection paths:** don't let that switch touch `select_for_capture` or the save/create result paths (`apps/eew-console/src/site_ui.rs:420-468`).
+- **Capture privacy:** `details-small.png` contains exact coordinates (authored ones here). Never point `select_for_capture` at a real local site file, and keep these captures out of reports.
+
+## Not covered by these screenshots
+- **Tabs and content:** Motion, Policy and Review; Arrivals with references present; the inactive site on any tab other than Overview.
+- **States:** editor and new-site draft, armed delete, pending command, notices, disconnected or stale backend, empty list, nothing selected.
+- **Volume:** many sites or long site names.
+- **Narrow fallback:** the single-column layout below 760 px of workspace width. That means windows narrower than about 1,120 px with the sidebar open, which includes 1280 px windows at 125% scaling or more.
+- **Elsewhere:** the map inspector, keyboard focus, hover states, and screen-reader output beyond the accessibility-tree tests.
+
+These are still frames of how an authored fixture looks, not scientific evidence.
