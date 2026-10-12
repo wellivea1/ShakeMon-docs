@@ -951,12 +951,30 @@ separate. Edit/delete actions precede detail content; exact coordinates are
 limited to Details rather than the default overview. Original clocks/identities
 remain inspectable. Backend state and leases still decide value availability.
 
-Next slices improve the compact track summary and selection hierarchy, then
-place independent station motion using admitted original receiver metadata.
-Live arrival visuals require explicitly reference-only semantics and each
-field's native grid. Fit-to-all-products and projection memoization wait for
-measured need. Full qualification, devices/platforms, packaging and the all-96
-completion campaign remain unchanged.
+The next draft increment adds a compact independent-track inventory. Connection
+identities and processing/product detail are expandable; connection, clock
+qualification, known loss, discarded batches and failure remain in the default
+rail. Counts describe projected original windows/fields, never coverage or
+agreement. Withheld products are separate from kinds with no implemented view.
+
+Independent station motion /2 uses its original payload position, without joining
+current receiver health or constructing a v1 observation with inferred sigma/age.
+Neutral circular markers preserve source/site geometry distinctions; hollow means
+both measures unavailable, clipping is a notch, and selection adds a ring. Exact
+observation IDs join map, keyboard-accessible Stations selection and the inspector.
+Original units, unknown uncertainty, missing values, epochs and component inputs
+remain inspectable; waveform links require an explicit canonical input choice.
+Idle repaint and withholding use original processing completion plus the original
+lease duration on the same monotonic clock. Disconnect, missing/malformed clocks,
+a future completion or expiry suppress values without changing native bodies.
+
+Map placement currently needs an original field extent. Motion-only extents and
+broader source/hypothesis selection remain open. Live arrival visuals need
+reference-only semantics and each field's native grid. Projection memoization
+waits for measured need. Devices/platforms, packaging, qualification and all-96
+software completion remain unchanged. This bounded draft increment uses focused
+console checks and strict Clippy; the last workspace aggregate stays pinned to its
+original source rather than qualifying the new head.
 
 Use existing scene, AccessKit and product regressions for focused increments;
 run one aggregate at the integrated slice exit. Record physical review and

@@ -54,7 +54,9 @@ Native UI integration follows the maintainer-selected clear selection plus compa
 panels; [UI direction and concepts](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation).
 Sites has focused tabs and private Details; live inspection has no countdown,
 idle lease expiry schedules repaint, and source stars differ from site diamonds.
-Physical native-window review and broader station/track selection remain open.
+Original motion windows now have neutral map markers and shared ID selection;
+compact track counts preserve default clock/loss/failure states and folded details.
+Physical review, motion-only map extents and broader track selection remain open.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -90,16 +92,16 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 4a90c27dc8dc5d6261d556469cc5605a8ddfbb80; tree 27d542a2beb9d97fbf35e1c7459cbc2fdffda42f.
+Latest source: 4b03a7f2a774de58c4b0a958f2246abb934ecc00; tree 50b16c092a99d7800c25dfd2a73280fc1aaa6dae.
 
 - Full `cargo xtask ci` on `65c74d1` passed with terminal exit 0;
   [compact validation](../target/validation/ui-integrated-validation-20261012.json)
   pins source/tree, raw logs, configurations and terminal results: 2197 Rust
   passes / 15 opt-in skips; 406 Python passes / 1 deselected.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result.
-- Final label-only live inspector correction and regression on `4a90c27`
-  passed focused console checks and strict Clippy; aggregate evidence stays on
-  its original parent. No numerical/protocol/backend code changed in this increment.
+- Current [motion selection validation](../target/validation/ui-motion-selection-validation-20261012.json)
+  binds 151 console passes / 5 opt-in skips and strict Clippy to `4b03a7f`.
+  Draft UI increment; last aggregate remains pinned above. Native bodies unchanged.
 - Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
   vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
   pass. Actual authored six-station live input produces point references; idle
@@ -142,7 +144,7 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Implement a compact independent-track summary and motion-station selection using
-original admitted receiver metadata, following the selected map concepts. Keep
-privacy, missing values, original revisions and explicit clock/lease withholding;
-the 96-criterion campaign remains incomplete and qualification gates unchanged.
+Support motion-only map extents using original admitted positions without
+manufacturing a scientific field grid. Preserve missing positions, observation
+identities and clock/lease withholding. The all-96 campaign and qualification
+gates remain unchanged; full aggregate and physical review belong to milestone exit.
