@@ -44,8 +44,7 @@ backwards UTC jump cannot prevent monotonic source expiry. Replay/reconstruction
 authority is refused. Saved-site nominal P/S now uses the actual saved surface
 point, original source/arrival hashes and minimum parent live lease. Live
 magnitude/prediction, motion-site/policy clocks, continuity and qualification
-remain open. The fixed 250 ms DJJ
-negative diagnostic remains; backlog checks establish no timely live coverage.
+remain open. Fixed 250 ms DJJ failure remains; backlog establishes no timely live coverage.
 Private sites inspect original source/direct cells with basis, age and withholding.
 Compatible natural Mw, regional selection, measured site response and calibrated
 fusion/uncertainty remain open. M1 is incomplete: retained coincident contexts have
@@ -56,7 +55,8 @@ Sites has focused tabs and private Details; live inspection has no countdown,
 idle lease expiry schedules repaint, and source stars differ from site diamonds.
 Original motion windows now have neutral map markers and shared ID selection;
 compact track counts preserve default clock/loss/failure states and folded details.
-Physical review, motion-only map extents and broader track selection remain open.
+Motion-only extents use original positions and presentation padding; native field
+extents stay unchanged. Physical review and broader track selection remain open.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -91,17 +91,18 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 4b03a7f2a774de58c4b0a958f2246abb934ecc00; tree 50b16c092a99d7800c25dfd2a73280fc1aaa6dae.
+Source codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: a8a38dfe69ea7f599bc7c1c5ad62ebf65836320b; tree 8948100579ca4231b6f1fa02eee689bfa0a3ea22.
 
-- Full `cargo xtask ci` on `65c74d1` passed with terminal exit 0;
-  [compact validation](../target/validation/ui-integrated-validation-20261012.json)
-  pins source/tree, raw logs, configurations and terminal results: 2197 Rust
-  passes / 15 opt-in skips; 406 Python passes / 1 deselected.
-  Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result.
-- Current [motion selection validation](../target/validation/ui-motion-selection-validation-20261012.json)
-  binds 151 console passes / 5 opt-in skips and strict Clippy to `4b03a7f`.
-  Draft UI increment; last aggregate remains pinned above. Native bodies unchanged.
+- Full `cargo xtask ci` on `a8a38df` passed with terminal exit 0;
+  [motion-only validation](../target/validation/ui-motion-only-map-validation-20261012.json)
+  binds source/tree, raw logs and results: 2202 Rust passes / 15 opt-in skips;
+  406 Python passes / 1 deselected; doctests, workspace/fuzz strict Clippy,
+  Rustdoc, dependency/license, repository and original libmseed/parser smoke.
+  Windows x86_64 MSVC / Rust 1.97.0, one worker; session 29281 is closed.
+- Motion-only integration: 354 console/viz passes / 5 opt-in skips and strict
+  Clippy; original-point controls, regional refusal and last-lease withdrawal;
+  original native fields/golden frames unchanged. [Earlier selection](../target/validation/ui-motion-selection-validation-20261012.json)
+  retains `4b03a7f` results; the old full aggregate stays unchanged.
 - Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
   vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
   pass. Actual authored six-station live input produces point references; idle
@@ -113,18 +114,17 @@ Latest source: 4b03a7f2a774de58c4b0a958f2246abb934ecc00; tree 50b16c092a99d7800c
   Missing replay clocks cannot produce live countdowns/fronts; lease scheduling,
   privacy, mode/provenance, original observation counts and focused tabs are checked.
   [Opus 5.5 Max advisory and concept direction](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation)
-  do not replace independent qualification or the pending physical-window pass.
+  do not replace qualification or the pending physical-window pass.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
   [private reconstruction](../target/validation/replay-reconstruction-natural-integrity-20261011.json)
-  retain original clocks, natural checks, reference limits and failures. Compatible
-  natural Mw, calibrated impacts/uncertainty and warning latency remain open.
+  retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
+  calibrated impacts/uncertainty and warning latency remain open.
 
 Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
-refused all 24 jobs before steps due to account payment/spending limits. No new
-hosted result is claimed or repeated billing retry made. SC-QG-04 remains partial;
-owner correction and current platform/coverage evidence remain required.
+refused all 24 jobs before steps for billing. No new hosted claim or deliberate
+retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
 Both repositories remain private; PR remains draft.
 ## External dependencies and standing lanes
 
@@ -135,16 +135,16 @@ Both repositories remain private; PR remains draft.
   and activation. No new host mutation or live run occurred.
 - Last EPOS-France capture: September 8, three records / 1,560 bytes, one metadata
   snapshot and three receipts. Trusted age/complete exposure remain unqualified;
-  standing health is absent and no active handle is established.
+  standing health is absent; no active handle is established.
 - EPOS-France: CC BY 4.0, Epos-France (1962), RLBP, DOI 10.15778/RESIF.FR.
-  SCEDC inputs remain private development data under recorded terms. No new
-  acquisition, redistribution or delivery authority follows from this work.
+  SCEDC inputs remain private development data under recorded terms. No new acquisition,
+  redistribution or delivery authority follows from this work.
 - H1 testing remains available. External warnings/notifications and protective
   action remain disabled pending applicable gates.
 
 ## One next bounded action
 
-Support motion-only map extents using original admitted positions without
-manufacturing a scientific field grid. Preserve missing positions, observation
-identities and clock/lease withholding. The all-96 campaign and qualification
-gates remain unchanged; full aggregate and physical review belong to milestone exit.
+Extend original-track selection and native-grid inspection: choose each original
+field explicitly, preserving mismatched-grid refusal, independent source/motion
+bases and clock/lease withholding. Physical review remains open; the all-96
+campaign and qualification gates remain unchanged.

@@ -968,13 +968,27 @@ Idle repaint and withholding use original processing completion plus the origina
 lease duration on the same monotonic clock. Disconnect, missing/malformed clocks,
 a future completion or expiry suppress values without changing native bodies.
 
-Map placement currently needs an original field extent. Motion-only extents and
-broader source/hypothesis selection remain open. Live arrival visuals need
-reference-only semantics and each field's native grid. Projection memoization
+Motion-only maps now fit the original admitted receiver positions when no native
+field extent is present. Existing camera/display/interaction and graticule paths
+accept validated presentation bounds; no synthetic scientific grid is made.
+Camera whitespace uses a minimum 0.05-degree padding on each axis or 5 percent of
+its span, bounded by the existing regional/domain profile. Points are unchanged;
+padding is neither position uncertainty nor spatial shaking support. Single and
+collinear observations remain usable. Unsupported high-latitude/antimeridian
+extents have typed refusals; original windows remain inspectable in Stations.
+An existing field retains its exact native extent, cell reader and golden frame.
+Pan, zoom, fit, resize, scale, context and original-ID selection work on the
+point-only path. Withholding the last original live lease removes that extent.
+Broader source/hypothesis selection and per-field inspection remain open.
+Current inspection withholds mismatched native grids. The next view must select
+the original field/grid explicitly while retaining that refusal and the original
+source/clock basis. Live arrival visuals need reference-only semantics and each
+field's native grid. Projection memoization
 waits for measured need. Devices/platforms, packaging, qualification and all-96
-software completion remain unchanged. This bounded draft increment uses focused
-console checks and strict Clippy; the last workspace aggregate stays pinned to its
-original source rather than qualifying the new head.
+software completion remain unchanged. Focused console/viz checks and strict
+Clippy cover each increment; the integrated motion-only slice passed full
+`cargo xtask ci` at `a8a38df`, with 2202 Rust and 406 Python passes;
+[bound validation](../../target/validation/ui-motion-only-map-validation-20261012.json).
 
 Use existing scene, AccessKit and product regressions for focused increments;
 run one aggregate at the integrated slice exit. Record physical review and
