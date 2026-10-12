@@ -371,7 +371,14 @@ same-process processing clocks and a 30-second monotonic lease govern availabili
 and withdrawal; host UTC and source-clock accuracy remain unqualified. Known loss,
 capture failure and finite completion withdraw original bodies; continuity resets
 retire unadmitted revisions before a new episode. Bounded history reserves
-withdrawal capacity. Source and spatial direct-motion consumers, complete loss/age
+withdrawal capacity. Default-off `--development-direct-nowcast CONFIG_JSON` now
+projects original station inputs through the authored local operator to separate
+PGA/PGV grids; [direct /2](../../schemas/direct-motion-nowcast/v2/README.md) separates
+evaluation/completion clocks and [health /3](../../schemas/development-station-health/v3/README.md)
+binds literal/derived configuration and support counts. Monotonic expiry, original
+withdrawal, bounded histories and comparison/computation refusal are retained.
+Client display withholding does not qualify source age or delivery accuracy.
+Source integration, saved-site/policy live clock contracts, complete loss/age
 observability and qualification remain open. Retained natural complete-record prefixes under
 authored ingress/processing clocks are development checks, not captured or
 prospective latency evidence; original archive receipt lineage remains intact.

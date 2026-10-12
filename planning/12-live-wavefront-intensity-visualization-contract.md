@@ -250,6 +250,16 @@ weighted as independent samples. The client preserves missing versus zero and
 labels the field observation-derived. Source prediction/fusion and calibrated
 spatial/site applicability remain separate qualification work.
 
+The default-off finite live-shadow consumer carries the same authored operator
+under [direct /2](../../schemas/direct-motion-nowcast/v2/README.md). Original
+station inputs and literal configuration bytes remain bound. Sample-age evaluation
+is separate from actual computation completion; the earliest input's monotonic
+lease bounds expiry. Loss, failure and finite completion withdraw original bodies.
+The console withholds disconnected or display-expired fields without altering
+their scientific revisions. Host/source UTC and cross-process delivery accuracy
+remain unqualified. Saved-site/policy consumers retain their historical /1
+contracts; wider live continuity and spatial qualification remain open.
+
 
 ### 7.4 Fusion
 

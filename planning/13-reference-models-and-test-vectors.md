@@ -196,6 +196,34 @@ The Gaussian updater is a transparent baseline:
 It is intended for cross-checks and UI development, not as the adopted regional
 mapping model.
 
+### Development direct observed-motion reference
+
+`local-observed-horizontal-envelope-power-distance/1` is the existing authored
+development operator in [Rust](../../crates/eew-products/src/direct_motion.rs).
+For separate PGA or PGV, each eligible original station contributes its larger
+horizontal component peak multiplied by `max(surface_distance_km, 1)^(-exponent)`;
+the cell takes the maximum within the hard radius. The distance uses the declared
+spherical great-circle reference. This is a local envelope, with unknown spatial
+applicability and total uncertainty. It is not calibrated JMA PLUM, a posterior,
+an independence-weighted estimator or a physical upper bound on shaking.
+
+Original native motion bodies, revisions, full payload hashes, units, measurement
+support and source identities remain inspectable. Missing, clipped, excluded,
+expired and age-stale inputs are withheld; eligible duplicate instruments at one
+site are withheld. Zero remains zero. Latest overlapping windows are correlated;
+the operator does not take a temporal maximum. Extrapolation is explicit.
+Configuration bounds are 128 inputs, 1,024 cells, radius 1–200 km, exponent 0–4,
+extrapolation radius no larger than the hard radius and sample-age limit 1–600 s.
+
+Historical /1 retains its optional relation-only MMI conversion. Finite live
+[/2](../../schemas/direct-motion-nowcast/v2/README.md) disables MMI, separates
+sample-age evaluation from actual computation completion and bounds fields by
+original monotonic input leases. Host/source UTC age and delivery accuracy remain
+unqualified. Independent authored CPython vectors and retained-native component
+checks verify the declared operator; they do not establish spatial accuracy,
+regional selection, live coverage or warning latency. Planning/12 owns its product
+semantics, and S6 in planning/15 owns development live integration.
+
 ## 6. Fault-injection model
 
 The deterministic packet model supports:
