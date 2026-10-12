@@ -64,7 +64,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 
 | Item | Recorded state |
 | --- | --- |
-| Completion rows | 20 implemented / 52 partial / 24 not implemented / 1 superseded; zero invalid/stale |
+| Completion rows | 19 implemented / 53 partial / 24 not implemented / 1 superseded; SC-RA-05 reopened by review #176; zero invalid/stale |
 | Historical playback | Backend, raw waveforms, station products, console/GIS and private sites |
 | Gate A / C1 / Gate B | Scoped count /3 and physical /5 development pass / not run / not assessed |
 | Detection/picking | Unselected; original physical census: 284 candidates / 52 unreviewed picks, 19 S / 33 indeterminate / zero P |
@@ -92,30 +92,26 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellivea1/seismic-code/pull/175); latest source: 720638486c1b0af773fee91763157096bf675bf4; tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
+Latest repair: codex/historical-replay-release; [draft PR #177](https://github.com/wellivea1/seismic-code/pull/177); source df21f46f9a6bac3124c94d5c9cdd643551630831; tree f4dac423b644cdd1bbebdc9478ed81bef0af71ce.
+Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
-- Full `cargo xtask ci` on `b4be759` passed with terminal exit 0;
-  [merge validation](../target/validation/pr174-merge-validation-20261012.json)
-  binds source/tree and logs: 2205 Rust passes / 15 opt-in skips;
-  406 Python passes / 1 deselected; doctests, workspace/fuzz strict Clippy,
-  Rustdoc, dependency/license and repository checks. Merged tree is identical.
-  Windows x86_64 MSVC / Rust 1.97.0, one worker; session 15230 is closed.
+- Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
+  [Sites aggregate validation](../target/validation/pr175-ready-validation-20261012.json)
+  binds source/tree and logs: 2208 Rust passes / 15 opt-in skips;
+  406 Python passes / 1 deselected; doctest, workspace/fuzz strict Clippy,
+  Rustdoc, dependency/license and repository checks; Windows MSVC/Rust 1.97, one worker.
+  Session 14165 is closed; prior [PR 174 merge evidence](../target/validation/pr174-merge-validation-20261012.json) remains unchanged.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
-  Verified Opus 5.5 Max advice applied; this routine draft retains the prior aggregate unchanged.
-- Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
-  vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
-  pass. Actual authored six-station live input produces point references; idle
-  retries do not revise. Monotonic expiry and private deletion retain native bodies.
+  Verified Opus 5.5 Max advice applied; full aggregate passed at this head; review #176 remediation is separate.
+- [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 backend/protocol/daemon/console passes /
+  14 opt-in skips; strict all-target/all-feature Clippy. The source equivalence
+  regression failed before repair; opening-state and signed-peer regressions are fixed.
+  Retained nine-channel exact native-state comparison passed on clean df21f46; fresh aggregate remains required before readiness.
 - Four retained prefixes / 375 records preserve 480 original motion envelopes,
   repeat exactly and report no current site source. Support is insufficient for
   source birth. Authored backlogged clocks qualify no captured/prospective latency.
-- [Native-field UI validation](../target/validation/ui-native-field-validation-20261012.json): 357 passes / 5 opt-in skips; strict Clippy pass;
-  own-grid indices, no-clock arrivals, absent fields and keyboard labels checked.
-  [Actual Windows screenshots](design/ui-20261012/README.md#actual-native-screenshot-review) found/fixed count clipping and panel density.
-  [Opus 5.5 Max advisory and concept direction](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation)
-  is advisory; broader windows/devices/AT and qualification remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -123,10 +119,11 @@ Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellive
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38296064064](https://github.com/wellivea1/seismic-code/actions/runs/38296064064)
-refused all 24 jobs before steps for billing on Sites head 7206384. No deliberate
+Last inspected hosted [run 38304049383](https://github.com/wellivea1/seismic-code/actions/runs/38304049383)
+refused all 24 jobs before steps for billing on repair head df21f46. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; the bounded Sites increment is draft #175.
+Both repositories remain private; #174 is merged; Sites is ready #175 and the release repair is draft #177.
+
 ## External dependencies and standing lanes
 
 - Human labels, sampling uncertainty and continuous exposure gate S2 selection /
@@ -145,6 +142,6 @@ Both repositories remain private; #174 is merged; the bounded Sites increment is
 
 ## One next bounded action
 
-Review the actual waveform window using permitted retained input and original
-channel/unit/clock state, in a separate bounded PR. Live motion and hypothesis
-selection remain separate increments; all-96 and qualification gates stay unchanged.
+[Review #176 R2](https://github.com/wellivea1/seismic-code/issues/176): establish backend-owned replay execution,
+isolating owner servicing from client I/O and session preparation while preserving framed reads and publication clocks.
+R3 transitions and R4–R6 remain open; waveform native review follows the critical repairs. All-96 scope remains.

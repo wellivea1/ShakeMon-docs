@@ -68,6 +68,15 @@ external-reference and unselected products remain visibly distinct; retrospectiv
 phase files and assumed availability do not establish captured latency or picking
 accuracy. No LLM participates in scientific inference or alert decisions.
 
+Incorporate [application review #176](https://github.com/wellivea1/seismic-code/issues/176)
+against current source in separate behavioral changes: historical step/seek release
+equivalence; backend replay execution and client/session isolation; coherent
+publication/cursor/session/site transitions; then byte-bounded retention, shared
+UI state and reliable request admission. Preserve production scientific composition,
+immutable sample sharing and product-level validation. Prioritize those correctness
+repairs before further UI polish; resume native waveform review afterward. Source
+findings need executed regressions, not an unqualified review or performance claim.
+
 ## External dependencies and qualification
 
 Human labels gate selection; independent review and host/clock readiness gate
