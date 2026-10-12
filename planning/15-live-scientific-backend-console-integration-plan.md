@@ -349,6 +349,16 @@ spatial impacts and damage profiles remain open.
 
 ### S6 — live shadow
 
+The default-off finite daemon station option now consumes reverified, exactly
+pinned normalized records through the shared /5 DSP, deadline assembly and
+unselected station processor. Native candidate/pick envelopes use the existing
+product-store admission rules and bounded private output. This first consumer
+increment is engineering integration: the live backend/client, station metadata
+views, source/direct-motion consumers, complete loss/age observability and
+qualification remain open. Retained natural complete-record prefixes under
+authored ingress/processing clocks are development checks, not captured or
+prospective latency evidence; original archive receipt lineage remains intact.
+
 Register one exact live stream profile and measure actual provider behavior:
 
 - receipt timing;

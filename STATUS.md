@@ -38,6 +38,12 @@ Separate final station and saved-site reviews retain original peaks, native
 source/direct/MMI tracks, support, site snapshots and a frozen policy cut.
 The client withholds changed-site/missing-body comparisons. Finalized DSP/JMA,
 complete natural outcomes, calibrated impacts, trust and external adapters remain open.
+M5 now has default-off finite daemon station processing from verified, pinned
+records through shared /5 DSP and unselected candidates/picks. Native output is
+bounded, read back and admitted under existing duplicate/conflict rules. Live
+backend/client integration and clock/loss qualification remain open. Spread-out
+DJJ arrivals yield no supported frames under the unchanged 250 ms deadline;
+backlogged natural prefixes establish only the engineering consumer path.
 Private-site inspection now references each source/direct native cell with
 original identity, centre, basis, age, expiry and explicit withholding. Compatible
 natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
@@ -77,13 +83,19 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 39a54dfa0c6e0ff4082705e3567ef9d49c301256; tree a3f7dd5344bb6e6d398a1846a56d0abaa1af38c3.
+Latest source: 8c709de4302ebd09c41ce75b4d6c3f46dda94b24; tree 3b76212651e837bb141e1e1c113e530dca3025e3.
 
-- Full `cargo xtask ci` at `39a54df` passed with terminal exit 0: 2,152 Rust
-  tests / 13 default opt-in skips, one doctest, 406 locked Python tests / one
+- Full `cargo xtask ci` at `8c709de` passed with terminal exit 0: 2,157 Rust
+  tests / 14 default opt-in skips, one doctest, 406 locked Python tests / one
   deselected, workspace/fuzz strict Clippy, Rustdoc, dependency/license and
   repository checks; 23 legacy / 30 current libmseed and 43,785 parser smoke cases.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result is claimed.
+- Current station increment: 18 focused checks and strict Clippy pass; four
+  complete-record prefixes within the first 120 sample seconds pass with authored
+  backlogged ingress/processing clocks and exact reset repeat. No live coverage,
+  timing or accuracy claim; the earlier spread-out diagnostic remains retained.
+  [Compact validation](../target/validation/development-station-validation-20261011.json)
+  retains scopes, hashes, the failed spread-out diagnostic and terminal checks.
 - M4 focused checks pass actual daemon kill/restart, original products/policy,
   journal-origin bootstrap, input/reference/authority refusal, signed storage
   failure, native writer/late-worker leases, Windows path aliases and privacy.
@@ -104,11 +116,6 @@ Latest source: 39a54dfa0c6e0ff4082705e3567ef9d49c301256; tree a3f7dd5344bb6e6d39
   retains 52 natural fields / 1,128 independent point checks: 352 supported and
   776 unavailable. Original bases, hashes, leases, support/age/clipping, refusal,
   privacy and accessible client checks remain; compatible natural Mw is absent.
-- Source conformance retains 440 primary USGS cases / 161 independent vectors;
-  component-aware MMI adds 12 primary expectations / 180 independent vectors.
-  Original payloads, separate bases/scatter, revisions, leases, unknown total
-  uncertainty and unavailable ML/withdrawal remain visible. Engineering
-  conformance establishes no regional selection or natural accuracy.
 - One retained natural negative diagnostic admits two phase references and
   refuses 475 for metadata support; one station is below the four-station
   minimum. Under unchanged fitting rules it emits zero sources/predictions/MMI.
@@ -116,11 +123,6 @@ Latest source: 39a54dfa0c6e0ff4082705e3567ef9d49c301256; tree a3f7dd5344bb6e6d39
   coverage or captured/prospective accuracy/latency claim.
   [Compact receipt](../target/validation/source-intensity-validation-20261010.json)
   pins original reference/input/check identities and earlier aggregate results.
-- Earlier [direct-motion integration](evidence/reports/2026-10-10-direct-observed-motion-development-integration.md)
-  retains unchanged direct-field and original-input checks. [Local-magnitude conformance](../target/validation/local-magnitude-natural-20261010/validation.json)
-  retains 445,308 independent checks over 148,436 WA vectors, max difference
-  5.2042e-18 m. [MMI receipt](../target/validation/station-mmi-natural-20261010/validation.json)
-  retains separate PGA/PGV bases. No source/magnitude accuracy claim.
 
 Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
 refused all 24 jobs before steps due to account payment/spending limits. No new
@@ -145,6 +147,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Guard review work before byte accounting so disabled/unfinished review paths do
-not serialize the scientific batch again; verify unchanged products. The
-96-criterion campaign continues; warning/protective action remain disabled.
+Connect the finite native station consumer to the existing live-shadow backend
+and console, with explicit station metadata, clocks, support and feed degradation.
+The 96-criterion campaign continues; warning/protective action remain disabled.
