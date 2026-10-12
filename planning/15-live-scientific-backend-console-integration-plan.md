@@ -362,8 +362,17 @@ declared monotonic receipt silence are separate; host-UTC age is unqualified.
 Fresh-epoch attachment, atomic refusal, full native-prefix coalescing, signed idle
 updates/reconnect and UI-independent failure publication have authored checks.
 Replay controls and replay-reconstruction authority are excluded in this mode.
-Source/direct-motion consumers, complete loss/age observability and qualification
-remain open. Retained natural complete-record prefixes under
+The additional default-off `--development-station-motion` consumes the same /5
+frames with the existing independent observer. Original station PGA/PGV /2
+envelopes and ordered revisions reach the backend/client without association.
+[Station-health /2](../../schemas/development-station-health/v2/README.md) adds
+motion support/configuration counters while retaining the /1 reader. Actual
+same-process processing clocks and a 30-second monotonic lease govern availability
+and withdrawal; host UTC and source-clock accuracy remain unqualified. Known loss,
+capture failure and finite completion withdraw original bodies; continuity resets
+retire unadmitted revisions before a new episode. Bounded history reserves
+withdrawal capacity. Source and spatial direct-motion consumers, complete loss/age
+observability and qualification remain open. Retained natural complete-record prefixes under
 authored ingress/processing clocks are development checks, not captured or
 prospective latency evidence; original archive receipt lineage remains intact.
 
