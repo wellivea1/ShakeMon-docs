@@ -38,23 +38,22 @@ Separate final station and saved-site reviews retain original peaks, native
 source/direct/MMI tracks, support, site snapshots and a frozen policy cut.
 The client withholds changed-site/missing-body comparisons. Finalized DSP/JMA,
 complete natural outcomes, calibrated impacts, trust and external adapters remain open.
-M5 connects default-off finite station processing through the background live-shadow
-backend and console. Original candidates/picks, independent station PGA/PGV and
-authored local direct grids retain native revisions, input/configuration hashes,
-support and failure counts. Direct /2 separates numerical evaluation from actual
-completion; the earliest original input lease bounds monotonic expiry. Original
-bodies survive loss/failure/completion withdrawal and new episodes after recovery.
-Health /3 retains /1–2 readers. Bounded native history reserves withdrawals;
-comparison and computation limits refuse work explicitly. The console withholds
-disconnected or display-expired grids without changing scientific revisions.
-Capture/failure publication survives UI closure; replay/reconstruction authority
-is refused. Source integration, live saved-site/policy clocks, wider loss/continuity
-and qualification remain open. Spread-out DJJ arrivals yield no supported frames
-under the unchanged 250 ms deadline; backlog checks establish no live coverage.
-Private-site inspection now references each source/direct native cell with
-original identity, centre, basis, age, expiry and explicit withholding. Compatible
-natural Mw, regional selection, measured site response, calibrated fusion and total uncertainty remain open. M1 remains incomplete: the two
-coincident DJJ/PASC/GSC windows have three stations, below the four-station minimum.
+M5 connects default-off finite station processing through the background service
+and console: original picks, independent station motion, authored direct grids
+and bounded source hypotheses/location/conditional arrivals retain separate
+identities. Source /3 and health /4 add actual compute/publication clocks and
+monotonic leases, preserving older readers. Literal configuration and original
+pick/candidate/metadata identities are retained. Reserved native history supports
+original-body capture-failure withdrawal without a worker lock. Client display
+leases withhold disconnected/stale fields without changing native bodies; a
+backwards UTC jump cannot prevent monotonic source expiry. Replay/reconstruction
+authority is refused. Live magnitude/prediction/policy children, saved-site clocks,
+representative continuity and qualification remain open. The fixed 250 ms DJJ
+negative diagnostic remains; backlog checks establish no timely live coverage.
+Private sites inspect original source/direct cells with basis, age and withholding.
+Compatible natural Mw, regional selection, measured site response and calibrated
+fusion/uncertainty remain open. M1 is incomplete: retained coincident contexts have
+three stations, below the unchanged four-station minimum.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -90,34 +89,34 @@ H2, protected/prospective evidence or warning-latency claim follows.
 ## Source and last recorded checks
 
 Source branch: codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174).
-Latest source: 4924e9be5981c7f740c349a8df3bb28675a5ec37; tree 34538715ef289a453121cd3e66e18bed698c19e5.
+Latest source: 2f40662a5aef1feccafd5324f6a765036354f70d; tree 58c39b07434ecdd752a02c633df0c8d39193278b.
 
-- Full `cargo xtask ci` on `4924e9b` passed with terminal exit 0:
-  2,183 Rust tests / 15 default opt-in skips, one doctest,
-  406 locked Python tests / 1 deselected, workspace/fuzz strict
-  Clippy, Rustdoc, dependency/license and repository checks; original libmseed and
-  parser smoke checks. Windows x86_64 MSVC / Rust 1.97.0, one worker;
-  no new hosted result is claimed. Doctests now share the all-features test/docs
-  set; no tests were removed and no speed improvement is claimed.
-- Live direct grids: 43 focused tests and strict Clippy pass. Four retained
-  raw-to-native prefixes preserve all original motion bodies and repeat exactly;
-  their batched latest cuts remain unsupported. Four original-native-revision
-  component checks independently match 3,808 cells / 2,428 populated
-  cells against CPython haversine/power calculations (maximum relative error
-  0). All final fields withdraw original bodies. These are retained
-  development samples under authored clocks, not timely live coverage or latency.
-  [Compact validation](../target/validation/live-nowcast-validation-20261012.json)
-  pins terminal logs, literal configurations, input/result identities and limits.
-- [Upstream motion evidence](../target/validation/live-motion-validation-20261012.json)
-  retains 375 records, 476 windows / 453 supported upstream frames, 480 native
-  envelopes and 16 input-file hash entries. Two quiet contexts match 289 complete
-  frozen SciPy-checked measurements / 1,445 peaks; onset consumed identities differ,
-  so numerical equivalence remains insufficient there. No kernel was changed.
+- Full `cargo xtask ci` on `2f40662` passed with terminal exit 0;
+  [compact validation](../target/validation/live-source-validation-20261012.json)
+  pins exact source/tree, raw logs, terminal summaries and retained configurations.
+  Windows x86_64 MSVC / Rust 1.97.0, one worker; no new hosted result.
+- Live source: 51 focused tests and strict package/consumer Clippy pass. Actual
+  authored six-station input produces original unselected S/explicit assumed-P
+  hypotheses, sources and arrivals with exact repeats. Tampered hash/phase/clock,
+  invented coverage and altered arrivals refuse atomically. Monotonic expiry
+  survives backwards UTC; capture failure survives a held worker lock and bounded
+  history reserves original withdrawals. These are engineering checks.
+- Four retained raw-to-native prefixes / 375 records preserve 480 original motion
+  envelopes and repeat exactly. Exact epochs are registered; no source is born
+  under insufficient station support. Authored backlogged clocks qualify no live
+  coverage, picking accuracy, calibrated location or latency.
+- [Direct-grid validation](../target/validation/live-nowcast-validation-20261012.json)
+  retains 3,808 independently checked cells / 2,428 populated (maximum relative
+  error 0), unsupported batched latest cuts and original withdrawals.
+- [Motion validation](../target/validation/live-motion-validation-20261012.json)
+  retains 476 windows / 453 supported frames and 16 input hashes. Quiet contexts
+  match 289 frozen SciPy-checked measurements / 1,445 peaks; onset consumed
+  identities differ, so equivalence remains insufficient there. No kernel changed.
 - Earlier [reconstruction](../target/validation/replay-reconstruction-natural-integrity-20261011.json),
   [saved-site](../target/validation/post-event-site-validation-20261011.json) and
   [source negative diagnostic](../target/validation/source-intensity-validation-20261010.json)
-  retain original products/policy cuts, recovery, privacy and evidence limits.
-  Compatible natural Mw, calibration and warning latency remain open.
+  retain original policy cuts, recovery, privacy and evidence limits. Compatible
+  natural Mw, calibration and warning latency remain open.
 
 Last inspected hosted [run 38002201769](https://github.com/wellivea1/seismic-code/actions/runs/38002201769)
 refused all 24 jobs before steps due to account payment/spending limits. No new
@@ -142,7 +141,7 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Connect existing bounded source association/location to the finite live-shadow
-backend using authored positive and retained negative checks. Preserve unselected
-picks, original identities and source/alert state separation. The 96-criterion
-campaign continues; warnings/protective action remain disabled.
+Connect existing nominal saved-site source/arrival references to finite live
+source revisions with explicit clock and display-lease withholding. Keep policy,
+warning delivery and protective action disabled; the 96-criterion campaign remains
+incomplete and scientific/operational gates remain unchanged.

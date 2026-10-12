@@ -112,6 +112,22 @@ A P- or S-arrival product includes:
   obsolete source revision.
 - Do not imply that the wavefront is a physical discontinuity of equal amplitude.
 
+### 4.4 Experimental finite live source consumer
+
+The explicit development source option reuses the historical fixed-depth,
+constant-velocity fitter with original unselected system phase assessments and
+admitted receiver metadata. Source revision /3 retains null calibrated origin and
+location bounds, unavailable magnitude, original assigned picks and model hashes.
+Actual fitting, publication and monotonic expiry clocks travel with the product;
+source/host UTC accuracy and data age remain unqualified. Conditional P/S arrival
+fields retain the existing /1 operator, original source revision and unknown
+calibrated coverage. They authorize inspection only. The client withholds these
+fields after a missing clock, disconnect or elapsed display lease and does not
+animate a qualified live countdown. Source, direct motion and alert action remain
+separate owners. [Source /3](../../schemas/source-revision/v3/README.md) and
+[health /4](../../schemas/development-station-health/v4/README.md) define this
+bounded reader/clock extension; old readers remain supported.
+
 ## 5. Rupture geometry and progress
 
 A finite-fault frame includes:

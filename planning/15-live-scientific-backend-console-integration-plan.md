@@ -378,6 +378,17 @@ evaluation/completion clocks and [health /3](../../schemas/development-station-h
 binds literal/derived configuration and support counts. Monotonic expiry, original
 withdrawal, bounded histories and comparison/computation refusal are retained.
 Client display withholding does not qualify source age or delivery accuracy.
+Default-off `--development-source SOURCE_CONFIG_JSON` also connects original
+unselected picks and admitted receiver epochs to the shared bounded association,
+location, event lifecycle and conditional P/S arrival owners. Literal configuration
+is retained before contact. [Source /3](../../schemas/source-revision/v3/README.md)
+adds actual fit/publication clocks and monotonic expiry; [health /4](../../schemas/development-station-health/v4/README.md)
+retains /1–3 readers. Backend admission binds original native envelopes, phase
+assumptions and derived arrivals atomically. Finite completion, loss and capture
+failure withdraw products; reserved bounded output survives a held worker lock.
+Client display leases withhold stale/disconnected fields without changing their
+original bodies. No live magnitude/prediction/policy children, calibrated coverage,
+qualified timing or warning capability follows from this consumer.
 Source integration, saved-site/policy live clock contracts, complete loss/age
 observability and qualification remain open. Retained natural complete-record prefixes under
 authored ingress/processing clocks are development checks, not captured or
