@@ -51,6 +51,35 @@ full hover/accessibility text. [Execution](native-review/execution.json) retains
 actual commands, binary/source hashes and PNG hashes. Raw first-pass captures and
 logs remain in `target/validation/native-review-v1-20261012`.
 
-This bounded Windows map review covers these three states. Sites/waveform views,
-live motion-only windows, other devices/scales and independent assistive-technology
+This bounded Windows map review covers these three states. The Sites review is
+below; waveform/live motion-only windows, other devices/scales and independent assistive-technology
 review remain open; it provides no scientific or operational qualification.
+
+## Actual Sites screenshot review
+
+The running Windows wgpu console was reviewed with two explicitly authored manual
+site records and the original bundled synthetic replay. A new isolated registry
+was loaded by the real daemon; its bytes remained unchanged across capture.
+
+- [Overview at 1280×800](sites-review/overview-small.png) and [1440×900](sites-review/overview-large.png).
+- [Arrivals](sites-review/arrivals-small.png), [Motion](sites-review/motion-large.png),
+  [Details](sites-review/details-small.png) and [inactive selection](sites-review/inactive-small.png).
+- [Execution and hashes](sites-review/execution.json); [authored registry](sites-review/authored-site-registry.json).
+
+The dedicated view now separates the bounded scrollable catalogue from a detail
+pane of at most 680 points. It reuses the existing private command workflow and
+keeps edit/delete and all tabs near the selected site. The map sidebar retains
+its stacked layout. A recapture exposed a second-site clipping defect: the list
+had been allocated zero height. The regression failed before the height fix and
+passes afterward; both site labels are now visible. Overview qualifications and
+the separate missing/inactive states fit the reviewed viewport. Exact coordinates
+remain confined to Details in both layouts. These records contain authored
+coordinates, not saved user locations. First/second-pass captures remain unchanged
+under `target/validation/sites-review-v1-20261012` and `sites-review-v2-20261012`.
+
+A fresh read-only Opus 5.5 Max attempt was refused by the CLI session limit;
+[unusable attempt](../../../target/validation/claude-opus-5-5-sites-screenshot-review-20261012-execution.json).
+The previous verified Opus UI advisory remains the design input. No new successful
+consultation or independent review is claimed. These six frames are inspection/demo
+evidence; populated scientific site references, editor/delete interaction, other
+devices/scales and independent assistive technology still need their relevant checks.

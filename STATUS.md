@@ -57,7 +57,7 @@ Original motion windows now have neutral map markers and shared ID selection;
 compact track counts preserve default clock/loss/failure states and folded details.
 Motion-only extents use original positions and presentation padding. Explicit native
 field/cell selection preserves original grids, values and withholding. Three actual
-Windows screenshots were reviewed and layout defects fixed; broader views/AT remain open.
+Windows map/Sites screenshots were reviewed and layout defects fixed; broader views/AT remain open.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source main; [merged PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: f5cb6d72993bf175ce470328452929a694d23f76; tree c5db544a199227a498ad6b45aadbd1c09c9c6b0c.
+Source codex/sites-screenshot-review; [draft PR #175](https://github.com/wellivea1/seismic-code/pull/175); latest source: e4979f05a0d9d9c6546108c1931afbc9255be416; tree 4e04453c7dfed7c290995d2bc737e691b44218f6.
 
 - Full `cargo xtask ci` on `b4be759` passed with terminal exit 0;
   [merge validation](../target/validation/pr174-merge-validation-20261012.json)
@@ -100,10 +100,10 @@ Source main; [merged PR #174](https://github.com/wellivea1/seismic-code/pull/174
   406 Python passes / 1 deselected; doctests, workspace/fuzz strict Clippy,
   Rustdoc, dependency/license and repository checks. Merged tree is identical.
   Windows x86_64 MSVC / Rust 1.97.0, one worker; session 15230 is closed.
-- Motion-only integration: 354 console/viz passes / 5 opt-in skips and strict
-  Clippy; original-point controls, regional refusal and last-lease withdrawal;
-  original native fields/golden frames unchanged. [Earlier selection](../target/validation/ui-motion-selection-validation-20261012.json)
-  retains `4b03a7f` results; the old full aggregate stays unchanged.
+- [Sites UI validation](../target/validation/sites-screenshot-validation-20261012.json): 358 passes / 5 opt-in skips; strict Clippy/build pass.
+  Six actual Windows frames use unchanged authored site-registry bytes. Catalogue
+  clipping regression fails before/fixes after; both layouts retain Details privacy.
+  This routine UI draft has focused evidence; prior aggregate remains unchanged.
 - Saved-site arrivals: 111 focused tests, unchanged frozen point/finite-fault
   vectors and shared nominal-point/grid-cell conformance; strict consumer Clippy
   pass. Actual authored six-station live input produces point references; idle
@@ -126,7 +126,7 @@ Source main; [merged PR #174](https://github.com/wellivea1/seismic-code/pull/174
 Last inspected hosted [run 38284163743](https://github.com/wellivea1/seismic-code/actions/runs/38284163743)
 refused all 24 jobs before steps for billing. No new hosted claim or deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; PR #174 merged with its original commit history.
+Both repositories remain private; #174 is merged; the bounded Sites increment is draft #175.
 ## External dependencies and standing lanes
 
 - Human labels, sampling uncertainty and continuous exposure gate S2 selection /
@@ -145,6 +145,6 @@ Both repositories remain private; PR #174 merged with its original commit histor
 
 ## One next bounded action
 
-Start a fresh small UI PR for actual Sites-window screenshot review and fixes.
-Keep subsequent waveform/motion-window and source/hypothesis work in bounded PRs,
-preserving independent bases and clock/lease withholding. All-96 gates remain unchanged.
+Review the actual waveform window using permitted retained input and original
+channel/unit/clock state, in a separate bounded PR. Live motion and hypothesis
+selection remain separate increments; all-96 and qualification gates stay unchanged.

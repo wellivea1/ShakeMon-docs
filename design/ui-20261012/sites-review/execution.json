@@ -1,0 +1,143 @@
+{
+  "evidence_class": "inspection/demo; actual native wgpu viewport and authored manual site fixtures; bundled synthetic replay",
+  "started_utc": "2026-10-12T18:31:04.068184+00:00",
+  "source_head": "f5cb6d72993bf175ce470328452929a694d23f76",
+  "source_patch_sha256": "b375cb9c31bb9f5cc92d808f348bfc3d9390a801d0cd817dadc8a18083a95454",
+  "registry_sha256": "5b7af3b64bd7a433c5714a044ec1c24f7c033c39312975c063eae57a5bfbb564",
+  "binary_sha256": {
+    "eewd.exe": "d3d8b17511b93faed4560ecdd59bdd9d0444fbfc3b4a3346af776bbc18f95ac9",
+    "eew-console.exe": "674a57307fe7ca9c12e06c1f366bb9d11d6199de3abc9761c3086b3f172010f5"
+  },
+  "daemon_command": [
+    "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eewd.exe",
+    "--serve",
+    "--endpoint",
+    "\\\\.\\pipe\\eew-sites-review-v3-20261012",
+    "--site-registry",
+    "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\authored-site-registry.json"
+  ],
+  "captures": [
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\overview-small.png",
+        "--screenshot-size",
+        "1280,800",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.1",
+        "--screenshot-site-tab",
+        "overview"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\overview-small.png",
+      "sha256": "c3638c539214d26e7be6b133c9a5ccbda20900a513a44d04c95d772ba1c64e2d"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\overview-large.png",
+        "--screenshot-size",
+        "1440,900",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.1",
+        "--screenshot-site-tab",
+        "overview"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\overview-large.png",
+      "sha256": "a20903d7a5656bbaf69a33f1a511d2163dfb5298a3ae7259fef1eeea2ba8e0cb"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\arrivals-small.png",
+        "--screenshot-size",
+        "1280,800",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.1",
+        "--screenshot-site-tab",
+        "arrivals"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\arrivals-small.png",
+      "sha256": "a75dbdbc1ce469f139115ded064f5d9945098101acb555d59c157449dc486743"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\motion-large.png",
+        "--screenshot-size",
+        "1440,900",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.1",
+        "--screenshot-site-tab",
+        "motion"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\motion-large.png",
+      "sha256": "8da1150eaffe5b19df3b99ac93c9da5ad8381279addc85b8db7309dedc1f0805"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\details-small.png",
+        "--screenshot-size",
+        "1280,800",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.1",
+        "--screenshot-site-tab",
+        "details"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\details-small.png",
+      "sha256": "8f532585eb754ea0b0f0dea491695fe382d7e32044b5aff24d15c272de4e1278"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\inactive-small.png",
+        "--screenshot-size",
+        "1280,800",
+        "--screenshot-view",
+        "sites",
+        "--screenshot-site",
+        "site.local.2",
+        "--screenshot-site-tab",
+        "overview"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\sites-review-v3-20261012\\inactive-small.png",
+      "sha256": "b8a8afd8eedc26b2af0c2b7cf6a0a4fc568e943d45b34d1d7d66338abcea57c6"
+    }
+  ],
+  "daemon_terminal_code": 1,
+  "finished_utc": "2026-10-12T18:31:25.653000+00:00"
+}

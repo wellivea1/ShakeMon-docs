@@ -1,0 +1,38 @@
+{
+  "schema_version": "eew.monitored-site-registry/1",
+  "next_site_number": 3,
+  "sites": [
+    {
+      "schema_version": "eew.local-client.monitored-site-state/1",
+      "site_id": "site.local.1",
+      "revision": 1,
+      "label": "AUTHORED DEMO analyst site",
+      "latitude_degrees": 35.85,
+      "longitude_degrees": -117.65,
+      "horizontal_uncertainty_metres": 0.0,
+      "location_source": "manual",
+      "acquired_utc": "2026-08-20T00:00:00Z",
+      "persistence": "local_file",
+      "privacy": "private_local_exact",
+      "active": true,
+      "created_utc": "2026-08-20T00:00:00Z",
+      "updated_utc": "2026-08-20T00:00:00Z"
+    },
+    {
+      "schema_version": "eew.local-client.monitored-site-state/1",
+      "site_id": "site.local.2",
+      "revision": 1,
+      "label": "AUTHORED DEMO inactive site",
+      "latitude_degrees": 35.85,
+      "longitude_degrees": -117.65,
+      "horizontal_uncertainty_metres": 0.0,
+      "location_source": "manual",
+      "acquired_utc": "2026-08-20T00:00:00Z",
+      "persistence": "local_file",
+      "privacy": "private_local_exact",
+      "active": false,
+      "created_utc": "2026-08-20T00:00:00Z",
+      "updated_utc": "2026-08-20T00:00:00Z"
+    }
+  ]
+}
