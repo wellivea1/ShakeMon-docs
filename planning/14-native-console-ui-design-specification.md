@@ -979,11 +979,13 @@ extents have typed refusals; original windows remain inspectable in Stations.
 An existing field retains its exact native extent, cell reader and golden frame.
 Pan, zoom, fit, resize, scale, context and original-ID selection work on the
 point-only path. Withholding the last original live lease removes that extent.
-Broader source/hypothesis selection and per-field inspection remain open.
-Current inspection withholds mismatched native grids. The next view must select
-the original field/grid explicitly while retaining that refusal and the original
-source/clock basis. Live arrival visuals need reference-only semantics and each
-field's native grid. Projection memoization
+Explicit original-field inspection now selects arrivals, direct motion, source
+prediction, separate source MMI and historical motion by product identity. Each
+uses its own native grid/cell/index; the painted surface keeps its original scale.
+Keyboard row/column controls and held-cell outlines use the selected native grid.
+Missing products retain their selection and withhold values. Original source,
+clock/lease and uncertainty bases remain; live arrivals are reference-only.
+Broader source/hypothesis selection and live arrival geometry remain open. Projection memoization
 waits for measured need. Devices/platforms, packaging, qualification and all-96
 software completion remain unchanged. Focused console/viz checks and strict
 Clippy cover each increment; the integrated motion-only slice passed full
@@ -994,8 +996,11 @@ Use existing scene, AccessKit and product regressions for focused increments;
 run one aggregate at the integrated slice exit. Record physical review and
 remaining visual gaps in its commit/PR rather than adding a pass chronology
 here. No new verifier, ledger, schema, ADR or scientific evaluation is needed
-for routine presentation changes. A physical native-window pass remains open
-for the new workspace; headless/render checks do not imply that pass.
+for routine presentation changes. A bounded [actual Windows screenshot review](../design/ui-20261012/README.md#actual-native-screenshot-review)
+covers overview, native held-cell and unavailable-selection states at 1280×800
+and 1440×900. It found and fixed clipped app-bar/track states and inspector density.
+Other workspaces, devices/scales and independent assistive-technology review remain
+open; these authored-replay frames are inspection/demo evidence.
 
 ## 15. Explicitly deferred
 

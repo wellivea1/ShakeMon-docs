@@ -1,0 +1,75 @@
+{
+  "evidence_class": "inspection/demo; actual native wgpu viewport; authored bundled synthetic replay",
+  "started_utc": "2026-10-12T17:17:49.196059+00:00",
+  "source_head": "a8a38dfe69ea7f599bc7c1c5ad62ebf65836320b",
+  "source_files": {
+    "apps/eew-console/src/main.rs": "9bf093a75f23b74759e73d05df4690898ccff9d2849812255897a8dd5c84d189",
+    "apps/eew-console/src/field_ui.rs": "7f040814b01aab7c9b0d7d58d6fb1368b191f562ba41399b4f6221a1c5fa9089",
+    "apps/eew-console/src/screenshot.rs": "9eae52cc0cfbed7b03be40cde53021613b3747a31732f9162fafeb77ee1ea70b"
+  },
+  "binary_sha256": {
+    "eewd.exe": "5ab95490aeabfa51f8ce556755088d9e6d7366f2a1fb1aa7c60ddb32b4753783",
+    "eew-console.exe": "7444acc388f0eb973f37ea15f77d0595dc3d44086db8925f9aa46fbaf45c34db"
+  },
+  "daemon_command": [
+    "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eewd.exe",
+    "--serve",
+    "--endpoint",
+    "\\\\.\\pipe\\eew-ui-review-v2-20261012"
+  ],
+  "captures": [
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\overview.png",
+        "--screenshot-size",
+        "1280,800"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.01500000001397,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\overview.png",
+      "sha256": "0ee4429f910ee3b35e025a44f6b8ceaa688c8bfb996f617d2bde45b7be0f011b"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\native-held-cell.png",
+        "--screenshot-size",
+        "1440,900",
+        "--screenshot-field",
+        "arrival-P",
+        "--screenshot-cell",
+        "14,14"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.640999999945052,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\native-held-cell.png",
+      "sha256": "cd7f013c74dd4b9cde4eaa23e94ca89fe6f8146bd91d45e02ebecffef978704f"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\unavailable-selection.png",
+        "--screenshot-size",
+        "1280,800",
+        "--screenshot-field",
+        "missing-original-field"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.3280000000959262,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\native-review-v2-20261012\\unavailable-selection.png",
+      "sha256": "e0cc48b4963bdfbe0f5391f2f9fc5b94be0cec1ce95a980d84bdef0c82e9141f"
+    }
+  ],
+  "daemon_terminal_code": 1,
+  "finished_utc": "2026-10-12T17:18:02.306127+00:00"
+}

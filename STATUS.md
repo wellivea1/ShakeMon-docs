@@ -55,8 +55,9 @@ Sites has focused tabs and private Details; live inspection has no countdown,
 idle lease expiry schedules repaint, and source stars differ from site diamonds.
 Original motion windows now have neutral map markers and shared ID selection;
 compact track counts preserve default clock/loss/failure states and folded details.
-Motion-only extents use original positions and presentation padding; native field
-extents stay unchanged. Physical review and broader track selection remain open.
+Motion-only extents use original positions and presentation padding. Explicit native
+field/cell selection preserves original grids, values and withholding. Three actual
+Windows screenshots were reviewed and layout defects fixed; broader views/AT remain open.
 Audit/ledger/host/registration expansion stays frozen except defects or consumers.
 
 ## Capability and last valid scientific gate
@@ -91,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Source codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: a8a38dfe69ea7f599bc7c1c5ad62ebf65836320b; tree 8948100579ca4231b6f1fa02eee689bfa0a3ea22.
+Source codex/steim-initial-difference; [draft PR #174](https://github.com/wellivea1/seismic-code/pull/174); latest source: b4be759e6a3b1e46f870e518d631daf599800df9; tree c5db544a199227a498ad6b45aadbd1c09c9c6b0c.
 
 - Full `cargo xtask ci` on `a8a38df` passed with terminal exit 0;
   [motion-only validation](../target/validation/ui-motion-only-map-validation-20261012.json)
@@ -110,11 +111,11 @@ Source codex/steim-initial-difference; [draft PR #174](https://github.com/welliv
 - Four retained prefixes / 375 records preserve 480 original motion envelopes,
   repeat exactly and report no current site source. Support is insufficient for
   source birth. Authored backlogged clocks qualify no captured/prospective latency.
-- UI: 249 focused/render/AccessKit checks and strict console/viz Clippy pass.
-  Missing replay clocks cannot produce live countdowns/fronts; lease scheduling,
-  privacy, mode/provenance, original observation counts and focused tabs are checked.
+- [Native-field UI validation](../target/validation/ui-native-field-validation-20261012.json): 357 passes / 5 opt-in skips; strict Clippy pass;
+  own-grid indices, no-clock arrivals, absent fields and keyboard labels checked.
+  [Actual Windows screenshots](design/ui-20261012/README.md#actual-native-screenshot-review) found/fixed count clipping and panel density.
   [Opus 5.5 Max advisory and concept direction](planning/14-native-console-ui-design-specification.md#142-current-integration-direction-and-consultation)
-  do not replace qualification or the pending physical-window pass.
+  is advisory; broader windows/devices/AT and qualification remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -144,7 +145,6 @@ Both repositories remain private; PR remains draft.
 
 ## One next bounded action
 
-Extend original-track selection and native-grid inspection: choose each original
-field explicitly, preserving mismatched-grid refusal, independent source/motion
-bases and clock/lease withholding. Physical review remains open; the all-96
-campaign and qualification gates remain unchanged.
+Review the Sites/waveform and live motion-only windows with actual screenshots,
+then extend original source/hypothesis selection while preserving independent
+bases and clock/lease withholding. All-96 and qualification gates remain unchanged.

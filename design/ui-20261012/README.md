@@ -29,3 +29,28 @@ products before implementation. Qualified impact remains unavailable.
 records the Claude consultation and implementation priorities. Routine UI work
 uses focused checks and one integrated milestone check; no new ADR or scientific
 evaluation report is warranted.
+
+## Actual native screenshot review
+
+The 2026-10-12 review used the running Windows wgpu console and a separate local
+daemon serving the unchanged bundled synthetic replay. These are inspection/demo
+screenshots, separate from the generated concepts above:
+
+- [Overview, 1280×800](native-review/overview.png).
+- [Held original arrival cell, 1440×900](native-review/native-held-cell.png).
+- [Unavailable original-field selection, 1280×800](native-review/unavailable-selection.png).
+
+The first pass exposed a wrapped/clipped observation count, truncated absence
+states in the track inventory and a layer pane pushing selected-cell details
+below the fold. The second pass confirms readable counts, compact supporting
+controls and fully visible native cell identity, coordinates and arrival interval.
+The selected native grid supplies its own row/column/index and held-cell outline;
+the painted field retains its original track and scale. Missing selection retains
+its identity and displays no values. Long technical identities still truncate with
+full hover/accessibility text. [Execution](native-review/execution.json) retains
+actual commands, binary/source hashes and PNG hashes. Raw first-pass captures and
+logs remain in `target/validation/native-review-v1-20261012`.
+
+This bounded Windows map review covers these three states. Sites/waveform views,
+live motion-only windows, other devices/scales and independent assistive-technology
+review remain open; it provides no scientific or operational qualification.
