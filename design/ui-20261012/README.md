@@ -116,3 +116,15 @@ disconnected native windows, many sites, narrow/scaled devices and independent
 assistive technology still need their relevant checks. The capture setup remains
 bounded to this authored replay with map context; generic live/no-map readiness
 is not established.
+
+## Backend replay motor UI regression
+
+[Overview at 1280×800](replay-clock-review/overview.png) and the
+[held-arrival inspector at 1440×900](replay-clock-review/held-arrival.png) were
+captured and inspected from the actual Windows wgpu console after removing
+automatic frame-sized Step requests. Transport controls, T+40.00 end state,
+experimental/no-warning labels and original native-cell references remain readable.
+[Execution and binary/source hashes](replay-clock-review/execution.json) bind the
+checked patch to these completed, paused authored-demo views. They do not prove
+playing-window interaction or performance; the actual daemon reconnect/partial
+frame regression separately checks backend progression without rendering.

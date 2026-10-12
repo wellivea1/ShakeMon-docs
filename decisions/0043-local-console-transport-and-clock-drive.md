@@ -1,6 +1,7 @@
 # ADR-0043: The local console transport is a framed platform pipe, and the clock is driven by command
 
 - Status: accepted
+- Replay decision 2 and its replay-drive consequences are superseded by [ADR-0103](0103-backend-owned-monotonic-replay.md). Decision 1 remains accepted.
 - Note: originally recorded as ADR-0036, which collided with the accepted
   component-window timing ADR of that number. Renumbered on 2026-08-20; the
   decision itself is unchanged.

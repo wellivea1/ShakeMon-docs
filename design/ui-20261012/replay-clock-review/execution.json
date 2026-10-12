@@ -1,0 +1,52 @@
+{
+  "started_utc": "2026-10-12T21:26:53.525928+00:00",
+  "source_head": "df21f46f9a6bac3124c94d5c9cdd643551630831",
+  "working_diff_sha256": "e613f11e80406190b6133dcb667d1d9aa72ee4afdd0bc61998556847343f5140",
+  "binary_sha256": {
+    "eewd.exe": "0cd909a613146b3d5c103f78d269fa6407288d9d69abe9d53f522cfb9e4219a1",
+    "eew-console.exe": "bc2c75e05f380cabd3d087f47db4e6123053feb32708b43e2331df396cc5960d"
+  },
+  "evidence_class": "inspection/demo; actual native wgpu viewport; completed authored bundled replay, paused; playback behavior covered separately by daemon test",
+  "daemon_command": [
+    "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eewd.exe",
+    "--serve",
+    "--endpoint",
+    "\\\\.\\pipe\\eew-replay-clock-native-20261012"
+  ],
+  "captures": [
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\review176-r2-native-20261012\\overview.png",
+        "--screenshot-size",
+        "1280,800"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\review176-r2-native-20261012\\overview.png",
+      "sha256": "0ee4429f910ee3b35e025a44f6b8ceaa688c8bfb996f617d2bde45b7be0f011b"
+    },
+    {
+      "command": [
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\debug\\eew-console.exe",
+        "--frame-report",
+        "100000",
+        "--screenshot",
+        "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\review176-r2-native-20261012\\held-arrival.png",
+        "--screenshot-size",
+        "1440,900",
+        "--screenshot-field",
+        "arrival-P",
+        "--screenshot-cell",
+        "14,14"
+      ],
+      "exit_code": 0,
+      "screenshot": "C:\\Users\\Guardian\\Documents\\Seismic Code\\target\\validation\\review176-r2-native-20261012\\held-arrival.png",
+      "sha256": "cd7f013c74dd4b9cde4eaa23e94ca89fe6f8146bd91d45e02ebecffef978704f"
+    }
+  ],
+  "daemon_terminal_code": 1,
+  "finished_utc": "2026-10-12T21:27:04.534763+00:00"
+}

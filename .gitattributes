@@ -3,3 +3,4 @@
 *.json text eol=lf
 *.toml text eol=lf
 *.txt text eol=lf
+design/ui-20261012/replay-clock-review/execution.json -text -eol -diff
