@@ -4,7 +4,7 @@
 - Date: 2026-10-12
 - Supersedes: ADR-0043 decision 2 and its replay-drive consequences. The platform-local framed transport decision remains in force.
 - Context: [application review #176 R2](https://github.com/wellivea1/seismic-code/issues/176).
-- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180) and [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181).
+- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181) and [reset/control draft PR #182](https://github.com/wellivea1/seismic-code/pull/182).
 
 ## Decision
 
@@ -21,13 +21,17 @@ preserving fractional progress across short servicing intervals. Host UTC is not
 an elapsed-time input. Original archive/sample times, native product bodies,
 publication-writer admission and live leases retain their existing boundaries.
 
-Successful replay controls first settle elapsed replay time. Their returned
-changes include that preceding cut in sequence order, or a complete fresh-epoch
-snapshot for discontinuous reconstruction. A backward/failed replay clock pauses
-playback; a healthy explicit play establishes a new anchor. Store/derived-product
-publication failures during advancement also pause the motor. Transport failure
-retains the continue-after-disconnect policy. This does not establish
-general reset, clock-control or site failure consistency; ordinary forward publication now has the separately checked boundary below.
+Admitted replay controls use one monotonic sample to settle elapsed playback and
+establish the subsequent control anchor. No fallible clock read follows the
+control mutation. Elapsed playback is an independent preceding cut: a later
+rejected control returns that valid delta or complete snapshot explicitly and
+retains an exact retry receipt. Discontinuous reconstruction returns a fresh-epoch
+snapshot; a complete snapshot suppresses any delta ahead of it. A backward/failed
+replay clock pauses playback before changing the requested control; a healthy
+explicit play establishes a new anchor. Store/derived-product publication failure
+during advancement also pauses the motor. Transport failure retains the
+continue-after-disconnect policy. Returned-error reset/load consistency is checked
+below; persistent-site storage/publication consistency remains open.
 
 ## Alternatives and evidence
 
@@ -152,5 +156,25 @@ The direct-motion consumer checks its ready site reference in the same snapshot
 and reconstruction at the same time, preserving its 1 MiB peer limit. The timed
 test accepts only queued zero-time empty heartbeats before requiring the advanced
 snapshot. No scientific threshold, clock-continuity or frame limit was relaxed.
-R3 reset/clock-control/persistent sites, complete R4 budgets, R5–R6 and fresh
-integrated aggregate validation remain; no completion or scientific gate promotion.
+Persistent-site consistency, complete R4 budgets, R5–R6 and fresh integrated
+aggregate validation remain; no completion or scientific gate promotion.
+
+## Reconstructed reset and clock-control boundary
+
+Build the replacement stream at a provisional generation. Move the old store,
+policy state, epoch, cursor, receipts and projection stamps into a local rollback
+guard; validate derived products, complete snapshot capacity and configured
+reconstruction encoding before adoption. Final live-view adoption follows those
+checks. Returned errors restore the moved state. Bundled loading also preserves
+the original archive, schedule, summary, mode and feed on failure. The old store
+and archive buffers are not cloned. This does not qualify panic or power-loss
+recovery, nor roll back independent live authorities.
+
+[Reset/control validation](../../target/validation/review176-r3-transitions-validation-20261013.json)
+binds 5befc03 and its complete patch: 537 consumer passes, 14 opt-in skips, strict
+Clippy, formatting and the retained nine-channel native-state comparison. Five
+guards failed against the original production path. Additional checks require
+one clock sample for a running rate change, exact rejected-control retries with
+valid preceding progress, and a snapshot-only step without a sequence-gap delta.
+Persistent-site mutation/storage/publication is the next R3 boundary; R4–R6 and
+fresh integrated aggregate validation remain open.

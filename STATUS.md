@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/atomic-replay-publication; [draft PR #181](https://github.com/wellivea1/seismic-code/pull/181), stacked on preparation #180, execution #179, clock #178 and release #177; source db9ad8809f40c0ddf8001041ae0a57a43f366176; tree ea9e48ac7887e94012a13fa154be897a061b69ce.
+Latest increment: codex/replay-transition-consistency; [draft PR #182](https://github.com/wellivea1/seismic-code/pull/182), stacked on publication #181 and preparation/execution/clock/release #180–#177; source 5befc0329a7d3b0f0a605b4ece5693ae29e7c1f1; tree 40efc275f77ecee374c68223ac63d4d321b1d3c1.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
@@ -106,15 +106,15 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
   Verified Opus 5.5 Max advice applied; full aggregate passed at this head; review #176 remediation is separate.
 - [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 consumer passes / 14 opt-in skips, strict Clippy and retained native-state comparison pass.
-  Source equivalence failed before repair; opening-state/signed fixtures fixed; fresh aggregate required before readiness.
 - [Backend motor validation](../target/validation/review176-r2-clock-validation-20261012.json): 501 passes / 14 opt-in skips; Clippy, retained timed comparison, daemon continuation and two paused native frames checked on 9bc; [ADR-0103](decisions/0103-backend-owned-monotonic-replay.md).
 - [Execution-owner validation](../target/validation/review176-r2-owner-validation-20261012.json): 509 passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
-  Blocked-session comparison, output bounds, signed clocks/order and exact reconnect state checked; receipt-clock fixture fixed without relaxing production continuity.
 - [Preparation/activation validation](../target/validation/review176-r2-preparation-validation-20261012.json): 1,155 core/consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
-  One worker/latest replacement, continued replay, exact retries/connection change and activation rollback checked; cooperative cancellation has no hard deadline.
 - [Publication/forward-cut validation](../target/validation/review176-r3-publication-validation-20261013.json): 529 consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
   Three original regressions fail before/fix after; bounded staged writes/history, derived/capacity faults, same-epoch snapshots and timed/signed/reconnect paths checked.
-  Snapshot cuts supply site references immediately; original 1 MiB peer bound retained. General reset/clock-control/sites, R4–R6 and fresh aggregate remain open.
+  Snapshot cuts supply site references immediately; original 1 MiB peer bound retained. Persistent sites, R4–R6 and fresh aggregate remain open.
+- [Reset/control validation](../target/validation/review176-r3-transitions-validation-20261013.json): 537 consumer passes / 14 opt-in skips, strict Clippy, formatting and retained nine-channel comparison pass.
+  Five guards fail before/fix after; reset/load rollback, one clock sample, explicit preceding cut on rejected control, exact retry and snapshot-only steps checked.
+  Returned-error consistency only; persistent-site storage/publication and integrated aggregate remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -122,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38331477850](https://github.com/wellivea1/seismic-code/actions/runs/38331477850)
-refused all 24 jobs before steps for billing on publication head db9ad88. No deliberate
+Last inspected hosted [run 38334436943](https://github.com/wellivea1/seismic-code/actions/runs/38334436943)
+refused all 24 jobs before steps for billing on reset/control head 5befc03. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; release #177, clock #178, execution #179, preparation #180 and publication #181 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#182 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; release #
 
 ## One next bounded action
 
-[Review #176 R3](https://github.com/wellivea1/seismic-code/issues/176): stage reset and clock-control operations so failed rebuild/rebase preserves replay epoch, cursor, products and retry receipts.
-Then make persistent-site mutation/storage and derived publication failure-consistent, with explicit latch/recovery for uncertain external effects.
+[Review #176 R3](https://github.com/wellivea1/seismic-code/issues/176): make persistent-site mutation/storage and derived publication failure-consistent, with explicit latch/recovery for uncertain external effects.
+Inject create/replace/delete publication, capacity and storage faults; retain original registry/product state or an explicit recoverable failed state.
 R4–R6 remain open; waveform native review follows critical repairs. All-96 scope remains.
