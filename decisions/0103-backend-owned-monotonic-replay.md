@@ -299,3 +299,16 @@ identities survive console restart without colliding with retained backend recei
 [Admission validation](../../target/validation/review176-r6-admission-validation-20261013.json)
 binds the full local aggregate, saturation/failure/restart regressions and actual
 native screenshot review to [draft #187](https://github.com/wellivea1/seismic-code/pull/187).
+
+Complete-state viewport capacity now uses exact envelope sizes already validated
+by the journal, plus the unchanged separator/header/publication reserves. Imports
+count once; repeated revisions replace the old size within the prospective cut.
+Checked totals commit or abort with the products. No scientific body or wire
+format changes. This removes repeated serialization of unchanged payloads while
+preserving complete-snapshot admission and atomic publication.
+[Matched validation](../../target/validation/review176-r4-cache-validation-20261013.json)
+binds c1ac17b / [draft #188](https://github.com/wellivea1/seismic-code/pull/188): 120 real retained-development requests,
+handler elapsed 55.909 to 26.026 seconds and guard 29.785 seconds to 1.741 ms,
+with identical retained-byte observations and retained allocation. Instrumented
+component elapsed time excludes preparation, transport and rendering; one matched
+probe establishes no general latency/memory, scientific or operational claim.

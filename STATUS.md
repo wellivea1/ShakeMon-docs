@@ -92,14 +92,14 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/reliable-ui-request-admission; [draft PR #187](https://github.com/wellivea1/seismic-code/pull/187), review #176 R6; source 2a30ff70aa0e2295b85beec832fd82684b2252e6; tree 0be935b2c5c4b1f2f7c099ad53b07eb87b196824.
+Latest increment: codex/cached-viewport-capacity; [draft PR #188](https://github.com/wellivea1/seismic-code/pull/188), measured review #176 R4 cost; source c1ac17b4bda4ece798453e30d0ce0b6e38279759; tree eb6bc3f6bb5ea268d8de3dd6b3d9d880243ccd54.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
-- Full `cargo xtask ci` passes on `2a30ff7`; [request-delivery validation](../target/validation/review176-r6-admission-validation-20261013.json) binds source/tree and every check.
-  2,284 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license and repository checks. One worker; pinned Python 3.14.7.
-  Session/recovery intent survives saturation; per-channel admission retries only missing requests. Latest unsent viewports coalesce, controls retain capacity/fairness, and worker closure is explicit; 41 focused checks pass.
-  Native screenshot review caught command-ID collisions across console restarts. The regression fails before/fix after; three repeated actual map/held-cell/raw-waveform frames are correct. Only a test identifier and cheap-first CI lint ordering changed after capture; all checks remain enabled.
-  Shared views and projection reuse retain original lease boundaries and populated zero-allocation checks. Native debug p95 18.08 ms exceeds the 8 ms target; release/interaction/contended-publisher qualification remains open.
+- Full `cargo xtask ci` passes on `c1ac17b`; [cached-capacity validation](../target/validation/review176-r4-cache-validation-20261013.json) binds source/tree and the matched retained-input probes.
+  2287 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license and repository checks. One worker; pinned Python 3.14.7.
+  Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
+  Matched 120-request / 9-channel / 8192-point / 600-second probe: handler elapsed 55.909 to 26.026 s; capacity guard 29.785 s to 1.741 ms. All retained-byte observations match; retained allocation unchanged. Scoped instrumented component evidence, excluding preparation/transport/rendering.
+  [UI admission and actual screenshots](../target/validation/review176-r6-admission-validation-20261013.json) retain restart-safe IDs, lease behavior and reviewed frames. Native debug p95 18.08 ms exceeds 8 ms; release/interaction/contended-publisher and preparation-memory qualification remain open.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
@@ -114,7 +114,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 - [Journal/receipt validation](../target/validation/review176-r4-retention-validation-20261013.json): 549 passes; default 64 MiB journals, 4 MiB metadata / 64 MiB general reply data and state-preserving fresh-epoch retry recovery checked.
 - [Viewport retention validation](../target/validation/review176-r4-viewport-validation-20261013.json): 550 consumer passes / 15 opt-in skips, 27 focused passes, strict Clippy, formatting, dependency checks and retained nine-channel comparison pass.
   Separate 16 MiB / 16-response window; missed ephemeral cuts require complete snapshots. Matched 120-request probe: request-thread peak allocation growth 1.01 GiB to 157 MiB, retained growth 1,014 to 139 MiB.
-  Preparation still dominates lifetime process peak (~4.63 GiB); instrumented request phase took ~30 to ~61 seconds. Complete-state preflight cost and whole-application performance/interaction qualification remain open.
+  Preparation still dominates lifetime process peak (~4.63 GiB); instrumented request phase took ~30 to ~61 seconds. Repeated complete-state byte scans are now removed with matched component evidence above; whole-application performance/interaction qualification remains open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -122,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38392402365](https://github.com/wellivea1/seismic-code/actions/runs/38392402365)
-refused all 24 jobs before steps for billing on UI head 2a30ff7. No deliberate
+Last inspected hosted [run 38399885325](https://github.com/wellivea1/seismic-code/actions/runs/38399885325)
+refused all 24 jobs before steps for billing on integrated head c1ac17b. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#187 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#188 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-[Review #176 R4](https://github.com/wellivea1/seismic-code/issues/176): profile complete-state viewport preflight cost on the retained nine-channel development session, then remove repeated work only where the measured path supports it.
-Preserve byte budgets, complete snapshot admission, atomic publication and original scientific bodies. Compare the matched 120-request workload before/after; no broad memory/latency claim follows.
-UI release/interaction qualification and all-96 software completion remain open.
+Measure the current native UI in a fresh release build at 1280×800, then inspect actual map/held-cell/waveform frames and a populated publisher case against planning/14 budgets.
+Preserve original data, clock/lease withholding and explicit missing/uncertain states. Use the actual renderer and source-bound captures; a component or debug result cannot qualify input latency, devices or assistive technology.
+Preparation memory and all-96 software completion remain open.
