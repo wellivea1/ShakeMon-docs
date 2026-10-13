@@ -4,7 +4,7 @@
 - Date: 2026-10-12
 - Supersedes: ADR-0043 decision 2 and its replay-drive consequences. The platform-local framed transport decision remains in force.
 - Context: [application review #176 R2](https://github.com/wellivea1/seismic-code/issues/176).
-- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178) and [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179).
+- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179) and [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180).
 
 ## Decision
 
@@ -50,10 +50,10 @@ console control change. Deterministic clock tests and an actual daemon reconnect
 regression cover this boundary; delivery records bind their checked source.
 
 The execution-owner boundary below isolates transport and checkpoint waits.
-R2 remains incomplete until synchronous historical preparation moves into a
-cancellable worker with coherent activation. Preserve cancellation-safe frame
-reads and publication/checkpoint contracts. R3 still owns transactional
-publication, capacity, cursor, session and persistent-site failure consistency;
+The preparation boundary isolates historical work and checks returned-error
+activation rollback. Preserve cancellation-safe frame reads and publication/
+checkpoint contracts. R3 still owns general transactional publication, capacity,
+cursor, reset and persistent-site failure consistency;
 R4–R6 still own retention and UI coordination. No completion row or scientific
 gate is promoted by this decision.
 
@@ -79,10 +79,43 @@ unknown. Keep one small shared clock gate for writer admission, sampling only
 after checkpoint acknowledgement and draft preflight, immediately before frame
 encoding/signing. Hold no clock mutex during disk or transport IO.
 
-This boundary leaves scientific preparation synchronous and does not establish
-atomic activation, cursor/store/site transitions, complete application byte
-bounds, measured memory/latency, or multi-client operation. The next dependency
-is cancellable preparation with a coherent activation cut; R3's validation and
-failure-consistency requirements apply to that cut.
+This output boundary alone does not establish preparation isolation, atomic
+activation, cursor/store/site transitions, complete application byte bounds,
+measured memory/latency, or multi-client operation. The preparation dependency
+below supplies a separately checked activation cut.
 
 [Execution-owner validation](../../target/validation/review176-r2-owner-validation-20261012.json) binds the full checked patch: 509 consumer passes, strict Clippy, retained nine-channel comparison and blocked-writer/overflow/order/publication/signed-refusal faults. The component comparison retains the borrowed-session stall as its negative case. The first broad run exposed a test helper using a fresh receipt-clock epoch per signed frame; retaining one clock per connection fixes the fixture without changing production continuity checks. This is correctness evidence, with no performance or captured-latency qualification.
+
+## Historical preparation and activation boundary
+
+The daemon owner admits historical opens and retains command identity while one
+cooperative blocking worker verifies input, reads the archive and prepares the
+existing scientific products. Retain at most one running job and one latest
+queued replacement. Reset, bundled-session loading, backward seek and a newer
+admitted open supersede pending preparation. Signal cancellation through file
+chunks, archive records and bounded scientific record/decision groups; wait for
+that worker to return before starting its replacement. Cancellation returns no
+partial prepared result. This supplies no hard cancellation deadline for file IO
+or an individual calculation already in progress.
+
+An admitted open survives connection loss. Deliver the successful state cut to
+the current connection and the terminal receipt only to its originating/retrying
+connection generation; retain that receipt for an exact-content retry. Changed
+content under the same command identity is refused. Low-level deterministic
+component callers retain synchronous preparation through the same producer.
+
+Activation moves the old replay state into a private staging service, installs
+the owned prepared result and validates feed/reset, clock rebasing, publication
+draft capacity and configured private reconstruction encoding. Returned errors
+restore the old state; success retains the new state at one owner cut. Archive
+buffers and the old product store move without a full-store clone. Authorities,
+sites, writer clock and persistence handles remain with the original owner.
+This does not qualify panic/power-loss recovery or general R3 transitions.
+
+[Preparation/activation validation](../../target/validation/review176-r2-preparation-validation-20261012.json)
+binds source 33c8fe1 and the complete checked patch: 1,155 core/consumer passes,
+strict Clippy, retained nine-channel native-state comparison and slow-work,
+supersession, one-worker, retry, connection-change, cooperative-cancellation and
+feed/capacity/clock rollback faults. Initial fixture and lint errors are recorded
+and corrected without relaxing production checks. R3 ordinary publication,
+cursor/reset and persistent sites, R4–R6 and a fresh integrated aggregate remain.

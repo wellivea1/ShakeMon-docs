@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/backend-execution-owner; [draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), stacked on clock dependency #178 and release repair #177; source a19eece5adea1733c41302878e4dddae1fb0edd5; tree cfd1b69e9f9c0e4e416a384c64f92c00522fdf13.
+Latest increment: codex/prepared-historical-activation; [draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), stacked on execution owner #179, clock #178 and release repair #177; source 33c8fe18057b96e8166a736713337e31ba1b64a3; tree d7aee19f7439b9378f877bf7e042a9c447b9f004.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
@@ -105,15 +105,16 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
   Verified Opus 5.5 Max advice applied; full aggregate passed at this head; review #176 remediation is separate.
-- [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 backend/protocol/daemon/console passes /
-  14 opt-in skips; strict all-target/all-feature Clippy. The source equivalence
-  regression failed before repair; opening-state and signed-peer regressions are fixed.
-  Retained nine-channel exact native-state comparison passed on clean df21f46; fresh aggregate remains required before readiness.
+- [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 consumer passes / 14 opt-in skips, strict Clippy and retained native-state comparison pass.
+  Source equivalence failed before repair; opening-state/signed fixtures fixed; fresh aggregate required before readiness.
 - [Backend motor validation](../target/validation/review176-r2-clock-validation-20261012.json): 501 passes / 14 opt-in skips; Clippy/build and retained timed equivalence pass.
   Daemon closure/partial-input regression and two actual paused Windows screenshots were reviewed on 9bc; [ADR-0103](decisions/0103-backend-owned-monotonic-replay.md).
 - [Execution-owner validation](../target/validation/review176-r2-owner-validation-20261012.json): 509 passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
   Blocked borrowed-session cursor stays zero; owner services replay and reconnects at seven seconds with exact native state. Encoded output/count bounds and signed writer clocks checked.
-  Receipt-clock fixture failure corrected with one clock per connection; production continuity unchanged. R2 preparation/coherent activation and R3–R6 remain open; fresh aggregate pending.
+  Receipt-clock fixture failure corrected with one clock per connection; production continuity unchanged. Preparation is supplied by the next increment; general R3–R6 and fresh aggregate remain pending.
+- [Preparation/activation validation](../target/validation/review176-r2-preparation-validation-20261012.json): 1,155 core/consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
+  One cancellable worker plus one latest replacement; owner replay continues during slow work. Exact retries/connection change and returned activation feed/capacity/clock rollback checked.
+  Cooperative boundaries have no hard deadline; general R3 publication/cursor/reset/sites, R4–R6 and fresh aggregate remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -121,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38317724838](https://github.com/wellivea1/seismic-code/actions/runs/38317724838)
-refused all 24 jobs before steps for billing on owner head a19eece. No deliberate
+Last inspected hosted [run 38324942563](https://github.com/wellivea1/seismic-code/actions/runs/38324942563)
+refused all 24 jobs before steps for billing on preparation head 33c8fe1. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; release repair #177, clock dependency #178 and execution owner #179 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; release #177, clock #178, execution #179 and preparation #180 are draft.
 
 ## External dependencies and standing lanes
 
@@ -144,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; release r
 
 ## One next bounded action
 
-[Review #176 R2](https://github.com/wellivea1/seismic-code/issues/176): move historical preparation into a cancellable worker,
-validate and commit coherent activation with R3 failure consistency; preserve framed reads, publication clocks and checkpoint cuts.
-R3 transitions and R4–R6 remain open; waveform native review follows the critical repairs. All-96 scope remains.
+[Review #176 R3](https://github.com/wellivea1/seismic-code/issues/176): make ordinary publication and replay cursor movement failure-consistent with second-mutation/derived/capacity faults.
+Use a bounded prepared write set rather than cloning the complete store each tick; then repair reset and persistent-site transitions.
+R4–R6 remain open; waveform native review follows critical repairs. All-96 scope remains.
