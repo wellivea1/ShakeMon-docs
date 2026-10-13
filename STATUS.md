@@ -1,4 +1,4 @@
-# Project status — 2026-10-12
+# Project status — 2026-10-13
 
 ## Current goal and milestone
 
@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/bounded-replay-retention; [draft PR #184](https://github.com/wellivea1/seismic-code/pull/184), stacked on persistent-site #183 and review repairs #182–#177; source 79227c5412d51b0275df4b15fdb5fea09a3a316a; tree 50dce1e727c8fef0ad49d6219122ae0a95a4cb1b.
+Latest increment: codex/bounded-viewport-replies; [draft PR #185](https://github.com/wellivea1/seismic-code/pull/185), stacked on retention #184 and review repairs #183–#177; source e1dc0547b54910479c01ad5ea09aaccdb69dc7bc; tree 4e00f6388ff078ef40e6a76edd0363230efb08b5.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
@@ -100,7 +100,6 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   binds source/tree and logs: 2208 Rust passes / 15 opt-in skips;
   406 Python passes / 1 deselected; doctest, workspace/fuzz strict Clippy,
   Rustdoc, dependency/license and repository checks; Windows MSVC/Rust 1.97, one worker.
-  Session 14165 is closed; prior [PR 174 merge evidence](../target/validation/pr174-merge-validation-20261012.json) remains unchanged.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
@@ -112,9 +111,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 - [Publication/forward-cut validation](../target/validation/review176-r3-publication-validation-20261013.json): 529 consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
 - [Reset/control validation](../target/validation/review176-r3-transitions-validation-20261013.json): 537 consumer passes / 14 opt-in skips, strict Clippy, formatting and retained nine-channel comparison pass.
 - [Persistent-site validation](../target/validation/review176-r3-sites-validation-20261013.json): 544 consumer passes / 14 opt-in skips, 27 focused passes, strict Clippy, formatting and retained nine-channel comparison pass.
-- [Journal/receipt validation](../target/validation/review176-r4-retention-validation-20261013.json): 549 consumer passes / 14 opt-in skips, 28 focused passes, strict Clippy, formatting and retained nine-channel comparison pass.
-  Three guards fail before/fix after; default 64 MiB journals, 4 MiB metadata / 64 MiB reply retention and state-preserving fresh-epoch retry recovery checked.
-  Encoded bounds only; dedicated viewport retention, actual allocation/RSS measurements, R5–R6 and integrated aggregate remain open.
+- [Journal/receipt validation](../target/validation/review176-r4-retention-validation-20261013.json): 549 passes; default 64 MiB journals, 4 MiB metadata / 64 MiB general reply data and state-preserving fresh-epoch retry recovery checked.
+- [Viewport retention validation](../target/validation/review176-r4-viewport-validation-20261013.json): 550 consumer passes / 15 opt-in skips, 27 focused passes, strict Clippy, formatting, dependency checks and retained nine-channel comparison pass.
+  Separate 16 MiB / 16-response window; missed ephemeral cuts require complete snapshots. Matched 120-request probe: request-thread peak allocation growth 1.01 GiB to 157 MiB, retained growth 1,014 to 139 MiB.
+  Preparation still dominates lifetime process peak (~4.63 GiB); instrumented request phase took ~30 to ~61 seconds. Complete-state preflight cost, whole-application qualification, R5–R6 and integrated aggregate remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -122,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38341631174](https://github.com/wellivea1/seismic-code/actions/runs/38341631174)
-refused all 24 jobs before steps for billing on retention head 79227c5. No deliberate
+Last inspected hosted [run 38346771692](https://github.com/wellivea1/seismic-code/actions/runs/38346771692)
+refused all 24 jobs before steps for billing on viewport head e1dc054. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#184 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#185 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-[Review #176 R4](https://github.com/wellivea1/seismic-code/issues/176): isolate bounded viewport response retention and exercise actual large viewport requests.
-Measure retained bytes, peak allocations and process memory; check expiry/retry/catch-up/reconnect and budgets across modes without scientific changes.
-R4–R6 remain open; waveform native review follows critical repairs. All-96 scope remains.
+[Review #176 R5](https://github.com/wellivea1/seismic-code/issues/176): share immutable client state and reuse unchanged decoded projection, preserving idle lease expiry and reconnect withholding.
+Measure populated UI allocation/lock/frame behavior and inspect actual screenshots. Retain the measured viewport preflight cost as a follow-up boundary.
+Whole-application R4 qualification, R5–R6 and integrated aggregate remain open. All-96 scope remains.

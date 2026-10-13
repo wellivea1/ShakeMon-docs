@@ -242,3 +242,32 @@ running replay, original products/policy context, attempt/signed-zero retry
 equivalence and content conflict refusal. Encoded bounds are not allocator/RSS
 measurements. Dedicated viewport retention and actual stress/memory checks remain
 R4 work; R5–R6 and fresh integrated aggregate validation also remain open.
+
+## Ephemeral viewport cuts and separate response retention
+
+Retain the existing waveform /1 body and one current viewport per channel. A
+validated viewport cut is delivered directly and retires the preceding general
+transport-journal prefix whole. A client that misses it receives explicit
+catch-up refusal and needs a complete snapshot. Keep immutable captures,
+scientific ledgers and current native products. Before committing, count complete
+current-state capacity without allocating a whole snapshot; errors preserve the
+old cut. A separate 16 MiB / 16-response window holds viewport replies. Expired
+reply data preserves its small original receipt and returns current complete
+state without executing the command again. Reset discards the old window.
+
+This avoids both large display bodies in general history and a new transient
+wire format/reader obligation. The cost is more complete-snapshot recovery for
+lagging clients and current-state byte-counting work on each viewport request.
+[Validation](../../target/validation/review176-r4-viewport-validation-20261013.json)
+binds e1dc054 / [draft #185](https://github.com/wellivea1/seismic-code/pull/185): 550 consumer passes,
+15 opt-in skips, 27 focused passes, strict Clippy, formatting, dependency checks
+and retained nine-channel native comparison. A single matched private-development
+probe sends 120 actual requests, nine channels, 8192 maximum points and 600-second
+windows. Request-thread peak allocation growth falls from 1,081,951,669 to
+164,533,130 bytes; retained growth from 1,062,692,634 to 145,266,132 bytes. Current
+viewport accounting is identical. Sampled test-process request-phase working-set
+peak falls from 3,669,315,584 to 2,691,018,752 bytes; lifetime peak remains about
+4.63 GiB including preparation. Instrumented request phase takes about 30 to
+61 seconds. These are scoped engineering observations, not general latency,
+daemon/UI, scientific performance or whole-application memory qualification.
+R5–R6, the preflight CPU cost and fresh integrated aggregate remain open.
