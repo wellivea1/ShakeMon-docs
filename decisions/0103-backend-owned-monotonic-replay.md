@@ -271,3 +271,23 @@ peak falls from 3,669,315,584 to 2,691,018,752 bytes; lifetime peak remains abou
 61 seconds. These are scoped engineering observations, not general latency,
 daemon/UI, scientific performance or whole-application memory qualification.
 R5–R6, the preflight CPU cost and fresh integrated aggregate remain open.
+
+## Immutable console handoff and projection reuse
+
+Publish an `Arc<BackendView>` with shared product buffers. Build changed payload
+buffers outside the UI read lock; clock-only deltas reuse them. Reuse decoded
+projection until product, clock, epoch, connection or original display-lease
+inputs change. Cache the next boundary, including future publication eligibility
+and checked-clock overflow, without changing native products. Disconnect and
+reconnect do not renew original expiry. A changed product buffer still rebuilds
+the complete projection once; no new scientific format or decoder is introduced.
+
+[Integrated validation](../../target/validation/review176-r5-shared-validation-20261013.json)
+binds b194bf6 and [draft #186](https://github.com/wellivea1/seismic-code/pull/186) to passed Rust/Python and other revision-bound checks,
+zero allocation growth across populated unchanged handoff/projection frames,
+and three reviewed actual native map/held-cell/raw-waveform screenshots. The
+component comparison reconstructs the former clone/decode path and excludes
+rendering. Native debug p95 is 18.6 ms against the 8 ms target; release-profile,
+interaction and contended-publisher qualification remain open. Sites #175 and
+the backend repairs now share an integration parent. R6 admission and R4
+preflight CPU cost remain; no scientific or operational promotion follows.

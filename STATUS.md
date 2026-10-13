@@ -92,14 +92,14 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/bounded-viewport-replies; [draft PR #185](https://github.com/wellivea1/seismic-code/pull/185), stacked on retention #184 and review repairs #183–#177; source e1dc0547b54910479c01ad5ea09aaccdb69dc7bc; tree 4e00f6388ff078ef40e6a76edd0363230efb08b5.
+Latest increment: codex/shared-console-projection; [draft PR #186](https://github.com/wellivea1/seismic-code/pull/186), integrating Sites #175 with backend review repairs #177–#185; source b194bf62f3f91145c6aefcf9ec4cc6749e07220e; tree df609a61de13e68cf10467f4d0e086d1c878bd34.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
-- Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
-  [Sites aggregate validation](../target/validation/pr175-ready-validation-20261012.json)
-  binds source/tree and logs: 2208 Rust passes / 15 opt-in skips;
-  406 Python passes / 1 deselected; doctest, workspace/fuzz strict Clippy,
-  Rustdoc, dependency/license and repository checks; Windows MSVC/Rust 1.97, one worker.
+- Integrated checks on `b194bf6`; [integrated UI validation](../target/validation/review176-r5-shared-validation-20261013.json) bind source/tree: 2270 Rust passes / 18 opt-in skips and passed Clippy/docs/dependencies; Python gate rerun passes with pinned 3.14.7.
+  2270 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; strict workspace/fuzz Clippy, doctest, Rustdoc, dependency/license and repository checks. One worker, Windows MSVC/Rust 1.97.
+  Aggregate exited 1 at Python setup after an incorrect 3.12 override; corrected Python gate passes. Fresh uninterrupted aggregate remains required before readiness.
+  Shared immutable views and cached projection retain idle/future lease boundaries and reconnect withholding; 512 populated unchanged handoff/projection frames allocate zero bytes.
+  Three actual native map/held-cell/raw-waveform frames reviewed; debug native p95 18.6 ms exceeds the 8 ms target. Release, interaction and contended-publisher qualification remain open.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
@@ -122,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38346771692](https://github.com/wellivea1/seismic-code/actions/runs/38346771692)
-refused all 24 jobs before steps for billing on viewport head e1dc054. No deliberate
+Last inspected hosted [run 38354408031](https://github.com/wellivea1/seismic-code/actions/runs/38354408031)
+refused all 24 jobs before steps for billing on UI head b194bf6. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#185 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#186 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-[Review #176 R5](https://github.com/wellivea1/seismic-code/issues/176): share immutable client state and reuse unchanged decoded projection, preserving idle lease expiry and reconnect withholding.
-Measure populated UI allocation/lock/frame behavior and inspect actual screenshots. Retain the measured viewport preflight cost as a follow-up boundary.
-Whole-application R4 qualification, R5–R6 and integrated aggregate remain open. All-96 scope remains.
+[Review #176 R6](https://github.com/wellivea1/seismic-code/issues/176): make session/recovery/viewport admission survive a full queue, coalesce obsolete viewports and protect controls.
+Use queue-saturation and partial-admission checks with explicit queued/acknowledged/failed outcomes. Preserve lease-driven projection and the integrated Sites UI.
+R4 preflight cost, UI performance/interaction qualification and all-96 software completion remain open.
