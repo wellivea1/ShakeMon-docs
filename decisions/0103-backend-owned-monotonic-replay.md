@@ -4,7 +4,7 @@
 - Date: 2026-10-12
 - Supersedes: ADR-0043 decision 2 and its replay-drive consequences. The platform-local framed transport decision remains in force.
 - Context: [application review #176 R2](https://github.com/wellivea1/seismic-code/issues/176).
-- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179) and [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180).
+- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180) and [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181).
 
 ## Decision
 
@@ -27,7 +27,7 @@ snapshot for discontinuous reconstruction. A backward/failed replay clock pauses
 playback; a healthy explicit play establishes a new anchor. Store/derived-product
 publication failures during advancement also pause the motor. Transport failure
 retains the continue-after-disconnect policy. This does not establish
-failure-atomic cursor/store changes.
+general reset, clock-control or site failure consistency; ordinary forward publication now has the separately checked boundary below.
 
 ## Alternatives and evidence
 
@@ -53,7 +53,7 @@ The execution-owner boundary below isolates transport and checkpoint waits.
 The preparation boundary isolates historical work and checks returned-error
 activation rollback. Preserve cancellation-safe frame reads and publication/
 checkpoint contracts. R3 still owns general transactional publication, capacity,
-cursor, reset and persistent-site failure consistency;
+reset, clock-control and persistent-site failure consistency; ordinary publication/forward movement is checked below.
 R4–R6 still own retention and UI coordination. No completion row or scientific
 gate is promoted by this decision.
 
@@ -117,5 +117,40 @@ binds source 33c8fe1 and the complete checked patch: 1,155 core/consumer passes,
 strict Clippy, retained nine-channel native-state comparison and slow-work,
 supersession, one-worker, retry, connection-change, cooperative-cancellation and
 feed/capacity/clock rollback faults. Initial fixture and lint errors are recorded
-and corrected without relaxing production checks. R3 ordinary publication,
-cursor/reset and persistent sites, R4–R6 and a fresh integrated aggregate remain.
+and corrected without relaxing production checks. Ordinary publication is checked
+below; R3 reset/clock-control/persistent sites, R4–R6 and a fresh aggregate remain.
+
+## Prepared ordinary publication and forward cuts
+
+Ordinary publication stages only touched identities over borrowed current
+products, retaining all existing revision/lifecycle/idempotency guards. A failed
+mutation latches its batch until abort. Validate the complete derived write set,
+snapshot product count and delta draft/encoded capacity before commit. Returned
+errors restore the prior policy state and message counter; forward movement also
+restores its provisional cursor/run state. Commit installs prevalidated products
+and journal entries with no fallible encoding/validation afterward. Failed motor
+advancement still pauses explicitly. General reset/control/site operations remain.
+
+Stream replay schedules from an immutable shared slice, one body at a time.
+Bound each cut to 100,000 mutations independently of journal retention capacity;
+staged latest-product bytes and staged journal-tail bytes are each at most 64 MiB.
+Retire staged history whole only on successful commit, exposing honest catch-up
+unavailability. A replay cut over delta capacity validates a complete snapshot at
+the same epoch/final native sequence. The owner and framed session send that cut
+through their existing persistence/signing/publication-clock paths. Current
+snapshot product/message limits and publication reserve still apply. Copy a full
+snapshot only for an oversized cut; no full store/journal clone occurs each tick.
+Initialization uses the same snapshot path when its delta capacity is smaller
+than its valid initial product set. These are encoded bounds, not measured RSS.
+
+[Publication validation](../../target/validation/review176-r3-publication-validation-20261013.json)
+binds db9ad88 and its full patch: 529 consumer passes, strict Clippy, retained
+nine-channel native-state comparison and fault/retention/snapshot/timed/reconnect
+checks. Three guards failed against the original production path. Broader checks
+exposed large-cut framing and small-retention/initialization defects, now fixed.
+The direct-motion consumer checks its ready site reference in the same snapshot
+and reconstruction at the same time, preserving its 1 MiB peer limit. The timed
+test accepts only queued zero-time empty heartbeats before requiring the advanced
+snapshot. No scientific threshold, clock-continuity or frame limit was relaxed.
+R3 reset/clock-control/persistent sites, complete R4 budgets, R5–R6 and fresh
+integrated aggregate validation remain; no completion or scientific gate promotion.
