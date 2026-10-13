@@ -4,7 +4,7 @@
 - Date: 2026-10-12
 - Supersedes: ADR-0043 decision 2 and its replay-drive consequences. The platform-local framed transport decision remains in force.
 - Context: [application review #176 R2](https://github.com/wellivea1/seismic-code/issues/176).
-- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181) and [reset/control draft PR #182](https://github.com/wellivea1/seismic-code/pull/182).
+- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181), [reset/control draft PR #182](https://github.com/wellivea1/seismic-code/pull/182) and [persistent-site draft PR #183](https://github.com/wellivea1/seismic-code/pull/183).
 
 ## Decision
 
@@ -31,7 +31,7 @@ replay clock pauses playback before changing the requested control; a healthy
 explicit play establishes a new anchor. Store/derived-product publication failure
 during advancement also pauses the motor. Transport failure retains the
 continue-after-disconnect policy. Returned-error reset/load consistency is checked
-below; persistent-site storage/publication consistency remains open.
+below; persistent-site preparation and uncertain-effect recovery follow the checked boundary below.
 
 ## Alternatives and evidence
 
@@ -176,5 +176,34 @@ Clippy, formatting and the retained nine-channel native-state comparison. Five
 guards failed against the original production path. Additional checks require
 one clock sample for a running rate change, exact rejected-control retries with
 valid preceding progress, and a snapshot-only step without a sequence-gap delta.
-Persistent-site mutation/storage/publication is the next R3 boundary; R4–R6 and
-fresh integrated aggregate validation remain open.
+The persistent-site boundary follows below; R4–R6 and fresh integrated aggregate
+validation remain open.
+
+## Persistent-site preparation and uncertain-effect recovery
+
+Prepare the bounded registry candidate together with its product cut. For create
+and replace, validate the complete staged store and configured reconstruction
+before replacing the registry file, then commit the prevalidated products. For
+delete, validate the replacement privacy stream and pre-decode its live feed
+before persistence; only infallible adoption follows a successful write. Known
+pre-write errors restore registry, products, sequence, epoch, cursor and receipts.
+Failed creation does not consume an identity. Existing released formats remain.
+
+An atomic replacement error can have an uncertain external outcome. Latch the
+registry instead of claiming disk rollback. Retain last-committed native state,
+return a fatal storage refusal and a snapshot qualification, and disable site
+mutations in capabilities. Replay reset cannot clear the fault; configured
+reconstruction refuses uncertain site state. A new owner reads and validates the
+actual file. Existing reconstruction/site mismatch checks remain in force.
+Site-file IO stays synchronous; this supplies no panic, power-loss, latency or
+allocator/RSS qualification.
+
+[Persistent-site validation](../../target/validation/review176-r3-sites-validation-20261013.json)
+binds 164caf0 and its complete patch: 544 consumer passes, 14 opt-in skips, 27
+focused passes, strict Clippy, formatting and retained nine-channel comparison.
+Three create/replace/delete guards failed against previous production behavior.
+Additional checks cover derived revision exhaustion, known storage refusal, lost
+acknowledgements after actual create/delete replacement, exact rejected retries,
+sticky latching, fresh file reload and coordinate removal after deletion reload.
+These are component and historical replay checks. R4 complete retention budgets,
+R5–R6 and fresh integrated aggregate validation remain open.
