@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/site-transition-consistency; [draft PR #183](https://github.com/wellivea1/seismic-code/pull/183), stacked on reset/control #182 and review repairs #181–#177; source 164caf0eab62a971bd49d2f68ffe5551208cc78f; tree 567e365dba7c366eef5ba52f09486109a89a35bf.
+Latest increment: codex/bounded-replay-retention; [draft PR #184](https://github.com/wellivea1/seismic-code/pull/184), stacked on persistent-site #183 and review repairs #182–#177; source 79227c5412d51b0275df4b15fdb5fea09a3a316a; tree 50dce1e727c8fef0ad49d6219122ae0a95a4cb1b.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` on `7206384` passed with terminal exit 0;
@@ -111,10 +111,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 - [Preparation/activation validation](../target/validation/review176-r2-preparation-validation-20261012.json): 1,155 core/consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
 - [Publication/forward-cut validation](../target/validation/review176-r3-publication-validation-20261013.json): 529 consumer passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
 - [Reset/control validation](../target/validation/review176-r3-transitions-validation-20261013.json): 537 consumer passes / 14 opt-in skips, strict Clippy, formatting and retained nine-channel comparison pass.
-  Five guards fail before/fix after; reset/load rollback, one clock sample, explicit preceding cut on rejected control, exact retry and snapshot-only steps checked.
 - [Persistent-site validation](../target/validation/review176-r3-sites-validation-20261013.json): 544 consumer passes / 14 opt-in skips, 27 focused passes, strict Clippy, formatting and retained nine-channel comparison pass.
-  Three guards fail before/fix after; create/replace/delete, derived/capacity/storage faults, exact retries and actual-replacement acknowledgement loss checked.
-  Unknown storage outcomes latch with last-committed state and fresh registry reload; disk IO remains synchronous. R4–R6 and integrated aggregate remain open.
+- [Journal/receipt validation](../target/validation/review176-r4-retention-validation-20261013.json): 549 consumer passes / 14 opt-in skips, 28 focused passes, strict Clippy, formatting and retained nine-channel comparison pass.
+  Three guards fail before/fix after; default 64 MiB journals, 4 MiB metadata / 64 MiB reply retention and state-preserving fresh-epoch retry recovery checked.
+  Encoded bounds only; dedicated viewport retention, actual allocation/RSS measurements, R5–R6 and integrated aggregate remain open.
 - Earlier [live source](../target/validation/live-source-validation-20261012.json),
   [direct-grid](../target/validation/live-nowcast-validation-20261012.json),
   [motion](../target/validation/live-motion-validation-20261012.json) and
@@ -122,10 +122,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38337357051](https://github.com/wellivea1/seismic-code/actions/runs/38337357051)
-refused all 24 jobs before steps for billing on persistent-site head 164caf0. No deliberate
+Last inspected hosted [run 38341631174](https://github.com/wellivea1/seismic-code/actions/runs/38341631174)
+refused all 24 jobs before steps for billing on retention head 79227c5. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#183 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#184 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-[Review #176 R4](https://github.com/wellivea1/seismic-code/issues/176): install ordinary journal and completed-command byte budgets at every construction and rebuild boundary.
-Check whole-entry retirement, retained exact retries, honest catch-up/reconnect, large viewport pressure and actual retained-memory behavior.
+[Review #176 R4](https://github.com/wellivea1/seismic-code/issues/176): isolate bounded viewport response retention and exercise actual large viewport requests.
+Measure retained bytes, peak allocations and process memory; check expiry/retry/catch-up/reconnect and budgets across modes without scientific changes.
 R4–R6 remain open; waveform native review follows critical repairs. All-96 scope remains.

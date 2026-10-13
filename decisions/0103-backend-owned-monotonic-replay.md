@@ -4,7 +4,7 @@
 - Date: 2026-10-12
 - Supersedes: ADR-0043 decision 2 and its replay-drive consequences. The platform-local framed transport decision remains in force.
 - Context: [application review #176 R2](https://github.com/wellivea1/seismic-code/issues/176).
-- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181), [reset/control draft PR #182](https://github.com/wellivea1/seismic-code/pull/182) and [persistent-site draft PR #183](https://github.com/wellivea1/seismic-code/pull/183).
+- Implementation and checked scope: [clock draft PR #178](https://github.com/wellivea1/seismic-code/pull/178), [execution-owner draft PR #179](https://github.com/wellivea1/seismic-code/pull/179), [preparation draft PR #180](https://github.com/wellivea1/seismic-code/pull/180), [publication draft PR #181](https://github.com/wellivea1/seismic-code/pull/181), [reset/control draft PR #182](https://github.com/wellivea1/seismic-code/pull/182), [persistent-site draft PR #183](https://github.com/wellivea1/seismic-code/pull/183) and [retention draft PR #184](https://github.com/wellivea1/seismic-code/pull/184).
 
 ## Decision
 
@@ -207,3 +207,38 @@ acknowledgements after actual create/delete replacement, exact rejected retries,
 sticky latching, fresh file reload and coordinate removal after deletion reload.
 These are component and historical replay checks. R4 complete retention budgets,
 R5–R6 and fresh integrated aggregate validation remain open.
+
+## Finite journals and command receipt windows
+
+Every newly constructed protocol journal has a default 64 MiB serialized-product
+limit, including ordinary replay, reset, live and reconstruction paths. Existing
+whole-entry retirement and explicit catch-up refusal remain. Retain small command
+fingerprints/original results separately from a 64 MiB immutable reply-data
+window. Receipt metadata is capped at 4 MiB and 4,096 records, with two record
+slots and byte reserve for the existing running/latest-queued preparation jobs.
+Count encoded response bytes without allocating another complete JSON buffer.
+Bound refusal text to 2,048 characters plus a visible truncation marker.
+
+When reply data expires, retain the original result and recover through a current
+complete snapshot without executing the command. When metadata reaches its
+admission reserve, validate a fresh transport epoch from the current products
+before another command mutation. Return its snapshot and refuse the triggering
+old-scope command; older commands remain ineligible after metadata retirement.
+Preserve original bodies, cursor, run state, rate, motor anchor and policy epoch.
+Returned preparation errors preserve the old store/header/cache boundary.
+
+A count-only cache or whole-entry byte eviction can forget a mutating command
+and execute an old retry again. Retaining all identities indefinitely would
+trade that defect for unbounded memory. A fresh transport scope makes expiration
+explicit using existing protocol readers. Current-product copying happens only
+at this rare scope retirement. The public owned response API still copies data
+for delivery; shared client projection belongs to R5. No schema is added.
+
+[Journal/receipt validation](../../target/validation/review176-r4-retention-validation-20261013.json)
+binds 79227c5: 549 consumer passes, 14 opt-in skips, 28 focused passes, strict
+Clippy, formatting and retained nine-channel comparison. Three original guards
+failed before repair. Additional checks cover metadata-byte retirement during
+running replay, original products/policy context, attempt/signed-zero retry
+equivalence and content conflict refusal. Encoded bounds are not allocator/RSS
+measurements. Dedicated viewport retention and actual stress/memory checks remain
+R4 work; R5–R6 and fresh integrated aggregate validation also remain open.
