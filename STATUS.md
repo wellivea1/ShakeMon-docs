@@ -99,7 +99,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   2287 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license and repository checks. One worker; pinned Python 3.14.7.
   Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
   Matched 120-request / 9-channel / 8192-point / 600-second probe: handler elapsed 55.909 to 26.026 s; capacity guard 29.785 s to 1.741 ms. All retained-byte observations match; retained allocation unchanged. Scoped instrumented component evidence, excluding preparation/transport/rendering.
-  [UI admission and actual screenshots](../target/validation/review176-r6-admission-validation-20261013.json) retain restart-safe IDs, lease behavior and reviewed frames. Native debug p95 18.08 ms exceeds 8 ms; release/interaction/contended-publisher and preparation-memory qualification remain open.
+  [UI admission](../target/validation/review176-r6-admission-validation-20261013.json) retains restart-safe IDs and leases. [Actual release review](../target/validation/release-ui-validation-20261013.json): 300 native frames, p95 3.41 / max 4.09 ms at 1280×800; first frame 605 ms; three reviewed map/held-cell/raw-waveform captures are pixel-identical to prior frames. One bundled state; broader qualification remains open.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-Measure the current native UI in a fresh release build at 1280×800, then inspect actual map/held-cell/waveform frames and a populated publisher case against planning/14 budgets.
-Preserve original data, clock/lease withholding and explicit missing/uncertain states. Use the actual renderer and source-bound captures; a component or debug result cannot qualify input latency, devices or assistive technology.
+Exercise the actual native release UI with populated backend publication and record reaction/render behavior, then inspect key navigation, selection and loss/reconnect states against planning/14.
+Preserve original identities, clock/lease withholding and explicit missing/uncertain states. Baseline release frame time passes on the measured host/state; input-to-photon, devices/scales, RSS and independent assistive technology remain open.
 Preparation memory and all-96 software completion remain open.
