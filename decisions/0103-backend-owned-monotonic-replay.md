@@ -289,5 +289,13 @@ and three reviewed actual native map/held-cell/raw-waveform screenshots. The
 component comparison reconstructs the former clone/decode path and excludes
 rendering. Native debug p95 is 18.6 ms against the 8 ms target; release-profile,
 interaction and contended-publisher qualification remain open. Sites #175 and
-the backend repairs now share an integration parent. R6 admission and R4
-preflight CPU cost remain; no scientific or operational promotion follows.
+the backend repairs now share an integration parent. R4 preflight CPU cost remains; no scientific or operational promotion follows.
+
+Console request coordination retains unadmitted session/recovery intent and
+per-channel viewport admission. A bounded latest-viewport queue protects controls,
+records supersession, and limits commands awaiting replies. Uncertain mutating
+outcomes are explicit and never automatically reopened. Client-scoped command
+identities survive console restart without colliding with retained backend receipts.
+[Admission validation](../../target/validation/review176-r6-admission-validation-20261013.json)
+binds the full local aggregate, saturation/failure/restart regressions and actual
+native screenshot review to [draft #187](https://github.com/wellivea1/seismic-code/pull/187).
