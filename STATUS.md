@@ -1,4 +1,4 @@
-# Project status — 2026-10-13
+# Project status — 2026-10-15
 
 ## Current goal and milestone
 
@@ -92,14 +92,14 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/cached-viewport-capacity; [draft PR #188](https://github.com/wellivea1/seismic-code/pull/188), measured review #176 R4 cost; source c1ac17b4bda4ece798453e30d0ce0b6e38279759; tree eb6bc3f6bb5ea268d8de3dd6b3d9d880243ccd54.
+Latest increment: codex/native-active-frame-review; [draft PR #189](https://github.com/wellivea1/seismic-code/pull/189), actual active-replay renderer measurement; source 73c5ee0c95fbee1492347b6cfaecbe2eaade0072; tree 1a82f143f706f92cae4794904e027a1881dca1c4.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` passes on `c1ac17b`; [cached-capacity validation](../target/validation/review176-r4-cache-validation-20261013.json) binds source/tree and the matched retained-input probes.
   2287 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license and repository checks. One worker; pinned Python 3.14.7.
   Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
   Matched 120-request / 9-channel / 8192-point / 600-second probe: handler elapsed 55.909 to 26.026 s; capacity guard 29.785 s to 1.741 ms. All retained-byte observations match; retained allocation unchanged. Scoped instrumented component evidence, excluding preparation/transport/rendering.
-  [UI admission](../target/validation/review176-r6-admission-validation-20261013.json) retains restart-safe IDs and leases. [Actual release review](../target/validation/release-ui-validation-20261013.json): 300 native frames, p95 3.41 / max 4.09 ms at 1280×800; first frame 605 ms; three reviewed map/held-cell/raw-waveform captures are pixel-identical to prior frames. One bundled state; broader qualification remains open.
+  [UI admission](../target/validation/review176-r6-admission-validation-20261013.json) retains restart-safe IDs and leases. [Active native review](../target/validation/active-ui-validation-v2-20261015.json): 184 console passes / 6 opt-in skips, strict Clippy/release build; 300 active frames, p95 4.36 / max 6.05 ms, clock 3.029–8.027 s, 50 clock updates and one changed product buffer. Stationary repeat max 5.04 ms; both actual PNGs inspected, end PNG unchanged. Focused draft increment; current-head aggregate and broader qualification remain open.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
   Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
   Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
@@ -125,7 +125,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 Last inspected hosted [run 38399885325](https://github.com/wellivea1/seismic-code/actions/runs/38399885325)
 refused all 24 jobs before steps for billing on integrated head c1ac17b. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#188 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#189 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-Exercise the actual native release UI with populated backend publication and record reaction/render behavior, then inspect key navigation, selection and loss/reconnect states against planning/14.
-Preserve original identities, clock/lease withholding and explicit missing/uncertain states. Baseline release frame time passes on the measured host/state; input-to-photon, devices/scales, RSS and independent assistive technology remain open.
+Inspect native key navigation, selection and loss/reconnect states against planning/14 using existing client/capture paths.
+Preserve original identities, clock/lease withholding and explicit missing/uncertain states. Active authored replay passes the measured frame budget; input-to-photon, devices/scales, RSS and independent assistive technology remain open. Run a current aggregate at the next integrated readiness boundary.
 Preparation memory and all-96 software completion remain open.

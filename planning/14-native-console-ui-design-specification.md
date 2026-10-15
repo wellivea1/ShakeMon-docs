@@ -747,6 +747,19 @@ widget and lose its node.
 | Cold start → first frame (bundled scenario) | < 1.5 s |
 | RSS with bundled scenario | < 400 MB |
 
+Native `--frame-report` evidence must name its backend mode, original service/epoch,
+clock/sequence span, build and measurement boundary. Active runs request backend
+seek/play through ordinary admission and completion; they cannot advance scientific
+time from rendering. Pair CPU samples with the previous coherent frame, reject
+interrupted windows and bound incomplete setup. Report-driven continuous repaint
+does not test reactive scheduling. A replaced product buffer alone does not prove
+a new scientific publication; retain sequence and product-count observations too.
+Keep actual screenshots and source/binary identities with the private evidence.
+CPU results do not qualify GPU completion, input-to-photon, RSS, other devices/scales
+or independent assistive technology. These scopes follow the
+[Opus 5.5 Max tooling consultation](../../target/validation/claude-opus-5-5-active-ui-v2-20261015.json);
+it reviewed the proposal and supplied excerpts, not the complete sampler module.
+
 Determinism: identical products + interactions ⇒ identical frames (§14
 golden tests). Rendering state carries no wall-clock dependence except the
 explicit UTC readout.
