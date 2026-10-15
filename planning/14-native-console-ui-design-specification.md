@@ -667,6 +667,12 @@ Bound today:
 | Esc | clear pin |
 | F1 | shortcut overlay |
 
+Canvas/global bindings run after widgets handle input and yield to focused text
+fields and controls. Space on a focused navigation item activates that destination
+without also issuing Play/Pause; the map canvas retains its bindings and F1 help
+remains available. Custom navigation items use the same visible focus treatment
+as other keyboard controls.
+
 Deferred until the feature exists, and therefore not shown in the overlay:
 `1–6` (speed presets — playback has one speed), `G` (cycle dominant kind — one
 kind is produced), `Ctrl+E` / `Ctrl+D` (exports — §12 is not built).
