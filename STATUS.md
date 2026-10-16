@@ -92,18 +92,17 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/focused-console-keyboard; [draft PR #190](https://github.com/wellivea1/seismic-code/pull/190), focused input and actual native recovery review; source 88ab51c882dfcf86f972bd1cd2c98d9c2da7f5ae; tree 6c47944ee4794430027fcfbbee71ed7aa35990cc.
+Latest increment: codex/rustls-security-patch; [draft PR #191](https://github.com/wellivea1/seismic-code/pull/191), upstream TLS security patch and early advisory gate; source 7dd66de213e148f5dca1e124a9e339842b55394b; tree bd5fe20e92516a552e627d22e9f44368d4d1167b.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` passes on `c1ac17b`; [cached-capacity validation](../target/validation/review176-r4-cache-validation-20261013.json) binds source/tree and the matched retained-input probes.
   2287 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license and repository checks. One worker; pinned Python 3.14.7.
   Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
   Matched 120-request / 9-channel / 8192-point / 600-second probe: handler elapsed 55.909 to 26.026 s; capacity guard 29.785 s to 1.741 ms. All retained-byte observations match; retained allocation unchanged. Scoped instrumented component evidence, excluding preparation/transport/rendering.
-  [Keyboard/native recovery](../target/validation/keyboard-native-validation-20261015.json): both accidental Play/Pause regressions fail before/fix after; 189 console passes / 6 skips, strict Clippy/release build. Nine actual PNGs reviewed: six focus states, unchanged ordinary map, original field during IPC loss and unavailable held arrival after a new service reconnect. Active 300-frame CPU p95 6.94 / max 9.53 ms fails the 8 ms maximum in this run; earlier scoped passes remain unchanged. Current aggregate is running at 88ab51c with pinned Python 3.14.7 and one worker.
-- [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips; strict Clippy/build pass.
-  Ten actual Windows frames use unchanged authored site-registry bytes; map detail remains below the fold.
-  Catalogue/long-value regressions fail before/fix after; changing sites resets Details.
-  Verified Opus 5.5 Max advice applied; full aggregate passed at this head; review #176 remediation is separate.
+  [Keyboard/native recovery](../target/validation/keyboard-native-validation-20261015.json): both accidental Play/Pause regressions fail before/fix after; 189 console passes / 6 skips, strict Clippy/release build. Nine actual PNGs reviewed: six focus states, unchanged ordinary map, original field during IPC loss and unavailable held arrival after a new service reconnect. Active 300-frame CPU p95 6.94 / max 9.53 ms fails the 8 ms maximum in this run; earlier scoped passes remain unchanged. The [aggregate](../target/validation/keyboard-integrated-validation-20261015.json) passed 2298 Rust tests / 18 skips, then failed the rustls advisory gate; Python was not reached. The separate security patch below addresses that dependency gate.
+- [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips, strict Clippy/build and the historical aggregate pass; ten native frames reviewed, catalogue/long-value regressions and private Details checked, verified Opus advice applied.
+- [TLS security patch](../target/validation/rustls-security-validation-20261015.json): root/fuzz lockfiles pin upstream rustls 0.23.46; all other package versions/features/trust policy remain. Both advisory graphs and strict consumer Clippy pass; 401 ingestion/tooling checks / 1 skip include real loopback TLS and certificate/hostname/trust refusals.
+  No advisory ignored. Existing advisory checks now precede expensive conformance work. Full aggregate is running on unchanged 7dd66de with one worker and pinned Python 3.14.7.
 - [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 consumer passes / 14 opt-in skips, strict Clippy and retained native-state comparison pass.
 - [Backend motor validation](../target/validation/review176-r2-clock-validation-20261012.json): 501 passes / 14 opt-in skips; Clippy, retained timed comparison, daemon continuation and two paused native frames checked on 9bc; [ADR-0103](decisions/0103-backend-owned-monotonic-replay.md).
 - [Execution-owner validation](../target/validation/review176-r2-owner-validation-20261012.json): 509 passes / 14 opt-in skips, strict Clippy and retained nine-channel comparison pass.
@@ -122,10 +121,10 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   retain original clocks, natural checks, reference limits and failures; compatible natural Mw,
   calibrated impacts/uncertainty and warning latency remain open.
 
-Last inspected hosted [run 38399885325](https://github.com/wellivea1/seismic-code/actions/runs/38399885325)
-refused all 24 jobs before steps for billing on integrated head c1ac17b. No deliberate
+Last inspected hosted [run 38824723599](https://github.com/wellivea1/seismic-code/actions/runs/38824723599)
+refused all 24 jobs before steps for billing on integrated head 88ab51c. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#190 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#191 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +144,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-Finish the live aggregate at unchanged 88ab51c, then investigate the preserved 9.53 ms active-frame observation before claiming the maximum frame budget.
+Finish the live aggregate at unchanged 7dd66de; retain the original failed gate and patched consumer evidence. Then test replay-only projection reuse across clock updates against the preserved 9.53 ms frame result; retain all live lease gates.
 Native navigation/focus and loss/reconnect captures are reviewed. Preserve original identities, clock/lease withholding and explicit missing/uncertain states; input-to-photon, devices/scales, RSS and independent assistive technology remain open.
 Preparation memory and all-96 software completion remain open.
