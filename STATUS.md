@@ -1,9 +1,9 @@
-# Project status — 2026-10-15
+# Project status â€” 2026-10-15
 
 ## Current goal and milestone
 
 Maintainer-authorized campaign: experimental software completion against all
-96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md) owns stable M1–M7 acceptance;
+96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md) owns stable M1â€“M7 acceptance;
 software completion and operational qualification remain separate. The
 [Opus 5.5 Max consultation](evidence/reports/2026-10-09-implementation-architecture-consultation.md)
 prioritizes actual consumers, focused increments and milestone validation.
@@ -78,7 +78,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 [Count Gate A](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
 is native 100 Hz vertical counts, /3 prehistory and seven exact GSC/PASC/DJJ
 profiles. [Physical Gate A](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md)
-is exact /5: 100-to-50 Hz, 0.5–20 Hz, admitted response families/units, canonical
+is exact /5: 100-to-50 Hz, 0.5â€“20 Hz, admitted response families/units, canonical
 Z/N/E and Windows MSVC. Identity, epochs, causality, source time, validity,
 product/state and rollback pass only in that scope; no other input or warning
 qualification follows. Source-clock accuracy remains unknown.
@@ -92,7 +92,7 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/preparation-memory; [draft PR #193](https://github.com/wellivea1/seismic-code/pull/193), original schedule ownership transfer; source 2a63b0f3e8f1fe772461d7a62d75bcf905d8b355; tree e76e15f39ca24ced080cec3945d9b6639567141b.
+Latest increment: codex/compact-replay-schedule; [draft PR #194](https://github.com/wellivea1/seismic-code/pull/194), bounded lossless replay retention; source 3333585fcfcf1a1b4e287d10f1bb83006c5fce24; tree 8dd148f31f5572bc6eef882d9faa6bddc0215be3.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` passes on `2a63b0f`; [integrated validation](../target/validation/prepared-schedule-move-integrated-validation-20261015.json) binds the clean source/tree and terminal result.
@@ -102,7 +102,8 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
   [Keyboard/native recovery](../target/validation/keyboard-native-validation-20261015.json): both accidental Play/Pause regressions fail before/fix after; 189 console passes / 6 skips, strict Clippy/release build. Nine actual PNGs reviewed: six focus states, unchanged ordinary map, original field during IPC loss and unavailable held arrival after a new service reconnect. Active 300-frame CPU p95 6.94 / max 9.53 ms fails the 8 ms maximum in this run; earlier scoped passes remain unchanged. The [aggregate](../target/validation/keyboard-integrated-validation-20261015.json) passed 2298 Rust tests / 18 skips, then failed the rustls advisory gate; Python was not reached. The separate security patch below addresses that dependency gate.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips, strict Clippy/build and the historical aggregate pass; ten native frames reviewed, catalogue/long-value regressions and private Details checked, verified Opus advice applied.
 - [Replay clock cache](../target/validation/replay-clock-cache-validation-20261015.json): before/fix regression removes 50 decodes / 75.9 MB cumulative allocations from unchanged clock updates; both replay modes now reuse with zero allocations. Live expiry, reconnect and identity invalidation pass. 192 console checks / 6 skips, strict Clippy and release build pass; two actual PNGs inspected, settled map pixel-identical. One fresh 300-frame active CPU run records p95 3.53 / max 7.21 ms; stationary max 5.17 ms. Earlier 9.53 ms failure remains. Its clean c7d48ad aggregate and the latest integration pass.
-- [Prepared schedule move](../target/validation/prepared-schedule-move-validation-20261015.json): the original 2773-product schedule and complete detection summary match on the same retained 900-second, 9-channel/3-station input. Assembly allocation peak falls from 2142.29 MB to 1.20 MB; test-process peak working set falls from 4.98 GB to 3.12 GB. Zero-allocation handoff regression, 518 consumer passes / 17 skips and strict backend/daemon/console Clippy pass. Detection still retains ~2.14 GB; whole-application memory remains open. The clean 2a63b0f aggregate above passes.
+- [Prepared schedule move](../target/validation/prepared-schedule-move-validation-20261015.json): the original 2773-product schedule and complete detection summary match on the same retained 900-second, 9-channel/3-station input. Assembly allocation peak falls from 2142.29 MB to 1.20 MB; test-process peak working set falls from 4.98 GB to 3.12 GB. Zero-allocation handoff regression, 518 consumer passes / 17 skips and strict backend/daemon/console Clippy pass. Its earlier scientific preparation still materializes ~2.14 GB of product trees; the subsequent cache below bounds retention after preparation. The clean 2a63b0f aggregate above passes.
+- [Compact replay retention](../target/validation/compact-replay-validation-20261015.json): all 2773 original envelopes and the complete summary match. The 900-second retained input uses 109.7 MB of a separate 256 MiB schedule budget; each decoded body is capped at 16 MiB. Production preparation retains 137.8 MB of live allocation; final test-process working set is 192.7 MB, with an earlier 3.11 GB peak. Initial 64 MiB refusal and reconstruction timeout remain preserved; final codec passes six CI-profile checks, reconstruction at 54.9 s, and strict Clippy. Initial consumers pass 523 / 18 opt-in skips. Current clean 3333585 aggregate is running; no terminal pass or whole-application qualification is claimed.
 - [TLS security patch](../target/validation/rustls-security-validation-20261015.json): root/fuzz lockfiles pin upstream rustls 0.23.46; all other package versions/features/trust policy remain. Both advisory graphs and strict consumer Clippy pass; 401 ingestion/tooling checks / 1 skip include real loopback TLS and certificate/hostname/trust refusals. No advisory exception is added; checks run early. The original failure and clean 7dd66de pass remain preserved.
 - [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 consumer passes / 14 opt-in skips, strict Clippy and retained native-state comparison pass.
 - [Backend motor validation](../target/validation/review176-r2-clock-validation-20261012.json): 501 passes / 14 opt-in skips; Clippy, retained timed comparison, daemon continuation and two paused native frames checked on 9bc; [ADR-0103](decisions/0103-backend-owned-monotonic-replay.md).
@@ -125,7 +126,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 Last inspected hosted [run 38837315739](https://github.com/wellivea1/seismic-code/actions/runs/38837315739)
 refused all 24 jobs before steps for billing on integrated head 2a63b0f. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#193 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177â€“#193 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +146,5 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-Finish the live encoded-size/per-kind probe before changing the retained scientific schedule representation; preserve original bodies and scientific/activation boundaries. Production remains at the passing 2a63b0f; only opt-in counters are pending. [Bounded compiler workers](../target/validation/build-worker-capacity-20261015.json) now use two compilers with serial tests, reusing the build checkout. Claude consultation hit its session usage limit; no new model review is claimed.
-Native navigation/focus and loss/reconnect captures are reviewed. Preserve original identities, clock/lease withholding and explicit missing/uncertain states; input-to-photon, devices/scales, RSS and independent assistive technology remain open.
-Preparation memory and all-96 software completion remain open.
+Finish the clean 3333585 aggregate and publish its terminal result before readiness. Then reduce the still-materialized scientific preparation peak through existing source/nowcast/post-event consumers, preserving exact native bodies and reader/activation boundaries. [Bounded compiler workers](../target/validation/build-worker-capacity-20261015.json) use two compilers with serial tests. Claude consultation hit its session usage limit; no new model review is claimed.
+Native focus/loss/reconnect captures are reviewed; input-to-photon, devices/scales, whole-application RSS, independent assistive technology, preparation memory and all-96 completion remain open.
