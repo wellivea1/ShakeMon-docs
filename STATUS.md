@@ -92,16 +92,16 @@ H2, protected/prospective evidence or warning-latency claim follows.
 
 ## Source and last recorded checks
 
-Latest increment: codex/rustls-security-patch; [draft PR #191](https://github.com/wellivea1/seismic-code/pull/191), upstream TLS security patch and early advisory gate; source 7dd66de213e148f5dca1e124a9e339842b55394b; tree bd5fe20e92516a552e627d22e9f44368d4d1167b.
+Latest increment: codex/replay-projection-clock-cache; [draft PR #192](https://github.com/wellivea1/seismic-code/pull/192), replay-only clock projection reuse; source c7d48ad6732239bdf3556672f393063f14431cf8; tree 39df3a835f6bab553f92b3b980725cbb7cdee797.
 Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175) at 720638486c1b0af773fee91763157096bf675bf4, tree 12b28caa3cfa06b8c01b4580f2182006dc6073f2.
 
 - Full `cargo xtask ci` passes on `7dd66de`; [integrated validation](../target/validation/rustls-integrated-validation-20261015.json) binds the clean source/tree and terminal result.
   2298 Rust passes / 18 opt-in skips; 406 Python passes / 1 deselected; workspace/fuzz strict Clippy, formatting, doctest, Rustdoc, dependency/license, reference and repository checks. One worker; pinned Python 3.14.7.
-  [Cached-capacity validation](../target/validation/review176-r4-cache-validation-20261013.json) retains its earlier full pass and matched retained-input probes.
-  Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
+  [Cached-capacity validation](../target/validation/review176-r4-cache-validation-20261013.json) retains its earlier full pass and matched retained-input probes. Cached envelope sizes reuse journal validation and maintain prospective totals. 45 focused checks cover exact JSON size, revisions/retries, imports, terminals, aborts, overflow and whole-cut retirement; limits and readers are unchanged.
   Matched 120-request / 9-channel / 8192-point / 600-second probe: handler elapsed 55.909 to 26.026 s; capacity guard 29.785 s to 1.741 ms. All retained-byte observations match; retained allocation unchanged. Scoped instrumented component evidence, excluding preparation/transport/rendering.
   [Keyboard/native recovery](../target/validation/keyboard-native-validation-20261015.json): both accidental Play/Pause regressions fail before/fix after; 189 console passes / 6 skips, strict Clippy/release build. Nine actual PNGs reviewed: six focus states, unchanged ordinary map, original field during IPC loss and unavailable held arrival after a new service reconnect. Active 300-frame CPU p95 6.94 / max 9.53 ms fails the 8 ms maximum in this run; earlier scoped passes remain unchanged. The [aggregate](../target/validation/keyboard-integrated-validation-20261015.json) passed 2298 Rust tests / 18 skips, then failed the rustls advisory gate; Python was not reached. The separate security patch below addresses that dependency gate.
 - [Sites UI validation](../target/validation/sites-screenshot-validation-v2-20261012.json): 360 passes / 5 opt-in skips, strict Clippy/build and the historical aggregate pass; ten native frames reviewed, catalogue/long-value regressions and private Details checked, verified Opus advice applied.
+- [Replay clock cache](../target/validation/replay-clock-cache-validation-20261015.json): before/fix regression removes 50 decodes / 75.9 MB cumulative allocations from unchanged clock updates; both replay modes now reuse with zero allocations. Live expiry, reconnect and identity invalidation pass. 192 console checks / 6 skips, strict Clippy and release build pass; two actual PNGs inspected, settled map pixel-identical. One fresh 300-frame active CPU run records p95 3.53 / max 7.21 ms; stationary max 5.17 ms. Earlier 9.53 ms failure remains. Full aggregate is running at clean c7d48ad.
 - [TLS security patch](../target/validation/rustls-security-validation-20261015.json): root/fuzz lockfiles pin upstream rustls 0.23.46; all other package versions/features/trust policy remain. Both advisory graphs and strict consumer Clippy pass; 401 ingestion/tooling checks / 1 skip include real loopback TLS and certificate/hostname/trust refusals.
   No new advisory exceptions. Existing advisory checks now precede expensive conformance work. The full aggregate above passes on unchanged 7dd66de; the original failed gate remains preserved.
 - [Forward-release validation](../target/validation/review176-r1-validation-20261012.json): 496 consumer passes / 14 opt-in skips, strict Clippy and retained native-state comparison pass.
@@ -125,7 +125,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 Last inspected hosted [run 38827716592](https://github.com/wellivea1/seismic-code/actions/runs/38827716592)
 refused all 24 jobs before steps for billing on integrated head 7dd66de. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#191 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#192 are draft.
 
 ## External dependencies and standing lanes
 
@@ -145,6 +145,6 @@ Both repositories remain private; #174 is merged; Sites is ready #175; review re
 
 ## One next bounded action
 
-Test replay-only projection reuse across clock updates against the preserved 9.53 ms frame result; retain all live lease gates. The clean 7dd66de aggregate passes; keep its result and the original failed gate unchanged.
+Finish the live aggregate at unchanged c7d48ad and record its terminal result. The parent 7dd66de aggregate passes; retain its result, the original advisory failure and the prior 9.53 ms frame failure unchanged.
 Native navigation/focus and loss/reconnect captures are reviewed. Preserve original identities, clock/lease withholding and explicit missing/uncertain states; input-to-photon, devices/scales, RSS and independent assistive technology remain open.
 Preparation memory and all-96 software completion remain open.
