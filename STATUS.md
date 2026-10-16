@@ -1,9 +1,9 @@
-# Project status â€” 2026-10-15
+# Project status — 2026-10-15
 
 ## Current goal and milestone
 
 Maintainer-authorized campaign: experimental software completion against all
-96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md) owns stable M1â€“M7 acceptance;
+96 required criteria. [GOAL_PROMPT](GOAL_PROMPT.md) owns stable M1–M7 acceptance;
 software completion and operational qualification remain separate. The
 [Opus 5.5 Max consultation](evidence/reports/2026-10-09-implementation-architecture-consultation.md)
 prioritizes actual consumers, focused increments and milestone validation.
@@ -78,7 +78,7 @@ Audit/ledger/host/registration expansion stays frozen except defects or consumer
 [Count Gate A](evidence/reports/2026-10-05-impulsive-source-development-admission.md)
 is native 100 Hz vertical counts, /3 prehistory and seven exact GSC/PASC/DJJ
 profiles. [Physical Gate A](evidence/reports/2026-10-09-physical-consumed-scope-development-admission.md)
-is exact /5: 100-to-50 Hz, 0.5â€“20 Hz, admitted response families/units, canonical
+is exact /5: 100-to-50 Hz, 0.5–20 Hz, admitted response families/units, canonical
 Z/N/E and Windows MSVC. Identity, epochs, causality, source time, validity,
 product/state and rollback pass only in that scope; no other input or warning
 qualification follows. Source-clock accuracy remains unknown.
@@ -126,7 +126,7 @@ Sites remains [ready PR #175](https://github.com/wellivea1/seismic-code/pull/175
 Last inspected hosted [run 38837315739](https://github.com/wellivea1/seismic-code/actions/runs/38837315739)
 refused all 24 jobs before steps for billing on integrated head 2a63b0f. No deliberate
 retry; SC-QG-04 stays partial pending owner correction and platform/coverage evidence.
-Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177â€“#193 are draft.
+Both repositories remain private; #174 is merged; Sites is ready #175; review repairs #177–#194 are draft.
 
 ## External dependencies and standing lanes
 
