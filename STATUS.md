@@ -9,8 +9,8 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 [planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
 software completion is distinct from operational qualification.
 
-M2 combined local-ML and source-independent motion/MMI consumers pass with original
-bindings, numerical references and native inspection at unchanged guards; aggregate running. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+M2 combined local-ML and independent motion/MMI consumers pass original bindings and
+numerical references; native inspection found mixed-grid arrival-band misplacement. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -35,8 +35,8 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
   records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
   correction with five focused passes and strict Clippy. The complete integrated descendant
   now passes below; this is not an exact-head aggregate or fresh Unix execution.
-- Last complete aggregate is [clean `8b6fa64`](../target/validation/independent-motion-ui-integrated-validation-20261113.json); [draft #200](https://github.com/wellivea1/seismic-code/pull/200) adds focused Max-review follow-ups over #199:
-  2340 Rust passes / 22 skips; 406 Python passes / 1 deselected, exit zero in 1815.312 seconds.
+- Last complete aggregate is [clean `8d7c212`](../target/validation/combined-level3-integrated-validation-20261113.json); [draft #201](https://github.com/wellivea1/seismic-code/pull/201) publishes the two-file encoder/census increment over #200:
+  2340 Rust passes / 23 skips; 406 Python passes / 1 deselected, exit zero in 2308.312 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Finish the clean `8d7c212` aggregate and publish the focused gzip change. [Combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) and [native cuts](../target/validation/natural-combined-level3-native-validation-20261113.json) pass; all 18,492 original bodies fit at 224,195,389 bytes.
+Correct mixed-grid cell placement with unequal-grid regressions and a native repeat. [Combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) pass; [original native captures](../target/validation/natural-combined-level3-native-validation-20261113.json) expose the band/contour mismatch. All 18,492 bodies fit at 224,195,389 bytes.
 The unchanged limit is 268,435,456 bytes; fast encoding's [complete census](../target/validation/natural-combined-retention-census-validation-20261113.json) measures 311,272,320. No guard increased; process peak is separate.
 Fresh Unix execution gates readiness. [New hosted run 495](../target/validation/pr200-hosted495-refusal-20261113.json) refuses all 24 jobs before steps for billing; no unchanged retry. PRs #198–201 stay draft.

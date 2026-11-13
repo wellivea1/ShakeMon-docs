@@ -704,3 +704,29 @@ labels and inert alert capabilities remain. The client closes natively and both
 owned process exits are verified; paused-review cleanup does not qualify graceful
 writer drain. The exact-head integrated aggregate is now running; its terminal
 receipt will determine the next checkpoint.
+
+The [complete aggregate](../../../target/validation/combined-level3-integrated-validation-20261113.json)
+then passes at clean `8d7c212`, with unchanged source before/after: 2,340 Rust
+tests / 23 opt-in skips, 406 Python tests / one deselected, both dependency
+graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and numerical/parser
+references. Exit zero in 2308.312 seconds. The updated assessment remains
+20 implemented / 52 partial / 24 not implemented required rows, zero invalid/
+stale and `software_complete=false`. PR #201 now publishes the coherent two-file
+encoder/census increment over #200, retaining its earlier baseline commits.
+Fresh Unix execution remains blocked by hosted billing; WSL is not installed
+on this host. No installation or account change was attempted.
+
+Further review of the original combined screenshots exposes a concrete rendering
+defect despite those passing tests. The direct grid spans 33.5–36.5° latitude /
+−119 to −114.5° longitude, while the arrival grid spans 32–36° / −120 to −114°.
+The original source at 545 seconds is 34.06349206349206° / −118.44588744588745°;
+the arrival minimum is row 30, column 16 on its original 63×63 grid. Arrival
+contours project those original coordinates correctly, but `push_arrival_band`
+uses `projection.content()` and `cell_size()`, which stretch the band to the
+primary direct grid. The native band is therefore displaced from its contour.
+The legacy `GroundMotionGrid` fill/boundary path shares that primary-extent
+assumption; newer direct/source-reference painters already project their own
+footprints. This is a drawing defect, not changed scientific field values.
+The original screenshots/receipt remain preserved. Native geographic map
+readiness is open pending an unequal-grid regression, a focused drawing fix and
+the corrected native repeat; the passing aggregate lacks that regression.
