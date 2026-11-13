@@ -10,7 +10,7 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 software completion is distinct from operational qualification.
 
 M2 local-ML's natural consumer passes with the measured finite engineering budget, original
-payload/typed-input/parent hash and lease checks; native inspection is next. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+payload/typed-input/parent hash and lease checks; native inspection passes and the aggregate runs. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Inspect available/withheld/expired local ML in the actual native client on the passing v5 inputs.
-[Natural consumer evidence](../target/validation/local-ml-v5-validation-20261113.json) and [the measured bound](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#revision-cause-diagnostics-and-bounded-publication-budget) preserve v4's refusal and full publication semantics.
-Native screenshots, a fresh aggregate and Unix checks precede readiness; billing repair is external.
+Finish the fresh integrated aggregate at `fdbe524` and fix concrete failures; [execution](../target/validation/local-ml-v5-integrated-ci-20261113-execution.json) is running.
+[Native review](../target/validation/local-ml-v5-native-validation-20261113.json) passes available/withheld/expired ML and same-service reconnect; the source branch is published.
+Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PR #198 stays draft.

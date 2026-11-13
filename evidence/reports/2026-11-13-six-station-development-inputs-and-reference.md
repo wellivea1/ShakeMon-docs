@@ -411,4 +411,28 @@ identical to the retained first output: the assertion correction changed no
 products. This establishes scoped development consumer behavior, not natural
 ML accuracy, calibration, total uncertainty, H2, captured latency or operational
 qualification. Whole-service/native screenshot and fresh aggregate/Unix checks
-remain pending.
+were pending at that checkpoint.
+
+The subsequent [actual native review](../../../target/validation/local-ml-v5-native-validation-20261113.json)
+retains seven original JPEGs at one returned 1442×932 Windows window. Archive
+preparation completes in the same initial client at backend `6fd2773`. The
+first review found the ML section buried below station detection history;
+UI-only `fdbe524` moves the existing section to the top of Products. Its actual
+backend-envelope AccessKit/false-precision check and strict console Clippy pass.
+The rebuilt client reconnects to the same prepared paused daemon at T+545 s
+without reopening the archive, demonstrating this scoped UI-close/service boundary.
+
+[Available ML](../../../target/validation/six-station-local-ml-v5-native-20261113/products-available-545s.jpg)
+shows original revision 54 and `1.70 ML_hutton_boore1987_development`, matching
+1.702421286911202 to display precision. Unknown uncertainty/clock quality and
+unavailable station support stay visible. At [T+570 s](../../../target/validation/six-station-local-ml-v5-native-20261113/products-withheld-570s.jpg),
+revision 126 explicitly withholds the prior value with the original
+`insufficient_supported_station_amplitudes` reason. At [T+900 s](../../../target/validation/six-station-local-ml-v5-native-20261113/products-expired-900s.jpg)
+the magnitude section is absent; the map has zero current sources/conditional
+fields. Experimental/no-warning labels remain. Owned clients and the paused
+review daemon are confirmed stopped; cleanup does not verify graceful writer drain.
+The native inspection helper truncates long accessibility trees, and the existing
+headless check uses a large logical canvas. Neither qualifies independent AT,
+other devices/scales, GPU/input latency, whole-app memory or operational use.
+The fresh aggregate now runs separately at `fdbe524`; no aggregate pass or fresh
+hosted Unix execution is claimed here.
