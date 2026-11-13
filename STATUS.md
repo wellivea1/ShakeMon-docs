@@ -25,15 +25,16 @@ work](planning/15-live-scientific-backend-console-integration-plan.md).
 
 ## Current source and validation
 
-- [Repair #195](https://github.com/wellivea1/seismic-code/pull/195) merged normally as
-  `7e80ad1bfebb9e596bcf1670babfd1daf7bc14ea`, tree
-  `a9e4450b03e3169e3eef4377346b9f8dfaf87d73`.
-- #175 and #177–195 are merged. All original heads are verified ancestors; the clean primary
-  checkout fast-forwarded to main. [Integration record](../target/validation/repair-stack-merged-20261113.json).
+- [M1/UI #196](https://github.com/wellivea1/seismic-code/pull/196) merged normally as
+  `ea4db80127488c7b4614780a709fe1de7f8ca17a`, tree
+  `0d77a16820dd49df802982acf1ed73a91ea6ef60`; the clean primary checkout matches main.
+- #175 and #177–196 are merged. All original repair heads are verified ancestors;
+  [repair integration](../target/validation/repair-stack-merged-20261113.json) and
+  [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain exact identities.
   Both repositories remain private; no force, administration override or gate waiver.
-- Last complete aggregate: clean `154e927`, [integrated
-  validation](../target/validation/opus-replay-integrated-validation-20261113.json), 2318 Rust
-  passes / 20 opt-in skips; 406 Python passes / 1 deselected.
+- Last complete aggregate: clean `aa79954`, [integrated
+  validation](../target/validation/six-station-m1-integrated-validation-20261113.json), 2320 Rust
+  passes / 21 opt-in skips; 406 Python passes / 1 deselected, terminal exit zero in 2250.125 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
@@ -130,18 +131,22 @@ host mutation or live activation occurred.
   usable system onset and five excluded indeterminate picks cannot supply four-station support. V2's
   coarse grid produces zero births from ten external references at five stations. V3's uniform 63×63
   grid over the same extent produces one provisional source, four revisions and separate P/S fields;
-  model, minimum support, residual tolerance and work limits are unchanged. [Draft
+  model, minimum support, residual tolerance and work limits are unchanged. [Merged
   #196](https://github.com/wellivea1/seismic-code/pull/196), clean `aa79954`, publishes
   source/tooling/UI changes. Revised-grid Step/Seek/clock/rebuild equivalence passes, with all 30
   original file hashes unchanged. Native source/P/S inspection and terminal withholding pass;
-  full `cargo xtask ci` is running. Five jobs in [hosted run
-  43420746266](https://github.com/wellivea1/seismic-code/actions/runs/43420746266) were refused before
-  steps for billing/spending limits; owner input is pending, with no retry. An additional M1 Max
+  full `cargo xtask ci` passes. [Hosted run
+  43420746266](https://github.com/wellivea1/seismic-code/actions/runs/43420746266) passes 19 executed
+  jobs, including all three platforms; five unchanged sanitizer jobs were refused before steps
+  for billing. The existing fallback uses their prior executed results after a [700-input
+  comparison](../target/validation/m1-billing-fallback-input-comparison-20261113.json); refused jobs
+  remain nonexecuted, with no retry or check-setting change. An additional M1 Max
   review hit Claude's five-hour usage cap, not authentication; no result is claimed. Original
   payloads/configurations remain outside Git. [Scope and
   limits](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md).
 
 ## One next bounded action
 
-Finish M1 aggregate validation in `codex/six-station-development`; resolve the five hosted billing
-refusals before PR readiness, retaining original references and scientific limits.
+Exercise the existing causal local-ML consumer on the same retained six-station inputs, preserving
+original waveforms, causal availability, uncertainty and bounded refusal. Billing repair remains
+external; do not retry unchanged refusals.

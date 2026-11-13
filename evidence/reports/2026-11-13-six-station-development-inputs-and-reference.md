@@ -13,9 +13,13 @@ pass. This is not a six-station physical qualification.
 V2/v3 backend replay equivalence and actual native inspection pass at their
 declared scope. A denser development grid produces provisional external-source
 revisions and conditional P/S fields through the service/client, including
-original-cell inspection and terminal withholding. The integrated aggregate
-is running. Five hosted jobs were refused before steps for billing; owner input
-is pending. Gate B, detector selection and operational qualification remain open.
+original-cell inspection and terminal withholding. The full integrated aggregate
+passes on clean `aa79954`: 2,320 Rust tests / 21 opt-in skips and 406 Python tests /
+one deselected, including strict Clippy, dependency policy, references and docs.
+Nineteen current hosted jobs pass. Five unchanged sanitizer jobs were refused
+before steps for billing; their prior executed results are carried forward under
+the existing evidence fallback. Gate B, selection and operational qualification
+remain open.
 
 ## Data, rights and information boundary
 
@@ -187,7 +191,7 @@ was not observed in the same client, and remains covered by unit checks. The
 [consolidated native record](../../../target/validation/six-station-native-ui-validation-20261113.json)
 binds nine original captures, launch/binary identities and focused checks.
 Returned capture bounds are 1442 by 932, not a device/DPI qualification. Owned
-review processes were stopped afterward. Integrated milestone checks remain.
+review processes were stopped afterward. Completed milestone validation follows.
 
 ## External-source grid diagnosis
 
@@ -214,7 +218,7 @@ original admitted reference IDs and explicitly uncalibrated qualification;
 separate P and S arrival products validate. The ten admitted references and 815
 metadata-unavailable references remain unchanged. The v2 failure and v3 positive
 are preserved separately. Authored source consumers and strict backend Clippy
-pass. Clean `aa79954` and [draft #196](https://github.com/wellivea1/seismic-code/pull/196)
+pass. Clean `aa79954` and [merged #196](https://github.com/wellivea1/seismic-code/pull/196)
 contain the opt-in consumer; actual payloads/configurations remain private.
 The full v3 Step/Seek/clock/rebuild check passes on clean `aa79954`, terminal
 exit zero after 897.281 seconds. All complete native envelopes agree for direct
@@ -242,10 +246,29 @@ The follow-up Opus 5.5 Max supplied-source review was refused by its five-hour
 usage limit (reset reported as 08:30 America/New_York); no review result is
 claimed for that attempt. The earlier authenticated repair review remains valid
 at its recorded scope. Direct implementation review found no further issue in
-the changed receipt/admission paths. Full `cargo xtask ci` is running on clean
-`aa79954`. Hosted run 43420746266 has five zero-step billing/spending refusals,
-preserved in `target/validation/m1-hosted488-five-refusals-20261113.json`; no retry
-has been attempted pending owner input. Already-started jobs continue. A fitted
+the changed receipt/admission paths. Full `cargo xtask ci` passes on clean
+`aa79954` in 2,250.125 seconds; its [consolidated record](../../../target/validation/six-station-m1-integrated-validation-20261113.json)
+binds the original terminal receipts, reference/native checks and limits.
+Hosted run 43420746266 passes all 19 jobs that executed, including Windows
+(2,320 tests), Linux/macOS (2,322 each), quality, coverage and eleven sanitizers.
+[Seven usable artifacts](../../../target/validation/hosted488-artifact-validation-20261113.json)
+include the accessible-seek regression on each platform and byte-identical
+same-OS native traces. Five zero-step billing/spending refusals remain preserved
+in `target/validation/m1-hosted488-five-refusals-20261113.json`; no retry occurred.
+The [input comparison](../../../target/validation/m1-billing-fallback-input-comparison-20261113.json)
+verifies 700 unchanged conservative sanitizer inputs, including all scientific/
+backend crate sources, targets/corpora, dependencies, pinned tools and workflow,
+against the all-24-pass repair candidate `221f6d5`. Its executed results for those
+five unchanged targets, together with this current aggregate and hosted results,
+satisfy the existing [evidence fallback](../../implementation/ci-and-branch-protection.md).
+The refused jobs are not represented as executed or green. No workflow, policy,
+required check or scientific criterion changed. Normal #196 merge
+`ea4db80127488c7b4614780a709fe1de7f8ca17a` has the exact tested candidate tree
+`0d77a16820dd49df802982acf1ed73a91ea6ef60`; the clean primary checkout matches
+main. The [publication record](../../../target/validation/six-station-m1-merged-20261113.json)
+retains merge identity and fallback. The [completion assessment](../../../target/validation/six-station-m1-completion-status-20261113.json)
+reports 20 implemented / 52 partial / 24 not implemented / one superseded, zero
+invalid/stale and `software_complete=false`. A fitted
 development source does not establish location accuracy, system picking,
 calibrated uncertainty, Gate B/H2 or operational capability.
 
