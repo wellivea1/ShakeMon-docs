@@ -498,5 +498,34 @@ are zero. These are three engineering cuts, not independent statistical evidence
 or a whole-session accuracy/calibration result. Both fields remain independent of
 sources, PGA/PGV remain separate and total uncertainty is unknown. Later natural
 lease expiry is not exercised; existing authored expiry evidence remains separate.
-Native independent inspection is pending the optimized daemon build. The combined
-source/ML+motion history remains refused and is not repaired by this separate pass.
+The combined source/ML+motion history remains refused and is not repaired by this
+separate pass.
+
+The [actual native independent review](../../../target/validation/natural-independent-mmi-direct-native-validation-20261113.json)
+uses the optimized `fa336ed` daemon and ends with the `8b6fa64` console connected
+to that same prepared, paused daemon. Eleven original JPEGs retain the initial
+defects and subsequent checks. UI-only `ba8684b` separates the direct-map title
+from its qualification and puts current motion/MMI summaries ahead of expandable
+detection history. `8b6fa64` explicitly labels relation clamps in the compact MMI
+values; this is not instrument clipping. The existing authored accessibility
+regression now covers that marker. All 193 focused console tests and strict
+Clippy pass before the final marker change; its focused regression and strict
+Clippy also pass. The complete aggregate at clean `8b6fa64` is running.
+
+At acknowledged 545/570/900-second cuts, all 18 native station MMI summaries match
+the original backend bodies. The 570-second frame preserves conversion warmup,
+amplitude exclusion and unavailable canonical input instead of stale numbers.
+At 900 seconds the raw-span cursor is paused with actual unexpired station
+leases; no later natural expiry is claimed. Sources and conditional P/S fields
+remain absent; the two direct fields stay separate from station markers. History
+still expands. Final original frames are 1442×932; other retained frames include
+872- and 924-pixel heights. Native helper truncation limits expanded-history/AT
+coverage. All three owned clients and the paused daemon are confirmed stopped;
+this cleanup does not qualify graceful writer drain, other devices/platforms,
+whole-process memory or operational use.
+
+A fresh tools-disabled Opus 5.5 Max architecture/churn review at `8b6fa64` is
+running after its stated usage reset. No new review conclusion is claimed yet.
+The next storage decision needs stage/schema retained-byte attribution; the
+first refused prefix does not measure final history size or RSS. Source payloads,
+scientific parameters, publication predicates and all guards remain unchanged.

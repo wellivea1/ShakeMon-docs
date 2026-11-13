@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Review native independent motion/MMI at the three acknowledged cuts; its [optimized consumer and independent references pass](../target/validation/natural-independent-mmi-direct-validation-20261113.json).
-The combined source/ML+motion case remains [refused at the existing 256 MiB retained-history budget](../target/validation/natural-mmi-direct-release-refusal-20261113.json); no guard increased.
+Finish the aggregate and fresh Opus 5.5 Max review at `8b6fa64`, then publish the four-file independent-motion increment. [Native inspection](../target/validation/natural-independent-mmi-direct-native-validation-20261113.json) and numerical/consumer checks pass.
+The combined source/ML+motion case remains [refused at 256 MiB](../target/validation/natural-mmi-direct-release-refusal-20261113.json); attribute retained bytes before choosing storage changes. No guard increased.
 Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199 stay draft.
