@@ -730,3 +730,69 @@ footprints. This is a drawing defect, not changed scientific field values.
 The original screenshots/receipt remain preserved. Native geographic map
 readiness is open pending an unequal-grid regression, a focused drawing fix and
 the corrected native repeat; the passing aggregate lacks that regression.
+
+
+The focused three-file correction is now committed at `72d2549`, tree
+`ae328efd30946950e17a3ae3697b28fa608a0404`, and published in
+[draft PR #202](https://github.com/wellivea1/seismic-code/pull/202) over #201.
+`DisplayTransform::grid_content` projects each supplied grid's own geographic
+footprint under the existing camera, retaining the exact previous rectangle
+for equal bounds. Arrival bands and legacy ground-motion fills/boundaries use
+that origin and cell size. Newer direct/source-reference painters already use
+their own footprints. Camera policy, scientific values, schemas, readers,
+configuration and publication predicates are unchanged.
+
+Two unequal-grid regressions fail on the original primary-extent implementation
+and pass after the correction. All 203 visualization tests, including the seven
+unchanged golden frames, and 278 console/CLI consumer tests pass. Strict
+workspace/all-target/all-feature Clippy passes after replacing a prohibited
+new test-only `panic!` with the existing `unreachable!` pattern; the failed
+lint invocation remains preserved. Focused execution records and logs are under
+`C:/Users/Guardian/.codex/worktrees/natural-motion-review/Seismic Code/target/validation/mixed-grid-*`.
+The first consumer check rebuilt into that worktree-local target; subsequent
+commands explicitly use the existing shared target to avoid duplicate builds.
+
+The [corrected native repeat](../../../target/validation/mixed-grid-map-native-validation-20261113.json)
+uses the unchanged `8d7c212` release daemon and the clean `72d2549` debug client
+with the same original combined descriptor. The unselected
+[545-second frame](../../../target/validation/six-station-mixed-grid-native-20261113/map-545.jpg)
+retains the original fitted camera for direct before/after comparison.
+[Selected 545](../../../target/validation/six-station-mixed-grid-native-20261113/map-selected-545.jpg)
+and [570](../../../target/validation/six-station-mixed-grid-native-20261113/map-selected-570.jpg)
+frames show P/S bands aligned with their own contours and the original selected
+CI.DJJ motion ring/inspector, with current revisions 544 and 569. At
+[900 seconds](../../../target/validation/six-station-mixed-grid-native-20261113/map-selected-900.jpg),
+source and conditional-arrival counts are zero while two independent motion
+fields remain; the selected observation advances to revision 900. All cuts use
+acknowledged replay clocks. Five original full-window images and their trees/
+capture records retain preparation and these states; final frames are 1920×1032
+at scale 1.0, initial preparation 1442×932. The initial frame explicitly retains
+the previous authored demo while verified historical preparation is pending;
+natural checks start after archive adoption. Process logs are empty, native client
+closure and both owned process exits are verified. Paused-review cleanup does
+not establish orderly writer drain. Existing ellipsis, additional devices/scales/
+platforms, independent AT, GPU/input latency, whole-app RSS and later natural
+motion expiry remain outside this check. The original failing map images and
+receipts remain unchanged; no scientific or operational promotion follows.
+The [exact-head aggregate](../../../target/validation/mixed-grid-map-integrated-ci-20261113-execution.json)
+then passes at clean `72d2549`, unchanged before/after: 2,342 Rust tests / 23
+opt-in skips, 406 Python tests / one deselected, both dependency graphs, strict
+workspace/fuzz Clippy, doctests, Rustdoc and reference checks. Exit zero in
+1678.375 seconds; log SHA-256
+`f588ceee7790b98dccaae9630520fbb281144ac853585d6291d315c73de37184`.
+No additional aggregate is needed for the documentation checkpoint alone.
+The [fresh completion assessment](../../../target/validation/mixed-grid-map-completion-status-20261113.json)
+remains 20 implemented / 52 partial / 24 not implemented / one superseded,
+zero invalid/stale, `software_complete=false` and `operationally_qualified=false`.
+Its expected incomplete exit is not a failure of this drawing correction; the
+full campaign continues and no acceptance criterion is reduced.
+
+[Hosted run 498](../../../target/validation/pr202-hosted498-refusal-20261113.json)
+on this head refuses all 24 jobs before steps. The original Linux, Windows and
+macOS annotations independently name payment/spending limits; macOS capacity
+notices do not replace that refusal reason. No unchanged rerun, installation,
+account modification or check waiver occurred. PRs #198–202 remain draft;
+changed Unix endpoint code still needs fresh Linux/macOS execution. The next
+bounded integration check uses the existing saved-site consumer with two
+explicitly authored nominal targets on the same already exposed development
+cuts; frozen-operator expectations are prepared, not yet runtime evidence.

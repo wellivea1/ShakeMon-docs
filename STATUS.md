@@ -9,8 +9,8 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 [planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
 software completion is distinct from operational qualification.
 
-M2 combined local-ML and independent motion/MMI consumers pass original bindings and
-numerical references; native inspection found mixed-grid arrival-band misplacement. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+M2 combined local-ML and independent motion/MMI consumers pass original bindings,
+numerical references and corrected native mixed-grid placement. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -35,8 +35,8 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
   records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
   correction with five focused passes and strict Clippy. The complete integrated descendant
   now passes below; this is not an exact-head aggregate or fresh Unix execution.
-- Last complete aggregate is [clean `8d7c212`](../target/validation/combined-level3-integrated-validation-20261113.json); [draft #201](https://github.com/wellivea1/seismic-code/pull/201) publishes the two-file encoder/census increment over #200:
-  2340 Rust passes / 23 skips; 406 Python passes / 1 deselected, exit zero in 2308.312 seconds.
+- Last complete aggregate is [clean `72d2549`](../target/validation/mixed-grid-map-integrated-ci-20261113-execution.json); [draft #202](https://github.com/wellivea1/seismic-code/pull/202) publishes the three-file map fix over #201:
+  2342 Rust passes / 23 skips; 406 Python passes / 1 deselected, exit zero in 1678.375 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
@@ -62,11 +62,11 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
   at 602 MB versus 3.11 GB; allocation peak 540 MB versus 2.68 GB; retained schedule 109.7 MB.
   JSON optimization is included; derived vectors remain and byte accounting is a proxy.
   No isolated speed or whole-app memory qualification. Terminal receipts govern stale run fields.
-- [Native UI captures](../target/validation/six-station-v3-native-validation-20261113.json) verify
-  accessible seeks, same-client preparation completion, original conditional P/S cell values and
-  expired-field withholding. [Earlier captures](../target/validation/six-station-native-ui-validation-20261113.json)
-  retain reconnect, waveform gaps/markers and readable compact columns; AccessKit regression
-  precedes its fix. Prior UI/Sites receipts remain preserved.
+- [Native mixed-grid repeat](../target/validation/mixed-grid-map-native-validation-20261113.json) verifies
+  aligned P/S bands and selected motion at 545/570 seconds; source/arrival expiry leaves independent
+  motion current at 900. Original failing captures remain; same-grid goldens and two new regressions pass.
+  [Earlier UI captures](../target/validation/six-station-v3-native-validation-20261113.json) retain original
+  P/S values, accessible seeks and expired-field withholding; earlier waveform/Sites records remain.
   CPU-frame maxima 9.53 ms failure / scoped 7.21 ms pass stay recorded; GPU/input latency,
   devices/scales, whole-app RSS and independent AT review remain open.
 - The [Opus 5.5 Max supplied-source review](../target/validation/claude-opus-5-5-integrated-replay-retry1-20261113.txt)
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Correct mixed-grid cell placement with unequal-grid regressions and a native repeat. [Combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) pass; [original native captures](../target/validation/natural-combined-level3-native-validation-20261113.json) expose the band/contour mismatch. All 18,492 bodies fit at 224,195,389 bytes.
-The unchanged limit is 268,435,456 bytes; fast encoding's [complete census](../target/validation/natural-combined-retention-census-validation-20261113.json) measures 311,272,320. No guard increased; process peak is separate.
-Fresh Unix execution gates readiness. [New hosted run 495](../target/validation/pr200-hosted495-refusal-20261113.json) refuses all 24 jobs before steps for billing; no unchanged retry. PRs #198–201 stay draft.
+Review the existing saved-site Motion consumer on the same combined replay at two explicitly authored nominal targets: supported/extrapolated and unsupported. [Frozen-operator expectations](../target/validation/combined-natural-authored-site-expectations-20261113.json) are prepared; no sites have been created yet.
+All 18,492 original bodies fit at 224,195,389 bytes under the unchanged 268,435,456-byte guard; [combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) and the corrected native map pass. Process peak and scientific qualification remain separate.
+Fresh Unix execution gates readiness. [Hosted run 498](../target/validation/pr202-hosted498-refusal-20261113.json) refuses all 24 jobs before steps for billing; all three platform annotations confirm it. PRs #198–202 stay draft; no unchanged rerun or check waiver.
