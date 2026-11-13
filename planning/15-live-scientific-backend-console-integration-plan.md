@@ -260,19 +260,14 @@ observation update/fusion, spatial/site applicability and
 monitored-site impact remain open. The
 station conversion does not depend on completing the source-prediction branch below.
 
-For the natural combined source/ML+motion integration, measure the existing
-retained-byte refusal before changing storage. A bounded opt-in test beside the
-existing preparation tests should reuse the production stage order, account for
-per-schema count/raw/encoded bytes and stage subtotals, and identify the first
-refused append plus the complete would-be total without adopting any products.
-Use a counting encoder rather than retaining another encoded history; compare
-the existing encoder's settings before adding chunk/index/cache machinery.
-Preserve the guard and decoded bodies, and check actual adoption, original-body
-round trips and relevant preparation/replay deadlines before using a candidate.
-Measure process working set separately
-from retained bytes. Only demonstrated byte or transient-memory attribution
-justifies a storage-granularity or streaming change. This engineering probe adds
-no released schema, CLI, scientific qualification or alternative publication path.
+The [complete natural combined census](../evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#combined-natural-mmidirect-motion-preparation-diagnostic)
+now measures all 18,492 original bodies and their stage/schema subtotals using the
+existing production preparation seam. Gzip level 3 fits 224,195,389 retained bytes
+under the unchanged 268,435,456-byte guard, with original-body round trips and actual
+adoption checked. No chunk/index/cache or new format was needed. Reuse this census
+for a new concrete refusal; do not repeat the storage investigation without a new
+cause. Retained bytes do not measure process working set. A further granularity,
+streaming or transient-memory change still needs attribution of its actual bound.
 
 ```text
 causal station PGA/PGV observations
@@ -329,6 +324,17 @@ recorded visited-state history. Deterministic historical policy evaluation remai
 open until an explicit revision/expiry timeline and cross-navigation episode/history
 checks pass; native-envelope replay equivalence is insufficient. See the
 [ADR-0100 clarification](../decisions/0100-development-site-policy-replay-previews.md#visited-state-semantics-clarified-after-review-197--2026-11-13).
+
+Known lease expiry now advances at crossed modeled deadlines before the next
+visited input evaluation, with coarse/fine, restoration, refusal and retained-parent
+checks. This does not evaluate skipped scientific revisions. Next, use one fixed
+authored target/profile and the existing retained `at_ns` schedule to reproduce a
+crossed threshold excursion through the actual service. Compare fine/coarse steps,
+direct seek, accelerated servicing and backward reconstruction, keeping semantic
+episode/history comparison distinct from transport-epoch identities. Measure the
+complete work and publication bounds before choosing per-cut traversal or preparation
+off the owner. Preserve atomic adoption; a separate commit per crossed input, new
+persistence format or generic scheduler is not the default solution.
 
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).

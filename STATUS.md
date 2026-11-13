@@ -35,11 +35,12 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
   records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
   correction with five focused passes and strict Clippy. The complete integrated descendant
   now passes below; this is not an exact-head aggregate or fresh Unix execution.
-- Last complete aggregate is [clean `72d2549`](../target/validation/mixed-grid-map-integrated-ci-20261113-execution.json); [draft #202](https://github.com/wellivea1/seismic-code/pull/202) publishes the three-file map fix over #201:
-  2342 Rust passes / 23 skips; 406 Python passes / 1 deselected, exit zero in 1678.375 seconds.
+- Last complete aggregate is [clean `f0b8616`](../target/validation/policy-expiry-integrated-ci-20261113-execution.json); [draft #204](https://github.com/wellivea1/seismic-code/pull/204) publishes the known replay-policy expiry fix over #203:
+  2344 Rust passes / 24 skips; 406 Python passes / 1 deselected, exit zero in 1694.000 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
+- Known replay-policy expiry now uses modeled deadlines; [focused receipt](../target/validation/policy-expiry-focused-validation-20261113.json): failing-before/passing-after coarse/fine/restoration regression, ordered expiry, atomic refusal/retry, 589 consumer passes, retained-natural parents and strict Clippy. Crossed scientific revisions and input-cadence dependence remain open.
 - Security fixes pin Tokio 1.53.3, rustls-webpki 0.103.16 and candidate rustix 1.1.6 in root/fuzz graphs; compatible
   async-executor/clipboard-win patches replace yanked versions. Unrelated versions and dependency
   edges remain. The maintainer approved only three informational Linux accessibility exceptions
@@ -78,7 +79,7 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix states | 20 implemented / 52 partial / 24 not implemented / 1 superseded; SC-QG-04 now has executed supported-OS/artifact evidence |
+| Matrix states | [Fresh assessment](../target/validation/policy-expiry-completion-status-20261113.json): 20 implemented / 52 partial / 24 not implemented / 1 superseded, zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 development passes; exact retained GSC/PASC/DJJ families/configurations, Windows MSVC |
 | Picking/selection | Unselected: original physical census has 284 candidates and 52 unreviewed picks (19 S, 33 indeterminate, zero P); human/adjudicated/blinded labels absent |
 | Source/magnitude | Development multi-hypothesis fixed-depth constant-velocity source; native ML cannot supply Mw; calibration, saturation/distribution and qualified uncertainty open |
@@ -145,6 +146,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Trace the existing scientific-revision/expiry schedule into the site-policy consumer and add a consequential seek/step history regression before choosing a deterministic historical evaluation change. Review #197's visited-state limitation remains open; preserve original preview readers and recorded histories.
-The [authored nominal-site baseline](../target/validation/combined-natural-sites-native-baseline-20261113.json) passes six rounded available/six unavailable results and 12 original parent bindings at 545/570/900 seconds. [Label/reconnect repeat](../target/validation/combined-natural-sites-label-native-validation-20261113.json) at `bdebb4c` preserves both sites/80 products through frontend replacement, with readable clipping; [draft #203](https://github.com/wellivea1/seismic-code/pull/203) has 193 focused passes/strict Clippy. Both owned processes are closed; full aggregate remains scoped to parent `72d2549`.
-Fresh Unix execution gates readiness. [Hosted run 499](../target/validation/pr203-hosted499-refusal-20261113.json) refuses all 24 jobs before steps for billing; all three platform annotations confirm it. PRs #198–203 stay draft; no unchanged rerun or check waiver.
+Add a crossed-scientific-revision seek/step regression on the existing retained schedule, then choose the smallest atomic policy-consumer integration. Known lease expiry now has a passing deadline regression; skipped native excursions and input-cadence dependence remain open. Preserve original preview readers and recorded histories.
+The [authored nominal-site baseline](../target/validation/combined-natural-sites-native-baseline-20261113.json) passes six rounded available/six unavailable results and 12 original parent bindings at 545/570/900 seconds. [Label/reconnect repeat](../target/validation/combined-natural-sites-label-native-validation-20261113.json) at `bdebb4c` preserves both sites/80 products through frontend replacement, with readable clipping; [draft #203](https://github.com/wellivea1/seismic-code/pull/203) has 193 focused passes/strict Clippy. Both owned processes are closed; the integrated descendant now passes above.
+Fresh Unix execution gates readiness. [Hosted run 500](../target/validation/pr204-hosted500-refusal-20261113.json) refuses all 24 jobs before steps; Linux names billing, and [run 499](../target/validation/pr203-hosted499-refusal-20261113.json) retains all three platform billing annotations. PRs #198–204 stay draft; no unchanged rerun or check waiver.

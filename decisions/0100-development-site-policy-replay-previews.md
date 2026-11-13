@@ -54,6 +54,14 @@ rewind can change policy episodes and history even when final native products ma
 Rewind starts a fresh preview authority. Restoring an explicit private checkpoint
 preserves its recorded visited-state history; it cannot invent earlier evaluations.
 
+Known lease expiry is now serviced at each crossed modeled deadline before the
+next visited input evaluation. A one-second lease issued at T+2 expires at T+3
+even when the next cut is T+5. This is a replay-wrapper correction; the host-clock
+owner retains actual servicing stamps. It does not evaluate skipped scientific
+revisions, remove input-cadence dependence, or retime original stored history.
+[Coarse/fine, restoration, ordered-deadline, pressure and retained-natural checks](../../target/validation/policy-expiry-focused-validation-20261113.json)
+bind the scoped correction at `f0b8616`; original /1 readers remain.
+
 Keep this limitation visible in the client and preserve released /1 readers and
 original evaluation bodies. Deterministic historical policy evaluation remains
 open: it requires an explicit scientific-revision/expiry timeline and comparison
