@@ -15,8 +15,9 @@ transitions, retention, shared projection and admission. Regression evidence gov
 application qualification remains open.
 
 M1 has labelled authored/external/unselected association, fixed-depth sources and conditional
-arrivals through backend/client. Retained admitted coincident inputs still have three stations
-against the unchanged four-station minimum. M2–M4 have independent causal motion/MMI, original local
+arrivals through backend/client. Six retained stations support a five-station external-reference
+development source; physical admission remains scoped and system picks remain insufficient.
+M2–M4 have independent causal motion/MMI, original local
 ML, opt-in reference prediction/fusion/site previews, signed local messages, reconstruction and
 separate final reviews. M5 has default-off bounded live-shadow consumers. Calibration, scientific
 selection, later tracks and qualification remain open. [Product owners and remaining
@@ -24,21 +25,18 @@ work](planning/15-live-scientific-backend-console-integration-plan.md).
 
 ## Current source and validation
 
-- Published [candidate #195](https://github.com/wellivea1/seismic-code/pull/195):
-  `codex/stream-prepared-motion`, source `221f6d52fc458960aaaae31a84242b199253518c`, tree
+- [Repair #195](https://github.com/wellivea1/seismic-code/pull/195) merged normally as
+  `7e80ad1bfebb9e596bcf1670babfd1daf7bc14ea`, tree
   `a9e4450b03e3169e3eef4377346b9f8dfaf87d73`.
-- #175 and #177–185 merged. GitHub rejected #186 despite a clean local merge; normal ancestry-only
-  `e62ce6b` now makes #195 mergeable with every remaining stack commit. #186–195 target main; final
-  checks are executing after a test-only reconstruction scenario split. No production code or
-  timeout changed. Both repositories remain private; no force, administration override or gate
-  waiver.
+- #175 and #177–195 are merged. All original heads are verified ancestors; the clean primary
+  checkout fast-forwarded to main. [Integration record](../target/validation/repair-stack-merged-20261113.json).
+  Both repositories remain private; no force, administration override or gate waiver.
 - Last complete aggregate: clean `154e927`, [integrated
   validation](../target/validation/opus-replay-integrated-validation-20261113.json), 2318 Rust
   passes / 20 opt-in skips; 406 Python passes / 1 deselected.
-- Failed/cancelled aggregates remain preserved. The final post-review aggregate passes on clean
-  `154e927` with two compiler workers, serial tests and locked Python 3.14.7, including both
-  dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and references. Disk space is
-  available.
+- That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
+  and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
+  failed/cancelled results remain preserved; disk space is available.
 - Security fixes pin Tokio 1.53.3 and rustls-webpki 0.103.16 in root/fuzz graphs; compatible
   async-executor/clipboard-win patches replace yanked versions. Unrelated versions and dependency
   edges remain. The maintainer approved only three informational Linux accessibility exceptions
@@ -55,10 +53,11 @@ work](planning/15-live-scientific-backend-console-integration-plan.md).
   included: no isolated speed or whole-app memory qualification. Derived vectors remain;
   serialized-size accounting is a proxy. Terminal receipts govern old stale `running` summary
   fields.
-- [Native UI captures](../target/validation/six-station-native-ui-validation-20261113.json) verify
-  reconnect, accessible 450/570-second seeks, visible preparation feedback, original waveform
-  gaps/markers and readable compact pipeline columns. A genuine failing AccessKit regression
-  precedes the fix; 193 console checks/Clippy pass. Prior
+- [Native UI captures](../target/validation/six-station-v3-native-validation-20261113.json) verify
+  accessible seeks, same-client preparation completion, original conditional P/S cell values and
+  expired-field withholding. [Earlier captures](../target/validation/six-station-native-ui-validation-20261113.json)
+  retain reconnect, waveform gaps/markers and readable compact columns. A failing AccessKit
+  regression precedes the fix; 193 console checks/Clippy pass. Prior
   [UI](../target/validation/keyboard-native-validation-20261015.json) and
   [Sites](../target/validation/sites-screenshot-validation-v2-20261012.json) evidence remain.
   CPU-frame maxima 9.53 ms failure / scoped 7.21 ms pass stay recorded; GPU/input latency,
@@ -92,24 +91,15 @@ remain. Source-clock accuracy is unknown. The fixed 250 ms DJJ live case still f
 establishes no timely coverage. No threshold, split, protected criterion or scientific claim was
 relaxed.
 
-The old hosted [run 38844624028](https://github.com/wellivea1/seismic-code/actions/runs/38844624028)
-refused all 24 jobs before steps for billing and remains unchanged. The new [run
-43403467858](https://github.com/wellivea1/seismic-code/actions/runs/43403467858) executed real jobs,
-then Ubuntu exhausted its runner disk. The preserved
-[annotations](../target/validation/opus-replay-hosted-ubuntu-failure-20261113.json) identify the
-failure. Workflow-only `87b6240` disables incremental state and reduces debug storage; actionlint
-and five recovery checks pass under that profile. [Run
-43406068222](https://github.com/wellivea1/seismic-code/actions/runs/43406068222) passes all 24 jobs:
-Windows 2318 / Linux and macOS 2320 tests, quality and all 16 sanitizers. [Downloaded
-diagnostics](../target/validation/hosted475-artifact-validation-20261113.json) verify usable JUnit,
-LCOV for 307 source files and all three native traces; the original four Windows pins remain.
-Ancestry-only #195 [run
-43412194246](https://github.com/wellivea1/seismic-code/actions/runs/43412194246) passed 23 jobs;
-Windows passed 2317 tests and one combined reconstruction test hit its 60-second harness timeout.
-Test-only `221f6d5` separates its complete cases, preserving every scenario statement and deadline.
-Both pass locally in 29.938/28.599 seconds; strict Clippy passes. Fresh [run
-43419692776](https://github.com/wellivea1/seismic-code/actions/runs/43419692776) must finish before
-merge. SC-QG-04 records the usable supported-OS evidence. RT0 remains no-go pending [independent
+Latest repair [run 43419692776](https://github.com/wellivea1/seismic-code/actions/runs/43419692776)
+passes all 24 jobs: Windows 2319 / Linux and macOS 2321 tests, quality and all 16 sanitizers.
+[Seven usable artifacts](../target/validation/hosted487-artifact-validation-20261113.json) retain
+JUnit, LCOV and all three native traces; traces match the preceding same-OS artifacts byte for
+byte, including the original Windows pins. The two Windows reconstruction cases pass in
+34.765/34.136 seconds after a test-only split preserving every statement and deadline.
+Original billing, Ubuntu disk and combined-test timeout failures remain preserved; storage-only
+workflow changes and the previous [all-platform pass](../target/validation/hosted475-artifact-validation-20261113.json)
+remain scoped. SC-QG-04 records executed supported-OS evidence. RT0 remains no-go pending [independent
 review](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md), [host/clock
 remediation](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md) and activation. No new
 host mutation or live activation occurred.
@@ -142,12 +132,16 @@ host mutation or live activation occurred.
   grid over the same extent produces one provisional source, four revisions and separate P/S fields;
   model, minimum support, residual tolerance and work limits are unchanged. [Draft
   #196](https://github.com/wellivea1/seismic-code/pull/196), clean `aa79954`, publishes
-  source/tooling/UI changes; revised-grid replay and integrated checks are pending. Original
+  source/tooling/UI changes. Revised-grid Step/Seek/clock/rebuild equivalence passes, with all 30
+  original file hashes unchanged. Native source/P/S inspection and terminal withholding pass;
+  full `cargo xtask ci` is running. Five jobs in [hosted run
+  43420746266](https://github.com/wellivea1/seismic-code/actions/runs/43420746266) were refused before
+  steps for billing/spending limits; owner input is pending, with no retry. An additional M1 Max
+  review hit Claude's five-hour usage cap, not authentication; no result is claimed. Original
   payloads/configurations remain outside Git. [Scope and
   limits](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md).
 
 ## One next bounded action
 
-Finish the revised-grid M1 replay/native/aggregate checks in `codex/six-station-development`,
-retaining original references and scientific limits while the repair candidate executes hosted
-checks before integration.
+Finish M1 aggregate validation in `codex/six-station-development`; resolve the five hosted billing
+refusals before PR readiness, retaining original references and scientific limits.

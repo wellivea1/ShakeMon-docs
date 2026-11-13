@@ -10,11 +10,12 @@ explicit negative: its six-zero/eleven-pole response is unsupported, so it
 produces no corrected/resampled/canonical values and no physical sample-floor
 pass. This is not a six-station physical qualification.
 
-V2 backend replay equivalence and actual native inspection pass at their
+V2/v3 backend replay equivalence and actual native inspection pass at their
 declared scope. A denser development grid produces provisional external-source
-revisions and conditional P/S fields; its full replay/native and integrated
-checks remain pending below. M1, Gate B, detector selection and operational
-qualification are not completed by acquisition or component references.
+revisions and conditional P/S fields through the service/client, including
+original-cell inspection and terminal withholding. The integrated aggregate
+is running. Five hosted jobs were refused before steps for billing; owner input
+is pending. Gate B, detector selection and operational qualification remain open.
 
 ## Data, rights and information boundary
 
@@ -215,9 +216,38 @@ metadata-unavailable references remain unchanged. The v2 failure and v3 positive
 are preserved separately. Authored source consumers and strict backend Clippy
 pass. Clean `aa79954` and [draft #196](https://github.com/wellivea1/seismic-code/pull/196)
 contain the opt-in consumer; actual payloads/configurations remain private.
-Full v3 Step/Seek/clock/rebuild and native source inspection are still running
-or pending. A fitted development source does not establish location accuracy,
-system picking, calibrated uncertainty, Gate B/H2 or operational capability.
+The full v3 Step/Seek/clock/rebuild check passes on clean `aa79954`, terminal
+exit zero after 897.281 seconds. All complete native envelopes agree for direct
+seek, one-second steps, 137-second steps, backend playback and backward rebuild.
+All 30 original file hashes and the descriptor still match afterward. This is
+historical engineering equivalence, not a throughput or latency measurement.
+
+Actual native `aa79954` inspection shows one current provisional source, two
+conditional fields and six station observations at 570 seconds. The source
+panel preserves its external-reference basis, eight assigned onsets and
+uncalibrated qualification, separately from the one usable system onset and
+five excluded indeterminate assessments. The same client's opening indicator
+clears when preparation completes. Original P/S cell inspection binds source
+revision 5 and native cell row 32 / column 30. Displayed earliest/nominal/latest
+values match the original Rust fields to six displayed decimals, with total
+source/clock coverage explicitly unknown and no live countdown. Switching tracks
+clears the old held cell; the selected expired field withholds all retained
+values at 900 seconds. Six unmodified native captures, exact comparisons and
+launch/binary identities are retained in the
+[v3 native record](../../../target/validation/six-station-v3-native-validation-20261113.json).
+Owned review processes were stopped. This is automated inspection at returned
+1442×932 capture bounds, not independent AT, device/GPU or scientific review.
+
+The follow-up Opus 5.5 Max supplied-source review was refused by its five-hour
+usage limit (reset reported as 08:30 America/New_York); no review result is
+claimed for that attempt. The earlier authenticated repair review remains valid
+at its recorded scope. Direct implementation review found no further issue in
+the changed receipt/admission paths. Full `cargo xtask ci` is running on clean
+`aa79954`. Hosted run 43420746266 has five zero-step billing/spending refusals,
+preserved in `target/validation/m1-hosted488-five-refusals-20261113.json`; no retry
+has been attempted pending owner input. Already-started jobs continue. A fitted
+development source does not establish location accuracy, system picking,
+calibrated uncertainty, Gate B/H2 or operational capability.
 
 Private `physical-reference-v4` retains original execution plans/results,
 `SPF-v2-reference-{plan,result}.json`, `WSS-v2-reference-{plan,result}.json`,
