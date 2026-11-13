@@ -524,8 +524,36 @@ coverage. All three owned clients and the paused daemon are confirmed stopped;
 this cleanup does not qualify graceful writer drain, other devices/platforms,
 whole-process memory or operational use.
 
-A fresh tools-disabled Opus 5.5 Max architecture/churn review at `8b6fa64` is
-running after its stated usage reset. No new review conclusion is claimed yet.
-The next storage decision needs stage/schema retained-byte attribution; the
-first refused prefix does not measure final history size or RSS. Source payloads,
-scientific parameters, publication predicates and all guards remain unchanged.
+The [fresh Opus 5.5 Max review](../../../target/validation/claude-opus-5-5-independent-motion-architecture-20261113-review.txt)
+completes at `8b6fa64`, exit zero in 866.875 seconds, with actual model
+`claude-opus-5-5` and zero tool-use events. Its [execution record](../../../target/validation/claude-opus-5-5-independent-motion-architecture-20261113-execution.json)
+pins the supplied software excerpts and tools-disabled scope. This is an
+implementation consultation, not independent qualification or scientific review.
+
+Adjudication against source accepts a test-only stage/schema census before any
+storage change; [planning/15](../../planning/15-live-scientific-backend-console-integration-plan.md#s4--ground-motion-intensity-and-monitored-site-impact)
+now makes that order explicit. The measured first-over-budget prefix cannot
+identify the dominant schema, unappended tail or peak RSS. One review statement
+needs correction: the 12,183-byte overshoot is not the candidate append's measured
+size; it is only the excess above capacity. Repetition and per-product gzip are
+visible, but their contribution remains unmeasured. A counting encoder can size
+the derived tail without retaining another compressed history or adopting it.
+
+The review's float concern is already covered: workspace serde_json explicitly
+enables `float_roundtrip`, and the retained-body tests include exact finite-bit
+round trips, subnormal/large values and original body identities. The conditional
+missing-lease-event concern is not a demonstrated producer defect: station motion
+already schedules explicit expiry operations, drains them, and the nowcast timeline
+consumes them. Existing authored checks exercise expiry. The new natural consumer
+does omit an explicit per-input unexpired/current-parent assertion; that coverage
+improvement and an assertion in the authored direct test are prepared separately.
+The MMI-only fixture exposes a contradictory empty-state predicate; its failing
+regression and minimal correction are pending the running aggregate's completion.
+
+Fresh/reused arrival IDs agree because `source.product_id` is assigned exactly
+`{id}.source`; no mismatch is established. The existing /1 lineage contract does
+not acquire a new payload-hash requirement from this review. Long product-supplied
+map qualifications and whole-process memory remain unqualified; the short direct
+key's native screenshots do not close those gaps. No speculative schema/lineage
+or storage rewrite is made. Scientific parameters, publication predicates and all
+guards remain unchanged.

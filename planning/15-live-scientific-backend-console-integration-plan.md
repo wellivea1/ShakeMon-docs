@@ -260,6 +260,17 @@ observation update/fusion, spatial/site applicability and
 monitored-site impact remain open. The
 station conversion does not depend on completing the source-prediction branch below.
 
+For the natural combined source/ML+motion integration, measure the existing
+retained-byte refusal before changing storage. A bounded opt-in test beside the
+existing preparation tests should reuse the production stage order, account for
+per-schema count/raw/encoded bytes and stage subtotals, and identify the first
+refused append plus the complete would-be total without adopting any products.
+Use a counting encoder rather than retaining another encoded history; preserve
+the existing guard and decoded bodies. Measure process working set separately
+from retained bytes. Only demonstrated byte or transient-memory attribution
+justifies a storage-granularity or streaming change. This engineering probe adds
+no released schema, CLI, scientific qualification or alternative publication path.
+
 ```text
 causal station PGA/PGV observations
 ├─ finite-window station MMI inspection (separate PGA/PGV bases)
@@ -670,8 +681,10 @@ locator/arrival consumer exists.
 4. Delivered development diagnostics on two fixed coincident DJJ/PASC/GSC
    windows, retaining exact system/reference/catalog identity and time comparisons.
    Per-file schema-6 StationXML URLs preserve retrieval provenance; original
-   assessments and the four-station fitter minimum remain. Three retained stations
-   produce no source; larger supported coverage is still needed for a natural fit.
-   STATUS owns the compact result. No accuracy, calibrated coverage, qualified H2 or
+   assessments and the four-station fitter minimum remain. Initial three-station
+   windows produce no source; the later permitted six-station development window
+   supports a provisional external-reference fit under the declared revised grid.
+   System-onset support remains insufficient. STATUS owns the compact result.
+   No accuracy, calibrated coverage, qualified H2 or
    warning-latency claim follows. S2 labels/continuous evaluation/Gate B/frozen
    protected selection proceed as a separate lane.
