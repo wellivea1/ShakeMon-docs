@@ -279,3 +279,70 @@ Private `physical-reference-v4` retains original execution plans/results,
 and its frozen positive/negative results remain unchanged. Broader admission,
 scientific accuracy, calibration, expert labels and qualification are not
 inferred from these new checks.
+
+## Local-ML development consumer and finite-WA reference
+
+The next private descriptor, `six-station-session-v4-local-ml.json`, has SHA-256
+`4c8a7bb2b373d5b52b3c0ceb5a32626f8833f383488c28a1057c50ef9822b958`.
+Relative to v3 it changes only the session identity and enables the existing
+`station_motion_development.local_magnitude_development` consumer. The original
+30 file identities, source grid/model, fixed depth, minimum support, residual
+tolerance and all work limits remain. Both source tracks retain
+`maximum_updates: 64`; indeterminate system onsets remain excluded. There is no
+new acquisition, holdout, calibration or selected detector.
+
+On `ea4db80` with the test-consumer diff recorded in the
+[v4 validation receipt](../../../target/validation/coincident-local-ml-v4-validation-20261113.json),
+seven authored source checks and strict backend Clippy pass. The natural source
+consumer then exits 101 after 399.907 seconds with
+`development source: magnitude revision capacity exceeded; no prefix adopted`.
+The complete source run is refused. Its old result writer followed the failing
+`?`, so no source-result JSON was produced. The terminal log and exact source/
+working-diff identities remain in the receipt. This is a revision-count refusal,
+not a demonstrated retained-byte failure or a positive natural magnitude result.
+
+Separately, the existing actual-consumed finite Wood–Anderson reference test
+passes on the same descriptor. Its unchanged independent SciPy checker also
+passes, preserving the original coefficient-bit/hash, grid, reset and numerical
+checks and tolerances. The checker SHA-256 remains
+`6cf15580aa09d8e404987d95f64d6c35abfcb7c4a656df751e677ec45d20eaa8`.
+The retained 27,498,320-byte native-vector export has SHA-256
+`2202122568bcbbb0a7970e6538fd109ac3fcfc335872561bdf8dd8c1ab393e11`.
+
+| Consumed finite-WA comparison | Result |
+| --- | --- |
+| Waveform windows / valid vectors / scalar checks | 5,436 / 137,886 / 413,658 |
+| Maximum absolute difference | 5.204170427930421e-18 metres |
+| Original input units | `M/S` and `M/S**2` |
+| Unavailable windows / explicit resets | 2,677 / 1,718 |
+
+This establishes the declared finite computation on these development inputs.
+It does not establish natural ML accuracy, source uncertainty, calibration,
+distribution/saturation behavior, detector selection, captured latency or
+operational qualification. The original physical admission exclusions remain.
+
+A fresh supplied-source Opus 5.5 Max review completes with exit zero in 923.36
+seconds. Its [adjudication](../../../target/validation/claude-opus-5-5-m2-source-retention-20261113-adjudication.json)
+supports fixing the existing natural-test writer and counting revision-change
+causes before selecting a retention change. The one 2,689.5 MB process
+working-set sample came from the uncompacted public `DetectionRun` test path;
+it is not a controlled peak or a measurement of production source-vector
+retention. Incremental emission alone would not change the count refusal.
+Current source/arrival revision anchors, capacities and scientific criteria are
+preserved. No new source emission path or complete M2 result is claimed.
+
+The focused test-consumer increment is now `bebe2ff`, based on draft #198's
+`f16b7cc`; [writer validation](../../../target/validation/coincident-local-ml-writer-validation-20261113.json)
+records seven authored passes / three opt-in skips, strict backend Clippy and an
+early occupied-output refusal that leaves the existing file unchanged before
+archive verification. Successful output borrows original envelopes through a
+buffered writer; the source cap, predicate, models and consumed input bytes are
+unchanged. The same natural v4 case still exits 101 after 432.765 seconds, now
+retaining the exact refusal and detection/support context in a 3,829-byte JSON
+record, SHA-256 `3fb0d018288fb7022200947f0f81b546ba586e76925f39c0a47fcc95ef6eae71`.
+Its ten supported references at five stations, 5,436 frames and finite-WA
+window/sample/reset counts agree with the earlier reference. No source prefix
+is recorded. This verifies refusal diagnostics; successful natural source/ML
+output and the added actual-input hash assertions remain unexercised on this
+refused case. Next, count revision causes before choosing a semantic or capacity
+change. This increment does not establish a passing aggregate or merge readiness.

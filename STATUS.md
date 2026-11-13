@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Sol continues the existing causal local-ML consumer on retained six-station inputs, preserving
-waveforms, causal availability, uncertainty and bounded refusal. Complete the next integrated
-aggregate before readiness; billing repair remains external, with no unchanged refusal retries.
+Count local-ML revision causes on the same six-station inputs without changing caps or source/arrival anchors.
+[Writer and finite-WA evidence](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md) retains the current bounded refusal. A fresh aggregate
+and Unix checks remain required before readiness; billing repair is external, with no unchanged retries.
