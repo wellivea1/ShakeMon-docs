@@ -434,5 +434,15 @@ review daemon are confirmed stopped; cleanup does not verify graceful writer dra
 The native inspection helper truncates long accessibility trees, and the existing
 headless check uses a large logical canvas. Neither qualifies independent AT,
 other devices/scales, GPU/input latency, whole-app memory or operational use.
-The fresh aggregate now runs separately at `fdbe524`; no aggregate pass or fresh
-hosted Unix execution is claimed here.
+The subsequent [complete aggregate](../../../target/validation/local-ml-v5-integrated-validation-20261113.json)
+passes at clean `fdbe524`, tree `642e4b5f3f013b6dc53c62be0bc49213f78e6103`:
+2,340 Rust passes / 21 opt-in skips and 406 Python passes / one deselected.
+Both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and
+numerical/parser references pass; exit zero in 2055.594 seconds. This is the
+integrated descendant of all review-197 fixes plus four M2 commits, not an
+exact-`f16b7cc` aggregate or fresh Unix execution. The completion assessment
+still has 20 implemented / 52 partial / 24 not implemented required rows, zero
+invalid/stale rows and `software_complete=false`; no criterion changed.
+[Draft PR #199](https://github.com/wellivea1/seismic-code/pull/199) publishes only
+the seven-file M2 increment over #198. Both remain draft pending fresh Linux/
+macOS checks of the new Unix endpoint code; hosted billing refusal is unchanged.

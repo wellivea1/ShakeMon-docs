@@ -10,7 +10,7 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 software completion is distinct from operational qualification.
 
 M2 local-ML's natural consumer passes with the measured finite engineering budget, original
-payload/typed-input/parent hash and lease checks; native inspection passes and the aggregate runs. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+payload/typed-input/parent hash and lease checks; native inspection and the aggregate pass. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -33,10 +33,10 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
 - Review candidate `f16b7ccc388f01e0c3c87c2ba243fe7cf50360ce`, tree
   `d3692efecc2500b658ee6fd70954a29743201a3e`, is clean and unmerged. [Validation receipt](../target/validation/review197-remediation-validation-20261113.json)
   records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
-  correction with five focused passes and strict Clippy. No complete aggregate pass is claimed;
-  Sol owns the next integrated aggregate before readiness. Earlier failures remain preserved.
-- Last complete aggregate remains [clean `aa79954`](../target/validation/six-station-m1-integrated-validation-20261113.json):
-  2320 Rust passes / 21 skips; 406 Python passes / 1 deselected, exit zero in 2250.125 seconds.
+  correction with five focused passes and strict Clippy. The complete integrated descendant
+  now passes below; this is not an exact-head aggregate or fresh Unix execution.
+- Last complete aggregate is [clean `fdbe524`](../target/validation/local-ml-v5-integrated-validation-20261113.json), [draft #199](https://github.com/wellivea1/seismic-code/pull/199) over #198:
+  2340 Rust passes / 21 skips; 406 Python passes / 1 deselected, exit zero in 2055.594 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Finish the fresh integrated aggregate at `fdbe524` and fix concrete failures; [execution](../target/validation/local-ml-v5-integrated-ci-20261113-execution.json) is running.
-[Native review](../target/validation/local-ml-v5-native-validation-20261113.json) passes available/withheld/expired ML and same-service reconnect; the source branch is published.
-Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PR #198 stays draft.
+Exercise existing independent station MMI/direct-motion consumers with the same retained natural inputs and declared authored development configuration.
+[Native review](../target/validation/local-ml-v5-native-validation-20261113.json) passes available/withheld/expired ML and same-service reconnect; [aggregate execution](../target/validation/local-ml-v5-integrated-ci-20261113-execution.json) passes.
+Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199 stay draft.
