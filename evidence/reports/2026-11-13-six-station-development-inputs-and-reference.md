@@ -466,5 +466,37 @@ exceeded; no prefix adopted`. Both runs and empty result files remain preserved.
 The existing direct preparation deadline is 120 seconds; total command times
 also include archive and upstream preparation and do not measure that stage.
 No passing combined consumer, numerical comparison or native screenshots are
-claimed. The same descriptor/production code is now being checked in an optimized
-release build before choosing an implementation change; no guard was increased.
+claimed for those debug runs. The [optimized repeat](../../../target/validation/natural-mmi-direct-release-refusal-20261113.json)
+passes the direct stage's deadline, then refuses combined replay adoption at
+268,447,639 retained bytes against the existing 268,435,456-byte budget. This is
+the first reported over-budget prefix, not the complete history size or peak RSS.
+The test runs for 76.96 seconds; its 316.843-second command also includes release
+compilation. No guard was increased and incremental emission alone is not shown
+to resolve an encoded retained-history limit.
+
+The subsequent source-independent descriptor keeps the same original files,
+station processing, MMI/direct parameters and guards, but explicitly disables
+source/system-source/local-ML consumers. Its SHA-256 is
+`68d3d50327bbbd4c978bca60bcd93d7be9692dd32d00a1d97e8924b8fd1e92fc`.
+Two initial independent runs reach the snapshot checks but fail invalid test
+expectations: station leases remain valid beyond the 900-second raw input span,
+and this mode pauses its terminal cursor there. Changing the input span or
+inventing expiry would misstate that clock boundary. Test-only `fa336ed` checks
+the acknowledged cuts and actual unexpired parent/child leases instead; both
+invalid assertions and original empty outputs remain retained.
+
+The [complete independent consumer](../../../target/validation/natural-independent-mmi-direct-validation-20261113.json)
+passes at clean `fa336ed` in 124.219 seconds including compilation (test 100.78 s),
+with no production changes from passing `fdbe524`. Seven authored checks and
+strict backend Clippy also pass. The original 3,617,082-byte snapshot array has
+SHA-256 `1e3d4c63635c81cef7320508e69ed89b47b458929efffda24ff1a391890c21c1`.
+At 545/570/900 seconds the unchanged frozen direct checker and existing offline
+MMI scalar owner verify 26 station conversions, ten unavailable conversions,
+96 direct cells (20 supported / 76 missing) and 36 original hash/revision/lineage
+references, including repeated inputs. Observed arithmetic/distance differences
+are zero. These are three engineering cuts, not independent statistical evidence
+or a whole-session accuracy/calibration result. Both fields remain independent of
+sources, PGA/PGV remain separate and total uncertainty is unknown. Later natural
+lease expiry is not exercised; existing authored expiry evidence remains separate.
+Native independent inspection is pending the optimized daemon build. The combined
+source/ML+motion history remains refused and is not repaired by this separate pass.
