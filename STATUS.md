@@ -107,7 +107,7 @@ host mutation or live activation occurred.
 Review #197 runs [491](https://github.com/wellivea1/seismic-code/actions/runs/43444199903) and
 [492](https://github.com/wellivea1/seismic-code/actions/runs/43445482127) each refused all 24 jobs
 before steps for payment/spending limits. [Current run 493](https://github.com/wellivea1/seismic-code/actions/runs/43451471061)
-has 23 such refusals and one queued, unexecuted macOS test; [annotations](../target/validation/review197-hosted493-refusals-20261113.json).
+also refused all 24 jobs before execution; the [final macOS annotation](../target/validation/review197-hosted493-final-macos-20261113.json) confirms the same billing limit.
 New Unix code needs fresh Linux/macOS execution; prior passes cannot substitute. PR #198 stays
 draft. No unchanged rerun, account modification or check waiver was attempted.
 
