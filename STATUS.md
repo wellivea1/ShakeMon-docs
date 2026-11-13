@@ -6,22 +6,21 @@ The maintainer renewed the full M1–M7 software-completion campaign: all 96 req
 applicable evidence, final `cargo xtask ci` and a `software_complete=true` verdict with zero
 invalid/stale rows. Intermediate fixes, tests and PRs are checkpoints. [GOAL_PROMPT](GOAL_PROMPT.md)
 remains stable; [planning/03](planning/03-iterative-build-plan.md) and
-[planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation
-and integration. Software completion is distinct from operational qualification.
+[planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
+software completion is distinct from operational qualification.
 
-Current work integrates [review #176](https://github.com/wellivea1/seismic-code/issues/176)
-replay/UI repairs and bounded preparation: clock/execution ownership, cancellable atomic
-transitions, retention, shared projection and admission. Regression evidence governs fixes; broad
-application qualification remains open.
+Current work addresses [review #197](https://github.com/wellivea1/seismic-code/issues/197) in
+[draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
+composed replay responses, endpoint safety and bounded durable-site execution. Policy history
+explicitly remains an interactive preview of visited playback states. Deterministic historical
+policy evaluation and broad application qualification remain open.
 
 M1 has labelled authored/external/unselected association, fixed-depth sources and conditional
-arrivals through backend/client. Six retained stations support a five-station external-reference
-development source; physical admission remains scoped and system picks remain insufficient.
-M2–M4 have independent causal motion/MMI, original local
-ML, opt-in reference prediction/fusion/site previews, signed local messages, reconstruction and
-separate final reviews. M5 has default-off bounded live-shadow consumers. Calibration, scientific
-selection, later tracks and qualification remain open. [Product owners and remaining
-work](planning/15-live-scientific-backend-console-integration-plan.md).
+arrivals. Six stations support a five-station external-reference development source; physical
+admission remains scoped and system picks insufficient. M2–M4 have causal motion/MMI, local ML,
+opt-in reference prediction/fusion/site previews, signed messages, reconstruction and final reviews.
+M5 has default-off bounded live-shadow consumers. Calibration, selection, later tracks and
+qualification remain open; [product owners](planning/15-live-scientific-backend-console-integration-plan.md).
 
 ## Current source and validation
 
@@ -30,47 +29,50 @@ work](planning/15-live-scientific-backend-console-integration-plan.md).
   `0d77a16820dd49df802982acf1ed73a91ea6ef60`; the clean primary checkout matches main.
 - #175 and #177–196 are merged. All original repair heads are verified ancestors;
   [repair integration](../target/validation/repair-stack-merged-20261113.json) and
-  [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain exact identities.
-  Both repositories remain private; no force, administration override or gate waiver.
-- Last complete aggregate: clean `aa79954`, [integrated
-  validation](../target/validation/six-station-m1-integrated-validation-20261113.json), 2320 Rust
-  passes / 21 opt-in skips; 406 Python passes / 1 deselected, terminal exit zero in 2250.125 seconds.
+  [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain identities; both repositories remain private.
+- Review candidate `f16b7ccc388f01e0c3c87c2ba243fe7cf50360ce`, tree
+  `d3692efecc2500b658ee6fd70954a29743201a3e`, is clean and unmerged. [Validation receipt](../target/validation/review197-remediation-validation-20261113.json)
+  records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
+  correction with five focused passes and strict Clippy. No complete aggregate pass is claimed;
+  Sol owns the next integrated aggregate before readiness. Earlier failures remain preserved.
+- Last complete aggregate remains [clean `aa79954`](../target/validation/six-station-m1-integrated-validation-20261113.json):
+  2320 Rust passes / 21 skips; 406 Python passes / 1 deselected, exit zero in 2250.125 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
-- Security fixes pin Tokio 1.53.3 and rustls-webpki 0.103.16 in root/fuzz graphs; compatible
+- Security fixes pin Tokio 1.53.3, rustls-webpki 0.103.16 and candidate rustix 1.1.6 in root/fuzz graphs; compatible
   async-executor/clipboard-win patches replace yanked versions. Unrelated versions and dependency
   edges remain. The maintainer approved only three informational Linux accessibility exceptions
   (RUSTSEC-2026-0370/0371/0372) while AccessKit still requires zbus 5; [ADR-0032
   amendment](decisions/0032-rust-native-visualization-stack.md#maintainer-approved-maintenance-review--2026-11-13).
   Accessibility features and other dependency controls remain.
-- The post-review change passes 534 backend/daemon/console checks, an additional exact
-  reconnect/open-retry scenario, formatting and strict consumer Clippy. Earlier failed/superseded
-  checks remain.
+- Review #197 has failing-before/passing-after accumulated-state/reconnect, composed-count/byte
+  and restored-policy capacity regressions. Focused publication/replay, writer failure/timeout,
+  actual daemon shutdown and Windows listener-fault checks pass, with strict consumer Clippy.
+  One durable-site worker keeps replay/reconnect live; uncertain writes latch and drain without
+  late adoption. Uninterruptible filesystem I/O can delay orderly shutdown. Existing readers stay.
+- [Native policy inspection](../target/validation/review197-policy-native-validation-20261113.json)
+  at `d241079` verifies readable wrapped playback-history text, authored evidence and disabled
+  notification/protective capabilities. Only Unix dependencies and a test fixture changed afterward.
+  [ADR-0100](decisions/0100-development-site-policy-replay-previews.md) records path dependence;
+  SC-AP-03 remains partial. The initial aggregate stopped at RUSTSEC-2026-0486; both dependency
+  checks pass after the minimal 1.1.6 patch, with no advisory waiver.
 - [Preparation memory](../target/validation/stream-prepared-validation-20261016.json): all 2773
-  original envelopes/times/operations/order and the complete summary match. On `93a47e2`, 12 focused
-  checks and strict consumer Clippy pass. One Windows debug process peaks at 602 MB versus 3.11 GB;
-  allocation peak is 540 MB versus 2.68 GB; schedule retention stays 109.7 MB. JSON optimization is
-  included: no isolated speed or whole-app memory qualification. Derived vectors remain;
-  serialized-size accounting is a proxy. Terminal receipts govern old stale `running` summary
-  fields.
+  original envelopes/times/operations/order and summary match. One Windows debug process peaks
+  at 602 MB versus 3.11 GB; allocation peak 540 MB versus 2.68 GB; retained schedule 109.7 MB.
+  JSON optimization is included; derived vectors remain and byte accounting is a proxy.
+  No isolated speed or whole-app memory qualification. Terminal receipts govern stale run fields.
 - [Native UI captures](../target/validation/six-station-v3-native-validation-20261113.json) verify
   accessible seeks, same-client preparation completion, original conditional P/S cell values and
   expired-field withholding. [Earlier captures](../target/validation/six-station-native-ui-validation-20261113.json)
-  retain reconnect, waveform gaps/markers and readable compact columns. A failing AccessKit
-  regression precedes the fix; 193 console checks/Clippy pass. Prior
-  [UI](../target/validation/keyboard-native-validation-20261015.json) and
-  [Sites](../target/validation/sites-screenshot-validation-v2-20261012.json) evidence remain.
+  retain reconnect, waveform gaps/markers and readable compact columns; AccessKit regression
+  precedes its fix. Prior UI/Sites receipts remain preserved.
   CPU-frame maxima 9.53 ms failure / scoped 7.21 ms pass stay recorded; GPU/input latency,
   devices/scales, whole-app RSS and independent AT review remain open.
-- After renewed sign-in, the fresh Opus 5.5 Max supplied-source review completed. Two defects were
-  reproduced and fixed: connection closure no longer abandons checkpoint acknowledgement, and stale
-  retries recover the current cut. Genuine checkpoint deadlines still latch; writer acknowledgement
-  is serialized across reconnects. Its final-clock concern was already handled by `advance_to`, now
-  confirmed by a regression. Production JSON features, preparation cancellation/ receipt headroom
-  and activation side effects were checked within supplied scope. This is static advice and
-  engineering verification, not independent numerical or operational qualification. [Review
-  result](../target/validation/claude-opus-5-5-integrated-replay-retry1-20261113.txt).
+- The [Opus 5.5 Max supplied-source review](../target/validation/claude-opus-5-5-integrated-replay-retry1-20261113.txt)
+  preceded fixes for abandoned checkpoint acknowledgement and stale retries. Real deadlines remain
+  latched and acknowledgement is serialized. Static advice and engineering checks do not establish
+  independent numerical or operational qualification.
 
 ## Scientific evidence and exact remaining dependencies
 
@@ -92,18 +94,22 @@ remain. Source-clock accuracy is unknown. The fixed 250 ms DJJ live case still f
 establishes no timely coverage. No threshold, split, protected criterion or scientific claim was
 relaxed.
 
-Latest repair [run 43419692776](https://github.com/wellivea1/seismic-code/actions/runs/43419692776)
+Prior repair [run 43419692776](https://github.com/wellivea1/seismic-code/actions/runs/43419692776)
 passes all 24 jobs: Windows 2319 / Linux and macOS 2321 tests, quality and all 16 sanitizers.
 [Seven usable artifacts](../target/validation/hosted487-artifact-validation-20261113.json) retain
-JUnit, LCOV and all three native traces; traces match the preceding same-OS artifacts byte for
-byte, including the original Windows pins. The two Windows reconstruction cases pass in
-34.765/34.136 seconds after a test-only split preserving every statement and deadline.
-Original billing, Ubuntu disk and combined-test timeout failures remain preserved; storage-only
-workflow changes and the previous [all-platform pass](../target/validation/hosted475-artifact-validation-20261113.json)
-remain scoped. SC-QG-04 records executed supported-OS evidence. RT0 remains no-go pending [independent
+JUnit, LCOV and all three native traces, identical to preceding same-OS artifacts. The Windows
+reconstruction cases pass in 34.765/34.136 seconds with unchanged statements/deadlines. Original
+billing, disk and timeout failures remain preserved. RT0 remains no-go pending [independent
 review](evidence/reports/2026-08-30-parser-security-review-commissioning-inventory.md), [host/clock
 remediation](evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md) and activation. No new
 host mutation or live activation occurred.
+
+Review #197 runs [491](https://github.com/wellivea1/seismic-code/actions/runs/43444199903) and
+[492](https://github.com/wellivea1/seismic-code/actions/runs/43445482127) each refused all 24 jobs
+before steps for payment/spending limits. [Current run 493](https://github.com/wellivea1/seismic-code/actions/runs/43451471061)
+has 23 such refusals and one queued, unexecuted macOS test; [annotations](../target/validation/review197-hosted493-refusals-20261113.json).
+New Unix code needs fresh Linux/macOS execution; prior passes cannot substitute. PR #198 stays
+draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## Standing lanes and M1 input work
 
@@ -114,16 +120,12 @@ host mutation or live activation occurred.
   handle is established. CC BY 4.0, Epos-France (1962), RLBP, DOI 10.15778/RESIF.FR.
 - Under [ADR-0031](decisions/0031-ci-corpus-source-and-retrieval-budget.md), new private development
   inputs for GR2/SPF/WSS on 2017-073 were availability-checked through seven bounded S3 listings.
-  Three StationXML and nine waveform objects were acquired with receipts; the original pinned
-  catalog/phase versions are retained. Nine unique historical HH epochs have 100 Hz M/S responses.
-  [Provider
-  configuration](../../seismic-corpus-private/scedc-ci/m1-coincident-development-20261113/provider-config.json)
-  records source-specific terms, citations, limits and private retention. Twelve native-reader
-  checks admit 254,925 records with zero rejected records or unresolved/ambiguous epoch joins;
-  recorded gaps/overlaps remain explicit. The native metadata tool now emits original epoch hashes
-  (60 tests and strict Clippy pass). Chained original-receipt support passes 77 example tests;
-  isolated original-request subsets pass 22 consumer checks and strict Clippy. Independent
-  source-header phase checks corrected new declarations without shifting samples or tolerances.
+  Three StationXML and nine waveform objects retain original receipts and pinned catalog/phases;
+  nine HH epochs have 100 Hz M/S responses. [Provider configuration](../../seismic-corpus-private/scedc-ci/m1-coincident-development-20261113/provider-config.json)
+  records terms, citations, limits and private retention. Twelve native-reader checks admit
+  254,925 records with zero rejected records or unresolved/ambiguous epoch joins; gaps/overlaps
+  remain explicit. Original epoch/hash and receipt-subset checks pass. Independent source-header
+  phase checks corrected declarations without shifting samples or tolerances.
   SPF/WSS numerical references pass with 34,450/34,451 samples after the unchanged guards. GR2's
   6-zero/11-pole response stays unavailable; independent raw/scalar and no-fallback checks pass, not
   physical admission. The six-station / 18-channel descriptors bind all 30 original files. V2
@@ -131,22 +133,18 @@ host mutation or live activation occurred.
   usable system onset and five excluded indeterminate picks cannot supply four-station support. V2's
   coarse grid produces zero births from ten external references at five stations. V3's uniform 63×63
   grid over the same extent produces one provisional source, four revisions and separate P/S fields;
-  model, minimum support, residual tolerance and work limits are unchanged. [Merged
-  #196](https://github.com/wellivea1/seismic-code/pull/196), clean `aa79954`, publishes
-  source/tooling/UI changes. Revised-grid Step/Seek/clock/rebuild equivalence passes, with all 30
-  original file hashes unchanged. Native source/P/S inspection and terminal withholding pass;
-  full `cargo xtask ci` passes. [Hosted run
+  model, minimum support, residual tolerance and work limits are unchanged. Revised-grid
+  Step/Seek/clock/rebuild equivalence and native source/P/S/terminal inspection pass, with all 30
+  original file hashes unchanged. [Hosted run
   43420746266](https://github.com/wellivea1/seismic-code/actions/runs/43420746266) passes 19 executed
   jobs, including all three platforms; five unchanged sanitizer jobs were refused before steps
   for billing. The existing fallback uses their prior executed results after a [700-input
-  comparison](../target/validation/m1-billing-fallback-input-comparison-20261113.json); refused jobs
-  remain nonexecuted, with no retry or check-setting change. An additional M1 Max
-  review hit Claude's five-hour usage cap, not authentication; no result is claimed. Original
-  payloads/configurations remain outside Git. [Scope and
-  limits](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md).
+  comparison](../target/validation/m1-billing-fallback-input-comparison-20261113.json); refusals remain
+  nonexecuted. An additional M1 Max review hit its usage cap; no result is claimed. Original
+  payloads/configurations stay outside Git; [scope and limits](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md).
 
 ## One next bounded action
 
-Exercise the existing causal local-ML consumer on the same retained six-station inputs, preserving
-original waveforms, causal availability, uncertainty and bounded refusal. Billing repair remains
-external; do not retry unchanged refusals.
+Sol continues the existing causal local-ML consumer on retained six-station inputs, preserving
+waveforms, causal availability, uncertainty and bounded refusal. Complete the next integrated
+aggregate before readiness; billing repair remains external, with no unchanged refusal retries.

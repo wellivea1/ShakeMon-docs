@@ -307,6 +307,15 @@ reconstruction reuses its original owner; [ADR-0102](../decisions/0102-developme
 threshold, posterior/total-uncertainty qualification or notification authority.
 Regional/qualified policy, qualified durability and applicable C3 gates remain.
 
+The current policy consumer is an interactive preview of visited playback states.
+It evaluates the final native state of each published cut; a step or seek can skip
+an intermediate threshold excursion. Step size, speed, servicing cadence and rewind
+can therefore change decisions/history. Explicit checkpoint recovery preserves the
+recorded visited-state history. Deterministic historical policy evaluation remains
+open until an explicit revision/expiry timeline and cross-navigation episode/history
+checks pass; native-envelope replay equivalence is insufficient. See the
+[ADR-0100 clarification](../decisions/0100-development-site-policy-replay-previews.md#visited-state-semantics-clarified-after-review-197--2026-11-13).
+
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).
 Original /3 message bytes, product identities and replay clocks remain intact.

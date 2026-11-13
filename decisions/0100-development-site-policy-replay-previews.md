@@ -43,6 +43,23 @@ Input leases, sample-age deadlines and nominal arrival requirements cap leases.
 Expired unchanged evidence cannot resurrect an episode; a new original input
 may start a new episode.
 
+### Visited-state semantics clarified after review #197 — 2026-11-13
+
+This consumer is an interactive preview of the playback states actually visited.
+Each published cut evaluates the resulting native state once; it does not evaluate
+every intermediate scientific revision crossed by a larger step or seek. A short
+threshold excursion can therefore issue and retain a decision during fine steps
+but remain unevaluated during a direct seek. Playback speed, servicing cadence and
+rewind can change policy episodes and history even when final native products match.
+Rewind starts a fresh preview authority. Restoring an explicit private checkpoint
+preserves its recorded visited-state history; it cannot invent earlier evaluations.
+
+Keep this limitation visible in the client and preserve released /1 readers and
+original evaluation bodies. Deterministic historical policy evaluation remains
+open: it requires an explicit scientific-revision/expiry timeline and comparison
+of episodes and history across direct seek, fine/coarse steps, accelerated playback
+and backward reconstruction. Native-product equivalence alone cannot close it.
+
 The saved-site consumer receives `eew.product.site-policy-preview/1` with original
 reference hashes, profiles, evaluations, the existing /1 checkpoint and recorded
 history. It validates received values against original inputs and shows backend
