@@ -346,3 +346,69 @@ is recorded. This verifies refusal diagnostics; successful natural source/ML
 output and the added actual-input hash assertions remain unexercised on this
 refused case. Next, count revision causes before choosing a semantic or capacity
 change. This increment does not establish a passing aggregate or merge readiness.
+
+### Revision-cause diagnostics and bounded publication budget
+
+Published source `6c310fa` adds only private change-category counters and context
+to the existing magnitude-capacity refusal. The whole-observation comparison,
+source/arrival anchors, capacities, numerical algorithms and emitted payloads are
+unchanged. [Diagnostic validation](../../../target/validation/local-ml-revision-causes-validation-20261113.json)
+retains three focused passes (classification, complete refusal counts and
+deterministic authored waveform/source/lease behavior), strict backend/daemon/
+console Clippy and the original failed commands. The first authored refusal
+fixture did not reach 64; only that fixture's limit was reduced to eight to
+exercise the guard.
+
+The unchanged natural v4 descriptor still fails, exit 101 in 433.516 seconds.
+At relative `549798391000` ns it has attempted 65 magnitude revisions against
+64: four aggregate estimate/availability changes, one station-result change and
+60 remaining observation changes. Categories are exclusive in that priority;
+the refused attempt is included. No source prefix is adopted or recorded.
+“Other observation” includes support/provenance details and is not permission to
+discard arbitrary fields or future schema additions.
+
+The [v5 engineering preflight](../../../target/validation/local-ml-v5-budget-preflight-20261113.json)
+keeps the existing conservative publication predicate. Original motion payloads
+carry timing/quality extensions, so suppressing a broad diagnostic category
+would require a separately reviewed publication contract. Instead, the existing
+finite external-reference source count setting is sized from retained development
+inputs: 499 distinct waveform/expiry/published-source times in the original
+one-source active interval, plus all ten original phase-update times added
+conservatively, give at most 509 revision opportunities under the unchanged
+lease/fitting semantics. The next power of two is 512, within the existing
+1–1024 configuration range. System-source count remains 64; scientific models,
+grid/depth, minimum support, residual tolerance, raw files, other work/product/
+sample/deadline limits and original v4 evidence remain unchanged. This is an
+exposed-development engineering capacity choice, not protected threshold tuning.
+
+The new private descriptor changes only its session identity and that count
+setting; SHA-256 is
+`1db0c4481254362b3f9e48adf9632a6325f0cb1a6e548401736c4f1f8c2595c3`.
+A targeted follow-up Opus Max consultation was refused by its five-hour usage
+limit (reset 13:30 America/New_York), not authentication. Its exact
+[execution record](../../../target/validation/claude-opus-5-5-m2-publication-contract-20261113-execution.json)
+claims no review result. The earlier completed Max advice remains the consulted
+basis for measuring first and avoiding an unneeded emission rewrite.
+
+The first v5 run computed and retained a complete source output, then failed
+the newly exercised typed-motion digest assertion. The original full-payload
+digest matched. Inspection established that the original payload also includes
+frame/orientation/health extensions absent from its declared typed projection;
+rehashing that projection cannot reproduce the original payload bytes.
+Test-only `6fd2773` keeps the exact original-payload digest check and compares the
+embedded typed motion against the original payload's typed projection separately.
+Seven authored passes and strict backend Clippy pass after this correction.
+The original failure/output remain preserved. The unchanged v5 descriptor now
+passes its [complete natural consumer](../../../target/validation/local-ml-v5-validation-20261113.json)
+at clean `6fd2773`, exit zero in 447.969 seconds. All 30 original file hashes
+match. Its 963 envelopes include 191 magnitude products (97 available
+provisional ML), one source birth and 189 revisions; the ten fitting updates and
+199,321 evaluations remain the original fitting workload. Every original motion
+payload digest, typed input projection, source parent/revision/hash/lease and
+separate P/S field check passes. The 247,987,628-byte output has SHA-256
+`c290cdd451c349e01679c75963075bf8cc695770c4589520b6c25c05aec56d6b`,
+identical to the retained first output: the assertion correction changed no
+products. This establishes scoped development consumer behavior, not natural
+ML accuracy, calibration, total uncertainty, H2, captured latency or operational
+qualification. Whole-service/native screenshot and fresh aggregate/Unix checks
+remain pending.

@@ -9,11 +9,11 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 [planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
 software completion is distinct from operational qualification.
 
-Current work addresses [review #197](https://github.com/wellivea1/seismic-code/issues/197) in
-[draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
-composed replay responses, endpoint safety and bounded durable-site execution. Policy history
-explicitly remains an interactive preview of visited playback states. Deterministic historical
-policy evaluation and broad application qualification remain open.
+M2 local-ML's natural consumer passes with the measured finite engineering budget, original
+payload/typed-input/parent hash and lease checks; native inspection is next. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
+composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
+interactive preview; deterministic historical policy evaluation and broad qualification remain open.
 
 M1 has labelled authored/external/unselected association, fixed-depth sources and conditional
 arrivals. Six stations support a five-station external-reference development source; physical
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Count local-ML revision causes on the same six-station inputs without changing caps or source/arrival anchors.
-[Writer and finite-WA evidence](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md) retains the current bounded refusal. A fresh aggregate
-and Unix checks remain required before readiness; billing repair is external, with no unchanged retries.
+Inspect available/withheld/expired local ML in the actual native client on the passing v5 inputs.
+[Natural consumer evidence](../target/validation/local-ml-v5-validation-20261113.json) and [the measured bound](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#revision-cause-diagnostics-and-bounded-publication-budget) preserve v4's refusal and full publication semantics.
+Native screenshots, a fresh aggregate and Unix checks precede readiness; billing repair is external.
