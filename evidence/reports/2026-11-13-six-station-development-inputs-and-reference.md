@@ -446,3 +446,25 @@ invalid/stale rows and `software_complete=false`; no criterion changed.
 [Draft PR #199](https://github.com/wellivea1/seismic-code/pull/199) publishes only
 the seven-file M2 increment over #198. Both remain draft pending fresh Linux/
 macOS checks of the new Unix endpoint code; hosted billing refusal is unchanged.
+
+### Combined natural MMI/direct-motion preparation diagnostic
+
+The [new descriptor preflight](../../../target/validation/natural-mmi-direct-preflight-20261113.json)
+reverifies all 30 original files and adds only a new session identity, station
+MMI and the verbatim authored direct-motion configuration already in README to
+v5. Source fitting, local ML and every work/count/byte/deadline guard remain.
+An opt-in test-only consumer at `d530451` opens the complete backend and checks
+original MMI/direct parents, typed inputs, hashes, leases, separate bases,
+unknown total uncertainty and expiry at 545/570/900 seconds. Its compilation,
+seven existing authored tests and strict backend Clippy pass.
+
+The [first debug run](../../../target/validation/natural-mmi-direct-debug-refusal-20261113.json)
+fails in 610.968 seconds before snapshots. Its assertion omitted the typed
+rejection reason. Test-only `f2835d1` adds that diagnostic; the unchanged-case
+repeat fails in 605.844 seconds with `direct motion nowcast: preparation deadline
+exceeded; no prefix adopted`. Both runs and empty result files remain preserved.
+The existing direct preparation deadline is 120 seconds; total command times
+also include archive and upstream preparation and do not measure that stage.
+No passing combined consumer, numerical comparison or native screenshots are
+claimed. The same descriptor/production code is now being checked in an optimized
+release build before choosing an implementation change; no guard was increased.

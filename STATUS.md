@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Exercise existing independent station MMI/direct-motion consumers with the same retained natural inputs and declared authored development configuration.
+Run the same combined natural MMI/direct case in an optimized build: [debug preparation refused its existing 120-second deadline](../target/validation/natural-mmi-direct-debug-refusal-20261113.json).
 [Native review](../target/validation/local-ml-v5-native-validation-20261113.json) passes available/withheld/expired ML and same-service reconnect; [aggregate execution](../target/validation/local-ml-v5-integrated-ci-20261113-execution.json) passes.
 Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199 stay draft.
