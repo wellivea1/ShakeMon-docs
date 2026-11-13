@@ -87,6 +87,21 @@ Three things changed the assessment:
 - Binary size grows by the wgpu stack; this is accepted for an instrument
   application.
 
+### Maintainer-approved maintenance review — 2026-11-13
+
+The maintainer explicitly approved exceptions for RUSTSEC-2026-0370,
+RUSTSEC-2026-0371 and RUSTSEC-2026-0372 after reviewing the nine-line proposal.
+These are informational maintenance notices for `zvariant`, `zbus_names` and
+`zvariant_derive`, whose code moved into zbus 6. Current
+[AccessKit Linux integration](https://github.com/AccessKit/accesskit/blob/main/adapters/unix/Cargo.toml)
+still requires zbus 5; upgrading egui alone does not remove that dependency.
+Retain native accessibility and the existing renderer, features and platforms.
+The exception changes only those three IDs in `deny.toml`. Vulnerability,
+unsoundness, yanked-package, source and license controls otherwise remain.
+Reassess on every AccessKit upgrade, remove the exceptions after its zbus 6
+migration, and immediately reopen any exception whose advisory is reclassified.
+This decision supplies no independent accessibility or security qualification.
+
 ## Rollout
 
 1. `cargo deny` review of egui/eframe/wgpu at the chosen pinned versions.

@@ -1,0 +1,228 @@
+# Six-station development inputs and numerical reference — 2026-11-13
+
+## Current assessment
+
+The original coincident DJJ/GSC/PASC development inputs are joined by retained
+GR2/SPF/WSS inputs. Native identity/epoch admission passes for all nine new
+channels. Independent numerical and continuous-readiness checks pass for SPF
+and WSS under the existing physical /5 representation and criteria. GR2 is an
+explicit negative: its six-zero/eleven-pole response is unsupported, so it
+produces no corrected/resampled/canonical values and no physical sample-floor
+pass. This is not a six-station physical qualification.
+
+V2 backend replay equivalence and actual native inspection pass at their
+declared scope. A denser development grid produces provisional external-source
+revisions and conditional P/S fields; its full replay/native and integrated
+checks remain pending below. M1, Gate B, detector selection and operational
+qualification are not completed by acquisition or component references.
+
+## Data, rights and information boundary
+
+Private root:
+`C:/Users/Guardian/Documents/seismic-corpus-private/scedc-ci/m1-coincident-development-20261113`.
+
+The declared source is the SCEDC AWS archive under the recorded direct-grant
+terms `scedc-aws-direct-grant/2026-08-16`, not a CC BY substitution. Citations:
+10.7909/C3WD3xH1 and 10.7914/SN/CI. The provider configuration retains the
+development purpose, bounded retrieval budget, private retention and prohibition
+on raw public redistribution. Acquisition uses bounded public HTTPS; subsequent
+offline checks add no provider contact. No protected access, production
+activation or warning delivery was added.
+
+Seven availability listings preceded three StationXML and nine HH E/N/Z
+waveform acquisitions for blank-location CI.GR2/CI.SPF/CI.WSS on 2017-073.
+Metadata transfer is 22,901,902 bytes; waveform transfer is 130,521,600 bytes,
+with nine waveform GETs and no retries/failures. The unused annual catalog was
+not downloaded. The original six STP reference files and pinned versions remain.
+Their phase assessments are uncertain external references, not new human,
+adjudicated, blinded or protected labels.
+
+The selected source-header interval is 2017-03-14 17:08–17:23 UTC. Processing
+availability is the existing synthetic archive/record-end model. No observed
+provider arrival clock, source UTC accuracy, qualified latency or warning-time
+claim follows. Original gaps, overlaps and timestamp precision remain.
+Whole-day native inventory totals are not continuous evaluation exposure.
+
+## Original receipts and engineering corrections
+
+The waveform receipt pins the earlier metadata receipt through
+`prior_receipt_sha256`. They contain disjoint original object lists and distinct
+actual acquisition times. The old exporter refused their time difference before
+reading samples. Source `39748a4` adds explicit hash-pinned original metadata
+receipt input, verifies the parent link, identities, times, safety boundary and
+disjoint object placements, and retains the original single-receipt reader.
+No flattened replacement receipt or substituted acquisition time was created.
+
+Source `c79d511` permits a configured development station subset of the original
+acquisition request, while checking every declared split role and retaining
+station/channel/day boundaries. Each new station uses an existing isolated run;
+the two-station registered configuration and original run-order rules remain.
+Source `a6ed342` adds the original admitted epoch hash to the existing metadata
+report for the descriptor consumer. No new epoch-hashing implementation or
+released schema/CLI was introduced.
+
+Day-start record phase was insufficient for the selected interval. The initial
+three v3 exports correctly produced zero frames behind the existing phase
+barrier. Native first-intersecting-header phases agree with independent ObsPy
+checks of every original record: GR2/WSS 8,393,000 ns; SPF 8,391,000 ns. New v4
+configurations declare these original phases. Small header jitter remains in
+the input and continues through existing precision/continuity rules. No sample
+time, interpolation, tolerance, guard, interval or threshold was changed.
+All failed/empty preliminary outputs remain separate from the final results.
+
+## Native admission and independent references
+
+Twelve native inventory/metadata checks admit 254,925 whole-day records with
+77,757,889 samples, zero rejects, and no unresolved/ambiguous epoch joins. Nine
+unique historical response epochs cover the selected interval. The native
+metadata report emits their original hashes. The six-station v2 descriptor
+binds all 30 original files and 18 channels; its SHA-256 is
+`4eb6395fee0e137f52672dbebbca9a1f7ecd586c47b587ad7fe6d6da4e0719c4`.
+Both source fitters retain four required stations and their original scientific
+settings; no assumption is promoted into calibration or selection.
+
+The production exporter is built from clean
+`c79d511ad700a63353e3e9d4d2edb8e2caf8b7d7` and copied privately. Each bounded
+run pins source/tree, binary, request, both receipts, configuration, objects and
+original-header evidence, with pre/post integrity checks and no network access.
+
+The checker reuses the frozen DJJ ObsPy 1.5.0 / SciPy 1.18.0 reference arithmetic,
+including independent response evaluation, augmented QR checked against SVD,
+causal filter application, resampling, metadata-derived directions and sample
+guards. Station identities, original receipts, actual sensitivity anchors and
+open-ended epochs are handled explicitly. One preliminary checker incorrectly
+required uppercase source unit spelling; its failure is retained. The corrected
+checker follows existing native case normalization without changing values or
+criteria. Comparisons repeat basis/record values and are component references,
+not an independent whole-chain physical waveform oracle or unique exposure.
+
+| Result | SPF | WSS |
+| --- | ---: | ---: |
+| Original raw/scalar values checked | 272,372 | 270,570 |
+| Retained records / frames | 553 / 909 | 1,303 / 902 |
+| Corrected values compared | 272,316 | 270,444 |
+| Resampled values compared | 136,050 | 135,150 |
+| Canonical values compared | 135,900 | 135,150 |
+| Maximum corrected difference | 1.510e-16 | 1.969e-15 |
+| Maximum resampled difference | 3.388e-21 | 1.355e-20 |
+| Maximum canonical difference | 4.235e-22 | 1.694e-21 |
+| Maximum FIR coefficient difference | 3.461e-10 | 1.443e-9 |
+| Sensitivity frequency | 1 Hz | 0.03 Hz |
+| Response roots | 2 zeros / 5 poles | 2 zeros / 5 poles |
+| Remaining samples after frozen edges | 34,450 | 34,451 |
+
+Both use one comparison segment and pass the original 30,000 floor. Original
+coefficient tolerance is 1e-8; arrays use 1e-12 absolute plus 1e-9 relative.
+The original response/transfer magnitude, delay, rational reconstruction and
+QR/SVD criteria all pass. Selected filters retain 33 FIR taps and ridge 2^-24.
+No waveform lag was fitted. SPF retains the independent reader's `CI` URI
+warning. Original per-design metadata, delays, masks and unavailable states
+remain in the native artifacts.
+
+GR2's negative check independently verifies 271,178 raw/scalar values across
+916 records, the original six-zero/eleven-pole response, and no fallback in all
+905 retained frames. All 899 in-window physical frames are unavailable and
+zero physical samples remain. Its failure-behavior check passes; physical
+numerical admission remains unavailable. The response-family limit is unchanged.
+
+The automated implementer visually inspected all three private
+`{GR2,SPF,WSS}-natural-review.png` figures. Each retains the original raw HHZ
+counts, and the supported stations separately show valid canonical Z/N/E values
+with startup/invalid samples omitted. The interval includes quieter sections,
+larger oscillations around 400–480 seconds and a shorter impulsive feature near
+530 seconds. No onset, phase or earthquake label is inferred from these visual
+features. GR2's raw trace remains visible above an explicit unavailable physical
+panel; no scalar-sensitivity fallback is displayed as corrected motion. Image
+and input hashes are retained in `natural-review-images.json`. This is automated
+inspection, not human/expert, blinded or independent review.
+
+## Checks and remaining work
+
+The metadata consumer passes 60 tests and strict Clippy. Original receipt
+support passes all 77 example tests; the subsequent original-request subset
+change passes 22 relevant consumer tests and strict Clippy. Formatting and diff
+checks pass. Original failed fixture/checker attempts are retained separately.
+These are focused increment checks; the integrated M1 exit still needs its
+applicable aggregate.
+
+The existing opt-in
+`retained_development_products_match_step_seek_and_rebuild` backend test passes
+on clean `c79d511`, using `EEW_REPLAY_RELEASE_SESSION` set to the pinned
+six-station v2 descriptor. Terminal exit is zero after 874.188 seconds. Direct
+seek, one-second steps, 137-second steps, backend-clock playback and backward
+rebuild retain identical complete native envelopes. The descriptor and all 30
+file hashes still match afterward. This is historical engineering replay
+equivalence, not a real-time throughput or latency measurement. It does not
+by itself assert that a source fit exists or that picks are accurate.
+
+Actual Windows native captures inspected the six-station map, station history,
+waveforms and source details at 570 seconds (after the retained event's original
+525.720-second origin offset). The client displays six motion observations,
+original waveform gaps and exact detection/pick markers. Five motion products
+have original positions; GR2 remains explicitly unplaced. Detection/pick map
+geometry remains unavailable rather than inferred. The preparation summary
+reports 5,436 frames, 37 candidates and six picks. Only one original S assessment
+is admitted to the system source path; five indeterminate assessments remain
+excluded, below the unchanged four-station requirement. Ten external references
+are admitted and 815 lack matching metadata. No current source or conditional
+arrival field is displayed at the inspected cut. The coarse unselected fitting
+configuration and actual source-run outcomes still require diagnosis; this is
+not an accuracy or operational result.
+
+Native inspection reproduced an accessibility slider change that did not request
+a seek, and missing feedback during long preparation. The client now routes
+keyboard/accessibility value changes through the existing seek command and
+shows an opening spinner while retaining the current session. A genuine failing
+AccessKit regression precedes the fix; 193 console checks and strict Clippy pass.
+The rebuilt client acknowledges 450- and 570-second seeks and visibly reports
+opening preparation. Screenshot inspection also found overlapping pipeline
+labels in the compact panel; bounded wrapped columns replace that overlap.
+Original captures and accessibility trees remain in
+`target/validation/six-station-native-ui-20261113`. The final `72c67fe` capture
+shows readable, left-aligned wrapped columns without overlap or stretched text.
+The daemon completed the second open across console closure; the next client
+observed the same verified descriptor at zero seconds. Opening terminal clearing
+was not observed in the same client, and remains covered by unit checks. The
+[consolidated native record](../../../target/validation/six-station-native-ui-validation-20261113.json)
+binds nine original captures, launch/binary identities and focused checks.
+Returned capture bounds are 1442 by 932, not a device/DPI qualification. Owned
+review processes were stopped afterward. Integrated milestone checks remain.
+
+## External-source grid diagnosis
+
+The isolated source consumer on v2 confirms ten admitted P/S references at five
+metadata-supported stations (DJJ/GR2/PASC/SPF/WSS), zero births/revisions and
+1,225 evaluations. The original 5×5 initial grid spans 32–36° latitude and
+120–114° west longitude. The existing kernel refines only a supported initial
+seed, so the broad initial discretization is a concrete development limitation.
+`external-source-coarse-v2-result.json` preserves the negative outcome, original
+reference IDs and configuration identity.
+
+Before execution, `six-station-session-v3-grid-plan.json` records a uniform 63×63
+initial grid over the same extent. The new descriptor SHA-256 is
+`359308d898dd87018def75b4de2418c330a85f28b8d13d6053bc1ddd074d516f`.
+Only both tracks' grid dimensions/identity and the session identity change.
+All original file identities, the velocity model, fixed 10 km depth, four-station
+minimum, 0.3-second residual tolerance, one refinement round, hypotheses and
+work limits remain. This is exposed permitted development reuse, with no
+protected evaluation or accuracy selection.
+
+The same consumer passes on v3: one provisional birth, four revisions, 199,321
+evaluations and 32 scheduled envelopes. Source products validate, retain only
+original admitted reference IDs and explicitly uncalibrated qualification;
+separate P and S arrival products validate. The ten admitted references and 815
+metadata-unavailable references remain unchanged. The v2 failure and v3 positive
+are preserved separately. Authored source consumers and strict backend Clippy
+pass. Clean `aa79954` and [draft #196](https://github.com/wellivea1/seismic-code/pull/196)
+contain the opt-in consumer; actual payloads/configurations remain private.
+Full v3 Step/Seek/clock/rebuild and native source inspection are still running
+or pending. A fitted development source does not establish location accuracy,
+system picking, calibrated uncertainty, Gate B/H2 or operational capability.
+
+Private `physical-reference-v4` retains original execution plans/results,
+`SPF-v2-reference-{plan,result}.json`, `WSS-v2-reference-{plan,result}.json`,
+`GR2-unavailable-reference-{plan,result}.json`, and native outputs. The original
+[physical admission](2026-10-09-physical-consumed-scope-development-admission.md)
+and its frozen positive/negative results remain unchanged. Broader admission,
+scientific accuracy, calibration, expert labels and qualification are not
+inferred from these new checks.

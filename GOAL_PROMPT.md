@@ -80,7 +80,7 @@ findings need executed regressions, not an unqualified review or performance cla
 ## External dependencies and qualification
 
 Human labels gate selection; independent review and host/clock readiness gate
-registered RT0/qualified latency; hosted execution needs owner billing correction.
+registered RT0/qualified latency.
 Later protected/prospective inputs, devices/platforms, signing/operator identities
 and release clearance gate their named criteria. Record exact affected work once,
 continue independent implementation, and do not repeatedly poll unchanged failures.
