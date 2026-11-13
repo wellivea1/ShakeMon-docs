@@ -9,8 +9,8 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 [planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
 software completion is distinct from operational qualification.
 
-M2 local-ML and source-independent motion/MMI natural consumers pass with original
-bindings, numerical references and native inspection; the combined history remains refused. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+M2 combined local-ML and source-independent motion/MMI consumers pass with original
+bindings, numerical references and native inspection at unchanged guards; aggregate running. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Execute the one-file opt-in byte census, then run the next integrated follow-up aggregate. [Max-review fixes and stronger natural input-lease checks pass](../target/validation/natural-motion-max-followup-validation-20261113.json); snapshots remain byte-identical.
-The combined source/ML+motion case remains [refused at 256 MiB](../target/validation/natural-mmi-direct-release-refusal-20261113.json); measured process peak is separate. Attribute retained bytes before choosing storage changes; no guard increased.
-Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199/#200 stay draft.
+Finish the clean `8d7c212` aggregate and publish the focused gzip change. [Combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) and [native cuts](../target/validation/natural-combined-level3-native-validation-20261113.json) pass; all 18,492 original bodies fit at 224,195,389 bytes.
+The unchanged limit is 268,435,456 bytes; fast encoding's [complete census](../target/validation/natural-combined-retention-census-validation-20261113.json) measures 311,272,320. No guard increased; process peak is separate.
+Fresh Unix execution gates readiness. [New hosted run 495](../target/validation/pr200-hosted495-refusal-20261113.json) refuses all 24 jobs before steps for billing; no unchanged retry. PRs #198–201 stay draft.

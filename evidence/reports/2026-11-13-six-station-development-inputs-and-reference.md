@@ -573,7 +573,7 @@ UI-only `a0bb681` adds MMI to the empty-state predicate. All 193 console tests,
 seven authored historical tests, the direct expiry/reconnect case and strict
 consumer Clippy pass. Test-only `f4d2f02` checks every current original parent,
 unexpired input and equal direct body/envelope lease. The natural optimized
-consumer passes in 358.703 seconds including 258 seconds of compilation; its
+consumer passes in 358.703 seconds including about 258 seconds of compilation; its
 new 3,617,082-byte snapshot array is byte-identical to the previous original,
 SHA-256 `1e3d4c63635c81cef7320508e69ed89b47b458929efffda24ff1a391890c21c1`.
 Final `a8a7bf2` only formats one assertion; formatting/diff checks pass.
@@ -592,3 +592,115 @@ private usage is 1,556,254,720 bytes. These are one integration-test process's
 counters, not isolated stage allocations, retained encoded size, daemon/UI memory,
 or a passing combined replay. The planned stage/schema census still precedes
 storage decisions; no byte attribution follows from that process peak alone.
+
+The [complete retained-byte census](../../../target/validation/natural-combined-retention-census-validation-20261113.json)
+passes at clean test-only `0a44e85`, with strict backend Clippy. It preserves the
+production stage order, original producer bytes and unchanged descriptor/guards,
+then checks the counted first exceed against actual production admission. The
+complete would-be schedule contains 18,492 bodies, 1,236,728,707 raw JSON bytes,
+310,532,624 encoded bytes and 739,680 product-metadata bytes, plus 16 base bytes:
+**311,272,320 charged bytes**. Fitting the unchanged 268,435,456-byte capacity
+requires reducing that representation by 42,836,864 bytes.
+
+| Schema group | Bodies | Charged bytes |
+| --- | ---: | ---: |
+| Station observation /2 | 5,442 | 197,711,881 |
+| Direct motion /1 | 6,602 | 51,477,727 |
+| Arrival field /1 | 390 | 42,231,750 |
+| Station MMI /1 | 5,442 | 14,558,585 |
+| Other five schemas | 616 | 5,292,361 |
+
+Detection/motion/MMI/direct contributes 263,811,658 bytes and external source
+47,460,646, plus the base. The first refused append is external-source index 91,
+an arrival field: 258,401 raw / 108,262 encoded / 108,302 charged bytes. It moves
+the prefix from 268,339,337 to the independently reproduced 268,447,639 bytes.
+The 12,183-byte overshoot is therefore distinct from that append's actual size.
+This measures the complete would-be retention and schema contribution; it does
+not admit the combined session or turn encoded size into a process-memory bound.
+The test takes 92.29 seconds; its 223.453-second command includes compilation.
+
+Before any chunk/index/cache design, the [existing-gzip comparison](../../../target/validation/natural-gzip-level-counter-validation-20261113.json)
+passes at clean test-only `9ba785b`; baseline rows and first refusal are identical.
+Level 3 counts 224,195,389 charged bytes, leaving 44,240,067 below the unchanged
+capacity. Level 6 counts 217,415,717. Neither candidate history is retained or
+activated. Summed per-body encoding wall times are 10.655 / 17.445 seconds in
+one nonisolated run, not a qualified speed/deadline comparison. The test takes
+119.55 seconds and its command including compilation 247.375 seconds.
+[Draft PR #201](https://github.com/wellivea1/seismic-code/pull/201) publishes only
+this one-file diagnostic over #200. A production setting change and actual
+retention/body-identity/backend/reference/native/deadline checks remain separate.
+This is engineering accounting, not a scientific strategy or improvement claim. A
+[targeted Max follow-up](../../../target/validation/claude-opus-5-5-compression-census-20261113-execution.json)
+is usage-refused in 4.219 seconds, with no review conclusion; its stated reset
+is 18:30 America/New_York. No renewed sign-in or unchanged retry is requested.
+
+[Hosted run 495](https://github.com/wellivea1/seismic-code/actions/runs/43491435053)
+is the first automatic run for PR #200's new `a8a7bf2` head. All 24 jobs fail
+before steps; [Linux/Windows/macOS annotations](../../../target/validation/pr200-hosted495-refusal-20261113.json)
+explicitly refuse start for billing/spending. This remains nonexecution and
+does not replace fresh Unix evidence. No rerun or account/check-setting change.
+
+The [actual retention check](../../../target/validation/natural-level3-retention-adoption-validation-20261113.json)
+passes at clean production candidate `8d7c212`, tree
+`0206c43cdc64874c08b70b42a38171b81797cb11`. The existing gzip encoder now uses
+level 3, retaining its reader, 16 MiB decoded-body limit, 256 MiB schedule limit,
+scientific configurations and publication predicates. All 18,492 original bodies
+are actually retained at 224,195,389 charged bytes. Original and decoded
+append-order body/operation/clock digests both equal
+`cfdb910ea15f710d2836195875a7161d7743271c613029e949271c9ec83aa0fe`;
+schema counts and raw byte totals equal the baseline. No chunk/index/cache,
+released format or new capacity is needed for this case. Eight focused retention
+tests, seven authored historical tests and strict backend/daemon/client Clippy
+pass. This fits the measured representation, not a whole-process memory bound.
+
+The [complete combined backend and reference check](../../../target/validation/natural-combined-level3-backend-validation-20261113.json)
+then passes with the original combined v6 descriptor and all 30 original files.
+`OpenVerifiedReplay` adopts the prepared session and acknowledges the same three
+cuts. Its optimized test takes 108.91 seconds; the 219.141-second command includes
+compilation. The original 11,909,008-byte snapshot array has SHA-256
+`bca5ba9d7daf94e32710afe0a4f9105b0a4edfcf8be008c1ce66c8559879bf24`.
+At 545 seconds, ML revision 54 is 1.702421286911202 on the original development
+scale with unknown uncertainty. At 570, revision 126 is explicitly unavailable
+for `insufficient_supported_station_amplitudes`. At 900, sources, conditional
+P/S fields and magnitude have expired; independent motion/MMI and two direct
+fields remain current at the paused raw-span end. Current original parents,
+payload hashes and unexpired input/body/envelope leases pass.
+
+The unchanged frozen direct numerical helper and existing MMI scalar reference
+check 26 available / ten unavailable conversions, 96 direct cells (20 supported /
+76 missing) and 36 original hash/revision/lineage checks including repeats.
+SI, distance and MMI differences are zero. The reference command passes in
+11.453 seconds after an invocation missing the existing Python extras failed
+before evaluating data. The adapter changes only the combined capture path,
+output and product-presence counts; original Rust JSON spans supply identities.
+These reused engineering cuts are not independent statistical evidence,
+calibration, whole-session accuracy, source fusion, H2 or captured-latency evidence.
+Earlier debug/deadline and fast-encoding refusals remain unchanged historical
+results; the passing independent descriptor never substituted for combined adoption.
+
+The [actual combined native review](../../../target/validation/natural-combined-level3-native-validation-20261113.json)
+uses both daemon and client built at `8d7c212`. Eleven unedited full-window JPEGs
+retain preparation and the acknowledged cuts; final frames are 1920×1032 on one
+Windows host. The [545-second products](../../../target/validation/six-station-combined-level3-native-20261113/products-545.jpg)
+show ML 1.70 on its original scale, revision 54 and unknown total uncertainty;
+the [570-second products](../../../target/validation/six-station-combined-level3-native-20261113/products-570.jpg)
+show revision 126 unavailable with the original reason. The compact station
+summaries preserve relation clamps, missing canonical input, conversion warmup
+and amplitude exclusion. [Selected station/map inspection](../../../target/validation/six-station-combined-level3-native-20261113/map-selected-545.jpg)
+has the highlighted row, emphasized corresponding ring and original-motion
+inspector. The short map key uses separate readable qualification/measure/scale
+lines. At [900 seconds](../../../target/validation/six-station-combined-level3-native-20261113/map-900.jpg),
+source/arrival counts are zero while direct fields remain two; the local-ML
+section is absent from Products. No later natural motion expiry is claimed.
+
+The initial preparation frame is 1442×898; review then maximizes the client.
+One 16×16 helper-icon capture is preserved but excluded in favor of the full
+window. Some indexed clicks require fresh observation and a coordinate retry;
+only acknowledged clocks establish the cuts. Products accessibility trees hit
+the helper child limit, and long inspector values use ellipsis. No independent
+AT, additional device/scale/platform, long map qualification, GPU/input latency,
+whole-app memory or operational qualification follows. Experimental/no-warning
+labels and inert alert capabilities remain. The client closes natively and both
+owned process exits are verified; paused-review cleanup does not qualify graceful
+writer drain. The exact-head integrated aggregate is now running; its terminal
+receipt will determine the next checkpoint.

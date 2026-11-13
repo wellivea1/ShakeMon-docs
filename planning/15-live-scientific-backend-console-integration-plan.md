@@ -265,8 +265,11 @@ retained-byte refusal before changing storage. A bounded opt-in test beside the
 existing preparation tests should reuse the production stage order, account for
 per-schema count/raw/encoded bytes and stage subtotals, and identify the first
 refused append plus the complete would-be total without adopting any products.
-Use a counting encoder rather than retaining another encoded history; preserve
-the existing guard and decoded bodies. Measure process working set separately
+Use a counting encoder rather than retaining another encoded history; compare
+the existing encoder's settings before adding chunk/index/cache machinery.
+Preserve the guard and decoded bodies, and check actual adoption, original-body
+round trips and relevant preparation/replay deadlines before using a candidate.
+Measure process working set separately
 from retained bytes. Only demonstrated byte or transient-memory attribution
 justifies a storage-granularity or streaming change. This engineering probe adds
 no released schema, CLI, scientific qualification or alternative publication path.
@@ -676,7 +679,7 @@ locator/arrival consumer exists.
    explicit delay/history, unknown uncertainty, renewable revisions/expiry and
    client inspection. [ADR-0096](../decisions/0096-independent-development-station-motion.md)
    owns the operator choice; STATUS owns integrated validation and four retained
-   natural-context convolution checks. Spatial nowcast, broader amplitude
+   natural-context convolution checks. Calibrated spatial nowcast, broader amplitude
    qualification, calibration and live continuity remain open.
 4. Delivered development diagnostics on two fixed coincident DJJ/PASC/GSC
    windows, retaining exact system/reference/catalog identity and time comparisons.
