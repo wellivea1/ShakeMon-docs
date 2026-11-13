@@ -9,8 +9,8 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 [planning/15](planning/15-live-scientific-backend-console-integration-plan.md) own implementation/integration;
 software completion is distinct from operational qualification.
 
-M2 local-ML's natural consumer passes with the measured finite engineering budget, original
-payload/typed-input/parent hash and lease checks; native inspection and the aggregate pass. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+M2 local-ML and source-independent motion/MMI natural consumers pass with original
+bindings, numerical references and native inspection; the combined history remains refused. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -35,8 +35,8 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
   records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
   correction with five focused passes and strict Clippy. The complete integrated descendant
   now passes below; this is not an exact-head aggregate or fresh Unix execution.
-- Last complete aggregate is [clean `fdbe524`](../target/validation/local-ml-v5-integrated-validation-20261113.json), [draft #199](https://github.com/wellivea1/seismic-code/pull/199) over #198:
-  2340 Rust passes / 21 skips; 406 Python passes / 1 deselected, exit zero in 2055.594 seconds.
+- Last complete aggregate is [clean `8b6fa64`](../target/validation/independent-motion-ui-integrated-validation-20261113.json); [draft #200](https://github.com/wellivea1/seismic-code/pull/200) adds focused Max-review follow-ups over #199:
+  2340 Rust passes / 22 skips; 406 Python passes / 1 deselected, exit zero in 1815.312 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Finish the `8b6fa64` aggregate and focused Max-review follow-ups, then publish the independent-motion increment. [Native inspection](../target/validation/natural-independent-mmi-direct-native-validation-20261113.json) and numerical/consumer checks pass; Max review completed.
-The combined source/ML+motion case remains [refused at 256 MiB](../target/validation/natural-mmi-direct-release-refusal-20261113.json); attribute retained bytes before choosing storage changes. No guard increased.
-Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199 stay draft.
+Execute the one-file opt-in byte census, then run the next integrated follow-up aggregate. [Max-review fixes and stronger natural input-lease checks pass](../target/validation/natural-motion-max-followup-validation-20261113.json); snapshots remain byte-identical.
+The combined source/ML+motion case remains [refused at 256 MiB](../target/validation/natural-mmi-direct-release-refusal-20261113.json); measured process peak is separate. Attribute retained bytes before choosing storage changes; no guard increased.
+Fresh Linux/macOS checks precede readiness; billing repair is external, with no unchanged retries. PRs #198/#199/#200 stay draft.

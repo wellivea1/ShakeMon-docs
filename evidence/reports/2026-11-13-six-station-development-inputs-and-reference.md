@@ -510,7 +510,14 @@ detection history. `8b6fa64` explicitly labels relation clamps in the compact MM
 values; this is not instrument clipping. The existing authored accessibility
 regression now covers that marker. All 193 focused console tests and strict
 Clippy pass before the final marker change; its focused regression and strict
-Clippy also pass. The complete aggregate at clean `8b6fa64` is running.
+Clippy also pass. The [complete aggregate](../../../target/validation/independent-motion-ui-integrated-validation-20261113.json)
+at clean `8b6fa64`, tree `7a7800d2311def8e97f6f2921077620fa212b401`, passes:
+2,340 Rust tests / 22 opt-in skips, 406 Python passes / one deselected, both
+dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and references.
+Exit zero in 1815.312 seconds. The assessment still has 20 implemented / 52
+partial / 24 not implemented required rows, zero invalid/stale and
+`software_complete=false`. Later review follow-ups are outside this exact-head
+aggregate; no fresh Unix execution or readiness waiver is implied.
 
 At acknowledged 545/570/900-second cuts, all 18 native station MMI summaries match
 the original backend bodies. The 570-second frame preserves conversion warmup,
@@ -546,9 +553,9 @@ missing-lease-event concern is not a demonstrated producer defect: station motio
 already schedules explicit expiry operations, drains them, and the nowcast timeline
 consumes them. Existing authored checks exercise expiry. The new natural consumer
 does omit an explicit per-input unexpired/current-parent assertion; that coverage
-improvement and an assertion in the authored direct test are prepared separately.
-The MMI-only fixture exposes a contradictory empty-state predicate; its failing
-regression and minimal correction are pending the running aggregate's completion.
+improvement and an assertion in the authored direct test are checked below.
+The MMI-only fixture exposes a contradictory empty-state predicate; the corrected
+regression and minimal correction are also checked below.
 
 Fresh/reused arrival IDs agree because `source.product_id` is assigned exactly
 `{id}.source`; no mismatch is established. The existing /1 lineage contract does
@@ -557,3 +564,31 @@ map qualifications and whole-process memory remain unqualified; the short direct
 key's native screenshots do not close those gaps. No speculative schema/lineage
 or storage rewrite is made. Scientific parameters, publication predicates and all
 guards remain unchanged.
+
+The [review follow-up](../../../target/validation/natural-motion-max-followup-validation-20261113.json)
+records the actual failing-before/passing-after empty-state regression. Its
+AccessKit extraction reads labels and values and positively checks the MMI
+qualification; earlier command/harness trials are retained, not defect evidence.
+UI-only `a0bb681` adds MMI to the empty-state predicate. All 193 console tests,
+seven authored historical tests, the direct expiry/reconnect case and strict
+consumer Clippy pass. Test-only `f4d2f02` checks every current original parent,
+unexpired input and equal direct body/envelope lease. The natural optimized
+consumer passes in 358.703 seconds including 258 seconds of compilation; its
+new 3,617,082-byte snapshot array is byte-identical to the previous original,
+SHA-256 `1e3d4c63635c81cef7320508e69ed89b47b458929efffda24ff1a391890c21c1`.
+Final `a8a7bf2` only formats one assertion; formatting/diff checks pass.
+[Draft PR #200](https://github.com/wellivea1/seismic-code/pull/200) publishes this
+five-file increment over #199. The exact-head aggregate remains the earlier
+`8b6fa64` result; later follow-ups have the focused evidence above. The MMI-only
+message fix has headless evidence, not an additional native/device qualification.
+
+A [Windows process-counter repeat](../../../target/validation/natural-combined-refusal-working-set-20261113-execution.json)
+uses the exact `f4d2f02` integration-test binary and unchanged combined descriptor.
+It reproduces the same 268,447,639-byte retained-prefix refusal, test exit 101,
+in 76.703 seconds with an empty result. Across 1,523 observations at 50 ms,
+including a successful terminal query, OS lifetime peak working set is
+1,437,630,464 bytes and peak pagefile usage is 1,556,615,168 bytes. Maximum observed
+private usage is 1,556,254,720 bytes. These are one integration-test process's
+counters, not isolated stage allocations, retained encoded size, daemon/UI memory,
+or a passing combined replay. The planned stage/schema census still precedes
+storage decisions; no byte attribution follows from that process peak alone.
