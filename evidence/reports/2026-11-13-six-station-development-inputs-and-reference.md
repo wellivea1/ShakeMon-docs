@@ -796,3 +796,43 @@ changed Unix endpoint code still needs fresh Linux/macOS execution. The next
 bounded integration check uses the existing saved-site consumer with two
 explicitly authored nominal targets on the same already exposed development
 cuts; frozen-operator expectations are prepared, not yet runtime evidence.
+
+The existing nominal-site Motion consumer has now been inspected through the
+actual Windows UI. Two explicitly authored session-only targets use latitude /
+longitude 33.875 / −118.4375 (supported, extrapolated) and 36.125 / −118.4375
+(unsupported). These are test targets, not real private monitored locations.
+The [baseline receipt](../../../target/validation/combined-natural-sites-native-baseline-20261113.json)
+retains ten original frames, six rounded available and six unavailable PGA/PGV
+results, and all twelve original parent-payload SHA/revision bindings at the
+acknowledged 545/570/900-second cuts. Available values are respectively
+2.02e−6 / 5.44e−8, 1.83e−6 / 4.22e−8 and 2.13e−6 / 3.96e−8 in m/s² and m/s.
+Support is 4/3/4 and oldest sample age is 4.011/4.011/3.011 seconds; unsupported
+tracks have zero support and unavailable values. Extrapolation and unknown total
+uncertainty remain explicit. At 900 seconds the original source count is zero
+and conditional arrival state is `NoCurrentSources`, while direct motion remains.
+
+The unchanged frozen nominal-site reference operator uses the acknowledged
+site-evaluation clock in a detached reference dictionary; original field bodies
+and their hashes are unchanged. The earlier field-publication-clock expectation
+is preserved alongside the [evaluation-clock result](../../../target/validation/combined-natural-authored-site-replay-expectations-20261113.json).
+This checks the existing authored development operator, not spatial calibration.
+
+Screenshot review found raw Rust `Some(false)` / `None` clipping labels.
+The one-file `bdebb4c` presentation fix, [draft PR #203](https://github.com/wellivea1/seismic-code/pull/203),
+uses existing motion-view wording: `Detected`, `Not detected by declared
+assessment`, and `Unknown`. All 193 console tests pass with six opt-in skips;
+strict package/all-target/all-feature Clippy, formatting and diff checks pass.
+The [native repeat](../../../target/validation/combined-natural-sites-label-native-validation-20261113.json)
+retains five unedited frames: frontend reconnect and supported/unsupported
+top/value views. The replacement debug client reconnects without a session
+argument or opening request to the same paused release daemon, retaining both
+sites and 80 products at 900 seconds. Four rounded results and original bindings
+match the baseline; both clipping states are readable. Original failing-label
+frames remain unchanged. The client closes natively, the daemon's exact path and
+endpoint are checked before stopping it, and both owned process exits are verified.
+This paused review does not qualify orderly drain, independent AT, additional
+devices/scales/platforms, latency, RSS, later natural-motion expiry or operational use.
+The full aggregate remains scoped to parent `72d2549`; a label-only draft does
+not require another aggregate. [New-head hosted run 499](../../../target/validation/pr203-hosted499-refusal-20261113.json)
+again refuses all 24 jobs before steps for billing; all three original platform
+annotations agree. Fresh Unix execution remains required before stack readiness.

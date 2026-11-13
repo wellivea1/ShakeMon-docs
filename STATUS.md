@@ -10,7 +10,7 @@ remains stable; [planning/03](planning/03-iterative-build-plan.md) and
 software completion is distinct from operational qualification.
 
 M2 combined local-ML and independent motion/MMI consumers pass original bindings,
-numerical references and corrected native mixed-grid placement. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
+numerical references, corrected native mixed-grid placement and authored nominal-site inspection. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. Policy history remains a visited-state
 interactive preview; deterministic historical policy evaluation and broad qualification remain open.
@@ -145,6 +145,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Review the existing saved-site Motion consumer on the same combined replay at two explicitly authored nominal targets: supported/extrapolated and unsupported. [Frozen-operator expectations](../target/validation/combined-natural-authored-site-expectations-20261113.json) are prepared; no sites have been created yet.
-All 18,492 original bodies fit at 224,195,389 bytes under the unchanged 268,435,456-byte guard; [combined backend/reference](../target/validation/natural-combined-level3-backend-validation-20261113.json) and the corrected native map pass. Process peak and scientific qualification remain separate.
-Fresh Unix execution gates readiness. [Hosted run 498](../target/validation/pr202-hosted498-refusal-20261113.json) refuses all 24 jobs before steps for billing; all three platform annotations confirm it. PRs #198–202 stay draft; no unchanged rerun or check waiver.
+Trace the existing scientific-revision/expiry schedule into the site-policy consumer and add a consequential seek/step history regression before choosing a deterministic historical evaluation change. Review #197's visited-state limitation remains open; preserve original preview readers and recorded histories.
+The [authored nominal-site baseline](../target/validation/combined-natural-sites-native-baseline-20261113.json) passes six rounded available/six unavailable results and 12 original parent bindings at 545/570/900 seconds. [Label/reconnect repeat](../target/validation/combined-natural-sites-label-native-validation-20261113.json) at `bdebb4c` preserves both sites/80 products through frontend replacement, with readable clipping; [draft #203](https://github.com/wellivea1/seismic-code/pull/203) has 193 focused passes/strict Clippy. Both owned processes are closed; full aggregate remains scoped to parent `72d2549`.
+Fresh Unix execution gates readiness. [Hosted run 499](../target/validation/pr203-hosted499-refusal-20261113.json) refuses all 24 jobs before steps for billing; all three platform annotations confirm it. PRs #198–203 stay draft; no unchanged rerun or check waiver.
