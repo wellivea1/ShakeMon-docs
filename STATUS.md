@@ -9,10 +9,10 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-[PR #208](https://github.com/wellivea1/seismic-code/pull/208) merges selected-motion
-inspection at `6c4b429f73c25e0ce14ec91aafea30c6d53ea5e6`. Its tree exactly equals
-tested `0374dbea72002578739d4c357b36c0c192d937e3`:
-`be4d6fd52e45dae56ac07caf842b232c7440420c`; [checkpoint](../target/validation/selected-motion-merged-validation-20261114.json).
+[PR #209](https://github.com/wellivea1/seismic-code/pull/209) merges waveform
+reachability at `55615eef8f3f83d632ca4fd56607d2cf05160b7e`. Its tree exactly equals
+tested `f72ef0c0ac62866196f96279554f891d7b5f3051`:
+`c93ca1eb21628e460c264fdd954402fdad2bcc9d`; [checkpoint](../target/validation/waveform-reachability-merged-validation-20261114.json).
 The primary checkout is synchronized. Both repositories remain private; no
 branch/account/workflow settings changed.
 
@@ -29,9 +29,9 @@ example and documentation archive checks pass; runtime/scientific state is uncha
 
 ## Current validation and implementation limits
 
-- The clean integrated [aggregate](../target/validation/selected-motion-final-integrated-ci-20261114-execution.json)
-  passes **2372 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
-  in **1738.687 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
+- The clean integrated [aggregate](../target/validation/waveform-reachability-final-integrated-ci-20261114-execution.json)
+  passes **2374 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
+  in **1762.578 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
   doctests, Rustdoc, numerical/parser references and deterministic smoke pass.
   [Focused checks](../target/validation/repair-ui-phase-focused-checks-20261114.json)
   cover protocol, owner/client/viz/daemon, station adapter and /5–/6 exporter composition.
@@ -50,6 +50,11 @@ example and documentation archive checks pass; runtime/scientific state is uncha
   fallback and original disclosure. The narrow map legend still clips at that scale.
   All 196 console tests pass. Tree child limits/lag, one misnamed GSC capture and cleanup
   are explicit; this is not independent AT, complete scaling, device or platform qualification.
+- [Waveform native review](../target/validation/waveform-reachability-native-validation-20261114.json)
+  reaches every final lane at 1442×664 and keeps provenance separate. Actual Space
+  selects without replay; manual scrolling persists and the original-input link
+  reveals the same WSS Z channel again. Final lane/footer also fit at actual scale
+  1.50. Eight captures include one pipeline baseline; 198 console tests pass.
 - [Review #197](https://github.com/wellivea1/seismic-code/issues/197) repairs now reach
   main: complete recoverable-state/composed count and byte admission, controlled
   Windows listener failure, private owned Unix endpoints and bounded durable-site
@@ -97,9 +102,9 @@ still fails. Backlog is not timely coverage.
 
 ## Hosted checks and standing lanes
 
-[Hosted run 512](https://github.com/wellivea1/seismic-code/actions/runs/43604942721)
-refuses all 24 jobs before steps at `0374dbe`; three platform failure annotations
-identify billing/spending limits. The [receipt](../target/validation/pr208-hosted512-refusal-20261114.json)
+[Hosted run 514](https://github.com/wellivea1/seismic-code/actions/runs/43609758501)
+refuses all 24 jobs before steps at `f72ef0c`; three platform failure annotations
+identify billing/spending limits. The [receipt](../target/validation/pr209-hosted514-refusal-20261114.json)
 preserves full job/step details and additional notices. The maintainer requests local
 checks while billing remains unavailable. Existing [local-evidence fallback](implementation/ci-and-branch-protection.md)
 supports this ordinary development merge with the current aggregate, references and
@@ -110,6 +115,8 @@ Fresh Opus 5.5 Max completes the selected-inspector architecture/churn review;
 [disposition](../target/validation/selected-motion-opus-disposition-20261114.json).
 Selection/reset findings, reproduced value clipping and keyboard gaps are repaired.
 This supplied-source advisory does not review the broader /6 consumer or qualify science/AT.
+The waveform Max attempt hits its five-hour quota and supplies no new review;
+the merged checkpoint retains the refusal. Do not retry before 18:50 UTC November 14.
 
 Last EPOS-France capture remains September 8: three records / 1560 bytes, one
 metadata snapshot and three receipts; trusted age/exposure/standing health remain
@@ -123,6 +130,6 @@ alerts stay primary where available.
 
 ## One next bounded action
 
-Make waveform lanes scrollable with a separate provenance footer and reveal the
-selected original channel. A separate unapplied draft is prepared; run full-panel
-reachability/keyboard regressions and native screenshot review before readiness.
+Check and repair the science-pipeline stage/status layout at actual available
+widths, using wrapped or stacked rows. An unapplied local regression/layout draft
+is prepared; execute the regression and native screenshot review before readiness.
