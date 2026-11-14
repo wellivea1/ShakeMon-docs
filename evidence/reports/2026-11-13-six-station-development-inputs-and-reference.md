@@ -974,7 +974,7 @@ fuzz Clippy, doctests, Rustdoc and committed references. Exit is zero in
 **2,385.125 seconds**, with two compiler workers, serial tests and Python 3.14.7.
 The preserved log SHA-256 is
 `84f04137097abe6cf3ce061d4aefbc1f037d7b35661ece558b01611487b2fc94`.
-The original cancelled launch and both passing export retries remain unchanged.
+The original cancelled launch and the passing focused export retry remain unchanged.
 The [assessment at this same head](../../../target/validation/policy-forward-worker-completion-status-20261113-execution.json)
 remains 20 implemented / 52 partial / 24 not implemented / one superseded,
 zero invalid/stale, software/operational qualification false. This closes the
