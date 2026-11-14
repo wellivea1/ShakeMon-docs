@@ -9,10 +9,10 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-[PR #210](https://github.com/wellivea1/seismic-code/pull/210) merges the bounded
-map key and isolated recovery fixtures at `c71e0d796ba1e1a01efb8a12b9f26eb56dc84410`.
-Its tree exactly equals tested `216a491fb0fadfb076246b76435c546b936ffc63`:
-`0936493bf9bf5367a75976df09c553973f93643e`; [checkpoint](../target/validation/map-key-width-merged-validation-20261114.json).
+[PR #211](https://github.com/wellivea1/seismic-code/pull/211) merges bounded,
+keyboard-reachable map notices at `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`.
+Its tree exactly equals tested `559156c07d5f758038e0a638448604de710c3c96`:
+`702c2838e4365f06c16727ab46e4de8566b8b749`; [checkpoint](../target/validation/map-notices-merged-validation-20261114.json).
 The primary checkout is synchronized. Both repositories remain private; no
 branch/account/workflow settings changed.
 
@@ -29,9 +29,9 @@ example and documentation archive checks pass; runtime/scientific state is uncha
 
 ## Current validation and implementation limits
 
-- The clean integrated [aggregate](../target/validation/map-key-width-final-isolated-ci-20261114-execution.json)
-  passes **2377 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
-  in **1205.485 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
+- The clean integrated [aggregate](../target/validation/map-notices-final-integrated-ci-20261114-execution.json)
+  passes **2378 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
+  in **1238.282 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
   doctests, Rustdoc, numerical/parser references and deterministic smoke pass.
   [Focused checks](../target/validation/repair-ui-phase-focused-checks-20261114.json)
   cover protocol, owner/client/viz/daemon, station adapter and /5–/6 exporter composition.
@@ -61,7 +61,13 @@ example and documentation archive checks pass; runtime/scientific state is uncha
   The first two-worker aggregate exposed shared recovery-fixture directories;
   unique owned tempfiles and an isolation regression repair all three failures.
   The passing repeat keeps original assertions, deadlines and two-worker selection.
-  Bottom notices still cover Fit/zoom at 1442×664 / 1.50; complete scaling stays open.
+  Its bottom-notice/Fit/zoom finding is repaired below; complete scaling stays open.
+- [Map-notice native review](../target/validation/map-notices-native-validation-20261114.json)
+  leaves controls, key and actual distance scale clear at 1442×664 / 1.50.
+  Named Tab focus and Page Up scroll original notices without camera/replay changes;
+  ordinary/wide layouts bottom-align all notices. Seven fully visible final captures,
+  one explicitly clipped observation and earlier repaired findings are retained.
+  All 201 console tests pass. Graticule/chrome collisions remain open.
 - [Review #197](https://github.com/wellivea1/seismic-code/issues/197) repairs now reach
   main: complete recoverable-state/composed count and byte admission, controlled
   Windows listener failure, private owned Unix endpoints and bounded durable-site
@@ -109,9 +115,9 @@ still fails. Backlog is not timely coverage.
 
 ## Hosted checks and standing lanes
 
-[Hosted run 517](https://github.com/wellivea1/seismic-code/actions/runs/43616529059)
-refuses all 24 jobs before steps at `216a491`; three platform failure annotations
-identify billing/spending limits. The [receipt](../target/validation/pr210-hosted517-refusal-20261114.json)
+[Hosted run 519](https://github.com/wellivea1/seismic-code/actions/runs/43621242131)
+refuses all 24 jobs before steps at `559156c`; three platform failure annotations
+identify billing/spending limits. The [receipt](../target/validation/pr211-hosted519-refusal-20261114.json)
 preserves full job/step details and additional notices. The maintainer requests local
 checks while billing remains unavailable. Existing [local-evidence fallback](implementation/ci-and-branch-protection.md)
 supports this ordinary development merge with the current aggregate, references and
@@ -137,6 +143,6 @@ alerts stay primary where available.
 
 ## One next bounded action
 
-Bound overflowing map notices below the controls and key, keeping the experimental
-label visible and all original notices reachable by pointer and keyboard. Check
-painted bounds and repeat native review at 1442×664 / actual scale 1.50.
+Skip graticule labels whose painted bounds intersect measured map chrome. Preserve
+the original geographic values and scale, and check bounds plus native minimum-height
+and actual-scale-1.50 screenshots before readiness.
