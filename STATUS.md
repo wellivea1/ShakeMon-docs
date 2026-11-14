@@ -28,9 +28,13 @@ input/conflict refusal and global clock failure inside a station kernel.
 A retained natural station-routing comparison is running; it is not yet a pass.
 This remains a finite draft increment: no automatic redundant failover,
 partial-overlap reconciliation, continuous retirement/restart or network authority.
-The source-search commit `5de28eb` is integrated there as `0326d25`; root's
-successful exact-commit aggregate is recorded below. The combined runtime
-candidate still needs its own integrated check. No completion row is promoted.
+The source-search commit `5de28eb` is integrated there as `0326d25`.
+`7a87075` adds typed source resource/deadline refusal: the finite source track
+disables and withdraws its last returned bodies while motion/direct fields retain
+literal equality to the source-free run. Authored failure-first, original-body
+withdrawal and global-clock checks pass. Budgets and scientific criteria remain.
+The clean combined candidate `eba2731` is running its own `cargo xtask ci`;
+root's source-only pass below does not cover it. No completion row is promoted.
 
 Root delivered the architecture disposition and opt-in bounded off-grid search at
 `5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
@@ -40,12 +44,10 @@ compatibility, original acceptance limits and actual historical/system/live
 consumers. Its clean Windows aggregate passes **2386 Rust / 25 skips; 410 Python /
 one deselected** in **2121.222 seconds**. This is not natural accuracy or calibration.
 
-The fresh GPT 6.1 Sol Max chat has an active full-completion goal and has committed
-recorded regional ingress at `637e943`, then integrated the source fix as
-`0326d25` on `codex/continuous-regional-runtime`. Its combined candidate is not
-covered by the root aggregate and still needs its own integrated check before
-readiness. Continuous supervision, retirement, measured science and independent
-shadow delivery remain; no matrix row is promoted by this handoff.
+The active Sol Max full-completion goal continues through supervised ingress,
+continuous retirement/restart, measured science and independent shadow delivery.
+The current assessment remains 20 implemented / 52 partial / 24 not implemented,
+with 96 required rows, zero invalid/stale, and `software_complete=false`.
 
 ## Last valid integrated checkpoint and pending work
 
@@ -129,7 +131,7 @@ primary where available.
 
 ## One next bounded action
 
-Finish the retained natural routing comparison, then reuse the committed
-connection/station owners in a supervised daemon adapter. Add bounded working
+Finish combined-candidate CI and the retained natural routing comparison, then
+reuse the committed connection/station owners in a supervised daemon adapter. Add bounded working
 state, scoped recovery and restart watermarks before claiming continuous runtime;
 preserve the finite modes and provider restrictions.
