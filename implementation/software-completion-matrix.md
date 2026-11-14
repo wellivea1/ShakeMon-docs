@@ -13,6 +13,12 @@ Current states: 20 implemented, 52 partial, 24 not_implemented, and 1 superseded
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
+[ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md)
+integrates review #213 and prioritizes continuous regional ingress/state,
+native scientific evaluation and independent shadow delivery. Existing finite-run
+evidence does not close the remaining multi-source, retirement, fault-isolation,
+timing or end-to-end requirements. This review alone changes no row verdict.
+
 Read only affected rows during a task. A task can finish one usable increment
 while a broader row stays partial. Future sensors/tracks remain on the roadmap
 without becoming prerequisites for the first conventional-seismic slice.

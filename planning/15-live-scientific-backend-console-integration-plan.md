@@ -6,7 +6,15 @@ _Workflow reviewed: 2026-10-09 under maintainer direction and the [implementatio
 
 This document owns the sequence by which scientific products become
 authoritative backend state, enter the local protocol and native console, and
-later support live shadow and opt-in local experimental alert presentation.
+support continuous development shadow and, after applicable gates, opt-in local
+experimental alert presentation.
+
+[ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md) is the
+current execution direction from review #213: continuous regional ingress/state,
+measured native science, independent signed shadow receiver, then scale and full
+completion. S1–S7 remain capability/evidence owners. Historical/finite adapters
+and their valid results remain; further replay/UI expansion does not precede the
+missing multi-station runtime by default. No scientific or public-use gate changes.
 
 Related owners:
 
@@ -71,6 +79,15 @@ ADR-0081 and document 10 govern new development checks. Historical frozen
 experiments keep their original verdicts.
 
 ## 4. Target runtime
+
+The continuous composition follows ADR-0105: provider supervision and multiplexed
+subscriptions; identity/epoch-aware observation admission; station/instrument-owned
+causal state; independent regional scientific tracks; separate decision/delivery;
+and capture/replay inspection. Reuse existing modules, not new microservices.
+Separate active science, bounded retry/terminal state and segmented durable history.
+Test scoped faults, content generations after compaction, restart watermarks and
+honest asynchronous persistence before claiming a long-lived runtime. The existing
+finite runner is retained as an adapter, not a lifetime policy for that engine.
 
 ```text
 input adapters
@@ -408,6 +425,26 @@ spatial impacts and damage profiles remain open.
 
 ### S6 — live shadow
 
+The immediate engineering target is now the continuous regional composition in
+ADR-0105, using recorded inputs through production ingress before authorized live
+sources. The one-station finite mode below is a preserved compatibility baseline,
+not evidence that multi-station continuous operation is implemented. Do not raise
+its lifetime caps or reduce source support to simulate that capability.
+
+The new path must retire obsolete working state without replaying its full history
+on every update, reconcile redundant delivery without losing provenance, isolate
+source failures from independent motion, and measure queue age/residence separately
+from capture completion. A pre-durable normalizer needs truthful admitted-input
+identity and persistence state; the existing mandatory CaptureReceipt cannot be
+invented. Consumer-bound profiles preserve old defaults and exact config authority.
+
+Continue from live evidence to target policy and a separate signed test receiver;
+UI connection and signed local snapshots alone do not complete this stage.
+Development engineering does not establish qualified L1 operation or authorize
+public warnings, protective action, provider contact or longer network runs.
+
+#### Existing finite adapter and preserved contracts
+
 The default-off finite daemon station option now consumes reverified, exactly
 pinned normalized records through the shared /5 DSP, deadline assembly and
 unselected station processor. Native candidate/pick envelopes use the existing
@@ -639,9 +676,10 @@ the chosen frozen registration requires it.
 
 ```text
 H1 — historical playback application                 passed
-Historical development event/source integration      current D1/D2; not delivered
+Historical development event/source integration      partial; current scope in STATUS
 H2 — historical system-detection application         pending S2/S3
-L1 — live-shadow application                         pending S6
+Continuous regional development runtime              pending ADR-0105/S6
+L1 — qualified live-shadow application               pending S6 and its evidence
 A1 — opt-in local experimental alert presentation    pending S5/S6
 SC — private experimental software-complete candidate pending S7
 ```
@@ -670,9 +708,11 @@ DO NOT USE FOR PROTECTIVE ACTION
 
 ## 15. Immediate action
 
-Use STATUS for the next bounded increment within the active M1–M7 campaign. Preserve old results and
-protected rules. Do not publish a standalone travel-time wrapper before its
-locator/arrival consumer exists.
+Use STATUS for the next bounded increment on the continuous regional path in
+ADR-0105. Preserve old results, protected rules and every M1–M7 completion
+commitment. The D1/D2 sections below retain the historical integration contracts;
+they are not a request to repeat delivered work or resume cosmetic UI sequencing.
+Do not publish a standalone travel-time wrapper before its consumer exists.
 
 ### D1 — historical event/source products from external phase references
 

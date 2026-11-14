@@ -164,23 +164,29 @@ GIS do not block that slice.
 
 The concrete cursor is in STATUS and the selectable backlog in GOAL_PROMPT.
 
-1. M1: deliver actual historical event/source products through the backend and
-   console. D1 adds bounded external phase input, multi-hypothesis association,
-   point-source location and shared arrival arithmetic. D2 explicitly selects
-   admitted /5 development processing, adds unselected system-onset hypotheses
-   and independent causal station motion. See [planning/15](15-live-scientific-backend-console-integration-plan.md#15-immediate-action).
-2. M2: evolving provisional magnitude, source prediction, independent observed
-   motion, explicit fusion/disagreement, intensity and site impact.
-3. M3: site policy into existing decision records and local preview/timeline;
-   applicable C3/mode gates still control notification presentation.
-4. M4: signed distribution, expiry/cancel, reconnect, reconstruction and
-   separate post-event outcomes with boundary failure/recovery checks.
-5. M5: the same pipeline in an authorized bounded development live-shadow mode;
-   no new activation, provider request or qualified timing claim is implied.
-6. M6: remaining required adapters, sensor/source tracks and fallback, retaining
-   all matrix commitments and repeating the gates affected by each expansion.
-7. M7: reliability, review, supported platforms, packaging, SBOM/provenance and
-   final all-required software-completion evidence.
+Follow [ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md),
+which integrates review #213. M1–M7 remain capability/evidence owners, not a
+strict queue that defers continuous live integration behind replay/UI expansion.
+
+1. Deliver continuous regional orchestration through actual production ingress:
+   multiplexed multi-station subscriptions, redundant providers, station-owned
+   causal state, bounded retirement/restart and explicit fault scopes. Begin with
+   recorded permitted inputs; test beyond the current finite-run lifetime caps.
+2. Establish measured native detector/picker/source performance on reviewed event
+   and quiet/noise inputs. Keep admission failures and unavailable outputs visible;
+   do not replace missing native picks with externally supplied phase truth.
+3. Connect evolving source and independent motion to target assessment, the
+   existing decision lifecycle and a separate signed non-operational test receiver.
+   Check availability/decision replay, cancellation/expiry, reconnect and restart.
+4. Scale and harden that path, then finish all remaining sensor/source/adaptor,
+   calibration, reliability, accessibility/platform, packaging, provenance and
+   full-matrix evidence requirements. No required criterion is removed.
+
+Scientific/capture concurrency requires a truthful pending/committed/failed/unknown
+persistence boundary and explicit crash-tail behavior. Reusing capture-tee code
+unchanged does not establish a nonblocking scientific path. Preserve old durable
+modes and receipts. Existing provider-run limits and activation rights remain;
+implementing a new runtime grants no new network contact or longer run.
 
 S2 proceeds as an independent selection lane: human labels, continuous exposure,
 Gate B, frozen protected evaluation, challengers and calibration. It gates
@@ -192,7 +198,8 @@ Freeze lifecycle, ledger, audit, host and registration expansion except a
 demonstrated defect or a consuming feature need. Do not substitute more review
 preparation for unavailable reviewers. Reuse existing scientific kernels and
 consumer provenance; add an intermediate schema or CLI only for an actual use.
-Historical UI work serves concrete defects, accessibility and new product views.
+Historical UI work serves concrete defects, accessibility and new product views;
+it is not the default campaign while the regional live path remains incomplete.
 
 ## 7. Deployment gates stay strong
 
