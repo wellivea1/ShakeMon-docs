@@ -40,10 +40,12 @@ finite profiles pool into production provider connections with real durable rece
 pinned metadata and bounded station workers/journal. Four core ingress, two daemon,
 three queue/clock/journal, 14 legacy acquisition, seven recorded and 21 CLI checks
 plus strict core/daemon Clippy pass. No external provider contact or longer capture
-was authorized or run. The isolated working-state checkout has two passing core
-frontier checks and a failure-first 40-document check at the unchanged 32-group
-limit, with literal independent-station native equality; its uncommitted opt-in
-retirement is outside the integrated head and does not establish restart support.
+was authorized or run. Isolated `afa0bce` adds opt-in native group retirement,
+closed input progress and a distinct producer identity. Core frontier, unchanged
+legacy-hash, 40-document/32-group, pending-overload, scoped reset and actual provider
+checks pass. Its first aggregate stopped before tests on older shared-target
+metadata; the unchanged-source [isolated repeat](../target/validation/native-working-retirement-isolated-ci-20261114.log)
+and retained natural frame comparison are running. Restart support remains absent.
 Continuous retirement/restart, automatic failover, blank-location network profiles,
 regional source/policy/client integration and live qualification remain open.
 No completion verdict is promoted; working-state work continues in isolation.
@@ -98,7 +100,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Completed assessment](../target/validation/repair-ui-phase-completion-status-20261114-execution.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-provider-completion-status-20261114.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
