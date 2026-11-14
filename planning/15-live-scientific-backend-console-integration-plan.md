@@ -348,12 +348,14 @@ recommends the following bounded forward integration:
 
 The retained-natural release check now measures a 43.521-second forward seek
 against the declared 2-second owner budget, while original products and sampled
-intervals pass. The next increment extends the existing single worker/latest
-replacement queue to long forward replay work. Keep control/reconnect and host
-expiry servicing responsive, reject stale results, and adopt one complete cut
-through existing output/checkpoint controls. Report total work time separately;
-offloading is not evidence of a faster scientific computation. No new format or
-persistent timeline is justified by this measurement.
+intervals pass. Local `7a92ed5` extends the existing single worker/latest
+replacement queue to paused forward replay work. Its scoped owner-admission
+measurement passes during a 43.616-second job, preserving original products and
+scores. Control/reconnect/host expiry stay live; stale results are refused and
+one complete cut uses existing output/checkpoint controls. Native review/full
+aggregate remain pending; running settlement and backward reconstruction remain
+inline. Report total job time separately: offloading is not a faster scientific
+computation. No new format or persistent timeline is justified by this measurement.
 
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).

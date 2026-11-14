@@ -13,7 +13,7 @@ M2 combined local-ML and independent motion/MMI consumers pass original bindings
 numerical references, corrected native mixed-grid placement and authored nominal-site inspection. [Review #197](https://github.com/wellivea1/seismic-code/issues/197)
 remains in [draft PR #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable publication,
 composed responses, endpoint safety and bounded site writes. The local forward-policy checkpoint
-retains crossed fields/known expiry; long inline seeks block the owner. Rewind/full history and qualification remain open.
+retains crossed fields/known expiry; `7a92ed5` moves paused forward cuts off the owner. Running/backward responsiveness, full history and qualification remain open.
 
 M1 has labelled authored/external/unselected association, fixed-depth sources and conditional
 arrivals. Six stations support a five-station external-reference development source; physical
@@ -40,7 +40,7 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
-- Local `a0ef765` extends known expiry with same-time scientific groups and unchanged-signal lease caps. Authored canonical/coarse/fine/restored semantic histories, rollback and five CI-profile integration checks pass; the recorded-wire UI and strict consumer Clippy pass. Full aggregate/native screenshot review of this descendant remain pending.
+- Local `7a92ed5` extends `a0ef765` with one bounded forward worker, immutable-body sharing and stale-result rejection. All 302 backend/protocol CI-profile unit tests pass / seven opt-in skips; strict consumer Clippy passes. The [natural worker check](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#bounded-forward-worker-check) preserves original products/scores and admits pause/reconnect within the 2-second target during a 43.616-second job. Full aggregate/native screenshot review remain pending.
 - Security fixes pin Tokio 1.53.3, rustls-webpki 0.103.16 and candidate rustix 1.1.6 in root/fuzz graphs; compatible
   async-executor/clipboard-win patches replace yanked versions. Unrelated versions and dependency
   edges remain. The maintainer approved only three informational Linux accessibility exceptions
@@ -146,6 +146,6 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Move long forward replay work off the owner using the existing bounded worker. The [release natural check](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#grouped-forward-policy-development-check) preserves all 70 latest native products and six sampled intervals across 3,286 canonical instants, but a 43.521-second seek misses the declared 2-second responsiveness target. No timing qualification follows. The completed Opus 5.5 Max review recommended a worker after a measured miss; the follow-up attempt hit its five-hour usage limit (reset 23:30 America/New_York), producing no advice. Preserve original /1 readers/history and explicit rewind limits.
+Review the updated native policy caption and forward-worker integration, then run one integrated aggregate before extending draft #204. Paused forward work now meets the scoped owner-admission target; running settlement/backward reconstruction remain inline and unqualified. The completed Opus 5.5 Max review supported a worker after a measured miss; its follow-up attempt hit the five-hour usage limit (reset 23:30 America/New_York), producing no advice. Preserve original /1 readers/history and explicit rewind limits.
 The [authored nominal-site baseline](../target/validation/combined-natural-sites-native-baseline-20261113.json) passes six rounded available/six unavailable results and 12 original parent bindings at 545/570/900 seconds. [Label/reconnect repeat](../target/validation/combined-natural-sites-label-native-validation-20261113.json) at `bdebb4c` preserves both sites/80 products through frontend replacement, with readable clipping; [draft #203](https://github.com/wellivea1/seismic-code/pull/203) has 193 focused passes/strict Clippy. Both owned processes are closed; the integrated descendant now passes above.
 Fresh Unix execution gates readiness. [Hosted run 500](../target/validation/pr204-hosted500-refusal-20261113.json) refuses all 24 jobs before steps; Linux names billing, and [run 499](../target/validation/pr203-hosted499-refusal-20261113.json) retains all three platform billing annotations. PRs #198–204 stay draft; no unchanged rerun or check waiver.

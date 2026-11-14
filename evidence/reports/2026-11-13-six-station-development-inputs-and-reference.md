@@ -882,3 +882,43 @@ Max request at 01:16 UTC was refused by its five-hour usage limit (reset 23:30
 America/New_York); it supplied no review or implementation advice. The earlier
 completed review remains the consultation record. Total computation time must
 remain visible separately from owner/control responsiveness after offloading.
+
+## Bounded forward worker check
+
+Clean local `7a92ed58d917a8e9a140fed3fddbccd89cc8e070` extends the existing
+single historical worker/latest replacement queue to paused forward archive
+Seek/Step commands. One committed cut is forked with shared immutable bodies,
+journal entries and verified archive; the worker never owns host authorities or
+the replay motor. The owner keeps receipts/message identities and durable-site
+work. One final snapshot adopts only against the unchanged epoch, sequence,
+position and recovery state. Cancellation, faults and stale results adopt no
+prefix. A compute-time interval cannot become a later replay-motor backlog.
+Running settlement and backward reconstruction remain inline and unqualified.
+Released readers and encoded limits are unchanged.
+
+All **302 backend/protocol unit checks pass / seven opt-in skips** under the
+unchanged CI profile (`replay-worker-unit-ci-20261113`). This includes exact
+inline/worker native-policy-journal comparison, bounded fork independence,
+responsive pause/reconnect/retry identity, reset/shutdown cancellation, clock
+failure and host expiry. New host views reject a stale worker result without
+overwriting the acknowledged authority. Strict backend/protocol/console/eewctl/
+eewd Clippy passes (`replay-worker-consumer-clippy-retry-20261113`); the earlier
+test-module placement lint and obsolete delta-only fixture failure are preserved.
+
+The extended opt-in release probe passes one selected test in **275.99 seconds**,
+using the same 30 original files, authored point/profiles and one preparation
+(124.002 seconds). Its inline seek takes 44.217 seconds. During the separate
+**43.616-second** worker job, pause admits its response in **0.0012244 seconds**
+and reconnect returns the committed position-zero snapshot in **0.0001765
+seconds**, both below the declared 2-second target. The pending seek retry takes
+over terminal delivery; the final native bodies and policy scores still match.
+All 70 original products and six sampled intervals retain their earlier checks.
+These are current-owner draft-output admission measurements, excluding pipe
+delivery, checkpoint acknowledgement, rendering, input latency and qualification.
+They do not establish a faster scientific computation or larger-state reconnect
+timing. The private result `six-station-grouped-policy-forward-worker-release-20261113.json`
+has SHA-256 `98817d3f883df964602c1bf508acc753894e179af75ecd7de0f625ded6dd0266`;
+execution is `replay-worker-natural-release-selected-20261113` in the active
+worktree's `target/validation`. Its preceding release command built successfully
+but matched zero tests because of an unqualified exact selector; that record is
+not validation. Native screenshot review/full integrated aggregate remain pending.
