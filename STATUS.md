@@ -19,28 +19,31 @@ primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `eba2731`,
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `9bb904d`,
 adds recorded regional ingress with actual multiplexed negotiation, station-owned
 native processing, exact split FDSN v4 selectors and explicit redundant refusal.
 Typed source capacity/deadline refusal disables/withdraws only the finite source
 track; original motion/direct fields remain literally equal to the source-free
 run. Opt-in off-grid search is integrated with unchanged scientific criteria.
-Its [aggregate](../target/validation/recorded-regional-and-source-isolation-bounded-ci-20261114-execution.json)
-passes **2397 Rust / 26 skips; 410 Python / one deselected** in **1552.681 seconds**.
-Four earlier parallel-load timeouts remain retained; focused and full repeats pass
-at two nextest processes with original deadlines and unchanged source.
+Its latest [aggregate](../target/validation/regional-provider-supervision-ci-20261114-execution.json)
+passes **2407 Rust / 26 skips; 410 Python / one deselected** in **1998.667 seconds**.
+The earlier combined-candidate pass and four parallel-load timeouts remain retained;
+checks use two nextest processes and original deadlines.
 
 The [natural routing check](../target/validation/recorded-regional-natural-20261114-execution.json)
 passes literal summaries/zero native outputs for 612 original records/six stations.
 It used the initial routing binary and authored sample-end processing clocks;
 this is routing equivalence, not final-candidate detection or latency evidence.
 
-Separate `codex/regional-connection-supervision` commit `9bb904d` wires enabled
-finite profiles into pooled production provider connections, real durable receipts,
-pinned metadata and bounded station workers/journal. Four core loopback, two daemon,
+The same tested head integrates `codex/regional-connection-supervision`: enabled
+finite profiles pool into production provider connections with real durable receipts,
+pinned metadata and bounded station workers/journal. Four core ingress, two daemon,
 three queue/clock/journal, 14 legacy acquisition, seven recorded and 21 CLI checks
-plus strict core/daemon Clippy pass during editing. Its own clean [aggregate](../target/validation/regional-provider-supervision-ci-20261114-execution.json)
-is running. No external provider contact or longer capture was authorized or run.
+plus strict core/daemon Clippy pass. No external provider contact or longer capture
+was authorized or run. The isolated working-state checkout has two passing core
+frontier checks and a failure-first 40-document check at the unchanged 32-group
+limit, with literal independent-station native equality; its uncommitted opt-in
+retirement is outside the integrated head and does not establish restart support.
 Continuous retirement/restart, automatic failover, blank-location network profiles,
 regional source/policy/client integration and live qualification remain open.
 No completion verdict is promoted; working-state work continues in isolation.
@@ -140,7 +143,6 @@ primary where available.
 
 ## One next bounded action
 
-Finish the provider-adapter aggregate while replacing demonstrated lifetime-only
-station working state with bounded causal retirement. Add scoped recovery/restart
-watermarks before claiming continuous operation; preserve finite readers and provider
-restrictions.
+Finish native working-state retirement checks, natural numerical comparison and
+explicit progress/restart rules. Preserve finite readers, raw history, provider
+restrictions and healthy current state; no periodic reset or raised lifetime cap.
