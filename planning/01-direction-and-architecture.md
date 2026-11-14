@@ -2,6 +2,16 @@
 
 _Last technical review: 2026-08-12._
 
+Current implementation direction is governed by
+[ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md): a
+continuous regional runtime with multiplexed ingress, bounded working-state
+retirement, truthful asynchronous persistence, scoped faults and independent
+shadow delivery. Retain the Rust modular monolith and validated operators.
+Southern California is the primary development-science environment and
+metropolitan France the provider-transfer environment; deployment suitability
+and qualified timing still require measurement. The historical GlobalQuake
+observations below are not a new comparison or performance result.
+
 ## 1. Recommended direction
 
 Do not fork GlobalQuake and gradually rewrite it.

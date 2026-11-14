@@ -32,6 +32,7 @@ This is a reading budget, not a reason to omit a consequential contract.
 | --- | --- |
 | Task scope, completion, evidence tier, development capture | 03 |
 | Dataflow, queues, identity, process boundaries | 01 and the affected contract/ADR |
+| Continuous regional runtime, multi-provider reconciliation and fault scope | [ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md), 01/03/15 and the affected consumer contract |
 | Clocks, latency, accuracy metrics, gate verdicts | 02 |
 | Provider access, data use, dependency/license changes | 05 and the existing provider record; no research plan for routine retrieval |
 | Decoder/DSP, component assembly, station health | 10 and the actual representation's ADR; 02 for affected timing/metrics |
