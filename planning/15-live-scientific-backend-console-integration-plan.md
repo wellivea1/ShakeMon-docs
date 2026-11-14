@@ -316,25 +316,44 @@ reconstruction reuses its original owner; [ADR-0102](../decisions/0102-developme
 threshold, posterior/total-uncertainty qualification or notification authority.
 Regional/qualified policy, qualified durability and applicable C3 gates remain.
 
-The current policy consumer is an interactive preview of visited playback states.
-It evaluates the final native state of each published cut; a step or seek can skip
-an intermediate threshold excursion. Step size, speed, servicing cadence and rewind
-can therefore change decisions/history. Explicit checkpoint recovery preserves the
-recorded visited-state history. Deterministic historical policy evaluation remains
-open until an explicit revision/expiry timeline and cross-navigation episode/history
-checks pass; native-envelope replay equivalence is insufficient. See the
+Published /1 histories can retain only visited playback states. The local forward
+integration now services same-time parent groups and known expiry transactionally;
+unchanged scientific input keeps its original lease. Authored forward navigation
+and restoration match semantic episodes; rebind Updates/bounded history may differ.
+Rewind remains fresh. Deterministic full historical evaluation and backward
+equivalence remain open; native-envelope equivalence is insufficient. See the
 [ADR-0100 clarification](../decisions/0100-development-site-policy-replay-previews.md#visited-state-semantics-clarified-after-review-197--2026-11-13).
 
-Known lease expiry now advances at crossed modeled deadlines before the next
-visited input evaluation, with coarse/fine, restoration, refusal and retained-parent
-checks. This does not evaluate skipped scientific revisions. Next, use one fixed
-authored target/profile and the existing retained `at_ns` schedule to reproduce a
-crossed threshold excursion through the actual service. Compare fine/coarse steps,
-direct seek, accelerated servicing and backward reconstruction, keeping semantic
-episode/history comparison distinct from transport-epoch identities. Measure the
-complete work and publication bounds before choosing per-cut traversal or preparation
-off the owner. Preserve atomic adoption; a separate commit per crossed input, new
-persistence format or generic scheduler is not the default solution.
+The [fresh Opus 5.5 Max source
+review](../../target/validation/claude-opus-5-5-policy-timeline-20261113-review.txt)
+recommends the following bounded forward integration:
+
+1. Preserve retained `at_ns` values and evaluate each same-time group containing
+   a direct-motion or source-prediction parent inside the existing publication
+   transaction. Stage real nominal-reference revisions and advance the bounded
+   policy owner; serialize the final preview/evaluation pair once.
+2. Rebinding unchanged scientific input must not renew its lease or resurrect
+   a terminal episode. A refused final pair must discard intermediate owner work.
+3. Compare semantic actions, levels, causes, deadlines and final owner states
+   across direct seeks, canonical cuts, sub-lease visits and private recovery.
+   Exclude rebind-only updates from that comparison. Rewind remains a fresh
+   authority at its target; do not claim backward equivalence from this increment.
+4. Reuse one preparation per fixture. Use one opt-in retained-natural check for
+   interval boundaries, distinct parent instants, forward-seek cost and added
+   journal work. Add a worker only for measured owner responsiveness problems;
+   add a format only for a named consumer needing complete semantic history.
+5. Use focused checks while editing and one aggregate at the integrated exit.
+   Extend the existing PR rather than adding stacked drafts while hosted CI is
+   blocked. Preserve released readers, original histories and explicit bounds.
+
+The retained-natural release check now measures a 43.521-second forward seek
+against the declared 2-second owner budget, while original products and sampled
+intervals pass. The next increment extends the existing single worker/latest
+replacement queue to long forward replay work. Keep control/reconnect and host
+expiry servicing responsive, reject stale results, and adopt one complete cut
+through existing output/checkpoint controls. Report total work time separately;
+offloading is not evidence of a faster scientific computation. No new format or
+persistent timeline is justified by this measurement.
 
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).

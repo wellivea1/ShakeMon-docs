@@ -62,11 +62,19 @@ revisions, remove input-cadence dependence, or retime original stored history.
 [Coarse/fine, restoration, ordered-deadline, pressure and retained-natural checks](../../target/validation/policy-expiry-focused-validation-20261113.json)
 bind the scoped correction at `f0b8616`; original /1 readers remain.
 
-Keep this limitation visible in the client and preserve released /1 readers and
-original evaluation bodies. Deterministic historical policy evaluation remains
-open: it requires an explicit scientific-revision/expiry timeline and comparison
-of episodes and history across direct seek, fine/coarse steps, accelerated playback
-and backward reconstruction. Native-product equivalence alone cannot close it.
+The local forward integration at `a0ef765` services all crossed field revisions
+in same-time groups inside the existing publication transaction. Unchanged
+scientific evidence keeps its original lease. Authored coarse/fine/canonical and
+restored forward paths match semantic actions, generated/expiry stamps and final
+owner state, excluding clock/reference rebind Updates. Refused final output
+discards all intermediate owner steps. The retained-natural release check in the
+[existing report](../evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#grouped-forward-policy-development-check)
+checks original products and sampled intervals, but finds an owner responsiveness
+miss. Rewind still starts fresh. The bounded /1 history and rebind Updates can
+differ with navigation; its omitted count is not a complete semantic timeline.
+Older /1 previews may omit crossed inputs. Keep this visible in the client and
+preserve all original evaluation bodies/readers. Deterministic full historical
+evaluation and backward equivalence remain open; native equivalence alone cannot close them.
 
 The saved-site consumer receives `eew.product.site-policy-preview/1` with original
 reference hashes, profiles, evaluations, the existing /1 checkpoint and recorded

@@ -836,3 +836,49 @@ The full aggregate remains scoped to parent `72d2549`; a label-only draft does
 not require another aggregate. [New-head hosted run 499](../../../target/validation/pr203-hosted499-refusal-20261113.json)
 again refuses all 24 jobs before steps for billing; all three original platform
 annotations agree. Fresh Unix execution remains required before stack readiness.
+
+## Grouped forward policy development check
+
+Local checkpoint `a0ef765` (production grouping/lease changes in `1a4287e` /
+`029f708`) evaluates crossed field revisions as same-time groups within the
+existing bounded publication transaction, without per-instant store clones or
+serialization. Original /1 readers remain. Rewind starts fresh; rebind Updates,
+bounded history and its omitted count do not establish full history equivalence.
+The completed [Opus 5.5 Max review](../../../target/validation/claude-opus-5-5-policy-timeline-20261113-review.txt)
+recommended these steps and a worker only after a measured responsiveness miss.
+
+The opt-in release probe consumes the unchanged 30-file six-station development
+descriptor SHA-256 `10aaec38b972999543138b6de0bf1a3a4abc5c49ca3396a20adc88c9e58146fb`
+with two explicitly authored low-threshold profiles and the existing authored
+point target. The private result `six-station-grouped-policy-forward-release-20261113.json`
+has SHA-256 `cc05140c006d729482b5534be482cededb14c1fed5b1a95d43cce860b92ccd24`.
+Preparation takes 124.140 seconds; the forward seek takes **43.521 seconds**,
+missing the declared 2-second owner responsiveness budget. All 70 latest native
+envelopes match their original scheduled bodies across 3,286 canonical parent
+instants / 18,388 native changes within the raw-span target. Six sampled intervals
+before the next field or live deadline retain the same score/reason/level.
+Total committed mutations are 21,677 (3,289 additional); the retained journal
+tail includes 200 reference changes / 988,602 encoded envelope bytes. These are
+tail counts, not whole-run bytes or RSS. History retains 512 / omits 5,914 records.
+These are engineering checks at modeled replay/UTC boundaries, not scientific,
+latency or operational qualification. An earlier debug run failed the unchanged
+preparation deadline before adoption and is preserved; the opt-in test now
+requires release mode before opening its output.
+
+Focused records are in the active worktree's `target/validation`: five integration
+checks pass under the unchanged CI profile (`policy-crossed-revisions-integration-ci-20261113`),
+including native bindings, terminal forward episodes and private restoration.
+Test fixture reuse reduces the direct transport test from 62.040 to 18.282 seconds
+without changing its original 1 MiB peer limit or scientific guards. Richer
+historical unavailable scores exposed an obsolete whole-tree UI assertion;
+`policy-forward-console-wire-retry-20261113` derives that count from original
+evaluations and passes while still checking current-score withholding.
+`policy-forward-checkpoint-clippy-20261113` passes strict backend/console/eewctl/eewd
+Clippy. The last complete aggregate is still `f0b8616`; updated native screenshot
+review and the next integrated aggregate remain pending. No new stacked PR.
+
+The measured owner stall now warrants the existing worker extension. A follow-up
+Max request at 01:16 UTC was refused by its five-hour usage limit (reset 23:30
+America/New_York); it supplied no review or implementation advice. The earlier
+completed review remains the consultation record. Total computation time must
+remain visible separately from owner/control responsiveness after offloading.
