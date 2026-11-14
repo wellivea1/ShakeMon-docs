@@ -19,29 +19,31 @@ primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
 
-The isolated `codex/continuous-regional-runtime` branch now contains `637e943`:
-a network-free recorded ingress consumer, actual multiplexed negotiation,
-independent connection/station cursors and station-owned native processing.
-Seven authored integration checks, 20 daemon CLI/ownership checks and strict
-daemon Clippy pass, including split FDSN v4 `.2D`/`.3D` selectors, blank locations,
-input/conflict refusal and global clock failure inside a station kernel.
-A retained natural routing comparison passes for 612 original records/six stations:
-literal summaries and zero native outputs match the existing processors. It used
-the initial routing binary and authored sample-end clocks, not final-candidate
-accuracy/latency evidence; [receipt](../target/validation/recorded-regional-natural-20261114-execution.json).
-This remains a finite draft increment: no automatic redundant failover,
-partial-overlap reconciliation, continuous retirement/restart or network authority.
-The source-search commit `5de28eb` is integrated there as `0326d25`.
-`7a87075` adds typed source resource/deadline refusal: the finite source track
-disables and withdraws its last returned bodies while motion/direct fields retain
-literal equality to the source-free run. Authored failure-first, original-body
-withdrawal and global-clock checks pass. Budgets and scientific criteria remain.
-The clean combined candidate `eba2731` passes its own [aggregate](../target/validation/recorded-regional-and-source-isolation-bounded-ci-20261114-execution.json):
-**2397 Rust / 26 skips; 410 Python / one deselected** in **1552.681 seconds**.
-The earlier four parallel-load timeouts remain retained; all four and the full
-repeat pass at two nextest processes with original deadlines and unchanged source.
-No completion row is promoted. The separate supervised-ingress checkout remains
-uncommitted development and is outside this aggregate's scope.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `eba2731`,
+adds recorded regional ingress with actual multiplexed negotiation, station-owned
+native processing, exact split FDSN v4 selectors and explicit redundant refusal.
+Typed source capacity/deadline refusal disables/withdraws only the finite source
+track; original motion/direct fields remain literally equal to the source-free
+run. Opt-in off-grid search is integrated with unchanged scientific criteria.
+Its [aggregate](../target/validation/recorded-regional-and-source-isolation-bounded-ci-20261114-execution.json)
+passes **2397 Rust / 26 skips; 410 Python / one deselected** in **1552.681 seconds**.
+Four earlier parallel-load timeouts remain retained; focused and full repeats pass
+at two nextest processes with original deadlines and unchanged source.
+
+The [natural routing check](../target/validation/recorded-regional-natural-20261114-execution.json)
+passes literal summaries/zero native outputs for 612 original records/six stations.
+It used the initial routing binary and authored sample-end processing clocks;
+this is routing equivalence, not final-candidate detection or latency evidence.
+
+Separate `codex/regional-connection-supervision` commit `9bb904d` wires enabled
+finite profiles into pooled production provider connections, real durable receipts,
+pinned metadata and bounded station workers/journal. Four core loopback, two daemon,
+three queue/clock/journal, 14 legacy acquisition, seven recorded and 21 CLI checks
+plus strict core/daemon Clippy pass during editing. Its own clean [aggregate](../target/validation/regional-provider-supervision-ci-20261114-execution.json)
+is running. No external provider contact or longer capture was authorized or run.
+Continuous retirement/restart, automatic failover, blank-location network profiles,
+regional source/policy/client integration and live qualification remain open.
+No completion verdict is promoted; working-state work continues in isolation.
 
 Root delivered the architecture disposition and opt-in bounded off-grid search at
 `5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
@@ -113,9 +115,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 519](https://github.com/wellivea1/seismic-code/actions/runs/43621242131)
-refused all 24 jobs before execution for billing/spending limits;
-[receipt](../target/validation/pr211-hosted519-refusal-20261114.json).
+Hosted [run 523](https://github.com/wellivea1/seismic-code/actions/runs/43643088098)
+again refused all 24 jobs before execution; a sampled annotation identifies
+payment/spending limits; [receipt](../target/validation/pr214-hosted523-refusal-20261114.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -138,7 +140,7 @@ primary where available.
 
 ## One next bounded action
 
-Finish the supervised daemon adapter using the committed connection/station owners
-and real capture receipts; check saturation and independent failure. Add bounded working
-state, scoped recovery and restart watermarks before claiming continuous runtime;
-preserve the finite modes and provider restrictions.
+Finish the provider-adapter aggregate while replacing demonstrated lifetime-only
+station working state with bounded causal retirement. Add scoped recovery/restart
+watermarks before claiming continuous operation; preserve finite readers and provider
+restrictions.
