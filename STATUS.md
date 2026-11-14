@@ -9,25 +9,29 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-[PR #204](https://github.com/wellivea1/seismic-code/pull/204) integrates #198–205
-with merged #206. Its merged checkpoint is
-`dba726b2e9a4306f26a5c57ac518793839710d7b`, whose tree exactly equals
-tested `273bc0b3561bf2c28f05a118ad15b380fac53bf3`:
-`564d86006017adc8539fdf37155b5469d7ad6c42`. All original draft tips remain in history.
-#198/#204/#205 are marked merged; included stacked drafts #199–203 are closed.
-Both repositories remain private; no branch/account/workflow settings changed.
+[PR #208](https://github.com/wellivea1/seismic-code/pull/208) merges selected-motion
+inspection at `6c4b429f73c25e0ce14ec91aafea30c6d53ea5e6`. Its tree exactly equals
+tested `0374dbea72002578739d4c357b36c0c192d937e3`:
+`be4d6fd52e45dae56ac07caf842b232c7440420c`; [checkpoint](../target/validation/selected-motion-merged-validation-20261114.json).
+The primary checkout is synchronized. Both repositories remain private; no
+branch/account/workflow settings changed.
 
-The primary checkout now holds documentation commit `5580249` on
-`codex/shakemon-docs`: the preliminary ShakeMon name, a friendly README and
-linked application/reference guides. Link, spelling, example and documentation
-archive checks pass; this changes no runtime or scientific state.
+Earlier [PR #204](https://github.com/wellivea1/seismic-code/pull/204) integrates
+#198–205 with merged #206. All original tips remain in history; #198/#204/#205
+are merged and included stacked drafts #199–203 are closed. The
+[retained checkpoint](../target/validation/repair-ui-phase-validation-20261114.json)
+binds its tested and merged tree.
+
+[PR #207](https://github.com/wellivea1/seismic-code/pull/207) merges the preliminary
+ShakeMon name, friendly README and application/reference guides. Link, spelling,
+example and documentation archive checks pass; runtime/scientific state is unchanged.
 [Publishing policy](policies/PUBLISHING.md) records the scoped guide boundary.
 
 ## Current validation and implementation limits
 
-- The clean integrated [aggregate](../target/validation/repair-ui-phase-integrated-ci-20261114-execution.json)
-  passes **2369 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
-  in **2024.328 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
+- The clean integrated [aggregate](../target/validation/selected-motion-final-integrated-ci-20261114-execution.json)
+  passes **2372 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
+  in **1738.687 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
   doctests, Rustdoc, numerical/parser references and deterministic smoke pass.
   [Focused checks](../target/validation/repair-ui-phase-focused-checks-20261114.json)
   cover protocol, owner/client/viz/daemon, station adapter and /5–/6 exporter composition.
@@ -38,14 +42,14 @@ archive checks pass; this changes no runtime or scientific state.
 - The integrated [three-cut natural repeat](../target/validation/repair-ui-phase-natural-comparison-20261114.json)
   preserves all **11,911,792 snapshot bytes** at 545/570/900 seconds and all 30
   original input files. Scientific values, clocks, IDs, revisions and lineage are identical.
-- [Eleven native captures](../target/validation/repair-ui-phase-native-validation-20261114.json)
-  review 1442×932 and 1920×1032: aligned mixed-grid bands, selected GR2 geometry and
-  unavailable values, plus DJJ original components and UTC windows without hover.
-  Actual End reaches 900 seconds; source/arrival layers expire while six motion
-  observations and two direct fields remain. A fresh console reconnects to the same
-  service/stream and 72 products without Open. Both consoles and the owned daemon
-  are closed. Automation limits and the replacement capture's smaller visible region
-  are explicit; this is not independent AT, device, latency or platform qualification.
+- [Eleven final native captures](../target/validation/selected-motion-final-native-validation-20261114.json)
+  review DJJ/GSC at 1442×664 and 1920×1032: fixed identity/revision, independently
+  scrolling values/inputs, original components/UTC windows and actual Reset withholding.
+  New map selection compacts controls; native Tab/Page Down shows visible focus and
+  qualifications without advancing replay. Actual scale 1.50 reaches the whole-observation
+  fallback and original disclosure. The narrow map legend still clips at that scale.
+  All 196 console tests pass. Tree child limits/lag, one misnamed GSC capture and cleanup
+  are explicit; this is not independent AT, complete scaling, device or platform qualification.
 - [Review #197](https://github.com/wellivea1/seismic-code/issues/197) repairs now reach
   main: complete recoverable-state/composed count and byte admission, controlled
   Windows listener failure, private owned Unix endpoints and bounded durable-site
@@ -93,18 +97,19 @@ still fails. Backlog is not timely coverage.
 
 ## Hosted checks and standing lanes
 
-[Hosted run 508](https://github.com/wellivea1/seismic-code/actions/runs/43596009957)
-refuses all 24 jobs before steps at `273bc0b`; three platform failure annotations
-identify billing/spending limits. The [receipt](../target/validation/pr204-hosted508-refusal-20261114.json)
+[Hosted run 512](https://github.com/wellivea1/seismic-code/actions/runs/43604942721)
+refuses all 24 jobs before steps at `0374dbe`; three platform failure annotations
+identify billing/spending limits. The [receipt](../target/validation/pr208-hosted512-refusal-20261114.json)
 preserves full job/step details and additional notices. The maintainer requests local
 checks while billing remains unavailable. Existing [local-evidence fallback](implementation/ci-and-branch-protection.md)
 supports this ordinary development merge with the current aggregate, references and
 relevant Windows ASan evidence, through normal GitHub merge enforcement. Linux/macOS,
 other sanitizer targets and Linux coverage remain gaps, not passes.
 
-The fresh station-consumer Max attempt authenticates but hits Claude's five-hour
-usage limit, reporting an 08:50 Eastern reset. It supplies no new review; earlier
-component and UI/worker consultations remain scoped to their supplied patches.
+Fresh Opus 5.5 Max completes the selected-inspector architecture/churn review;
+[disposition](../target/validation/selected-motion-opus-disposition-20261114.json).
+Selection/reset findings, reproduced value clipping and keyboard gaps are repaired.
+This supplied-source advisory does not review the broader /6 consumer or qualify science/AT.
 
 Last EPOS-France capture remains September 8: three records / 1560 bytes, one
 metadata snapshot and three receipts; trusted age/exposure/standing health remain
@@ -118,6 +123,6 @@ alerts stay primary where available.
 
 ## One next bounded action
 
-Make selected station-motion inspection view-aware and pin its original identity
-and qualified values while details scroll; check revision/withholding behavior and
-review fresh compact/wide native screenshots.
+Make waveform lanes scrollable with a separate provenance footer and reveal the
+selected original channel. A separate unapplied draft is prepared; run full-panel
+reachability/keyboard regressions and native screenshot review before readiness.
