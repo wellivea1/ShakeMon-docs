@@ -1214,3 +1214,104 @@ epoch: relative degree five. The current target supplies four low-pass zeros,
 and the odd-pole path is scoped to five poles. Relaxing the cardinality whitelist
 alone cannot produce a valid inverse. No coefficient design or additional
 support is claimed; the current /5 negative and all frozen guards remain intact.
+
+## Explicit Nyquist-regularized component — 2026-11-14
+
+The bounded component increment is published normally as independent main-based
+[draft #206](https://github.com/wellivea1/seismic-code/pull/206), clean commit
+`c466ecba3666e2ed7b33926017ccc0085407fafc`, tree
+`5109f823e7bf44852a73bac87d7af585fd8ac987`.
+The increment retains the earlier /5 negative and
+adds explicit `NyquistRegularizedV6`, correction /6 and bounded-design /4. This
+profile admits only six zeros/eleven poles with exactly two origin zeros and
+four stable non-origin zeros. Existing generations, target, seven-sample residual
+objective, candidate registry, numerical/transient limits and five-section cap
+stay unchanged. A separate seven-section initializer composes the fixed causal
+two-point averager, cancels the remaining Nyquist pole structurally and retains
+its explicit zero pole. [ADR-0104](../../decisions/0104-explicit-nyquist-regularized-degree-five-response.md)
+records alternatives and the exact balanced root ledger. No provider roots,
+coefficients or raw records are included in source.
+
+The [pre-implementation Opus 5.5 Max consultation and disposition](../../../target/validation/max-nyquist-response-review-disposition-20261114.json)
+inform this construction and narrow scope. The implementation reuses the existing
+fit, runtime, cache, pairing, stability and validation machinery; a separate small
+initializer helper preserves old arithmetic paths. The new authored SciPy fixture
+uses independently augmented QR/SVD. Its draft normal-equation oracle missed an
+existing high-frequency tolerance; production compensated Cholesky agrees with
+QR/SVD without changing arithmetic or limits. Old frozen fixtures are unchanged;
+the default-BLAS old reference control reproduces exactly. Original draft,
+two-thread diagnostic differences and failed engineering attempts remain retained.
+
+The [final retained natural consumption check](../../../target/validation/nyquist-v6-max-natural-consumption-20261114.json)
+binds the actual Cargo library artifacts and unchanged original GR2 metadata,
+objects, receipts, fifteen-minute intersecting-record rule and provider lineage.
+All 905 actual /5 processing summaries equal the frozen control after hash-encoding
+projection only. The /5 and /6 scalar inputs, health and assembly are identical;
+input slices exactly match original record ownership. ObsPy independently decodes
+all **916 original records / 271,178 samples** with exact counts, source-header
+timestamps and sensitivity units. Whole-object convenience decoding merged small
+record offsets; the final reference decodes exact immutable records separately,
+without a clock shift. Earlier checker setup failures remain recorded as failures.
+
+Independent QR/SVD and Rust select **33 taps / ridge 2^-26**. Maximum coefficient
+disagreement is **3.856e-9**, below the unchanged 1e-8 bound. All frequency and
+transient criteria pass. Actual corrected, consumed-resampling and
+consumed-orientation arrays differ by at most **3.977e-16, 6.777e-21 and 8.471e-22**
+absolute, under original 1e-12 absolute plus 1e-9 relative criteria. All **6,323**
+validity masks and original grids match. There are **901 canonical frames**, with
+**871 valid frames / 43,518 valid vectors** after warmup. Four partial input spans
+remain unavailable to resampling; original 8.391/8.393/8.394 ms phases remain
+distinct. Reference state starts at actual declared resets; this is not an
+independent inference of reset causes or whole-chain waveform truth.
+
+Earlier focused checks pass **689 core/station tests**, **seven actual composition
+tests**, the authored reference and strict core/station/backend Clippy. The first
+aggregate at `8c33b41` exits 100 with **2,326 Rust passes / one 60.051-second timeout /
+21 opt-in skips**; later doctest/documentation/Python stages are not reached.
+The unchanged direct-motion reconnect/expiry case passes its isolated repeat in
+**38.354 seconds**, under the original 60-second CI deadline. No timeout policy
+or scientific threshold changes. Both attempts remain preserved.
+The [fresh implemented-patch Max review and disposition](../../../target/validation/max-nyquist-implementation-review-disposition-20261114.json)
+completes with the requested Opus 5.5 Max, zero tool calls and unchanged source.
+It finds no V6 arithmetic defect and leads to four corrections: strict scope
+wording, an exact/value-specific mixed-root refusal assertion, both narrow 2/2
+admission regressions, and selected-profile provenance for every report outcome.
+Seven final profile tests, the active report regression and strict consumer
+Clippy pass. Five actual CLI default cases are byte-identical to the original;
+five explicit cases carry report /2 and correction /6, including success and
+typed refusal. One checker-generated prefixed XML input is correctly refused;
+the default-namespace repeat passes without changing parser policy. A direct
+Cargo toolchain-mismatch attempt is retained; the project-toolchain repeat passes
+without cache deletion. Neither setup failure counts as a pass.
+
+Final-source natural execution retains the whole /5 output byte for byte and
+the entire earlier /6 export after projecting only its narrowed qualification
+text. Original arrays, masks, grids, inputs and limits are unchanged. The review
+repairs change no coefficient/runtime arithmetic. The [final checkpoint](../../../target/validation/nyquist-v6-max-validation-20261114.json)
+binds the [fresh full aggregate](../../../target/validation/nyquist-v6-max-integrated-ci-20261114-execution.json)
+at clean published `c466ecb`: **2,329 Rust passes / 21 opt-in skips; 406 Python
+passes / one deselected**, exit zero in **1,738.391 seconds**. Both dependency
+graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and committed references
+pass with two compiler workers, serial tests, project Rust 1.97.0 and Python
+3.14.7. The earlier timed-out case passes in this full run in 39.765 seconds,
+under its original deadline. Log SHA-256:
+`944291e2057e7c69535ab327d4d6f795e950affddb52fc09e8364af2151e2bbf`.
+The existing station/backend/UI /5 path is not activated for the new profile.
+Further consuming integration and its relevant whole-chain checks remain open.
+No detector or picker runs in the private component probe. Historical
+complete-record availability and unknown source-clock accuracy cannot establish
+phase accuracy, observed-arrival latency, method selection, full Gate A or
+operational qualification.
+
+[Fresh final-source hosted run 505](https://github.com/wellivea1/seismic-code/actions/runs/43583358039)
+refuses all 24 jobs before steps at this candidate. All three platform annotations
+explicitly name account payment/spending limits; the [receipt](../../../target/validation/pr206-hosted505-refusal-20261114.json)
+preserves exact messages. Fresh applicable platform/sanitizer execution still
+gates readiness and merge. No unchanged retry, account modification, waiver or
+merge is attempted.
+
+The [fresh completion assessment](../../../target/validation/nyquist-v6-max-completion-status-20261114-execution.json)
+retains 20 implemented / 52 partial / 24 not implemented / one superseded, zero
+invalid/stale, and software/operational qualification false. Its expected exit
+one does not invalidate this completed component milestone. SC-WN-01 remains
+partial, all 96 required criteria remain, and the goal prompt stays unchanged.
