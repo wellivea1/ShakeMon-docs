@@ -965,3 +965,18 @@ retains those messages and zero executed steps. Fresh platform and sanitizer
 execution remains required; no earlier sanitizer-input comparison is promoted
 to evidence for this new protocol-store/journal change. No unchanged rerun,
 account modification, check waiver or merge was attempted.
+
+The corrected [full integrated aggregate](../../../target/validation/policy-forward-worker-integrated-ci-retry-20261113-execution.json)
+now passes at the unchanged clean published `7a92ed5`, tree
+`039996cb751928daf8342e93a7fc22bf73fa2f1f`: **2,357 Rust tests / 25 opt-in skips**,
+**406 Python tests / one deselected**, both dependency graphs, strict workspace/
+fuzz Clippy, doctests, Rustdoc and committed references. Exit is zero in
+**2,385.125 seconds**, with two compiler workers, serial tests and Python 3.14.7.
+The preserved log SHA-256 is
+`84f04137097abe6cf3ce061d4aefbc1f037d7b35661ece558b01611487b2fc94`.
+The original cancelled launch and both passing export retries remain unchanged.
+The [assessment at this same head](../../../target/validation/policy-forward-worker-completion-status-20261113-execution.json)
+remains 20 implemented / 52 partial / 24 not implemented / one superseded,
+zero invalid/stale, software/operational qualification false. This closes the
+local engineering checkpoint; run 501 still supplies no executed platform or
+sanitizer evidence, so the PR remains draft and unmerged.

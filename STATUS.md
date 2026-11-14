@@ -30,17 +30,14 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
 - #175 and #177–196 are merged. All original repair heads are verified ancestors;
   [repair integration](../target/validation/repair-stack-merged-20261113.json) and
   [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain identities; both repositories remain private.
-- Review candidate `f16b7ccc388f01e0c3c87c2ba243fe7cf50360ce`, tree
-  `d3692efecc2500b658ee6fd70954a29743201a3e`, is clean and unmerged. [Validation receipt](../target/validation/review197-remediation-validation-20261113.json)
-  records 2337 Rust passes / one invalid pressure-fixture failure / 21 skips, then the test-only
-  correction with five focused passes and strict Clippy. The complete integrated descendant
-  now passes below; this is not an exact-head aggregate or fresh Unix execution.
-- Last complete aggregate is [clean `f0b8616`](../target/validation/policy-expiry-integrated-ci-20261113-execution.json); [draft #204](https://github.com/wellivea1/seismic-code/pull/204) publishes the known replay-policy expiry fix over #203:
-  2344 Rust passes / 24 skips; 406 Python passes / 1 deselected, exit zero in 1694.000 seconds.
+- Review candidate `f16b7ccc388f01e0c3c87c2ba243fe7cf50360ce` is clean and unmerged.
+  Its [validation receipt](../target/validation/review197-remediation-validation-20261113.json) preserves the invalid pressure fixture and focused correction. The integrated descendant passes below; fresh Unix execution remains required.
+- Last complete aggregate is [clean published `7a92ed5`](../target/validation/policy-forward-worker-integrated-ci-retry-20261113-execution.json), tree `039996cb751928daf8342e93a7fc22bf73fa2f1f`; [draft #204](https://github.com/wellivea1/seismic-code/pull/204) extends the existing policy checkpoint over #203:
+  2357 Rust passes / 25 skips; 406 Python passes / 1 deselected, exit zero in 2385.125 seconds.
 - That aggregate includes both dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc
   and references, with two compiler workers, serial tests and locked Python 3.14.7. Earlier
   failed/cancelled results remain preserved; disk space is available.
-- Published `7a92ed5` extends #204 with one bounded forward worker, immutable-body sharing and stale-result rejection. All 302 backend/protocol CI-profile unit tests pass / seven opt-in skips; strict consumer Clippy passes. The [natural worker check](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#bounded-forward-worker-check) preserves original products/scores and admits pause/reconnect within the 2-second target during a 43.616-second job. [Native caption/history review](../target/validation/policy-forward-worker-native-validation-20261113.json) passes. The corrected aggregate is running; two optional-export launch failures pass after removing empty environment variables, with source unchanged.
+- Published `7a92ed5` extends #204 with one bounded forward worker, immutable-body sharing and stale-result rejection. All 302 backend/protocol CI-profile unit tests pass / seven opt-in skips; strict consumer Clippy passes. The [natural worker check](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#bounded-forward-worker-check) preserves original products/scores and admits pause/reconnect within the 2-second target during a 43.616-second job. [Native caption/history review](../target/validation/policy-forward-worker-native-validation-20261113.json) and the full aggregate pass. The [launch diagnosis](../target/validation/policy-forward-worker-empty-export-diagnosis-20261113.json) preserves two empty-export failures and their passing retry, with source unchanged.
 - Security fixes pin Tokio 1.53.3, rustls-webpki 0.103.16 and candidate rustix 1.1.6 in root/fuzz graphs; compatible
   async-executor/clipboard-win patches replace yanked versions. Unrelated versions and dependency
   edges remain. The maintainer approved only three informational Linux accessibility exceptions
@@ -79,7 +76,7 @@ qualification remain open; [product owners](planning/15-live-scientific-backend-
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix states | [Fresh assessment](../target/validation/policy-expiry-completion-status-20261113.json): 20 implemented / 52 partial / 24 not implemented / 1 superseded, zero invalid/stale; software incomplete |
+| Matrix states | [Fresh assessment at `7a92ed5`](../target/validation/policy-forward-worker-completion-status-20261113-execution.json): 20 implemented / 52 partial / 24 not implemented / 1 superseded, zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 development passes; exact retained GSC/PASC/DJJ families/configurations, Windows MSVC |
 | Picking/selection | Unselected: original physical census has 284 candidates and 52 unreviewed picks (19 S, 33 indeterminate, zero P); human/adjudicated/blinded labels absent |
 | Source/magnitude | Development multi-hypothesis fixed-depth constant-velocity source; native ML cannot supply Mw; calibration, saturation/distribution and qualified uncertainty open |
@@ -146,6 +143,7 @@ draft. No unchanged rerun, account modification or check waiver was attempted.
 
 ## One next bounded action
 
-Finish the corrected integrated aggregate at clean published `7a92ed5` and record its result in existing draft #204. Native authored-fixture review passes at 1920×1032 / 1442×932; readable caption, original scores and crossed Issue stamps remain visible after a direct T+49 seek. Both owned processes are closed. Paused forward work meets the scoped owner-admission target; running/backward work remains inline and unqualified. The completed Max review supported offloading after a measured miss; the follow-up hit its usage limit (reset 23:30 America/New_York), supplying no advice. Preserve /1 readers/history and rewind limits.
+Preserve original admitted station positions when physical response/orientation output is unavailable, withholding missing/conflicting positions and keeping PGA/PGV unavailable. Reuse the existing motion payload/metadata lineage for historical and live consumers; add focused regressions and inspect the actual native GR2 map/details. Its retained three covering HH epochs have identical coordinates; current placement incorrectly depends on a physical basis. No response-support expansion or new format is needed.
+The policy checkpoint is published and locally green at `7a92ed5`; both native processes are closed. Running/backward responsiveness and full historical equivalence remain open. The completed Max review supported offloading after a measured miss; its follow-up hit the usage limit (reset 23:30 America/New_York), supplying no advice.
 The [authored nominal-site baseline](../target/validation/combined-natural-sites-native-baseline-20261113.json) passes six rounded available/six unavailable results and 12 original parent bindings at 545/570/900 seconds. [Label/reconnect repeat](../target/validation/combined-natural-sites-label-native-validation-20261113.json) at `bdebb4c` preserves both sites/80 products through frontend replacement, with readable clipping; [draft #203](https://github.com/wellivea1/seismic-code/pull/203) has 193 focused passes/strict Clippy. Both owned processes are closed; the integrated descendant now passes above.
 Fresh platform/sanitizer execution gates readiness. [Hosted run 501](../target/validation/pr204-hosted501-refusal-20261113.json) refuses all 24 jobs before steps at `7a92ed5`; Windows, Linux and macOS explicitly name billing/spending limits. Earlier refusals remain preserved. PRs #198–204 stay draft; no unchanged rerun, account modification or check waiver.
