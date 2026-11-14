@@ -945,3 +945,23 @@ verified before stopping it. Both processes exit, all four logs are empty and
 the copied site file is unchanged. This does not qualify orderly drain, pipe/
 checkpoint/GPU/input latency or broader devices/platforms. Full aggregate remains
 pending; no scientific or operational promotion follows.
+
+The first aggregate launch at this head left optional export variables present
+with empty values: PowerShell's process-environment null assignment did not
+remove them. Two existing integration tests consequently attempted an empty
+output filename and returned Windows path-not-found. The invalid aggregate was
+cancelled and preserved. Removing the known variables through the Env provider
+leaves them absent; both affected tests pass in 18.367 / 26.855 seconds with
+source unchanged. The [launch diagnosis](../../../target/validation/policy-forward-worker-empty-export-diagnosis-20261113.json)
+binds the reproduction, failed run and focused retry. The corrected aggregate
+remains in progress. No test deadline, production code or scientific criterion
+changed for this tooling correction.
+
+The normal fast-forward publication extends existing draft #204 to `7a92ed5`.
+[Hosted run 501](https://github.com/wellivea1/seismic-code/actions/runs/43549365835)
+refuses all 24 jobs before steps; all three platform annotations explicitly name
+the account payment/spending limit. The [refusal receipt](../../../target/validation/pr204-hosted501-refusal-20261113.json)
+retains those messages and zero executed steps. Fresh platform and sanitizer
+execution remains required; no earlier sanitizer-input comparison is promoted
+to evidence for this new protocol-store/journal change. No unchanged rerun,
+account modification, check waiver or merge was attempted.
