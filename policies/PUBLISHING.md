@@ -8,9 +8,23 @@ The working repository contains project contracts, provider audit records,
 negative results, operator notes, and future claim-control material that are not
 part of the initial public source repository. The public source archive contains
 the implementation, build and CI configuration, synthetic test fixtures, root
-`README.md`, official `LICENSE`, root `NOTICE`, and the deliberately admitted
-Natural Earth-derived offline context boundary described below. It contains no
-other Markdown document.
+`README.md`, application guides under `guide/`, official `LICENSE`, root `NOTICE`,
+and the deliberately admitted Natural Earth-derived offline context boundary
+described below. Source-local schema, fixture, research-tool and vendored-source
+documentation stays with the public artifacts it explains, subject to review
+and the applicable third-party notices.
+
+The maintainer's 2026-11-14 request introduces ShakeMon as the preliminary app
+name and authorizes a readable README with linked, reorganized documentation.
+The new `guide/` pages are project-authored application and development guidance,
+reorganized from the existing README with reader-oriented explanations. This
+updates the earlier README-only documentation restriction in ADR-0003 for this
+scope; it admits no private plans, evidence, provider payloads or UI references.
+It does not authorize publication of the repository or its history.
+
+Application-facing documentation must be self-contained in the reviewed source
+archive. Links must resolve to included files or deliberately cited public
+sources, not `internal/`, local paths, private datasets or excluded `docs/` files.
 
 The reviewed external-data exception is limited to these exact public paths:
 
@@ -33,7 +47,7 @@ hash-bound. This exception authorizes no other map, model, coefficient, provider
 payload, reference catalog, or external dataset. Any such addition requires a
 new deliberate policy and notice review.
 
-The following paths are internal and marked `export-ignore` in `.gitattributes`:
+The following paths remain outside the public source archive:
 
 ```text
 AGENTS.md
@@ -41,10 +55,11 @@ internal/
 docs/
 ```
 
-There is no tracked root `docs/` tree. Internal source/reference material belongs
-under `internal/user sources/`; the defensive `/docs` export rule prevents an
-accidental future root document tree from entering an export before the boundary
-is deliberately revised.
+`AGENTS.md` and `docs/` are marked `export-ignore` in `.gitattributes`.
+`internal/` is excluded from the source repository and maintained in its separate
+private repository. There is no tracked root `docs/` tree. Internal
+source/reference material belongs under `internal/user sources/`; the defensive
+`/docs` export rule remains in place. Reader-facing guides use `guide/` instead.
 
 ## Publication procedure
 
@@ -55,9 +70,11 @@ provenance, security, and legal blockers are resolved:
 
 1. select and review the exact source commit;
 2. create a clean export with `git archive` so `.gitattributes` is enforced;
-3. verify that `README.md` is the only exported `*.md` path, that `LICENSE` and
-   `NOTICE` are present and byte-reviewed, and that the five admitted context
-   paths have their recorded exact hashes and no upstream GeoJSON companion;
+3. review the exported Markdown inventory against this boundary; verify that
+   the README and its linked guides/contracts are included, their local links
+   resolve within the archive, excluded paths are absent, `LICENSE` and `NOTICE`
+   are present and byte-reviewed, and the five admitted context paths have their
+   recorded exact hashes with no upstream GeoJSON companion;
 4. run `cargo xtask ci` from the extracted archive;
 5. use the internal provenance inventory to generate and review complete
    third-party notices/SBOM, provenance, Corresponding Source, and release

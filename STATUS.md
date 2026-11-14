@@ -10,12 +10,18 @@ and [planning/15](planning/15-live-scientific-backend-console-integration-plan.m
 own implementation and integration. Software completion and operational qualification remain distinct.
 
 [PR #204](https://github.com/wellivea1/seismic-code/pull/204) integrates #198–205
-with merged #206. Main, the clean primary checkout and the current integration
-checkout are at `dba726b2e9a4306f26a5c57ac518793839710d7b`, whose tree exactly equals
+with merged #206. Its merged checkpoint is
+`dba726b2e9a4306f26a5c57ac518793839710d7b`, whose tree exactly equals
 tested `273bc0b3561bf2c28f05a118ad15b380fac53bf3`:
 `564d86006017adc8539fdf37155b5469d7ad6c42`. All original draft tips remain in history.
 #198/#204/#205 are marked merged; included stacked drafts #199–203 are closed.
 Both repositories remain private; no branch/account/workflow settings changed.
+
+The primary checkout now holds documentation commit `5580249` on
+`codex/shakemon-docs`: the preliminary ShakeMon name, a friendly README and
+linked application/reference guides. Link, spelling, example and documentation
+archive checks pass; this changes no runtime or scientific state.
+[Publishing policy](policies/PUBLISHING.md) records the scoped guide boundary.
 
 ## Current validation and implementation limits
 
