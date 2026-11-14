@@ -25,7 +25,10 @@ independent connection/station cursors and station-owned native processing.
 Seven authored integration checks, 20 daemon CLI/ownership checks and strict
 daemon Clippy pass, including split FDSN v4 `.2D`/`.3D` selectors, blank locations,
 input/conflict refusal and global clock failure inside a station kernel.
-A retained natural station-routing comparison is running; it is not yet a pass.
+A retained natural routing comparison passes for 612 original records/six stations:
+literal summaries and zero native outputs match the existing processors. It used
+the initial routing binary and authored sample-end clocks, not final-candidate
+accuracy/latency evidence; [receipt](../target/validation/recorded-regional-natural-20261114-execution.json).
 This remains a finite draft increment: no automatic redundant failover,
 partial-overlap reconciliation, continuous retirement/restart or network authority.
 The source-search commit `5de28eb` is integrated there as `0326d25`.
@@ -33,8 +36,12 @@ The source-search commit `5de28eb` is integrated there as `0326d25`.
 disables and withdraws its last returned bodies while motion/direct fields retain
 literal equality to the source-free run. Authored failure-first, original-body
 withdrawal and global-clock checks pass. Budgets and scientific criteria remain.
-The clean combined candidate `eba2731` is running its own `cargo xtask ci`;
-root's source-only pass below does not cover it. No completion row is promoted.
+The clean combined candidate `eba2731` passes its own [aggregate](../target/validation/recorded-regional-and-source-isolation-bounded-ci-20261114-execution.json):
+**2397 Rust / 26 skips; 410 Python / one deselected** in **1552.681 seconds**.
+The earlier four parallel-load timeouts remain retained; all four and the full
+repeat pass at two nextest processes with original deadlines and unchanged source.
+No completion row is promoted. The separate supervised-ingress checkout remains
+uncommitted development and is outside this aggregate's scope.
 
 Root delivered the architecture disposition and opt-in bounded off-grid search at
 `5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
@@ -131,7 +138,7 @@ primary where available.
 
 ## One next bounded action
 
-Finish combined-candidate CI and the retained natural routing comparison, then
-reuse the committed connection/station owners in a supervised daemon adapter. Add bounded working
+Finish the supervised daemon adapter using the committed connection/station owners
+and real capture receipts; check saturation and independent failure. Add bounded working
 state, scoped recovery and restart watermarks before claiming continuous runtime;
 preserve the finite modes and provider restrictions.
