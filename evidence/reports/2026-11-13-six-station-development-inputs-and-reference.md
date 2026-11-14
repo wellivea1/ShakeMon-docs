@@ -1405,3 +1405,78 @@ zero invalid/stale, software/operational qualification false. SC-WN-01 stays par
 Backend/UI integration and the separately pending repair/phase drafts remain open.
 The standing all-96 goal and stable goal prompt remain unchanged. No scientific
 promotion, public warning or protective action follows from this merge.
+
+
+## Combined repair and phase integration — 2026-11-14
+
+[PR #204](https://github.com/wellivea1/seismic-code/pull/204) incorporates #198–205
+with merged #206 through ordinary merges. Tested clean head
+`273bc0b3561bf2c28f05a118ad15b380fac53bf3` and merged main
+`dba726b2e9a4306f26a5c57ac518793839710d7b` share exactly the same tree:
+`564d86006017adc8539fdf37155b5469d7ad6c42`. Both checkouts are synchronized.
+Every original tip is retained: GitHub marks #198/#204/#205 merged; #199–203 are
+closed as included stacked drafts, with their earlier readiness statements retained.
+
+The [exact-head aggregate](../../../target/validation/repair-ui-phase-integrated-ci-20261114-execution.json)
+passes **2369 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero in
+**2024.328 seconds**. Both dependency graphs, strict workspace/fuzz Clippy, doctests,
+Rustdoc, numerical/parser references and deterministic smoke pass. The log SHA-256
+is `51b00351ca2d41388736993a15347ea926121af306e5304264b35c01cafe7962`.
+[Eight focused executions](../../../target/validation/repair-ui-phase-focused-checks-20261114.json)
+retain protocol, owner/client/viz/daemon, station, /5–/6 exporter composition,
+natural-consumer and binary-build checks. These overlap; no summed aggregate is inferred.
+
+Fresh [native Windows ASan](../../../target/validation/repair-ui-phase-local-asan-20261114/retained-binaries.json)
+passes 64 protocol tests and 100,000 cases each for existing StationXML/configuration
+targets. Original 16,777,217/65,537-byte lengths, five-second input deadlines and
+1024 MiB RSS remain. Private corpus copies mutate; original seeds/source remain
+unchanged and no failure artifact occurs. Retained imports confirm actual ASan linkage.
+Other hosted sanitizer targets and Unix/macOS remain unexecuted in this scope.
+
+The [current natural repeat](../../../target/validation/repair-ui-phase-natural-comparison-20261114.json)
+passes the release backend consumer: all **11,911,792 snapshot bytes** at
+545/570/900 seconds match the earlier metadata-position result, SHA-256
+`e0dfbce3bf85f57748322ef6ec3626b3ac330bdbd221ca1bd04e087f0f5463f6`.
+The cuts retain 67/67/72 products; all 30 original files and the descriptor stay pinned.
+This is historical-development engineering comparison, without new scientific
+performance, accuracy, latency, calibration or operational qualification.
+
+[Eleven native captures and process receipts](../../../target/validation/repair-ui-phase-native-validation-20261114.json)
+bind the same source and actual optimized daemon/debug console binaries. At
+1442×932 and 1920×1032, original-grid bands align, selected GR2 geometry/missing
+motion remain explicit, and DJJ vector/Z-N-E peaks and both UTC windows wrap
+without hover after scrolling. Actual End acknowledges 900 seconds: 72 products,
+six motion observations, zero current source/conditional-arrival fields and two
+direct fields. A new bare console reconnects to the same service/stream/sequence
+without Open after UI closure. All owned processes are then closed. Indexed
+selection, restore-transition and disclosure automation limits remain explicit.
+The replacement capture retains its returned 1442×846 visible region; earlier
+captures support the two viewport claims. This is automated visual engineering
+inspection, not independent AT, device, platform or input/render-latency qualification.
+
+Review #197 recovery/composition bounds, controlled Windows listener failure,
+private owned Unix endpoints and the bounded durable-site worker now reach main.
+Uncertain writes latch; uninterruptible filesystem I/O can delay orderly shutdown.
+Paused forward work preserves pending Open and known policy revisions/expiry without
+renewing unchanged input. Running/backward paths stay inline; rewind starts fresh
+preview authority and full historical policy equivalence remains open. Actual phase
+assessment arguments/bits are retained without selecting a method. Backend/UI still
+use /5 and show GR2 motion unavailable; /6 backend/client consumption remains open.
+
+[Hosted run 508](https://github.com/wellivea1/seismic-code/actions/runs/43596009957)
+refuses all 24 jobs before execution. The [receipt](../../../target/validation/pr204-hosted508-refusal-20261114.json)
+preserves zero steps, three platform failure annotations identifying billing/spending
+limits and other notices. The maintainer's local-check direction and existing
+[local-evidence fallback](../../implementation/ci-and-branch-protection.md) support
+this ordinary merge through normal GitHub enforcement. No executing check is skipped.
+Settings, configured requirements and scientific gates stay unchanged. Linux/macOS, other
+sanitizers, Linux coverage and independent accessibility remain gaps. Earlier draft
+hosted-only readiness statements are superseded for this merge by the scoped fallback;
+frozen failures/interrupted records stay unchanged. The all-96 campaign and stable
+GOAL_PROMPT remain active; warnings and automated protective action remain disabled.
+
+The [merged checkpoint](../../../target/validation/repair-ui-phase-validation-20261114.json)
+binds the identical tested/merged tree and these retained checks. The new
+[completion assessment](../../../target/validation/repair-ui-phase-completion-status-20261114-execution.json)
+returns the expected incomplete exit: 20 implemented / 52 partial / 24 not implemented /
+one superseded, zero invalid/stale; software and operational qualification remain false.
