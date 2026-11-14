@@ -9,10 +9,10 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-[PR #209](https://github.com/wellivea1/seismic-code/pull/209) merges waveform
-reachability at `55615eef8f3f83d632ca4fd56607d2cf05160b7e`. Its tree exactly equals
-tested `f72ef0c0ac62866196f96279554f891d7b5f3051`:
-`c93ca1eb21628e460c264fdd954402fdad2bcc9d`; [checkpoint](../target/validation/waveform-reachability-merged-validation-20261114.json).
+[PR #210](https://github.com/wellivea1/seismic-code/pull/210) merges the bounded
+map key and isolated recovery fixtures at `c71e0d796ba1e1a01efb8a12b9f26eb56dc84410`.
+Its tree exactly equals tested `216a491fb0fadfb076246b76435c546b936ffc63`:
+`0936493bf9bf5367a75976df09c553973f93643e`; [checkpoint](../target/validation/map-key-width-merged-validation-20261114.json).
 The primary checkout is synchronized. Both repositories remain private; no
 branch/account/workflow settings changed.
 
@@ -29,9 +29,9 @@ example and documentation archive checks pass; runtime/scientific state is uncha
 
 ## Current validation and implementation limits
 
-- The clean integrated [aggregate](../target/validation/waveform-reachability-final-integrated-ci-20261114-execution.json)
-  passes **2374 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
-  in **1762.578 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
+- The clean integrated [aggregate](../target/validation/map-key-width-final-isolated-ci-20261114-execution.json)
+  passes **2377 Rust / 25 opt-in skips; 410 Python / one deselected**, exit zero
+  in **1205.485 seconds**. Both dependency graphs, strict workspace/fuzz Clippy,
   doctests, Rustdoc, numerical/parser references and deterministic smoke pass.
   [Focused checks](../target/validation/repair-ui-phase-focused-checks-20261114.json)
   cover protocol, owner/client/viz/daemon, station adapter and /5–/6 exporter composition.
@@ -47,7 +47,7 @@ example and documentation archive checks pass; runtime/scientific state is uncha
   scrolling values/inputs, original components/UTC windows and actual Reset withholding.
   New map selection compacts controls; native Tab/Page Down shows visible focus and
   qualifications without advancing replay. Actual scale 1.50 reaches the whole-observation
-  fallback and original disclosure. The narrow map legend still clips at that scale.
+  fallback and original disclosure. That run exposed narrow map-key clipping, repaired below.
   All 196 console tests pass. Tree child limits/lag, one misnamed GSC capture and cleanup
   are explicit; this is not independent AT, complete scaling, device or platform qualification.
 - [Waveform native review](../target/validation/waveform-reachability-native-validation-20261114.json)
@@ -55,6 +55,13 @@ example and documentation archive checks pass; runtime/scientific state is uncha
   selects without replay; manual scrolling persists and the original-input link
   reveals the same WSS Z channel again. Final lane/footer also fit at actual scale
   1.50. Eight captures include one pipeline baseline; 198 console tests pass.
+- [Map-key native review](../target/validation/map-key-width-native-validation-20261114.json)
+  keeps the full title, warning, units, ramp and endpoints visible at minimum height
+  and actual scale 1.50; 200 console tests pass. Pipeline wrapping passes unchanged.
+  The first two-worker aggregate exposed shared recovery-fixture directories;
+  unique owned tempfiles and an isolation regression repair all three failures.
+  The passing repeat keeps original assertions, deadlines and two-worker selection.
+  Bottom notices still cover Fit/zoom at 1442×664 / 1.50; complete scaling stays open.
 - [Review #197](https://github.com/wellivea1/seismic-code/issues/197) repairs now reach
   main: complete recoverable-state/composed count and byte admission, controlled
   Windows listener failure, private owned Unix endpoints and bounded durable-site
@@ -102,9 +109,9 @@ still fails. Backlog is not timely coverage.
 
 ## Hosted checks and standing lanes
 
-[Hosted run 514](https://github.com/wellivea1/seismic-code/actions/runs/43609758501)
-refuses all 24 jobs before steps at `f72ef0c`; three platform failure annotations
-identify billing/spending limits. The [receipt](../target/validation/pr209-hosted514-refusal-20261114.json)
+[Hosted run 517](https://github.com/wellivea1/seismic-code/actions/runs/43616529059)
+refuses all 24 jobs before steps at `216a491`; three platform failure annotations
+identify billing/spending limits. The [receipt](../target/validation/pr210-hosted517-refusal-20261114.json)
 preserves full job/step details and additional notices. The maintainer requests local
 checks while billing remains unavailable. Existing [local-evidence fallback](implementation/ci-and-branch-protection.md)
 supports this ordinary development merge with the current aggregate, references and
@@ -130,6 +137,6 @@ alerts stay primary where available.
 
 ## One next bounded action
 
-Check and repair the science-pipeline stage/status layout at actual available
-widths, using wrapped or stacked rows. An unapplied local regression/layout draft
-is prepared; execute the regression and native screenshot review before readiness.
+Bound overflowing map notices below the controls and key, keeping the experimental
+label visible and all original notices reachable by pointer and keyboard. Check
+painted bounds and repeat native review at 1442×664 / actual scale 1.50.
