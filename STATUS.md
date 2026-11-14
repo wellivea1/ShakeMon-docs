@@ -12,12 +12,24 @@ regional ingress/state → measured native science → independent signed shadow
 receiver → scale and all remaining completion work. Software completion remains
 distinct from operational qualification.
 
-The static review is corroborated at `f3dba6c`: one-station application ingress,
+The static review is corroborated at `f3dba6c`: one-station provider-driven live ingress,
 finite lifetime retention, shared source/motion failure, persistence before
 science, and transport-bound grouping remain. Existing multiplexing/resume
 primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
+
+The isolated `codex/continuous-regional-runtime` branch now contains `637e943`:
+a network-free recorded ingress consumer, actual multiplexed negotiation,
+independent connection/station cursors and station-owned native processing.
+Seven authored integration checks, 20 daemon CLI/ownership checks and strict
+daemon Clippy pass, including split FDSN v4 `.2D`/`.3D` selectors, blank locations,
+input/conflict refusal and global clock failure inside a station kernel.
+A retained natural station-routing comparison is running; it is not yet a pass.
+This remains a finite draft increment: no automatic redundant failover,
+partial-overlap reconciliation, continuous retirement/restart or network authority.
+The source-search commit `5de28eb` is integrated there as `0326d25`; root's
+exact-commit aggregate remains pending. No software-completion row is promoted.
 
 Root owns the architecture/compatibility disposition and an opt-in bounded
 off-grid source-search correction on `codex/review213-source-search`.
@@ -108,7 +120,7 @@ primary where available.
 
 ## One next bounded action
 
-Wire recorded regional multi-station inputs through the existing multiplexed
-production ingress into independently owned station state, with explicit
-subscription/routing/refusal tests and no provider contact. Establish the actual
-consumer before expanding profiles or continuous retention machinery.
+Finish the retained natural routing comparison, then reuse the committed
+connection/station owners in a supervised daemon adapter. Add bounded working
+state, scoped recovery and restart watermarks before claiming continuous runtime;
+preserve the finite modes and provider restrictions.
