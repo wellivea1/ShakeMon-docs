@@ -1,6 +1,6 @@
 # ADR-0104: Explicit Nyquist-regularized degree-five response initializer
 
-- Status: accepted for the explicit experimental component; station integration open
+- Status: accepted for the component and explicit development station consumer; backend/UI integration open
 - Date: 2026-11-14
 - Related: ADR-0038, ADR-0090, ADR-0091; SC-WN-01, SC-WN-02
 - Scope: one explicitly selected experimental correction component; no change to
@@ -69,8 +69,11 @@ The existing metadata-only design-report example supplies an explicit opt-in
 flag. It consumes caller-supplied metadata and emits report /2 with the selected
 profile identity in successful and refused outcomes. Default report /1 bytes
 remain unchanged. No new service or provider table is added.
-Station-level use needs a separately identified consuming path and its relevant
-whole-chain natural-record checks before promotion.
+Physical development configuration/runner/export /6 explicitly selects this
+profile using the existing compact layout, admitted continuity and actual
+StationProcessor probe/product modes. Older configurations and output bytes stay
+unchanged. This is an unselected engineering consumer; historical backend/UI
+activation and scientific promotion still require their consuming checks.
 
 ## Evidence and limits
 
@@ -148,12 +151,28 @@ checkpoint](../../target/validation/nyquist-v6-max-validation-20261114.json) pas
 the clean `c466ecb` aggregate: 2,329 Rust tests / 21 opt-in skips and 406 Python
 tests / one deselected, exit zero in 1,738.391 seconds. Both dependency graphs,
 strict workspace/fuzz Clippy, doctests, Rustdoc and references pass. Fresh hosted
-run 505 refuses every job before steps for account billing; readiness and merge
-remain gated on executed platform/sanitizer checks.
+run 505 refuses every job before steps for account billing; its then-pending
+readiness is superseded by the later scoped local-evidence fallback below.
 
 Broader root/rate/passband coverage and whole-chain Gate A remain required for
 their consuming scope. The retained comparisons establish numerical consumption
 only under historical complete-record availability and unknown source-clock
 accuracy. A component pass does not establish picking accuracy, calibration,
 qualified latency, operational readiness or any warning authority. Existing
-station/backend/UI processing is not activated for this new profile.
+historical backend/UI processing is not activated for this new profile.
+
+The [explicit station consumption checkpoint](../../target/validation/nyquist-v6-station-natural-consumption-20261114.json)
+at clean `ecf87be` preserves the original /5 output byte for byte and joins all
+/6 processing summaries, arrays, masks and grids exactly to the validated
+component output. Actual StationProcessor intake hashes 43,518 valid vertical
+samples exactly; fixed unselected STA/LTA/Baer consumers preserve /6 candidate
+lineage. The existing 128 MiB/count bounds hold. No phase truth, method selection,
+new uninterrupted exposure, whole-chain Gate A or backend/UI activation follows.
+
+The later clean-source aggregate passes 2,329 Rust tests and 410 Python tests.
+Two fresh native Windows ASan targets pass 100,000 cases each with original bounds,
+copied corpora, unchanged source and no artifacts. Hosted run 506 still refuses
+all jobs before steps; following the maintainer's local-testing direction, the
+existing CI local-evidence fallback supports ordinary development merge #206.
+Merged `b9ed765` has exactly the tested `ecf87be` tree. Linux/macOS and remaining
+sanitizer/coverage gaps remain explicit; no policy setting or scientific gate changes.

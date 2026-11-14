@@ -9,12 +9,12 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-The M1 response increment validates an explicitly selected /6 correction component
-for the retained GR2 response, with exact old /5 control preservation. Independent
-natural arrays, grids and masks pass; [draft #206](https://github.com/wellivea1/seismic-code/pull/206)
-is published with four Max corrections and a passing final-source aggregate.
-Existing station/backend/UI
-use remains /5 and GR2 motion remains unavailable there; [scope](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#explicit-nyquist-regularized-component--2026-11-14).
+The M1 response increment now consumes explicit /6 frames through the actual
+StationProcessor in the existing bounded development exporter. All 43,518 valid
+vertical sample bits, arrays, masks and clocks match the validated GR2 component;
+the original /5 product output remains byte-identical. The station extension at
+`ecf87be` passes focused checks and the full aggregate. Backend/UI remain /5
+and GR2 motion is still unavailable there; [scope](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#explicit-nyquist-station-consumption--2026-11-14).
 [Independent draft #205](https://github.com/wellivea1/seismic-code/pull/205) retains actual
 phase-assessment measurements and complete old WSS output. Neither increment selects
 a method or establishes phase correctness.
@@ -27,14 +27,15 @@ policy equivalence remain unqualified; [scope and evidence](evidence/reports/202
 
 ## Current source and validation
 
-- Main and the clean primary checkout remain merged #196 at
-  `ea4db80127488c7b4614780a709fe1de7f8ca17a`. #175 and #177–196 are merged;
+- Main and the clean primary checkout include merged #206 at
+  `b9ed765af01df33ce3ebd653c941104dc38495dd`, tree `2fc3fe889abd3a73cd102f47c80a3edbdf942d01`.
+  #175, #177–196 and #206 are merged;
   [repair integration](../target/validation/repair-stack-merged-20261113.json) and
   [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain identities.
 - Existing [draft #204](https://github.com/wellivea1/seismic-code/pull/204), over #203,
   is published normally at `aca6e2f7c242faec326e66c641fbcebf74d27cd3`, tree
-  `f035a628406794040818cff38e271828f39970b6`. PRs #198–206 remain unmerged drafts;
-  both repositories remain private. New #205/#206 are independently main-based.
+  `f035a628406794040818cff38e271828f39970b6`. PRs #198–205 remain unmerged drafts;
+  both repositories remain private. #205 remains independently main-based.
 - The UI/worker [aggregate](../target/validation/motion-max-review-integrated-ci-20261114-execution.json)
   passes at clean `aca6e2f`: **2360 Rust passes / 25 opt-in skips; 406 Python passes /
   one deselected**, exit zero in **2157.312 seconds**. Both dependency graphs,
@@ -45,23 +46,21 @@ policy equivalence remain unqualified; [scope and evidence](evidence/reports/202
   retain the confirmed Open/Step defect, red/green regression, snapshot/policy parity,
   reconnect delivery and both durable-site-write orders. Earlier invalid fixtures
   and the interrupted `87d7dd5` aggregate remain incomplete, not passes.
-- Independent main-based #205 is clean/published at `7468940301395d9a4a5ef2667314d67a55dde79e`,
-  tree `856a86bff7f40998b4225878527cde94d6a5acc5`. Its [checkpoint](../target/validation/phase-evidence-validation-20261114.json)
-  records 45 station / three exporter passes, strict station/core/backend Clippy,
-  exact old WSS output preservation and actual measurement-bit checks. The
-  [full aggregate](../target/validation/phase-evidence-integrated-ci-20261114-execution.json)
-  passes **2320 Rust / 21 opt-in skips; 406 Python / one deselected**, exit zero in
-  **2789.969 seconds**. The existing Rustix 1.1.6 pin preserves all other graph edges;
-  this candidate is independent of the separate UI/worker checkpoint above.
-- Independent #206 is clean/published at `c466ecba3666e2ed7b33926017ccc0085407fafc`,
-  tree `5109f823e7bf44852a73bac87d7af585fd8ac987`. Its [final checkpoint](../target/validation/nyquist-v6-max-validation-20261114.json)
-  passes **2329 Rust / 21 opt-in skips; 406 Python / one deselected**, exit zero
-  in **1738.391 seconds**; both graphs, strict workspace/fuzz Clippy, doctests,
-  Rustdoc and references pass. [Four Max corrections](../target/validation/max-nyquist-implementation-review-disposition-20261114.json)
-  are incorporated. Final natural arrays, 6,323 masks and all 916 raw records pass;
-  871 valid canonical frames / 43,518 vectors remain component evidence. [ADR-0104](decisions/0104-explicit-nyquist-regularized-degree-five-response.md)
-  keeps station/backend/UI integration open. The earlier timeout is preserved;
-  the unchanged deadline passes isolated and in the final full run.
+- Independent draft #205 remains at `7468940301395d9a4a5ef2667314d67a55dde79e`.
+  Its [checkpoint](../target/validation/phase-evidence-validation-20261114.json) retains original measurement bits/WSS output and
+  the aggregate: **2320 Rust / 21 skips; 406 Python / one deselected**, exit zero in **2789.969 seconds**.
+- Merged #206 was tested at clean `ecf87be8c21bfcf8aa5addb807796afd1322a6ea`;
+  its tree exactly equals merged main above. The [aggregate](../target/validation/nyquist-v6-station-integrated-ci-20261114-execution.json)
+  passes **2329 Rust / 21 opt-in skips; 410 Python / one deselected**, exit zero
+  in **1687.390 seconds**; dependency graphs, strict workspace/fuzz Clippy,
+  doctests, Rustdoc, references and parser smoke pass. Four component Max repairs
+  remain incorporated. [Natural station consumption](../target/validation/nyquist-v6-station-natural-consumption-20261114.json)
+  preserves the entire /5 output and matches all /6 arrays, masks, grids and
+  43,518 valid vertical bits. Two fresh [native Windows ASan campaigns](../target/validation/nyquist-station-local-asan-20261114/result.json)
+  pass 100,000 cases each, with actual runtime imports, copied corpora and no
+  artifacts. [ADR-0104](decisions/0104-explicit-nyquist-regularized-degree-five-response.md)
+  keeps backend/UI and scientific qualification open; the earlier timeout and
+  its unchanged-deadline passes remain preserved.
 - [Final-source native screenshots](../target/validation/motion-max-review-native-validation-20261114.json)
   pass at 1442×932 and 1920×1032. GR2 retains its original coordinate, neutral
   selected marker and explicit missing PGA/PGV; DJJ's original values, components,
@@ -121,14 +120,19 @@ unknown; the fixed 250 ms DJJ live case still fails. Backlog is not timely cover
 
 ## Hosted checks and standing lanes
 
-[Current hosted run 505](https://github.com/wellivea1/seismic-code/actions/runs/43583358039)
-refuses all 24 jobs before any steps at `c466ecb`; all three platform annotations
-explicitly name account payment/spending limits. The [refusal receipt](../target/validation/pr206-hosted505-refusal-20261114.json)
-retains exact messages. Fresh platform/sanitizer execution gates readiness and
-merge. [Run 502](../target/validation/pr204-hosted502-refusal-20261114.json) retains the separate #204 refusal.
-Earlier executed runs and the older unchanged-input sanitizer fallback
-cannot qualify the new protocol-store/journal changes. No unchanged rerun, account
-modification, check waiver or merge was attempted. The billing question remains pending.
+[Hosted run 506](https://github.com/wellivea1/seismic-code/actions/runs/43588924285)
+refuses all 24 jobs before steps at `ecf87be`; three platform failure annotations
+identify billing/spending limits. The [receipt](../target/validation/pr206-hosted506-refusal-20261114.json)
+preserves additional platform notices too. The maintainer requests local checks
+while billing remains unavailable. Existing [local-evidence fallback](implementation/ci-and-branch-protection.md)
+supports #206's ordinary development merge with the current aggregate, references
+and relevant Windows ASan evidence. No CI/account settings or configured requirements
+change. Linux/macOS, other sanitizer targets and Linux coverage remain gaps;
+the separate pending protocol-store/journal repairs need their own current scope.
+
+The fresh station-consumer Max attempt authenticates but hits Claude's five-hour
+usage limit, reporting an 08:50 Eastern reset. No new review or retry is inferred;
+the earlier component review remains scoped to its original patch.
 
 Last EPOS-France capture remains September 8: three records / 1560 bytes, one
 metadata snapshot and three receipts; trusted age/exposure/standing health remain
@@ -142,6 +146,5 @@ protective action remain disabled; official native alerts stay primary where ava
 
 ## One next bounded action
 
-Add an explicit /6 development station consumer using the existing exporter/reader
-and actual StationProcessor. Preserve
-/5 defaults, readers and frozen negatives; check consumption before backend/UI use.
+Integrate pending #198–205 with merged #206 (#198/#205 now conflict), check the
+affected store/parser paths and native screenshots, then merge validated increments.

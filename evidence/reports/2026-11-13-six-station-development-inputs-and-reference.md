@@ -1315,3 +1315,93 @@ retains 20 implemented / 52 partial / 24 not implemented / one superseded, zero
 invalid/stale, and software/operational qualification false. Its expected exit
 one does not invalidate this completed component milestone. SC-WN-01 remains
 partial, all 96 required criteria remain, and the goal prompt stays unchanged.
+
+## Explicit Nyquist station consumption — 2026-11-14
+
+Clean `ecf87be8c21bfcf8aa5addb807796afd1322a6ea`, tree
+`2fc3fe889abd3a73cd102f47c80a3edbdf942d01`, adds physical development
+configuration/runner/export /6 selecting the existing restricted
+`NyquistRegularizedV6`. It reuses compact bases, admitted continuity, the existing
+StationProcessor input probe and fixed unselected STA/LTA/Baer product and
+diagnostic modes. Earlier configurations, readers, numerical paths and byte/count
+limits remain. StationProcessor/frame-to-pick/5 is the independent adapter version;
+upstream correction /6 and exact stage bases remain in candidate lineage. No
+backend/UI or mixed-station selection is activated.
+
+The [natural consumption receipt](../../../target/validation/nyquist-v6-station-natural-consumption-20261114.json)
+binds the clean source, retained executable, original inputs, pre-execution criteria
+and actual result. The new configuration changes only its three generation
+identities from the original /5 configuration. No original file changes. The
+/5 control output is byte-identical to the frozen 53,907,486-byte product export,
+SHA-256 `e9a5761fbb5f53874c05832ed3cdc2fe82cdb526241e3453ead3d4422cc580df`.
+The /6 input-check and diagnostic runs take 97.578 and 97.907 seconds, producing
+104,107,609 and 107,108,989 bytes within the unchanged 128 MiB bound. Their physical
+exports are identical. All original records, metadata and owned slices match;
+all 905 processing summaries, corrected/resampled/canonical arrays, masks and
+grids equal the pinned independently checked component output exactly, including
+floating-point bits. This is a join to that existing independent reference,
+not a second independent whole-chain implementation.
+
+Actual StationProcessor consumption hashes **43,518 valid vertical samples** as
+`a81ea57760a79fcde601163fd35783464714bad49d86a70adee58595c82aba2f`.
+There are 901 canonical frames; four partial spans remain without canonical
+output, 30 canonical frames have no valid suffix, and 1,532 invalid samples are
+skipped. Three resets and 30 precision continuations are retained. The probe
+emits no candidates or picks. Both fixed unselected real methods consume the
+same sample count: STA/LTA emits two candidates, both declined; Baer emits 34
+candidates, 33 declines and one indeterminate pick. These are observed software
+products with original /6 lineage, without phase truth, tuning or selection.
+The original complete-record padding and unknown source-clock accuracy remain;
+these counts establish no new uninterrupted sample floor or latency result.
+
+Focused checks retain 17 unchanged earlier tests plus all four new /6 tests,
+15 Python reader tests, formatting and strict core/station/backend Clippy.
+The initial authored steady waveform correctly emits no /6 candidates and fails
+two nonempty-product assertions. Only the new authored fixture receives a fixed
+post-warmup burst; all four /6 checks then pass in 183.328 seconds. Detector
+thresholds, natural inputs and scientific criteria are unchanged. Both attempts
+are preserved. The [clean-source integrated aggregate](../../../target/validation/nyquist-v6-station-integrated-ci-20261114-execution.json)
+passes **2,329 Rust tests / 21 opt-in skips; 410 Python tests / one deselected**,
+exit zero in **1,687.390 seconds**. Both dependency graphs, strict workspace/fuzz
+Clippy, doctests, Rustdoc, committed references and deterministic parser smoke pass.
+The earlier direct-motion timeout case passes here in 38.275 seconds under the
+unchanged deadline. Log SHA-256:
+`c42c27f57660195b9eeb1bf1199b2cf16672c9c0a1b41a5cf86275c0656c5a41`.
+
+Two [native Windows AddressSanitizer campaigns](../../../target/validation/nyquist-station-local-asan-20261114/result.json)
+pass **100,000 cases each** for existing StationXML and configuration targets,
+with pinned nightly-2026-08-11 and cargo-fuzz 0.13.2. Original limits remain:
+16,777,217/65,537 maximum input bytes, five seconds per input and 1,024 MiB RSS.
+Only private copies of the original seven seeds per target are mutated. Source
+and seed hashes stay unchanged; no failure artifact occurs. Runs finish in
+13.093/23.891 seconds after the cold 508.922-second build and cached second build.
+[Retained executable identities](../../../target/validation/nyquist-station-local-asan-20261114/retained-binaries.json)
+and DLL imports confirm actual ASan linkage. These are Windows metadata/config
+boundary checks; Linux/macOS, the other 14 sanitizer targets and Linux coverage
+are not claimed executed or qualified by these runs.
+
+A [fresh Opus 5.5 Max attempt](../../../target/validation/claude-opus-5-5-v6-station-consumption-20261114-execution.json)
+authenticates but returns the five-hour usage limit, with reset reported as
+08:50 America/New_York. Its synthetic error response is not a review. The earlier
+component review remains scoped to its supplied patch; this additional consumer
+review remains pending and is not counted as completed review evidence.
+
+[Hosted run 506](https://github.com/wellivea1/seismic-code/actions/runs/43588924285)
+refuses all 24 jobs before steps at `ecf87be`. Three platform failure annotations
+identify billing; additional Ubuntu migration/macOS capacity notices are preserved
+in the [receipt](../../../target/validation/pr206-hosted506-refusal-20261114.json).
+The maintainer confirms billing will remain unavailable and requests local checks.
+The existing [local-evidence fallback](../../implementation/ci-and-branch-protection.md)
+therefore supports this independently tested experimental development increment.
+No CI settings, account settings, configured requirements or scientific gates change.
+
+The [final checkpoint](../../../target/validation/nyquist-v6-station-validation-20261114.json)
+binds [PR #206](https://github.com/wellivea1/seismic-code/pull/206), merged as
+`b9ed765af01df33ce3ebd653c941104dc38495dd`. Its tree and the clean primary checkout
+equal tested `ecf87be` exactly: `2fc3fe889abd3a73cd102f47c80a3edbdf942d01`.
+No new aggregate is needed for an unchanged tree. The [completion assessment](../../../target/validation/nyquist-v6-station-completion-status-20261114-execution.json)
+remains 20 implemented / 52 partial / 24 not implemented / one superseded,
+zero invalid/stale, software/operational qualification false. SC-WN-01 stays partial.
+Backend/UI integration and the separately pending repair/phase drafts remain open.
+The standing all-96 goal and stable goal prompt remain unchanged. No scientific
+promotion, public warning or protective action follows from this merge.
