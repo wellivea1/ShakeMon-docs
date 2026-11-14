@@ -9,7 +9,13 @@ zero invalid/stale rows. Intermediate fixes and PRs are checkpoints.
 and [planning/15](planning/15-live-scientific-backend-console-integration-plan.md)
 own implementation and integration. Software completion and operational qualification remain distinct.
 
-The current local milestone preserves original admitted station positions when
+The M1 diagnostic increment now captures actual measurements behind emitted
+phase assessments. [Independent draft #205](https://github.com/wellivea1/seismic-code/pull/205)
+preserves the complete original WSS diagnostic output; two existing unselected
+methods retain different assessments of the same refined onset. No selection or
+phase-correctness claim follows; [scope](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#phase-assessment-inputs--2026-11-14).
+
+The separate UI/worker checkpoint preserves original admitted station positions when
 physical motion is unavailable, makes compact motion inspection readable, and
 incorporates the fresh Claude Opus 5.5 Max worker/architecture review. Historical
 and live geometry use exact contributing metadata; missing/conflicting positions
@@ -26,21 +32,29 @@ policy equivalence remain unqualified. [Consolidated scope and evidence](evidenc
   [M1 publication](../target/validation/six-station-m1-merged-20261113.json) retain identities.
 - Existing [draft #204](https://github.com/wellivea1/seismic-code/pull/204), over #203,
   is published normally at `aca6e2f7c242faec326e66c641fbcebf74d27cd3`, tree
-  `f035a628406794040818cff38e271828f39970b6`. PRs #198–204 remain unmerged drafts;
+  `f035a628406794040818cff38e271828f39970b6`. PRs #198–205 remain unmerged drafts;
   both repositories remain private. No new stacked PR or released format was added.
-- The [full integrated aggregate](../target/validation/motion-max-review-integrated-ci-20261114-execution.json)
-  passes at that clean head: **2360 Rust passes / 25 opt-in skips; 406 Python passes /
+- The UI/worker [aggregate](../target/validation/motion-max-review-integrated-ci-20261114-execution.json)
+  passes at clean `aca6e2f`: **2360 Rust passes / 25 opt-in skips; 406 Python passes /
   one deselected**, exit zero in **2157.312 seconds**. Both dependency graphs,
   strict workspace/fuzz Clippy, doctests, Rustdoc and committed references pass,
   using two compiler workers, serial tests and Python 3.14.7.
   Log SHA-256: `95e5a9b3c9adad8afdaba1eb0402003d8968467ffb47df783ca232690bbe2f90`.
-- Focused final checks pass 433 backend/console units / 13 opt-in skips and strict
+- UI/worker focused checks pass 433 backend/console units / 13 opt-in skips and strict
   backend/console/CLI/daemon Clippy. The [fresh Max review and disposition](../target/validation/max-worker-position-review-disposition-20261114.json)
   retain the confirmed Open/Step defect, its protocol-valid red/green regression,
   complete snapshot/policy-epoch parity, fresh-connection delivery without retry,
   both durable-site-write completion orders and the identity proofs that avoid
   unnecessary physical-lineage changes. Earlier invalid test fixtures and the
   interrupted `87d7dd5` aggregate remain preserved as incomplete, not passes.
+- Independent main-based #205 is clean/published at `7468940301395d9a4a5ef2667314d67a55dde79e`,
+  tree `856a86bff7f40998b4225878527cde94d6a5acc5`. Its [checkpoint](../target/validation/phase-evidence-validation-20261114.json)
+  records 45 station / three exporter passes, strict station/core/backend Clippy,
+  exact old WSS output preservation and actual measurement-bit checks. The
+  [full aggregate](../target/validation/phase-evidence-integrated-ci-20261114-execution.json)
+  passes **2320 Rust / 21 opt-in skips; 406 Python / one deselected**, exit zero in
+  **2789.969 seconds**. The existing Rustix 1.1.6 pin preserves all other graph edges;
+  this candidate is independent of the separate UI/worker checkpoint above.
 - [Final-source native screenshots](../target/validation/motion-max-review-native-validation-20261114.json)
   pass at 1442×932 and 1920×1032. GR2 retains its original coordinate, neutral
   selected marker and explicit missing PGA/PGV; DJJ's original values, components,
@@ -53,7 +67,7 @@ policy equivalence remain unqualified. [Consolidated scope and evidence](evidenc
   cell arrays at 545/570/900 seconds. Only GR2 geometry and downstream embedded
   geometry/hash lineage change; it gains zero motion-field contributors. All 30
   original files remain unchanged. The checked scientific source blobs are
-  unchanged between `08440b2` and the final head; no response guard was expanded.
+  unchanged between `08440b2` and the final UI/worker head; no response guard was expanded.
 - [Review #197](https://github.com/wellivea1/seismic-code/issues/197) repairs remain
   in [draft #198](https://github.com/wellivea1/seismic-code/pull/198): recoverable
   publication, composed count/byte controls, endpoint safety and bounded durable
@@ -75,7 +89,7 @@ policy equivalence remain unqualified. [Consolidated scope and evidence](evidenc
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Fresh assessment](../target/validation/motion-max-review-completion-status-final-20261114-execution.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Fresh assessment](../target/validation/phase-evidence-completion-status-20261114-execution.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 development passes for exact recorded families/configurations on Windows MSVC |
 | Picking/selection | Unselected; human/adjudicated/blinded labels and adequate continuous evaluation remain absent |
 | M1 six-station path | Five-station external-reference development source; 37 native candidates / six picks (one S, five excluded indeterminate), below unchanged four-station system support |
@@ -100,11 +114,12 @@ unknown; the fixed 250 ms DJJ live case still fails. Backlog is not timely cover
 
 ## Hosted checks and standing lanes
 
-[Current hosted run 502](https://github.com/wellivea1/seismic-code/actions/runs/43560261257)
-refuses all 24 jobs before any steps at `aca6e2f`; all three platform annotations
-explicitly name account payment/spending limits. The [refusal receipt](../target/validation/pr204-hosted502-refusal-20261114.json)
+[Current hosted run 503](https://github.com/wellivea1/seismic-code/actions/runs/43566977001)
+refuses all 24 jobs before any steps at `7468940`; all three platform annotations
+explicitly name account payment/spending limits. The [refusal receipt](../target/validation/pr205-hosted503-refusal-20261114.json)
 retains exact messages. Fresh platform/sanitizer execution gates readiness and
-merge. Earlier executed runs and the older unchanged-input sanitizer fallback
+merge. [Run 502](../target/validation/pr204-hosted502-refusal-20261114.json) retains the separate #204 refusal.
+Earlier executed runs and the older unchanged-input sanitizer fallback
 cannot qualify the new protocol-store/journal changes. No unchanged rerun, account
 modification, check waiver or merge was attempted. The billing question remains pending.
 
@@ -120,8 +135,9 @@ protective action remain disabled; official native alerts stay primary where ava
 
 ## One next bounded action
 
-Trace WSS's indeterminate phase assessment using its original canonical window,
-the existing diagnostic exporter and fixed picker code. Preserve actual measured
-inputs, source/epoch/configuration identity and original guards before any method
-change. Do not reinterpret an onset near an uncertain P reference as a P pick,
-tune thresholds or promote a diagnostic into selection evidence.
+Investigate a proper bounded causal inverse for the retained GR2 response under
+the declared target, numerical and transient requirements. [Static inspection](../target/validation/gr2-response-degree-inspection-20261114.json)
+finds relative degree five versus the current four low-pass zeros, in addition to
+the cardinality/odd-pole restrictions. Preserve current /5 behavior and frozen
+negative results; do not remove the root guard as a substitute for a valid design.
+Reuse this clean worktree across branches to preserve the compiler cache.

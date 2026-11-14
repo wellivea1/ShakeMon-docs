@@ -13,8 +13,8 @@ pass. This is not a six-station physical qualification.
 V2/v3 backend replay equivalence and actual native inspection pass at their
 declared scope. A denser development grid produces provisional external-source
 revisions and conditional P/S fields through the service/client, including
-original-cell inspection and terminal withholding. The latest full integrated
-aggregate passes on clean published `aca6e2f`: 2,360 Rust tests / 25 opt-in skips
+original-cell inspection and terminal withholding. The UI/worker aggregate
+passes on clean published `aca6e2f`: 2,360 Rust tests / 25 opt-in skips
 and 406 Python tests / one deselected, including strict Clippy, both dependency
 graphs, references and docs. Final-source native review preserves all six original
 motion positions while GR2's physical values remain unavailable. Fresh hosted run
@@ -1121,3 +1121,96 @@ zero invalid/stale rows and software/operational qualification false. Its expect
 incomplete exit does not invalidate the completed local engineering checkpoint.
 The affected motion/UI rows remain partial; the stable goal prompt and all 96
 required criteria remain unchanged.
+
+## Phase assessment inputs — 2026-11-14
+
+The original WSS diagnostic repeat exits zero in 100.563 seconds with all
+input/binary hashes unchanged. Its complete parsed physical export and every
+original frame/product/statistic/configuration match the earlier frozen export.
+All six STA/LTA candidate IDs and scientific fields also match native replay;
+only modeled processing/monotonic fields differ. The existing Baer challenger
+retains 39 candidates / 38 declines / one unselected P assessment; STA/LTA retains
+six candidates / five declines / one indeterminate assessment. These populations
+do not replace the earlier frozen four-context census or native default method.
+
+A one-off reconstruction drives the unchanged Rust covariance, refiner and
+P-assessment kernels with the original canonical values, resets, valid suffixes,
+sample indices and retained energy ring. Both emitted families, onset and waits
+match. This is a reconstruction, not an independent oracle. It identifies the
+actual candidate-crossing split as the source of the different growth arguments:
+
+| Original WSS quantity | STA/LTA | Baer challenger |
+| --- | ---: | ---: |
+| First crossing offset, seconds | 530.108393 | 530.068393 |
+| Refined onset offset, seconds | 530.028393 | 530.028393 |
+| Horizontal growth | 8.273640542073814 | 8.072118145790796 |
+| Vertical growth | 9.666824205534690 | 38.12783715988413 |
+| Horizontal / vertical growth | 0.8558799007989392 | 0.2117119340376276 |
+| Existing P-path maximum ratio | 0.5 | 0.5 |
+| Original assessment | indeterminate | P |
+
+The same frame-completion polarization has rectilinearity 0.8065568134124051 and
+horizontality 0.1305889549136166; both satisfy the original 0.7/0.3 direction
+criteria. The crossings differ by two 50 Hz samples and split the same 75-sample
+energy ring differently. That sensitivity is not a phase-correctness label or a
+reason to select a method, lower a threshold or reinterpret the original pick.
+Original source-clock uncertainty and modeled archive availability remain.
+
+Commit `f332895a8ef30e727f42b827254ca79c56f8f60c` exposes these observed inputs
+through the existing opt-in station diagnostic/exporter, rather than requiring
+another reconstructed waveform analysis. Each emitted pick retains its original
+candidate identity, family, picker, previous onset, crossing/refined indices,
+energy bounds, polarization, amplitude evolution and P-path first-motion argument.
+Exact little-endian f64 arrays preserve all recorded measurements. Empty frames
+retain their earlier diagnostic shape; additional records consume existing
+record/byte limits. The default scientific products, /5 identity, methods,
+configurations and thresholds remain unchanged. No new CLI, service, scientific
+product schema, inference or authority is introduced.
+
+The actual producer repeat from that clean commit exits zero in **102.031
+seconds** and emits 107,837,399 bytes privately. After removing only the added
+assessment metadata/records, its **entire earlier diagnostic output is identical**,
+including physical values, original candidates/picks, statistics and configurations.
+Both new records reproduce the fixed-kernel reconstruction's families, onset,
+sample indices and measurements within the existing 1e-12 absolute plus 1e-9
+relative numerical tolerances; every recorded f64 bit array matches its value.
+All input/binary hashes remain unchanged. The comparison in the private data
+root's `station-assessment-evidence-20261114/WSS-assessment-comparison.json` has
+SHA-256 `b6990c0c8970df7d2bac3bb72938b20bee64577e2063fc614dce732cc8176bb1`.
+
+[Independent draft #205](https://github.com/wellivea1/seismic-code/pull/205) is
+based on main, separate from the #204 UI/worker checkpoint. Commit `7468940`
+carries the existing Rustix 1.1.6 patch into both graphs without adding the
+separate Unix backend dependency. Cargo's offline update also rewired Windows
+edges; those incidental changes were discarded before commit. Parsed-graph and
+locked metadata checks confirm only the intended version/checksum/references
+change. Existing dependency policy and approved informational exceptions remain.
+
+The [checkpoint receipt](../../../target/validation/phase-evidence-validation-20261114.json)
+binds all results: **45 station tests, three exporter checks and strict
+station/core/backend Clippy pass**. Tests independently drive covariance and
+preserve ordinary outputs, resets, statistics and failed-frame retry. The
+[full aggregate](../../../target/validation/phase-evidence-integrated-ci-20261114-execution.json)
+passes at clean published `7468940301395d9a4a5ef2667314d67a55dde79e`, tree
+`856a86bff7f40998b4225878527cde94d6a5acc5`: **2,320 Rust passes / 21 opt-in skips;
+406 Python passes / one deselected**, exit zero in **2,789.969 seconds**. Both
+dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and committed
+references pass with serial tests, two compiler workers and Python 3.14.7. Log
+SHA-256: `56429e0895c6c165ddad0385c1e148177a32a75301243e2d9d5350ce3553fd46`.
+This main-based candidate does not supersede the separate integrated #204 scope.
+
+[Fresh hosted run 503](https://github.com/wellivea1/seismic-code/actions/runs/43566977001)
+refuses all 24 jobs before steps. All three platform annotations explicitly name
+payment/spending limits; the [receipt](../../../target/validation/pr205-hosted503-refusal-20261114.json)
+preserves them. Fresh applicable platform/sanitizer execution remains required;
+no unchanged rerun, account modification, evidence waiver or merge was attempted.
+The increment supplies engineering observations, not selection, phase truth,
+accuracy, full multistation execution equivalence or operational qualification.
+
+The next numerical boundary is GR2's still-unsupported response. [Static original
+metadata/source inspection](../../../target/validation/gr2-response-degree-inspection-20261114.json)
+finds two origin zeros, six total zeros and eleven poles in each covering HH
+epoch: relative degree five. The current target supplies four low-pass zeros,
+and the odd-pole path is scoped to five poles. Relaxing the cardinality whitelist
+alone cannot produce a valid inverse. No coefficient design or additional
+support is claimed; the current /5 negative and all frozen guards remain intact.
