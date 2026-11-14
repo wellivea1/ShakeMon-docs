@@ -31,12 +31,20 @@ partial-overlap reconciliation, continuous retirement/restart or network authori
 The source-search commit `5de28eb` is integrated there as `0326d25`; root's
 exact-commit aggregate remains pending. No software-completion row is promoted.
 
-Root owns the architecture/compatibility disposition and an opt-in bounded
-off-grid source-search correction on `codex/review213-source-search`.
-The authored regression fails on the legacy path; implementation and focused
-checks are in progress. Legacy defaults, hashes, final consensus and frozen
-results must remain unchanged. Sol owns the continuous regional runtime and
-remaining campaign under the new direction; no row is promoted by this handoff.
+Root delivered the architecture disposition and opt-in bounded off-grid search at
+`5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
+The [source-search check](../target/validation/review213-source-search-validation-20261114.json)
+retains the failure-first authored case, legacy serialization/hash/numerical
+compatibility, original acceptance limits and actual historical/system/live
+consumers. Its clean Windows aggregate passes **2386 Rust / 25 skips; 410 Python /
+one deselected** in **2121.222 seconds**. This is not natural accuracy or calibration.
+
+The fresh GPT 6.1 Sol Max chat has an active full-completion goal and has committed
+recorded regional ingress at `637e943`, then integrated the source fix as
+`0326d25` on `codex/continuous-regional-runtime`. Its combined candidate is not
+covered by the root aggregate and still needs its own integrated check before
+readiness. Continuous supervision, retirement, measured science and independent
+shadow delivery remain; no matrix row is promoted by this handoff.
 
 ## Last valid integrated checkpoint and pending work
 
