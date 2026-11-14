@@ -922,3 +922,26 @@ execution is `replay-worker-natural-release-selected-20261113` in the active
 worktree's `target/validation`. Its preceding release command built successfully
 but matched zero tests because of an unqualified exact selector; that record is
 not validation. Native screenshot review/full integrated aggregate remain pending.
+
+The [actual native Windows review](../../../target/validation/policy-forward-worker-native-validation-20261113.json)
+now passes with release daemon/debug client built from the same clean `7a92ed5`.
+It uses the existing authored one-station fixture and fictional saved target,
+independently of the natural timing probe. At acknowledged T+49, the caption is
+fully readable at 1920×1032 and 1442×932. Visible PGA/PGV scores 5.485071e−4 m/s²
+and 6.659948e−6 m/s, both original revision-49 parent hashes, reference revision
+50 and lease deadline T+58.98 match the existing recorded-wire fixture. The
+timeline retains original Issue stamps at T+1/T+2, rather than inventing only
+an evaluation at the target. Both capabilities remain disabled. Five full-window
+frames and every returned small title-icon region are preserved unaltered;
+the [caption](../../../target/validation/policy-forward-worker-native-20261113/policy-49-normal-size.jpg),
+[current scores](../../../target/validation/policy-forward-worker-native-20261113/policy-49-scores.jpg)
+and [original timeline](../../../target/validation/policy-forward-worker-native-20261113/policy-49-history.jpg)
+retain the inspected view. The accessibility query hit its 1,638-child history
+limit; an index-based tab click selected adjacent Waveforms and a fresh visual
+coordinate recovered Sites. This is no independent AT qualification. The extra
+three waveform viewports explain 16→19 products without a scientific input change.
+The client closes natively; the paused daemon's exact executable/endpoint are
+verified before stopping it. Both processes exit, all four logs are empty and
+the copied site file is unchanged. This does not qualify orderly drain, pipe/
+checkpoint/GPU/input latency or broader devices/platforms. Full aggregate remains
+pending; no scientific or operational promotion follows.
