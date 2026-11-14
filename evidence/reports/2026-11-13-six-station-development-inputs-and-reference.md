@@ -13,13 +13,16 @@ pass. This is not a six-station physical qualification.
 V2/v3 backend replay equivalence and actual native inspection pass at their
 declared scope. A denser development grid produces provisional external-source
 revisions and conditional P/S fields through the service/client, including
-original-cell inspection and terminal withholding. The full integrated aggregate
-passes on clean `aa79954`: 2,320 Rust tests / 21 opt-in skips and 406 Python tests /
-one deselected, including strict Clippy, dependency policy, references and docs.
-Nineteen current hosted jobs pass. Five unchanged sanitizer jobs were refused
-before steps for billing; their prior executed results are carried forward under
-the existing evidence fallback. Gate B, selection and operational qualification
-remain open.
+original-cell inspection and terminal withholding. The latest full integrated
+aggregate passes on clean published `aca6e2f`: 2,360 Rust tests / 25 opt-in skips
+and 406 Python tests / one deselected, including strict Clippy, both dependency
+graphs, references and docs. Final-source native review preserves all six original
+motion positions while GR2's physical values remain unavailable. Fresh hosted run
+502 refuses all 24 jobs before steps for billing. Earlier executed platform and
+unchanged-input sanitizer results remain at their recorded older scope; they do
+not qualify the new protocol-store/journal changes. The [latest checkpoint](#original-metadata-position-and-max-review--2026-11-14)
+records the completed Max consultation and remedies. Gate B, selection and
+operational qualification remain open.
 
 ## Data, rights and information boundary
 
@@ -980,3 +983,141 @@ remains 20 implemented / 52 partial / 24 not implemented / one superseded,
 zero invalid/stale, software/operational qualification false. This closes the
 local engineering checkpoint; run 501 still supplies no executed platform or
 sanitizer evidence, so the PR remains draft and unmerged.
+
+## Original metadata position and Max review — 2026-11-14
+
+Commits `08440b2`, `87d7dd5`, `fb0fa8c` and `aca6e2f` extend the existing draft
+#204 without another stacked PR. Geometry now comes from the exact original
+contributing source/metadata-epoch records independently of physical availability,
+for historical and finite live consumers. Every original contributing position
+must exist and agree; missing/conflicting coordinates remain withheld. Actual
+metadata provider references survive when no physical basis exists. GR2's
+six-zero/eleven-pole response remains unsupported: PGA/PGV, physical inputs and
+motion-field contribution stay unavailable. The root-count guard is unchanged.
+
+The [retained natural comparison](../../../target/validation/motion-metadata-position-natural-comparison-20261113.json)
+at clean `08440b2` consumes the same descriptor and all 30 original hash-pinned
+files. Cuts at 545/570/900 seconds retain 67/67/72 products; 62/62/67 complete
+envelopes are identical. Five products per cut change only GR2 geometry and
+downstream embedded geometry/hash lineage. All clocks, IDs/revisions, numerical
+values and six complete direct-field cell arrays remain identical; GR2 contributes
+zero physical inputs. Current MMI/direct-parent hash checks pass independently;
+the older ML diagnostic parent hash is covered by changed-path inspection, not
+an independently recomputed hash. The checked station-motion/live-motion/direct
+scientific source blobs are unchanged through final `aca6e2f`.
+
+After renewed authentication, the requested CLI consultation completes with
+`claude-opus-5-5`, effort `max`, exit zero in 878.078 seconds. It reviews supplied
+source at clean `87d7dd5`, uses no tools and receives no raw private provider data,
+credentials or target locations. The [review/disposition receipt](../../../target/validation/max-worker-position-review-disposition-20261114.json)
+binds the prompt, output, source excerpts, checks and scoped conclusions. This is
+static software advice, not independent numerical, scientific or operational
+qualification.
+
+The confirmed defect is an old-session forward Step/Seek cancelling a pending
+archive Open through the shared worker slot. The existing owner now refuses that
+Advance retryably while a running/queued Open remains; a new Open may still
+supersede an Advance. The protocol-valid red run records the original Open as
+Superseded, and the guarded run passes. Earlier attempts omitted required Step
+duration and exercised ProtocolError/timeout instead; those fixture failures are
+preserved and are not regression evidence. Additional executed checks compare
+complete inline/worker snapshots except message identity plus the policy epoch,
+deliver the completed snapshot to a fresh connection without retrying the old
+command, and exercise both durable-site-write/cut completion orders with disk
+and owner registry equal. Existing delivery and site-write paths already satisfy
+those tested cases; no extra barrier or worker wrapper was added. This does not
+establish parity for every attached authority or all filesystem failures.
+
+Two metadata concerns require no production churn: normal admission resolves
+the exact canonical source, and the component group's snapshot hash comes from
+the same original metadata snapshot used by the geometry-only references. The
+physical lineage remains unchanged. Existing live epoch-map capacity/turnover,
+invalid-coordinate failure scope, cancellation-to-resume delay, inline running/
+backward work and full-history equivalence remain unqualified. No new service,
+schema, audit layer, inference path or threshold was introduced.
+
+Native screenshot review first exposed clipped coordinates and value-or-reason
+rows. The final client stacks and wraps coordinates, PGA/PGV, qualifications,
+clipping, original Z/N/E values and UTC windows using existing theme spacing.
+Accessible hollow-marker text explicitly means absent PGA/PGV, not low motion.
+The [final-source Windows inspection](../../../target/validation/motion-max-review-native-validation-20261114.json)
+uses release daemon/debug client from the same clean `aca6e2f`, at 1442×932 and
+1920×1032. At acknowledged T+900, six original motion positions and 72 products
+remain; source/conditional P/S counts are zero and two independent motion fields
+remain. GR2's 34.11816, −118.30024 coordinate, missing physical values and neutral
+selected marker are readable. DJJ retains PGA 2.248724e−5 m/s², PGV 1.164687e−6 m/s,
+original components and both full UTC windows, 2017-03-14T17:22:56.008394Z through
+17:22:57.008394Z. Detections/picks without authoritative geometry remain unplaced.
+Nine original capture sets and every returned icon region remain unedited; both
+owned processes are closed and all logs are empty. Experimental/nonofficial
+labels and disabled warning/protective capabilities remain. This is automated
+visual engineering inspection, not independent AT or broader platform/latency
+qualification. Producer/hash identifiers still use their existing hover details.
+
+Focused final validation passes 433 backend/console units / 13 opt-in skips and
+strict backend/console/CLI/daemon Clippy. The interrupted `87d7dd5` aggregate is
+preserved as incomplete after the review supplied concrete follow-ups. The
+[full aggregate](../../../target/validation/motion-max-review-integrated-ci-20261114-execution.json)
+passes at clean published `aca6e2f7c242faec326e66c641fbcebf74d27cd3`, tree
+`f035a628406794040818cff38e271828f39970b6`: **2,360 Rust passes / 25 opt-in skips;
+406 Python passes / one deselected**, exit zero in **2,157.312 seconds**. Both
+dependency graphs, strict workspace/fuzz Clippy, doctests, Rustdoc and committed
+references pass with serial tests, two compiler workers and Python 3.14.7. Log
+SHA-256 is `95e5a9b3c9adad8afdaba1eb0402003d8968467ffb47df783ca232690bbe2f90`.
+
+[Hosted run 502](https://github.com/wellivea1/seismic-code/actions/runs/43560261257)
+at that head refuses all 24 jobs before steps. All three platform annotations
+explicitly report account payment/spending limits; the [receipt](../../../target/validation/pr204-hosted502-refusal-20261114.json)
+preserves them. Fresh applicable platform/sanitizer execution is required. No
+unchanged rerun, account modification, evidence waiver or merge was attempted;
+#198–204 remain drafts. Earlier frozen results and the older scoped fallback
+remain unchanged.
+
+The [read-only exact-source diagnostic](../../../target/validation/six-station-native-reference-diagnostic-20261114.json)
+retains the original 37 candidates and six native picks (one S, five indeterminate)
+at T+900. Eight uncertain phase rows refer to consumed exact channels, distinct
+from the ten metadata-supported external-source inputs. Native PASC waveforms use
+location 00 while the relevant reference rows use 10; GSC HN is not HH. Only WSS
+and DJJ native picks share those exact consumed reference channels. WSS's
+indeterminate onset is 0.344393 seconds after the retained P reference and
+2.709607 seconds before S. These are descriptive differences without an event
+assignment, tolerance match or correctness label. SPF has three candidates but
+no retained pick; stored native products contain no terminal rejection reasons.
+No reason, false-positive label, P interpretation, calibration or Gate B/selection
+claim is inferred from those facts. All eight checked input hashes remain intact.
+
+### Existing SPF diagnostic follow-through
+
+The existing `event-rich-physical-station-diagnostics-development` command now
+repeats the original isolated SPF /5 configuration with its frozen `c79d511`
+exporter binary and original request, receipts and objects. No rebuild, new
+acquisition, schema or scientific setting is introduced. The bounded run exits
+zero in **103.297 seconds**, preserves all input/binary hashes and emits
+102,842,053 bytes privately. Its execution and comparison records remain in
+`station-diagnostics-20261114` under the private data root. The complete parsed
+physical export, every original method frame/product, all configurations and
+statistics are identical to the original export. Diagnostics add observations.
+
+The [native candidate join](../../../target/validation/spf-native-diagnostic-join-20261114.json)
+verifies all three original STA/LTA candidate IDs against the retained native
+snapshot, including exact stream/epoch, detector/configuration, crossings,
+sample bounds, characteristic values, condition, threshold and full lineage.
+Only modeled processing timing/monotonic fields differ. Two terminal P-path
+refinement declines report insufficient separation, ratios **0.6573042580230312**
+and **0.7594925645038184**, against the unchanged requirement **2.0**. The third
+first defers with 24/25 post-window samples, then declines because the AIC minimum
+is at the window edge. The separate Baer challenger retains its original 24
+candidates, 23 declines and one indeterminate pick; it supplies no P phase or
+selection claim. The comparison SHA-256 is
+`5a9a2deaf4eff65732dc34dbe8fea6a542b032064219cee8d376be238e2cfb02`.
+These are actual isolated-path dispositions joined to matching native scientific
+candidates, not whole multistation execution equivalence, phase truth or grounds
+to lower thresholds. WSS's indeterminate assessment remains the next bounded
+phase-input diagnostic; all original assessments and scientific guards remain.
+
+The [refreshed completion assessment](../../../target/validation/motion-max-review-completion-status-final-20261114-execution.json)
+retains **20 implemented / 52 partial / 24 not implemented / one superseded**,
+zero invalid/stale rows and software/operational qualification false. Its expected
+incomplete exit does not invalidate the completed local engineering checkpoint.
+The affected motion/UI rows remain partial; the stable goal prompt and all 96
+required criteria remain unchanged.

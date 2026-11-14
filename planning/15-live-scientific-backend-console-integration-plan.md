@@ -357,6 +357,15 @@ review and the full integrated aggregate pass; running settlement and backward r
 inline. Report total job time separately: offloading is not a faster scientific
 computation. No new format or persistent timeline is justified by this measurement.
 
+Forward commands on the old session are refused retryably while a requested
+archive Open is running or queued; Open may still supersede a forward cut. The
+fresh Max follow-through compares complete snapshots and policy epochs, verifies
+delivery to a new connection without an old-command retry, and exercises both
+durable-site-write/cut completion orders. Existing delivery/site-write ownership
+satisfies those tested cases without an extra barrier. Cancellation-to-resume
+delay and broader attached-authority combinations remain unqualified; see the
+[consolidated checkpoint](../evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md#original-metadata-position-and-max-review--2026-11-14).
+
 M4 now has an opt-in platform-local signing consumer in the existing daemon and
 console; [ADR-0101](../decisions/0101-development-signed-local-state-messages.md).
 Original /3 message bytes, product identities and replay clocks remain intact.
@@ -708,6 +717,11 @@ locator/arrival consumer exists.
    owns the operator choice; STATUS owns integrated validation and four retained
    natural-context convolution checks. Calibrated spatial nowcast, broader amplitude
    qualification, calibration and live continuity remain open.
+   Original admitted contributing metadata positions are independent of physical
+   eligibility in historical/live motion. Missing/conflicting positions and
+   unavailable PGA/PGV remain explicit; geometry supplies no measurement or
+   contribution. Compact native inspection wraps qualifications and original
+   component/window values; the consolidated checkpoint above owns its checks.
 4. Delivered development diagnostics on two fixed coincident DJJ/PASC/GSC
    windows, retaining exact system/reference/catalog identity and time comparisons.
    Per-file schema-6 StationXML URLs preserve retrieval provenance; original
