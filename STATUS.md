@@ -29,7 +29,8 @@ A retained natural station-routing comparison is running; it is not yet a pass.
 This remains a finite draft increment: no automatic redundant failover,
 partial-overlap reconciliation, continuous retirement/restart or network authority.
 The source-search commit `5de28eb` is integrated there as `0326d25`; root's
-exact-commit aggregate remains pending. No software-completion row is promoted.
+successful exact-commit aggregate is recorded below. The combined runtime
+candidate still needs its own integrated check. No completion row is promoted.
 
 Root delivered the architecture disposition and opt-in bounded off-grid search at
 `5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
