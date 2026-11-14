@@ -19,36 +19,36 @@ primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `9bb904d`,
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `afa0bce`,
 adds recorded regional ingress with actual multiplexed negotiation, station-owned
 native processing, exact split FDSN v4 selectors and explicit redundant refusal.
 Typed source capacity/deadline refusal disables/withdraws only the finite source
 track; original motion/direct fields remain literally equal to the source-free
 run. Opt-in off-grid search is integrated with unchanged scientific criteria.
-Its latest [aggregate](../target/validation/regional-provider-supervision-ci-20261114-execution.json)
-passes **2407 Rust / 26 skips; 410 Python / one deselected** in **1998.667 seconds**.
-The earlier combined-candidate pass and four parallel-load timeouts remain retained;
-checks use two nextest processes and original deadlines.
+Its latest [aggregate](../target/validation/native-working-retirement-isolated-ci-20261114-execution.json)
+passes **2414 Rust / 27 skips; 410 Python / one deselected** in **2072.714 seconds**.
+Earlier passes, four parallel-load timeouts and a stale shared-target build failure
+remain retained; the unchanged-source repeat uses an isolated target, two nextest
+processes and original deadlines.
 
 The [natural routing check](../target/validation/recorded-regional-natural-20261114-execution.json)
 passes literal summaries/zero native outputs for 612 original records/six stations.
 It used the initial routing binary and authored sample-end processing clocks;
 this is routing equivalence, not final-candidate detection or latency evidence.
 
-The same tested head integrates `codex/regional-connection-supervision`: enabled
-finite profiles pool into production provider connections with real durable receipts,
-pinned metadata and bounded station workers/journal. Four core ingress, two daemon,
-three queue/clock/journal, 14 legacy acquisition, seven recorded and 21 CLI checks
-plus strict core/daemon Clippy pass. No external provider contact or longer capture
-was authorized or run. Isolated `afa0bce` adds opt-in native group retirement,
+The same tested head pools enabled finite profiles into production provider
+connections with real durable receipts, pinned metadata, bounded station workers
+and journal. No external provider contact or longer capture was run.
+`afa0bce` adds opt-in native group retirement,
 closed input progress and a distinct producer identity. Core frontier, unchanged
 legacy-hash, 40-document/32-group, pending-overload, scoped reset and actual provider
-checks pass. Its first aggregate stopped before tests on older shared-target
-metadata; the unchanged-source [isolated repeat](../target/validation/native-working-retirement-isolated-ci-20261114.log)
-and retained natural frame comparison are running. Restart support remains absent.
-Continuous retirement/restart, automatic failover, blank-location network profiles,
+checks pass. The [natural frame comparison](../target/validation/native-working-state-natural-20261114-execution.json)
+preserves all retained values in 714 frames (45 canonical), from 612 original
+records/six stations, with authored sample-end clocks and unchanged metadata.
+This is numerical preservation, not phase accuracy or live timing. Restart is absent.
+Continuous operation/restart, automatic failover, blank-location network profiles,
 regional source/policy/client integration and live qualification remain open.
-No completion verdict is promoted; working-state work continues in isolation.
+No completion verdict is promoted; response-design reuse is the next isolated fix.
 
 Root delivered the architecture disposition and opt-in bounded off-grid search at
 `5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
@@ -120,9 +120,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 523](https://github.com/wellivea1/seismic-code/actions/runs/43643088098)
+Hosted [run 524](https://github.com/wellivea1/seismic-code/actions/runs/43647030747)
 again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted523-refusal-20261114.json).
+payment/spending limits; [receipt](../target/validation/pr214-hosted524-refusal-20261114.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -145,6 +145,6 @@ primary where available.
 
 ## One next bounded action
 
-Finish native working-state retirement checks, natural numerical comparison and
-explicit progress/restart rules. Preserve finite readers, raw history, provider
-restrictions and healthy current state; no periodic reset or raised lifetime cap.
+Finish bounded response-design reuse checks and natural numerical comparison,
+then implement explicit restart/progress recovery. Preserve finite readers, raw
+history, provider restrictions and healthy state; no periodic reset or cap increase.
