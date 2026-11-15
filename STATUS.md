@@ -19,44 +19,41 @@ primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `1b484e9`,
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `7d83315`,
 adds recorded regional ingress with actual multiplexed negotiation, station-owned
 native processing, exact split FDSN v4 selectors and explicit redundant refusal.
 Typed source capacity/deadline refusal disables/withdraws only the finite source
 track; original motion/direct fields remain literally equal to the source-free
 run. Opt-in off-grid search is integrated with unchanged scientific criteria.
-Its latest [aggregate](../target/validation/response-design-cache-storage-repeat-ci-20261114-execution.json)
-passes **2419 Rust / 27 skips; 410 Python / one deselected** in **1492.065 seconds**.
-Earlier failures remain retained. The cache aggregate first hit zero disk bytes
-and failed 56 storage checks; generated workspace artifacts were cleared and the
-unchanged-source repeat disabled incremental builds, preserving original deadlines.
+The clean `1c1ff3f` [aggregate](../target/validation/regional-finalized-restart-ci-20261114-execution.json)
+passes **2423 Rust / 28 skips; 410 Python / one deselected** in **1413.655 seconds**.
+The latest journal-only [increment](../target/validation/regional-journal-shutdown-20261114-execution.json)
+passes 75 daemon checks/one skip and strict Clippy; no full-head aggregate is claimed.
+Its failure-first case reproduces a timed-out join holding Tokio shutdown; completion
+now leaves unknown outcomes off the blocking pool. Other I/O-stall gates remain open.
+Earlier build/storage failures stay retained; original deadlines/two test processes
+remain, with incremental compilation disabled to bound generated build storage.
 
-The [natural routing check](../target/validation/recorded-regional-natural-20261114-execution.json)
-passes literal summaries/zero native outputs for 612 original records/six stations.
-It used the initial routing binary and authored sample-end processing clocks;
-this is routing equivalence, not final-candidate detection or latency evidence.
-
-The same tested head pools enabled finite profiles into production provider
+The candidate pools enabled finite profiles into production provider
 connections with real durable receipts, pinned metadata, bounded station workers
 and journal. No external provider contact or longer capture was run.
-The selected mode adds opt-in native group retirement,
-closed input progress and a distinct producer identity. Core frontier, unchanged
-legacy-hash, 40-document/32-group, pending-overload, scoped reset and actual provider
-checks pass. The [natural frame comparison](../target/validation/response-design-cache-natural-20261114-execution.json)
+The selected mode retires native groups and preserves closed input progress with
+a distinct producer identity. Original bounds, legacy hashes and scoped loss pass.
+The [natural frame comparison](../target/validation/response-design-cache-natural-20261114-execution.json)
 preserves all retained values in 714 frames (45 canonical), from 612 original
 records/six stations, with authored sample-end clocks and unchanged metadata.
 The bounded design cache's result matches frozen `afa0bce` byte for byte; no timing claim.
-Continuous operation/restart, automatic failover, blank-location network profiles,
-regional source/policy/client integration and live qualification remain open.
-No verdict is promoted; finalized cold-predecessor recovery is being checked separately.
+Pinned finalized v2/v3 predecessors initialize cold native successors: three actual
+processes, two authored loopback providers and six stations pass, with old windows late.
+The [cold natural comparison](../target/validation/regional-cold-natural-20261114-execution.json)
+matches 358 post-cut frames (299 corrected/33 canonical) to an explicit loss reset;
+six old inputs stay late. Authored clocks qualify neither phase accuracy nor latency.
+Interrupted tails, continuous operation, failover, blank-location network profiles,
+source/policy/client integration and live qualification remain open. No verdict is promoted.
 
-Root delivered the architecture disposition and opt-in bounded off-grid search at
-`5de28eb392a799516cad67b1132523f0695f9902`, on `codex/review213-source-search`.
 The [source-search check](../target/validation/review213-source-search-validation-20261114.json)
-retains the failure-first authored case, legacy serialization/hash/numerical
-compatibility, original acceptance limits and actual historical/system/live
-consumers. Its clean Windows aggregate passes **2386 Rust / 25 skips; 410 Python /
-one deselected** in **2121.222 seconds**. This is not natural accuracy or calibration.
+retains root's `5de28eb` authored counterexample, legacy hash/numerical compatibility,
+unchanged acceptance limits and actual consumers; it is not natural accuracy evidence.
 
 The active Sol Max full-completion goal continues through supervised ingress,
 continuous retirement/restart, measured science and independent shadow delivery.
@@ -100,7 +97,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/response-design-cache-completion-status-20261114.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-cold-current-completion-status-20261114.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -120,9 +117,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 524](https://github.com/wellivea1/seismic-code/actions/runs/43647030747)
+Hosted [run 527](https://github.com/wellivea1/seismic-code/actions/runs/43661909133)
 again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted524-refusal-20261114.json).
+payment/spending limits; [receipt](../target/validation/pr214-hosted527-refusal-20261114.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -145,6 +142,6 @@ primary where available.
 
 ## One next bounded action
 
-Finish finalized cold-predecessor recovery and its natural numerical comparison,
-then address interrupted-tail and continuous progress. Preserve finite readers,
-raw history, provider restrictions and healthy state; no periodic reset or cap increase.
+Define and implement interrupted-run confirmed progress with honest unknown-tail
+accounting, then continuous retention. Preserve finite readers, raw history,
+provider restrictions and healthy state; no periodic reset or cap increase.
