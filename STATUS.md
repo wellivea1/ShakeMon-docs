@@ -11,10 +11,10 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`dc8e8a7`. The [clean local aggregate](../target/validation/regional-finite-source-signed-policy-milestone-ci-20261117-execution.json)
-passed 2489 Rust tests with 34 skips and 410 Python tests with one deselection
-in 1234.131 seconds, including workspace/fuzz lint, both policy graphs, docs and
-references. Local integration of the count and scale changes is in validation at `e8a0d93`.
+`e8a0d93`. The [clean local aggregate](../target/validation/regional-working-count-milestone-ci-repeat-20261117-execution.json)
+passed 2498 Rust tests with 38 skips and 410 Python tests with one deselection
+in 1261.201 s. The published changes bound source work and retirement, isolate
+lost-station hypotheses and exercise 64 stations on [authored loopback](../target/validation/authored-regional-scale-64-loopback-repeat-20261117.log).
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -26,13 +26,9 @@ retain 4140 selected inputs, 12 redundant observations and one boundary overlap.
 [Cold replacement](../target/validation/recorded-cold-failover-integrated-natural-20261117.json)
 requires explicit loss and compatible overlap. Provider and station lineage survive.
 
-[Prepared-input DSP](../target/validation/prepared-input-dsp-regional-hook-20261117.json)
-matched 32 canonical frames from 96 authored inputs and 1236 original ABJF samples
-across 14 frames with unavailable canonical motion. The [raw-writer check](../target/validation/raw-writer-deadline-20261117.json)
-covers sealed intake and blocked storage beyond acknowledgement and drain deadlines.
-The [earlier WSS pressure result](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json)
-at fixed intervals retains 12 captures, three processed, three over-age and six
-stale generations. Burst input reached drain deadlines.
+[Prepared DSP](../target/validation/prepared-input-dsp-regional-hook-20261117.json) matched 32 authored frames and
+1236 ABJF samples. [Storage pressure](../target/validation/raw-writer-deadline-20261117.json) and
+[WSS pacing](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json) retain blocked-write, stale and over-age cuts.
 
 The published daemon adds segmented checkpoint/2 recovery, rotation and
 bounded per-connection shadow intake. The [checkpoint repeat](../target/validation/regional-segmented-checkpoint-natural-20261117.json)
@@ -59,13 +55,18 @@ matched 265 windows on 215 original records. The [native admission comparison](.
 retains zero picks and source births on both cuts. All schedules here are authored. A later [finite daemon WSS repeat](../target/validation/verified-regional-motion-natural-20261117.json)
 closed one observed-motion head, with three windows and zero available PGA/PGV.
 
-The opt-in [recorded vertical count consumer](../target/validation/recorded-qualified-vertical-final-20261117.json) at
-`2416d78` matched all 324 reference frames across two exposed 36 s record-start
-cuts and two authored schedules. At original event-cut spacing it offered 944 PASC
-and 2266 GSC valid 100 Hz count samples. Neither route produced candidates on the cuts.
-[Epochs](../target/validation/recorded-vertical-instrument-epochs-20261117.json) confirm PASC velocity and GSC acceleration sensors.
+The [recorded count consumer](../target/validation/recorded-qualified-vertical-final-20261117.json) matched 324 original reference frames at
+[velocity and accelerometer epochs](../target/validation/recorded-vertical-instrument-epochs-20261117.json). The [900 s archive](../target/validation/regional-vertical-counts-full-retained-development-20261117.json)
+offered GSC 58,513 and PASC 31,133 count samples with zero candidates on its authored schedule.
+[Actual opening tests](../target/validation/recorded-vertical-detector-readiness-20261117.json) at `c4af531` show that neither event-cut
+stream reached 1000 uninterrupted samples. Only compressed pre-origin PASC tested
+its opening threshold (1611 tests, peak 2.767, threshold 4.0). [Packet-start and
+packet-end ordering](../target/validation/recorded-vertical-packet-end-ordering-20261117.json) both yielded zero eligible physical samples at six stations.
+[Adjacent source records on the two verticals](../target/validation/qualified-count-original-boundary-residuals-20261117.json) have at most 2 µs between predicted and reported starts.
+At original record-start spacing the [source-index check](../target/validation/recorded-vertical-source-prefix-accounting-20261117.json) at `cfe63aa` accounts for all
+14,734 vertical samples. Closed windows withheld 1,943 across 34 of the 38 accepted packets.
 
-The [roadmap assessment](../target/validation/recorded-vertical-channel-completion-status-20261117.json)
+The [roadmap assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json)
 records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -101,7 +102,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/recorded-vertical-channel-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -121,19 +122,18 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 534](https://github.com/wellivea1/seismic-code/actions/runs/44187426000)
-executed zero steps. Twenty-three jobs failed and one was cancelled. A sampled
-failure identifies account payment/spending limits. [Receipt](../target/validation/pr214-hosted534-refusal-20261117.json).
+Hosted [run 535](https://github.com/wellivea1/seismic-code/actions/runs/44197524638)
+failed all 24 jobs before any step ran. A sampled annotation identifies account
+payment/spending limits. [Receipt](../target/validation/pr214-hosted535-disposition-20261117.json).
+
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
 Linux/macOS, independent review, devices, clock qualification, protected/prospective
 evidence and release clearance retain their named gates.
 
-The selected-inspector Opus advisory is scoped to its supplied source.
-The later waveform quota refusal supplies no review. Existing informational
-RUSTSEC-2026-0370/0371/0372 exceptions remain limited to the chosen accessibility
-stack under [ADR-0032](decisions/0032-rust-native-visualization-stack.md).
+The inspector advisory covers its supplied source. The waveform quota refusal yielded no review.
+RUSTSEC-2026-0370/0371/0372 stay scoped to the [ADR-0032 accessibility stack](decisions/0032-rust-native-visualization-stack.md).
 
 Last EPOS-France capture remains September 8: three records / 1560 bytes, one
 metadata snapshot and three receipts. No active capture handle or qualified
@@ -146,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Measure detector warmup, post-reset eligibility and threshold crossings on those
-same short vertical cuts using the existing configuration and actual detector state.
+Compare deadline and causal sample-coverage release for the same recorded verticals.
+Keep the closed prefix, hard idle bound, original clocks and profile resets explicit.
