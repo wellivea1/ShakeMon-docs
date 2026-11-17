@@ -11,11 +11,10 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`186613f`. The [clean local aggregate](../target/validation/regional-recorded-source-motion-milestone-ci-20261117-execution.json)
-passed 2479 Rust tests with 32 skips and 410 Python tests with one deselection
-in 1177.854 seconds, including strict workspace/fuzz Clippy, both policy graphs,
-references, Rustdoc and smoke. The [bounded-intake aggregate](../target/validation/regional-shadow-bounded-intake-milestone-ci-20261117-execution.json)
-passed at `202795f`.
+`dc8e8a7`. The [clean local aggregate](../target/validation/regional-finite-source-signed-policy-milestone-ci-20261117-execution.json)
+passed 2489 Rust tests with 34 skips and 410 Python tests with one deselection
+in 1234.131 seconds, including workspace/fuzz lint, both policy graphs, docs and
+references. Separate finite-source and signed-receiver integration checks passed.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -50,17 +49,22 @@ The [signed original policy replay](../target/validation/signed-policy-pinned-or
 matched all 117 product cuts and authored input boundaries from 211 retained
 records at six stations, including issue, update and expiry. The [two-process
 authored check](../target/validation/shadow-boundary-signed-policy-separate-authored-restart-20261117.log)
-covers cancellation and final-history recovery after receiver restart. The
-integrated `dc8e8a7` aggregate is pending. Source and receiver UTC remain unqualified.
+covers cancellation and final-history recovery after receiver restart. Source and
+receiver host UTC remain unqualified.
 
-At the published recorded integration `186613f`, the [six-station comparison](../target/validation/regional-recorded-motion-retained-six-station-20261117.json)
+At the recorded integration `186613f`, the [six-station comparison](../target/validation/regional-recorded-motion-retained-six-station-20261117.json)
 observed 234/236 motion windows, with 6/9 available PGA and 9/13 available PGV.
 The [finite/working comparison](../target/validation/working-motion-pinned-original-conformance-20261117.json)
 matched 265 windows on 215 original records. The [native admission comparison](../target/validation/regional-native-retained-six-station-admitted-20261117.json)
 retains zero picks and source births on both cuts. All schedules here are authored. A later [finite daemon WSS repeat](../target/validation/verified-regional-motion-natural-20261117.json)
 closed one observed-motion head, with three windows and zero available PGA/PGV.
 
-The [roadmap assessment](../target/validation/regional-recorded-source-motion-completion-status-20261117.json)
+A [separate pinned vertical comparison](../target/validation/vertical-count-pinned-admission-20261117.json)
+offered 944 PASC and 2266 GSC valid 100 Hz count samples at original event-cut
+record spacing, with zero eligible 50 Hz physical samples. Neither route emitted
+a candidate. Two exposed cuts and authored clocks supply no selection evidence.
+
+The [roadmap assessment](../target/validation/regional-finite-source-signed-policy-completion-status-20261117.json)
 remains 20 implemented / 52 partial / 24 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Provider limits remain in force.
 
@@ -72,10 +76,8 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 `559156c07d5f758038e0a638448604de710c3c96`;
 [checkpoint](../target/validation/map-notices-merged-validation-20261114.json).
 
-- The [clean aggregate](../target/validation/map-notices-final-integrated-ci-20261114-execution.json)
-  passes **2378 Rust / 25 opt-in skips; 410 Python / one deselected** in
-  **1238.282 seconds**, including strict workspace/fuzz Clippy, both dependency
-  graphs, Rustdoc/doctests, numerical/parser references and deterministic smoke.
+- The [main aggregate](../target/validation/map-notices-final-integrated-ci-20261114-execution.json)
+  passed 2378 Rust / 25 skips and 410 Python / one deselected.
 - [Windows ASan](../target/validation/repair-ui-phase-local-asan-20261114/retained-binaries.json)
   retains all 64 protocol tests and 100,000 cases each for StationXML/configuration.
   Other platforms/sanitizer targets remain gaps.
@@ -92,16 +94,13 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
   Its 204 console tests and strict Clippy pass; final native pan/zoom follow-through
   and a clean aggregate remain pending. Do not treat it as merged or let another
   UI-polish sequence displace continuous-runtime work.
-- Earlier #204 retains the #198–206 repair integration and original draft history.
-  [Checkpoint](../target/validation/repair-ui-phase-validation-20261114.json).
-  #207 merged the preliminary ShakeMon README and guides; the scoped
-  [publishing boundary](policies/PUBLISHING.md) remains private.
+- The [publishing boundary](policies/PUBLISHING.md) remains private.
 
 ## Scientific dependencies and limits
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-recorded-source-motion-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-finite-source-signed-policy-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -121,7 +120,8 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 533](https://github.com/wellivea1/seismic-code/actions/runs/44176087902)
+Hosted [run 534](https://github.com/wellivea1/seismic-code/actions/runs/44187426000)
+was queued on this head. Preceding [run 533](https://github.com/wellivea1/seismic-code/actions/runs/44176087902)
 executed zero steps. Twenty-three jobs failed and one was cancelled. A sampled
 failure identifies account payment/spending limits. [Receipt](../target/validation/pr214-hosted533-refusal-20261117.json).
 The maintainer requests local checks; the existing
@@ -146,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Verify the integrated signed/finite-runtime gate and measure admission of the
-existing qualified vertical count path on the two named development streams.
+Wire the measured vertical count path into bounded recorded diagnostics for the
+two named development streams, with explicit resets and separate candidate provenance.
