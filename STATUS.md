@@ -114,9 +114,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 529](https://github.com/wellivea1/seismic-code/actions/runs/44138982217)
+Hosted [run 530](https://github.com/wellivea1/seismic-code/actions/runs/44155137138)
 again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted529-refusal-20261117.json).
+payment/spending limits; [receipt](../target/validation/pr214-hosted530-refusal-20261117.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
