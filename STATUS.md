@@ -11,11 +11,11 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`2b5529c`. The [clean local aggregate](../target/validation/recorded-series-milestone-ci-20261117-execution.json)
-passed 2455 Rust tests with 31 skips and 410 Python tests with one deselection
-in 1186.998 seconds, including strict workspace/fuzz Clippy, both policy graphs,
-references and smoke. The [prior aggregate](../target/validation/regional-shadow-milestone-ci-retry-20261117-execution.json)
-covers the first provisional regional DSP and blank-location profiles at `8468327`.
+`202795f`. The [clean local aggregate](../target/validation/regional-shadow-bounded-intake-milestone-ci-20261117-execution.json)
+passed 2475 Rust tests with 31 skips and 410 Python tests with one deselection
+in 1167.965 seconds, including strict workspace/fuzz Clippy, both policy graphs,
+references, Rustdoc and smoke. The [previous recorded-series milestone](../target/validation/recorded-series-milestone-ci-20261117-execution.json)
+passed at `2b5529c`.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -35,7 +35,7 @@ The [earlier WSS pressure result](../target/validation/regional-shadow-dsp-miles
 at fixed intervals retains 12 captures, three processed, three over-age and six
 stale generations. Burst input reached drain deadlines.
 
-Local candidate `202795f` adds segmented checkpoint/2 recovery, rotation and
+The published daemon adds segmented checkpoint/2 recovery, rotation and
 bounded per-connection shadow intake. The [checkpoint repeat](../target/validation/regional-segmented-checkpoint-natural-20261117.json)
 retains 12 confirmed and 15 verified original records, including the unknown tail.
 [Blocked-write conformance](../target/validation/bounded-shadow-intake-conformance-20261117.json)
@@ -43,8 +43,8 @@ matches an authored canonical frame to later verified captures while storage is
 blocked. Queued repeats await confirmation. A storage stop advances only the
 confirmed prefix. [Paced retained WSS](../target/validation/regional-shadow-bounded-intake-natural-20261117.json)
 produced three provisional frames and three matching receipts, with one input
-pending at peak under a selected limit of four. The 13 regional core and 101
-daemon tests and strict focused lint pass. The full candidate aggregate is pending.
+pending at peak under a selected limit of four. The multi-slot peak of four
+comes from the separately authored blocked-writer check.
 
 Prior [714-frame](../target/validation/response-design-cache-natural-20261114-execution.json)
 and [358-frame cold/loss](../target/validation/maintained-time-cold-natural-20261117-execution.json)
@@ -52,7 +52,7 @@ results retain their original scope. The [interval check](../target/validation/r
 withheld 29 of 612 records around an authored cut. Continuous network operation,
 exact recovery, selected native science, integrated receiver and qualification remain open.
 
-The [roadmap assessment](../target/validation/recorded-series-milestone-completion-status-20261117.json)
+The [roadmap assessment](../target/validation/regional-shadow-bounded-intake-completion-status-20261117.json)
 remains 20 implemented / 52 partial / 24 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Provider limits remain in force.
 
@@ -93,7 +93,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/recorded-series-milestone-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-shadow-bounded-intake-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -113,9 +113,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 531](https://github.com/wellivea1/seismic-code/actions/runs/44160565672)
+Hosted [run 532](https://github.com/wellivea1/seismic-code/actions/runs/44170473576)
 refused all 24 jobs before execution. A sampled annotation identifies account
-payment/spending limits. [Run receipt](../target/validation/pr214-hosted531-refusal-20261117.json).
+payment/spending limits. [Run receipt](../target/validation/pr214-hosted532-refusal-20261117.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -138,5 +138,6 @@ primary where available.
 
 ## One next bounded action
 
-Verify and publish the bounded-intake candidate after its full aggregate, retaining
-the exact checkpoint, original WSS comparisons and explicit outcome counts.
+Integrate and compare opt-in recorded native source and independent observed
+motion on original inputs under explicit development clocks. Retain missing
+station/phase support, refused motion, and all terminal revisions in the result.
