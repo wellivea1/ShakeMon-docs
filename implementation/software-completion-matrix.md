@@ -1,6 +1,6 @@
 # Software-completion matrix
 
-Status date: 2026-11-14.
+Status date: 2026-11-17.
 
 Completion contract schema: `eew.software-completion-contract/1`
 

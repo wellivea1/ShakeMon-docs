@@ -11,7 +11,7 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`f4ffe67`: production multiplexed finite regional ingress, pinned metadata,
+`9edd85d`: production multiplexed finite regional ingress, pinned metadata,
 station-owned native processing, scoped loss, bounded metadata retirement and
 cold progress recovery. V4 keeps original raw witnesses across quiet successors;
 explicit checkpoint/1 and v5 execution distinguish confirmed frontiers from
@@ -21,14 +21,16 @@ pass 83 daemon tests/two skips and strict Clippy, including process kills/new
 clocks, inherited cutoffs, leases, late I/O and latched confirmation deadlines.
 The journal no longer holds Tokio shutdown on a timed-out blocking join.
 
-The last passing full candidate aggregate is `1c1ff3f`:
-[2423 Rust / 28 skips; 410 Python / one deselected](../target/validation/regional-finalized-restart-ci-20261114-execution.json).
+The clean `9edd85d` [full aggregate](../target/validation/maintained-time-ci-20261117-execution.json)
+passes 2435 Rust / 29 skips and 410 Python / one deselected in 1534.469 seconds,
+including strict workspace/fuzz lint, policy graphs, docs, references and smoke.
 The [f4ffe67 aggregate](../target/validation/regional-confirmed-checkpoint-ci-20261117-execution.json)
-stopped after 24.211 seconds at RUSTSEC-2026-0543 before tests. Local clean
+stopped after 24.211 seconds at RUSTSEC-2026-0543 before tests. The published
 `9edd85d` removes unmaintained `chrono` using the existing `time` stack; both
 policy graphs, 128 ingestion checks, vendor tests/doctests, strict consumer/vendor
 lint and five permitted natural STP files pass. No advisory exception was added.
-Its full aggregate is running; do not count it as passed before its receipt.
+The [current assessment](../target/validation/maintained-time-completion-status-v3-20261117.json)
+still reports incomplete software, with no row promotion from these increments.
 
 Natural evidence stays scoped: [714 frames](../target/validation/response-design-cache-natural-20261114-execution.json)
 retain the frozen unchanged-metadata result. The [new calendar repeat](../target/validation/maintained-time-cold-natural-20261117-execution.json)
@@ -107,9 +109,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 528](https://github.com/wellivea1/seismic-code/actions/runs/44128755974)
+Hosted [run 529](https://github.com/wellivea1/seismic-code/actions/runs/44138982217)
 again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted528-refusal-20261117.json).
+payment/spending limits; [receipt](../target/validation/pr214-hosted529-refusal-20261117.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -132,6 +134,7 @@ primary where available.
 
 ## One next bounded action
 
-Finish the clean `9edd85d` aggregate and publish the checked maintenance increment.
-Provisional-input dependency work is isolated in its own checkout; capture-first
-defaults remain. Continuous ingress/retention stays open; no resets or cap increase.
+Implement an explicit uncommitted-input normalization/DSP contract without
+inventing capture receipts. Preparatory `3eb2d03` identity accessors pass 133 core
+checks/strict consumer lint; no new mode/schema is active. Preserve verified
+defaults; continuous ingress/retention stays open, with no resets or cap increase.
