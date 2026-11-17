@@ -2,67 +2,53 @@
 
 ## Current goal and milestone
 
-Deliver the maintainer's continuous multi-source EEW objective, then the complete
-experimental release candidate: all 96 required criteria, applicable evidence,
-final `cargo xtask ci`, and `software_complete=true` with zero invalid/stale rows.
-[GOAL_PROMPT](GOAL_PROMPT.md) sets the stable campaign.
-[ADR-0105](decisions/0105-continuous-regional-runtime-and-review213.md) integrates
-[review #213](https://github.com/wellivea1/seismic-code/issues/213): continuous
-regional ingress/state → measured native science → independent signed shadow
-receiver → scale and all remaining completion work. Software completion remains
-distinct from operational qualification.
+Deliver the continuous multi-source EEW objective, then all 96 required release
+criteria, applicable evidence and final `cargo xtask ci`, with
+`software_complete=true` and zero invalid/stale rows. [GOAL_PROMPT](GOAL_PROMPT.md)
+remains stable. [ADR-0105](decisions/0105-continuous-regional-runtime-and-review213.md)
+orders regional runtime/state → measured native science → independent signed
+shadow delivery → scale and remaining completion. Operational qualification is
+separate; intermediate PRs and component counts do not complete this goal.
 
-The static review is corroborated at `f3dba6c`: one-station provider-driven live ingress,
-finite lifetime retention, shared source/motion failure, persistence before
-science, and transport-bound grouping remain. Existing multiplexing/resume
-primitives are reusable; capture-tee ledger admission still blocks and the
-normalizer requires a real CaptureReceipt. The review is not executed runtime
-or scientific qualification.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
+`f4ffe67`: production multiplexed finite regional ingress, pinned metadata,
+station-owned native processing, scoped loss, bounded metadata retirement and
+cold progress recovery. V4 keeps original raw witnesses across quiet successors;
+explicit checkpoint/1 and v5 execution distinguish confirmed frontiers from
+unknown captured input. Whole overlapping packets are visibly withheld.
+[Focused checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
+pass 83 daemon tests/two skips and strict Clippy, including process kills/new
+clocks, inherited cutoffs, leases, late I/O and latched confirmation deadlines.
+The journal no longer holds Tokio shutdown on a timed-out blocking join.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), published `7d83315`,
-adds recorded regional ingress with actual multiplexed negotiation, station-owned
-native processing, exact split FDSN v4 selectors and explicit redundant refusal.
-Typed source capacity/deadline refusal disables/withdraws only the finite source
-track; original motion/direct fields remain literally equal to the source-free
-run. Opt-in off-grid search is integrated with unchanged scientific criteria.
-The clean `1c1ff3f` [aggregate](../target/validation/regional-finalized-restart-ci-20261114-execution.json)
-passes **2423 Rust / 28 skips; 410 Python / one deselected** in **1413.655 seconds**.
-Local clean `f4ffe67` adds bounded original witnesses across quiet successors and
-confirmed-prefix checkpoints with explicit unknown-input withholding. Its
-[focused checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
-pass 83 daemon tests/two skips and strict Clippy, including independent killed/new
-processes, inherited cutoffs, leases, late I/O and latched confirmation deadlines.
-Its [aggregate](../target/validation/regional-confirmed-checkpoint-ci-20261117-execution.json)
-stops after 24.211 seconds at RUSTSEC-2026-0543 (`chrono` unmaintained); no tests ran.
-No new advisory exception is added. Other I/O-stall/platform gates remain open.
+The last passing full candidate aggregate is `1c1ff3f`:
+[2423 Rust / 28 skips; 410 Python / one deselected](../target/validation/regional-finalized-restart-ci-20261114-execution.json).
+The [f4ffe67 aggregate](../target/validation/regional-confirmed-checkpoint-ci-20261117-execution.json)
+stopped after 24.211 seconds at RUSTSEC-2026-0543 before tests. Local clean
+`9edd85d` removes unmaintained `chrono` using the existing `time` stack; both
+policy graphs, 128 ingestion checks, vendor tests/doctests, strict consumer/vendor
+lint and five permitted natural STP files pass. No advisory exception was added.
+Its full aggregate is running; do not count it as passed before its receipt.
 
-The candidate pools enabled finite profiles into production provider
-connections with real durable receipts, pinned metadata, bounded station workers
-and journal. No external provider contact or longer capture was run.
-The selected mode retires native groups and preserves closed input progress with
-a distinct producer identity. Original bounds, legacy hashes and scoped loss pass.
-The [natural frame comparison](../target/validation/response-design-cache-natural-20261114-execution.json)
-preserves all retained values in 714 frames (45 canonical), from 612 original
-records/six stations, with authored sample-end clocks and unchanged metadata.
-The bounded design cache's result matches frozen `afa0bce` byte for byte; no timing claim.
-Pinned finalized v2/v3/v4/v5 readers and explicit checkpoint/1 recovery retain cold
-science and new clocks; authored loopback checks keep old/unknown input distinct.
-The [cold natural comparison](../target/validation/regional-cold-natural-20261114-execution.json)
-matches 358 post-cut frames (299 corrected/33 canonical) to an explicit loss reset;
-six old inputs stay late. Authored clocks qualify neither phase accuracy nor latency.
-The [natural interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
-retains 295 old/288 later packets and withholds 29 around an authored cut of the
-same 612 records; component conformance only. Exact tail replay, power-loss,
-continuous operation, failover, source/policy/client and live gates remain open.
+Natural evidence stays scoped: [714 frames](../target/validation/response-design-cache-natural-20261114-execution.json)
+retain the frozen unchanged-metadata result. The [new calendar repeat](../target/validation/maintained-time-cold-natural-20261117-execution.json)
+is byte-identical to the frozen 358-frame cold/loss result (299 corrected,
+33 canonical, six old inputs late). The [interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
+retains 295 old/288 later packets and withholds 29 around an authored cut of
+612 original records/six stations; component conformance only. None qualifies
+phase accuracy, complete exposure or live latency. Original captures/results stay.
 
-The [source-search check](../target/validation/review213-source-search-validation-20261114.json)
-retains root's `5de28eb` authored counterexample, legacy hash/numerical compatibility,
-unchanged acceptance limits and actual consumers; it is not natural accuracy evidence.
+Typed finite source refusal withdraws source-dependent products while independent
+motion/direct values match a source-free run. Opt-in off-grid search preserves
+legacy hashes and acceptance limits; [authored source evidence](../target/validation/review213-source-search-validation-20261114.json)
+is not natural source accuracy. No verdict is promoted. Runtime remains finite
+and capture-first; continuous ingress/retention, computation before persistence,
+exact tail replay, failover, blank-location profiles, regional source/policy/client
+integration and remaining scientific/platform/review gates stay open.
 
-The active Sol Max full-completion goal continues through supervised ingress,
-continuous retirement/restart, measured science and independent shadow delivery.
 The current assessment remains 20 implemented / 52 partial / 24 not implemented,
-with 96 required rows, zero invalid/stale, and `software_complete=false`.
+96 required rows, zero invalid/stale, and `software_complete=false`. No external
+provider contact, acquisition or longer capture is authorized by these checks.
 
 ## Last valid integrated checkpoint and pending work
 
@@ -121,9 +107,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 527](https://github.com/wellivea1/seismic-code/actions/runs/43661909133)
+Hosted [run 528](https://github.com/wellivea1/seismic-code/actions/runs/44128755974)
 again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted527-refusal-20261114.json).
+payment/spending limits; [receipt](../target/validation/pr214-hosted528-refusal-20261117.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -146,6 +132,6 @@ primary where available.
 
 ## One next bounded action
 
-Remove unmaintained `chrono` using the existing maintained time stack; preserve
-timestamp readers and check references/natural records before repeating the
-aggregate. Continuous ingress/retention remains next; no resets or cap increase.
+Finish the clean `9edd85d` aggregate and publish the checked maintenance increment.
+Provisional-input dependency work is isolated in its own checkout; capture-first
+defaults remain. Continuous ingress/retention stays open; no resets or cap increase.
