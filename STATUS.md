@@ -11,51 +11,50 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`8468327`. The [clean local aggregate](../target/validation/regional-shadow-milestone-ci-retry-20261117-execution.json)
-passed 2447 Rust tests with 30 skips and 410 Python tests with one deselection
-in 1460.273 seconds, including both policy graphs, strict workspace/fuzz Clippy,
-docs, references and smoke. The [first attempt](../target/validation/regional-shadow-milestone-ci-20261117-execution.json)
-stopped compiling the public fixture exporter. The retry requires its real receipt.
+`2b5529c`. The [clean local aggregate](../target/validation/recorded-series-milestone-ci-20261117-execution.json)
+passed 2455 Rust tests with 31 skips and 410 Python tests with one deselection
+in 1186.998 seconds, including strict workspace/fuzz Clippy, both policy graphs,
+references and smoke. The [prior aggregate](../target/validation/regional-shadow-milestone-ci-retry-20261117-execution.json)
+covers the first provisional regional DSP and blank-location profiles at `8468327`.
 
-The finite regional daemon pools exact subscriptions, including blank locations,
-pins metadata, isolates station loss and preserves bounded closed progress.
-Checkpoint/1 and v5 execution distinguish confirmed frontiers and unknown
-captured intervals. [Recovery and lease checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
-cover killed processes and late I/O. Before this milestone, `9edd85d`
-[passed its aggregate](../target/validation/maintained-time-ci-20261117-execution.json) after replacing unmaintained chrono.
+The finite daemon pools exact subscriptions, pins metadata, isolates station
+loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
+frontiers and unknown captured intervals. [Recovery and lease checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
+cover killed processes and late I/O. The published recorded-series consumer
+preserves station state across local pinned segments. The [WSS comparison](../target/validation/recorded-regional-series-natural-20261117.json)
+preserves split/unsplit science. [Six stations](../target/validation/recorded-series-six-station-integrated-20261117.log)
+retain 4140 selected inputs, 12 redundant observations and one boundary overlap.
+[Cold replacement](../target/validation/recorded-cold-failover-integrated-natural-20261117.json)
+requires explicit loss and compatible overlap. Provider and station lineage survive.
 
-The selected shadow DSP lane uses the same once-stamped input as capture.
-[Core comparisons](../target/validation/prepared-input-dsp-regional-hook-20261117.json) matched 32 canonical
-frames from 96 authored inputs before disk writes, and 1236 original ABJF samples
-across 14 frames with unavailable canonical motion. The [raw-writer regression](../target/validation/raw-writer-deadline-20261117.json)
-requires sealed intake and a responsive runtime after a blocked write outlives
-its acknowledgement and drain deadlines. A real receipt gates ordinary products.
+[Prepared-input DSP](../target/validation/prepared-input-dsp-regional-hook-20261117.json)
+matched 32 canonical frames from 96 authored inputs and 1236 original ABJF samples
+across 14 frames with unavailable canonical motion. The [raw-writer check](../target/validation/raw-writer-deadline-20261117.json)
+covers sealed intake and blocked storage beyond acknowledgement and drain deadlines.
+The [earlier WSS pressure result](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json)
+at fixed intervals retains 12 captures, three processed, three over-age and six
+stale generations. Burst input reached drain deadlines.
 
-[Milestone WSS loopback](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json)
-consumed three original packets under an authored paced schedule and emitted
-three provisional frames. In the fixed-interval case, all 12 packets were
-captured. Three reached shadow DSP, three exceeded queue age and six had stale
-generations. Burst input also hit station drain deadlines. The
-[blank-location cold successor](../target/validation/regional-blank-location-natural-loopback-20261117.json)
-withheld all three intentionally resent old packets. These are component checks.
-
-The published reader still waits for each capture acknowledgement before its
-next read. The subsequent local recorded-series work retains station state
-across bounded inputs. Its [three-packet WSS comparison](../target/validation/recorded-regional-series-natural-20261117.json)
-preserves split/unsplit science rows. The sustained 4110-input test, scoped
-loss and explicit cold failover are later local changes, outside the published gate.
+Local candidate `202795f` adds segmented checkpoint/2 recovery, rotation and
+bounded per-connection shadow intake. The [checkpoint repeat](../target/validation/regional-segmented-checkpoint-natural-20261117.json)
+retains 12 confirmed and 15 verified original records, including the unknown tail.
+[Blocked-write conformance](../target/validation/bounded-shadow-intake-conformance-20261117.json)
+matches an authored canonical frame to later verified captures while storage is
+blocked. Queued repeats await confirmation. A storage stop advances only the
+confirmed prefix. [Paced retained WSS](../target/validation/regional-shadow-bounded-intake-natural-20261117.json)
+produced three provisional frames and three matching receipts, with one input
+pending at peak under a selected limit of four. The 13 regional core and 101
+daemon tests and strict focused lint pass. The full candidate aggregate is pending.
 
 Prior [714-frame](../target/validation/response-design-cache-natural-20261114-execution.json)
 and [358-frame cold/loss](../target/validation/maintained-time-cold-natural-20261117-execution.json)
 results retain their original scope. The [interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
-withheld 29 of 612 original records around an authored cut. Source-track refusal
-preserves independent motion. [Off-grid source evidence](../target/validation/review213-source-search-validation-20261114.json)
-remains authored. Continuous network operation, retention, exact recovery,
-native science, regional policy/receiver integration and qualification remain open.
+withheld 29 of 612 records around an authored cut. Continuous network operation,
+exact recovery, selected native science, integrated receiver and qualification remain open.
 
-The [roadmap assessment](../target/validation/prepared-input-completion-status-20261117.json) remains
-20 implemented / 52 partial / 24 not implemented, 96 required, zero invalid/stale
-and `software_complete=false`. Provider acquisition limits remain in force.
+The [roadmap assessment](../target/validation/recorded-series-milestone-completion-status-20261117.json)
+remains 20 implemented / 52 partial / 24 not implemented, 96 required, zero
+invalid/stale and `software_complete=false`. Provider limits remain in force.
 
 ## Last valid integrated checkpoint and pending work
 
@@ -94,7 +93,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/prepared-input-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/recorded-series-milestone-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -114,9 +113,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 530](https://github.com/wellivea1/seismic-code/actions/runs/44155137138)
-again refused all 24 jobs before execution; a sampled annotation identifies
-payment/spending limits; [receipt](../target/validation/pr214-hosted530-refusal-20261117.json).
+Hosted [run 531](https://github.com/wellivea1/seismic-code/actions/runs/44160565672)
+refused all 24 jobs before execution. A sampled annotation identifies account
+payment/spending limits. [Run receipt](../target/validation/pr214-hosted531-refusal-20261117.json).
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
 Do not alter account/workflow/check requirements or count unexecuted jobs as passes.
@@ -139,6 +138,5 @@ primary where available.
 
 ## One next bounded action
 
-Allow bounded regional intake to continue while a raw acknowledgement is pending.
-Preserve per-write storage checks, confirmed resume cursors and explicit crash-tail
-uncertainty. Verify the recorded-series milestone separately from the published gate.
+Verify and publish the bounded-intake candidate after its full aggregate, retaining
+the exact checkpoint, original WSS comparisons and explicit outcome counts.
