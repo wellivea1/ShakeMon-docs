@@ -11,56 +11,51 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`9edd85d`: production multiplexed finite regional ingress, pinned metadata,
-station-owned native processing, scoped loss, bounded metadata retirement and
-cold progress recovery. V4 keeps original raw witnesses across quiet successors;
-explicit checkpoint/1 and v5 execution distinguish confirmed frontiers from
-unknown captured input. Whole overlapping packets are visibly withheld.
-[Focused checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
-pass 83 daemon tests/two skips and strict Clippy, including process kills/new
-clocks, inherited cutoffs, leases, late I/O and latched confirmation deadlines.
-The journal no longer holds Tokio shutdown on a timed-out blocking join.
+`8468327`. The [clean local aggregate](../target/validation/regional-shadow-milestone-ci-retry-20261117-execution.json)
+passed 2447 Rust tests with 30 skips and 410 Python tests with one deselection
+in 1460.273 seconds, including both policy graphs, strict workspace/fuzz Clippy,
+docs, references and smoke. The [first attempt](../target/validation/regional-shadow-milestone-ci-20261117-execution.json)
+stopped compiling the public fixture exporter. The retry requires its real receipt.
 
-The clean `9edd85d` [full aggregate](../target/validation/maintained-time-ci-20261117-execution.json)
-passes 2435 Rust / 29 skips and 410 Python / one deselected in 1534.469 seconds,
-including strict workspace/fuzz lint, policy graphs, docs, references and smoke.
-The [f4ffe67 aggregate](../target/validation/regional-confirmed-checkpoint-ci-20261117-execution.json)
-stopped after 24.211 seconds at RUSTSEC-2026-0543 before tests. The published
-`9edd85d` removes unmaintained `chrono` using the existing `time` stack; both
-policy graphs, 128 ingestion checks, vendor tests/doctests, strict consumer/vendor
-lint and five permitted natural STP files pass. No advisory exception was added.
-The [current assessment](../target/validation/maintained-time-completion-status-v3-20261117.json)
-still reports incomplete software, with no row promotion from these increments.
+The finite regional daemon pools exact subscriptions, including blank locations,
+pins metadata, isolates station loss and preserves bounded closed progress.
+Checkpoint/1 and v5 execution distinguish confirmed frontiers and unknown
+captured intervals. [Recovery and lease checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
+cover killed processes and late I/O. Before this milestone, `9edd85d`
+[passed its aggregate](../target/validation/maintained-time-ci-20261117-execution.json) after replacing unmaintained chrono.
 
-Natural evidence stays scoped: [714 frames](../target/validation/response-design-cache-natural-20261114-execution.json)
-retain the frozen unchanged-metadata result. The [new calendar repeat](../target/validation/maintained-time-cold-natural-20261117-execution.json)
-is byte-identical to the frozen 358-frame cold/loss result (299 corrected,
-33 canonical, six old inputs late). The [interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
-retains 295 old/288 later packets and withholds 29 around an authored cut of
-612 original records/six stations; component conformance only. None qualifies
-phase accuracy, complete exposure or live latency. Original captures/results stay.
+The selected shadow DSP lane uses the same once-stamped input as capture.
+[Core comparisons](../target/validation/prepared-input-dsp-regional-hook-20261117.json) matched 32 canonical
+frames from 96 authored inputs before disk writes, and 1236 original ABJF samples
+across 14 frames with unavailable canonical motion. The [raw-writer regression](../target/validation/raw-writer-deadline-20261117.json)
+requires sealed intake and a responsive runtime after a blocked write outlives
+its acknowledgement and drain deadlines. A real receipt gates ordinary products.
 
-The [prepared-input component checks](../target/validation/prepared-input-dsp-regional-hook-20261117.json)
-cover `08a9235` and `a500237`. Shadow DSP emitted 32 canonical frames from 96
-authored inputs before writes. Corrected and canonical bits match verified replay.
-Three retained ABJF records matched across 1,236 samples and 14 frames with
-unavailable canonical motion. Pinned subscription checks and explicit pending,
-committed, failed and unknown observations preserve the durable cursor boundary.
-The finite connector still waits for each acknowledgement before its next read.
-The [raw-writer regression](../target/validation/raw-writer-deadline-20261117.json)
-failed before `6fc7a38`. After the fix, intake seals, accepted work drains, and
-a blocked write can outlive its deadline without holding Tokio destruction.
-The [blank-location loopback](../target/validation/regional-blank-location-natural-loopback-20261117.json)
-exercised original WSS packets and StationXML. Unpaced station drain hit its
-deadline. Paced cold admission preserved the frontier and excluded old packets.
+[Milestone WSS loopback](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json)
+consumed three original packets under an authored paced schedule and emitted
+three provisional frames. In the fixed-interval case, all 12 packets were
+captured. Three reached shadow DSP, three exceeded queue age and six had stale
+generations. Burst input also hit station drain deadlines. The
+[blank-location cold successor](../target/validation/regional-blank-location-natural-loopback-20261117.json)
+withheld all three intentionally resent old packets. These are component checks.
 
-Source-track refusal preserves independent motion. [Off-grid source evidence](../target/validation/review213-source-search-validation-20261114.json)
-remains authored. Sustained ingress/state, segmented retention, exact tail replay,
-failover, regional source/policy/client integration and scientific gates remain open.
+The published reader still waits for each capture acknowledgement before its
+next read. The subsequent local recorded-series work retains station state
+across bounded inputs. Its [three-packet WSS comparison](../target/validation/recorded-regional-series-natural-20261117.json)
+preserves split/unsplit science rows. The sustained 4110-input test, scoped
+loss and explicit cold failover are later local changes, outside the published gate.
 
-The current assessment remains 20 implemented / 52 partial / 24 not implemented,
-96 required rows, zero invalid/stale, and `software_complete=false`. No external
-provider contact, acquisition or longer capture is authorized by these checks.
+Prior [714-frame](../target/validation/response-design-cache-natural-20261114-execution.json)
+and [358-frame cold/loss](../target/validation/maintained-time-cold-natural-20261117-execution.json)
+results retain their original scope. The [interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
+withheld 29 of 612 original records around an authored cut. Source-track refusal
+preserves independent motion. [Off-grid source evidence](../target/validation/review213-source-search-validation-20261114.json)
+remains authored. Continuous network operation, retention, exact recovery,
+native science, regional policy/receiver integration and qualification remain open.
+
+The [roadmap assessment](../target/validation/prepared-input-completion-status-20261117.json) remains
+20 implemented / 52 partial / 24 not implemented, 96 required, zero invalid/stale
+and `software_complete=false`. Provider acquisition limits remain in force.
 
 ## Last valid integrated checkpoint and pending work
 
@@ -99,7 +94,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-cold-current-completion-status-20261114.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/prepared-input-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -144,6 +139,6 @@ primary where available.
 
 ## One next bounded action
 
-Integrate the default-off pooled daemon shadow worker and verify its storage,
-queue, generation and shutdown behavior. Run the aggregate on the integrated
-candidate. Continue with sustained local ingress across bounded segments.
+Allow bounded regional intake to continue while a raw acknowledgement is pending.
+Preserve per-write storage checks, confirmed resume cursors and explicit crash-tail
+uncertainty. Verify the recorded-series milestone separately from the published gate.
