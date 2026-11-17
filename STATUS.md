@@ -14,7 +14,7 @@ separate; intermediate PRs and component counts do not complete this goal.
 `dc8e8a7`. The [clean local aggregate](../target/validation/regional-finite-source-signed-policy-milestone-ci-20261117-execution.json)
 passed 2489 Rust tests with 34 skips and 410 Python tests with one deselection
 in 1234.131 seconds, including workspace/fuzz lint, both policy graphs, docs and
-references. Separate finite-source and signed-receiver integration checks passed.
+references. Local integration of the count and scale changes is in validation at `e8a0d93`.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -59,14 +59,15 @@ matched 265 windows on 215 original records. The [native admission comparison](.
 retains zero picks and source births on both cuts. All schedules here are authored. A later [finite daemon WSS repeat](../target/validation/verified-regional-motion-natural-20261117.json)
 closed one observed-motion head, with three windows and zero available PGA/PGV.
 
-A [separate pinned vertical comparison](../target/validation/vertical-count-pinned-admission-20261117.json)
-offered 944 PASC and 2266 GSC valid 100 Hz count samples at original event-cut
-record spacing, with zero eligible 50 Hz physical samples. Neither route emitted
-a candidate. Two exposed cuts and authored clocks supply no selection evidence.
+The opt-in [recorded vertical count consumer](../target/validation/recorded-qualified-vertical-final-20261117.json) at
+`2416d78` matched all 324 reference frames across two exposed 36 s record-start
+cuts and two authored schedules. At original event-cut spacing it offered 944 PASC
+and 2266 GSC valid 100 Hz count samples. Neither route produced candidates on the cuts.
+[Epochs](../target/validation/recorded-vertical-instrument-epochs-20261117.json) confirm PASC velocity and GSC acceleration sensors.
 
-The [roadmap assessment](../target/validation/regional-finite-source-signed-policy-completion-status-20261117.json)
-remains 20 implemented / 52 partial / 24 not implemented, 96 required, zero
-invalid/stale and `software_complete=false`. Provider limits remain in force.
+The [roadmap assessment](../target/validation/recorded-vertical-channel-completion-status-20261117.json)
+records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
+invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
 
@@ -100,7 +101,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-finite-source-signed-policy-completion-status-20261117.json): 20 implemented / 52 partial / 24 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/recorded-vertical-channel-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
@@ -145,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Wire the measured vertical count path into bounded recorded diagnostics for the
-two named development streams, with explicit resets and separate candidate provenance.
+Measure detector warmup, post-reset eligibility and threshold crossings on those
+same short vertical cuts using the existing configuration and actual detector state.
