@@ -40,13 +40,23 @@ retains 295 old/288 later packets and withholds 29 around an authored cut of
 612 original records/six stations; component conformance only. None qualifies
 phase accuracy, complete exposure or live latency. Original captures/results stay.
 
-Typed finite source refusal withdraws source-dependent products while independent
-motion/direct values match a source-free run. Opt-in off-grid search preserves
-legacy hashes and acceptance limits; [authored source evidence](../target/validation/review213-source-search-validation-20261114.json)
-is not natural source accuracy. No verdict is promoted. Runtime remains finite
-and capture-first; continuous ingress/retention, computation before persistence,
-exact tail replay, failover, blank-location profiles, regional source/policy/client
-integration and remaining scientific/platform/review gates stay open.
+The [prepared-input component checks](../target/validation/prepared-input-dsp-regional-hook-20261117.json)
+cover `08a9235` and `a500237`. Shadow DSP emitted 32 canonical frames from 96
+authored inputs before writes. Corrected and canonical bits match verified replay.
+Three retained ABJF records matched across 1,236 samples and 14 frames with
+unavailable canonical motion. Pinned subscription checks and explicit pending,
+committed, failed and unknown observations preserve the durable cursor boundary.
+The finite connector still waits for each acknowledgement before its next read.
+The [raw-writer regression](../target/validation/raw-writer-deadline-20261117.json)
+failed before `6fc7a38`. After the fix, intake seals, accepted work drains, and
+a blocked write can outlive its deadline without holding Tokio destruction.
+The [blank-location loopback](../target/validation/regional-blank-location-natural-loopback-20261117.json)
+exercised original WSS packets and StationXML. Unpaced station drain hit its
+deadline. Paced cold admission preserved the frontier and excluded old packets.
+
+Source-track refusal preserves independent motion. [Off-grid source evidence](../target/validation/review213-source-search-validation-20261114.json)
+remains authored. Sustained ingress/state, segmented retention, exact tail replay,
+failover, regional source/policy/client integration and scientific gates remain open.
 
 The current assessment remains 20 implemented / 52 partial / 24 not implemented,
 96 required rows, zero invalid/stale, and `software_complete=false`. No external
@@ -134,7 +144,6 @@ primary where available.
 
 ## One next bounded action
 
-Implement an explicit uncommitted-input normalization/DSP contract without
-inventing capture receipts. Preparatory `3eb2d03` identity accessors pass 133 core
-checks/strict consumer lint; no new mode/schema is active. Preserve verified
-defaults; continuous ingress/retention stays open, with no resets or cap increase.
+Integrate the default-off pooled daemon shadow worker and verify its storage,
+queue, generation and shutdown behavior. Run the aggregate on the integrated
+candidate. Continue with sustained local ingress across bounded segments.
