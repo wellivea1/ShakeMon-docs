@@ -46,11 +46,12 @@ produced three provisional frames and three matching receipts, with one input
 pending at peak under a selected limit of four. The multi-slot peak of four
 comes from the separately authored blocked-writer check.
 
-Prior [714-frame](../target/validation/response-design-cache-natural-20261114-execution.json)
-and [358-frame cold/loss](../target/validation/maintained-time-cold-natural-20261117-execution.json)
-results retain their original scope. The [interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
-withheld 29 of 612 records around an authored cut. Continuous network operation,
-exact recovery, selected native science, integrated receiver and qualification remain open.
+The [signed original policy replay](../target/validation/signed-policy-pinned-original-20261117.json)
+matched all 117 product cuts and authored input boundaries from 211 retained
+records at six stations, including issue, update and expiry. The [two-process
+authored check](../target/validation/shadow-boundary-signed-policy-separate-authored-restart-20261117.log)
+covers cancellation and final-history recovery after receiver restart. The
+integrated `dc8e8a7` aggregate is pending. Source and receiver UTC remain unqualified.
 
 At the published recorded integration `186613f`, the [six-station comparison](../target/validation/regional-recorded-motion-retained-six-station-20261117.json)
 observed 234/236 motion windows, with 6/9 available PGA and 9/13 available PGV.
@@ -145,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Compare the original sealed recorded-policy cuts to an independent signed local
-receiver, retaining audit clocks, terminal revisions and reconnect boundaries.
+Verify the integrated signed/finite-runtime gate and measure admission of the
+existing qualified vertical count path on the two named development streams.
