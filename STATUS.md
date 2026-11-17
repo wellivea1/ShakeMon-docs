@@ -1,4 +1,4 @@
-# Project status — 2026-11-14
+# Project status — 2026-11-17
 
 ## Current goal and milestone
 
@@ -19,7 +19,7 @@ primitives are reusable; capture-tee ledger admission still blocks and the
 normalizer requires a real CaptureReceipt. The review is not executed runtime
 or scientific qualification.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), clean `7d83315`,
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214), published `7d83315`,
 adds recorded regional ingress with actual multiplexed negotiation, station-owned
 native processing, exact split FDSN v4 selectors and explicit redundant refusal.
 Typed source capacity/deadline refusal disables/withdraws only the finite source
@@ -27,12 +27,14 @@ track; original motion/direct fields remain literally equal to the source-free
 run. Opt-in off-grid search is integrated with unchanged scientific criteria.
 The clean `1c1ff3f` [aggregate](../target/validation/regional-finalized-restart-ci-20261114-execution.json)
 passes **2423 Rust / 28 skips; 410 Python / one deselected** in **1413.655 seconds**.
-The latest journal-only [increment](../target/validation/regional-journal-shutdown-20261114-execution.json)
-passes 75 daemon checks/one skip and strict Clippy; no full-head aggregate is claimed.
-Its failure-first case reproduces a timed-out join holding Tokio shutdown; completion
-now leaves unknown outcomes off the blocking pool. Other I/O-stall gates remain open.
-Earlier build/storage failures stay retained; original deadlines/two test processes
-remain, with incremental compilation disabled to bound generated build storage.
+Local clean `f4ffe67` adds bounded original witnesses across quiet successors and
+confirmed-prefix checkpoints with explicit unknown-input withholding. Its
+[focused checks](../target/validation/regional-confirmed-checkpoint-focused-20261117-execution.json)
+pass 83 daemon tests/two skips and strict Clippy, including independent killed/new
+processes, inherited cutoffs, leases, late I/O and latched confirmation deadlines.
+Its [aggregate](../target/validation/regional-confirmed-checkpoint-ci-20261117-execution.json)
+stops after 24.211 seconds at RUSTSEC-2026-0543 (`chrono` unmaintained); no tests ran.
+No new advisory exception is added. Other I/O-stall/platform gates remain open.
 
 The candidate pools enabled finite profiles into production provider
 connections with real durable receipts, pinned metadata, bounded station workers
@@ -43,13 +45,15 @@ The [natural frame comparison](../target/validation/response-design-cache-natura
 preserves all retained values in 714 frames (45 canonical), from 612 original
 records/six stations, with authored sample-end clocks and unchanged metadata.
 The bounded design cache's result matches frozen `afa0bce` byte for byte; no timing claim.
-Pinned finalized v2/v3 predecessors initialize cold native successors: three actual
-processes, two authored loopback providers and six stations pass, with old windows late.
+Pinned finalized v2/v3/v4/v5 readers and explicit checkpoint/1 recovery retain cold
+science and new clocks; authored loopback checks keep old/unknown input distinct.
 The [cold natural comparison](../target/validation/regional-cold-natural-20261114-execution.json)
 matches 358 post-cut frames (299 corrected/33 canonical) to an explicit loss reset;
 six old inputs stay late. Authored clocks qualify neither phase accuracy nor latency.
-Interrupted tails, continuous operation, failover, blank-location network profiles,
-source/policy/client integration and live qualification remain open. No verdict is promoted.
+The [natural interval check](../target/validation/regional-confirmed-checkpoint-natural-20261117.json)
+retains 295 old/288 later packets and withholds 29 around an authored cut of the
+same 612 records; component conformance only. Exact tail replay, power-loss,
+continuous operation, failover, source/policy/client and live gates remain open.
 
 The [source-search check](../target/validation/review213-source-search-validation-20261114.json)
 retains root's `5de28eb` authored counterexample, legacy hash/numerical compatibility,
@@ -142,6 +146,6 @@ primary where available.
 
 ## One next bounded action
 
-Define and implement interrupted-run confirmed progress with honest unknown-tail
-accounting, then continuous retention. Preserve finite readers, raw history,
-provider restrictions and healthy state; no periodic reset or cap increase.
+Remove unmaintained `chrono` using the existing maintained time stack; preserve
+timestamp readers and check references/natural records before repeating the
+aggregate. Continuous ingress/retention remains next; no resets or cap increase.
