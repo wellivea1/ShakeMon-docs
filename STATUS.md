@@ -52,6 +52,12 @@ results retain their original scope. The [interval check](../target/validation/r
 withheld 29 of 612 records around an authored cut. Continuous network operation,
 exact recovery, selected native science, integrated receiver and qualification remain open.
 
+At the separate recorded integration `186613f`, the [six-station comparison](../target/validation/regional-recorded-motion-retained-six-station-20261117.json)
+observed 234/236 motion windows, with 6/9 available PGA and 9/13 available PGV.
+The [finite/working comparison](../target/validation/working-motion-pinned-original-conformance-20261117.json)
+matched 265 windows on 215 original records. The [native admission comparison](../target/validation/regional-native-retained-six-station-admitted-20261117.json)
+retains zero picks and source births on both cuts. All schedules here are authored.
+
 The [roadmap assessment](../target/validation/regional-shadow-bounded-intake-completion-status-20261117.json)
 remains 20 implemented / 52 partial / 24 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Provider limits remain in force.
@@ -138,6 +144,5 @@ primary where available.
 
 ## One next bounded action
 
-Integrate and compare opt-in recorded native source and independent observed
-motion on original inputs under explicit development clocks. Retain missing
-station/phase support, refused motion, and all terminal revisions in the result.
+Verify the recorded source/motion aggregate and the finite provider-worker path
+from verified raw capture through the last journal-admitted motion revision.
