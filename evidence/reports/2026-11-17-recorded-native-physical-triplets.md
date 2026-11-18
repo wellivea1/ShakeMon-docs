@@ -179,3 +179,18 @@ The retained SCEDC CI.GR2 waveform and StationXML supported two clock tests. Bot
 - A separate fresh authored waveform control exercised the host-clock path with the producer still running. An independent receiver authenticated 12 successive snapshots, including issue, update and expiry, then reconnected at the final snapshot. The full producer history also included cancellation.
 
 Run `python replay_gr2.py` in the private corpus directory `historical-stream-drill-20261118`. The launcher checks the daemon and schedule hashes, opens a new output directory, prints decisions with both clocks, and verifies the resulting counts. The dated private receipt links the original capture, host journal, signed receiver transcripts and repeat timeline. [Drill receipt](../../../target/validation/historical-stream-drill-20261118/receipt.json)
+
+## Six-station event and lead-in at 1×
+
+A private Windows loopback run on `4887690` sent original SCEDC waveforms for catalog event 37829080. The input covers a 120 s lead-in with no other event in the retained catalog and 90 s after the origin. Both routes sent at 1× using differences between corrected record-end timestamps. The archive supplies original sample times and no recorded provider arrivals. The run kept the historical sample UTC, original metadata, current host clock and existing experimental policy configuration. [Pinned input](../../../target/validation/regional-streaming-six-station-inputs-20261118.json)
+
+| Boundary | Observed on this host |
+| --- | --- |
+| Current host ingress | 1,134 packets sent, verified and delivered across 18 channels and six stations. Zero station queue drops or resets. Sender schedule lag p95 0.64 ms. |
+| Capture to native station processing | Monotonic p50 49.3 ms, p95 16.26 s and maximum 24.05 s. Station-queue residence p95 16.21 s. |
+| Direct-motion projection | The 16-batch pending queue filled at approximately T+32.7 s in the lead-in. The worker processed 48 batches, refused 878 and left 16 previously accepted batches unprocessed. |
+| Policy and signed observation | The policy still recorded 47 evaluations from admitted grids and ended in `upstream_lost`, with zero decision revisions. An independent receiver authenticated all 49 cuts and a fresh session recovered the final cut. Grid admission to evaluation p95 2.90 ms. Evaluation to decision check p95 27.33 ms. Receiver verification p95 2.79 ms. |
+
+The active receiver reached its observation deadline while waiting for its higher update ceiling. Exact cut digests show that it had received every cut the producer published, and the terminal receiver exited successfully. The source worker recorded zero native picks or births. Capture and processing timings use the producer's monotonic clock. Comparisons from producer decision checks to receiver receipt use unqualified same-host UTC and include relay and delivery time. Other checks were active on this host. The experiment leaves performance, source accuracy, originally observed arrival times and warning lead time unqualified. [Loopback receipt](../../../target/validation/regional-streaming-six-station-loopback-20261118.json) · [Signed timing](../../../target/validation/regional-streaming-six-station-signed-timing-20261118.json)
+
+Repeat from the pinned checkout with the [loopback launcher](../../../target/validation/regional-streaming-six-station-loopback-20261118.py), the exact commit, daemon binary, receiver binary and a fresh output receipt path. The [timing check](../../../target/validation/regional-streaming-six-station-signed-timing-20261118.py) takes the drill directory, commit, loopback receipt and a fresh timing receipt path.
