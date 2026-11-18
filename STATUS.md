@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `36f0eca`.
-The [clean local aggregate](../target/validation/regional-rolling-source-ci-36f0eca-20261118-execution.json)
-passed 2,573 Rust tests with 39 skips and 410 Python tests with one deselection in 1,238.10 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `3b93c13`.
+The [clean local aggregate](../target/validation/regional-source-deferral-ci-3b93c13-20261118-execution.json)
+passed 2,574 Rust tests with 40 skips and 410 Python tests with one deselection in 1,237.81 s.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-source-deferral-assessment-3b93c13-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | [Current assessment](../target/validation/regional-site-arrivals-assessment-d330549-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 570](../target/validation/pr214-hosted570-refusal-20261118.json) ended for `c9f7b45` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 569](../target/validation/pr214-hosted569-refusal-20261118.json).
+[Hosted run 572](../target/validation/pr214-hosted572-refusal-20261118.json) ended for `3b93c13` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 571](../target/validation/pr214-hosted571-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -144,6 +144,6 @@ primary where available.
 
 ## One next bounded action
 
-Integrated `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The published `36f0eca` [retained baseline](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#regional-observation-window-replay) already completes 86 updates with all 45 picks and no source refusal.
+Published `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed.
 
-The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed. Seal the [exact local aggregate](../target/validation/regional-source-deferral-ci-3b93c13-20261118.log) before the next draft update.
+Integrated `d330549` [projects the regional source at private sites](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#regional-source-revisions-at-private-sites). The 900-record authored case preserved the healthy site's values through scoped loss. The retained projection had no positive nominal S lead on its authored clock. The [independent observed receiver regression](../target/validation/regional-site-arrivals-signed-d330549-20261118.log) passed. Seal the [exact local aggregate](../target/validation/regional-site-arrivals-ci-d330549-20261118.log) before the next draft update.
