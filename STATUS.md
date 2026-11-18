@@ -10,10 +10,10 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `2427d3d`.
-The [clean local aggregate](../target/validation/regional-cold-response-and-station-drain-milestone-ci-20261117-execution.json)
-passed 2513 Rust tests with 38 skips and 410 Python tests with one deselection in 1168.718 s.
-It includes the optimized response and drains stations when their subscribed connections finish.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `1fcb0d4`.
+The [clean local aggregate](../target/validation/regional-compressed-verified-intake-milestone-ci-20261117-execution.json)
+passed 2,518 Rust tests with 38 skips and 410 Python tests with one deselection in 1,120.340 s.
+It includes compressed checkpoint journals and four-slot verified capture read-ahead.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
@@ -40,7 +40,7 @@ matched all 117 product cuts and authored input boundaries from 211 retained
 records at six stations, including issue, update and expiry. The [two-process
 authored check](../target/validation/shadow-boundary-signed-policy-separate-authored-restart-20261117.log)
 covers cancellation and final-history recovery after receiver restart. Source and
-receiver host UTC remain unqualified.
+receiver host UTC remain unqualified. [GR2 receiver timing and authored source exercise](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#signed-gr2-reception-and-authored-source-exercise).
 
 At the recorded integration `186613f`, the [six-station comparison](../target/validation/regional-recorded-motion-retained-six-station-20261117.json)
 observed 234/236 motion windows, with 6/9 available PGA and 9/13 available PGV.
@@ -64,10 +64,11 @@ The [six-station native replay](evidence/reports/2026-11-17-recorded-native-phys
 The [source consumer](../target/validation/recorded-native-source-authority-scoped-20261117.json) excluded four indeterminate picks and admitted one S, with zero births.
 The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-compressed-journal) at `21b53aa` matched all 432 windows and 5,322 valid samples on 357 originals.
 [Cold restart](../target/validation/verified-socket-six-station-gzip-cold-20261117.json) restored six frontiers and admitted 54 later originals. The [burst](../target/validation/verified-socket-six-station-gzip-burst-20261117.json) accounts for 43 refusals and 48 stale inputs.
-At preview `1fcb0d4`, [four-slot read-ahead](../target/validation/regional-compressed-verified-intake-six-station-20261117.json) matched all 432 motion observations on its own processing cuts.
+At the published `1fcb0d4`, [four-slot read-ahead](../target/validation/regional-compressed-verified-intake-six-station-20261117.json) matched all 432 motion observations on its own processing cuts.
 
-The [roadmap assessment](../target/validation/regional-gzip-six-completion-status-20261117.json)
-records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
+The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `6ef1383`, the [independent receiver](../target/validation/regional-signed-active-host-composed-20261117.json) authenticated cuts 1–12 during production and recovered terminal cut 26.
+The [roadmap assessment](../target/validation/regional-host-policy-completion-status-20261117.json)
+records 20 implemented / 55 partial / 21 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
@@ -102,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-gzip-six-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-host-policy-completion-status-20261117.json): 20 implemented / 55 partial / 21 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -121,9 +122,9 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 541](https://github.com/wellivea1/seismic-code/actions/runs/44224341088)
+Hosted [run 542](https://github.com/wellivea1/seismic-code/actions/runs/44227515691)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted541-refusal-20261117.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted542-refusal-20261117.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -145,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Connect journal-admitted regional direct-motion heads to a host-clock, single-site shadow policy.
-Reuse the observed rule and durable decision acknowledgements, then compare a separate signed receiver against each original cut.
+Measure the first segment-count refusal in the primary regional journal using the retained six-station cut.
+Verify ordered rollover and cold recovery within the original capture and storage limits.
