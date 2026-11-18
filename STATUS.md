@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `d330549`.
-The [clean local aggregate](../target/validation/regional-site-arrivals-ci-d330549-20261118-execution.json)
-passed 2,575 Rust tests with 40 skips and 410 Python tests with one deselection in 1,244.48 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `ac8cd9e`.
+The [clean local aggregate](../target/validation/regional-source-prediction-ci-ac8cd9e-20261118-execution.json)
+passed 2,575 Rust tests with 40 skips and 410 Python tests with one deselection in 1,241.37 s.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-source-prediction-assessment-ac8cd9e-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | [Current assessment](../target/validation/regional-conditional-source-policy-assessment-7f03d59-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 573](../target/validation/pr214-hosted573-refusal-20261118.json) ended for `d330549` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 572](../target/validation/pr214-hosted572-refusal-20261118.json).
+[Hosted run 574](../target/validation/pr214-hosted574-refusal-20261118.json) ended for `ac8cd9e` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 573](../target/validation/pr214-hosted573-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -146,4 +146,4 @@ primary where available.
 
 Published `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed.
 
-Integrated `ac8cd9e` [projects conditional source-motion fields](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#regional-conditional-source-motion-forecasts). The retained source lacked compatible Mw and had no positive nominal S lead on the authored clock. The [exact local aggregate](../target/validation/regional-source-prediction-ci-ac8cd9e-20261118.log) is running. Next, join original forecast and site-arrival revisions by source envelope identity and exercise the host-clock lead and probability policy through signed custody, with an authored compatible-Mw control and retained refusal checks.
+Integrated `7f03d59` [joins original forecast and site-arrival heads at the policy boundary](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#regional-conditional-source-policy-assessments). The authored compatible-Mw control checked a positive score and its lead deadline. The retained source lacked compatible Mw and was 7.814 s past modeled nominal S. The [exact aggregate](../target/validation/regional-conditional-source-policy-ci-7f03d59-20261118.log) is running. Next, use the acknowledged decision owner and signed custody to deliver the conditional result with both original parents and exercise issue, update and scoped cancellation with authored compatible-Mw evidence.
