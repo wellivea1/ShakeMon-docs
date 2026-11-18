@@ -89,11 +89,8 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 - The [three-cut natural repeat](../target/validation/repair-ui-phase-natural-comparison-20261114.json)
   preserves 11,911,792 snapshot bytes and all 30 original input files at
   545/570/900 seconds. Scientific values, clocks, identities and lineage match.
-- Selected identity/input scrolling, waveform reachability, narrow map keys and
-  bounded map notices are merged. [Latest native review](../target/validation/map-notices-native-validation-20261114.json)
-  retains seven full final captures across compact/wide and actual 1.50 scale;
-  clipped/earlier findings remain explicit. This is not independent AT or complete
-  platform/device qualification.
+- The [merged native review](../target/validation/map-notices-native-validation-20261114.json) covers bounded map notices, waveform reachability and earlier compact/wide/DPI checks.
+- The [native console and regional map](design/2026-11-18-native-ui-and-map-review.md) on local `998a58a` shows station points and original field cells. The bundled regional replay reports 2,646 PGA cells through 300 km with no clipped edge. Windows checks cover all six views and the retained six-station archive.
 - Preserve draft [PR #212](https://github.com/wellivea1/seismic-code/pull/212),
   `codex/graticule-chrome-clearance` at `584d5fa3da55a7000ad56c97bd2ab2d5c4ac1e1e`.
   Its 204 console tests and strict Clippy pass; final native pan/zoom follow-through
