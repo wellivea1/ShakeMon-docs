@@ -60,12 +60,13 @@ packet-end ordering](../target/validation/recorded-vertical-packet-end-ordering-
 At original record-start spacing the [source-index check](../target/validation/recorded-vertical-source-prefix-accounting-20261117.json) at `cfe63aa` accounts for all
 14,734 vertical samples. Closed windows withheld 1,943 across 34 of the 38 accepted packets.
 
-The local [declared physical triplet replay](evidence/reports/2026-11-17-recorded-native-physical-triplets.md) at `9aa0ce9` joined
-all 5,419 native windows to the original six-station archive. Of 4,715 complete-index opportunities,
-3,817 produced canonical frames. 2,655 supplied 132,590 valid samples. At the same five-second wait,
-coverage released 4,236 windows earlier with equal canonical bits and masks and five unchanged pick onsets.
+The [six-station native replay](evidence/reports/2026-11-17-recorded-native-physical-triplets.md) supplied 132,590 valid /5 samples across 5,419 windows.
+The [source consumer](../target/validation/recorded-native-source-authority-scoped-20261117.json) excluded four indeterminate picks and admitted one S, with zero births.
+At local `8029422`, [GR2 and WSS sockets](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-regional-sockets) matched replay on 138 windows and 3,186 valid samples.
+The [burst](../target/validation/verified-socket-physical-triplets-abrupt-pressure-20261117.json) left nine outcomes unknown at shutdown.
+[Cold restart](../target/validation/verified-socket-physical-triplets-cold-recovery-20261117.json) withheld all nine and a repeat, then processed 24 later originals.
 
-The [roadmap assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json)
+The [roadmap assessment](../target/validation/verified-socket-physical-triplets-completion-20261117.json)
 records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -101,7 +102,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/verified-socket-physical-triplets-completion-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -144,5 +145,5 @@ primary where available.
 
 ## One next bounded action
 
-Connect declared physical triplets to the bounded regional socket worker and exercise real idle service
-with existing retained records on authored loopback. Preserve source/response identity, loss and expiry.
+Measure cold and warm processing stages on the retained two-station socket cut in an optimized build.
+Use the observed 12–13 s debug batches and the measured-cut replay to test the cause and preserve numerical agreement.
