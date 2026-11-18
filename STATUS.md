@@ -10,9 +10,10 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `0c6c4bf`.
-The [clean local aggregate](../target/validation/regional-grid-checkpoint-and-receiver-milestone-ci-20261118-execution.json)
-passed 2,533 Rust tests with 39 skips and 410 Python tests with one deselection in 1,230.151 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `a4238e9`.
+The [clean local aggregate](../target/validation/regional-stopped-policy-and-observer-resume-milestone-ci-20261118-execution.json)
+passed 2,534 Rust tests with 39 skips and 410 Python tests with one deselection in 1,127.090 s.
+The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
 At local `58fdb9c`, the [six-station reconstruction](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-reconstruction-from-the-original-concurrent-run) matched all 251 grid batches, 253 policy cuts and four ledger/control files twice. Signed reception authenticated all 253 cuts.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
@@ -67,7 +68,7 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-grid-checkpoint-and-receiver-milestone-completion-status-20261118.json)
+The [roadmap assessment](../target/validation/regional-stopped-policy-and-observer-resume-milestone-completion-status-20261118.json)
 records 20 implemented / 59 partial / 17 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -103,7 +104,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-grid-checkpoint-and-receiver-milestone-completion-status-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-stopped-policy-and-observer-resume-milestone-completion-status-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -122,9 +123,9 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 546](https://github.com/wellivea1/seismic-code/actions/runs/44280971702)
+Hosted [run 547](https://github.com/wellivea1/seismic-code/actions/runs/44284837031)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted546-refusal-20261118.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted547-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -146,4 +147,4 @@ primary where available.
 
 ## One next bounded action
 
-Run the integrated gate for `a4238e9`. Its [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut before authenticating the original terminal cut. Unclosed observer crash-tail recovery remains open.
+Exercise separate closed capture roots through one regional station host. Verify original capture custody, preserve the healthy route's state, and record any session change and unknown-loss boundary before admitting successor records.
