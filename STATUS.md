@@ -13,7 +13,7 @@ separate; intermediate PRs and component counts do not complete this goal.
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `1fcb0d4`.
 The [clean local aggregate](../target/validation/regional-compressed-verified-intake-milestone-ci-20261117-execution.json)
 passed 2,518 Rust tests with 38 skips and 410 Python tests with one deselection in 1,120.340 s.
-It includes compressed checkpoint journals and four-slot verified capture read-ahead.
+The [host-clock producer and signed receiver aggregate](../target/validation/regional-host-clock-signed-shadow-milestone-ci-20261117-execution.json) at local `6ef1383` passed 2,521 Rust and 410 Python tests in 1,125.060 s.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
@@ -64,7 +64,7 @@ The [six-station native replay](evidence/reports/2026-11-17-recorded-native-phys
 The [source consumer](../target/validation/recorded-native-source-authority-scoped-20261117.json) excluded four indeterminate picks and admitted one S, with zero births.
 The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-compressed-journal) at `21b53aa` matched all 432 windows and 5,322 valid samples on 357 originals.
 [Cold restart](../target/validation/verified-socket-six-station-gzip-cold-20261117.json) restored six frontiers and admitted 54 later originals. The [burst](../target/validation/verified-socket-six-station-gzip-burst-20261117.json) accounts for 43 refusals and 48 stale inputs.
-At the published `1fcb0d4`, [four-slot read-ahead](../target/validation/regional-compressed-verified-intake-six-station-20261117.json) matched all 432 motion observations on its own processing cuts.
+At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `6ef1383`, the [independent receiver](../target/validation/regional-signed-active-host-composed-20261117.json) authenticated cuts 1–12 during production and recovered terminal cut 26.
 The [roadmap assessment](../target/validation/regional-host-policy-completion-status-20261117.json)
@@ -146,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Measure the first segment-count refusal in the primary regional journal using the retained six-station cut.
-Verify ordered rollover and cold recovery within the original capture and storage limits.
+Validate the composed signed-receiver restart and journal rollover milestone in the clean aggregate.
+Measure the next sustained-processing constraint against retained development inputs and the original capture bounds.
