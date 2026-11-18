@@ -1,4 +1,4 @@
-# Project status — 2026-11-17
+# Project status — 2026-11-18
 
 ## Current goal and milestone
 
@@ -10,10 +10,10 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `0fdbf56`.
-The [clean local aggregate](../target/validation/regional-signed-primary-epochs-milestone-ci-20261117-execution.json)
-passed 2,525 Rust tests with 38 skips and 410 Python tests with one deselection in 1,096.476 s.
-The [combined six-station run](../target/validation/regional-primary-epochs-observed-policy-e2e-20261117.json) authenticated all 230 original cuts and the final closure.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `2b2b132`.
+The [clean local aggregate](../target/validation/regional-console-service-clock-milestone-ci-20261117-execution.json)
+passed 2,529 Rust tests with 38 skips and 410 Python tests with one deselection in 1,167.242 s.
+The published candidate includes the reference console’s signed shadow reader and measured policy service clocks. The [combined six-station run](../target/validation/regional-primary-epochs-observed-policy-e2e-20261117.json) authenticated all 230 original cuts and the final closure.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
@@ -66,9 +66,9 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 [Cold restart](../target/validation/verified-socket-six-station-gzip-cold-20261117.json) restored six frontiers and admitted 54 later originals. The [burst](../target/validation/verified-socket-six-station-gzip-burst-20261117.json) accounts for 43 refusals and 48 stale inputs.
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
-The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At local `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-canonical-policy-completion-status-20261117.json)
-records 20 implemented / 56 partial / 20 not implemented, 96 required, zero
+The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
+The [roadmap assessment](../target/validation/regional-original-lineage-completion-status-20261118.json)
+records 20 implemented / 57 partial / 19 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-canonical-policy-completion-status-20261117.json): 20 implemented / 56 partial / 20 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-original-lineage-completion-status-20261118.json): 20 implemented / 57 partial / 19 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -122,9 +122,9 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 543](https://github.com/wellivea1/seismic-code/actions/runs/44238081837)
+Hosted [run 544](https://github.com/wellivea1/seismic-code/actions/runs/44241581040)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted543-refusal-20261117.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted544-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -146,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Compose measured policy service clocks with the private reference-console reader and verify signed reconnect on that tree.
-Retain the published `0fdbf56` evidence and the operating limits of the finite loopback runs.
+Compare original processing completion and availability clocks to the five residual timing fields on raw-to-motion replay.
+The [ordinary-input trace](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#ordinary-raw-to-motion-replay-and-decision-lineage) at `7d1708c` matched the scientific fields and linked the authored decision basis to the original waveform slices.
