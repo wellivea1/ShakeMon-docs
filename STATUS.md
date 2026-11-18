@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 564](https://github.com/wellivea1/seismic-code/actions/runs/44370424343) was observed queued for `6871670`. [Run 563](../target/validation/pr214-hosted563-refusal-20261118.json) ended for `82074f9` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 562](../target/validation/pr214-hosted562-refusal-20261118.json).
+[Hosted run 564](../target/validation/pr214-hosted564-refusal-20261118.json) ended for `6871670` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 563](../target/validation/pr214-hosted563-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
