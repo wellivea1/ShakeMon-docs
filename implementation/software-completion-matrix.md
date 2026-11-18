@@ -167,7 +167,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 
 | ID | Criterion | State | Evidence or remaining work |
 | --- | --- | --- | --- |
-| SC-RS-01 | Critical health, latency, data-age, queue, failure, and version metrics | partial | Bounded local counters, lineage, health and timing diagnostics exist. Durable aggregate metrics, SLOs and paging remain open; [architecture](../planning/01-direction-and-architecture.md). |
+| SC-RS-01 | Critical health, latency, data-age, queue, failure, and version metrics | partial | Bounded local counters, lineage, health and timing diagnostics exist. The [six-station 1× check](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-projection-repeat) separately measures sender, capture, station processing, projection, policy and independent signed receipt on a retained archive. Station queue age, durable aggregate metrics, SLOs and paging remain open. [Architecture](../planning/01-direction-and-architecture.md). |
 | SC-RS-02 | Model divergence and stream-quality shift observability | partial | Categorical digital health and component observations exist. Continuous calibration, aggregation and scientific model-divergence consumers remain open; [DSP review](../planning/10-independent-streaming-dsp-review-plan.md). |
 | SC-RS-03 | Server/gateway/client/disk/GPU/network failure tests | partial | Injected acquisition/storage/control failure tests exist. Actual host crash/disk/permission, provider, gateway, GPU and client qualification remain open; [host no-go](../evidence/reports/2026-08-29-rt0-windows-reference-host-probe.md). |
 | SC-RS-04 | No committed secrets | implemented | Existing secret-exclusion and source controls; [security policy](../policies/SECURITY.md). |
