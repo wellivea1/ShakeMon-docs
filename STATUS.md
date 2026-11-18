@@ -10,10 +10,10 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `2b2b132`.
-The [clean local aggregate](../target/validation/regional-console-service-clock-milestone-ci-20261117-execution.json)
-passed 2,529 Rust tests with 38 skips and 410 Python tests with one deselection in 1,167.242 s.
-The published candidate includes the reference console’s signed shadow reader and measured policy service clocks. The [combined six-station run](../target/validation/regional-primary-epochs-observed-policy-e2e-20261117.json) authenticated all 230 original cuts and the final closure.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `4cb8b5e`.
+The [clean local aggregate](../target/validation/regional-assembly-clock-and-receiving-milestone-ci-20261118-execution.json)
+passed 2,529 Rust tests with 39 skips and 410 Python tests with one deselection in 1,427.610 s.
+At local `58fdb9c`, the [six-station reconstruction](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-reconstruction-from-the-original-concurrent-run) matched all 251 grid batches, 253 policy cuts and four ledger/control files twice. Signed reception authenticated all 253 cuts.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
@@ -67,7 +67,7 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-raw-policy-completion-status-20261118.json)
+The [roadmap assessment](../target/validation/regional-assembly-clock-and-receiving-milestone-completion-status-20261118.json)
 records 20 implemented / 58 partial / 18 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-raw-policy-completion-status-20261118.json): 20 implemented / 58 partial / 18 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-assembly-clock-and-receiving-milestone-completion-status-20261118.json): 20 implemented / 58 partial / 18 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -146,5 +146,4 @@ primary where available.
 
 ## One next bounded action
 
-Verify the [clock-conditioned raw-to-decision chain](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#restoring-original-clocks-and-rebuilding-the-decision-history) on the composed candidate.
-Exercise multi-station batch ordering and retain the distinction between source data, measured stage clocks and signed receiver sessions.
+Expose stopped-run reconstruction of the experimental observed-site decision ledger through a supported local entry point and exercise it on the original authored and historical recordings.
