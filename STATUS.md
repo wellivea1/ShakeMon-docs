@@ -10,10 +10,10 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `d214bc1`.
-The [clean local aggregate](../target/validation/regional-closed-epoch-ingress-milestone-ci-20261118-execution.json)
-passed 2,535 Rust tests with 39 skips and 410 Python tests with one deselection in 1,180.912 s.
-The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `a97e94e`.
+The [clean local aggregate](../target/validation/regional-raw-storage-rotation-milestone-ci-20261118-execution.json)
+passed 2,538 Rust tests with 39 skips and 410 Python tests with one deselection in 1,357.449 s.
+The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
 At local `58fdb9c`, the [six-station reconstruction](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-reconstruction-from-the-original-concurrent-run) matched all 251 grid batches, 253 policy cuts and four ledger/control files twice. Signed reception authenticated all 253 cuts.
 [WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
@@ -69,7 +69,7 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-closed-epoch-ingress-milestone-completion-status-20261118.json)
+The [roadmap assessment](../target/validation/regional-raw-storage-rotation-milestone-completion-status-20261118.json)
 records 20 implemented / 59 partial / 17 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -105,7 +105,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-closed-epoch-ingress-milestone-completion-status-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-raw-storage-rotation-milestone-completion-status-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -124,8 +124,8 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 548](https://github.com/wellivea1/seismic-code/actions/runs/44290312313)
-failed all 24 jobs before any step ran due to account payment/spending limits. [Receipt](../target/validation/pr214-hosted548-refusal-20261118.json).
+Hosted [run 549](https://github.com/wellivea1/seismic-code/actions/runs/44295655876)
+failed all 24 jobs before any step ran due to account payment/spending limits. [Receipt](../target/validation/pr214-hosted549-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -147,4 +147,4 @@ primary where available.
 
 ## One next bounded action
 
-The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames in seven directories at local `a97e94e`; its aggregate is running. The [single-capture reconnect](../target/validation/regional-original-capture-reconnect-loopback-20261118.json) at `37359a4` requested sequence 24, withheld one exact repeat and replayed 48 originals with one scoped reset on authored processing clocks. Record the live host's transport-loss observation clock so a future replay can use that observed boundary.
+The [single-capture reconnect](../target/validation/regional-original-capture-reconnect-loopback-20261118.json) replayed 48 originals with one scoped reset on authored processing clocks. The [host-clock repeat](../target/validation/regional-host-observed-reconnect-loss-loopback-20261118.json) retained the actual loss observation between those receipt clocks at local `2dcd21a`. Use the synced journal digest to verify and consume the original loss observation alongside the captured receipts.
