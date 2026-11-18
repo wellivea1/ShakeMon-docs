@@ -224,3 +224,33 @@ The station workers emitted eight candidates and two refined indeterminate picks
 Projection processed all 832 accepted station-motion batches with zero refusals. The independent receiver authenticated all 288 policy cuts and recovered the final cut in a fresh session. The stopped check reproduced 286 grid batches, 288 cuts, 864 content objects and both ledger commits. The historical run recorded zero decision revisions. [Signed timing](../../../target/validation/regional-streaming-six-station-five-second-assembly-signed-timing-20261118.json) · [Stopped replay](../../../target/validation/regional-five-second-assembly-exact-policy-replay-20261118.json)
 
 Two runs through the network-free recorded regional processor retained the same 1,134 ordered manifest pins, all accepted-pending input dispositions and both original onset timestamps and phase classifications. The observed-UTC replay withheld both picks at availability admission. The second replay applied one authored offset to processing UTC based on the minimum observed packet-end-to-assembly UTC difference and a 1 ms margin. It kept original receipt UTC, sample UTC and recorded monotonic processing intervals. Both picks then reached phase admission and were excluded as indeterminate under the same policy. Both replays admitted zero source observations. [Clock control](../../../target/validation/regional-retained-phase-source-clock-control-20261118.json) · [Control launcher](../../../target/validation/regional-retained-phase-source-clock-control-20261118.py)
+
+## Per-station triplet assembly deadlines
+
+The archive record-end model found that covering the retained complete triplets required up to 7.430 s at GSC and 6.170 s at SPF. At `6871670` the same 1,134 records ran over two loopback routes under the same 1× schedule, response profiles and policy. Complete-coverage release used eight seconds for GSC, seven for SPF and five for the other stations. The regression checks that a complete triplet can release at 7.43 s with the eight-second setting and that a missing component still closes at the deadline. [Archive coverage](../../../target/validation/regional-declared-triplet-packet-end-coverage-20261118.json) · [Retained replay](../../../target/validation/regional-streaming-six-station-per-station-triplets-20261118.json)
+
+| Measure | Shared five seconds | Station-specific deadlines |
+| --- | ---: | ---: |
+| Available orientation frames out of 1,278 | 1,085 | 1,243 |
+| Valid detector samples | 36,440 | 52,958 |
+| GSC valid samples | 0 | 8,668 |
+| SPF valid samples | 968 | 8,818 |
+| Unselected candidates | 8 | 11 |
+| Refined picks with indeterminate phase | 2 | 3 |
+| Observation wait p95, seconds | 5.090 | 7.111 |
+
+The remaining four stations retained their valid sample counts and candidate and pick counts. PASC and DJJ retained the same onsets and phase assessments. GSC's additional onset was 69.828 s after the catalog origin, with no adjudicated event or phase match. The three historical picks all exceeded the unchanged 30-second source age window under observed host UTC. The source journal recorded zero admitted observations and births. The reported observation wait begins at first host observation of the component window. The study uses authored record-end pacing and therefore leaves original provider latency, phase accuracy and warning lead time undetermined. [Matched comparison](../../../target/validation/regional-retained-per-station-triplet-comparison-20261118.json)
+
+An independent receiver authenticated all 264 live policy cuts and recovered the terminal cut through a fresh session. The stopped policy replay reproduced 262 grid batches, 264 cuts, 792 content objects and both ledger commits. It retained zero decision revisions. The same relay and a separate receiver authenticated all nine cuts in the existing authored issue-and-expiry control. [Signed timing](../../../target/validation/regional-streaming-six-station-per-station-triplets-signed-timing-20261118.json) · [Stopped replay](../../../target/validation/regional-per-station-triplets-exact-policy-replay-20261118.json) · [Authored control](../../../target/validation/regional-per-station-triplets-signed-positive-20261118.json)
+
+The two clock-control replays reproduced each original source identity, candidate crossing, onset, picker, family and refinement state. Each consumed the same 1,134 deliveries. The observed-UTC arm withheld three picks at availability admission. Changing only the supplied processing UTC by the declared constant offset let all three reach phase admission, where the unchanged indeterminate-phase rule excluded them. Both cases admitted zero source observations. The original sample and receipt UTC and the assembly monotonic intervals were retained. [Clock control](../../../target/validation/regional-per-station-triplet-source-clock-control-20261118.json) · [Original and replay pick comparison](../../../target/validation/regional-per-station-triplet-pick-clock-verified-20261118.json)
+
+Enabling full frame diagnostics on a fresh live repeat reached the aggregate primary journal storage limit. The daemon stopped with 2,467 confirmed events and 58,532,977 bytes of stored data. The sealed journal declared an unknown suffix and recorded one discarded queued event. This run provides bounded-failure evidence and incomplete exposure. The clock controls above replay the original complete trial. [Live diagnostic stop](../../../target/validation/regional-live-triplet-diagnostics-capacity-20261118.json)
+
+The recorded adapter replayed the original complete trial with its existing frame diagnostics. It retained 11 candidates, including eight declined by the picker. The three picks reproduced the original source channels, crossings, onsets, algorithms and families. The recorded measurements agree with their stored f64 bits. All three passed the existing rectilinearity minimum of 0.7. The P path requires a horizontality of at most 0.3 and a horizontal-to-vertical growth ratio of at most 0.5. The measured arguments explain each unselected classification. [Recorded diagnostic receipt](../../../target/validation/regional-recorded-per-station-triplet-pick-diagnostics-20261118.json) · [Verified phase inputs](../../../target/validation/regional-per-station-triplet-pick-diagnostics-verified-20261118.json)
+
+| Station | Rectilinearity | Horizontality | Horizontal-to-vertical growth | Requirement missed |
+| --- | ---: | ---: | ---: | --- |
+| PASC | 0.927 | 1.000 | 1.704 | Direction and growth |
+| DJJ | 0.851 | 0.061 | 1.108 | Growth |
+| GSC | 0.752 | 0.799 | 0.479 | Direction |
