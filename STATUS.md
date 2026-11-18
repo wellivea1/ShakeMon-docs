@@ -10,11 +10,11 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`0071dd7`. The [clean local aggregate](../target/validation/regional-confirmed-standby-milestone-ci-20261117-execution.json)
-passed 2505 Rust tests with 38 skips and 410 Python tests with one deselection
-in 1404.128 s. [WSS cold recovery](../target/validation/regional-confirmed-standby-composition-retained-wss-20261117.json)
-retains verified route witnesses and unknown-tail withholding across an authored process restart.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `348b66a`.
+The [clean local aggregate](../target/validation/regional-native-physical-socket-milestone-ci-20261117-execution.json)
+passed 2511 Rust tests with 38 skips and 410 Python tests with one deselection in 1312.340 s.
+It includes verified physical sockets, measured assembly clocks and station-scoped source and motion.
+[WSS standby](../target/validation/regional-physical-standby-retained-wss-20261117.json) preserved its frontier and renewed all three channel witnesses on restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -62,11 +62,11 @@ At original record-start spacing the [source-index check](../target/validation/r
 
 The [six-station native replay](evidence/reports/2026-11-17-recorded-native-physical-triplets.md) supplied 132,590 valid /5 samples across 5,419 windows.
 The [source consumer](../target/validation/recorded-native-source-authority-scoped-20261117.json) excluded four indeterminate picks and admitted one S, with zero births.
-At local `8029422`, [GR2 and WSS sockets](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-regional-sockets) matched replay on 138 windows and 3,186 valid samples.
-The [burst](../target/validation/verified-socket-physical-triplets-abrupt-pressure-20261117.json) left nine outcomes unknown at shutdown.
-[Cold restart](../target/validation/verified-socket-physical-triplets-cold-recovery-20261117.json) withheld all nine and a repeat, then processed 24 later originals.
+At the published socket tree, [GR2 and WSS sockets](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-regional-sockets) matched replay on 138 windows and 3,186 valid samples.
+[Cold restart](../target/validation/verified-socket-physical-triplets-cold-recovery-20261117.json) withheld nine unresolved originals and a repeat, then processed 24 later packets.
+At local `ca78587`, [signed-diagonal response design](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#cold-response-design) matched all 138 fixed-cut frames in paired release timings.
 
-The [roadmap assessment](../target/validation/verified-socket-physical-triplets-completion-20261117.json)
+The [roadmap assessment](../target/validation/verified-socket-gram-regional-completion-20261117.json)
 records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -102,7 +102,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/verified-socket-physical-triplets-completion-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/verified-socket-gram-regional-completion-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -121,9 +121,9 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 538](https://github.com/wellivea1/seismic-code/actions/runs/44211085863)
+Hosted [run 540](https://github.com/wellivea1/seismic-code/actions/runs/44220358952)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted538-disposition-20261117.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted540-disposition-20261117.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -145,5 +145,5 @@ primary where available.
 
 ## One next bounded action
 
-Measure cold and warm processing stages on the retained two-station socket cut in an optimized build.
-Use the observed 12–13 s debug batches and the measured-cut replay to test the cause and preserve numerical agreement.
+Implement bounded, lossless storage for the existing segmented scientific journal and its checkpoint reader.
+Repeat the [357-packet six-station cut](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#six-station-socket-capacity), which verified 227 captures before the 64 MiB ceiling.
