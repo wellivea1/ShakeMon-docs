@@ -11,10 +11,10 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`e8a0d93`. The [clean local aggregate](../target/validation/regional-working-count-milestone-ci-repeat-20261117-execution.json)
-passed 2498 Rust tests with 38 skips and 410 Python tests with one deselection
-in 1261.201 s. The published changes bound source work and retirement, isolate
-lost-station hypotheses and exercise 64 stations on [authored loopback](../target/validation/authored-regional-scale-64-loopback-repeat-20261117.log).
+`a3df34a`. The [clean local aggregate](../target/validation/regional-verified-standby-milestone-ci-20261117-execution.json)
+passed 2501 Rust tests with 38 skips and 410 Python tests with one deselection
+in 1225.805 s. [WSS standby](../target/validation/regional-live-standby-retained-wss-20261117.json) demonstrated three-channel overlap, a closed frontier
+and fresh intake over two authored sockets. The [separate signed receiver](../target/validation/regional-standby-milestone-signed-receiver-a3df34a-20261117.log) passed.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -30,16 +30,10 @@ requires explicit loss and compatible overlap. Provider and station lineage surv
 1236 ABJF samples. [Storage pressure](../target/validation/raw-writer-deadline-20261117.json) and
 [WSS pacing](../target/validation/regional-shadow-dsp-milestone-natural-20261117.json) retain blocked-write, stale and over-age cuts.
 
-The published daemon adds segmented checkpoint/2 recovery, rotation and
-bounded per-connection shadow intake. The [checkpoint repeat](../target/validation/regional-segmented-checkpoint-natural-20261117.json)
-retains 12 confirmed and 15 verified original records, including the unknown tail.
-[Blocked-write conformance](../target/validation/bounded-shadow-intake-conformance-20261117.json)
-matches an authored canonical frame to later verified captures while storage is
-blocked. Queued repeats await confirmation. A storage stop advances only the
-confirmed prefix. [Paced retained WSS](../target/validation/regional-shadow-bounded-intake-natural-20261117.json)
-produced three provisional frames and three matching receipts, with one input
-pending at peak under a selected limit of four. The multi-slot peak of four
-comes from the separately authored blocked-writer check.
+The published daemon adds segmented checkpoint/2 recovery, rotation and bounded shadow intake.
+The [checkpoint repeat](../target/validation/regional-segmented-checkpoint-natural-20261117.json) retains 12 confirmed and 15 verified originals.
+[Blocked writes](../target/validation/bounded-shadow-intake-conformance-20261117.json) reached four pending inputs in an authored case.
+[Paced WSS](../target/validation/regional-shadow-bounded-intake-natural-20261117.json) retained three provisional frames and three matching receipts.
 
 The [signed original policy replay](../target/validation/signed-policy-pinned-original-20261117.json)
 matched all 117 product cuts and authored input boundaries from 211 retained
@@ -65,6 +59,11 @@ packet-end ordering](../target/validation/recorded-vertical-packet-end-ordering-
 [Adjacent source records on the two verticals](../target/validation/qualified-count-original-boundary-residuals-20261117.json) have at most 2 µs between predicted and reported starts.
 At original record-start spacing the [source-index check](../target/validation/recorded-vertical-source-prefix-accounting-20261117.json) at `cfe63aa` accounts for all
 14,734 vertical samples. Closed windows withheld 1,943 across 34 of the 38 accepted packets.
+
+With explicit expiry ticks, [bounded coverage release](evidence/reports/2026-11-17-bounded-vertical-count-release.md) at `b6f5a07` emitted 110/150 windows earlier
+than the matched five-second deadline, with identical numerical frames. PASC regained 1,263 source samples
+at five seconds. GSC still withheld 680. Neither event stream reached warmup. The [triplet inventory](../target/validation/recorded-triplet-coverage-opportunity-20261117.json)
+found complete indices in 4,715 of 5,419 windows by five seconds under authored packet-end timing.
 
 The [roadmap assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json)
 records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
@@ -122,9 +121,9 @@ products; neither increment selects a method or establishes phase truth.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 535](https://github.com/wellivea1/seismic-code/actions/runs/44197524638)
+Hosted [run 536](https://github.com/wellivea1/seismic-code/actions/runs/44202094612)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted535-disposition-20261117.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted536-disposition-20261117.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -146,5 +145,5 @@ primary where available.
 
 ## One next bounded action
 
-Compare deadline and causal sample-coverage release for the same recorded verticals.
-Keep the closed prefix, hard idle bound, original clocks and profile resets explicit.
+Run declared three-component coverage through native physical processing on these cuts.
+Compare same-wait deadline controls, original sample ownership, clock service and actual valid inputs.
