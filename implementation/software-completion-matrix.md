@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 20 implemented, 57 partial, 19 not_implemented, and 1 superseded.
+Current states: 20 implemented, 58 partial, 18 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -83,7 +83,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | implemented | Registered input/replay fault mechanisms exist; [reference vectors](../planning/13-reference-models-and-test-vectors.md). This does not complete future alert/device failure testing. |
 | SC-CR-05 | Deterministic canonical decisions on pinned platform | partial | On a pinned Windows build, two fresh writers reproduced every original reference, evaluation, ledger commit and control byte from the ordered direct-motion grids, site/profile and measured clocks for 26 authored and 35 historical GR2 cuts. The cases cover issue, update, expiry, cancellation and no-submit. Deterministic full raw-input-to-ledger replay and the other release paths remain open. [Canonical repeat and original byte identities](../../target/validation/regional-canonical-policy-ledger-repeat-20261117.json). |
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
-| SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-CR-07 | Reconstruct complete alert from raw evidence | partial | On one pinned Windows build the [clock-conditioned direct-motion reconstruction](../../target/validation/regional-raw-grid-policy-canonical-chain-20261118.json) starts at original waveform captures, StationXML, exact configuration and recorded host stage clocks. It reproduces the active and expired station envelopes, original grid emissions, one-site policy evaluations and acknowledged canonical ledger. A separate receiver authenticated the original 26 authored and 36 historical GR2 cuts. The finite component scope excludes external alerts, broader source and multi-station paths, operational timing and device actions. |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-09 | Raw-capture spike entry, stop, retention, capacity, clock, security, and evidence contract | partial | Bounded development capture integrates HTTPS metadata admission and pinned receipts, with explicit stop/deadline, raw read-back and clock/loss evidence; [current checks](../STATUS.md). The Steim correction has offline reference evidence, while clocks, complete exposure and qualification remain open. Registered RT0 remains no-go under its [existing disposition](../evidence/reports/2026-08-28-adr0064-package-e-activation-disposition.md); development scope is owned by [planning/03](../planning/03-iterative-build-plan.md). |
 

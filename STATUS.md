@@ -67,8 +67,8 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-original-lineage-completion-status-20261118.json)
-records 20 implemented / 57 partial / 19 not implemented, 96 required, zero
+The [roadmap assessment](../target/validation/regional-raw-policy-completion-status-20261118.json)
+records 20 implemented / 58 partial / 18 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-original-lineage-completion-status-20261118.json): 20 implemented / 57 partial / 19 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-raw-policy-completion-status-20261118.json): 20 implemented / 58 partial / 18 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -146,5 +146,5 @@ primary where available.
 
 ## One next bounded action
 
-Compare original processing completion and availability clocks to the five residual timing fields on raw-to-motion replay.
-The [ordinary-input trace](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#ordinary-raw-to-motion-replay-and-decision-lineage) at `7d1708c` matched the scientific fields and linked the authored decision basis to the original waveform slices.
+Verify the [clock-conditioned raw-to-decision chain](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#restoring-original-clocks-and-rebuilding-the-decision-history) on the composed candidate.
+Exercise multi-station batch ordering and retain the distinction between source data, measured stage clocks and signed receiver sessions.
