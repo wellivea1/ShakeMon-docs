@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `6871670`.
-The [clean local aggregate](../target/validation/regional-per-station-triplets-ci-20261118-execution.json)
-passed 2,566 Rust tests with 39 skips and 410 Python tests with one deselection in 1,311.636 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `6569b4e`.
+The [clean local aggregate](../target/validation/regional-native-classical-comparison-ci-20261118-execution.json)
+passed 2,566 Rust tests with 39 skips and 410 Python tests with one deselection in 1,326.902 s.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-per-station-triplets-assessment-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-phase-history-assessment-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 564](../target/validation/pr214-hosted564-refusal-20261118.json) ended for `6871670` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 563](../target/validation/pr214-hosted563-refusal-20261118.json).
+[Hosted run 565](https://github.com/wellivea1/seismic-code/actions/runs/44374842784) was observed queued for `6569b4e`. [Run 564](../target/validation/pr214-hosted564-refusal-20261118.json) ended for `6871670` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal.
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -150,4 +150,5 @@ Published `fa12b24` admits newly signed pins into predeclared loopback grants. T
 Published `4887690` combines [route-scoped raw read-back stalls](../target/validation/regional-scoped-readback-focused-20261118.log) with [2,281 native JMA reports](../target/validation/regional-scoped-jma-integrated-native-20261118.json) verified at both window sizes.
 Published `82074f9` [uses per-source count release bounds](evidence/reports/2026-11-17-bounded-vertical-count-release.md#per-source-assembly-bounds). GSC recovered 2,165 prefix samples, reached 7,523 tests and emitted one unselected candidate. PASC retained its five-second numerical output and reduced p95 observation wait to 5.06 s from 7.06 s under the shared seven-second setting.
 Published `6871670` [scopes complete-triplet waits](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#per-station-triplet-assembly-deadlines). GSC and SPF gained 16,518 valid samples and the live replay authenticated 264 cuts. The [full 900-second comparison](../target/validation/regional-full-retained-triplet-source-comparison-20261118.json) recovered 84,100 additional valid samples. Both arms admitted only the same PASC S observation.
-Integrated `6569b4e` exposes fixed unselected Baer–Kradolfer. [Paired replay](../target/validation/regional-full-retained-classical-comparison-20261118.json) matched the same physical frames and admitted five picks with only one station eligible at a time. [Exact CI](../target/validation/regional-native-classical-comparison-ci-20261118.log) is running. Screen existing permitted regional spans for coincident event and noise coverage with at least four exact reference stations before another fixed-method comparison.
+Published `6569b4e` exposes fixed unselected Baer–Kradolfer. [Paired replay](../target/validation/regional-full-retained-classical-comparison-20261118.json) matched the same physical frames and admitted five picks with only one station eligible at a time. The [exact reference and picker audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#exact-reference-coverage-and-phase-refusals) found candidates at all four exact stations.
+Integrated `9ee92a1` pins an optional sample-time phase history. [Matched replays](../target/validation/regional-phase-history-comparison-20261118.json) changed older S-path reviews to P while the same picker refusals held. Admitted observations fell from one to zero for STA/LTA and from five to four for Baer–Kradolfer. [Exact CI](../target/validation/regional-phase-history-ci-20261118.log) is running. Inspect the onset-window and polarization inputs behind the three exact-station refusals with matched quiet controls.
