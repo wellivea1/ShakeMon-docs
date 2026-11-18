@@ -23,3 +23,9 @@ The preferred USGS Atlas ShakeMap contains 328,251 nodes on a 609 × 539 grid. I
 The private corpus directory `seismic-corpus-private/ogasawara-development-20150530` holds the replay descriptor, original provider bytes, acquisition receipts and JMA station-point GeoJSON. JMA, USGS ComCat, the EarthScope FDSN archive and networks JP, IU and II supplied the data. [Map implementation and validation](../../design/2026-11-18-native-ui-and-map-review.md#earthquake-specific-model-coverage)
 
 The clean aggregate at `da390c4` passed 2,551 Rust tests with 39 skipped and 410 Python tests with one deselected. [Execution receipt](../../../target/validation/adaptive-event-footprint-20261118/ogasawara-ci.json)
+
+## Native JMA station inspection
+
+Local implementation `88daa825` adds the final JMA station bulletin to the standard historical Map. Open `ogasawara-map-session.json` from the private Ogasawara corpus and choose **View final JMA bulletin**. The native client fits the reported stations and the reviewed USGS epicentre together. Each dot carries its own JMA class. The bulletin supplies neither a continuous intensity surface nor station arrival times. The replay publishes the whole bulletin at its end, T+720 s, as a retrospective reference.
+
+The daemon matched all 2,281 station codes, coordinates and intensities to the retained input. Seeking back removed them, and seeking forward after a new connection restored the exact set. The Windows client rendered at 1440 × 900 and 1000 × 800. Clicking Hahajima selected code 3590003 at 26.633° N, 142.183° E. Entering 3603930 selected Ninomiya at 35.300° N, 139.250° E. Both showed JMA 5 upper. [Daemon check](../../../target/validation/jma-native-layer-20261118/jma-checks.json) · [Hahajima](../../../target/validation/jma-native-layer-20261118/interactive-hahajima.png) · [Ninomiya](../../../target/validation/jma-native-layer-20261118/interactive-selected.png)
