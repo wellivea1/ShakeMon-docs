@@ -95,3 +95,4 @@ Accepted decisions:
 - [`0103-backend-owned-monotonic-replay.md`](0103-backend-owned-monotonic-replay.md)
 - [`0105-continuous-regional-runtime-and-review213.md`](0105-continuous-regional-runtime-and-review213.md)
 - [`0106-bounded-coverage-for-one-recorded-channel.md`](0106-bounded-coverage-for-one-recorded-channel.md)
+- [`0107-declared-native-physical-triplets.md`](0107-declared-native-physical-triplets.md)

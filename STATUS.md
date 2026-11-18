@@ -11,10 +11,10 @@ shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
 [Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at
-`a3df34a`. The [clean local aggregate](../target/validation/regional-verified-standby-milestone-ci-20261117-execution.json)
-passed 2501 Rust tests with 38 skips and 410 Python tests with one deselection
-in 1225.805 s. [WSS standby](../target/validation/regional-live-standby-retained-wss-20261117.json) demonstrated three-channel overlap, a closed frontier
-and fresh intake over two authored sockets. The [separate signed receiver](../target/validation/regional-standby-milestone-signed-receiver-a3df34a-20261117.log) passed.
+`0071dd7`. The [clean local aggregate](../target/validation/regional-confirmed-standby-milestone-ci-20261117-execution.json)
+passed 2505 Rust tests with 38 skips and 410 Python tests with one deselection
+in 1404.128 s. [WSS cold recovery](../target/validation/regional-confirmed-standby-composition-retained-wss-20261117.json)
+retains verified route witnesses and unknown-tail withholding across an authored process restart.
 
 The finite daemon pools exact subscriptions, pins metadata, isolates station
 loss and retains bounded closed progress. Checkpoint/1 distinguishes confirmed
@@ -60,10 +60,10 @@ packet-end ordering](../target/validation/recorded-vertical-packet-end-ordering-
 At original record-start spacing the [source-index check](../target/validation/recorded-vertical-source-prefix-accounting-20261117.json) at `cfe63aa` accounts for all
 14,734 vertical samples. Closed windows withheld 1,943 across 34 of the 38 accepted packets.
 
-With explicit expiry ticks, [bounded coverage release](evidence/reports/2026-11-17-bounded-vertical-count-release.md) at `b6f5a07` emitted 110/150 windows earlier
-than the matched five-second deadline, with identical numerical frames. PASC regained 1,263 source samples
-at five seconds. GSC still withheld 680. Neither event stream reached warmup. The [triplet inventory](../target/validation/recorded-triplet-coverage-opportunity-20261117.json)
-found complete indices in 4,715 of 5,419 windows by five seconds under authored packet-end timing.
+The local [declared physical triplet replay](evidence/reports/2026-11-17-recorded-native-physical-triplets.md) at `9aa0ce9` joined
+all 5,419 native windows to the original six-station archive. Of 4,715 complete-index opportunities,
+3,817 produced canonical frames. 2,655 supplied 132,590 valid samples. At the same five-second wait,
+coverage released 4,236 windows earlier with equal canonical bits and masks and five unchanged pick onsets.
 
 The [roadmap assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json)
 records 20 implemented / 54 partial / 22 not implemented, 96 required, zero
@@ -104,7 +104,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 | Matrix | [Current assessment](../target/validation/regional-working-count-milestone-completion-status-20261117.json): 20 implemented / 54 partial / 22 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
-| Six-station path | 37 native candidates and six picks: one S and five excluded indeterminate assessments; unchanged system-source support requirement is not met; demonstrated source uses external references |
+| Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
 | Input timing | Source-clock accuracy unknown; fixed 250 ms DJJ live case still fails; backlog processing is not timely coverage |
 
 The original 284-candidate/52-unreviewed-pick census, masks, exclusions and failed
@@ -113,17 +113,16 @@ natural-gap diagnostic remain frozen. Four fifteen-minute floors pass; the
 reference `10`; GSC HN differs from HH. Only WSS/DJJ native picks share those
 exact reference channels. [Evidence and remaining scope](evidence/reports/2026-11-13-six-station-development-inputs-and-reference.md).
 
-The /6 development exporter consumes actual station frames with all 43,518 valid
-vertical bits, arrays, masks and clocks matching the validated GR2 component.
-Historical backend/UI still select /5; GR2 motion remains unavailable there.
-Merged phase diagnostics preserve actual arguments, measurements and unselected
-products; neither increment selects a method or establishes phase truth.
+Explicit recorded GR2 /6 at `a25cb8c` matched all 901 canonical arrays and 43,518 detector-valid samples.
+The [motion check](../target/validation/recorded-native-triplet-gr2-motion-reference-20261117.json) independently verified
+859 PGA and 860 PGV windows plus all 8,595 peak values. A trailing two-channel window remained unavailable.
+The default historical client still uses /5. Clocks, source selection and prospective accuracy remain open.
 
 ## Standing lanes and external dependencies
 
-Hosted [run 536](https://github.com/wellivea1/seismic-code/actions/runs/44202094612)
+Hosted [run 538](https://github.com/wellivea1/seismic-code/actions/runs/44211085863)
 failed all 24 jobs before any step ran. A sampled annotation identifies account
-payment/spending limits. [Receipt](../target/validation/pr214-hosted536-disposition-20261117.json).
+payment/spending limits. [Receipt](../target/validation/pr214-hosted538-disposition-20261117.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -145,5 +144,5 @@ primary where available.
 
 ## One next bounded action
 
-Run declared three-component coverage through native physical processing on these cuts.
-Compare same-wait deadline controls, original sample ownership, clock service and actual valid inputs.
+Connect declared physical triplets to the bounded regional socket worker and exercise real idle service
+with existing retained records on authored loopback. Preserve source/response identity, loss and expiry.
