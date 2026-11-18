@@ -96,3 +96,4 @@ Accepted decisions:
 - [`0105-continuous-regional-runtime-and-review213.md`](0105-continuous-regional-runtime-and-review213.md)
 - [`0106-bounded-coverage-for-one-recorded-channel.md`](0106-bounded-coverage-for-one-recorded-channel.md)
 - [`0107-declared-native-physical-triplets.md`](0107-declared-native-physical-triplets.md)
+- [0108 — Bounded compressed regional journal](0108-bounded-compressed-regional-journal.md)
