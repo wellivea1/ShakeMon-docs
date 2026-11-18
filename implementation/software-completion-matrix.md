@@ -9,7 +9,7 @@ Expected matrix rows: `97`
 Operationally qualified: `false`
 
 This is the long-term release inventory. All 97 IDs and criteria remain.
-Current states: 20 implemented, 55 partial, 21 not_implemented, and 1 superseded.
+Current states: 20 implemented, 56 partial, 20 not_implemented, and 1 superseded.
 SC-AD-01 includes the independently checked Steim sample correction.
 No capability is promoted by shorter prose.
 
@@ -81,7 +81,7 @@ methods and negative outcomes. Do not append per-PR histories here.
 | SC-CR-02 | Immutable integrity-checked finalized capture | implemented | Immutable format-1/2 readers, hashes, read-back and bounded compressed ownership exist; [format 2](capture-format-v2.md). |
 | SC-CR-03 | Original-time, accelerated, and step replay | implemented | Original-time, accelerated and step input replay; [deterministic replay](../evidence/reports/2026-08-14-deterministic-capture-replay.md). |
 | SC-CR-04 | Delay/reorder/duplicate/loss/corruption/clock/clipping/outage/concurrency faults | implemented | Registered input/replay fault mechanisms exist; [reference vectors](../planning/13-reference-models-and-test-vectors.md). This does not complete future alert/device failure testing. |
-| SC-CR-05 | Deterministic canonical decisions on pinned platform | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
+| SC-CR-05 | Deterministic canonical decisions on pinned platform | partial | On a pinned Windows build, two fresh writers reproduced every original reference, evaluation, ledger commit and control byte from the ordered direct-motion grids, site/profile and measured clocks for 26 authored and 35 historical GR2 cuts. The cases cover issue, update, expiry, cancellation and no-submit. Deterministic full raw-input-to-ledger replay and the other release paths remain open. [Canonical repeat and original byte identities](../../target/validation/regional-canonical-policy-ledger-repeat-20261117.json). |
 | SC-CR-06 | Cross-platform tolerances and decision-boundary behavior | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-07 | Reconstruct complete alert from raw evidence | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
 | SC-CR-08 | Historical replay isolated from prospective results | not_implemented | Implementation remains open; use the relevant stage and acceptance boundary in [planning/03](../planning/03-iterative-build-plan.md). |
