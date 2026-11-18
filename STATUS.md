@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-revalidated-source-fits-published-assessment-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | [Current assessment](../target/validation/regional-rolling-source-assessment-36f0eca-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 569](../target/validation/pr214-hosted569-refusal-20261118.json) ended for `8561622` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 568](../target/validation/pr214-hosted568-refusal-20261118.json).
+[Hosted run 570](../target/validation/pr214-hosted570-refusal-20261118.json) ended for `c9f7b45` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 569](../target/validation/pr214-hosted569-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -156,4 +156,4 @@ Published `4a636c5` [refuses both scored endpoints](../target/validation/regiona
 Published `434d7b2` combines the [matched phase-energy replay](../target/validation/regional-crossing-aligned-phase-energy-comparison-20261118.json), [verified socket ingress](../target/validation/regional-crossing-aligned-phase-energy-live-20261118.log), [authored loss controls](../target/validation/regional-source-authored-pinned-loss-clock-repeat-20261118.log) and [independent signed control](../target/validation/regional-crossing-aligned-phase-energy-integrated-signed-20261118.json).
 Published `8561622` searches declared depths under one work limit. The [reference comparison](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#declared-depth-search) found a four-P fit 2.88 km from the catalog and a later S reference displaced a still-feasible earlier fit. The [native replay](../target/validation/regional-declared-source-depths-retained-20261118.json) reproduced 41 picks and zero source fits.
 Published `c9f7b45` includes the [scored-window polarization cutoff](../target/validation/regional-refinement-end-polarization-comparison-20261118.json) and [previous-fit revalidation](../target/validation/regional-source-lifecycle-revalidated-comparison-20261118.json). In the reference replay, both conditional arrival fields survived GR2 S. The same event later revised with six references and expired.
-Local `36f0eca` runs the regional publisher on the recorded timeline when the series selects its rolling budget. [Recorded regional tests and strict Clippy](../target/validation/regional-rolling-source-focused-36f0eca-20261118.log) pass. Check the [matched replay](../target/validation/regional-rolling-source-retained-36f0eca-20261118.log) for continued source work beyond the finite limit, original station traces and ordered expiry.
+Integrated `36f0eca` uses the regional publisher's rolling budget on the [matched retained replay](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#regional-observation-window-replay). It completed 86 updates with all 45 picks, the same fit and expiry, and no source refusal. The [exact aggregate](../target/validation/regional-rolling-source-ci-36f0eca-20261118.log) is running.
