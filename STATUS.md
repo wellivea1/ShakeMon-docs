@@ -147,4 +147,4 @@ primary where available.
 
 ## One next bounded action
 
-Rotate live raw capture directories while the original acquisition guard and station workers remain active. Verify capacity across every directory and read back the same immutable receipts through recorded replay and checkpoint recovery.
+The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames in seven directories at local `a97e94e`; its aggregate is running. The [single-capture reconnect](../target/validation/regional-original-capture-reconnect-loopback-20261118.json) at `37359a4` requested sequence 24, withheld one exact repeat and replayed 48 originals with one scoped reset on authored processing clocks. Record the live host's transport-loss observation clock so a future replay can use that observed boundary.
