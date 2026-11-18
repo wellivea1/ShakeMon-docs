@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `434d7b2`.
-The [clean local aggregate](../target/validation/regional-crossing-aligned-phase-energy-ci-20261118-execution.json)
-passed 2,570 Rust tests with 39 skips and 410 Python tests with one deselection in 1,258.30 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `c9f7b45`.
+The [clean local aggregate](../target/validation/regional-revalidated-source-fits-ci-20261118-execution.json)
+passed 2,573 Rust tests with 39 skips and 410 Python tests with one deselection in 1,332.66 s.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
@@ -103,10 +103,10 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-declared-source-depths-assessment-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | [Current assessment](../target/validation/regional-revalidated-source-fits-published-assessment-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
-| Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
+| Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
 | Input timing | Source-clock accuracy unknown; fixed 250 ms DJJ live case still fails; backlog processing is not timely coverage |
 
 The original 284-candidate/52-unreviewed-pick census, masks, exclusions and failed
@@ -122,7 +122,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 568](../target/validation/pr214-hosted568-refusal-20261118.json) ended for `434d7b2` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 567](../target/validation/pr214-hosted567-refusal-20261118.json).
+[Hosted run 569](../target/validation/pr214-hosted569-refusal-20261118.json) ended for `8561622` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 568](../target/validation/pr214-hosted568-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -154,5 +154,6 @@ Published `6569b4e` exposes fixed unselected Baer–Kradolfer. [Paired replay](.
 Published `9ee92a1` pins an optional sample-time phase history. [Matched replays](../target/validation/regional-phase-history-comparison-20261118.json) changed older S-path reviews to P while the same picker refusals held. Admitted observations fell from one to zero for STA/LTA and from five to four for Baer–Kradolfer.
 Published `4a636c5` [refuses both scored endpoints](../target/validation/regional-refinement-endpoints-comparison-20261118.json). The replay removed one indeterminate pick and retained nine admitted observations with zero source fits. Its [signed authored control](../target/validation/regional-refinement-endpoints-signed-positive-20261118.json) verified nine cuts.
 Published `434d7b2` combines the [matched phase-energy replay](../target/validation/regional-crossing-aligned-phase-energy-comparison-20261118.json), [verified socket ingress](../target/validation/regional-crossing-aligned-phase-energy-live-20261118.log), [authored loss controls](../target/validation/regional-source-authored-pinned-loss-clock-repeat-20261118.log) and [independent signed control](../target/validation/regional-crossing-aligned-phase-energy-integrated-signed-20261118.json).
-Integrated `8561622` searches declared depths under one work limit. The [reference comparison](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#declared-depth-search) found a four-P fit 2.88 km from the catalog, and a later S reference displaced a still-feasible earlier fit. The [native replay](../target/validation/regional-declared-source-depths-retained-20261118.json) reproduced 41 picks and zero source fits. The [exact aggregate](../target/validation/regional-declared-source-depths-ci-20261118.log) is running.
-Development `b969b1a` measures covariance at the scored window end. The [matched replay](../target/validation/regional-refinement-end-polarization-comparison-20261118.json) resolved the DJJ and GR2 rectilinearity refusals into indeterminate picks. No source fits occurred. Compare retention of a still-feasible previous fit at the existing association and geometry gates.
+Published `8561622` searches declared depths under one work limit. The [reference comparison](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#declared-depth-search) found a four-P fit 2.88 km from the catalog and a later S reference displaced a still-feasible earlier fit. The [native replay](../target/validation/regional-declared-source-depths-retained-20261118.json) reproduced 41 picks and zero source fits.
+Published `c9f7b45` includes the [scored-window polarization cutoff](../target/validation/regional-refinement-end-polarization-comparison-20261118.json) and [previous-fit revalidation](../target/validation/regional-source-lifecycle-revalidated-comparison-20261118.json). In the reference replay, both conditional arrival fields survived GR2 S. The same event later revised with six references and expired.
+Local `36f0eca` runs the regional publisher on the recorded timeline when the series selects its rolling budget. [Recorded regional tests and strict Clippy](../target/validation/regional-rolling-source-focused-36f0eca-20261118.log) pass. Check the [matched replay](../target/validation/regional-rolling-source-retained-36f0eca-20261118.log) for continued source work beyond the finite limit, original station traces and ordered expiry.
