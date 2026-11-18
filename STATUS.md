@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `6533337`.
-The [clean local aggregate](../target/validation/regional-adaptive-ogasawara-combined-ci-20261118-execution.json)
-passed 2,552 Rust tests with 39 skips and 410 Python tests with one deselection in 1,587.050 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `a174264`.
+The [clean local aggregate](../target/validation/regional-deferred-grant-ci-20261118-execution.json)
+passed 2,553 Rust tests with 39 skips and 410 Python tests with one deselection in 1,490.456 s.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
 The [stopped-run command](../target/validation/regional-stopped-policy-exact-cli-20261118.json) reproduced the authored, GR2 and six-station decisions from sealed grids and recorded service clocks. The [independent observer restart](../target/validation/regional-signed-observer-pinned-restart-processes-20261118.json) restored a closed transcript and refused a lower cut. The [stalled-observer check](../target/validation/regional-signed-slow-client-isolation-20261118.json) delivered all 26 original cuts to a healthy peer and recovered the terminal cut after a stalled session ended.
@@ -70,7 +70,7 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The 68 historical GR2 originals produced zero issues. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-adaptive-ogasawara-combined-assessment-20261118.json)
+The [roadmap assessment](../target/validation/regional-deferred-grant-assessment-20261118.json)
 records 20 implemented / 59 partial / 17 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
@@ -103,7 +103,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-adaptive-ogasawara-combined-assessment-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
+| Matrix | [Current assessment](../target/validation/regional-deferred-grant-assessment-20261118.json): 20 implemented / 59 partial / 17 not implemented / one superseded; zero invalid/stale; software incomplete |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | Original historical run 37 candidates / six picks. Declared /5 recorded triplets 31 candidates / five picks (one S, four indeterminate). Both lack native multi-station source support. |
@@ -122,8 +122,8 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-Hosted [run 556](https://github.com/wellivea1/seismic-code/actions/runs/44327059657) was queued when publication was confirmed. [Run 555](https://github.com/wellivea1/seismic-code/actions/runs/44322972060)
-failed all 24 jobs before any step ran due to account payment/spending limits. [Receipt](../target/validation/pr214-hosted555-refusal-20261118.json).
+Hosted [run 557](https://github.com/wellivea1/seismic-code/actions/runs/44331950218) refused all 24 jobs before any step ran due to an account payment or spending limit. [Current receipt](../target/validation/pr214-hosted557-refusal-20261118.json).
+[Run 556](../target/validation/pr214-hosted556-refusal-20261118.json) recorded the same refusal on `6533337`, with 23 failures and one cancellation and zero executed steps.
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -146,5 +146,6 @@ primary where available.
 ## One next bounded action
 
 The [combined regional repeat](../target/validation/regional-native-combined-regional-replay-20261118.json) authenticated both pinned loss clocks and verified 78 frames, with four healthy-route deliveries during the reconnect. The [independent signed receiver](../target/validation/regional-native-combined-signed-receiver-20261118.log) authenticated issue, update, cancellation and expiry on the combined source.
-At `ec99588`, [two retained-waveform crash restarts](../target/validation/regional-interrupted-grant-retained-loopback-20261118.json) each verified 68 originals, restored two frontiers and withheld six old inputs. The checkpoints left 32 and two raw receipts unknown. The published `6533337` [native Ogasawara replay](../target/validation/regional-adaptive-combined-ogasawara-20261118.json) retains 128,360 count samples across nine channels and shows the external origin. Its [StationXML admission check](../target/validation/regional-adaptive-combined-ogasawara-stationxml-20261118.json) refused the four originals under both profiles. The [independent signed receiver](../target/validation/regional-adaptive-ogasawara-combined-signed-20261118.log) passed on the same revision.
-At local `a174264`, [focused checks and Clippy](../target/validation/regional-deferred-grant-final-focused-20261118.log) passed. The [retained deferred-grant check](../target/validation/regional-deferred-grant-retained-loopback-20261118.json) verified 79 originals and recorded 17 WSS deliveries while waiting for the pinned GR2 profile. Exact local CI is running. Extend the bounded plan to admit additional grant pins in service under the same explicit loopback authority.
+At `ec99588`, [two retained-waveform crash restarts](../target/validation/regional-interrupted-grant-retained-loopback-20261118.json) each verified 68 originals, restored two frontiers and withheld six old inputs. The checkpoints left 32 and two raw receipts unknown. The `6533337` [native Ogasawara replay](../target/validation/regional-adaptive-combined-ogasawara-20261118.json) retains 128,360 count samples across nine channels and shows the external origin. Its [StationXML admission check](../target/validation/regional-adaptive-combined-ogasawara-stationxml-20261118.json) refused the four originals under both profiles. The [independent signed receiver](../target/validation/regional-adaptive-ogasawara-combined-signed-20261118.log) passed on the same revision.
+Local `fa12b24` admits newly signed pins into predeclared loopback grants. [Focused checks](../target/validation/regional-runtime-signed-authority-fa12b24-focused-20261118.log) passed 190 tests plus strict Clippy, including process-kill recovery and refusal of a substituted signed authorization. The [retained-waveform run](../target/validation/regional-signed-grant-retained-loopback-20261118.json) verified 79 originals, with 17 WSS deliveries while GR2 awaited authorization. [Exact CI](../target/validation/regional-runtime-signed-grants-ci-20261118.log) is running.
+Scope a stalled capture read-back to its own route and exercise a healthy route crossing a later grant while the stalled route remains unresolved.
