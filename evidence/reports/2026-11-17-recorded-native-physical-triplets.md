@@ -724,3 +724,33 @@ transcript and authenticated terminal cut 7 through the restarted relay.
 
 The exact integrated `9e01a74` tree is running the full aggregate on the
 published `6b20029` base. [Integrated aggregate](../../../target/validation/regional-policy-takeover-aggregate-9e01a74-20261119.log)
+
+### Signed handoff to the successor authority
+
+Local `ca007d5` adds a successor declaration to terminal signatures for new /2
+retirement artifacts. An independent observer follows the authenticated
+declaration over an operator-selected local endpoint with the same signer.
+The new snapshot must carry a distinct decision authority. Existing /1
+artifacts keep their original signed envelope. The focused transport tests
+refused both an unrelated declaration and reuse of the old decision authority
+under the same signer. All eight receiver tests and strict Clippy passed.
+[Focused checks](../../../target/validation/signed-regional-successor-focused-retry-20261119.log)
+
+The same receiver process authenticated retirement cut 7 in the predecessor
+scope followed by cut 5 in the successor scope on the 63-frame retained
+authored loopback. A second invocation reverified the interrupted transcript
+across both declarations and reconstructed the successor cut. The earlier /1
+relay and updated relay reproduced the identical retained /1 envelope under
+the same key. The original files remained intact.
+[Linked transport and retained /1 comparison](../../../target/validation/signed-regional-successor-proof-ca007d5-20261119.json)
+
+A second loopback held new input until the observer adopted retirement cut 7
+and successor startup cut 1. With 66 freshly stamped authored frames, that
+same observer authenticated a distinct authority's active issue at cut 2,
+revision 1, before the producing daemon finalized. The captured bytes match the
+new authored schedule. An initial fixture accidentally sent the packets in
+filesystem enumeration order and produced 59 transport-overlap refusals. The
+verified run sent the explicit ascending sequence and left the original
+fixture and policy bytes intact. This is component evidence on local producer
+and receiver clocks.
+[New issue through the linked relay](../../../target/validation/signed-regional-successor-live-issue-ca007d5-20261119.json)

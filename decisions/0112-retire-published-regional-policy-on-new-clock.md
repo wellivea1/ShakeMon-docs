@@ -45,3 +45,15 @@ transport. The operator pins the predecessor and the retained retirement
 artifact. The two declarations keep separate observer attachments. The clock
 is a local development clock, and capability flags remain disabled.
 [Signed restart result](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#signed-policy-retirement-after-producer-restart)
+
+## Linked observer handoff
+
+The /2 retirement signature also binds the successor declaration. The
+observer can opt into one transition at an operator-selected local endpoint
+using its original signer pin. It authenticates the retirement and then
+requires an acknowledged snapshot under the signed successor declaration
+with a distinct decision authority. The two sockets, clocks, authorities and
+scoped sequences stay explicit in the observation. Interrupted transcript
+reverification checks both scopes through the same admission rules. The /1
+reader keeps the original signed cut available for retained data.
+[Signed handoff evidence](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#signed-handoff-to-the-successor-authority)
