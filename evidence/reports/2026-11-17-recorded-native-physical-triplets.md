@@ -1323,3 +1323,41 @@ and zero invalid or stale rows.
 [Hosted job receipt](../../../target/validation/regional-receiver-capacity-recovery-hosted-44574149811-20261119.json) ·
 [Completion audit](../../../target/validation/regional-receiver-capacity-recovery-completion-54df9c3-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr234-merged-main-20261119.json)
+
+### Independent motion during receiver saturation
+
+Draft [PR #235](https://github.com/wellivea1/seismic-code/pull/235) exercises the daemon with six stable
+source stations and four stations that churn receiver epochs. The
+ten-station loopback verified 1,146 packets, cancelled four active
+source products, cancelled both forecast fields, and cleared the
+site-arrival parents at the pause. It restored 30 current receiver
+entries without a station reset. On the authored monotonic schedule,
+source admission paused at 11.25 s, resumed at 41.25 s and published a
+fresh native source identity at 45.25 s. The follow-up fixture holds
+the clock while that deferral reaches the journal. Full local CI is
+queued for the draft head.
+[Focused current fixture](../../../target/validation/regional-receiver-decision-fixed-cut-20261119.log) ·
+[Original epoch control](../../../target/validation/regional-receiver-decision-epoch-control-20261119.json)
+
+With the selected 250 ms motion projection interval, a separate relay
+and receiver authenticated 131 original observed-motion cuts across
+three publication epochs in a staged replay. The 125 decision
+revisions comprised 60 issues, 59 expiries, five updates and one
+cancellation. Six verified motion-grid parents and 12 observed-policy
+cuts fell inside the source pause. The independent receiver also
+authenticated eight conditional-source cuts, with six unavailable
+assessments and zero decision revisions. Fresh receivers matched both
+terminal cuts. The fixture supplies no compatible native Mw. The
+unpaced diagnostic separately reached the observed-policy pending
+batch limit while the source and motion tracks remained available.
+That run stopped at 1,200 station deliveries with a smaller raw file
+budget and a different post-cut waveform schedule.
+[Independent signed comparison](../../../target/validation/regional-receiver-decision-staged-independent-20261119/comparison.json) ·
+[Unpaced diagnostic](../../../target/validation/regional-receiver-decision-path-projections-20261119.log)
+
+Gemini 4 Neon independently reviewed public excerpts and disclosed
+test facts. It classified the finite authored shadow run as engineering
+evidence and identified continuous recovery, qualified clocks,
+calibrated native science, provider authorization and operational
+delivery as open. Its suggested numerical targets are proposals.
+[External code and evidence review](../../../target/validation/shakemon-live-alerting-antigravity-neon-review-20261119.md)
