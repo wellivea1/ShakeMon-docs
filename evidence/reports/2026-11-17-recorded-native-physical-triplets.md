@@ -1490,3 +1490,46 @@ six-station coverage and automatic rollover remain unverified. Both scopes
 were local component evidence with unqualified clocks and public warnings
 disabled.
 [Signed handoff receipt](../../../target/validation/observed-policy-ledger-budget-signed-handoff-20261119.json)
+
+### Automatic decision ledger continuation across six stations
+
+Draft [PR #238](https://github.com/wellivea1/seismic-code/pull/238) enables same-clock decision ledger
+continuation for epoched observed-policy publications. The preceding
+ledger uses its durable acknowledgement as the seal boundary. Its
+successor starts with the exact checkpoint, authority, decision allocator
+and lease clock. The policy writes a separate `ledger_continuation` cut
+without a decision revision. The signed reader validates both the seal
+and the successor genesis. The operator can still perform explicit
+clock retirement from a stopped continued ledger.
+
+The authored two-receiver probe matched all 1,956 packet payloads and
+sample starts to the earlier hard-limit arm. The original arm stopped
+the policy at 545 complete cuts. This run sealed its first ledger at
+509 commits and 32,585,645 bytes. Cut 543 continued in the next
+registered ledger. It accounted for 51 omitted grids in three intervals
+and closed normally after 740 cuts. Stopped replay reproduced all cuts
+and 646 ledger commits. A separate receiver authenticated all 740 cuts,
+and a fresh receiver independently adopted the same terminal cut. The
+full transcript used an explicit 192 MiB bound.
+
+Each of six stable stations processed 75 deliveries after the rollover
+acknowledgement. Per-station generations were zero on both sides.
+The source and direct-motion lanes closed normally. The six stations
+also advanced their original sample frontiers. The measured clocks are
+authored service readings with unqualified UTC. This is component evidence.
+
+A separate staged interruption pinned cut 543 at the new segment's
+genesis with the later ledger tail still retained. Clock retirement
+verified the sealed ancestor and copied only the published prefix of the
+current ledger. A signed cut 544 expired the old active decision and the
+receiver followed the link to a new issue at successor cut 2 in a
+separate authored single-station scope. The original and staged source
+files remained byte-for-byte intact. The revised replay also matched
+earlier 130-cut, five-cut and 430-cut results. Focused backend, custody,
+replay and strict Clippy checks passed. The full aggregate is running.
+
+[Exact focused proof](../../../target/validation/observed-ledger-continuation-integrated-f377c13-20261119.json) ·
+[Authored fixture](../../../target/validation/observed-ledger-automatic-continuation-loopback-fixture-20261119.patch) ·
+[Long-run result](../../../target/validation/observed-ledger-automatic-continuation-loopback-20261119.json) ·
+[Independent signed comparison](../../../target/validation/observed-ledger-continuation-signed-20261119/comparison.json) ·
+[Staged clock retirement](../../../target/validation/observed-ledger-continuation-clock-retirement-20261119.json)
