@@ -1,6 +1,6 @@
 # ADR-0110 — Journal budgets per sealed epoch
 
-Proposed for retained regional development on 2026-11-19. The regional journal writer and checkpoint readers own the layout.
+Accepted for retained regional development on 2026-11-19. The regional journal writer and checkpoint readers own the layout.
 
 ## Context
 
@@ -20,4 +20,4 @@ Layout /3 and checkpoint /6 identify scope-aware recovery. They use compact segm
 
 ## Validation and rollback
 
-The candidate `8649d96` passed the short-epoch writer test, killed-daemon checkpoint recovery and strict Clippy. The 4,805-packet retained run measures progression beyond the published stop and exercises the configured bound. The producer and reader stay opt-in while that run and the full workspace aggregate are checked. Validated finite retention with this mode still has configured capture grants and epoch count. Renewing archival custody across longer service lifetimes remains separate work.
+The short-epoch writer test and the killed-daemon checkpoint test exercised rollover and recovery. The 4,805-packet retained run confirmed each original receipt across fourteen epochs, and the full workspace aggregate passed on the exact tree published as `fff83c3`. The producer and reader remain opt-in. [Retained run and publication evidence](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#scoped-epoch-custody-over-the-full-retained-plan) Validated finite retention with this mode still has configured capture grants and epoch count. Renewing archival custody across longer service lifetimes remains separate work.
