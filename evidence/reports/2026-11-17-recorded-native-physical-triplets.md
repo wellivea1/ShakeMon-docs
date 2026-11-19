@@ -1014,3 +1014,48 @@ coordinates and clocks on one exposed development event.
 [Matched source admission, residuals and work](../../../target/validation/retained-axis-source-control-audit-a9347ed-20261119.json) ·
 [Isolated daemon build](../../../target/validation/retained-axis-source-control-build-20261119.json) ·
 [Recorded replay and journal digests](../../../target/validation/retained-axis-source-control-replay-20261119.json)
+
+### Regional observation-capacity recovery
+
+The regional source now counts validated observations omitted at its
+configured working-set bound. It keeps a single deadline through the
+latest omitted observation's lease, publishes the observation-capacity
+deferral, and closes current source products. It continues receiving inputs
+into available slots. Fitting resumes from current support after the
+omitted interval ends. The finite profile still reports terminal capacity
+refusal under its original contract.
+
+The authored backend test starts with four current source products. Two
+omissions produce one four-product cancellation and extend the pending
+cut. Fresh observations arrive after the first omission's deadline.
+The source spends zero fit evaluations on the incomplete window, stays
+deferred one nanosecond before the final cut, then publishes a new source
+from only the fresh support. The unit also verifies the refusal count and
+distinct product identities after recovery.
+[Focused source checks](../../../target/validation/regional-observation-retry-focused-272581d-20261119.log) ·
+[Strict source and daemon Clippy](../../../target/validation/regional-observation-retry-clippy-272581d-20261119.log)
+
+The paired 900-second recorded control changed the configured observation
+capacity from 64 to four and reused all 25 original descriptor rows.
+The published baseline stopped source processing at 68.828393 s when the
+first excess observation arrived. The candidate counted four omissions
+across two deferral episodes. First recovery ran at 98.900000 s, the
+first replay cut after 98.828393 s. Three later omissions extended the
+second retry to 444.100000 s, and that cut recovered exactly.
+
+Both pressure arms matched all 4,805 deliveries, 5,419 physical frames,
+235 candidate envelopes and 45 pick envelopes. After recovering, the
+candidate published the original four-station conditional fit at
+535.500000 s and expired it at 550.500000 s. All eight source products
+matched the original-configuration arm in their scientific values,
+assignments, revisions and publication clocks. The candidate's separate
+original-configuration run reproduced all 26 original journal files
+byte for byte. Clock offsets here refer to the authored monotonic replay.
+[Pressure and normal replay comparison](../../../target/validation/regional-observation-retry-parity-272581d-20261119.json)
+
+The published `2acfa1a` tree matches the local integrated check with
+2,614 Rust and 410 Python tests. GitHub billing prevented all 24 jobs from
+starting in both hosted runs. [Merged PR](https://github.com/wellivea1/seismic-code/pull/230) ·
+[Exact aggregate](../../../target/validation/regional-observation-retry-ci-272581d-20261119-execution.json) ·
+[Completion audit](../../../target/validation/regional-observation-retry-completion-2acfa1a-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr230-merged-main-20261119.json)
