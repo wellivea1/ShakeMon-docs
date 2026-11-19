@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `29f8c49`.
-The [clean local aggregate](../target/validation/regional-precision-aligned-triplets-ci-29f8c49-20261118-execution.json)
-passed 2,577 Rust tests with 41 skips and 410 Python tests with one deselection in 1,224.28 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `681c908`.
+The [clean local aggregate](../target/validation/regional-source-computation-ci-681c908-20261118-execution.json)
+passed 2,577 Rust tests with 41 skips and 410 Python tests with one deselection in 1,277.40 s.
 The [independent receiver](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#independent-signed-conditional-source-decisions) authenticated eight local cuts for two authored sources, including two issues, two updates, scoped cancellation and expiry. The retained conditional source lacked compatible Mw and had negative nominal S lead.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
@@ -104,7 +104,7 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/regional-source-computation-assessment-681c908-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | [Current assessment](../target/validation/regional-local-magnitude-assessment-abece27-20261118.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
@@ -123,7 +123,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 577](../target/validation/pr214-hosted577-refusal-20261118.json) ended for `29f8c49` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 576](../target/validation/pr214-hosted576-refusal-20261118.json).
+[Hosted run 578](../target/validation/pr214-hosted578-refusal-20261118.json) ended for `681c908` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 577](../target/validation/pr214-hosted577-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -147,4 +147,4 @@ primary where available.
 
 Published `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed.
 
-Published `29f8c49` [released 1,789 frames earlier](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#precision-aligned-release-on-original-regional-inputs) with matching physical outputs and a 2.712 s earlier source fit on the authored clock. The fit remained 5.102 s after nominal S at the declared site and magnitude was unavailable. Integrated `681c908` [reduced fitting time](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#source-fitting-wall-time-with-identical-results) with identical reference and authored outputs. Its full retained replay matched all 26 journals. The [exact source-fitter aggregate](../target/validation/regional-source-computation-ci-681c908-20261118.log) is running. An applicable causal Mw case still needs a development interval with suitable reference magnitude and exact station coverage.
+Published `29f8c49` [released 1,789 frames earlier](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#precision-aligned-release-on-original-regional-inputs) with matching physical outputs and a 2.712 s earlier source fit on the authored clock. The fit remained 5.102 s after nominal S at the declared site and magnitude was unavailable. Published `681c908` [reduced fitting time](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#source-fitting-wall-time-with-identical-results) with identical reference and authored outputs. Its full retained replay matched all 26 journals. Integrated `abece27` [published six available ML revisions from retained regional waveforms](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#provisional-local-magnitude-on-the-recorded-regional-timeline) at its original source lease. The first estimate was 9.222 s after nominal S on the authored clock. The [exact aggregate](../target/validation/regional-local-magnitude-ci-abece27-20261118.log) is running. Next, bind the measured waveform inputs to the verified socket station journal's admitted batches. Causal Mw and an applicable retained case remain open.
