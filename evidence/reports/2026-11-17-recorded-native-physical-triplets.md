@@ -814,3 +814,58 @@ native pick products in its active source assignment. The provider marks
 remain incomplete external references. These are descriptive sample-time
 differences on previously exposed development data with authored processing
 clocks. [Exact-channel coverage and original pick identities](../../../target/validation/regional-current-exact-phase-coverage-f191ee8-20261119.json)
+
+### Native phase criteria and original source inputs
+
+The current fixed replay uses crossing-aligned AIC and energy bounds, with
+polarization taken at the last scored sample. The nearest crossings to the
+four exact vertical-source provider P marks took these paths.
+
+| Station | Crossing after mark (s) | Rectilinearity | Horizontality | Horizontal to vertical growth | Picker outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| DJJ | 0.200394 | 0.770035 | 0.657108 | 0.146635 | Indeterminate, direction criterion failed |
+| GR2 | 0.350393 | 0.703956 | 0.515525 | 0.213265 | Indeterminate, direction criterion failed |
+| SPF | 0.380393 | 0.353505 | | | P assessment refused below 0.70 rectilinearity |
+| WSS | 0.384393 | 0.828657 | 0.068052 | 0.139743 | P, both criteria passed |
+
+The unselected P path requires horizontality at most 0.30 and horizontal
+growth relative to vertical growth at most 0.50, after the absolute energy
+growth, refinement and rectilinearity checks. DJJ's score and energy window
+ran from index 24,412 through 24,487. The refined onset at index 24,465 was
+0.260394 s after the provider mark. The active conditional source retained
+DJJ's and GR2's original indeterminate payloads and recorded its assumed P
+assignments. The WSS assignment directly used its native P. These
+provider marks are incomplete external references in previously exposed
+development data. The offsets use original sample time. Source availability
+uses the authored replay processing clock.
+
+The `72a2bbc` tree adds the two actual comparisons to each opt-in
+station assessment. An independent reader reconstructed the ratio from the
+recorded floating-point values and verified the directions, limits,
+results and reported families on all 45 rows. In this replay, six first
+arrivals failed the direction criterion alone and eleven failed both P
+criteria. Fifteen later arrivals passed the direction criterion and failed
+the growth-ratio criterion. One later arrival failed both S criteria.
+
+The exact replay matched 4,805 deliveries, 5,419 physical frame observations,
+235 detection products, 45 pick products and all eight source lifecycle
+products. The comparison verified all four original pick payloads carried
+inside source provenance and accounted for all 10,484 additional bytes in
+the station diagnostics. [Pinned replay](../../../target/validation/native-phase-criteria-replay-72a2bbc-20261119.json) ·
+[Criterion and original source provenance audit](../../../target/validation/native-phase-criteria-parity-72a2bbc-20261119.json)
+
+At WSS the closest crossing to the exact horizontal-source S mark was
+0.169607 s before the mark. It followed the WSS P at index 24,869, so the
+station entered the S path. Its AIC minimum was index 24,966, the first
+searched index inside the scored window 24,946 through 25,021. The S path
+refused that boundary minimum before evaluating phase criteria. At DJJ,
+GR2 and SPF, the closest crossing to each S mark was the same crossing
+reported for its station's P mark above. [Original journal and segment digests](../../../target/validation/native-phase-criteria-replay-72a2bbc-20261119.json)
+
+The published `5786c9d` tree matched the tested candidate. The local
+`cargo xtask ci` run passed 2,611 Rust and 410 Python tests. GitHub billing
+prevented jobs from starting in both hosted runs, so publication used the
+authorized exact-tree local check. [Merged PR](https://github.com/wellivea1/seismic-code/pull/228) ·
+[Aggregate execution](../../../target/validation/native-phase-criteria-ci-72a2bbc-20261119-execution.json) ·
+[Hosted PR receipt](../../../target/validation/native-phase-criteria-hosted-44532208777-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr228-merged-main-20261119.json)
