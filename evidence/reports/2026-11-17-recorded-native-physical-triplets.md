@@ -1115,3 +1115,61 @@ capabilities implemented and zero invalid or stale completion rows.
 [Hosted check receipt](../../../target/validation/regional-witness-retry-hosted-44551373316-20261119.json) ·
 [Completion audit](../../../target/validation/regional-witness-retry-completion-bc8f2e4-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr231-merged-main-20261119.json)
+
+### Regional receiver epochs across station resets
+
+A selected-station reset now retires the regional source's receiver epochs
+for that station. It closes source support from the old generation and
+keeps the original provenance in terminal products under the existing
+source revision rules. The station worker clears its receiver-offer cache
+at the same reset. Newly verified waveforms accepted by the station can
+repin an unchanged metadata document. The station's preserved closed
+sample frontier still withholds an old waveform.
+
+An authored test fed 87 distinct StationXML snapshots through one selected
+station and kept three receiver entries for an independent station.
+The predecessor exhausted the 256-entry source registry. With the fix,
+86 resets left exactly the independent station's three entries at each
+reset and at most six entries after rebuilding the selected station's
+triplet. A real loopback reconnect reused the same metadata on either
+side of the reconnect. Across ten verified transport records, an old
+record was marked late and the three current epochs were repinned.
+[Predecessor capacity refusal](../../../target/validation/regional-source-receiver-reset-baseline-20261119.log) ·
+[Repeated reset check](../../../target/validation/regional-source-receiver-reset-final-focused-20261119.log) ·
+[Same-document loopback reconnect](../../../target/validation/regional-source-receiver-reset-loopback-20261119.log)
+
+Four opt-in authored socket runs preserved source birth and loss withdrawal,
+independent disjoint source hypotheses, local magnitude lineage and quiet
+work-budget resumption. In the 900-record disjoint run, the six stations
+on the healthy connection retained 18 receiver entries and their source
+fit while the source dependent on the lost connection withdrew four
+products. The direct-motion regression retained nine receiver entries
+for its three healthy stations.
+[Authored source cases](../../../target/validation/regional-source-receiver-reset-authored-source-fee7511-20261119.log) ·
+[Direct-motion loss check](../../../target/validation/regional-source-receiver-reset-direct-bb1420a-20261119.log)
+
+The 900-second retained development replay matched all 26 journal files
+from the published predecessor, including 4,805 deliveries, 5,419
+physical station frames, 235 candidate products, 45 pick products and
+both original source updates. The clocks and capture index were reused.
+[Retained replay and authored socket audit](../../../target/validation/regional-source-receiver-reset-parity-fee7511-20261119.json)
+
+A separate authored control delivered 87 successive triplet epochs described
+by one unchanged StationXML snapshot. It reproduced a receiver registry
+refusal on sequence 257 at sample second 85, with 256 entries at refusal.
+The assembler admitted the waveform and had no retired document group
+at that cut. Its last finalized sample window started at 84 s. Of the
+256 stored receiver epochs, 165 ended by both the finalized sample
+frontier and the source's 30-second onset horizon. Retiring these
+completed channel epochs within a current document remains open.
+[Single-document refusal and sample frontier](../../../target/validation/regional-source-single-document-frontier-fee7511-20261119.log)
+
+The published `6083808` tree matches the exact local aggregate with 2,616
+Rust and 410 Python tests. GitHub blocked 23 hosted jobs for billing and canceled the macOS job without a runner.
+The completion audit reports 20 of 96 implemented with zero invalid or
+stale rows.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/232) ·
+[Exact aggregate](../../../target/validation/regional-source-receiver-reset-ci-fee7511-20261119-execution.json) ·
+[Hosted job receipt](../../../target/validation/regional-source-receiver-reset-hosted-44557201224-20261119.json) ·
+[Completion audit](../../../target/validation/regional-source-receiver-reset-completion-6083808-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr232-merged-main-20261119.json)
