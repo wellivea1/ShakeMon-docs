@@ -1244,3 +1244,82 @@ and zero invalid or stale rows.
 [Hosted job receipt](../../../target/validation/regional-receiver-expiry-hosted-44567089961-20261119.json) ·
 [Completion audit](../../../target/validation/regional-receiver-expiry-completion-183b1a7-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr233-merged-main-20261119.json)
+
+### Recovery from regional receiver saturation
+
+A full regional receiver registry now starts a typed source deferral.
+Current source products receive terminal revisions. The first refused
+receiver offer fixes the recovery cut one source observation window
+later. Further offers during the pause leave that deadline fixed. The
+source reopens the registry at the cut and requires source parents
+produced at or after it. Candidate and pick witnesses still recognize
+existing identities through their ordinary leases. Station workers see
+the cut and reoffer receiver metadata on subsequent accepted waveforms,
+including metadata they already offered before saturation.
+
+In the authored recorded-ingress control, six stations filled all 256
+entries. The first refusal was station REG02 HHN on accepted record 257
+at 14 s. The publisher withheld 14 receiver offers, remained deferred
+one nanosecond before 44 s, and reopened at 44 s while idle. It accepted
+the same omitted epoch from four later waveforms and finished with 18
+current receiver entries. The publisher regression separately verifies
+four cancellations with the next original revisions, the pre-cut
+parent fence, and eligibility at the exact recovery cut.
+[Recorded six-station recovery](../../../target/validation/regional-receiver-capacity-recovery-recorded-20261119.log) ·
+[Source withdrawal and parent fence](../../../target/validation/regional-receiver-capacity-recovery-unit-20261119.log)
+
+The localhost recovery control verified 342 packets through two
+connections and six stations. It resumed while both peers were quiet
+at 33.75 s on the authored monotonic clock. After recovery, an
+18-packet burst rebuilt the registry for all six stations. The
+ten-station variant verified 390 packets, resumed at 32.25 s, and
+rebuilt all 30 current receiver entries after a 30-packet burst.
+Each run closed its source journal with zero queue-refused source
+batches and zero station generation resets.
+[Six-station reoffer burst](../../../target/validation/regional-receiver-capacity-burst-reoffer-0ab93a9-20261119.log) ·
+[Ten-station reoffer burst](../../../target/validation/regional-receiver-capacity-ten-station-reoffer-b14bfe0-20261119.log)
+
+The separate 64-station fixture used the same production tree and a
+test-only wait adjustment. The six-second wait first stopped at 555 of
+576 expected deliveries. With a longer fixture wait, all 192 packets
+from the first post-cut burst reached the station journal in 6.374 s
+of host time, and the full run verified 1,152 captured records. The
+source withheld 128 receiver offers before the 30.5 s authored cut and
+finished with all 192 current entries, zero refused source batches,
+and no station generation resets. Host time covers the local test
+traffic through its station journal during concurrent validation.
+[Six-second fixture result](../../../target/validation/regional-receiver-capacity-sixty-four-station-reoffer-0ab93a9-20261119.log) ·
+[64-station recovery at fixture revision `2fe289d`](../../../target/validation/regional-receiver-capacity-sixty-four-station-reoffer-0ab93a9-20261119-longer-wait.log)
+
+A separate authored source decision control authenticated eight cuts
+using separate daemon and receiver processes. Its original tamper
+check tried to bind the pipe still owned by the first relay and
+reached Windows error 5 on both the candidate and the published
+parent. Fixture revision `3f0a3ac` uses a fresh
+endpoint for the tamper check. With the candidate daemon and receiver,
+it authenticated two issues, two updates, one cancellation and one
+expiry, then refused the modified forecast at its content hash.
+The signed fixture supplied authored compatible-Mw source parents.
+[Candidate fixture first run](../../../target/validation/regional-receiver-capacity-recovery-signed-b14bfe0-20261119.log) ·
+[Published-parent fixture control](../../../target/validation/regional-receiver-capacity-recovery-signed-21f5bf5-parent-control-20261119.log) ·
+[Fresh-endpoint check](../../../target/validation/regional-receiver-capacity-recovery-signed-b14bfe0-20261119-separate-endpoint.log) ·
+[Independent receipt](../../../target/validation/regional-receiver-capacity-recovery-signed-b14bfe0-20261119-separate-endpoint/independent-receiver.jsonl)
+
+The 900-second retained replay matched all 26 previous output files
+byte for byte. It verified 4,805 preserved deliveries and two source
+updates under the same previously derived index and 512 MiB scratch
+reserve. The final executable matches the replayed executable after
+normalizing the linker timestamps and debug identifier. Source and
+processing settings, original capture references and clocks stayed
+pinned, and the replay recorded no receiver-capacity refusals.
+[Retained replay comparison](../../../target/validation/regional-receiver-capacity-recovery-parity-b14bfe0-20261119.json)
+
+The published `54df9c3` tree passed the local aggregate with 2,621 Rust
+and 410 Python tests. GitHub blocked 23 jobs for billing and canceled the macOS job without a runner.
+The completion audit reports 20 of 96 requirements implemented
+and zero invalid or stale rows.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/234) ·
+[Exact aggregate](../../../target/validation/regional-receiver-capacity-recovery-ci-b14bfe0-20261119-execution.json) ·
+[Hosted job receipt](../../../target/validation/regional-receiver-capacity-recovery-hosted-44574149811-20261119.json) ·
+[Completion audit](../../../target/validation/regional-receiver-capacity-recovery-completion-54df9c3-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr234-merged-main-20261119.json)
