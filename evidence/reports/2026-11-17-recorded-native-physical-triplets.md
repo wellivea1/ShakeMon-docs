@@ -1616,3 +1616,82 @@ passed 2,625 Rust tests and 410 Python tests, with 46 Rust skips and one
 Python deselection. Hosted billing prevented all 24 jobs from starting.
 [Merge receipt](../../../target/validation/pr238-merged-main-20261119.json) ·
 [Exact local aggregate](../../../target/validation/observed-ledger-continuation-ci-9a74516-20261119-execution.json)
+
+#### Capture deadline classification and observed-policy pressure
+
+Draft [PR #239](https://github.com/wellivea1/seismic-code/pull/239) carries the
+caller deadline separately from storage faults and the probe's own shorter
+timeout. Serial and buffered acquisition now preserve confirmed receipts and
+exclude known-unwritten frames when the run deadline expires. The regression
+holds the storage probe at both write boundaries and verifies raw read-back,
+the durable cursor, and exclusion accounting. The 89 focused capture tests and
+strict core and daemon Clippy passed.
+[Focused run](../../../target/validation/capture-probe-run-deadline-final-focused-20261119.log) ·
+[Strict Clippy](../../../target/validation/capture-probe-run-deadline-clippy-verified-20261119.log)
+
+The unpaced authored control used the same 200-second capture limit and raw
+epochs of at most 256 records. Each route verified 1,698 originals over seven
+epochs and shut down in 109.37 seconds with zero probe failures. The expected
+second decision-ledger rollover did not occur. Thirty-five overflowing offers
+each found the 16-entry queue full. The signed history records 595 omitted
+grids in 32 ranges, including 560 previously accepted entries. Exact stopped
+replay matched all 829 cuts, 700 commits, and one continuation. A separate
+receiver authenticated all 829 cuts and recovered the terminal cut on a fresh
+session. Six stable stations preserved their generations across that rollover.
+[Queue audit](../../../target/validation/capture-deadline-repeated-ledger-raw-epochs-20261119-queue-audit.json) ·
+[Independent signed comparison](../../../target/validation/capture-deadline-repeated-ledger-raw-epochs-20261119-signed/comparison.json) ·
+[Unpaced fixture](../../../target/validation/capture-deadline-repeated-ledger-raw-epochs-fixture-20261119.patch)
+
+A second authored control paced 140 tail batches at a minimum wall interval
+of 1.2 seconds and registered a 280-second capture limit. Each route verified
+1,833 originals and shut down with zero probe failures at 208.52 seconds.
+Direct motion and observed policy closed. The latter recorded 1,233 cuts,
+two ledger continuations, 238 omitted grids, and no remaining accepted
+work. The full fixture failed because the independent source lane reported a
+computation/publication deadline refusal. The source cutoff was 48.250
+seconds on the authored clock. The source budget checks both wall time and
+logical elapsed time. The fixture's one-second clock steps could cross the
+500 ms logical budget during a single call. A matched packet control with
+100 ms clock steps is running.
+[Paced receipt](../../../target/validation/capture-deadline-paced-repeated-ledger-20261119-retained.json) ·
+[Paced fixture](../../../target/validation/capture-deadline-paced-repeated-ledger-20261119-fixture.patch)
+
+The first paced run's stopped replay matched 1,233 cuts, 978 ledger commits,
+two continuations and the recorded omissions. A separate receiver authenticated
+every cut and recovered the terminal cut on a fresh session. Both rollovers
+preserved station generations and later deliveries from all six stable stations.
+[Exact stopped replay](../../../target/validation/capture-deadline-paced-repeated-ledger-20261119-stopped-replay.json) ·
+[Signed paced comparison](../../../target/validation/capture-deadline-paced-repeated-ledger-20261119-signed/comparison.json)
+
+The 100 ms control matched the same 3,666 original packet identities and
+payloads. Both captures shut down normally with zero probe failures.
+The source lane closed without a reported failure. Direct motion refused
+a publication that had reached its lease boundary at authored monotonic
+second 71.750. The terminal journal expired the previously admitted PGA
+and PGV revision 277 at revision 278. An independent read-back found no
+active grid admitted at or after its lease expiry. The direct-motion lane
+refused 696 later batches and left three accepted batches unprocessed.
+Observed policy closed with `upstream_lost` after 504 cuts. Stopped replay
+refused the unaccounted grid history. The control establishes a separate
+lease-admission recovery gap. It retains the pressure and failed slices.
+[Paired packet and withdrawal audit](../../../target/validation/capture-deadline-smoothed-clock-loopback-20261119-paired-comparison.json) ·
+[Exact clock control](../../../target/validation/capture-deadline-smoothed-clock-loopback-20261119-fixture.patch)
+
+[PR #239](https://github.com/wellivea1/seismic-code/pull/239) merged at
+`f8a180d` with the exact tested tree. The local aggregate passed 2,626
+Rust tests and 410 Python tests. Hosted billing prevented all 24 jobs
+from starting. The integrated audit reports 20 of 96 capabilities
+implemented and zero invalid or stale rows.
+[Merge receipt](../../../target/validation/pr239-merged-main-20261119.json) ·
+[Exact aggregate](../../../target/validation/capture-probe-run-deadline-ci-2a06f16-20261119-execution.json) ·
+[Merged completion audit](../../../target/validation/capture-deadline-completion-f8a180d-20261119.json)
+
+The tested daemon also replayed all 4,805 original retained inputs on the
+pinned historical profile. The independent comparison verified all
+5,419 station frames and identified 45 added phase-criteria diagnostic
+fields relative to the earlier fixed replay. The aggregate byte count
+changed accordingly. The 235 detections, 45 pick payloads and both
+source updates matched. This is historical development evidence on
+authored processing clocks.
+[Retained replay](../../../target/validation/capture-deadline-native-retained-2a06f16-20261119.json) ·
+[Journal field audit](../../../target/validation/capture-deadline-native-retained-2a06f16-20261119-parity.json)
