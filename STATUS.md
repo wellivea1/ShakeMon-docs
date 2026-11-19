@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `bae3a7d`.
-The [clean local aggregate](../target/validation/regional-socket-local-magnitude-ci-bae3a7d-20261118-execution.json)
-passed 2,578 Rust tests with 42 skips and 410 Python tests with one deselection in 1,204.87 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `e23d1d6`.
+The [clean local aggregate](../target/validation/regional-displacement-warmup-ci-e23d1d6-20261118-execution.json)
+passed 2,578 Rust tests with 42 skips and 410 Python tests with one deselection in 1,228.75 s.
 The [independent receiver](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#independent-signed-conditional-source-decisions) authenticated eight local cuts for two authored sources, including two issues, two updates, scoped cancellation and expiry. The retained conditional source lacked compatible Mw and had negative nominal S lead.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
@@ -93,11 +93,11 @@ merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
   545/570/900 seconds. Scientific values, clocks, identities and lineage match.
 - The [merged native review](../target/validation/map-notices-native-validation-20261114.json) covers bounded map notices, waveform reachability and earlier compact/wide/DPI checks.
 - The [native console and regional map](design/2026-11-18-native-ui-and-map-review.md) from `998a58a` is integrated at `d859678`. The [combined Windows demo](../target/validation/regional-native-combined-screens-20261118.json) rendered 2,646 of 4,060 authored PGA cells, retained all 751 original values and reported zero perimeter cells. The [combined six-station archive](../target/validation/regional-native-combined-archive-t900-20261118.json) reproduced four PGA and two PGV cells, with exact values, quality and contributing stations on the 16 common grid cells at T+900 s. The [adaptive event footprint](design/2026-11-18-native-ui-and-map-review.md#earthquake-specific-model-coverage) at local `ca56404` follows the BA08 source domain and preserves pinned replay grids. The [Ogasawara stress test](evidence/reports/2026-11-18-ogasawara-map-stress.md) verified 645 waveform records. The native replay at local `88daa825` now maps all 2,281 JMA station intensities with inspection and rewind.
-- Preserve draft [PR #212](https://github.com/wellivea1/seismic-code/pull/212),
-  `codex/graticule-chrome-clearance` at `584d5fa3da55a7000ad56c97bd2ab2d5c4ac1e1e`.
-  Its 204 console tests and strict Clippy pass; final native pan/zoom follow-through
-  and a clean aggregate remain pending. Do not treat it as merged or let another
-  UI-polish sequence displace continuous-runtime work.
+- Draft [PR #212](https://github.com/wellivea1/seismic-code/pull/212) has four verified
+  [native fit, pan and zoom captures](../target/validation/pr212-graticule-native-readiness-20261118.json) for `584d5fa`.
+  Its standalone [aggregate](../target/validation/pr212-graticule-merge-ci-584d5fa-20261118-execution.json)
+  stopped on inherited `RUSTSEC-2026-0543`. Combined `6a5cb92` carries both PR heads,
+  the chrono replacement, the newer map behavior and all three graticule regressions.
 - The [publishing boundary](policies/PUBLISHING.md) remains private.
 
 ## Scientific dependencies and limits
@@ -123,7 +123,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 580](../target/validation/pr214-hosted580-refusal-20261118.json) ended for `bae3a7d` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 579](../target/validation/pr214-hosted579-refusal-20261118.json).
+[Hosted run 581](../target/validation/pr214-hosted581-refusal-20261118.json) ended for `e23d1d6` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 580](../target/validation/pr214-hosted580-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -147,4 +147,4 @@ primary where available.
 
 Published `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed.
 
-Published `bae3a7d` [binds magnitude to the admitted socket journal](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-socket-waveforms-and-source-magnitude). The retained run verified 1,134 originals, 647 usable waveform windows and 262 signed policy views and produced no source. Local `e23d1d6` [validated the 0.075 Hz response with 90 s of observed history](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#low-frequency-response-warmup-and-displacement-feasibility) and checked 378,248 native samples against SciPy. The [exact local aggregate](../target/validation/regional-displacement-warmup-ci-e23d1d6-20261118.log) is running. Next, implement the pole-preserving displacement conversion with an explicit startup and measure its source-conditioned P windows before evaluating Mw.
+Local `c5fdcaa` [measures native displacement](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#native-recorded-displacement-and-source-conditioned-coverage). The 4,805 original deliveries produced 687,400 eligible displacement samples with unchanged detector, motion and source products. Amplitude exclusions and startup withheld samples at all four source-assigned onsets. The [displacement aggregate](../target/validation/regional-native-displacement-ci-c5fdcaa-20261118.log) is running. The maintainer authorized normal merges when ready. Use the combined tree after exact focused and aggregate checks, then develop a measured phase-window and startup approach for the remaining Mw work.
