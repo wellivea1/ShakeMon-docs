@@ -722,8 +722,10 @@ observer killed after authenticating cut 6 reverified its interrupted
 transcript and authenticated terminal cut 7 through the restarted relay.
 [Concurrent producer and interrupted observer](../../../target/validation/regional-policy-takeover-concurrent-9e01a74-20261119.json)
 
-The exact integrated `9e01a74` tree is running the full aggregate on the
-published `6b20029` base. [Integrated aggregate](../../../target/validation/regional-policy-takeover-aggregate-9e01a74-20261119.log)
+Published `2be8b35` matches the verified `9e01a74` tree after local CI passed
+2,610 Rust tests and 410 Python tests. GitHub billing prevented all 24 hosted
+jobs in each workflow from starting. The merge used the authorized exact
+local aggregate. [PR #226](https://github.com/wellivea1/seismic-code/pull/226) · [Exact aggregate](../../../target/validation/regional-policy-takeover-aggregate-9e01a74-20261119-execution.json) · [Hosted PR result](../../../target/validation/pr226-hosted606-refusal-20261119.json) · [Hosted main result](../../../target/validation/pr226-main607-refusal-20261119.json) · [Main tree confirmation](../../../target/validation/pr226-merged-main-20261119.json)
 
 ### Signed handoff to the successor authority
 
@@ -754,3 +756,7 @@ verified run sent the explicit ascending sequence and left the original
 fixture and policy bytes intact. This is component evidence on local producer
 and receiver clocks.
 [New issue through the linked relay](../../../target/validation/signed-regional-successor-live-issue-ca007d5-20261119.json)
+
+Integrated candidate `f191ee8` matches that verified handoff tree on published
+`2be8b35` and is running the full aggregate.
+[Integrated handoff aggregate](../../../target/validation/signed-regional-successor-aggregate-f191ee8-20261119.log)
