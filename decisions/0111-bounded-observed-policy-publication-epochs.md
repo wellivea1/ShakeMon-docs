@@ -1,6 +1,6 @@
 # ADR-0111 — Bounded observed policy publication epochs
 
-Proposed for the retained regional development path on 2026-11-19. The observed
+Accepted for the retained regional development path on 2026-11-19. The observed
 policy producer, stopped replay, and signed relay jointly own this format.
 
 ## Context
@@ -45,5 +45,6 @@ decision owner and operational qualification remain separate work.
 The authored integration verified expiry across a cut boundary using earlier
 evidence. A separately launched receiver authenticated nine cuts, including
 three issue and expiry pairs, and recovered the terminal cut in a fresh
-session. Exact retained input and full aggregate evidence follow in the
-consolidated report. [Authored evidence](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#signed-policy-publication-across-storage-epochs)
+session. The retained loopback authenticated all 1,170 cuts across three epochs and
+matched every cut in stopped replay. The full aggregate passed on the exact
+tree published as `8a2d066`. [Authored evidence](../evidence/reports/2026-11-17-recorded-native-physical-triplets.md#signed-policy-publication-across-storage-epochs)
