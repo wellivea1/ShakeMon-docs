@@ -1453,3 +1453,40 @@ occupied 100,311 bytes. The separate byte and commit quotas are 32 MiB and
 1,024 commits. The next pressure check should reach the actual byte-bounded
 handoff boundary with the signed receiver and confirm the terminal outcome.
 This is finite authored component evidence with unqualified UTC.
+
+[PR #237](https://github.com/wellivea1/seismic-code/pull/237) merged at
+`71996b1` with the verified candidate tree. The exact local aggregate passed
+2,623 Rust and 410 Python tests. GitHub Actions refused all 24 hosted jobs
+before any steps for billing. The completion audit records 20 of 96
+implemented and zero invalid or stale rows.
+[Exact aggregate](../../../target/validation/observed-policy-terminal-retirement-ci-1b182d8-20261119-execution.json) ·
+[Published tree receipt](../../../target/validation/pr237-merged-main-20261119.json) ·
+[Completion audit](../../../target/validation/observed-policy-terminal-retirement-completion-71996b1-20261119.json)
+
+### Durable observed decision storage pressure and signed handoff
+
+A longer authored two-receiver loopback first stopped at the flat station
+journal. The lossless gzip rerun verified all 1,956 packets. Its station
+journal closed at 17,683,170 stored bytes. The native source and direct-motion
+lanes closed without a reported failure. The observed policy stopped when
+the 32 MiB decision ledger could no longer reserve the next commit. The 510
+acknowledged commits occupied 33,402,002 bytes. The policy had published
+545 complete cuts and recorded its own terminal state as unconfirmed.
+
+One independent receiver authenticated all 545 complete cuts, and a fresh
+receiver reconstructed the same last cut. The full transcript used an
+explicit 128 MiB output budget after the default 64 MiB transcript filled.
+[Exploratory fixture patch](../../../target/validation/observed-policy-ledger-budget-gzip-fixture-20261119.patch) ·
+[Gzip loopback result](../../../target/validation/observed-policy-ledger-budget-gzip-probe-20261119.json) ·
+[Independent signed prefix](../../../target/validation/observed-policy-ledger-budget-sign-complete-20261119/comparison.json)
+
+The explicit handoff used an exact copy of the exhausted policy publication
+and preserved every original object. Its signed cut 546 expired the old
+active decision with the original identity and `clock_epoch_changed`.
+A separate receiver followed the link into a distinct decision authority
+and received a fresh issue at cut 2 while the successor producer was
+running. The new scope used 66 authored single-station frames; continued
+six-station coverage and automatic rollover remain unverified. Both scopes
+were local component evidence with unqualified clocks and public warnings
+disabled.
+[Signed handoff receipt](../../../target/validation/observed-policy-ledger-budget-signed-handoff-20261119.json)
