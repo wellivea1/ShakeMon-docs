@@ -1059,3 +1059,59 @@ starting in both hosted runs. [Merged PR](https://github.com/wellivea1/seismic-c
 [Exact aggregate](../../../target/validation/regional-observation-retry-ci-272581d-20261119-execution.json) ·
 [Completion audit](../../../target/validation/regional-observation-retry-completion-2acfa1a-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr230-merged-main-20261119.json)
+
+### Regional source witness-capacity recovery
+
+The regional source gives candidate and original-pick witness exhaustion a
+fixed monotonic retry one observation window after it first withholds an
+eligible new parent. The pending cut closes any current source products.
+Fresh arrivals cannot extend the cut. Registered witnesses still recognize
+exact repeats and refuse rewrites during their leases. After the cut,
+previously unseen parents must have been produced at or after that cut.
+The refusal counter counts withheld arrivals, including repeated arrivals
+whose identities had never been registered. Station processing continues
+through the source deferral.
+
+The authored backend regression exercises each production limit of 512
+witnesses. It verifies the one-time withdrawal of four current source
+products, an exact duplicate and a conflicting registered parent during
+saturation, and the rejection of an expired candidate before the capacity
+check. New parents remain withheld one nanosecond before the fixed cut, and
+fresh parents are admitted at the cut. The pick case also exercises global
+invalidation while recovery is pending.
+[Focused source checks](../../../target/validation/regional-witness-retry-focused-provenance-20261119.log) ·
+[Strict source and daemon Clippy](../../../target/validation/regional-witness-retry-clippy-fc6153d-20261119.log)
+
+The private pressure build reduced the candidate and pick limits to 16
+and four, respectively. It reused all 25 descriptor rows of the 900-second
+recorded development run and its authored processing clocks. A separate
+three-segment prefix on the published predecessor used the same reduced
+limits. Its source stopped at 68.828393 s with an original-pick capacity
+refusal and was still unavailable at finalization at 122.900000 s.
+The candidate deferred at the same first cut and resumed at the first
+eligible replay cut at 98.900000 s. Later deferrals resumed exactly at
+204.000000, 437.100000 and 486.100000 s. In all, two pick and two candidate
+deferrals withheld 49 parent arrivals, and each scheduled cut was exactly
+30 s after the corresponding deferral.
+
+Both candidate runs preserved all 4,805 deliveries, 5,419 physical frames,
+235 candidate envelopes and 45 pick envelopes. The pressure run reproduced
+the four-station fit at 535.500000 s and its expiry at 550.500000 s with
+fresh parent provenance. All eight source products matched in scientific
+values, assignments, revisions and publication clocks. The pressure
+limits had their own consumed configuration and publisher identities.
+The ordinary configuration reproduced all 26 published journal files
+byte for byte. These are development replay checks.
+[Pressure and normal replay comparison](../../../target/validation/regional-witness-retry-parity-fc6153d-20261119.json) ·
+[Published predecessor prefix](../../../target/validation/regional-witness-predecessor-095c9f2-20261119.json) ·
+[Reduced-limit build](../../../target/validation/regional-witness-pressure-build-df01ba3-20261119.json)
+
+The published `bc8f2e4` tree matches the exact local aggregate with 2,615 Rust
+and 410 Python tests. GitHub blocked 23 jobs for billing. The remaining
+macOS job was canceled without a runner. The merged revision has 20 of 96
+capabilities implemented and zero invalid or stale completion rows.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/231) ·
+[Exact aggregate](../../../target/validation/regional-witness-retry-ci-fc6153d-20261119-execution.json) ·
+[Hosted check receipt](../../../target/validation/regional-witness-retry-hosted-44551373316-20261119.json) ·
+[Completion audit](../../../target/validation/regional-witness-retry-completion-bc8f2e4-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr231-merged-main-20261119.json)
