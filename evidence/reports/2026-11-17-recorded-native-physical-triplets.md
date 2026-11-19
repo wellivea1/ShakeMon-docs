@@ -1416,3 +1416,40 @@ verify that acknowledgement while preserving original revisions and
 preventing identity reuse.
 [Decision capacity boundary](../../../target/validation/observed-policy-grid-gap-native-unpaced-20261119-final.log) ·
 [Longer-lease control](../../../target/validation/observed-policy-grid-gap-recovery-control-20261119.json)
+
+[PR #236](https://github.com/wellivea1/seismic-code/pull/236) merged at
+`25275b5` with the verified candidate tree. Its exact local aggregate passed
+2,622 Rust and 410 Python tests. GitHub Actions refused all 24 hosted jobs
+before any steps for billing. The completion audit records 20 of 96
+implemented and zero invalid or stale rows.
+[Exact aggregate](../../../target/validation/observed-policy-grid-gap-ci-e44c072-20261119-execution.json) ·
+[Published tree receipt](../../../target/validation/pr236-merged-main-20261119.json) ·
+[Completion audit](../../../target/validation/observed-policy-gap-completion-25275b5-20261119.json)
+
+### Acknowledged retirement of terminal observed decisions
+
+Draft [PR #237](https://github.com/wellivea1/seismic-code/pull/237) applies the existing terminal-prune command at the
+64-record working limit. The next grid follows a separate acknowledged cut
+that retires the oldest terminal revision. The decision allocator and original
+history survive. The relay verifies the command's revision, check clock and
+durable acknowledgement, then reconstructs and verifies the checkpoint.
+
+The short-lease two-receiver loopback verified 1,146 authored packets and
+processed 353 grid inputs. The inbox accounted for 34 omitted grids across
+two overloaded intervals. The policy lane closed normally. Stopped replay
+reconstructed all 430 cuts, 413 decision revisions and 422 ledger commits.
+An independently running receiver authenticated 70 distinct issued identities
+and seven retirements with no allocator change during a retirement. A fresh
+process recovered the same terminal cut. The new daemon also reproduced the
+earlier 130-cut no-gap history and the five-cut gap history. Focused tests and
+strict Clippy passed. Full CI is pending on the draft.
+[Exact source and comparison](../../../target/validation/observed-policy-terminal-retirement-verified-tree-20261119.json) ·
+[Loopback result](../../../target/validation/observed-policy-retired-terminal-native-20261119.json) ·
+[Stopped replay](../../../target/validation/observed-policy-terminal-retirement-stopped-20261119.json) ·
+[Independent receiver](../../../target/validation/observed-policy-terminal-retirement-signed-20261119/comparison.json)
+
+The 422 ledger commits occupied 24,590,962 bytes. The most recent commit
+occupied 100,311 bytes. The separate byte and commit quotas are 32 MiB and
+1,024 commits. The next pressure check should reach the actual byte-bounded
+handoff boundary with the signed receiver and confirm the terminal outcome.
+This is finite authored component evidence with unqualified UTC.
