@@ -791,3 +791,26 @@ eligible post-restart samples. The checkpoint restores confirmed frontiers.
 The successor filters start with a fresh clock and fresh signal history.
 The numerical check uses original sample times and separate local process
 clocks. [Native displacement bit reference](../../../target/validation/regional-six-station-linked-native-audit-f191ee8-20261119.json)
+
+### Fixed native replay on the linked handoff tree
+
+The `141ff2b` tree reran the original 4,805-input, 25-segment development
+series with the exact previous rolling source configuration. The delivery,
+235 detection and 45 pick payload digests match the earlier trace. All
+5,419 station frame identities and sample intervals match in order. The
+full station-frame digest differs on 28 frames, limited to waveform-health
+noise exposure, channel reasons and health levels. Source configuration,
+original artifacts and authored processing clocks remain pinned.
+[Fixed replay](../../../target/validation/regional-fixed-source-current-replay-f191ee8-20261119.json) · [Field comparison](../../../target/validation/regional-current-frame-diff-f191ee8-20261119.json)
+
+The current replay produced 33 indeterminate, ten S and two P pick products.
+Each of the eight exact-channel provider marks has a covering original
+capture and an assembled frame with some detector input. The closest native
+picks on the exact WSS and DJJ vertical sources were 0.344393 s and
+0.260394 s after their respective provider P marks. The WSS pick was native
+P. The DJJ pick remained indeterminate in the deterministic native trace.
+The existing conditional source branch interpreted it as P and used four
+native pick products in its active source assignment. The provider marks
+remain incomplete external references. These are descriptive sample-time
+differences on previously exposed development data with authored processing
+clocks. [Exact-channel coverage and original pick identities](../../../target/validation/regional-current-exact-phase-coverage-f191ee8-20261119.json)
