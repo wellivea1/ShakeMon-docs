@@ -1588,3 +1588,31 @@ refused all 24 jobs for that head before any steps.
 [Extended fixture log](../../../target/validation/observed-repeated-ledger-continuation-epoch-aware-20261119.log) ·
 [Earlier aggregate receipt](../../../target/validation/observed-ledger-continuation-ci-f377c13-20261119-execution.json) ·
 [Guarded hosted receipt](../../../target/validation/observed-ledger-continuation-hosted-44603941245-20261119.json)
+
+#### Retained capture deadline diagnostic
+
+A repeat on the guarded candidate retained the original journal on peer
+failure. Each route verified 1,317 records and reported a post-write
+capacity-probe failure at 200.019 seconds under its 200-second capture
+limit. The preceding observations showed more than 4 GB available and
+stayed below the configured file and byte ceilings. The post-write
+observation uses the earlier of the run deadline and its own timeout.
+At the recorded boundary, that path can report an expired run deadline
+as a storage probe failure.
+
+Stopped replay matched 994 policy cuts, 834 ledger commits, 764 decision
+revisions and both ledger continuations. It accounted for 68 omitted
+grid batches. The run used authored clocks and ended before its planned
+input completed. The raw-epoch comparison also yielded no complete
+result and recorded a missing-file error in the test fixture.
+
+[Retained duration diagnostic](../../../target/validation/observed-repeated-ledger-continuation-capture-boundary-incomplete-20261119.json) ·
+[Stopped replay](../../../target/validation/observed-repeated-ledger-continuation-flat-replay-20261119.json) ·
+[Raw-epoch comparison log](../../../target/validation/observed-repeated-ledger-continuation-bounded-raw-epochs-20261119.log)
+
+[PR #238](https://github.com/wellivea1/seismic-code/pull/238) merged at
+`016a4d0` with the tree exercised by the guarded aggregate. The aggregate
+passed 2,625 Rust tests and 410 Python tests, with 46 Rust skips and one
+Python deselection. Hosted billing prevented all 24 jobs from starting.
+[Merge receipt](../../../target/validation/pr238-merged-main-20261119.json) ·
+[Exact local aggregate](../../../target/validation/observed-ledger-continuation-ci-9a74516-20261119-execution.json)
