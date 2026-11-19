@@ -869,3 +869,88 @@ authorized exact-tree local check. [Merged PR](https://github.com/wellivea1/seis
 [Aggregate execution](../../../target/validation/native-phase-criteria-ci-72a2bbc-20261119-execution.json) ·
 [Hosted PR receipt](../../../target/validation/native-phase-criteria-hosted-44532208777-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr228-merged-main-20261119.json)
+
+### AIC boundary minima and three-component controls
+
+An isolated replay instrument read the actual canonical ZNE values under the
+same original inputs, settings and authored processing clocks. A separate
+reader verified 269,400 canonical vectors against 5,388 native frame hashes,
+then reconstructed the continuity and source times of the 260,058 samples
+offered to the detector. It reproduced every winning index and all 705
+score and variance values bit for bit across 235 AIC assessments. The full
+journal comparison accounted for the probe field and its byte count. All
+other original journal content matched. [Independent score and continuity audit](../../../target/validation/retained-aic-boundary-audit-5786c9d-20261119.json) ·
+[Instrumented replay and segment digests](../../../target/validation/retained-aic-probe-replay-20261119.json)
+
+There were 13 first-searched and 11 last-searched minima. Nine of the 24
+also met the existing 2.0 post-split to pre-split variance ratio. The WSS
+S-path minimum at sample 24,966 had a ratio of 0.404583. Its best interior
+split also failed at 0.429228. A fixed horizontal control summed the two
+orthogonal component variances and searched the same causal samples. It
+placed the minimum at interior sample 24,995, one sample before the
+crossing, and measured a ratio of 0.572042.
+
+Across the 81 candidates routed to S on the original pick history, the
+vertical refiner accepted 53 windows and the horizontal control accepted
+45. Four previously refused windows and 41 previously accepted windows
+passed under the control. Twelve vertical-pass windows failed under it.
+These are refinement outcomes at fixed crossings and histories on
+previously exposed development records. The comparisons use incomplete
+external phase marks and no adjudicated labels.
+
+### Native detector state at exact phase marks
+
+The sample immediately preceding each of the eight provider marks was
+eligible and consumed. The vertical detector was quiet at all four P marks
+and triggered at all four S marks. At DJJ, GR2 and SPF the trigger at the
+S mark began at the same crossing nearest the station's P mark. The WSS
+S mark had its own trigger. The sample-time bounds below describe the
+trigger containing the mark on the published causal trace.
+
+| Station | Trigger start from S mark (s) | Exclusive end from S mark (s) |
+| --- | ---: | ---: |
+| DJJ | -0.597606 | 13.222394 |
+| GR2 | -1.768607 | 3.291393 |
+| SPF | -2.145607 | 8.834391 |
+| WSS | -0.169607 | 3.930393 |
+
+[Consumed samples and trigger identities](../../../target/validation/retained-native-trigger-history-5786c9d-20261119.json)
+
+The fixed-axis comparison used the same Baer–Kradolfer configuration,
+admission and resets independently on Z, N and E. Its Z arm matched all
+260,058 sample dispositions, 235 crossings and all reported crossing,
+peak and threshold bits. N yielded 337 proposals and E yielded 215.
+Outside the existing 150-second catalog-origin exclusion the counts were
+47 on Z, 82 on N and 42 on E. Those intervals carry unknown event labels.
+At the GR2 S mark, E's nearest crossing was 0.471393 s later, while Z's
+nearest crossing was 1.768607 s earlier. Z remained closest at WSS.
+DJJ and SPF retained earlier proposals on each axis. The control evaluated
+individual proposal streams without changing phase assessment, source
+admission or any selected configuration.
+[Matched directional proposal control](../../../target/validation/retained-axis-trigger-control-5786c9d-20261119.json)
+
+### Terminal refusal for insufficient scored capacity
+
+The refiner now distinguishes a permanent sample-capacity deficit from
+waiting for causal context. With the default segment length at 25 Hz, the
+latest-retained mode can score at most 38 samples and the crossing-aligned
+mode at most 39. Both require 41. The focused test verifies the terminal
+refusal before and after the post-crossing time and covers an overflowing
+segment requirement. The physical-station regression processed three
+successive candidates with a one-entry pending limit. Each carried its
+terminal capacity reason, and the next candidate proceeded.
+
+The `5829979` build used the fixed 50 Hz replay and reproduced all
+26 original journal files byte for byte. This covers 4,805 deliveries,
+5,419 frames, 235 detection products, 45 pick products and both source
+updates. [Exact replay parity](../../../target/validation/finite-refinement-capacity-parity-5829979-20261119.json) ·
+[Focused tests](../../../target/validation/finite-refinement-capacity-focused-20261119.log) ·
+[Strict Clippy](../../../target/validation/finite-refinement-capacity-clippy-5829979-20261119.log)
+
+Published `a9347ed` matches the candidate tree tested by the local
+`cargo xtask ci` run, which passed 2,613 Rust and 410 Python tests.
+GitHub billing prevented all 24 jobs from starting in each hosted run.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/229) ·
+[Exact aggregate](../../../target/validation/finite-refinement-capacity-ci-5829979-20261119-execution.json) ·
+[Published completion audit](../../../target/validation/finite-refinement-capacity-completion-a9347ed-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr229-merged-main-20261119.json)
