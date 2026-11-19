@@ -954,3 +954,63 @@ GitHub billing prevented all 24 jobs from starting in each hosted run.
 [Exact aggregate](../../../target/validation/finite-refinement-capacity-ci-5829979-20261119-execution.json) ·
 [Published completion audit](../../../target/validation/finite-refinement-capacity-completion-a9347ed-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr229-merged-main-20261119.json)
+
+### Causal phase assessment of retained horizontal proposals
+
+An offline control rebuilt the native AIC, energy and phase assessments
+from the original canonical vectors, resets and frame clocks on the
+`a9347ed` source tree. It reproduced the original 235 phase dispositions,
+including the scored minima, covariance and accepted amplitude-ratio bits.
+Each additional N or E proposal used the original station history available
+before its assessment frame. A reset cleared one pending proposal and
+both arms assessed the other 551. The arms used the same causal window,
+covariance cutoff and thresholds. One refined on the original vertical
+input and the other on the triggering axis.
+
+| Refiner input | S assessments | S assessments outside the original catalog-origin guard |
+| --- | ---: | ---: |
+| Vertical | 23 | 6 |
+| Triggering axis | 41 | 14 |
+
+Both arms supported the same 23 S assessments. The triggering-axis arm
+supported 18 additional assessments. The original 150-second origin guard
+defines exposure with unknown event labels. These counts describe unselected
+proposals on previously exposed development inputs.
+
+At GR2, the exact east-channel proposal crossed 0.471393 s after the
+provider S mark. The existing vertical refiner estimated its onset
+0.511393 s after the mark. The earlier native episode was already available
+at assessment. GR2's rectilinearity was 0.710309, horizontality was
+0.996762 and the horizontal-to-vertical growth ratio was 5.099959. The
+assessment became available 3.841393 s after the mark on the authored replay
+clock. The WSS east proposal failed both arms, at the vertical variance
+check and at the triggering-axis arm's rectilinearity check.
+[Original histories and paired phase outcomes](../../../target/validation/retained-axis-phase-control-a9347ed-20261119.json) ·
+[Offline runner build and repeated output](../../../target/validation/retained-axis-phase-control-build-a9347ed-20261119.json)
+
+### Recorded source admission of the GR2 S control
+
+A private daemon build ran the canonical east detector on the original GR2
+samples and presented the single pinned crossing to the existing native
+picker and regional source consumer. It verified the exact crossing value,
+peak, threshold and onset and preserved the original station episode.
+The comparison matched all 4,805 deliveries, 5,419 physical frames, 235
+original candidate envelopes and 45 original pick envelopes. The GR2 S
+was the additional pick. Its publication preceded the first source
+publication by 1.041607 s on the authored replay clock.
+
+The regional source admitted the GR2 S, raising its observation count from
+45 to 46. Its eight source lifecycle envelopes matched the baseline.
+The active fit and expiry carried the original four P assignments. Fit
+work rose from 839,298 to 900,285 evaluations across two extra updates.
+
+At the original source geometry, the GR2 P residual and the two declared
+velocities determine the S travel time along the same receiver path. The
+verified GR2 S had a +0.634631 s residual against the configured 0.300 s
+tolerance. The triggering-axis onset from the offline arm had a +0.494631 s
+residual at the same fit. The incomplete provider mark had a +0.123238 s
+residual there. These comparisons retain the original point-source model,
+coordinates and clocks on one exposed development event.
+[Matched source admission, residuals and work](../../../target/validation/retained-axis-source-control-audit-a9347ed-20261119.json) ·
+[Isolated daemon build](../../../target/validation/retained-axis-source-control-build-20261119.json) ·
+[Recorded replay and journal digests](../../../target/validation/retained-axis-source-control-replay-20261119.json)
