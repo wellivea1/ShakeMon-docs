@@ -757,9 +757,8 @@ fixture and policy bytes intact. This is component evidence on local producer
 and receiver clocks.
 [New issue through the linked relay](../../../target/validation/signed-regional-successor-live-issue-ca007d5-20261119.json)
 
-Integrated candidate `f191ee8` matches that verified handoff tree on published
-`2be8b35` and is running the full aggregate.
-[Integrated handoff aggregate](../../../target/validation/signed-regional-successor-aggregate-f191ee8-20261119.log)
+Published `141ff2b` matches the verified `f191ee8` handoff tree. The exact
+aggregate passed 2,611 Rust tests and 410 Python tests. GitHub billing stopped both hosted workflows before their first step. The merge used the authorized exact local aggregate. [PR #227](https://github.com/wellivea1/seismic-code/pull/227) · [Exact aggregate](../../../target/validation/signed-regional-successor-aggregate-f191ee8-20261119-execution.json) · [Hosted PR result](../../../target/validation/pr227-hosted608-refusal-20261119.json) · [Hosted main result](../../../target/validation/pr227-main609-refusal-20261119.json) · [Main tree confirmation](../../../target/validation/pr227-merged-main-20261119.json)
 
 ### Linked policy and native checkpoint across six stations
 
