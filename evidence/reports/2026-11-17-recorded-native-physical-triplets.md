@@ -1334,8 +1334,7 @@ site-arrival parents at the pause. It restored 30 current receiver
 entries without a station reset. On the authored monotonic schedule,
 source admission paused at 11.25 s, resumed at 41.25 s and published a
 fresh native source identity at 45.25 s. The follow-up fixture holds
-the clock while that deferral reaches the journal. Full local CI is
-queued for the draft head.
+the clock while that deferral reaches the journal. The exact head passed full local CI.
 [Focused current fixture](../../../target/validation/regional-receiver-decision-fixed-cut-20261119.log) ·
 [Original epoch control](../../../target/validation/regional-receiver-decision-epoch-control-20261119.json)
 
@@ -1361,3 +1360,59 @@ evidence and identified continuous recovery, qualified clocks,
 calibrated native science, provider authorization and operational
 delivery as open. Its suggested numerical targets are proposals.
 [External code and evidence review](../../../target/validation/shakemon-live-alerting-antigravity-neon-review-20261119.md)
+
+The published `1282706` tree preserves the focused waveform test
+and passed 2,621 Rust tests and 410 Python tests. No hosted job started
+because GitHub blocked all 24 for billing. The completion audit remains
+at 20 of 96 implemented with zero invalid or stale rows.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/235) ·
+[Exact aggregate](../../../target/validation/regional-receiver-decision-continuity-ci-1180527-20261119-execution.json) ·
+[Completion audit](../../../target/validation/regional-receiver-decision-continuity-completion-1282706-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr235-merged-main-20261119.json)
+
+### Observed-policy recovery after grid admission pressure
+
+The paced and unpaced controls matched all 1,146 original payloads,
+transport arrival readings and normalized metadata identities. Native
+source publication, receiver deferral, reopening and fresh source
+publication matched on the authored clock. At 250 ms projection pacing
+the policy processed 71 inputs and closed with zero refusals. The
+unpaced arm processed 209 inputs and refused 162 before closing its
+policy lane. Source and motion completed their scoped work in both arms.
+[Matched input comparison](../../../target/validation/observed-policy-matched-pair-20261119.json)
+
+Draft [PR #236](https://github.com/wellivea1/seismic-code/pull/236) preserves the 16-slot and 16 MiB policy inbox
+bounds. It records contiguous omitted ranges when the queue overflows,
+withdraws the current decision and resumes evaluation from a fresh
+grid. The original direct-motion journal retains the omitted inputs.
+The signed relay checks the gap and its unscored evaluation. Stopped
+replay reconstructs the exact range, service clocks, cuts and
+acknowledged ledger.
+
+The controlled stall used 19 original authored grid updates from the
+unpaced loopback. It paused consumption after the first issue. Sixteen
+queued inputs and one refused input formed the gap at grids 2 through
+18. Cut 3 cancelled the initial decision. Grid 19 issued a distinct
+decision at cut 4. A separate relay and receiver authenticated all five
+cuts across three epochs, and a fresh receiver recovered the terminal
+cut. The stopped replay reproduced all five cuts and six ledger
+commits. The new reader also reproduced all 130 cuts in the earlier
+closed paced history. Focused daemon, custody and replay checks and
+strict eewd Clippy passed.
+[Controlled input stall](../../../target/validation/observed-policy-gap-controlled-stall-20261119.json) ·
+[Independent signed comparison](../../../target/validation/observed-policy-gap-independent-20261119-controlled/comparison.json) ·
+[Earlier stopped policy](../../../target/validation/observed-policy-gap-replays-published-no-gap-20261119.json) ·
+[Focused validation](../../../target/validation/observed-policy-grid-gap-focused-matched-threads-20261119.log)
+
+An unpaced short-lease run recorded a 17-input gap and continued
+processing. It later stopped on the separate local decision capacity
+after processing 335 grid batches. The observed policy holds at most
+64 decision identities, including terminal identities. A longer-lease
+authored control completed the same 1,146 packets and reproduced its
+391 policy cuts, with no grid omissions on that run. The next
+engineering action is to integrate durable terminal pruning using the
+existing decision command. The signed relay and stopped replay must
+verify that acknowledgement while preserving original revisions and
+preventing identity reuse.
+[Decision capacity boundary](../../../target/validation/observed-policy-grid-gap-native-unpaced-20261119-final.log) ·
+[Longer-lease control](../../../target/validation/observed-policy-grid-gap-recovery-control-20261119.json)
