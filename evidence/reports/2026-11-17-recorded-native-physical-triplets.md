@@ -760,3 +760,35 @@ and receiver clocks.
 Integrated candidate `f191ee8` matches that verified handoff tree on published
 `2be8b35` and is running the full aggregate.
 [Integrated handoff aggregate](../../../target/validation/signed-regional-successor-aggregate-f191ee8-20261119.log)
+
+### Linked policy and native checkpoint across six stations
+
+On the integrated `f191ee8` tree, two loopback routes sent the pinned 210-second
+retained waveform plan at sample pace with a process interruption at the
+105-second split. The original daemon captured 553 exact waveform packets
+across DJJ, GR2, GSC, PASC, SPF and WSS. It was killed with confirmed
+checkpoint 97 and no result. A separate receiver authenticated all 126
+published cuts before it was killed. Both the checkpoint and the complete
+interrupted transcript were retained. [Run and native checkpoint](../../../target/validation/regional-six-station-signed-checkpoint-restart-f191ee8-20261119.json)
+
+The successor started with the pinned checkpoint and policy cut in the same
+daemon invocation. It reverified 553 original captures, restored six native
+frontiers and captured the remaining 581 original packets. The sealed
+journal records 563 deliveries and 18 whole packets withheld against an
+uncertain prior outcome, three per station. Every new capture has a recorded
+disposition. The producer confirmed terminal closure.
+[Independent custody audit](../../../target/validation/regional-six-station-linked-custody-f191ee8-20261119.json)
+
+The independent observer reverified its 126 previous scoped cuts,
+authenticated retirement cut 127, and matched all 127 original successor
+view payloads under the distinct authority. Neither natural-record scope
+submitted a decision revision under the fresh local host clocks. The
+authored live issue exercised previously remains a separate result.
+[Signed comparison](../../../target/validation/regional-six-station-linked-signed-audit-f191ee8-20261119.json)
+
+The independent ObsPy scalar reconstruction matched all 563 delivered raw
+sample vectors, 1,732 native displacement vectors and 139 peaks over 13,900
+eligible post-restart samples. The checkpoint restores confirmed frontiers.
+The successor filters start with a fresh clock and fresh signal history.
+The numerical check uses original sample times and separate local process
+clocks. [Native displacement bit reference](../../../target/validation/regional-six-station-linked-native-audit-f191ee8-20261119.json)
