@@ -10,9 +10,9 @@ orders regional runtime/state → measured native science → independent signed
 shadow delivery → scale and remaining completion. Operational qualification is
 separate; intermediate PRs and component counts do not complete this goal.
 
-[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `abece27`.
-The [clean local aggregate](../target/validation/regional-local-magnitude-ci-abece27-20261118-execution.json)
-passed 2,578 Rust tests with 41 skips and 410 Python tests with one deselection in 1,248.77 s.
+[Draft PR #214](https://github.com/wellivea1/seismic-code/pull/214) is published at `bae3a7d`.
+The [clean local aggregate](../target/validation/regional-socket-local-magnitude-ci-bae3a7d-20261118-execution.json)
+passed 2,578 Rust tests with 42 skips and 410 Python tests with one deselection in 1,204.87 s.
 The [independent receiver](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#independent-signed-conditional-source-decisions) authenticated eight local cuts for two authored sources, including two issues, two updates, scoped cancellation and expiry. The retained conditional source lacked compatible Mw and had negative nominal S lead.
 The [two-route retained-waveform loopback](../target/validation/regional-capture-successors-bounded-io-retained-loopback-20261118.json) verified 79 originals and admitted 78 deliveries across two GR2 capture grants and one WSS grant. GR2 withdrew its old motion revision before successor delivery. WSS processed 18 records between grants without resetting. [Authored scale](../target/validation/regional-capture-successors-bounded-io-64-stations-20261118.log) processed 768 originals at 64 stations across two connections.
 The [closed-epoch loopback](../target/validation/regional-closed-epoch-series-loopback-20261118.json) verified 49 raw receipts across two runs, withheld one exact repeat and recorded unknown loss at the session change. The [six-station replay](../target/validation/regional-closed-epoch-six-station-scale-20261118.json) verified 357 originals on an authored schedule. The [raw-rotation loopback](../target/validation/regional-rotated-raw-series-loopback-20261118.json) verified 49 GR2 frames across seven directories under the original capture limits.
@@ -123,7 +123,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 579](../target/validation/pr214-hosted579-refusal-20261118.json) ended for `abece27` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 578](../target/validation/pr214-hosted578-refusal-20261118.json).
+[Hosted run 580](../target/validation/pr214-hosted580-refusal-20261118.json) ended for `bae3a7d` with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 579](../target/validation/pr214-hosted579-refusal-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -147,4 +147,4 @@ primary where available.
 
 Published `3b93c13` [recovers the regional source after rolling saturation](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#recovery-from-rolling-source-saturation). The authored loopback resumed at the exact monotonic retry cut while both peers were quiet. The [retained parity audit](../target/validation/regional-source-deferral-parity-20261118.json) and separate [independent signed receiver](../target/validation/regional-source-deferral-signed-3b93c13-20261118.log) passed.
 
-Published `abece27` [reported six provisional ML revisions from retained waveforms](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#provisional-local-magnitude-on-the-recorded-regional-timeline). The first estimate was 9.222 s after nominal S on the authored clock. Integrated `bae3a7d` [binds magnitude to the admitted socket journal](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-socket-waveforms-and-source-magnitude). A two-route authored run published 12 magnitude revisions and withdrew the affected magnitude. The six-station retained run verified 1,134 originals, 647 usable waveform windows and all 262 signed policy views. It produced no source. The [exact local aggregate](../target/validation/regional-socket-local-magnitude-ci-bae3a7d-20261118.log) is running. Next, qualify a separate low-frequency displacement input on the exact retained response epochs before evaluating a causal Mw contender.
+Published `bae3a7d` [binds magnitude to the admitted socket journal](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#verified-socket-waveforms-and-source-magnitude). The retained run verified 1,134 originals, 647 usable waveform windows and 262 signed policy views and produced no source. Local `e23d1d6` [validated the 0.075 Hz response with 90 s of observed history](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#low-frequency-response-warmup-and-displacement-feasibility) and checked 378,248 native samples against SciPy. The [exact local aggregate](../target/validation/regional-displacement-warmup-ci-e23d1d6-20261118.log) is running. Next, implement the pole-preserving displacement conversion with an explicit startup and measure its source-conditioned P windows before evaluating Mw.
