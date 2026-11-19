@@ -88,10 +88,56 @@ Neither replay supplied an estimated magnitude. Nearest-origin comparisons are
 descriptive and event assignments remain unadjudicated.
 [Existing point-geometry publication rule](../../../crates/eew-backend/src/source.rs)
 
-The next bounded science check traces the earlier PASC onset history through the
-fixed causal frames and compares it with the existing exact-mark detector-state
-diagnostics for the later interval. Adjudicated references, continuous review
-exposure, protected evaluation, calibration and prospective timing remain open.
+## Onset history and sustained triggers
+
+The sealed replay reconstructed the history routes for all 413 scored
+crossings and joined all 12 reference marks to the actual detector sample.
+The earlier PASC crossing inherited an indeterminate pick 35.06 seconds
+old, within the selected 60-second episode. With the same scored sample
+window, covariance and amplitude growth, forcing first-arrival assessment
+produced the same rectilinearity refusal, 0.612177 against 0.7. Across both
+intervals the forcing control changed 18 S assessments to indeterminate and
+produced zero P assessments among the 166 originally subsequent arrivals.
+[Observed routes and trigger bounds](../../../target/validation/native-development-onset-history-0c7f079-20261119.json) ·
+[Paired first-arrival control](../../../target/validation/native-development-axis-comparison-0c7f079-20261119.json)
+
+All six nominal S arrivals fell inside an active vertical trigger. Five
+shared the preceding P-near trigger. In the earlier interval, this trigger
+started 10.428 seconds before the PASC S mark and 11.266 seconds before the
+GR2 S mark. The independent north and east detectors were also already
+triggered above their configured threshold at both marks. In the later
+interval, WSS opened its own vertical trigger but rejected refinement
+because the AIC minimum reached the scored boundary.
+[Per-axis detector states at the marks](../../../target/validation/native-development-axis-mark-states-0c7f079-20261119.json)
+
+The directional control used the same canonical vectors, thresholds, resets,
+causal windows and pre-assessment station history. The earlier vector probe
+matched all 4,937 deliveries and 5,422 native station frames, with only
+private vector diagnostics and corresponding byte totals added. Both arms
+reproduced all 413 native phase dispositions, then assessed each independent
+north or east proposal using either the vertical or the proposing axis
+for AIC. Unmatched counts use the same catalog context masks as the census.
+[Vector digest and product parity](../../../target/validation/native-development-earlier-axis-parity-20261119.json)
+
+| UTC interval | Horizontal proposals | S assessments with vertical AIC | S assessments with proposing-axis AIC | Catalog-unmatched S assessments, vertical / proposing axis |
+| --- | ---: | ---: | ---: | ---: |
+| 04:58–05:13 | 499 | 27 | 30 | 19 / 19 |
+| 17:08–17:23 | 552 | 23 | 41 | 11 / 23 |
+
+Neither horizontal detector opened a proposal near the two earlier S
+marks. Across both intervals only the previously observed east GR2 proposal
+was classified S inside an exact reference proximity window. It refined
+at +0.511393 seconds using vertical AIC and +0.371393 seconds using east
+AIC. These unselected controls characterize sample-time coverage and extra
+proposals. Phase accuracy, false-pick rates and source or alert impact remain
+unverified.
+[Directional comparison and reproduction](../../../target/validation/native-development-axis-comparison-0c7f079-20261119.json)
+
+The next bounded science experiment looks for S-phase evidence while a
+detector holds an existing trigger. Use both complete intervals and retain
+the causal observation wait and proposal counts over catalog-unmatched
+exposure. Adjudicated references, protected evaluation, calibration and
+prospective timing remain open.
 
 ## Reproduction
 
