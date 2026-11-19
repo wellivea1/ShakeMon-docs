@@ -1750,6 +1750,13 @@ reported zero decision revisions.
 [Retained waveform execution](../../../target/validation/regional-motion-lease-retained-900-c7a939f-20261119.json) ·
 [Retained motion and station audit](../../../target/validation/regional-motion-lease-retained-900-c7a939f-20261119-original-parents.json)
 
+A follow-up checked all 1,157 cut hashes through the authenticated terminal
+cut and verified their evaluation and grid-reference bytes. Of 1,155 grid
+cuts, 1,154 recorded an observed-motion cell with no value and zero
+contributing inputs. One cut had no reference. Every policy score was
+unavailable. The upstream station and grid eligibility diagnosis remains open.
+[Policy score audit](../../../target/validation/regional-motion-lease-retained-900-zero-revision-audit-20261119.json)
+
 Stopped replay matched the retained run's 1,157 cuts, 1,155 inputs,
 3,471 content objects and original terminal cut. Both ledger commits
 matched.

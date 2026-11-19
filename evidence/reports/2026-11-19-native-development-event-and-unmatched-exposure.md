@@ -199,11 +199,13 @@ was unavailable. This is incomplete waveform and reference evidence from
 exposed development inputs with authored availability clocks.
 [Station geometry check](../../../target/validation/native-held-trigger-control-20261119/strict-station-aperture.json)
 
-The combined candidate is in draft review. The exact Windows aggregate is
-in progress. GitHub billing refused all 24 hosted jobs before any steps
-started. Broader station coverage, protected calibration, qualified
-prospective timing and independent live delivery remain open.
-[Draft PR #241](https://github.com/wellivea1/seismic-code/pull/241) ·
+[PR #241](https://github.com/wellivea1/seismic-code/pull/241) merged at
+`0efb146` with the exact tested tree. The Windows aggregate passed 2,630
+Rust and 410 Python tests. GitHub billing refused all 24 hosted jobs before
+any steps started. Broader station coverage, protected calibration,
+qualified prospective timing and independent live delivery remain open.
+[Merge receipt](../../../target/validation/native-held-trigger-control-20261119/pr241-merged-main.json) ·
+[Exact aggregate](../../../target/validation/native-held-trigger-control-20261119/combined-ci-cd446ad-execution.json) ·
 [Hosted refusal receipt](../../../target/validation/native-held-trigger-control-20261119/pr241-hosted-refusal.json)
 
 ## Reproduction
