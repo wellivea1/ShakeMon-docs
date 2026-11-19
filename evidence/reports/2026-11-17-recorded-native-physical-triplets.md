@@ -1533,3 +1533,37 @@ replay and strict Clippy checks passed. The full aggregate is running.
 [Long-run result](../../../target/validation/observed-ledger-automatic-continuation-loopback-20261119.json) ·
 [Independent signed comparison](../../../target/validation/observed-ledger-continuation-signed-20261119/comparison.json) ·
 [Staged clock retirement](../../../target/validation/observed-ledger-continuation-clock-retirement-20261119.json)
+
+#### Publication lock across live ledger continuation
+
+The regional policy now holds a publication-wide lock over the entire
+writer lifetime. Explicit clock retirement checks the lock before it
+stages the predecessor. The per-ledger lock can be released during
+rollover without allowing a second authority to start from that live
+publication. The focused contention and strict Clippy checks passed.
+
+The guarded run matched all 1,956 packet payloads and closed normally
+with 734 independently signed cuts and 641 replayed ledger commits.
+The signed cut 540 continued the exact acknowledged owner. The run
+accounted for 51 omitted grid inputs. Independent station journal
+inspection counted nine deliveries at each of the six stable stations
+between the rollover evaluation and acknowledgement and 72 each after
+acknowledgement. All retained station generations stayed at zero.
+These times are authored service clocks with unqualified UTC.
+
+A staged restart from cut 540 copied the exact published prefix, verified
+the sealed older segment and expired the active decision at cut 541. The
+receiver followed the signed link and authenticated a fresh issue from a
+separate authored single-station successor at cut 2. The final draft
+moves the lock regression module below implementation items and keeps
+the exercised production source. Exact-head full CI is queued.
+[Guarded exact proof](../../../target/validation/observed-ledger-continuation-guarded-proof-9a74516-20261119.json) ·
+[Independent station window](../../../target/validation/observed-ledger-continuation-guard-station-window-20261119.json) ·
+[Staged restart receipt](../../../target/validation/observed-ledger-continuation-guard-clock-retirement-20261119.json)
+
+An extended authored probe reached 925 policy cuts after one rollover.
+The single-epoch direct-motion journal exhausted its aggregate data
+budget at 58,774,805 stored bytes. The probe recorded upstream loss in
+the observed policy. The subsequent run sets the existing direct-motion
+journal epoch option to exercise a second decision-ledger rollover.
+[Direct-motion capacity finding](../../../target/validation/observed-repeated-ledger-continuation-20261119.log)
