@@ -1173,3 +1173,74 @@ stale rows.
 [Hosted job receipt](../../../target/validation/regional-source-receiver-reset-hosted-44557201224-20261119.json) ·
 [Completion audit](../../../target/validation/regional-source-receiver-reset-completion-6083808-20261119.json) ·
 [Published tree receipt](../../../target/validation/pr232-merged-main-20261119.json)
+
+### Regional receiver retirement within a StationXML document
+
+Receiver admission now receives the prior finalized sample start from the
+same assembler check that classifies late records. The source marks a
+finite channel epoch as eligible for retirement after its end is at least
+one source onset window behind that finalized sample start. It removes
+the epoch once the current source receipt UTC is also a full window past
+the end. The sample proof is scoped to the exact delivery and metadata
+group. The source retains that proof for later admissions, including
+admissions from another station. Open-ended epochs keep their original
+lifetime rules. Existing source products retain their accepted provenance,
+and candidate and pick identity witnesses keep their existing leases.
+
+The authored StationXML contains 87 successive triplet epochs and 261
+channel epochs. The predecessor refused the 257th accepted waveform.
+The source now admits all 261 channel epochs and normally retains 96.
+An authored forward UTC step at sample second 10 retains all 33
+registered receiver entries. An authored backward UTC step at
+second 32 temporarily retains 99 entries. The next ordinary clock cut
+restores the 96-entry bound. The first waveform remains late when
+repeated on a new sequence at a later monotonic cut with UTC set back.
+[Repeated-epoch and UTC-step checks](../../../target/validation/regional-receiver-expiry-focused-20261119.log)
+
+The live localhost test captures and verifies 262 packets, including the
+late repeat. It closes the source journal with zero refused or
+unprocessed source batches and 96 receiver entries. The source consumes
+the earlier finalized sample cut through the ordinary socket and
+recorded ingress paths.
+[Live receiver turnover check](../../../target/validation/regional-receiver-expiry-loopback-final-20261119.log)
+
+A separate two-station control lets one station advance through the
+same 87 triplet epochs while the other remains quiet. All three finite
+receiver epochs at the quiet station remain registered. Its support
+has no later finalized sample proof.
+[Lagging station isolation](../../../target/validation/regional-receiver-expiry-lagging-station-e5693b3-20261119.log)
+
+A six-station authored control still reaches the receiver bound when
+every retained epoch is recent. At sample second 14, the 257th
+accepted waveform, REG02 HHN, could not register its receiver epoch.
+The source stayed unavailable at 256 retained entries while station
+processing accepted 72 further records at sample seconds 45 through 48.
+An open-ended final epoch reproduced the same refusal and supplied four
+fresh records with the exact omitted epoch. The current live worker
+caches the last offered receiver identity before the source consumes it.
+Recoverable deferral must restore admission for that still-active epoch.
+[Six-station recent-epoch pressure](../../../target/validation/regional-receiver-active-capacity-audit-e5693b3-20261119.log) ·
+[Continued receipt of the omitted epoch](../../../target/validation/regional-receiver-active-capacity-same-epoch-20261119.log)
+
+The 900-second development replay used a compressed local scratch
+directory and a derived index with a 512 MiB free-space reserve after
+the original 1 GiB reserve refused further output. The derivative
+reused all original segment rows, capture references, source settings
+and processing clocks. The 25 output segments and finalization matched
+after accounting for their derived input-index digests. The restart
+regression separately checks restored in-memory progress and exact
+serialized observation and waveform equality. The release build matches
+the replayed executable after normalizing the linker timestamps and
+debug identifier.
+[Cold restart check](../../../target/validation/regional-receiver-expiry-cold-frontier-focused-20261119.log) ·
+[Retained replay comparison](../../../target/validation/regional-receiver-expiry-parity-21f5bf5-20261119.json)
+
+The published `183b1a7` tree matches the local aggregate with 2,618 Rust
+and 410 Python tests. GitHub blocked 23 jobs for billing and canceled the macOS job without a runner.
+The completion check reports 20 of 96 requirements implemented
+and zero invalid or stale rows.
+[Merged PR](https://github.com/wellivea1/seismic-code/pull/233) ·
+[Exact aggregate](../../../target/validation/regional-receiver-expiry-ci-21f5bf5-20261119-execution.json) ·
+[Hosted job receipt](../../../target/validation/regional-receiver-expiry-hosted-44567089961-20261119.json) ·
+[Completion audit](../../../target/validation/regional-receiver-expiry-completion-183b1a7-20261119.json) ·
+[Published tree receipt](../../../target/validation/pr233-merged-main-20261119.json)
