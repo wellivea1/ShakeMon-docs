@@ -1695,3 +1695,71 @@ source updates matched. This is historical development evidence on
 authored processing clocks.
 [Retained replay](../../../target/validation/capture-deadline-native-retained-2a06f16-20261119.json) ·
 [Journal field audit](../../../target/validation/capture-deadline-native-retained-2a06f16-20261119-parity.json)
+
+#### Recovery at a missed direct-motion publication lease
+
+[PR #240](https://github.com/wellivea1/seismic-code/pull/240) accounts
+for leases expiring during regional calculation or at journal admission.
+It withholds the unadmitted projection, withdraws the last admitted heads,
+and projects again from inputs still within their original leases.
+The focused regression tests both boundaries at equality. The stopped
+reader checks lease clocks, input binding, exact withdrawal bodies, and
+the recorded miss count. Strict backend and daemon Clippy passed.
+[Focused backend tests](../../../target/validation/regional-motion-lease-backend-20261119.log) ·
+[Replay tests](../../../target/validation/regional-motion-lease-replay-verified-20261119.log)
+
+The revised 100 ms control matched all 3,666 original packets in the
+previous failed trial. At the same authored monotonic cut, 71.750 s, the
+worker recorded the missed admission and expired the two confirmed grids.
+Fresh PGA and PGV revision-one grids followed on the same authored clock
+reading, each using six original station inputs. The audit checked all
+2,464 active grid revisions for actual lease validity. Direct motion
+processed all 1,232 accepted batches and closed with zero refusals.
+Source processing also closed. Observed policy recorded 1,245 cuts, two
+ledger rollovers and 272 explicit pressure omissions. Stopped replay
+matched 985 original commits and reproduced the recorded recovery.
+[Matched recovery audit](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119-audit.json) ·
+[Exact original and replay](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119.json) ·
+[Authored fixture](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119-fixture.patch)
+
+On the prior journal the revised reader matched 1,233 cuts, 978 commits
+and the old terminal digest. Both source clocks are authored.
+[Prior format read-back](../../../target/validation/regional-motion-lease-prior-reader-c7a939f-20261119.json)
+
+A separate receiver authenticated all 1,245 cuts and recovered the
+terminal cut in a fresh session. The parent audit matched 17,730 grid
+references to original station-motion bodies and their lease deadlines.
+Signed cut 508 used the original recovered PGA revision one. Its site
+score had insufficient support and it issued no decision. The same
+grid episode reached support at revision ten, and authenticated cut
+517 recorded an authored issue. The recorded recovery does not
+qualify field warning timing.
+[Independent signed transcript check](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119-signed/comparison.json) ·
+[Original station lineage](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119-original-parents.json) ·
+[Recovered grid through policy and receiver](../../../target/validation/regional-motion-lease-recovery-smoothed-20261119-signed-recovered-grid.json)
+
+The separate 900-second retained-waveform loopback verified 4,805 originals
+through eight finite capture grants. Direct motion processed all 3,061
+batches. A separate audit checked 5,419 original station revisions,
+2,308 active grids and 13,808 original station-motion bindings. Observed
+policy processed all 1,155 offered grid batches. Overlapping receiver
+sessions authenticated all 1,157 cuts, and the fresh session recovered
+the terminal cut. The original sample times, authored one-times sender
+pacing, and actual local service clocks remain distinct. This trial
+reported zero decision revisions.
+[Retained waveform execution](../../../target/validation/regional-motion-lease-retained-900-c7a939f-20261119.json) ·
+[Retained motion and station audit](../../../target/validation/regional-motion-lease-retained-900-c7a939f-20261119-original-parents.json)
+
+Stopped replay matched the retained run's 1,157 cuts, 1,155 inputs,
+3,471 content objects and original terminal cut. Both ledger commits
+matched.
+[Retained stopped replay](../../../target/validation/regional-motion-lease-retained-900-c7a939f-20261119-stopped-replay.json)
+
+[PR #240](https://github.com/wellivea1/seismic-code/pull/240) merged at
+`0c7f079` with the exact tested tree. The Windows aggregate passed 2,628
+Rust and 410 Python tests. All 24 hosted jobs were refused before any steps
+because of billing. The merged completion audit reports 20 of 96 required
+capabilities implemented and zero invalid or stale rows.
+[Merge receipt](../../../target/validation/pr240-merged-main-20261119.json) ·
+[Exact aggregate](../../../target/validation/regional-motion-lease-ci-c7a939f-20261119-execution.json) ·
+[Merged audit](../../../target/validation/regional-motion-lease-completion-0c7f079-20261119.json)
