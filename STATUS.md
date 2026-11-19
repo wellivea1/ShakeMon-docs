@@ -73,20 +73,15 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The [1× historical-clock drill](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#historical-waveform-stream-at-1-on-18-november) issued once, updated six times and expired once on 43 GR2 originals. The receiver verified 31 signed snapshots. Sending 68 historical originals under the current host clock produced zero decisions. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/regional-scoped-jma-integrated-assessment-20261118.json)
+The [roadmap assessment](../target/validation/exact-response-preparation-completion-final-7a06a94-20261118.json)
 records 20 implemented / 59 partial / 17 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
 
-Main/primary source remains the [PR #211](https://github.com/wellivea1/seismic-code/pull/211)
-merge `f3dba6cc693ce44a56b3c1f0ee175c970df96abe`, tree
-`702c2838e4365f06c16727ab46e4de8566b8b749`, identical to tested
-`559156c07d5f758038e0a638448604de710c3c96`;
-[checkpoint](../target/validation/map-notices-merged-validation-20261114.json).
+[PR 215](https://github.com/wellivea1/seismic-code/pull/215) merged into `main` at `a6be871`. The [remote merge receipt](../target/validation/pr215-merged-main-20261118.json) verifies the tested `7a06a94` tree exactly. The [local aggregate](../target/validation/exact-response-preparation-ci-7a06a94-20261118-execution.json) passed 2,589 Rust and 410 Python tests, with 42 Rust skips and one Python deselection.
 
-- The [main aggregate](../target/validation/map-notices-final-integrated-ci-20261114-execution.json)
-  passed 2378 Rust / 25 skips and 410 Python / one deselected.
+- The earlier [map notice checkpoint](../target/validation/map-notices-merged-validation-20261114.json) at `f3dba6c` passed 2,378 Rust and 410 Python tests. [Exact aggregate](../target/validation/map-notices-final-integrated-ci-20261114-execution.json)
 - [Windows ASan](../target/validation/repair-ui-phase-local-asan-20261114/retained-binaries.json)
   retains all 64 protocol tests and 100,000 cases each for StationXML/configuration.
   Other platforms/sanitizer targets remain gaps.
@@ -124,7 +119,7 @@ The default historical client still uses /5. Clocks, source selection and prospe
 
 ## Standing lanes and external dependencies
 
-[Hosted run 582](../target/validation/pr214-pr212-combined-hosted-6a5cb92-20261118.json) ended for the combined revision with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 581](../target/validation/pr214-hosted581-refusal-20261118.json).
+[Hosted PR run 584](../target/validation/pr215-hosted584-refusal-20261118.json) and [main run 585](https://github.com/wellivea1/seismic-code/actions/runs/44456977283) each ended with zero executed steps across 24 jobs. GitHub cited a payment or spending-limit refusal, as in [run 582](../target/validation/pr214-pr212-combined-hosted-6a5cb92-20261118.json).
 
 The maintainer requests local checks; the existing
 [local-evidence fallback](implementation/ci-and-branch-protection.md) remains.
@@ -150,4 +145,4 @@ Published `3b93c13` [recovers the regional source after rolling saturation](evid
 
 Local `223fc61` [corrected waveform health exposure](../target/validation/assembled-health-replay-223fc61-20261118.json), with independent agreement on 16,232 channel windows. Local `bde1e88` adds response-qualified displacement startup. The [full retained comparison](../target/validation/qualified-displacement-startup-replay-bde1e88-20261118.json) verifies 787,000 eligible samples and all 5,750 original products at the same impulse limits and health exclusions. The [sealed native prefix](../target/validation/qualified-displacement-source-prefix-bde1e88-20261118.json) confirms 80 DJJ reference P samples and 103 at the original source publication, including 54 within the external P window. The other three source-assigned stations supply zero. The [integrated aggregate](../target/validation/qualified-displacement-ci-bde1e88-20261118-execution.json) passed. [Short outlier controls](../target/validation/causal-short-outlier-controls-20261118.json) refused clearing exclusions from waveform shape. Local `9ad9d32` keeps [unconfirmed short samples outside the peak](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#short-outlier-controls-and-pending-displacement-samples). The [retained check](../target/validation/displacement-pending-tail-replay-9ad9d32-20261118.json) verified the corrected peak and all original products. The [guard aggregate](../target/validation/displacement-pending-tail-ci-9ad9d32-20261118-execution.json) passed. Local `f5979e3` verifies [130,200 samples](../target/validation/prepared-live-displacement-bit-reference-f5979e3-20261118.json) over six local socket stations and [266 independent signed policy cuts](../target/validation/prepared-live-displacement-signed-f5979e3-20261118.json). The [bounds](../target/validation/prepared-live-displacement-capacity-f5979e3-20261118.json) have 2.727 seconds of preparation headroom and 250,342 stored-data bytes. The [aggregate](../target/validation/prepared-live-displacement-ci-f5979e3-20261118-execution.json) passed.
 
-Draft [PR 215](https://github.com/wellivea1/seismic-code/pull/215) carries local `7a06a94`. Its [retained loopback](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#shared-response-preparation-across-pinned-epochs) preserved the 18 original epoch bindings and matched 130,200 eligible samples and all 262 signed observed-policy cuts. Preparation reused 14 calculations and completed in 75.213 seconds. The [capacity receipt](../target/validation/exact-response-preparation-capacity-7a06a94-20261118.json) records 44.787 seconds of preparation headroom and 293,610 stored-data bytes. [Hosted run 584](../target/validation/pr215-hosted584-refusal-20261118.json) executed zero steps. Complete the [exact local aggregate](../target/validation/exact-response-preparation-ci-7a06a94-20261118.log) and verify PR readiness through the existing repository controls.
+The [merged retained loopback](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#shared-response-preparation-across-pinned-epochs) preserved 18 epoch bindings, 130,200 native samples and all 262 signed observed-policy cuts. Preparation took 75.213 seconds and left 44.787 seconds of headroom. The journal has 293,610 stored-data bytes free on this run. Exercise the six-station journal on the retained 1× schedule with gzip level 3 and verify original event bytes, bounded queue delay and recovery. [Capacity receipt](../target/validation/exact-response-preparation-capacity-7a06a94-20261118.json) · [Offline encoding comparison](../target/validation/regional-gzip-encoding-comparison-20261118/7a06a94-output.txt)
