@@ -133,11 +133,78 @@ proposals. Phase accuracy, false-pick rates and source or alert impact remain
 unverified.
 [Directional comparison and reproduction](../../../target/validation/native-development-axis-comparison-0c7f079-20261119.json)
 
-The next bounded science experiment looks for S-phase evidence while a
-detector holds an existing trigger. Use both complete intervals and retain
-the causal observation wait and proposal counts over catalog-unmatched
-exposure. Adjudicated references, protected evaluation, calibration and
-prospective timing remain open.
+## Secondary arrivals during a sustained trigger
+
+The fixed development control required the entire one-second pre-boundary
+and half-second post-boundary span to lie inside one continuous native
+vertical trigger. It proposed an arrival at the first qualifying change
+in horizontal and vertical energy. The horizontal mean-square had to
+triple and grow at least twice as much as the vertical mean-square. One
+second of debounce separated proposals. The two arms used the existing
+crossing-aligned AIC and three-component S assessment. One refined the
+vertical signal and one refined the horizontal norm.
+[Experiment specification](../../../target/validation/native-held-trigger-control-20261119/plan.json)
+
+Across both complete intervals the Rust control produced 32 proposals.
+Three were in catalog-unmatched exposure. An independent Python comparison
+matched the order, sample bounds and growth bits of all 32. The vertical
+AIC arm supported six S assessments in the earlier interval and one in
+the later interval. The horizontal norm arm supported seven in the earlier
+interval and zero in the later interval. All supported assessments had
+preceding native onset history available. All were in catalog context.
+[Offline census](../../../target/validation/native-held-trigger-control-20261119/offline-summary.json) ·
+[Independent numerical comparison](../../../target/validation/native-held-trigger-control-20261119/proposal-reference-parity.json)
+
+The opt-in native station mode uses the vertical AIC arm. It publishes a
+distinct candidate and S pick after the entire window and keeps the primary
+picker's own history. The native daemon at `7611e24` reproduced all 9,742
+normalized records, 10,841 station frames, 413 primary candidates and 94
+primary picks and published the seven experimental S picks. With the option
+omitted, all 26 earlier journal files matched the published baseline byte
+for byte. All seven proposals waited 500 ms after the sample boundary.
+The two nominal earlier matches were 47.606 ms before the PASC mark and
+145.607 ms before the GR2 mark. Authored replay availability was +4.824 s
+and +2.874393 s, respectively.
+[Exact native comparison](../../../target/validation/native-held-trigger-control-20261119/native-audit-7611e24.json)
+
+The earlier source lane hit the configured 100,000-evaluation per-fit
+limit at monotonic 564.848393 s and closed. The station lane kept producing
+picks. The combined revision `cd446ad` distinguishes numerical exhaustion
+from structural capacity failure. A full single-fit refusal charges the
+attempt, withdraws current source products and waits one observation
+window. A focused regression checked withdrawal, the exact quiet retry
+boundary, and a new fit using only fresh observations. The existing
+per-fit, rolling, and deadline bounds apply.
+[Focused source tests](../../../target/validation/native-held-trigger-control-20261119/source-recovery-tests.log)
+
+In the matched `cd446ad` replay the same cut emitted `fit_evaluations`,
+withdrew the prior heads and resumed 19.998 ms after the planned
+monotonic retry at 594.848393 s. The source stayed available through
+finalization and admitted all 55 earlier observations. The later interval
+admitted all 46. Both intervals reproduced their complete station trace
+and all seven additional S picks.
+[Integrated replay](../../../target/validation/native-held-trigger-control-20261119/native-audit-cd446ad.json) ·
+[Exact recovery and classified-only source control](../../../target/validation/native-held-trigger-control-20261119/source-recovery-and-strict.json)
+
+Excluding indeterminate picks preserved the exact station outputs and
+admitted 18 classified observations. The earlier replay formed one tentative
+source, revised it twice and expired it. The birth used three P picks
+and one secondary S pick across four stations. The final revision used
+three P picks and three secondary S picks across five stations with zero
+assumed phases. The origin moved from +1.795 s to +0.671 s relative to the
+nominal catalog origin. The point geometry was withheld at gaps of
+342.80° and 346.41°. The same stations have a 351.54° gap around that
+nominal catalog origin using their original StationXML epochs. Magnitude
+was unavailable. This is incomplete waveform and reference evidence from
+exposed development inputs with authored availability clocks.
+[Station geometry check](../../../target/validation/native-held-trigger-control-20261119/strict-station-aperture.json)
+
+The combined candidate is in draft review. The exact Windows aggregate is
+in progress. GitHub billing refused all 24 hosted jobs before any steps
+started. Broader station coverage, protected calibration, qualified
+prospective timing and independent live delivery remain open.
+[Draft PR #241](https://github.com/wellivea1/seismic-code/pull/241) ·
+[Hosted refusal receipt](../../../target/validation/native-held-trigger-control-20261119/pr241-hosted-refusal.json)
 
 ## Reproduction
 
