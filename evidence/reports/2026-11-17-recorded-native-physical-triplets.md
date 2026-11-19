@@ -1567,3 +1567,24 @@ budget at 58,774,805 stored bytes. The probe recorded upstream loss in
 the observed policy. The subsequent run sets the existing direct-motion
 journal epoch option to exercise a second decision-ledger rollover.
 [Direct-motion capacity finding](../../../target/validation/observed-repeated-ledger-continuation-20261119.log)
+
+#### Repeated ledger continuation and capture probe
+
+With three configured direct-motion journal epochs, an extended authored
+loopback recorded two decision-ledger continuations and published 1,029
+complete policy cuts. The observed policy closed with no reported
+failure, and the source and direct-motion journals closed. Raw capture
+stopped with a capacity-probe failure after verifying 2,746 records.
+The test peer expected 2,748 deliveries at that point. This diagnostic
+did not retain a full stopped replay or independent signed receiver
+transcript for the extended run. The repaired probe preserves the full
+run result and journal on a peer failure so the capture boundary can be
+diagnosed independently.
+
+The unguarded candidate passed all 2,624 Rust and 410 Python checks. The
+local aggregate has started on the exact guarded head. Hosted billing
+refused all 24 jobs for that head before any steps.
+[Repeated rollover diagnostic](../../../target/validation/observed-repeated-ledger-continuation-two-rollover-diagnostic-20261119.json) ·
+[Extended fixture log](../../../target/validation/observed-repeated-ledger-continuation-epoch-aware-20261119.log) ·
+[Earlier aggregate receipt](../../../target/validation/observed-ledger-continuation-ci-f377c13-20261119-execution.json) ·
+[Guarded hosted receipt](../../../target/validation/observed-ledger-continuation-hosted-44603941245-20261119.json)
