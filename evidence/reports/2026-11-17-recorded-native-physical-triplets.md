@@ -1754,8 +1754,19 @@ A follow-up checked all 1,157 cut hashes through the authenticated terminal
 cut and verified their evaluation and grid-reference bytes. Of 1,155 grid
 cuts, 1,154 recorded an observed-motion cell with no value and zero
 contributing inputs. One cut had no reference. Every policy score was
-unavailable. The upstream station and grid eligibility diagnosis remains open.
-[Policy score audit](../../../target/validation/regional-motion-lease-retained-900-zero-revision-audit-20261119.json)
+unavailable. Each of the 1,154 site references bound the exact original
+PGA grid payload. Across 2,308 active PGA/PGV grids, all 11,811 available
+station bindings were over the 600-second sample-age limit. Their ages were
+305,612,249.218 to 305,612,257.901 seconds because the sample UTC remained
+in 2017 and the service UTC was in 2026. The remaining 1,991 bindings had
+no measurement. Absent samples, amplitude exclusions, conversion warmup
+and unavailable canonical input account for them. The age gate excluded
+the measured inputs before spatial weighting. An analytic calculation
+setting aside only that age exclusion finds in-radius station support
+for 1,120 nominal-site cuts per measure. The count describes spatial
+eligibility alone. The original live run produced zero decisions.
+[Policy score audit](../../../target/validation/regional-motion-lease-retained-900-zero-revision-audit-20261119.json) ·
+[Original grid and sample-age audit](../../../target/validation/regional-motion-lease-retained-age-audit-20261119.json)
 
 Stopped replay matched the retained run's 1,157 cuts, 1,155 inputs,
 3,471 content objects and original terminal cut. Both ledger commits
@@ -1770,3 +1781,37 @@ capabilities implemented and zero invalid or stale rows.
 [Merge receipt](../../../target/validation/pr240-merged-main-20261119.json) ·
 [Exact aggregate](../../../target/validation/regional-motion-lease-ci-c7a939f-20261119-execution.json) ·
 [Merged audit](../../../target/validation/regional-motion-lease-completion-0c7f079-20261119.json)
+
+### Signed recorded policy after cumulative memory saturation
+
+The historical-clock control used the original waveform samples, sealed
+authored processing times and the same motion rules and test policy thresholds
+as the retained host-clock run. The authored site's acquisition and
+revision times were set in the historical clock domain. Independent
+calculation on the first 800 deliveries matched 463 PGA and 463 PGV grids
+with 1,532 supported cells per measure. It verified 1,042 exact original
+grid references in the site's assessments, including 880 values.
+[Original execution](../../../target/validation/recorded-policy-clock-control-earlier-prefix-0efb146-20261119.json) ·
+[Grid and site audit](../../../target/validation/recorded-policy-clock-control-earlier-prefix-audit-final-20261119.json)
+
+The control closed 522 policy cuts. Their complete product arrays occupy
+89,586,943 cumulative bytes, crossing the original relay's 64 MiB
+working-set limit at cut 460. The original executable refused the
+finalized journal. Candidate `3753b75` indexes the checked rows and reads
+their pinned bytes when serving a snapshot. A separate same-host receiver
+authenticated all 522 original snapshots, including 69 test issues, 52
+updates, 66 expiries and three cancellations. A fresh receiver session
+recovered the original terminal snapshot. The focused regression refused
+a journal row changed after verification. The authored integration check
+and strict Clippy passed. This is recorded-clock engineering evidence.
+[Original refusal](../../../target/validation/recorded-policy-cut-index-original-refusal-20261119.json) ·
+[Independent signed receipt](../../../target/validation/recorded-policy-cut-index-signed-20261119.json) ·
+[Draft PR #242](https://github.com/wellivea1/seismic-code/pull/242)
+
+The two full 900-second historical-clock controls exceeded the recorded
+writer's 64 MiB per-file output limit after closing 12 and 15 files.
+These attempts used 100 deliveries per descriptor with the optional
+detailed station frame diagnostics disabled. Both stopped before
+finalization. Full historical-clock policy custody and provider-fed
+shadow operation remain open.
+[Output capacity results](../../../target/validation/recorded-policy-clock-control-capacity-20261119.json)
