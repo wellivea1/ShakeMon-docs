@@ -78,6 +78,12 @@ No LLM participates in scientific inference, alert policy or protective action.
 
 ## Work, checks and continuity
 
+Keep independent work moving concurrently with GPT-6.2-Sol at xhigh reasoning.
+Give each worker a distinct completion criterion or consumer, an isolated worktree,
+and an observable acceptance check. As a review lands, assign the next ready item.
+One integrator owns the combined candidate, shared status, matrix and publication.
+Consult the planning chat at full reviews or when a decision needs its input.
+
 Choose a consumer-visible increment on the continuous regional path. Preserve
 pending work in its branch; do not let another cosmetic UI sequence become the
 campaign. UI changes remain appropriate for concrete consumer defects,
