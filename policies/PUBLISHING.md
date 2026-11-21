@@ -47,6 +47,17 @@ hash-bound. This exception authorizes no other map, model, coefficient, provider
 payload, reference catalog, or external dataset. Any such addition requires a
 new deliberate policy and notice review.
 
+The native console currently embeds `assets/map-context/western-us/relief.png`
+and `assets/map-context/western-us/detail.json`. The exact local source export
+also includes their builder and README. All four paths fall outside the
+reviewed exception above. Two offline builds from the pinned inputs reproduced
+the exported asset bytes. The [local verification
+receipt](../../target/validation/western-us-map-release-boundary-d1f85bc-20261120.json)
+records their hashes and the original archive version files. Review the four
+paths and the root `NOTICE` before release. The [Natural Earth
+terms](https://www.naturalearthdata.com/about/terms-of-use/) include the
+upstream grant for North American road data, which the review must address.
+
 The following paths remain outside the public source archive:
 
 ```text
