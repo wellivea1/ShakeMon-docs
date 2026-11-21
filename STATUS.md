@@ -1,4 +1,4 @@
-# Project status — 2026-11-19
+# Project status — 2026-11-20
 
 ## Current goal and milestone
 
@@ -65,8 +65,8 @@ The [compressed socket run](evidence/reports/2026-11-17-recorded-native-physical
 At `b572b43`, [journal rollover](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#bounded-primary-journal-rollover) preserved all 357 originals across 84 files and recovered six frontiers from the second directory.
 
 The [host-clock policy](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#host-clock-policy-and-acknowledged-decisions) at `425479a` acknowledged 23 revisions on new authored input. The [1× historical-clock drill](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#historical-waveform-stream-at-1-on-18-november) issued once, updated six times and expired once on 43 GR2 originals. The receiver verified 31 signed snapshots. Sending 68 historical originals under the current host clock produced zero decisions. At `e1c3824`, [independent service-clock replay](../target/validation/regional-policy-measured-service-replay-20261117.json) matched 26 authored cuts and all 35 no-submit GR2 cuts. [Two fresh ledger repeats](../target/validation/regional-canonical-policy-ledger-repeat-20261117.json) matched every original commit and control byte for both runs.
-The [roadmap assessment](../target/validation/staggered-regional-grants-completion-12de61c-20261119.json)
-records 20 implemented / 59 partial / 17 not implemented, 96 required, zero
+The [local roadmap assessment](../target/validation/shakemon-parallel-completion-20261120.json)
+records 20 implemented / 61 partial / 15 not implemented, 96 required, zero
 invalid/stale and `software_complete=false`. Terrestrial and strong-motion channel support is partial.
 
 ## Last valid integrated checkpoint and pending work
@@ -92,7 +92,7 @@ invalid/stale and `software_complete=false`. Terrestrial and strong-motion chann
 
 | Item | Current recorded state |
 | --- | --- |
-| Matrix | [Current assessment](../target/validation/observed-policy-terminal-retirement-completion-71996b1-20261119.json) records 20 implemented, 59 partial, 17 not implemented and zero invalid or stale. Software incomplete. |
+| Matrix | The [local review](../target/validation/shakemon-combined-integration-review-3310d91-20261119.json) moves SC-CR-08 and SC-AP-05 to partial. The latest merged assessment at `0d68959` remains 20 implemented, 59 partial and 17 unimplemented. |
 | Gate A | Scoped counts /3 and physical /5 passes for exact recorded development families/configurations on Windows MSVC |
 | Native picking | Unselected; human/adjudicated labels and adequate event/continuous-noise evaluation remain absent |
 | Six-station path | The fixed exclusion arm admitted twelve observations and yielded no fit. The paired conditional arm fit four stations using three indeterminate picks as P, then the finite source reached its 64-update lifetime cap. [Scope and original parent audit](evidence/reports/2026-11-17-recorded-native-physical-triplets.md#conditional-p-interpretation-of-original-native-picks). |
