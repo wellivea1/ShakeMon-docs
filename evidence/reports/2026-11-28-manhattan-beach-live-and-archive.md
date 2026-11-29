@@ -60,6 +60,10 @@ The normal historical daemon at 14b17a3 admitted the fixed response under its ex
 
 The declaration review at `7427910` tightened the opt-in parser's handling of declaration placement, field order and standalone values. The exact original StationXML decoded to the same metadata, including all nine epoch and response identities. [Readback comparison](../../../../seismic-corpus-private/manhattan-beach-20261128/sequence-archive/validation-ascii-latin1-declaration-7427910/comparison-receipt.json) · [XML declaration grammar](https://www.w3.org/TR/xml/#sec-prolog-dtd)
 
+### Joint LAF and PDR archive replay
+
+At dcccc76, the ordinary Windows daemon admitted 92 original miniSEED records across the exact CI.LAF and CI.PDR triplets with one unmodified SCEDC StationXML snapshot. The explicit schema-6 mode shared the verified historical clock and retained separate response and publisher configurations. Each 50-sample motion window first appeared at its own modeled complete-record release. PDR began at 17:30:36.003100 UTC and was available at replay T+127.903100 s. LAF began at 17:30:36.008300 UTC and was available at T+127.998300 s. PDR matched ten independent PGA and PGV peak fields. LAF matched its retained full PGA and PGV values and produced the original unselected candidate and P pick. PDR stayed outside detection. The separate legacy PDR and RPV pipe controls and strict Clippy passed. This comparison preserves original sample UTC with unknown source clock accuracy and modeled release. [Exact joint and control execution](../../../target/validation/shakemon-laf-pdr-joint-dcccc76-20261129-142746/execution.json)
+
 ## GlobalQuake parity decisions
 
 Gemini 4 Neon (XHigh) reviewed a sanitized project brief through Antigravity at xhigh reasoning while acquisition was underway. The two consultations used the archived 0.11.0 source at `c96985c86d5f` and the documented v1.1.2 desktop workflows. Neither executed GlobalQuake or evaluated these new waveforms.
