@@ -353,6 +353,12 @@ A paired `c9f7b45` replay changed only the source policy for indeterminate asses
 
 All four products expired in order on the same IDs at the 15-second monotonic lease. The finite source track reached its 64-update lifetime limit after delivery 3,442, with 34 admitted observations and 791,670 successful evaluations. At that point all source heads had already expired. The journal recorded the source capacity refusal, and station processing completed all 4,805 deliveries and 45 picks. This exposes a limit of the finite recorded source profile when using it to measure a continuous regional workload. [Capacity and final counters](../../../target/validation/regional-indeterminate-as-p-source-control-20261118.json)
 
+#### Sensitivity of the WSS pick to delayed horizontal input
+
+Both retained arms for event 37829088 completed 25 sealed segments with 4,805 original deliveries and 5,419 station frames. All 4,804 unchanged deliveries matched in normalized identity and processing clock. In the baseline, the WSS P onset was 17:16:50.028393 UTC, 0.344393 s after the uncertain external P reference. The original pick published at modeled 17:16:52.788393 UTC. Both dependent windows offered 50 detector samples.
+
+The alternate schedule delayed only WSS HHE sequence 763 by 4.891607001 s. Seven later records overtook it. Sequence 764 exposed one skipped value, and the daemon withheld sequence 763 on arrival as reordered behind sequence 770. The corresponding deadline windows offered zero detector samples, and the original P and any nearby WSS replacement were absent. The full interval contained 235 candidates and 45 picks in the baseline and 233 candidates and 44 picks in the delayed arm. The baseline source diagnostic emitted one tentative source using one classified P and three assumed phases. The delayed arm emitted none. The two clocks are original corrected sample UTC and modeled complete-record availability. This is a historical sensitivity result on one labelled case. [Independent paired replay verification](../../../../seismic-corpus-private/shakemon-wss-paired-release-37829088-20261129/paired-wss-verified-receipt.json)
+
 ### Regional observation-window replay
 
 Integrated `36f0eca` gives recorded series an explicit `native_source_work_budget` selection. The selected regional publisher applies the existing limits over its observation window, ages out original-pick witnesses, and consumes the station owner's metadata retirement observations. The original finite profile remains the default.
