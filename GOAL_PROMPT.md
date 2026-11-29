@@ -15,6 +15,16 @@ ingests many sources, produces measured native scientific results, and connects
 evolving evidence to signed shadow decisions received independently of the UI.
 Continue through the full experimental software-complete release candidate.
 
+Make GlobalQuake parity the first delivery priority. Use the current public
+GlobalQuake desktop release for observable operator workflows and the pinned
+0.11.0 implementation for reproducible scientific comparisons. Start with a
+permitted regional feed in the desktop client, per-station health and waveforms,
+then event association, location and magnitude revisions, map wavefronts and
+shaking, and archive/replay. For each claimed comparison, identify both
+versions, station inputs, availability clocks, and measured results on the
+same event and quiet exposure. Record unsupported capabilities and coverage
+limits. Advance the remaining release criteria alongside independent work.
+
 Completion requires all of the following:
 
 - every required row in the [completion matrix](implementation/software-completion-matrix.md)
