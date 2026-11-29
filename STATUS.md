@@ -2,7 +2,7 @@
 
 ## Current goal and milestone
 
-Native desktop cut 85dc43b opens on Map + alert. Manhattan Beach replay verified three archived instruments and nine channels, and the Ogasawara replay displayed the reviewed origin and reported JMA points. [Final design language](../guide/design-language.md) · [Sketch and native views](../target/validation/operator-workspace-20261128/design-comparison.png)
+Native desktop cut b752683 completes Neon’s review of the map, alert and station workspaces. Windows replay verified the original nine-channel archive, actual gaps in the afternoon recording, 2,281 JMA reports and the 640 × 420 layout. [Design language](../guide/design-language.md) · [Sketch comparison](../target/validation/operator-workspace-20261128/final-comparison.png) · [Independent review and checks](../target/validation/operator-workspace-20261128/Neon-review-results.md)
 
 Deliver the continuous multi-source EEW objective, then all 96 required release
 criteria, applicable evidence and final `cargo xtask ci`, with
