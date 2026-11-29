@@ -26,7 +26,7 @@ Keep the existing engineering checks and acquisition restrictions. Southern Cali
 
 Protected detector selection, station/model calibration, adjudicated event and quiet exposure, monitored clocks and prospective independent receiver evidence remain open. Public warnings and automated protective action are disabled. The read-only review of the native display and the Windows tests cover their stated configurations. Device, accessibility, cross-platform and distribution gates remain separate. [Scientific exposure](evidence/reports/2026-11-19-native-development-event-and-unmatched-exposure.md) · [Existing CI fallback](implementation/ci-and-branch-protection.md)
 
-The separate current-site Watch branch requires two clock fixes before integration. Current status must expire at the assessment's own UTC deadline after a forward clock step, and delayed IPC delivery must consume the original lease before the console presents the result as current.
+The separate current-site Watch branch requires two clock fixes before integration. The UTC lease correction is staged at `b2baa23` on `codex/current-site-watch-clock`, based directly on `42af671`. It includes a forward-UTC-step regression and a daemon assertion against the stored assessment. Its Cargo checks are pending. The delayed IPC case also needs a supported conservative delivery-age bound. Planning is coordinating both fixes.
 
 ## One next bounded action
 
