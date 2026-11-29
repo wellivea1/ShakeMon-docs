@@ -2,7 +2,7 @@
 
 ## Current goal and milestone
 
-Native desktop cut b752683 completes Neon’s review of the map, alert and station workspaces. Windows replay verified the original nine-channel archive, actual gaps in the afternoon recording, 2,281 JMA reports and the 640 × 420 layout. [Design language](../guide/design-language.md) · [Sketch comparison](../target/validation/operator-workspace-20261128/final-comparison.png) · [Independent review and checks](../target/validation/operator-workspace-20261128/Neon-review-results.md)
+Native desktop 817ded0 adds saved Map + alert, Station explorer and Network monitor layouts. The Windows client reopened all three presets and a custom Waveforms home, and the compact setup preserved the live card. [First-run design](../guide/design-language.md#first-launch-and-startup-layout) · [Nine-channel array](../target/validation/native-setup-20261128/delivered/retained-array.png) · [Console checks](../target/validation/native-setup-20261128/test-package.log). Native desktop cut b752683 completes Neon’s review of the map, alert and station workspaces. Windows replay verified the original nine-channel archive, actual gaps in the afternoon recording, 2,281 JMA reports and the 640 × 420 layout. [Design language](../guide/design-language.md) · [Sketch comparison](../target/validation/operator-workspace-20261128/final-comparison.png) · [Independent review and checks](../target/validation/operator-workspace-20261128/Neon-review-results.md)
 
 Deliver the continuous multi-source EEW objective, then all 96 required release
 criteria, applicable evidence and final `cargo xtask ci`, with
