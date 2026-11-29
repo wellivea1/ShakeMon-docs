@@ -2,6 +2,8 @@
 
 ## Current goal and milestone
 
+Native desktop cut 85dc43b opens on Map + alert. Manhattan Beach replay verified three archived instruments and nine channels, and the Ogasawara replay displayed the reviewed origin and reported JMA points. [Final design language](../guide/design-language.md) · [Sketch and native views](../target/validation/operator-workspace-20261128/design-comparison.png)
+
 Deliver the continuous multi-source EEW objective, then all 96 required release
 criteria, applicable evidence and final `cargo xtask ci`, with
 `software_complete=true` and zero invalid/stale rows. [GOAL_PROMPT](GOAL_PROMPT.md)

@@ -7,8 +7,20 @@ publish = false
 [workspace]
 
 [dependencies]
-eframe = { version = "=0.33.3", default-features = false, features = ["accesskit", "wgpu", "wayland", "x11"] }
-wgpu = { version = "27.0.1", default-features = false, features = ["dx12", "gles", "metal", "std", "vulkan", "wgsl"] }
+eframe = { version = "=0.33.3", default-features = false, features = [
+  "accesskit",
+  "wgpu",
+  "wayland",
+  "x11",
+] }
+wgpu = { version = "27.0.1", default-features = false, features = [
+  "dx12",
+  "gles",
+  "metal",
+  "std",
+  "vulkan",
+  "wgsl",
+] }
 serde_json = "1.0"
 png = "0.18"
 
