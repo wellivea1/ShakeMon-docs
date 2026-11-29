@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/fonts.css">
+<title>Carbon Drum · ShakeMon</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #e3ece7;
+  --soft: #a7b7b1;
+  --line: #3d4b49;
+  --ground: #101719;
+  --panel: #1b2426;
+  --green: #8cddbb;
+  --amber: #e1a66c;
+  --mono: "IBM Plex Mono",Consolas,monospace;
+  --ui: "DM Sans","Segoe UI",sans-serif;
+  --chartLeft: 150px;
+  --chartRight: 70px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none!important;
+}
+html,body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ground);
+  color: var(--ink);
+  font: 13px var(--ui);
+}
+button,a,select,input {
+  font: inherit;
+  color: inherit;
+}
+button,select,summary {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+button:hover,a.command:hover,summary:hover {
+  background: #34413d;
+}
+button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+button {
+  border: 1px solid #4b5754;
+  border-radius: 3px;
+  background: #26302f;
+  color: #e2eae4;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+#workspace {
+  height: 100dvh;
+  min-height: 450px;
+  display: grid;
+  grid-template-rows: 39px minmax(0,1fr);
+  overflow: hidden;
+}
+.commandbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px;
+  background: #202a2b;
+  border-bottom: 1px solid #53615b;
+  position: relative;
+  z-index: 6;
+  white-space: nowrap;
+}
+.instrument-id {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 13px var(--ui);
+  letter-spacing: -.02em;
+}
+.logo {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  width: 18px;
+  align-items: center;
+}
+.logo i {
+  width: 2px;
+  background: var(--green);
+  height: 5px;
+}
+.logo i:nth-child(2),.logo i:nth-child(4) {
+  height: 13px;
+}
+.logo i:nth-child(3) {
+  height: 20px;
+}
+.tool-split {
+  height: 19px;
+  width: 1px;
+  background: #4b5652;
+}
+.record-tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #aebeb4;
+}
+.record-tool select,.transport-select select {
+  height: 26px;
+  background: #172022;
+  border: 1px solid #53605a;
+  border-radius: 3px;
+  color: #e4efe7;
+  padding: 0 4px;
+  font-size: 12px;
+}
+.view-tools {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.commandbar button,.commandbar .command,.inspect-menu summary,.channel-bar button {
+  height: 25px;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  font: 500 11px var(--ui);
+  white-space: nowrap;
+}
+.view-tools>* {
+  border: 1px solid #4b5754;
+  background: #242e2e;
+  border-radius: 0!important;
+  color: #c7d4cc;
+}
+.view-tools>*+* {
+  border-left: 0;
+}
+.view-tools>*:first-child {
+  border-radius: 3px 0 0 3px!important;
+}
+.view-tools>*:last-child {
+  border-radius: 0 3px 3px 0!important;
+}
+.view-tools [aria-pressed=true],.channel-bar button[aria-pressed=true] {
+  background: #31493d;
+  color: #c8f9dc;
+  box-shadow: inset 0 -2px #88ceb0;
+}
+.toolbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toolbar-end .mode {
+  font: 10px var(--mono);
+  color: #a9b8b0;
+}
+.inspect-menu {
+  position: relative;
+}
+.inspect-menu summary {
+  list-style: none;
+  background: #283331;
+  border: 1px solid #515e57;
+  border-radius: 3px;
+}
+.inspect-menu summary::-webkit-details-marker {
+  display: none;
+}
+.inspect-menu summary::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: #9eb2a6;
+  transform: translateY(3px);
+}
+.menu-sheet {
+  position: absolute;
+  right: 0;
+  top: 29px;
+  z-index: 7;
+  min-width: 220px;
+  display: grid;
+  padding: 4px;
+  background: #20292a;
+  border: 1px solid #52605c;
+  box-shadow: 0 8px 22px #03070780;
+}
+.menu-sheet button,.menu-sheet a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 7px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  width: 100%;
+  height: 26px;
+  color: #dbe6df;
+  font: 12px var(--ui);
+}
+.menu-sheet button:hover,.menu-sheet a:hover {
+  background: #35413c;
+}
+.menu-sheet kbd,.menu-sheet .menu-value {
+  color: #9eafa5;
+  font: 10px var(--mono);
+}
+.menu-sheet hr {
+  width: 100%;
+  margin: 3px 0;
+  border: 0;
+  border-top: 1px solid #47534d;
+}
+.menu-sheet [aria-pressed=true] .tick::after {
+  content: "✓";
+}
+.stage {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) 56px;
+  min-height: 0;
+  position: relative;
+}
+.stage>#geography,.stage>#drum {
+  grid-row: 1;
+  grid-column: 1;
+  min-height: 0;
+  position: relative;
+  isolation: isolate;
+}
+#geography {
+  background: #172a2d;
+  overflow: hidden;
+}
+#coast,#callouts {
+  position: absolute;
+  inset: 0;
+}
+.map-status {
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #172327e8;
+  border: 1px solid #52615c;
+  border-radius: 2px;
+  padding: 5px 8px;
+  color: #d2dfd5;
+  font: 10px var(--mono);
+  pointer-events: none;
+}
+.map-status i {
+  width: 7px;
+  height: 7px;
+  background: #90c5aa;
+  clip-path: polygon(50% 0,100% 100%,0 100%);
+}
+#callouts {
+  pointer-events: none;
+}
+.map-callout {
+  position: absolute;
+  pointer-events: auto;
+  display: grid;
+  gap: 2px;
+  background: #18272de8;
+  border: 1px solid #657973;
+  border-left: 2px solid #9bc6ae;
+  border-radius: 1px;
+  padding: 4px 6px 5px;
+  text-align: left;
+  line-height: 1;
+}
+.map-callout strong {
+  font: 600 12px/1 var(--ui);
+  letter-spacing: .015em;
+}
+.map-callout small {
+  display: none;
+  color: #c4d3ca;
+  font: 10px/1.2 var(--mono);
+}
+.show-values .map-callout small {
+  display: block;
+}
+.map-callout[aria-pressed=true] {
+  background: #19352e;
+  border-color: #8bc9ad;
+}
+.map-callout[aria-pressed=true] strong {
+  color: #c0f6d8;
+}
+.map-tools {
+  position: absolute;
+  right: 12px;
+  top: 11px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.north {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  color: #e0e8dc;
+  font: 9px var(--mono);
+}
+.north i {
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-bottom: 12px solid #d4dfd1;
+  border-top: 0;
+}
+.map-tool-group,.loupe-toggle {
+  border: 1px solid #64736b;
+  border-radius: 2px;
+  background: #19262ae8;
+}
+.map-tool-group button,.loupe-toggle {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+}
+.map-tool-group button {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  font: 15px var(--mono);
+}
+.map-tool-group button+button {
+  border-top: 1px solid #46534e;
+}
+.map-tool-group button:hover,.loupe-toggle:hover {
+  background: #34413c;
+}
+.fit-icon {
+  width: 11px;
+  height: 11px;
+  border: 1px dashed #dce5d8;
+}
+.glass-icon {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  margin: -3px 0 0 -2px;
+}
+.glass-icon::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  right: -5px;
+  bottom: -2px;
+  transform: rotate(45deg);
+}
+.loupe-toggle[aria-pressed=true] {
+  color: var(--green);
+  border-color: var(--green);
+}
+.map-loupe {
+  position: absolute;
+  z-index: 3;
+  width: 148px;
+  height: 148px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid #8ed5b7;
+  box-shadow: 0 4px 16px #0006;
+}
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 13px;
+  width: 13px;
+  transform: translate(-50%,-50%);
+  background: linear-gradient(#c2f8e0,#c2f8e0) center/1px 100%,linear-gradient(#c2f8e0,#c2f8e0) center/100% 1px;
+  background-repeat: no-repeat;
+}
+.loupe-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #162925;
+  color: #b5e6ce;
+  padding: 1px 3px;
+  font: 9px var(--mono);
+}
+.map-foot {
+  position: absolute;
+  right: 7px;
+  bottom: 3px;
+  padding: 1px 3px;
+  background: #162328bf;
+  color: #c2d2c6;
+  pointer-events: none;
+  font: 8px/1.3 var(--mono);
+}
+#drum {
+  display: flex;
+  flex-direction: column;
+  background: #10191b;
+}
+.channel-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 34px;
+  padding: 3px 9px;
+  border-bottom: 1px solid #38453f;
+  background: #192124;
+}
+.channel-title {
+  font: 600 12px var(--ui);
+  color: #dce9df;
+}
+.factor,.segments {
+  display: flex;
+  align-items: center;
+}
+.factor {
+  gap: 5px;
+}
+.factor>span {
+  font: 10px var(--ui);
+  color: #aebcb2;
+}
+.segments {
+  gap: 0;
+}
+.channel-bar .segments button {
+  height: 22px;
+  border-radius: 0;
+  padding: 0 7px;
+  font: 10px var(--mono);
+}
+.segments button+button {
+  border-left: 0;
+}
+.segments button:first-child {
+  border-radius: 2px 0 0 2px;
+}
+.segments button:last-child {
+  border-radius: 0 2px 2px 0;
+}
+.channel-bar #lensToggle {
+  margin-left: auto;
+  height: 23px;
+}
+.wave-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.wave-ruler,.wave-row,.receipt-row {
+  display: grid;
+  grid-template-columns: var(--chartLeft) minmax(0,1fr) var(--chartRight);
+}
+.wave-ruler {
+  align-items: center;
+  height: 27px;
+  color: #bac7bd;
+  font: 10px var(--mono);
+  padding: 0 6px 0 9px;
+}
+.wave-ruler>span:last-child {
+  text-align: right;
+}
+.time-marks {
+  position: relative;
+  height: 13px;
+  font: 10px var(--mono);
+}
+.time-marks span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.time-marks span:first-child {
+  transform: none;
+}
+.time-marks span:last-child {
+  transform: translateX(-100%);
+}
+#lanes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: minmax(0,1fr);
+  border-top: 1px solid #52625a;
+}
+.wave-row {
+  min-height: 0;
+  padding: 0 6px 0 9px;
+  border-bottom: 1px solid #2b3937;
+}
+.wave-row.group-start {
+  border-top: 1px solid #56645b;
+}
+.wave-row:first-child {
+  border-top: 0;
+}
+.wave-row.selected {
+  background: #182822;
+  box-shadow: inset 2px 0 #82cfa9;
+}
+.track-label {
+  display: grid;
+  grid-template-columns: 69px 1fr;
+  gap: 6px;
+  align-items: center;
+  padding-right: 8px;
+}
+.station-link {
+  width: max-content;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #d7e5d8;
+  font: 600 13px var(--ui);
+}
+.selected .station-link {
+  color: #bdf1cf;
+}
+.channel-label {
+  display: grid;
+  gap: 1px;
+}
+.channel-label b {
+  font: 11px var(--mono);
+  color: #dce9dd;
+}
+.channel-label small {
+  font-size: 10px;
+  color: #a3b2a6;
+}
+.trace-wrap {
+  position: relative;
+  min-height: 0;
+}
+.trace-wrap canvas {
+  cursor: crosshair;
+}
+.no-samples {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: #15241ec9;
+  padding: 2px 5px;
+  font: 9px var(--mono);
+  color: #b2c6b5;
+  pointer-events: none;
+}
+.scale-readout {
+  align-self: center;
+  text-align: right;
+  font: 10px var(--mono);
+  color: #c0cbbf;
+}
+.receipt-row {
+  height: 21px;
+  padding: 0 6px 0 9px;
+  align-items: center;
+  font: 10px var(--mono);
+  color: #d2a473;
+}
+.receipt-row button {
+  justify-self: end;
+  height: 17px;
+  padding: 0 5px;
+  font: 9px var(--mono);
+  color: #efc38d;
+}
+.receipt-rail {
+  position: relative;
+  height: 6px;
+  background: #29332c;
+}
+.receipt-rail i {
+  position: absolute;
+  height: 100%;
+  border: 1px solid #c0915f;
+  background: repeating-linear-gradient(125deg,#88634733 0px 3px,#bd905d55 3px 4px);
+}
+.wave-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  color: #9daf9f;
+  font: 9px/1.3 var(--mono);
+}
+#lens {
+  position: absolute;
+  right: 8px;
+  top: 37px;
+  z-index: 2;
+  width: 229px;
+  height: 132px;
+  background: #1b2728;
+  box-shadow: 0 6px 20px #06100d70;
+  border: 1px solid #6d7f70;
+  display: grid;
+  grid-template-rows: 24px minmax(0,1fr);
+}
+#lens.closed {
+  display: none;
+}
+.lens-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-bottom: 1px solid #4d5d51;
+  font: 11px var(--ui);
+}
+.lens-head button {
+  height: 19px;
+  width: 20px;
+  padding: 0;
+}
+.lens-map {
+  min-height: 0;
+}
+.ribbon {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 11px;
+  border-top: 1px solid #59665d;
+  background: #202a28;
+}
+.transport-select {
+  display: grid;
+  gap: 2px;
+  white-space: nowrap;
+}
+.transport-select>label {
+  font: 9px/1.15 var(--ui);
+  color: #b0bdb3;
+}
+.transport-select select {
+  height: 23px;
+  min-width: 112px;
+  font: 11px var(--mono);
+}
+#transportHost {
+  min-width: 0;
+  flex: 1;
+}
+.transport {
+  display: grid;
+  grid-template-columns: 25px 32px 25px 88px minmax(65px,1fr) 34px;
+  align-items: center;
+  gap: 5px;
+}
+.transport button,.fold {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  height: 27px;
+  min-width: 24px;
+  font: 11px var(--mono);
+}
+.transport .play {
+  background: #a8dcb8;
+  color: #183322;
+  border-color: #a8dcb8;
+  height: 30px;
+}
+.play-shape {
+  display: block;
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentColor;
+}
+.running .play-shape {
+  width: 9px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 3px;
+}
+.play-clock {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding-left: 3px;
+}
+.play-clock .eyebrow {
+  font: 9px/1 var(--ui);
+  color: #b1c2b3;
+}
+.play-clock .mono {
+  font: 15px/1 var(--mono);
+  color: #eff4e8;
+}
+.scrub {
+  min-width: 0;
+  position: relative;
+  margin: 0 5px;
+}
+#tapeCanvas {
+  height: 18px;
+  cursor: crosshair;
+}
+.scrub input {
+  --progress: 0%;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 3px;
+  cursor: pointer;
+  background: linear-gradient(to right,#8ac6a6 0 var(--progress),#53645b var(--progress) 100%);
+}
+.scrub input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 4px;
+  height: 10px;
+  background: #b6edc6;
+  border: 0;
+}
+.scrub input::-moz-range-thumb {
+  width: 4px;
+  height: 10px;
+  background: #b6edc6;
+  border: 0;
+  border-radius: 0;
+}
+.scrub-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  color: #b5c2b5;
+  font: 8px/1 var(--mono);
+}
+.fold {
+  min-width: 57px;
+  padding: 0 6px;
+  font: 11px var(--ui);
+}
+.stage.wave #tapeCanvas {
+  display: none;
+}
+.stage.wave .scrub {
+  align-self: center;
+  padding-top: 4px;
+}
+dialog {
+  width: min(425px,calc(100vw - 22px));
+  max-height: calc(100vh - 76px);
+  padding: 0 13px 13px;
+  border: 1px solid #69786d;
+  border-radius: 3px;
+  box-shadow: 0 10px 45px #02080680;
+  background: #202a2b;
+  color: #e7eee6;
+}
+dialog::backdrop {
+  background: #07120c55;
+}
+.notes-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 -13px 9px;
+  padding: 4px 5px 4px 10px;
+  border-bottom: 1px solid #505d53;
+  background: #283331;
+}
+.notes-top .eyebrow {
+  font: 11px var(--ui);
+  color: #bfc9bf;
+}
+.notes-top button {
+  width: 24px;
+  height: 21px;
+  padding: 0;
+  font-size: 16px;
+}
+dialog h2 {
+  font: 600 20px/1.2 var(--ui);
+  margin: 10px 0;
+}
+dialog p {
+  font-size: 12px;
+  line-height: 1.42;
+  color: #c2cfc2;
+  margin: 8px 0 10px;
+}
+.detail-list {
+  margin: 0;
+}
+.detail-list>div {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  gap: 10px;
+  border-top: 1px solid #404e45;
+  padding: 6px 0;
+}
+.detail-list dt {
+  font-size: 11px;
+  color: #aebcb1;
+}
+.detail-list dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+@media(max-width:1000px) {
+  .commandbar {
+    gap: 7px;
+    padding: 0 7px;
+  }
+  .toolbar-end {
+    gap: 5px;
+  }
+  .toolbar-end .mode {
+    display: none;
+  }
+  .record-tool {
+    gap: 4px;
+  }
+  .view-tools button,.view-tools .command {
+    padding: 0 7px;
+  }
+  .ribbon {
+    gap: 7px;
+  }
+  .channel-bar {
+    gap: 10px;
+  }
+}
+@media(max-width:720px) {
+  #workspace {
+    grid-template-rows: 61px minmax(0,1fr);
+  }
+  .commandbar {
+    gap: 4px 7px;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+  }
+  .record-tool>span,.toolbar-end .mode,.tool-split {
+    display: none;
+  }
+  .record-tool select {
+    max-width: 198px;
+    font-size: 11px;
+  }
+  .toolbar-end {
+    margin-left: 0;
+  }
+  .view-tools {
+    order: 3;
+  }
+  .commandbar .inspect-menu summary {
+    height: 23px;
+  }
+  .stage {
+    grid-template-rows: minmax(0,1fr) 50px;
+  }
+  .ribbon {
+    padding: 3px 5px;
+    gap: 4px;
+  }
+  .transport-select select {
+    min-width: 74px;
+    font-size: 9px;
+  }
+  .transport {
+    grid-template-columns: 18px 24px 18px 67px minmax(50px,1fr) 24px;
+    gap: 2px;
+  }
+  .transport button {
+    min-width: 18px;
+  }
+  .transport .play {
+    height: 25px;
+  }
+  .play-clock .mono {
+    font-size: 12px;
+  }
+  .fold {
+    display: none;
+  }
+  .map-tools {
+    right: 5px;
+    top: 5px;
+  }
+  :root {
+    --chartLeft: 99px;
+    --chartRight: 37px;
+  }
+  .track-label {
+    grid-template-columns: 52px 1fr;
+    gap: 2px;
+  }
+  .station-link {
+    font-size: 10px;
+  }
+  .channel-label small {
+    display: none;
+  }
+  .channel-label b,.scale-readout,.time-marks {
+    font-size: 8px;
+  }
+  .wave-ruler {
+    font-size: 8px;
+  }
+  .channel-bar {
+    gap: 7px;
+  }
+  .channel-title {
+    display: none;
+  }
+  .factor>span {
+    font-size: 9px;
+  }
+  .channel-bar .segments button {
+    padding: 0 4px;
+  }
+  .wave-note {
+    font-size: 7px;
+  }
+}
+</style>
+</head>
+<body>
+<main id="workspace">
+  <header class="commandbar" aria-label="Carbon Drum command bar">
+    <a class="instrument-id" href="index.html" title="Open design workspaces"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Carbon Drum</a>
+    <span class="tool-split" aria-hidden="true"></span>
+    <label class="record-tool"><span>Recording</span><select id="dataset" aria-label="Recording window"><option value="event">Archive · 09:28:30 PST</option><option value="capture">Capture · 16:10:17 PST</option></select></label>
+    <div class="view-tools" role="group" aria-label="Display"><button data-view="map" title="Map (M)">Map</button><button data-view="wave" title="Channel drum (W)">Drum</button><a id="watchLink" class="command" title="Open map and alert only">Map + alert only</a></div>
+    <div class="toolbar-end"><span class="mode">28 Nov 2026 · Recorded</span><details class="inspect-menu" id="inspectMenu"><summary>Inspect</summary><div class="menu-sheet">
+      <button id="reference" data-notes="catalog"><span id="refTitle">Catalog event</span><span class="menu-value" id="refSubtitle"></span></button>
+      <button data-notes="station">Selected station</button><button data-notes="provenance">Recording properties<kbd>I</kbd></button><button data-notes="health">Acquisition health</button>
+      <hr><button id="valuesToggle" aria-pressed="false">Station count ranges<span class="tick"></span></button><button data-notes="keys">Keyboard commands<kbd>F1</kbd></button><a href="index.html">Design workspaces</a>
+    </div></details></div>
+  </header>
+  <div class="stage">
+    <section id="geography" aria-label="South Bay station map">
+      <canvas id="coast"></canvas>
+      <div class="map-status"><i aria-hidden="true"></i>CI · South Bay</div>
+      <div id="callouts" aria-label="Station count ranges"></div>
+      <div class="map-tools">
+        <span class="north" aria-label="North is up"><i></i><b>N</b></span>
+        <div class="map-tool-group"><button id="mapPlus" title="Zoom in" aria-label="Zoom in">+</button><button id="mapMinus" title="Zoom out" aria-label="Zoom out">−</button><button id="mapFit" title="Fit geographic view" aria-label="Fit geographic view"><span class="fit-icon" aria-hidden="true"></span></button></div>
+        <button id="loupeToggle" class="loupe-toggle" type="button" title="Map loupe (hold Alt)" aria-label="Toggle map loupe" aria-pressed="false"><span class="glass-icon" aria-hidden="true"></span></button>
+      </div>
+      <div class="map-loupe" id="mapLoupe" hidden><canvas id="loupeCanvas"></canvas><span class="crosshair"></span><span class="loupe-tag">3×</span></div>
+      <div class="map-foot" id="attribution"></div>
+    </section>
+    <section id="drum" aria-labelledby="drumTitle" hidden>
+      <div class="channel-bar"><span class="channel-title" id="drumTitle">Channel rack</span><div class="factor"><span>Component</span><div class="segments" id="components"><button data-component="all">All</button><button data-component="E">E</button><button data-component="N">N</button><button data-component="Z">Z</button></div></div>
+        <div class="factor"><span>Time scale</span><div class="segments" id="timeZoom"><button data-zoom="1">1×</button><button data-zoom="2">2×</button><button data-zoom="4">4×</button></div></div>
+        <button id="lensToggle" type="button" title="Geographic locator (G)">Locator</button>
+      </div>
+      <div id="lens" class="closed"><div class="lens-head"><span>Geographic locator</span><button id="lensClose" type="button" aria-label="Close locator">×</button></div><div class="lens-map"><canvas id="miniMap"></canvas></div></div>
+      <div class="wave-area">
+        <div class="wave-ruler"><span>Station / channel</span><div class="time-marks" id="axis"></div><span>± counts</span></div>
+        <div id="lanes" aria-label="Station waveform lanes"></div>
+        <div id="receiptRow" class="receipt-row" hidden><span>Host receipts</span><div class="receipt-rail"><i id="receiptGap"></i></div><button type="button" data-notes="health">93.07 s</button></div>
+        <div class="wave-note"><span id="scaleNote"></span><span id="waveQualification"></span></div>
+      </div>
+    </section>
+    <section id="ribbon" class="ribbon" aria-label="Window replay">
+      <div class="transport-select"><label for="stationPicker">Selected channel</label><select id="stationPicker" aria-label="Selected station channel"></select></div>
+      <div id="transportHost"></div>
+      <button id="fold" class="fold" type="button"></button>
+    </section>
+  </div>
+</main>
+<template id="transportTemplate">
+  <div class="transport" role="group" aria-label="Sample-time replay">
+    <button id="stepBack" type="button" title="Step back one second" aria-label="Step back one second">−1</button>
+    <button type="button" id="play" class="play" title="Play or pause replay (Space)" aria-label="Play replay"><span class="play-shape" aria-hidden="true"></span></button>
+    <button id="stepNext" type="button" title="Step forward one second" aria-label="Step forward one second">+1</button>
+    <div class="play-clock"><span class="eyebrow" id="playState">Replay paused</span><span id="currentClock" class="mono"></span></div>
+    <div class="scrub">
+      <label class="sr-only" for="seeker">Replay sample time</label>
+      <canvas id="tapeCanvas"></canvas>
+      <input id="seeker" type="range" min="0" max="10000" step="1">
+      <div class="scrub-ticks"><span id="beginClock"></span><span id="endClock"></span></div>
+    </div>
+    <button id="rate" type="button" title="Change playback speed" aria-label="Change playback speed"></button>
+  </div>
+</template>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="notes-top"><span id="notesKind" class="eyebrow"></span><button id="notesClose" type="button" aria-label="Close details">×</button></div>
+  <h2 id="notesTitle"></h2>
+  <div id="notesBody"></div>
+</dialog>
+<script src="assets/data.js"></script>
+<script src="assets/draw.js"></script>
+<script>
+'use strict';
+const sources = {
+  event: {
+    title:'Historical archive', short:'Archive', start:'09:28:30', end:'09:32:30', duration:240,
+    family:'HH', stations:['PDR','LAF','RPV'], provider:'SCEDC', format:'miniSEED archive',
+    description:'Fixed four-minute window from the Southern California Earthquake Data Center.',
+    records:'135', samples:'216,000', clock:'Sample time. Original packet-arrival times are unavailable.',
+    result:'The physical chain withheld PGA and PGV. The native replay produced zero candidates and picks.',
+  },
+  capture: {
+    title:'Recorded capture', short:'Capture', start:'16:10:17', end:'16:14:50', duration:273,
+    family:'HN', stations:['RPV','USC','FMP'], provider:'EarthScope', format:'SeedLink v4 capture',
+    description:'Two bounded EarthScope SeedLink acquisitions of Southern California Seismic Network records.',
+    records:'305', samples:'156,726', clock:'Sample time. Original host receipt times are retained. Host UTC accuracy is unqualified.',
+    result:'The recorded processor produced zero candidates and picks. Source association was disabled.',
+  }
+};
+const stations = Object.fromEntries(Object.values(SMDesign.datasets).flatMap(dataset=>dataset.stations.map(s=>[s.code,s])));
+const channelNames = {Z:'Vertical',N:'North',E:'East'};
+function channelGapText() {
+  return Object.keys(channelNames).map(component=>{
+    const [start,end]=SMDesign.datasets.capture.traces[state.station+'.'+component].gaps[0];
+    return 'HN'+component+' '+(end-start).toFixed(2)+' s';
+  }).join(' · ');
+}
+const initialQuery = new URLSearchParams(location.search);
+const initialDataset = initialQuery.get('dataset') === 'capture' ? 'capture' : 'event';
+const state = {
+  dataset:initialDataset, view:initialQuery.get('view') === 'wave' ? 'wave' : 'map',
+  station:sources[initialDataset].stations[0], cursor:initialDataset === 'event' ? .55 : .23,
+  focus:'Z', playing:false, speed:1, zoom:1, zoomCenter:.5, mapScale:1
+};
+const $ = id => document.getElementById(id);
+const source = () => sources[state.dataset];
+const unit = value => Math.max(0,Math.min(1,value));
+const period = () => {
+  const span = 1/state.zoom;
+  const from = Math.max(0,Math.min(1-span,state.zoomCenter-span/2));
+  return [from,from+span];
+};
+const setQuery = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('view',state.view);
+  url.searchParams.set('dataset',state.dataset);
+  try { history.replaceState(null,'',url); } catch {}
+};
+const clock = fraction => SMDesign.clock(state.dataset,unit(fraction));
+const hasCatalog = () => state.dataset === 'event';
+const catalogFraction = 119.73/240;
+let animationFrame = 0;
+let lastPlaybackTime = 0;
+let lastPaintTime = 0;
+function stopReplay() {
+  state.playing=false;
+  cancelAnimationFrame(animationFrame);
+  lastPlaybackTime=0;
+}
+function seek(fraction,follow=false) {
+  state.cursor=unit(fraction);
+  if(follow) {
+    const [lo,hi]=period();
+    if(state.cursor<lo || state.cursor>hi) state.zoomCenter=state.cursor;
+  }
+  paintTime();
+}
+function tick(now) {
+  if(!state.playing) return;
+  if(lastPlaybackTime) state.cursor=unit(state.cursor+(now-lastPlaybackTime)/1000*state.speed/source().duration);
+  lastPlaybackTime=now;
+  if(now-lastPaintTime>90 || state.cursor>=1) {
+    seek(state.cursor,true);
+    lastPaintTime=now;
+  }
+  if(state.cursor>=1) {
+    stopReplay();
+    paintTime();
+  } else {
+    animationFrame=requestAnimationFrame(tick);
+  }
+}
+function togglePlay() {
+  if(state.playing) {
+    stopReplay();
+  } else {
+    if(state.cursor>=1) seek(0,true);
+    state.playing=true;
+    animationFrame=requestAnimationFrame(tick);
+  }
+  paintTime();
+}
+function selectDataset(dataset) {
+  if(!sources[dataset] || state.dataset===dataset) return;
+  stopReplay();
+  state.dataset=dataset;
+  if(!source().stations.includes(state.station)) state.station=source().stations[0];
+  state.cursor=hasCatalog() ? .55 : .23;
+  state.zoom=1;
+  state.mapScale=1;
+  state.zoomCenter=.5;
+  setQuery();
+  render();
+}
+function selectStation(code) {
+  if(!source().stations.includes(code)) return;
+  state.station=code;
+  render();
+}
+function selectView(view) {
+  if(!['wave','map'].includes(view) || state.view===view) return;
+  state.view=view;
+  setQuery();
+  render();
+}
+function changeTimeScale(zoom) {
+  state.zoom=zoom;
+  state.zoomCenter=state.cursor;
+  paintTime();
+}
+function mountTransport(host) {
+  host.append($('transportTemplate').content.cloneNode(true));
+  $('stepBack').addEventListener('click',()=>seek(state.cursor-1/source().duration,true));
+  $('stepNext').addEventListener('click',()=>seek(state.cursor+1/source().duration,true));
+  $('play').addEventListener('click',togglePlay);
+  $('rate').addEventListener('click',()=>{
+    state.speed=state.speed===1?2:state.speed===2?4:1;
+    paintTime();
+  });
+  $('seeker').addEventListener('input',event=>seek(Number(event.target.value)/10000,true));
+}
+function paintTransport() {
+  const sampleTime=clock(state.cursor);
+  $('playState').textContent=state.playing?'Replaying':'Replay paused';
+  $('currentClock').textContent=sampleTime;
+  $('play').classList.toggle('running',state.playing);
+  $('play').setAttribute('aria-label',state.playing?'Pause replay':'Play replay');
+  $('play').setAttribute('aria-pressed',String(state.playing));
+  $('seeker').value=String(Math.round(state.cursor*10000));
+  $('seeker').setAttribute('aria-valuetext',sampleTime+' PST');
+  $('seeker').style.setProperty('--progress',state.cursor*100+'%');
+  $('rate').textContent=state.speed+'×';
+  $('beginClock').textContent=source().start+' PST';
+  $('endClock').textContent=source().end+' PST';
+}
+document.addEventListener('keydown',event=>{
+  const focused=document.activeElement;
+  if($('notes').open || event.ctrlKey || event.metaKey || event.altKey || focused?.closest('input,select,textarea,[contenteditable]')) return;
+  if(event.code==='Space') {
+    if(focused?.closest('button,summary')) return;
+    event.preventDefault();
+    togglePlay();
+  }
+  else if(event.key==='ArrowLeft' || event.key==='ArrowRight') {
+    event.preventDefault();
+    seek(state.cursor+(event.key==='ArrowLeft'?-1:1)*(event.shiftKey?10:1)/source().duration,true);
+  } else if(event.key.toLowerCase()==='m') selectView('map');
+  else if(event.key.toLowerCase()==='w') selectView('wave');
+  else if(['1','2','3'].includes(event.key)) selectStation(source().stations[Number(event.key)-1]);
+});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden && state.playing){stopReplay();paintTime();} });
+const scaleCache = new Map();
+function laneScale(station,component) {
+  const key=state.dataset+'/'+station+'/'+component;
+  if(scaleCache.has(key)) return scaleCache.get(key);
+  const series=SMDesign.datasets[state.dataset].traces[station+'.'+component];
+  const center=hasCatalog()?0:Math.round(series.median);
+  const actual=Math.max(1,Math.abs(series.min-center),Math.abs(series.max-center));
+  const step=10**Math.floor(Math.log10(actual))/2;
+  const amplitude=Math.ceil(actual*1.06/step)*step;
+  const scale={center,amplitude};
+  scaleCache.set(key,scale);
+  return scale;
+}
+function compactNumber(n) {
+  if(Math.abs(n)>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M';
+  if(Math.abs(n)>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'')+'k';
+  return String(n);
+}
+function timeMarks(el,from,to) {
+  const duration=source().duration, span=(to-from)*duration;
+  const step=span>185?60:span>74?30:10;
+  const minDistance=innerWidth<580?49:68;
+  const width=Math.max(1,el.clientWidth), fractions=[from];
+  for(let t=Math.ceil(from*duration/step)*step;t<to*duration;t+=step) {
+    const f=t/duration, prior=fractions[fractions.length-1];
+    if((f-prior)/(to-from)*width>minDistance && (to-f)/(to-from)*width>minDistance) fractions.push(f);
+  }
+  fractions.push(to);
+  const labels=fractions.map(f=>'<span style="left:'+(f-from)/(to-from)*100+'%">'+clock(f)+'</span>');
+  const markup=labels.join('');
+  if(el.innerHTML!==markup) el.innerHTML=markup;
+}
+function availableInViewport(station,component,from,to) {
+  const bins=SMDesign.datasets[state.dataset].traces[station+'.'+component].bins;
+  return bins.slice(Math.floor(from*bins.length),Math.ceil(to*bins.length)).some(Boolean);
+}
+function plot(el,station,component,settings) {
+  const {from,to}=settings;
+  const {center,amplitude}=laneScale(station,component);
+  const opts={
+    dataset:state.dataset,station,component,from,to,center,amplitude,
+    cursor:state.cursor,cursorColor:settings.cursorColor,
+    color:settings.color,gridColor:settings.gridColor,gapColor:settings.gapColor,
+    onSeek:fraction=>seek(fraction),
+  };
+  SMDesign.trace(el,opts);
+  return {center,amplitude,present:availableInViewport(station,component,from,to)};
+}
+function definitionList(entries) {
+  return '<dl class="detail-list">' + entries.map(([term,value])=>'<div><dt>'+term+'</dt><dd>'+value+'</dd></div>').join('') + '</dl>';
+}
+function openNotes(kind) {
+  $('inspectMenu').open=false;
+  const d = source();
+  const site = stations[state.station];
+  const display = $('notesBody');
+  const head = $('notesTitle');
+  const label = $('notesKind');
+  if(kind === 'keys') {
+    label.textContent='Carbon Drum';
+    head.textContent='Keyboard commands';
+    display.innerHTML=definitionList([
+      ['M / W','Map / channel drum'],['A / B','Morning archive / afternoon capture'],['1 / 2 / 3','Select a station in the current recording'],
+      ['Space','Play or pause'],['← / →','Step one second. Hold Shift for ten seconds.'],['E / N / Z','Filter drum components. Press again for all.'],
+      ['G','Toggle the geographic locator in the drum'],['Alt','Hold to magnify the map under the pointer'],['I','Show recording properties'],
+    ]);
+  } else if(kind === 'provenance') {
+    label.textContent='Source record';
+    head.textContent=d.title;
+    display.innerHTML='<p>'+d.description+'</p>'+definitionList([
+      ['Network','Caltech / USGS Southern California Seismic Network (CI)'],
+      ['Transport',d.format], ['Window',d.start+'–'+d.end+' PST · Nov 28, 2026'],
+      ['Recorded content',d.records+' records · '+d.samples+' samples'],
+      ['Channels','3 stations · '+d.family+'E / '+d.family+'N / '+d.family+'Z · 100 Hz'],
+      ['Time boundary',d.clock],
+      ['Source metadata',hasCatalog()?'EarthScope StationXML matched the three archive station epochs.':'Original station metadata and receipt lineage were retained for both grants.'],
+      ['Geographic context',SMDesign.data.map.attribution],
+      ['Native processing',d.result],
+    ]);
+  } else if(kind === 'catalog') {
+    label.textContent='Reviewed external catalog';
+    head.textContent='Manhattan Beach';
+    display.innerHTML=definitionList([
+      ['Event identifier','USGS / CI · ci41581136'],['Catalog magnitude','M 5.0'],
+      ['Origin','09:30:29.730 PST · Nov 28, 2026'],['Location','5 km SW of Manhattan Beach'],
+      ['Catalog depth','12.8 km'],['Native picks','0 in the historical replay'],
+      ['Physical shaking field','Unavailable in the historical replay.'],
+    ]);
+  } else if(kind === 'health') {
+    label.textContent='Acquisition & processing';
+    head.textContent='Record health';
+    if(hasCatalog()) {
+      display.innerHTML=definitionList([
+        ['Archive input','135 miniSEED records admitted across nine channels.'],
+        ['Channel samples','24,000 raw counts per channel over the four-minute window.'],
+        ['Packet receipts','Original packet-arrival times are unavailable for this archive.'],
+        ['Response admission','LAF exceeded supported response-root cardinality. PDR and RPV had no admitted response design.'],
+        ['Native result','Zero native picks. Physical shaking field unavailable.'],
+      ]);
+    } else {
+      display.innerHTML=definitionList([
+        ['Capture input','305 original miniSEED records across two grants.'],
+        ['Host receipt gap','93.07 s between grants. The first diagnostic journal reached its byte limit.'],
+        ['Last / next receipt','16:12:02.048 / 16:13:35.118 PST'],
+        ['Sample records','Each plotted channel has its own sample-time gap.'],
+        ['CI.'+state.station+' sample gaps',channelGapText()],
+        ['Clock quality','Host UTC accuracy unqualified. Complete exposure unavailable.'],
+        ['Native result','Zero native picks. Source association was disabled.'],
+      ]);
+    }
+  } else {
+    label.textContent='Station record';
+    head.textContent='CI.'+state.station;
+    display.innerHTML='<p>'+site.name+'</p>'+definitionList([
+      ['Network','Southern California Seismic Network'],
+      ['Station coordinates',Math.abs(site.lat).toFixed(5)+'° N · '+Math.abs(site.lon).toFixed(5)+'° W'],
+      ['Recorded components',d.family+'Z vertical · '+d.family+'N north · '+d.family+'E east'],
+      ['Sampling', '100 Hz · raw digitizer counts'],
+      ['Time window',d.start+'–'+d.end+' PST'],
+      ['Processing',d.result],
+    ]);
+  }
+  if(!$('notes').open) $('notes').showModal();
+  $('notesClose').focus();
+}
+$('notesClose').addEventListener('click',()=>$('notes').close());
+$('notes').addEventListener('click',e=>{ if(e.target===$('notes')) { const r=e.target.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close(); } });
+const mapTheme={base:'slate',ocean:'#17282f',land:'#3b4b4b',coast:'#8eaba0',local:'#415253',road:'#4d5e5c',major:'#788277',park:'#345048',water:'#203a40',label:'#c0cdc3',station:'#91e5c6',event:'#f1a162',halo:'#162327',bay:'#86a6a7'};
+const traceColors={Z:'#8de0c0',N:'#78c1ab',E:'#94bfb7'};
+const plotColors={gridColor:'rgba(150,180,166,.20)',gapColor:'rgba(113,115,99,.075)',cursorColor:'#dba774'};
+let mapMount;
+let mapObserver;
+let currentRows='';
+let currentCallouts='';
+let componentFilter='all';
+let lensOpen=false;
+let mappedCoverage='';
+let loupeSticky=false;
+let loupeHeld=false;
+let mapPointer=null;
+function stationLabel(station) {
+  return 'CI.'+station;
+}
+function mapSpec() {
+  return {center:hasCatalog()?[-118.451,33.865]:[-118.398,33.865], spanKm:hasCatalog()?50:55, minWidthKm:40};
+}
+function mapOptions() {
+  return {dataset:state.dataset,selected:state.station,cursor:state.cursor,theme:mapTheme,scale:state.mapScale,...mapSpec(),stationLabels:false,
+    onSelect:code=>{selectStation(code);openNotes('station');}};
+}
+function renderMap() {
+  mapMount=SMDesign.map($('coast'),mapOptions());
+  mappedCoverage=coverageSignature();
+  if(!mapObserver) {
+    mapObserver=new ResizeObserver(()=>requestAnimationFrame(()=>{ if(state.view==='map'){placeCallouts();paintLoupe();} }));
+    mapObserver.observe($('coast'));
+  }
+  $('mapPlus').disabled=state.mapScale>=2.4;
+  $('mapMinus').disabled=state.mapScale<=.7;
+  $('attribution').textContent=SMDesign.data.map.attribution;
+  placeCallouts();
+  paintLoupe();
+}
+function binsAt(station,component) {
+  const series=SMDesign.datasets[state.dataset].traces[station+'.'+component];
+  const value=series.bins[Math.min(series.bins.length-1,Math.floor(state.cursor*series.bins.length))];
+  return {value,seconds:series.binSeconds};
+}
+function signedCompact(value) {
+  return value<0?'−'+compactNumber(Math.abs(value)):compactNumber(value);
+}
+function refreshCalloutValues() {
+  for(const el of $('callouts').querySelectorAll('button')) {
+    const code=el.dataset.callout;
+    const {value,seconds}=binsAt(code,'Z');
+    const channel=source().family+'Z';
+    el.querySelector('small').textContent=value?signedCompact(value[0])+'…'+signedCompact(value[1])+' ct':'Sample gap';
+    el.title=stationLabel(code)+' '+channel+' · '+(value?'min '+value[0]+' / max '+value[1]+' raw counts in a '+seconds.toFixed(3)+' s display bin':'no samples in this display bin')+'. Open station record.';
+    el.setAttribute('aria-label',el.title);
+    el.setAttribute('aria-pressed',String(state.station===code));
+  }
+}
+function placeCallouts() {
+  if(!mapMount || state.view!=='map') return;
+  if(currentCallouts!==state.dataset) {
+    currentCallouts=state.dataset;
+    $('callouts').innerHTML=source().stations.map(site=>'<button type="button" class="map-callout" data-callout="'+site+'"><strong>'+stationLabel(site)+'</strong><small></small></button>').join('');
+    refreshCalloutValues();
+  }
+  const byCode=new Map(mapMount.hot.map(hit=>[hit.code,hit]));
+  for(const el of $('callouts').querySelectorAll('button')) {
+    const hit=byCode.get(el.dataset.callout);
+    el.hidden=!hit;
+    if(!hit) continue;
+    let x=hit.x+14;
+    if(x+el.offsetWidth+6>mapMount.w) x=hit.x-el.offsetWidth-14;
+    el.style.left=Math.round(Math.max(2,x))+'px';
+    el.style.top=Math.round(Math.max(2,Math.min(mapMount.h-el.offsetHeight-2,hit.y-15)))+'px';
+  }
+}
+function paintLoupe() {
+  const visible=state.view==='map'&&(loupeHeld||loupeSticky)&&mapMount;
+  $('mapLoupe').hidden=!visible;
+  $('loupeToggle').setAttribute('aria-pressed',String(Boolean(loupeSticky)));
+  if(!visible) return;
+  const m=mapMount, spec=mapSpec();
+  const kmPer=Math.max(spec.spanKm/m.h,spec.minWidthKm/m.w)/state.mapScale;
+  const current=mapPointer||m.hot.find(s=>s.code===state.station)||{x:m.w/2,y:m.h/2};
+  const center=[spec.center[0]+(current.x-m.w/2-m.dx)*kmPer/92.32,spec.center[1]-(current.y-m.h/2-m.dy)*kmPer/111.17];
+  const glass=$('mapLoupe'), size=glass.offsetWidth;
+  glass.style.left=Math.min(m.w-size-10,Math.max(10,current.x+18))+'px';
+  glass.style.top=Math.min(m.h-size-10,Math.max(10,current.y-size-15))+'px';
+  SMDesign.map($('loupeCanvas'),{dataset:state.dataset,selected:state.station,cursor:state.cursor,theme:mapTheme,center,spanKm:kmPer*size/3,minWidthKm:kmPer*size/3,scaleBar:false,mini:true,interactive:false});
+}
+function paintLens() {
+  $('lens').classList.toggle('closed',!lensOpen);
+  $('lensToggle').setAttribute('aria-pressed',String(lensOpen));
+  $('lensToggle').setAttribute('aria-expanded',String(lensOpen));
+  if(state.view==='wave' && lensOpen) {
+    const site=stations[state.station];
+    SMDesign.map($('miniMap'),{dataset:state.dataset,selected:state.station,cursor:state.cursor,theme:mapTheme,center:[-118.40,(site.lat+33.87)/2],spanKm:44,minWidthKm:46,mini:true,scaleBar:false,onSelect:selectStation});
+  }
+}
+function mountRows() {
+  const key=state.dataset+'/'+componentFilter;
+  if(key!==currentRows) {
+    const rows=[];
+    let components=componentFilter==='all'?['Z','N','E']:[componentFilter];
+    for(const station of source().stations) {
+      for(const [i,component] of components.entries()) {
+        const first=i===0;
+        rows.push('<div class="wave-row '+(first?'group-start':'')+'" data-site="'+station+'" data-channel="'+component+'"><div class="track-label">'+(first?'<button type="button" class="station-link" data-station="'+station+'" title="'+stations[station].name+'">'+stationLabel(station)+'</button>':'<span></span>')+'<span class="channel-label"><b>'+source().family+component+'</b><small>'+channelNames[component]+'</small></span></div><div class="trace-wrap"><canvas></canvas><span class="no-samples" hidden>Sample gap</span></div><span class="scale-readout"></span></div>');
+      }
+    }
+    $('lanes').innerHTML=rows.join('');
+    currentRows=key;
+    SMDesign.redraw();
+  }
+  for(const row of $('lanes').children) {
+    row.classList.toggle('selected',row.dataset.site===state.station);
+    const button=row.querySelector('button');
+    if(button) button.setAttribute('aria-pressed',String(row.dataset.site===state.station));
+  }
+}
+function paintDrum() {
+  const [from,to]=period();
+  timeMarks($('axis'),from,to);
+  for(const row of $('lanes').children) {
+    const comp=row.dataset.channel, site=row.dataset.site;
+    const info=plot(row.querySelector('canvas'),site,comp,{from,to,...plotColors,color:traceColors[comp]});
+    const readout=row.querySelector('.scale-readout');
+    readout.textContent=compactNumber(info.amplitude);
+    readout.title='±'+info.amplitude.toLocaleString('en-US')+' raw counts about '+info.center.toLocaleString('en-US')+' counts';
+    row.querySelector('.no-samples').hidden=info.present;
+  }
+  for(const b of $('timeZoom').children) b.setAttribute('aria-pressed',String(Number(b.dataset.zoom)===state.zoom));
+  if(!hasCatalog()) {
+    const g=SMDesign.datasets.capture.receiptGap;
+    const low=Math.max(from,g.startSeconds/source().duration), high=Math.min(to,g.endSeconds/source().duration);
+    $('receiptGap').hidden=high<=low;
+    if(high>low) {
+      $('receiptGap').style.left=(low-from)/(to-from)*100+'%';
+      $('receiptGap').style.width=(high-low)/(to-from)*100+'%';
+    }
+  }
+}
+function coverageSignature() {
+  return source().stations.map(site=>SMDesign.coverage(state.dataset,site,state.cursor)).join('/');
+}
+function paintTime() {
+  paintTransport();
+  if(state.view==='map') {
+    if(mappedCoverage!==coverageSignature()) renderMap();
+    plot($('tapeCanvas'),state.station,'Z',{from:0,to:1,...plotColors,color:'#9debc7'});
+    refreshCalloutValues();
+  } else {
+    paintDrum();
+    if(lensOpen && mappedCoverage!==coverageSignature()){paintLens();mappedCoverage=coverageSignature();}
+  }
+}
+function render() {
+  const d=source(), map=state.view==='map';
+  document.querySelector('.stage').classList.toggle('wave',!map);
+  $('geography').hidden=!map;
+  $('drum').hidden=map;
+  $('dataset').value=state.dataset;
+  $('watchLink').href='watch.html?from=neon&dataset='+encodeURIComponent(state.dataset);
+  document.querySelectorAll('.view-tools [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));
+  $('refTitle').textContent=hasCatalog()?'Reviewed catalog event':'Host receipt gap';
+  $('refSubtitle').textContent=hasCatalog()?'M5.0':'93.07 s';
+  $('reference').dataset.notes=hasCatalog()?'catalog':'health';
+  const component=map||componentFilter==='all'?'Z':componentFilter;
+  const opts=d.stations.map(s=>'<option value="'+s+'">CI.'+s+' '+d.family+component+'</option>').join('');
+  if($('stationPicker').innerHTML!==opts) $('stationPicker').innerHTML=opts;
+  $('stationPicker').value=state.station;
+  $('fold').textContent=map?'Open drum':'Show map';
+  $('receiptRow').hidden=hasCatalog();
+  $('scaleNote').textContent=hasCatalog()?'Independent count scales, centered at zero.':'Independent count scales about each channel median. Hatching marks sample gaps.';
+  $('waveQualification').textContent='0 native picks';
+  for(const b of $('components').children) b.setAttribute('aria-pressed',String(b.dataset.component===componentFilter));
+  if(map) {renderMap();} else {mountRows();paintLens();}
+  paintTime();
+}
+mountTransport($('transportHost'));
+$('dataset').addEventListener('change',e=>selectDataset(e.target.value));
+$('stationPicker').addEventListener('change',e=>selectStation(e.target.value));
+$('valuesToggle').addEventListener('click',()=>{
+  const visible=$('workspace').classList.toggle('show-values');
+  $('valuesToggle').setAttribute('aria-pressed',String(visible));
+  $('inspectMenu').open=false;
+  if(state.view==='map')placeCallouts();
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#inspectMenu')) $('inspectMenu').open=false;
+  const viewButton=e.target.closest('[data-view]');
+  if(viewButton) selectView(viewButton.dataset.view);
+  const entry=e.target.closest('[data-notes]');
+  if(entry) openNotes(entry.dataset.notes);
+  const station=e.target.closest('[data-station]');
+  if(station) selectStation(station.dataset.station);
+  const callout=e.target.closest('[data-callout]');
+  if(callout) {selectStation(callout.dataset.callout);openNotes('station');}
+  const component=e.target.closest('[data-component]');
+  if(component) {componentFilter=component.dataset.component;render();}
+  const zoom=e.target.closest('[data-zoom]');
+  if(zoom) changeTimeScale(Number(zoom.dataset.zoom));
+});
+$('fold').addEventListener('click',()=>selectView(state.view==='map'?'wave':'map'));
+$('lensToggle').addEventListener('click',()=>{lensOpen=!lensOpen;paintLens();});
+$('lensClose').addEventListener('click',()=>{lensOpen=false;paintLens();$('lensToggle').focus();});
+$('mapPlus').addEventListener('click',()=>{state.mapScale=Math.min(2.4,Math.round(state.mapScale*1.32*100)/100);renderMap();});
+$('mapMinus').addEventListener('click',()=>{state.mapScale=Math.max(.7,Math.round(state.mapScale/1.32*100)/100);renderMap();});
+$('mapFit').addEventListener('click',()=>{state.mapScale=1;SMDesign.reset($('coast'));renderMap();});
+$('loupeToggle').addEventListener('click',()=>{loupeSticky=!loupeSticky;mapPointer=null;paintLoupe();});
+$('coast').addEventListener('pointermove',e=>{
+  const r=$('coast').getBoundingClientRect();
+  mapPointer={x:e.clientX-r.left,y:e.clientY-r.top};
+  requestAnimationFrame(()=>{placeCallouts();paintLoupe();});
+});
+$('coast').addEventListener('pointerup',()=>requestAnimationFrame(placeCallouts));
+let pressedPoint=null;
+$('coast').addEventListener('pointerdown',e=>{pressedPoint={x:e.clientX,y:e.clientY};});
+$('coast').addEventListener('pointercancel',()=>{pressedPoint=null;});
+$('coast').addEventListener('pointerup',e=>{
+  if(!pressedPoint||!mapMount||!hasCatalog()) return;
+  const click=Math.hypot(e.clientX-pressedPoint.x,e.clientY-pressedPoint.y)<5;
+  pressedPoint=null;
+  if(!click) return;
+  const m=mapMount,spec=mapSpec(),[lon,lat]=SMDesign.epicentre;
+  const kmPer=Math.max(spec.spanKm/m.h,spec.minWidthKm/m.w)/state.mapScale;
+  const x=(lon-spec.center[0])*92.32/kmPer+m.w/2+m.dx,y=(spec.center[1]-lat)*111.17/kmPer+m.h/2+m.dy;
+  const r=$('coast').getBoundingClientRect();
+  if(Math.hypot(e.clientX-r.left-x,e.clientY-r.top-y)<15) openNotes('catalog');
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='F1') {event.preventDefault();openNotes('keys');return;}
+  if(event.key==='Escape') $('inspectMenu').open=false;
+  if($('notes').open || event.ctrlKey || event.metaKey || document.activeElement?.closest('input,select,textarea,[contenteditable]')) return;
+  if(event.key==='Alt'&&state.view==='map'){ event.preventDefault();loupeHeld=true;paintLoupe();return; }
+  if(event.altKey) return;
+  const key=event.key.toLowerCase();
+  if(key==='a'||key==='b') selectDataset(key==='a'?'event':'capture');
+  if(key==='i') openNotes('provenance');
+  if(key==='g'&&state.view==='wave') {lensOpen=!lensOpen;paintLens();}
+  if(state.view==='wave'&&['e','n','z'].includes(key)) {componentFilter=componentFilter===key.toUpperCase()?'all':key.toUpperCase();render();}
+});
+document.addEventListener('keyup',e=>{if(e.key==='Alt'){loupeHeld=false;paintLoupe();}});
+window.addEventListener('blur',()=>{loupeHeld=false;paintLoupe();});
+render();
+</script>
+</body>
+</html>

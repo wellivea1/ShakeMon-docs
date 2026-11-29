@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>The Field Sheet · ShakeMon</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="claude.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/draw.js"></script>
+  <script defer src="claude.js"></script>
+</head>
+<body>
+  <div class="instrument" id="instrument" data-view="spread">
+    <header class="command-bar">
+      <h1>Field Sheet</h1>
+      <label class="recording-picker" for="recording">Recording
+        <select id="recording" aria-label="Recording">
+          <option value="event">Manhattan Beach</option>
+          <option value="capture">Coastal capture</option>
+        </select>
+      </label>
+      <div class="view-switch" role="group" aria-label="Pane layout">
+        <button type="button" data-view="spread" aria-pressed="true" title="Equal panes (S)">Split</button>
+        <button type="button" data-view="map" aria-pressed="false" title="Map focus (M)">Map focus</button>
+        <button type="button" data-view="wave" aria-pressed="false" title="Waveform focus (W)">Trace focus</button>
+      </div>
+      <span id="registry" class="registry"></span>
+      <details class="workspace" id="workspace"><summary>Workspace</summary><div class="workspace-menu">
+        <a id="watch-link" href="watch.html?from=claude&amp;dataset=event">Map + alert only</a>
+        <button type="button" id="keys">Keyboard shortcuts <kbd>?</kbd></button>
+        <a href="index.html">All concepts</a>
+      </div></details>
+    </header>
+    <main>
+      <div class="record-status" aria-label="Recording context">
+        <span>28 Nov 2026</span>
+        <span id="record-description"></span>
+        <button type="button" id="source-slip" class="source-data" aria-haspopup="dialog"><span id="slip-eyebrow"></span><strong id="slip-metric"></strong><span id="slip-details"></span><span class="property-dots" aria-hidden="true">…</span></button>
+      </div>
+      <div class="book" id="book">
+        <section class="map-page" id="map-pane" aria-labelledby="map-title">
+          <div class="section-head map-head"><h2 id="map-title">Station map</h2><div class="map-tools"><button type="button" class="square" id="map-minus" aria-label="Zoom map out" title="Zoom map out">−</button><button type="button" class="square" id="map-plus" aria-label="Zoom map in" title="Zoom map in">+</button><button type="button" class="square map-fit" id="map-fit" aria-label="Fit all recording stations on map" title="Fit recording stations">⌖</button></div></div>
+          <div class="map-field"><canvas id="map-canvas" aria-label="Southern California station map"></canvas><span class="north" aria-label="North is up"><span>N</span><i></i></span></div>
+          <div class="map-key"><span><canvas class="key-symbol" id="station-symbol" aria-hidden="true"></canvas>Station</span><button type="button" id="origin-key"><canvas class="key-symbol" id="origin-symbol" aria-hidden="true"></canvas>USGS origin</button><button type="button" id="basemap-key" class="map-credit">Map sources</button></div>
+        </section>
+        <div class="divider" id="divider" tabindex="0" role="separator" aria-label="Map width" aria-controls="map-pane atlas-pane" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="75" aria-valuenow="46" title="Drag to resize. Arrow keys adjust. Double-click or Enter restores this layout."></div>
+        <section class="atlas" id="atlas-pane" aria-labelledby="atlas-title">
+          <div class="section-head atlas-head"><h2 id="atlas-title">Station waveforms</h2><div class="atlas-tools"><span class="window-length" id="window-length"></span><button type="button" class="square" id="time-minus" aria-label="Zoom time out" title="Zoom time out (−)">−</button><button type="button" class="square" id="time-plus" aria-label="Zoom time in" title="Zoom time in (+)">+</button></div></div>
+          <div class="atlas-units"><span id="atlas-description"></span><span class="gap-key" id="gap-key" hidden><i aria-hidden="true"></i>No samples</span><span class="catalog-key" id="catalog-key" hidden><i aria-hidden="true"></i>USGS origin</span><span class="envelope-note" id="envelope-note"></span></div>
+          <div class="stations" id="stations"></div>
+          <div class="ruler" id="ruler" aria-label="Waveform time axis"></div>
+        </section>
+        <canvas aria-hidden="true" class="tethers" id="tethers"></canvas>
+        <aside class="margin-note" id="margin-note" role="dialog" aria-label="Evidence details" hidden><button class="fold-close" id="fold-close" type="button" aria-label="Close evidence note">×</button><div id="note-content"></div></aside>
+      </div>
+      <footer class="transport" aria-label="Recording playback">
+        <button type="button" class="play" id="play"><span id="play-glyph" class="play-glyph" aria-hidden="true"></span><span id="play-label">Play</span></button>
+        <div class="clock-block"><span class="clock-label">Sample cursor</span><strong id="clock">09:30:37</strong><span class="zone">PST</span></div>
+        <div class="time-track"><div class="track-dates"><span id="start-time"></span><span id="end-time"></span></div><div class="track-line"><span class="track-origin" id="track-origin" aria-hidden="true"></span><input id="scrub" type="range" min="0" max="240" step="0.1" value="127" aria-label="Scrub recording sample time"></div></div>
+        <span class="play-mode" id="play-mode">Recorded sample time</span>
+      </footer>
+    </main>
+  </div>
+  <dialog id="shortcuts" aria-labelledby="keys-title"><div class="dialog-top"><h2 id="keys-title">Keyboard shortcuts</h2><button type="button" class="fold-close" id="close-keys" aria-label="Close keyboard shortcuts">×</button></div><dl class="shortcut-list"><dt>Split / map focus / trace focus</dt><dd><kbd>S</kbd> <kbd>M</kbd> <kbd>W</kbd></dd><dt>Resize focused divider</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd><dt>Reset focused divider</dt><dd><kbd>Enter</kbd></dd><dt>Inspect a station</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd><dt>Recording or catalog details</dt><dd><kbd>E</kbd></dd><dt>Switch recording</dt><dd><kbd>[</kbd> <kbd>]</kbd></dd><dt>Play or pause</dt><dd><kbd>Space</kbd></dd><dt>Scrub a second</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd><dt>Scrub ten seconds</dt><dd><kbd>Shift</kbd> + <kbd>← / →</kbd></dd><dt>Zoom time in / out</dt><dd><kbd>+</kbd> <kbd>−</kbd></dd><dt>Fit map and full recording</dt><dd><kbd>0</kbd></dd><dt>Close details or shortcuts</dt><dd><kbd>Esc</kbd></dd></dl></dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Alert surface used by Watch Map and the lifecycle specimen. */
+:is(#alert,.sampleCard){box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 13px;background:#183638;border:1px solid #243c3c;border-radius:4px;color:#f8f6e8;box-shadow:0 2px 8px #152d322c}
+.sampleCard{width:min(352px,calc(100% - 32px))}
+:is(#alert,.sampleCard)[data-active=yes]{background:#613821;border-color:#82503a}
+:is(#alert,.sampleCard) .cap{display:flex;align-items:center;gap:7px;color:#d0e2d5;font:10px/1.35 "IBM Plex Mono",Consolas,monospace;letter-spacing:.035em}
+:is(#alert,.sampleCard) .cap canvas{height:18px;width:18px}
+:is(#alert,.sampleCard) :is(h1,h3){font:600 23px/1.15 "DM Sans","Segoe UI",sans-serif;letter-spacing:-.035em;margin:0}
+:is(#alert,.sampleCard) p{font:11px/1.4 "DM Sans","Segoe UI",sans-serif;color:#d0dbd1;margin:0}
+:is(#alert,.sampleCard) :is(a,.detailsToggle){grid-row:1/4;grid-column:2;border:1px solid #819e98;background:transparent;color:#edf3e7;text-decoration:none;border-radius:3px;padding:5px 8px;font:12px/1.4 "DM Sans","Segoe UI",sans-serif}

@@ -1,0 +1,85 @@
+# ShakeMon: Two Directions
+
+## Concept A: The Field Sheet
+
+**Premise:** One printed-looking page, map and seismogram facing each other like a surveyor's notebook, tied together with ink.
+
+**Opening screen (1440×900).** A 44px header strip carries two paper tabs, *Los Angeles · HH · 4 min* and *Coastal · HN · recorded slice*. The rest is a two-page spread split at x=600.
+- **Left page:** the map. Coastline, towns and three station triangles. The USGS catalog origin is drawn as an open circle with "M5.0 · 12.8 km · reviewed, external".
+- **Right page:** the atlas. Nine traces in three station blocks, each block ordered Z/N/E, 78px per trace.
+- **Leaders:** thin ink leader lines cross the gutter from each station triangle to its block. These leaders are the signature.
+- **Bottom line:** a single footer line shows cursor time ("PST, sample time"), the recording span and transport state.
+
+**States and transitions.**
+- **M:** the map widens to 900px. The atlas compresses to Z-only sparklines, and the leaders re-route in 180ms.
+- **W:** the atlas widens and the map collapses to a 220px locator.
+- **Gap:** in the coastal sheet, the 93.07s gap is a 45° hatch in #9A8F7A labeled "no samples · 93.07 s".
+- **Coastal banner:** the tab stays stamped "Recorded, retrospective. Not a live alert."
+
+**Event and station switching.** Selecting anything opens a fold-out margin note, 260px, that slides over the gutter. A station note shows network, code, coordinates, channels, sample rate and units (counts). The event note shows origin time, depth and provenance. Esc refolds it. Enter on the event draws a dashed vertical rule at origin time across all nine traces. No picks are drawn.
+
+**Data grammar.**
+- Amplitudes are raw counts, with a per-trace scale annotated at the right edge.
+- The shared cursor is a 1px ink-blue hairline that also appears as a tick on each map station.
+- The map ring around each station scales with |counts| at the cursor and is labeled "raw counts, not ground motion".
+
+**Materials.**
+- Paper #F4EFE4, sea #E4E8E2, ink #1E2A33.
+- Component colors: Z ink, N #B4462C, E #2F6F8F.
+- Type: Source Serif 4 for labels, IBM Plex Mono for numerals.
+
+**Keyboard.**
+- `[` and `]` switch recordings. Tab cycles stations, then the event.
+- Arrow keys scrub 1s, Shift+arrow scrubs 10s. Space plays. `+` and `−` zoom time. `0` recenters.
+
+**Compact (1024×720).** The gutter moves to x=380. Traces shrink to 54px. The margin note overlays the map.
+
+**Scene.** A resident hovers nothing and simply presses Tab twice. The second station's leader thickens, its block highlights and the note unfolds. They press Space and watch that block's ring breathe on the map while the hairline sweeps.
+
+**At a glance:** a cream spread with ink threads crossing the middle.
+
+## Concept B: Traces on the Ground
+
+**Premise:** There is one canvas. Waveforms live where the stations stand, then fan out into a record section on command.
+
+**Opening screen.** The surface is full-bleed and chromeless.
+- **Map:** the map fills 1440×900 in umber-black. The coastline is drawn in #C9B98F.
+- **Traces:** each station carries its three traces as a 240×90px glyph anchored to its true coordinate.
+- **Station hues:** amber #E8A65A, sage #7FB8A4, lavender #A9A3D6.
+- **Components:** Z is solid, N is dotted and E is dashed.
+- **Time strip:** a 32px strip along the bottom edge is the only chrome. It holds the recording name, the PST sample-time cursor, and a minimap of the whole recording with the gap hatched.
+
+**States and transitions.**
+- **R:** the glyphs lift off the map, rotate horizontal and slide into a record section over 300ms. The section shows nine full-width traces.
+- **LA ordering:** traces are sorted by epicentral distance computed from the true station and catalog coordinates, with the distance printed at the left.
+- **Coastal ordering:** no event is known, so traces sort north-to-south.
+- **Return:** R again folds the traces back onto their pins.
+
+**Event and station switching.** Number keys 1–3 fly the camera to a station. Its glyph enlarges to 520px and gains a translucent identity plate.
+- **E:** flies to the catalog origin and draws a ring with the depth printed. In the record section it adds an origin rule.
+- **`/`:** opens a command line that accepts commands like `coastal`, `la` and `zoom 10s`.
+
+**Data grammar.**
+- The cursor is a warm-white #F2EEE6 line that passes through every glyph simultaneously.
+- The gap is rendered as cross-hatching with "93.07 s, no samples".
+- The coastal strip permanently reads "Recorded slice. Not live."
+
+**Materials.**
+- Ground #1A1714, land #2A2520.
+- Type: Atkinson Hyperlegible for labels, Iosevka for numerals.
+- Grain-free and calm. There are no glows.
+
+**Compact.** Glyphs become Z-only, 140px wide. Selecting a glyph reveals all three components.
+
+**Scene.** An operator types `/coastal`, presses R and scrubs to the hatch. All nine traces show the same hatched void stacked in line, so the simultaneous outage is immediately readable.
+
+**At a glance:** a dark coast with colored seismograms standing on it.
+
+## Favorite: The Field Sheet
+
+The Field Sheet is the prototype favorite. Its fixed spread is honest and easy to build offline. The leader lines teach the relationship between station and trace to residents without any instruction. It holds all nine channels legibly at both screen sizes.
+
+It sacrifices three things:
+- the spatial theater of waveforms standing on the ground,
+- the distance-sorted record-section morph, which analysts would enjoy,
+- some map real estate, which is permanently ceded to the atlas.

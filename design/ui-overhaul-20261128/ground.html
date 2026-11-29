@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1c1915">
+  <title>Traces on the Ground · ShakeMon design sketch</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/draw.js"></script>
+  <style>
+    :root {
+      color-scheme: dark; --bg: #1d1a16; --panel:#25221c; --fg:#eee7d7; --muted:#beaf96;
+      --line:#5a5040; --accent:#dfbc77; --sans:"DM Sans","Segoe UI",sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+      font: 13px/1.25 var(--sans); color:var(--fg);background:var(--bg);
+    }
+    * { box-sizing:border-box; } body,h1,h2,p{margin:0;} button,input{font:inherit;}button,a{color:inherit;} button{background:none;border:0;cursor:pointer;} a{text-decoration:none;}
+    :focus-visible {outline:2px solid var(--accent);outline-offset:1px;}[hidden]{display:none!important;}
+    #app {height:100vh;height:100dvh;min-height:490px;display:grid;grid-template-rows:37px minmax(0,1fr) 42px;}
+    .nav {display:flex;align-items:center;gap:13px;padding:0 10px;border-bottom:1px solid var(--line);background:#2a251e;position:relative;z-index:5;}
+    .nav h1 {font:650 13px var(--sans);white-space:nowrap;padding-right:12px;border-right:1px solid var(--line);}
+    .switch {display:inline-flex;border:1px solid #655b49;}.switch button{padding:4px 9px;color:#cec4b2;font:11px var(--sans);white-space:nowrap;}
+    .switch button + button {border-left:1px solid #655b49;}.switch button[aria-pressed=true]{background:#473c2a;box-shadow:inset 0 -2px #c4a56a;color:var(--fg);font-weight:650;}
+    .switch button:hover,.workspace summary:hover,.workspace-menu a:hover{background:#453d2e;}
+    .record-name{display:inline-flex;align-items:baseline;gap:8px;margin-left:4px;white-space:nowrap;font:600 12px var(--sans);}.record-name span{color:var(--muted);font:10px var(--mono);}
+    .workspace {position:relative;margin-left:auto;font-size:11px;white-space:nowrap;}.workspace summary{padding:5px 4px;cursor:pointer;}
+    .workspace-menu{position:absolute;right:0;top:calc(100% + 3px);min-width:145px;border:1px solid #796b55;background:#2b261e;box-shadow:2px 3px 6px #08080644;padding:3px;}
+    .workspace-menu span,.workspace-menu a{display:block;padding:6px 8px;}.workspace-menu span{font:10px var(--mono);color:var(--muted);border-bottom:1px solid var(--line);}.workspace-menu a{font-size:12px;}
+    main,.stage{position:relative;min-width:0;min-height:0;}.stage{height:100%;overflow:hidden;}.map-stage{background:#1b1a16;}
+    #map-canvas,#ties{position:absolute;inset:0;width:100%;height:100%;display:block;}#ties{pointer-events:none;z-index:1;}
+    .glyph{position:absolute;z-index:3;display:grid;grid-template-rows:21px minmax(0,1fr);width:clamp(197px,18.4vw,258px);height:clamp(88px,12vh,111px);padding:2px 7px 3px 6px;
+      border-left:1px solid var(--station);background:#211e18ef;color:var(--station);text-align:left;}
+    .glyph:hover,.glyph:focus-visible{background:#302a20;}.glyph-head,.station-line{display:flex;align-items:center;gap:5px;min-width:0;}
+    .id-mark{display:block;width:18px;height:18px;flex:none;}.glyph-head b{font:600 11px var(--sans);}.glyph-head .place{font:10px var(--sans);color:#ddd2bd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .channels {display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:0;}.glyph-lane{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;min-height:0;}
+    .channel,.lane-range,.rail-label,.tick,.stat,.time-label{font:10px/1.3 var(--mono);}.glyph-lane .channel{font-size:9px;}
+    .channel{color:var(--station);white-space:nowrap;}.plot{position:relative;display:block;width:100%;height:100%;min-height:0;overflow:hidden;}.plot canvas{display:block;width:100%;height:100%;}
+    .cursor,.origin-line{position:absolute;top:0;bottom:0;pointer-events:none;border-left:1px solid #f3ebd5bd;}.origin-line{border-left:1px dashed #c5a86c;}
+    .source{position:absolute;z-index:2;display:grid;gap:2px;pointer-events:none;border-left:1px solid #d7be88;background:#231f18f0;padding:4px 6px;}
+    .source strong{font:650 12px var(--sans);color:#f2e5c8;}.source span{font:10px/1.3 var(--mono);color:var(--muted);}
+    .map-attribution{position:absolute;right:7px;bottom:5px;color:#d6cbb5;background:#211d18df;padding:2px 4px;font:9px var(--mono);}
+    .wave-stage{display:grid;grid-template-rows:30px 24px minmax(0,1fr) 23px;background:#211e19;}
+    .wave-intro{display:flex;align-items:center;gap:12px;padding:0 10px;border-bottom:1px solid #655945;background:#302a21;}
+    .wave-intro h2{font:650 13px/1 var(--sans);}.wave-intro span{font:11px var(--sans);color:var(--muted);}.wave-intro .wave-evidence{margin-left:auto;font:10px var(--mono);}
+    .section-labels,.section-row{display:grid;grid-template-columns:clamp(139px,14.2vw,195px) minmax(0,1fr);padding-inline:10px;}
+    .section-labels{align-items:center;background:#29251e;border-bottom:1px solid var(--line);color:var(--muted);}
+    .axis{position:relative;margin-inline:40px 64px;height:13px;}.tick{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;}.tick:first-child{transform:none;}.tick:last-child{transform:translateX(-100%);}
+    .record-section{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));min-height:0;}.section-row{min-height:0;border-bottom:1px solid #534a3c;}
+    .station-key{align-self:center;justify-self:start;display:grid;gap:3px;text-align:left;border-left:1px solid var(--station);padding:4px 7px 4px 8px;max-width:100%;}
+    .station-key:hover{background:#302b22;}.station-key b{font:650 14px var(--sans);color:var(--station);}.station-key .place{font:11px var(--sans);color:#dfd4be;}.station-key .stat{font-size:10px;color:var(--muted);}
+    .section-row .channels{padding-block:3px;}.record-lane{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;align-items:center;min-height:0;}.record-lane .plot{cursor:crosshair;touch-action:none;}.lane-range{text-align:right;color:#ccbea5;}
+    .legend{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:#29251e;color:var(--muted);font:9px var(--mono);}.legend-item{display:inline-flex;align-items:center;gap:6px;}.legend-item i{width:15px;border-top:1px dashed #d5b77c;}
+    .transport{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;padding:0 10px;border-top:1px solid #665944;background:#2a251e;}
+    .time-block{display:flex;align-items:baseline;gap:5px;white-space:nowrap;}.time-label,.time-block .zone{color:var(--muted);font:10px var(--sans);}.time-block output{font:14px var(--mono);}
+    .range-labels{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--muted);}.range-wrap input{display:block;width:100%;height:13px;margin:0;padding:0;appearance:none;background:transparent;cursor:pointer;}
+    .range-wrap input::-webkit-slider-runnable-track{height:2px;background:#7e6b50;}.range-wrap input::-webkit-slider-thumb{appearance:none;width:8px;height:11px;margin-top:-4.5px;background:#e7ddc3;border-radius:0;}
+    .range-wrap input::-moz-range-track{height:2px;background:#7e6b50;}.range-wrap input::-moz-range-thumb{width:8px;height:11px;background:#e7ddc3;border:0;border-radius:0;}
+    .transport .info{text-align:right;color:var(--muted);font:10px/1.25 var(--mono);}.transport .info b{font-weight:400;color:#ded2b9;}
+    @media(max-width:880px){.record-name span{display:none;}.glyph{width:185px;height:85px;}.section-labels,.section-row{grid-template-columns:128px minmax(0,1fr);}.nav{gap:9px;}}
+    @media(max-width:650px){#app{min-height:590px;grid-template-rows:auto minmax(0,1fr) 36px;}.nav{flex-wrap:wrap;gap:4px 8px;padding:5px 6px;}.nav h1{font-size:12px;padding-right:6px;}.switch button{font-size:10px;padding:3px 5px;}.record-name{width:100%;order:2;font-size:10px;}.record-name span{display:inline;font-size:8px;}.workspace{font-size:10px;}.glyph{width:145px;height:70px;padding:1px 4px;grid-template-rows:17px minmax(0,1fr);}.glyph-head{gap:2px;}.glyph-head .place{font-size:8px;}.glyph-head b{font-size:10px;}.glyph .id-mark{width:14px;height:14px;}.source span,.map-attribution{font-size:8px;}.wave-intro{gap:5px;padding-inline:5px;}.wave-intro h2{font-size:12px;}.wave-intro span{font-size:8px;}.wave-intro .wave-evidence{display:none;}.section-labels,.section-row{grid-template-columns:80px minmax(0,1fr);padding-inline:5px;}.record-lane{grid-template-columns:25px minmax(0,1fr) 39px;}.axis{margin-inline:25px 39px;}.tick,.lane-range,.rail-label,.channel{font-size:8px;}.station-key{padding-left:4px;}.station-key b{font-size:11px;}.station-key .place,.station-key .stat,.legend{font-size:8px;}.legend{padding-inline:5px;}.transport{gap:8px;padding:0 5px;}.time-label{display:none;}.transport .info{font-size:8px;}}
+  </style>
+</head>
+<body>
+<div id="app">
+  <header class="nav">
+    <h1>Traces on the Ground</h1>
+    <div class="switch" role="group" aria-label="Sketch view"><button type="button" id="to-map" aria-pressed="true" title="Station traces on the map (R)">Map glyphs</button><button type="button" id="to-wave" aria-pressed="false" title="Distance-ordered record section (R)">Record section</button></div>
+    <span class="record-name">Manhattan Beach <span>28 Nov 2026 · historical recording</span></span>
+    <details class="workspace" id="workspace"><summary>Workspace</summary><div class="workspace-menu"><span>Design sketch</span><a href="watch.html?from=ground&amp;dataset=event">Map + alert only</a><a href="index.html">All concepts</a></div></details>
+  </header>
+  <main>
+    <section id="map" class="stage map-stage" aria-label="Station-tied waveforms on the map">
+      <canvas id="map-canvas"></canvas><canvas id="ties" aria-hidden="true"></canvas>
+      <div id="glyphs"></div>
+      <div class="source" id="source"><strong>USGS M5.0</strong><span>Reviewed origin · 12.8 km<br>09:30:29.730 PST</span></div>
+      <span class="map-attribution">U.S. Census TIGER/Line · USGS GNIS &amp; 3DEP</span>
+    </section>
+    <section id="wave" class="stage wave-stage" aria-labelledby="wave-title" hidden>
+      <div class="wave-intro"><h2 id="wave-title">Station record section</h2><span>Ordered by epicentral distance</span><span class="wave-evidence">USGS M5.0 · 12.8 km · no native event or pick</span></div>
+      <div class="section-labels"><span class="rail-label">Station / distance</span><div class="axis" id="axis" aria-label="Sample time in PST"></div></div>
+      <div class="record-section" id="section-rows"></div>
+      <div class="legend"><span class="legend-item"><i aria-hidden="true"></i>Catalog origin · 09:30:29.730 PST</span><span>250 ms min/max · ± individual lane scale</span></div>
+    </section>
+  </main>
+  <footer class="transport"><div class="time-block"><label for="scrub" class="time-label">Sample cursor</label><output id="clock" for="scrub">09:30:38</output><span class="zone">PST</span></div><div class="range-wrap"><div class="range-labels"><span>09:30:15</span><span>09:31:15</span></div><input id="scrub" type="range" min="105" max="165" step="0.25" value="128" aria-label="Scrub sample time within the one-minute view"></div><div class="info"><b>60 s window · 100 Hz</b><br> Raw ADC counts</div></footer>
+</div>
+<script>
+window.addEventListener("DOMContentLoaded",()=>{
+  "use strict";
+  const D=window.SMDesign, data=D.datasets.event, quake=data.epicenter;
+  const by=id=>document.getElementById(id);
+  const node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+  const colors={PDR:"#e4a769",LAF:"#86bba5",RPV:"#b8a5d9"};
+  const start=105,end=165,axes=["Z","N","E"],origin=(quake.originSeconds-start)/(end-start);
+  const format=new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:1});
+  function km(station){
+    const r=Math.PI/180, a=Math.sin((station.lat-quake.lat)*r/2)**2+Math.cos(quake.lat*r)*Math.cos(station.lat*r)*Math.sin((station.lon-quake.lon)*r/2)**2;
+    return 2*6371.0088*Math.asin(Math.sqrt(a));
+  }
+  const stations=data.stations.map(s=>({...s,km:km(s)})).sort((a,b)=>a.km-b.km);
+  const glyphs=new Map(),traces=[],cursorLines=[],marks=[];
+  const query=new URLSearchParams(location.search);
+  let view=query.get("view")==="wave"?"wave":"map";
+  let selected=stations.some(s=>s.code===query.get("station"))?query.get("station"):"";
+  const limit=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let cursor=128;
+  function showTime(sec){
+    cursor=limit(sec,start,end); by("scrub").value=cursor;const clock=D.clock("event",cursor/data.span);by("clock").textContent=clock;by("scrub").setAttribute("aria-valuetext",clock+" PST");
+    for(const line of cursorLines)line.style.left=100*(cursor-start)/(end-start)+"%";drawMarks();
+  }
+  function lane(station,axis,mini){
+    const row=node("span",mini?"glyph-lane":"record-lane"),plot=node("span","plot"),canvas=node("canvas");
+    row.append(node("span","channel",mini?axis:data.traces[station.code+"."+axis].channel));
+    const cursorLine=node("i","cursor");cursorLine.setAttribute("aria-hidden","true");cursorLines.push(cursorLine);
+    if(!mini){const rule=node("i","origin-line");rule.style.left=100*origin+"%";rule.setAttribute("aria-hidden","true");plot.append(rule);}
+    plot.prepend(canvas);plot.append(cursorLine);row.append(plot);
+    const scale=mini?null:node("span","lane-range");if(scale)row.append(scale);
+    if(!mini)plot.addEventListener("pointerdown",e=>{const box=plot.getBoundingClientRect();showTime(start+(end-start)*limit((e.clientX-box.left)/box.width,0,1));});
+    traces.push({canvas,station,axis,scale,mini});return row;
+  }
+  function mark(station){
+    const canvas=node("canvas","id-mark");
+    canvas.setAttribute("aria-hidden","true");marks.push({canvas,station});return canvas;
+  }
+  function drawMarks(){
+    for(const {canvas,station} of marks){
+      const size=canvas.clientWidth;if(!size)continue;
+      const dpr=Math.min(2,devicePixelRatio||1),state=D.coverage("event",station.code,cursor/data.span);
+      const pick=selected===station.code,identity=[state,pick,dpr].join(".");
+      if(canvas.dataset.drawn===identity)continue;
+      canvas.dataset.drawn=identity;canvas.width=Math.round(size*dpr);canvas.height=canvas.width;
+      const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+      D.symbol(c,size/2,size/2,{kind:"station",state,selected:pick,size:8,ink:colors[station.code],back:"#26221b"});
+    }
+  }
+  function build(){
+    for(const station of stations){
+      const glyph=node("button","glyph");glyph.type="button";glyph.id="glyph-"+station.code;glyph.style.setProperty("--station",colors[station.code]);glyph.setAttribute("aria-label","Open CI."+station.code+" in the record section");
+      const top=node("span","glyph-head");top.append(mark(station),node("b","","CI."+station.code),node("span","place",station.name));
+      const glyphTraces=node("span","channels");for(const a of axes)glyphTraces.append(lane(station,a,true));glyph.append(top,glyphTraces);
+      glyph.addEventListener("click",()=>{selected=station.code;switchView("wave",true);});by("glyphs").append(glyph);glyphs.set(station.code,glyph);
+      const row=node("article","section-row");row.style.setProperty("--station",colors[station.code]);row.setAttribute("aria-label",station.name+" station triplet");
+      const key=node("button","station-key");key.type="button";key.id="key-"+station.code;key.setAttribute("aria-label","Locate "+station.name+" on the map");key.title="Locate this station on the map";
+      const stationLine=node("span","station-line");stationLine.append(mark(station),node("b","","CI."+station.code));
+      key.append(stationLine,node("span","place",station.name),node("span","stat","~"+station.km.toFixed(1)+" km"));
+      key.addEventListener("click",()=>{selected=station.code;switchView("map",true);});
+      const triplet=node("div","channels");for(const a of axes)triplet.append(lane(station,a,false));row.append(key,triplet);by("section-rows").append(row);
+    }
+    for(const t of [105,120,135,150,165]){
+      const label=node("span","tick",D.clock("event",t/data.span));label.style.left=100*(t-start)/(end-start)+"%";by("axis").append(label);
+    }
+  }
+  function ties({points,project,width,height}){
+    const canvas=by("ties"),dpr=Math.min(2,devicePixelRatio||1);
+    if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
+    const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height);
+    for(const p of points){
+      const glyph=glyphs.get(p.code);if(!glyph)continue;
+      const w=glyph.offsetWidth,h=glyph.offsetHeight,left=p.code==="PDR",dx=width>800?34:18;
+      const x=limit(p.x+(left?-w-dx:dx),8,width-w-8);
+      const dy=p.code==="PDR"?-.77:p.code==="LAF"?-.84:-.17;
+      const y=limit(p.y+dy*h,9,height-h-31);
+      glyph.style.left=x+"px";glyph.style.top=y+"px";
+      const targetX=left?x+w:x,targetY=y+h*.42;
+      const fromX=p.x+(left?-7:7),fromY=p.y+3;
+      c.strokeStyle=colors[p.code];c.lineWidth=p.code===selected?1.55:1.1;c.beginPath();c.moveTo(fromX,fromY);c.lineTo(fromX+(targetX-fromX)*.45,targetY);c.lineTo(targetX,targetY);c.stroke();
+    }
+    const [ex,ey]=project([quake.lon,quake.lat]),source=by("source");
+    const sx=limit(ex-source.offsetWidth-(width>800?56:18),7,width-source.offsetWidth-7),sy=limit(ey+20,9,height-source.offsetHeight-30);
+    source.style.left=sx+"px";source.style.top=sy+"px";
+    c.beginPath();c.moveTo(ex-6,ey+4);c.lineTo(ex-18,ey+15);c.lineTo(sx+source.offsetWidth,sy+7);c.setLineDash([3,3]);c.strokeStyle="#d3bc89";c.lineWidth=1;c.stroke();c.setLineDash([]);
+  }
+  function draw(){
+    if(view==="map")D.map(by("map-canvas"),{dataset:"event",cursor:cursor/data.span,center:[-118.465,33.896],spanKm:50,minWidthKm:42,scale:1,interactive:false,selected,stationLabels:false,eventLabel:false,reliefAlpha:.18,
+      theme:{base:"ink",ocean:"#1c1b18",land:"#393328",coast:"#ae9c77",local:"#474034",road:"#554c3d",major:"#79684b",park:"#3c3a2c",water:"#262720",label:"#bdaf93",station:"#dfd1ae",event:"#ecd499",halo:"#211d18",bay:"#998e76"},onDraw:ties});
+    for(const t of traces){
+      if(t.mini!==(view==="map"))continue;
+      D.trace(t.canvas,{dataset:"event",station:t.station.code,component:t.axis,from:start/data.span,to:end/data.span,color:colors[t.station.code],fillAlpha:.88,lineWidth:t.mini?.8:.95,gridColor:t.mini?"rgba(200,188,162,.10)":"rgba(212,193,159,.18)",
+        onDomain:t.scale?domain=>{if(domain){t.scale.textContent="±"+format.format(domain.amplitude);t.scale.title="Raw count half-range around a center of "+Math.round(domain.center).toLocaleString("en")+" counts";}}:undefined});
+    }
+    showTime(cursor);
+  }
+  function switchView(next,focus=false){
+    view=next;by("map").hidden=view!=="map";by("wave").hidden=view!=="wave";by("to-map").setAttribute("aria-pressed",view==="map");by("to-wave").setAttribute("aria-pressed",view==="wave");
+    const url=new URL(location.href);url.searchParams.set("view",view);if(selected)url.searchParams.set("station",selected);try{history.replaceState(null,"",url);}catch{}
+    draw();if(focus&&selected)by((view==="map"?"glyph-":"key-")+selected).focus({preventScroll:true});
+  }
+  by("to-map").addEventListener("click",()=>switchView("map"));by("to-wave").addEventListener("click",()=>switchView("wave"));
+  by("scrub").addEventListener("input",e=>showTime(Number(e.target.value)));
+  document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==="r"){e.preventDefault();switchView(view==="map"?"wave":"map");}});
+  const workspace=by("workspace");
+  document.addEventListener("pointerdown",e=>{if(workspace.open&&!workspace.contains(e.target))workspace.open=false;});
+  workspace.addEventListener("keydown",e=>{if(e.key==="Escape"){workspace.open=false;workspace.querySelector("summary").focus();}});
+  build();switchView(view);
+});
+</script>
+</body>
+</html>

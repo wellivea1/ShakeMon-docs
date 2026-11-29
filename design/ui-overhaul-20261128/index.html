@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Interface studies · ShakeMon</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root{--bg:#f6f5ee;--ink:#1d2d27;--quiet:#4e6158;--line:#bbc5b9;--green:#204b40;--sans:"DM Sans","Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+    h1,h2,h3,p,figure{margin:0}
+    a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+    button{font:inherit;color:inherit;cursor:pointer}
+    :focus-visible{outline:3px solid #ab5c20;outline-offset:4px}
+    .wrap{width:min(1472px,100%);margin:auto;padding:0 clamp(18px,4vw,68px)}
+    header{border-bottom:1px solid var(--line)}
+    header .wrap{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font:600 22px/1 var(--sans);letter-spacing:-.06em}
+    .nav{display:flex;gap:clamp(10px,2vw,28px);font-size:13px}
+    .nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+    .hero{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.38fr);align-items:center;gap:clamp(24px,5vw,86px);padding:clamp(30px,4.1vw,72px) 0}
+    .context{font:11px/1.5 var(--mono);color:var(--quiet);margin-bottom:12px}
+    h1,h2,h3{font-family:var(--serif);font-weight:400}
+    h1{font-size:clamp(58px,6.8vw,108px);line-height:.98;letter-spacing:-.05em}
+    .hero p{max-width:37ch;margin:16px 0 22px;font-size:clamp(15px,1.3vw,20px);color:#42564b;line-height:1.48}
+    .cta{display:inline-flex;align-items:center;gap:25px;background:var(--green);color:#fbfbef;font-weight:600;padding:11px 16px;border-radius:3px;text-decoration:none}
+    .cta:hover{background:#173a31}
+    .hero-art,.screen{display:block;overflow:hidden;background:#e2e7da;border:1px solid #9eada1}
+    .hero-art{box-shadow:0 4px 14px #25372e15}
+    .hero-art img,.screen img{display:block;width:100%;height:auto;aspect-ratio:8/5}
+    .hero-art img{aspect-ratio:1162/772}
+    .section{border-top:1px solid #879a8a;padding:clamp(24px,2.8vw,46px) 0}
+    .sectionHead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    h2{font-size:clamp(36px,3.2vw,53px);line-height:.98;letter-spacing:-.035em}
+    .switch{display:flex;border:1px solid #98aaa0;border-radius:3px;overflow:hidden;flex:none}
+    .switch button{border:0;background:transparent;padding:7px 14px;font-size:13px}
+    .switch button[aria-pressed=true]{background:#2a4238;color:white}
+    .switch button:focus-visible{outline-offset:-3px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,31px)}
+    .card h3{font-size:clamp(31px,2.65vw,43px);line-height:1.04;letter-spacing:-.025em;margin:11px 0 6px}
+    .by,.caption{font:10.5px/1.5 var(--mono);color:var(--quiet)}
+    .by{margin-top:14px}
+    .card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+    .card p{max-width:49ch;font-size:14px;color:#43554b;line-height:1.5}
+    .links{display:flex;flex-wrap:wrap;gap:6px 17px;margin-top:12px;font-size:13px;font-weight:600}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}
+    .pair .card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+    .pair .card .by{margin-top:0}
+    .pair .card h3{font-size:clamp(25px,2.2vw,36px);margin:4px 0 7px}
+    .pair .card p{font-size:13px}
+    .sources{border-top:1px solid var(--line);padding:22px 0 34px;color:#425449;font-size:13px}
+    .sources summary{cursor:pointer;font-weight:600;color:var(--ink)}
+    .sourceCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,4vw,65px);margin-top:14px;max-width:1080px}
+    .sourceCols p+p{margin-top:9px}
+    @media(max-width:970px){.hero{grid-template-columns:.8fr 1.2fr;gap:23px}.pair .card{display:block}.pair .card .by{margin-top:10px}.pair .card h3{margin-top:4px}}
+    @media(max-width:710px){header .wrap{min-height:52px}.hero{grid-template-columns:1fr;padding:26px 0}.hero p{margin:10px 0 15px}.hero-art{margin-top:0}h1{font-size:63px}.sectionHead{align-items:flex-start;flex-wrap:wrap;margin-bottom:15px;gap:12px}.grid{grid-template-columns:1fr}.grid .card+.card,.pair .card+.card{margin-top:16px}.grid .card,.pair .card{max-width:560px;width:100%;margin-left:auto;margin-right:auto}.pair,.sourceCols{grid-template-columns:1fr}.pair{gap:10px}.nav{gap:12px;font-size:12px}.card h3{margin-top:4px}.by{margin-top:9px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">ShakeMon</span><nav class="nav" aria-label="Design study"><a href="language.html">Design language</a><a href="#workspaces">Analysis views</a></nav></div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="mainTitle">
+    <div><div class="context">Interface studies · South Bay, California</div><h1 id="mainTitle">Map + alert</h1>
+      <p>The coastline fills the window. One card shows the alert state. Open Details when you want stations, shaking contours, or waveforms.</p>
+      <a class="cta" href="watch.html">Open map + alert <span aria-hidden="true">↗</span></a>
+      <div class="links"><a href="../../../target/validation/ui-overhaul-20261128/native/ShakeMon-South-Bay.exe">Windows desktop build</a><a href="previews/native-waveforms.webp">Native waveform dock</a><a href="language.html">Design language</a></div>
+    </div>
+    <a class="hero-art" href="watch.html" aria-label="Open the map and alert view"><img src="previews/native-map.webp" width="1162" height="772" alt="The native ShakeMon window with a South Bay map and one small No active alert card over the ocean"></a>
+  </section>
+  <section class="section" id="workspaces" aria-labelledby="analysisTitle">
+    <div class="sectionHead"><h2 id="analysisTitle">Analysis views</h2><div class="switch" role="group" aria-label="Preview images"><button type="button" data-preview="map" aria-pressed="true">Maps</button><button type="button" data-preview="wave" aria-pressed="false">Waveforms</button></div></div>
+    <div class="grid">
+      <article class="card" data-map="array-map" data-wave="array-waves" data-map-link="array.html?view=map" data-wave-link="array.html?view=wave" data-map-alt="Coastal station map above three vertical-channel strip charts" data-wave-alt="A column for each station with three aligned components and a shared time cursor">
+        <a class="screen" href="array.html?view=map"><img src="previews/array-map.webp" width="1120" height="700" alt="Coastal station map above three vertical-channel strip charts"></a>
+        <div class="by">Codex</div><h3><a href="array.html">Station Array</a></h3><p>Compare the same component across three stations. A shared cursor keeps all nine traces on the same sample-time axis.</p>
+        <div class="links"><a href="array.html?view=map">Network map</a><a href="array.html?view=wave">Compare waveforms</a></div>
+      </article>
+      <article class="card" data-map="claude-map" data-wave="claude-waves" data-map-link="claude.html?view=spread" data-wave-link="claude.html?view=wave&amp;dataset=capture" data-map-alt="A paper map linked by three ink lines to the corresponding waveform blocks" data-wave-alt="Nine traces with hatched sample gaps and a narrow locator map">
+        <a class="screen" href="claude.html?view=spread"><img src="previews/claude-map.webp" width="1120" height="700" alt="A paper map linked by three ink lines to the corresponding waveform blocks"></a>
+        <div class="by">Claude Opus 5.5</div><h3><a href="claude.html?view=spread">The Field Sheet</a></h3><p>Follow a line from a station on the map to its three traces. Widen either side while keeping the other in view.</p>
+        <div class="links"><a href="claude.html?view=spread">Linked spread</a><a href="claude.html?view=wave&amp;dataset=capture">Waveform atlas</a></div>
+      </article>
+      <article class="card" data-map="neon-map" data-wave="neon-waves" data-map-link="neon.html?view=map" data-wave-link="neon.html?view=wave" data-map-alt="Dark coastal map with station marks and an edge-docked replay strip" data-wave-alt="Nine waveform lanes in a full-width dark instrument">
+        <a class="screen" href="neon.html?view=map"><img src="previews/neon-map.webp" width="1120" height="700" alt="Dark coastal map with station marks and an edge-docked replay strip"></a>
+        <div class="by">Neon xhigh · Antigravity</div><h3><a href="neon.html">Carbon Drum</a></h3><p>Step through a recording on the dark map or expand the transport into a full-width waveform instrument. Open a geographic locator when needed.</p>
+        <div class="links"><a href="neon.html?view=map">Map instrument</a><a href="neon.html?view=wave">Waveform drum</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="system" aria-labelledby="languageTitle"><div class="sectionHead"><h2 id="languageTitle">Design language</h2></div><div class="pair">
+    <a class="screen" href="language.html"><img loading="lazy" src="previews/language.webp" width="1120" height="700" alt="The actual-size station symbol library and its geographic proof"></a>
+    <div><p>Inspect each station mark at map size, change the palette, and see how the same mark responds to a real recording gap. The trace ruler, receipt track, and alert card have their own working specimens.</p>
+    <div class="links"><a href="language.html">Station symbols</a><a href="language.html?view=waves">Waveforms and gaps</a><a href="language.html?view=alerts">Alert states</a><a href="language.html?view=controls">Controls and tokens</a></div></div></div></section>
+  <section class="section" id="sketches" aria-labelledby="sketchTitle">
+    <div class="sectionHead"><h2 id="sketchTitle">Two more directions</h2></div>
+    <div class="pair">
+      <article class="card"><a class="screen" href="folio.html"><img loading="lazy" src="previews/folio-map.webp" width="1120" height="700" alt="An atlas-style horizontal map plate over a ledger and recording"></a><div><div class="by">Neon xhigh · presentation sketch</div><h3><a href="folio.html">Survey Folio</a></h3><p>A wide geographic plate sits above a source ledger and three aligned traces. This was Neon’s preferred layout.</p><div class="links"><a href="folio.html?view=map">Map plate</a><a href="folio.html?view=wave">Waveforms</a></div></div></article>
+      <article class="card"><a class="screen" href="ground.html"><img loading="lazy" src="previews/ground-map.webp" width="1120" height="700" alt="Small waveform groups pinned to the three coastal stations"></a><div><div class="by">Claude Opus 5.5 · presentation sketch</div><h3><a href="ground.html">Traces on the Ground</a></h3><p>Read a waveform where it was recorded, then unfold the channels in order of distance from the catalog epicentre.</p><div class="links"><a href="ground.html?view=map">Station glyphs</a><a href="ground.html?view=wave">Record section</a></div></div></article>
+    </div>
+  </section>
+  <details class="sources"><summary>Recordings, map sources and design credits</summary>
+    <div class="sourceCols"><div><p>Both recordings come from the Manhattan Beach work on 28 November 2026. The morning archive covers the reviewed M5.0 event. The afternoon capture has a 93.07-second break in host receipts. The missing sample interval is measured separately for each channel.</p><p>Waveforms show recorded raw-count envelopes. The optional shaking contours in Map + alert come from the later SCSN ShakeMap. The recorded ShakeMon sessions issued no alert.</p><p><a href="data-provenance.md">Data sources and processing</a> · <a href="watch.html?view=details&amp;layer=mmi">Inspect the contour layer</a></p></div>
+    <div><p>Neon in Antigravity and Claude Code independently proposed two concepts each from a description of the task. Codex built the six local studies and an egui/wgpu desktop version of Map + alert.</p><p><a href="contributors/neon.txt">Neon’s design proposal</a> · <a href="contributors/claude.txt">Claude’s design proposal</a> · <a href="native/README.md">Desktop source and build</a></p><p><a href="watch.html?alert=issued">Preview a simulated alert</a> · <a href="watch.html?view=wave&amp;dataset=capture">Open a gapped recording</a></p></div></div>
+  </details>
+</main>
+<script>
+  const buttons = document.querySelectorAll('[data-preview]');
+  function showPreview(mode) {
+    buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.preview === mode)));
+    document.querySelectorAll('.grid .card').forEach(card => {
+      const link = card.querySelector('.screen');
+      const image = link.querySelector('img');
+      link.href = card.dataset[mode+'Link'];
+      image.src = 'previews/' + card.dataset[mode] + '.webp';
+      image.alt = card.dataset[mode+'Alt'];
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click',() => showPreview(button.dataset.preview)));
+</script>
+</body>
+</html>

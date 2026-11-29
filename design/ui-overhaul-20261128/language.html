@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Display language · ShakeMon</title>
+  <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="language.css"><link rel="stylesheet" href="assets/alert.css">
+  <script defer src="assets/data.js"></script><script defer src="assets/contours.js"></script><script defer src="assets/draw.js"></script><script defer src="assets/semantics.js"></script><script defer src="language.js"></script>
+</head>
+<body>
+<header class="commands"><h1>ShakeMon <span>/ Display language</span></h1>
+  <nav aria-label="Specimens"><button data-view="map" aria-current="page">Map symbols</button><button data-view="waves">Waveforms</button><button data-view="alerts">Alerts</button><button data-view="controls">Controls</button></nav>
+  <label class="theme">Palette <select id="theme"><option value="day">Day</option><option value="night">Night</option></select></label><a class="back" href="index.html">Design overview</a>
+</header>
+<main>
+ <section id="map" class="page">
+  <div class="pane keyPane"><header class="strip"><h2>Mark library</h2><span>Logical pixels · 1×</span></header><div class="keyList" id="marks" role="group" aria-label="Map mark specimens"></div>
+   <div class="inspector"><div class="largeMark"><canvas id="enlarged" aria-label="Enlarged symbol"></canvas></div><div><h3 id="markTitle"></h3><p id="geometry"></p><p id="meaning"></p></div></div>
+   <div class="options"><label><input type="checkbox" id="selected"> Selection brackets</label><label><input type="checkbox" id="stale"> Stale feed indicator</label></div>
+   <div class="substrates"><h3>Basemap contrast</h3><div class="substrateGrid" id="substrateGrid"></div><a class="markSheet" href="previews/map-marks.png">Open symbol sheet</a></div>
+  </div>
+  <div class="pane mapPane"><header class="strip"><h2>Map proof</h2><select id="mapFrame" aria-label="Recorded map moment"><option value="event">Morning · samples present</option><option value="gap">Afternoon · sample gap</option><option value="partial">Afternoon · partial coverage</option></select></header>
+   <div class="mapFrame"><canvas id="proofMap"></canvas><div id="mapKey" hidden>SCSN ShakeMap v6 · post-event MMI III–V</div></div>
+   <div class="mapFoot"><span id="mapStamp"></span><label><input type="checkbox" id="mmi"> External MMI contours</label></div>
+   <div class="specText"><h3>Placement and scale</h3><p>Keep point marks at screen size while geography pans and zooms. Place station codes beside their coordinates. Reserve space for the epicentre and selected station before placing place names.</p><p>Use contour geometry for reported contour levels. Use one flat value per cell only when the source supplies a grid and its resolution. Outside the model’s support, leave the basemap visible.</p></div>
+  </div>
+ </section>
+ <section class="page" id="waves" hidden>
+  <div class="pane keyPane"><header class="strip"><h2>Trace grammar</h2></header><div class="specText">
+    <dl><dt>Z · vertical / N · north / E · east</dt><dd>Label every lane with its channel code and units. Color reinforces the label. The components have a fixed order.</dd>
+    <dt>Recorded trace</dt><dd>Draw the minimum and maximum of each display bin in raw ADC counts. Each lane identifies its own range. Include amplitude units whenever scaled motion is available.</dd>
+    <dt>Sample gap</dt><dd>Break the trace and hatch the missing bins. A fully missing window reads “No samples.” A measured zero remains a trace.</dd>
+    <dt>Host receipts</dt><dd>Draw a separate track for acquisition timing. Its two bounds come from the host receipt clock. The hatch within each trace uses that channel’s sample clock.</dd>
+    <dt>Cursor and ruler</dt><dd>One solid hairline crosses all channels at the same sample time. Tick labels sit on the corresponding gridlines.</dd></dl>
+    <h3>Timing marks</h3>
+    <div class="timingMarks" aria-label="Timing mark specimens">
+      <div><i class="timeMark cursorMark"></i><b>Sample cursor</b><span>Solid hairline</span></div>
+      <div><i class="timeMark originMark"></i><b>Catalog origin</b><span>Dashed stem and diamond</span></div>
+      <div><i class="timeMark pickMark">P</i><b>Phase pick</b><span>Lettered P or S flag on a stem</span></div>
+      <div><i class="timeMark rangeMark"></i><b>Time uncertainty</b><span>Reported interval with end caps</span></div>
+    </div><p>The pick and uncertainty marks are specimens. The capture produced no native picks.</p>
+  </div></div>
+  <div class="pane chartPane"><header class="strip"><h2>Afternoon capture</h2><label>Station <select id="station" aria-label="Waveform station"></select></label></header>
+    <div class="plotset" id="plotset"></div><div class="receipt"><span>Host receipts</span><div class="receiptTrack" id="receiptTrack"><i></i></div><strong>93.07 s gap</strong></div>
+    <div class="timeAxis"><div id="timeAxis"></div></div>
+    <div class="mapFoot"><label for="time">Sample cursor</label><input type="range" id="time" min="0" max="1000" value="530"><output id="clock"></output></div>
+    <div class="specText"><p id="channelNote"></p></div></div>
+ </section>
+ <section class="page" id="alerts" hidden>
+  <div class="pane keyPane"><header class="strip"><h2>Alert state</h2><span>Local preview</span></header><div class="keyList" id="alertStates"></div>
+  <div class="specText"><h3>What stays on the card</h3><p>Show the replay or delivery scope, current state, and applicable revision and expiry. Keep one Details command in the card. Closing or dismissing detail changes the view only.</p>
+  <h3>Feed and alert states</h3><p>A stale feed changes the station indicator and data-age readout. A catalog origin has its own map mark. An alert card changes state only from an alert lifecycle message.</p></div></div>
+  <div class="pane alertPane"><header class="strip"><h2>Card at display size</h2><span id="alertFrame"></span></header><div class="alertMap"><canvas id="alertMap"></canvas><div class="sampleCard" id="exampleCard"><div class="cap"><canvas id="exampleIcon" aria-hidden="true"></canvas><span id="exampleScope"></span></div><h3 id="exampleTitle" aria-live="polite"></h3><p id="exampleMeta"></p><a id="exampleOpen" href="watch.html?view=details">Details</a></div></div>
+   <div class="specText"><p>The quiet state uses the retained recording. Issue, revision, cancellation and expiry are authored examples. Previewing these states has no delivery side effects.</p></div></div>
+ </section>
+ <section class="page" id="controls" hidden>
+  <div class="pane keyPane"><header class="strip"><h2>Desktop controls</h2></header><div class="specText"><dl>
+   <dt>Command strip · 32–40 px</dt><dd>Place recording and view selection at the window edge. Keep station IDs, time and the selected record visible when moving between panes.</dd>
+   <dt>Rows · 24–28 px</dt><dd>Give channel codes a fixed column. Use tabular numerals for clocks, coordinates and counts. Right-align measurements to compare digits directly.</dd>
+   <dt>Dock divider · 5 px</dt><dd>Drag to resize. Arrow keys adjust the focused divider by 8 px. Double-click restores the initial width. A collapsed dock returns its space to the map.</dd>
+   <dt>Controls and focus</dt><dd>Give a focused command a 2 px outline. Selection uses a surface tint and a shape or label. Disabled controls keep their label and leave the tab order.</dd>
+   <dt>Map target</dt><dd>A 10 px station mark has a 26 px pointer target and a 44 px touch target. Pick the nearest geographic mark inside that target.</dd></dl></div></div>
+  <div class="pane"><header class="strip"><h2>Tokens and behaviors</h2><a href="array.html?view=wave">Open Station Array</a></header><div class="specText">
+   <h3>Color roles</h3><div id="swatches" class="swatches"></div><h3>Type and spacing</h3><div class="typeProof"><div>Rancho Palos Verdes</div><code>CI.RPV..HNZ</code><code>16:12:41 PST</code></div><p>Use a system UI sans or DM Sans for controls, tabular IBM Plex Mono for data. Set controls at 12–14 px and instrument labels at 10–12 px. Work in 4, 8, 12 and 16 px intervals.</p>
+   <h3>Visible interaction states</h3><div class="controlStates"><button id="proofToggle" aria-pressed="false">Station list</button><span id="demoStatus">Collapsed</span><button disabled>Native shaking field</button></div>
+   <p>In Station Array, Ctrl+B folds the station list, the divider can receive keyboard focus, and arrow keys move the sample cursor. The default Map + alert view exposes its one command through the card.</p></div></div>
+ </section>
+</main>
+<footer><span id="footStatus">Interactive display reference</span><span>ShakeMon · interface study</span></footer>
+</body></html>

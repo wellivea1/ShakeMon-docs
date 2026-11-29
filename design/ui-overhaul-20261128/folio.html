@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ebece5">
+<title>Survey Folio · ShakeMon</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root {
+  --paper: #f5f3ec;
+  --panel: #e7e9e2;
+  --ink: #202a29;
+  --muted: #52635f;
+  --line: #b5c0b6;
+  --blue: #1b5b78;
+  --rust: #a54327;
+  --mono: "IBM Plex Mono",Consolas,monospace;
+  --ui: "DM Sans","Segoe UI",sans-serif;
+  --left: 123px;
+  --right: 60px;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none!important;
+}
+html,body {
+  margin: 0;
+  min-height: 100%;
+  font: 13px var(--ui);
+  color: var(--ink);
+  background: var(--paper);
+}
+button,input,select,a {
+  font: inherit;
+  color: inherit;
+}
+button,select,summary {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+button,.tool-link {
+  border: 1px solid #a1afa4;
+  border-radius: 2px;
+  background: #e9ece5;
+}
+button:hover,.tool-link:hover,summary:hover {
+  background: #dce4da;
+}
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,[role=separator]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#folio {
+  display: grid;
+  grid-template-rows: 38px minmax(0,1fr) 35px;
+  height: 100dvh;
+  min-height: 475px;
+}
+.toolbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 9px;
+  background: #e4e8e0;
+  border-bottom: 1px solid #8f9c94;
+  white-space: nowrap;
+}
+.tool-id {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 650;
+}
+.folio-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--blue);
+}
+.folio-mark i {
+  width: 1.5px;
+  height: 9px;
+  transform: skew(-13deg);
+  background: var(--blue);
+}
+.folio-mark i:nth-child(2) {
+  height: 14px;
+}
+.tool-seam {
+  height: 19px;
+  width: 1px;
+  background: #a8b4aa;
+}
+.record {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.record select,.framebar select {
+  height: 25px;
+  border: 1px solid #9cab9f;
+  border-radius: 2px;
+  background: #f4f4ed;
+  padding: 0 4px;
+  color: var(--ink);
+  font-size: 12px;
+}
+.views {
+  display: flex;
+}
+.views>* {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  height: 25px;
+  border: 1px solid #a3b0a5;
+  border-radius: 0;
+  font-size: 11px;
+}
+.views>*+* {
+  border-left: 0;
+}
+.views>*:first-child {
+  border-radius: 2px 0 0 2px;
+}
+.views>*:last-child {
+  border-radius: 0 2px 2px 0;
+}
+.views button[aria-pressed=true],.framebar button[aria-pressed=true] {
+  color: #124a60;
+  background: #cbdcd7;
+  box-shadow: inset 0 -2px #2c6479;
+}
+.file-date {
+  margin-left: auto;
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.menu {
+  position: relative;
+}
+.menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid #a4b1a5;
+  border-radius: 2px;
+  background: #edf0e7;
+  font-size: 11px;
+  list-style: none;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.menu summary::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-top-color: #627768;
+  transform: translateY(3px);
+}
+.menu-list {
+  position: absolute;
+  z-index: 8;
+  top: 28px;
+  right: 0;
+  min-width: 190px;
+  display: grid;
+  padding: 4px;
+  background: #f3f4ec;
+  border: 1px solid #97a79a;
+  box-shadow: 0 6px 16px #36483835;
+}
+.menu-list button,.menu-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 7px;
+  height: 25px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+.menu-list button:hover,.menu-list a:hover {
+  background: #dce5da;
+}
+.menu-list kbd {
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.work {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0,var(--split,52%)) 7px minmax(0,1fr);
+}
+.map-pane {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #d7e2df;
+}
+.map-pane canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map-label {
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 7px;
+  color: #2c4e58;
+  background: #f0f0e6de;
+  border: 1px solid #adbbb1;
+  font: 10px var(--mono);
+  pointer-events: none;
+}
+.map-tools {
+  position: absolute;
+  display: flex;
+  top: 8px;
+  right: 8px;
+}
+.map-tools button {
+  height: 24px;
+  border-radius: 0;
+  padding: 0 7px;
+  border-color: #a2b2a5;
+  font: 11px var(--mono);
+  background: #f1f2e9ed;
+}
+.map-tools button+button {
+  border-left: 0;
+}
+.credit {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  background: #f4f2e6cb;
+  color: #53645d;
+  padding: 1px 3px;
+  font: 8px/1.2 var(--mono);
+  pointer-events: none;
+}
+.sash {
+  position: relative;
+  background: #d9dfd5;
+  border-top: 1px solid #95a79a;
+  border-bottom: 1px solid #a5b4a7;
+  cursor: row-resize;
+  touch-action: none;
+}
+.sash::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 32px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: #7f9284;
+}
+.signal-pane {
+  display: grid;
+  grid-template-rows: 30px minmax(0,1fr);
+  min-height: 0;
+}
+.framebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  background: #e7eae1;
+  border-bottom: 1px solid var(--line);
+}
+.framebar strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+.framebar .minor {
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+.framebar .tools {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.framebar button {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+.contents {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+}
+.contents.ledger-open {
+  grid-template-columns: 238px minmax(0,1fr);
+}
+.ledger {
+  min-height: 0;
+  overflow: auto;
+  padding: 9px 12px;
+  background: #eeeee5;
+  border-right: 1px solid #a6b3a8;
+}
+.ledger header,.dialogbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.ledger header strong {
+  color: #324c48;
+  font: 600 12px var(--ui);
+}
+.ledger header button,.dialogbar button {
+  width: 23px;
+  height: 20px;
+  padding: 0;
+  font-size: 15px;
+}
+.ledger h2 {
+  font-size: 18px;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -.03em;
+  margin: 12px 0 4px;
+  color: var(--rust);
+}
+.ledger p {
+  color: var(--muted);
+  line-height: 1.35;
+  font-size: 11px;
+  margin: 0 0 7px;
+}
+.ledger dl,dialog dl {
+  margin: 0;
+}
+.ledger dl div,dialog dl div {
+  display: grid;
+  grid-template-columns: 70px minmax(0,1fr);
+  gap: 5px;
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.graphs {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.ruler,.row,.receipt {
+  display: grid;
+  grid-template-columns: var(--left) minmax(0,1fr) var(--right);
+  padding: 0 8px;
+}
+.ruler {
+  flex: none;
+  min-height: 23px;
+  align-items: center;
+  border-bottom: 1px solid #8fa296;
+  font: 9px var(--mono);
+  color: #4d645c;
+}
+.ruler>span:last-child,.amp {
+  text-align: right;
+}
+.axis {
+  position: relative;
+  height: 12px;
+  min-width: 0;
+  color: #35525b;
+  font: 10px var(--mono);
+}
+.axis span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.axis span:first-child {
+  transform: none;
+}
+.axis span:last-child {
+  transform: translateX(-100%);
+}
+.rows {
+  display: grid;
+  grid-auto-rows: minmax(0,1fr);
+  flex: 1;
+  min-height: 0;
+}
+.row {
+  align-items: stretch;
+  min-height: 0;
+  border-bottom: 1px solid #c4ccc1;
+}
+.row.first:not(:first-child) {
+  border-top: 1px solid #94a79a;
+}
+.row.selected {
+  background: #e0e9e0;
+  box-shadow: inset 2px 0 #387589;
+}
+.ident {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-right: 9px;
+}
+.ident button {
+  background: transparent;
+  border: 0;
+  color: #1a536b;
+  padding: 2px;
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 1;
+}
+.ident button:hover {
+  background: #c9daca;
+}
+.chan,.amp {
+  font: 10px var(--mono);
+  color: #526963;
+}
+.amp {
+  align-self: center;
+}
+.lane {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.lane canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.receipt {
+  height: 18px;
+  align-items: center;
+  color: #9f542e;
+  font: 9px var(--mono);
+}
+.receipt button {
+  justify-self: end;
+  height: 15px;
+  padding: 0 3px;
+  font: 9px var(--mono);
+}
+.receipt .rail {
+  width: 100%;
+  height: 5px;
+  position: relative;
+  background: #cbd1c7;
+}
+.receipt .rail i {
+  position: absolute;
+  height: 100%;
+  border: 1px solid #ba825a;
+  background: #d7ac7c;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border-top: 1px solid #99ac9d;
+  background: #dfe5dc;
+}
+.transport button {
+  flex: none;
+  white-space: nowrap;
+  height: 24px;
+  padding: 0 6px;
+  border-color: #9cafa1;
+  font: 10px var(--mono);
+}
+.transport #play {
+  min-width: 39px;
+  color: #fff;
+  background: #285b6d;
+  border-color: #285b6d;
+  font: 600 11px var(--ui);
+}
+.transport label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.transport .clock {
+  font: 12px var(--mono);
+  color: #16495d;
+}
+.transport input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 1;
+  height: 3px;
+  min-width: 40px;
+  margin: 0 4px;
+  cursor: pointer;
+  background: linear-gradient(to right,var(--blue) 0 var(--progress,55%),#afbbb0 var(--progress,55%) 100%);
+}
+.transport input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 5px;
+  height: 12px;
+  background: var(--blue);
+}
+.transport input::-moz-range-thumb {
+  width: 5px;
+  height: 12px;
+  background: var(--blue);
+  border: 0;
+  border-radius: 0;
+}
+.work.focused {
+  grid-template-rows: minmax(0,1fr);
+}
+.work.focused .sash,.work.focused .map-pane {
+  display: none;
+}
+.work.focused.locator {
+  grid-template-rows: 77px minmax(0,1fr);
+}
+.work.focused.locator .map-pane {
+  display: block;
+  border-bottom: 1px solid #9dac9e;
+  background: #e7ebe3;
+}
+.work.focused.locator .map-pane canvas {
+  width: 35%;
+  max-width: 360px;
+  margin: auto;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.work.focused.locator .map-tools {
+  display: none;
+}
+dialog {
+  width: min(450px,calc(100vw - 24px));
+  max-height: calc(100vh - 62px);
+  overflow: auto;
+  border: 1px solid #8a9c8d;
+  border-radius: 3px;
+  padding: 0 12px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 12px 50px #33473658;
+}
+dialog::backdrop {
+  background: #263b2e48;
+}
+.dialogbar {
+  margin: 0 -12px 7px;
+  padding: 4px 5px 4px 9px;
+  background: #dfe6db;
+  border-bottom: 1px solid #a3b4a7;
+  font: 11px var(--ui);
+}
+dialog h2 {
+  margin: 12px 0 7px;
+  font-size: 19px;
+  line-height: 1.2;
+}
+dialog p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+dialog dl div {
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+@media(max-width:900px) {
+  .toolbar {
+    gap: 6px;
+  }
+  .file-date {
+    display: none;
+  }
+  .menu {
+    margin-left: auto;
+  }
+  .contents.ledger-open {
+    grid-template-columns: 203px minmax(0,1fr);
+  }
+}
+@media(max-width:700px) {
+  #folio {
+    grid-template-rows: 61px minmax(0,1fr) 32px;
+    min-height: 460px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px 6px;
+  }
+  .tool-seam,.record>span {
+    display: none;
+  }
+  .views {
+    order: 3;
+  }
+  .menu {
+    margin-left: 0;
+  }
+  .record select {
+    font-size: 11px;
+  }
+  .framebar .minor {
+    font-size: 8px;
+  }
+  .framebar {
+    gap: 5px;
+  }
+  .framebar button {
+    padding: 0 4px;
+  }
+  .transport label span {
+    display: none;
+  }
+  :root {
+    --left: 83px;
+    --right: 35px;
+  }
+  .chan,.amp,.axis,.ruler {
+    font-size: 8px;
+  }
+  .ident {
+    padding-right: 4px;
+  }
+  .ident button {
+    font-size: 10px;
+  }
+  .contents.ledger-open {
+    grid-template-columns: 148px minmax(0,1fr);
+  }
+  .ledger {
+    padding: 5px;
+  }
+  .ledger dl div {
+    grid-template-columns: 45px 1fr;
+    font-size: 9px;
+  }
+  .work.focused.locator .credit {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<main id="folio">
+  <header class="toolbar" aria-label="Survey Folio commands">
+    <a class="tool-id" href="index.html" title="Open design workspaces"><span class="folio-mark" aria-hidden="true"><i></i><i></i><i></i></span>Survey Folio</a><i class="tool-seam"></i>
+    <label class="record"><span>Recording</span><select id="recording" aria-label="Recording window"><option value="event">SCEDC · Morning archive</option><option value="capture">EarthScope · Afternoon capture</option></select></label>
+    <div class="views" role="group" aria-label="Workspace view"><button id="mapTab" data-view="map" title="Map with channel rack (M)">Split</button><button id="waveTab" data-view="wave" title="All waveform channels (W)">Traces</button><a id="watch" class="tool-link">Map + alert only</a></div>
+    <span class="file-date">28 Nov 2026 · PST</span>
+    <details id="menu" class="menu"><summary>Inspect</summary><div class="menu-list"><button data-ledger>Evidence ledger<kbd>L</kbd></button><button id="waveSource" data-source>Recording properties<kbd>P</kbd></button><button id="keys">Keyboard commands<kbd>F1</kbd></button><a href="index.html">Design workspaces</a></div></details>
+  </header>
+  <section id="work" class="work" aria-label="Geographic and waveform panes">
+    <div class="map-pane"><canvas id="atlas"></canvas><div class="map-label">CI · Los Angeles coast</div><div class="map-tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="fit" title="Fit all stations">Fit</button><button id="zoomOut" aria-label="Zoom out">−</button></div><span class="credit" id="credit"></span></div>
+    <div class="sash" id="sash" role="separator" aria-label="Map pane height" aria-orientation="horizontal" aria-valuemin="25" aria-valuemax="74" aria-valuenow="52" tabindex="0" title="Drag to resize, use arrow keys, or double-click to reset"></div>
+    <section class="signal-pane" aria-label="Recorded channels">
+      <div class="framebar"><strong>Channels</strong><span class="minor" id="channelInfo"></span><div class="tools"><button id="locator">Locator</button><button id="ledgerButton" data-ledger>Ledger</button></div></div>
+      <div class="contents" id="contents">
+        <aside id="ledger" class="ledger" hidden><header><strong>Evidence ledger</strong><button id="closeLedger" aria-label="Close ledger">×</button></header><div id="ledgerBody"></div></aside>
+        <div class="graphs"><div class="ruler"><span>Station / channel</span><div class="axis" id="ruler"></div><span>± counts</span></div><div class="rows" id="rows"></div>
+        <div id="receipt" class="receipt" hidden><span>Host receipts</span><div class="rail"><i id="receiptGap"></i></div><button data-source title="Open receipt details">93.07 s</button></div></div>
+      </div>
+    </section>
+  </section>
+  <footer class="transport"><button id="back" title="Step back one second">−1 s</button><button id="play" aria-pressed="false">Play</button><button id="next" title="Step forward one second">+1 s</button><label for="sample"><span>Sample time</span><strong class="clock" id="clock"></strong></label><input type="range" id="sample" min="0" max="10000" step="1" aria-label="Replay sample time"><button id="rate" title="Change replay speed">1×</button></footer>
+</main>
+<dialog id="sources" aria-labelledby="sourceTitle"><div class="dialogbar"><span>Survey Folio</span><button id="close" aria-label="Close window">×</button></div><h2 id="sourceTitle"></h2><p id="sourceLead"></p><dl id="sourceBody"></dl></dialog>
+<script src="assets/data.js"></script><script src="assets/draw.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const S = window.SMDesign;
+  const initial = new URLSearchParams(location.search);
+  let dataset = initial.get('dataset') === 'capture' ? 'capture' : 'event';
+  let view = initial.get('view') === 'wave' ? 'wave' : 'map';
+  const data = () => S.datasets[dataset];
+  const archive = () => dataset === 'event';
+  let selected = data().stations[0].code;
+  let cursor = archive() ? .55 : .23;
+  let scale = 1, split = 52, locator = false, ledger = false;
+  let playing = false, speed = 1, frame = 0, lastTick = 0, lastPaint = 0;
+  let renderedRows = '', renderedCoverage = '';
+  const theme = {base:'paper',ocean:'#cededb',land:'#e9e6d8',coast:'#8d9e95',local:'#d7d8cb',road:'#c2c6ba',major:'#a7afa1',label:'#53645b',station:'#1b5b78',event:'#a64022',halo:'#f6f1e4',bay:'#708b87'};
+  const family = () => archive() ? 'HH' : 'HN';
+  const stationState = () => data().stations.map(s => S.coverage(dataset,s.code,cursor)).join('/');
+  const list = entries => entries.map(([term,value])=>'<div><dt>'+term+'</dt><dd>'+value+'</dd></div>').join('');
+  const countLabel = value => value >= 1e6 ? value/1e6+'M' : value >= 1000 ? value/1000+'k' : String(value);
+  function updateQuery() {
+    const url = new URL(location.href);
+    url.searchParams.set('view',view);
+    url.searchParams.set('dataset',dataset);
+    try { history.replaceState(null,'',url); } catch {}
+  }
+  function drawMap() {
+    if(view === 'wave' && !locator) return;
+    const mini = view === 'wave';
+    S.map($('atlas'),{
+      dataset, selected, cursor, theme, scale:mini?1:scale,
+      center:mini?[-118.39,33.865]:[-118.44,33.871],
+      spanKm:mini?(archive()?32:42):(archive()?44:53),
+      minWidthKm:42, mini, scaleBar:!mini, onSelect:chooseStation
+    });
+    renderedCoverage=stationState();
+    $('zoomIn').disabled=scale>=2.3;
+    $('zoomOut').disabled=scale<=.7;
+  }
+  function chooseStation(code) { selected=code; drawMap(); drawSignals(); }
+  function buildRows() {
+    const key=dataset+'/'+view;
+    if(key===renderedRows) return;
+    const components=view==='wave'?['Z','N','E']:['Z'];
+    const rows=[];
+    for(const site of data().stations) {
+      for(const [i,component] of components.entries()) {
+        const first=i===0;
+        rows.push('<div class="row '+(first?'first':'')+'" data-site="'+site.code+'" data-component="'+component+'"><div class="ident">'+
+          (first?'<button type="button" data-station="'+site.code+'" title="'+site.name+'">CI.'+site.code+'</button>':'<span></span>')+
+          '<span class="chan">'+family()+component+'</span></div><div class="lane"><canvas></canvas></div><span class="amp"></span></div>');
+      }
+    }
+    $('rows').innerHTML=rows.join('');
+    renderedRows=key;
+  }
+  function timeAxis() {
+    const ticks=S.timeTicks(dataset,0,1).map(t=>t.fraction);
+    if(ticks.at(-1)<1) ticks.push(1);
+    const width=$('ruler').clientWidth;
+    const values=[];
+    for(const f of ticks) {
+      if(f===0 || f===1 || (f-values.at(-1))*width>=60 && (1-f)*width>=60) values.push(f);
+    }
+    $('ruler').innerHTML=values.map(f=>'<span style="left:'+f*100+'%">'+S.clock(dataset,f)+'</span>').join('');
+  }
+  function drawSignals() {
+    for(const row of $('rows').children) {
+      const site=row.dataset.site, component=row.dataset.component;
+      row.classList.toggle('selected',site===selected);
+      row.querySelector('button')?.setAttribute('aria-pressed',String(site===selected));
+      const tr=data().traces[site+'.'+component];
+      const center=archive()?0:Math.round(tr.median);
+      const maximum=Math.max(1,Math.abs(tr.min-center),Math.abs(tr.max-center));
+      const step=Math.pow(10,Math.floor(Math.log10(maximum)))/2;
+      const amplitude=archive()?12000000:Math.ceil(maximum*1.05/step)*step;
+      const amp=row.querySelector('.amp');
+      amp.textContent=countLabel(amplitude);
+      amp.title='±'+amplitude.toLocaleString('en-US')+' counts about '+center.toLocaleString('en-US');
+      S.trace(row.querySelector('canvas'),{dataset,station:site,component,center,amplitude,cursor,
+        color:site===selected?'#175b73':'#4b7683',gridColor:'rgba(62,99,101,.19)',cursorColor:'#ad5530',gapColor:'#d3d6c8',fillAlpha:.91,onSeek:seek});
+    }
+    $('clock').textContent=S.clock(dataset,cursor)+' PST';
+    $('sample').value=String(Math.round(cursor*10000));
+    $('sample').style.setProperty('--progress',cursor*100+'%');
+    $('sample').setAttribute('aria-valuetext',$('clock').textContent);
+    if(renderedCoverage!==stationState()) drawMap();
+  }
+  function seek(value) {cursor=Math.max(0,Math.min(1,value));drawSignals();}
+  function writeLedger() {
+    $('ledgerBody').innerHTML=archive()
+      ? '<h2>M5.0 · External catalog</h2><p>5 km SW of Manhattan Beach</p><dl>'+list([['Origin','09:30:29.730 PST'],['Depth','12.8 km'],['Catalog ID','ci41581136'],['Native picks','0'],['Physical field','Unavailable']])+'</dl>'
+      : '<h2>93.07 s · Receipt gap</h2><p>Between two EarthScope capture grants</p><dl>'+list([['Last receipt','16:12:02.048 PST'],['Next receipt','16:13:35.118 PST'],['Originals','305 records'],['Native picks','0'],['Host UTC','Unqualified']])+'</dl>';
+  }
+  function showDialog(kind) {
+    $('menu').open=false;
+    if(kind==='keys') {
+      $('sourceTitle').textContent='Keyboard commands';
+      $('sourceLead').textContent='Commands apply to the active recording.';
+      $('sourceBody').innerHTML=list([['M / W','Split / traces'],['A / B','Morning archive / afternoon capture'],['L / P','Evidence ledger / recording properties'],['Space','Play or pause'],['← / →','Step one second. Hold Shift to step ten.'],['Sash','Focus the divider and use ↑ or ↓ to resize. Double-click resets its height.']]);
+    } else {
+      $('sourceTitle').textContent=archive()?'Archive properties':'Capture properties';
+      $('sourceLead').textContent=archive()?'SCEDC supplied the archival miniSEED waveforms. EarthScope StationXML supplied the matched metadata.':'EarthScope SeedLink supplied the original Southern California Seismic Network records across two bounded grants.';
+      const common=[['Record window',data().start+'–'+data().end+' PST · November 28, 2026'],['Channels','CI · '+family()+'E / '+family()+'N / '+family()+'Z · 100 Hz · raw counts']];
+      const specific=archive()?[
+        ['Input','135 records · 216,000 samples. Original packet-arrival times are unavailable.'],
+        ['Reviewed catalog','M5.0 · ci41581136 · 12.8 km depth · 09:30:29.730 PST.'],
+        ['Native result','Zero native picks. Physical shaking field unavailable.'],
+        ['Amplitude scale','All channels use ±12,000,000 counts about zero.']
+      ]:[
+        ['Input','305 records · 156,726 samples. Original host receipt timestamps retained.'],
+        ['Host receipt gap','93.07 s across the grants. Host UTC accuracy is unqualified.'],
+        ['Waveform gaps','Hatched areas follow individual channel sample times.'],
+        ['Native result','Zero native picks. Source association was disabled.'],
+        ['Amplitude scale','Each channel uses its own count scale about its median.']
+      ];
+      $('sourceBody').innerHTML=list([...common,...specific,['Geography',S.data.map.attribution]]);
+    }
+    if(!$('sources').open)$('sources').showModal();
+    $('close').focus();
+  }
+  function setLedger(open) {
+    ledger=open; $('menu').open=false; $('ledger').hidden=!ledger;
+    $('contents').classList.toggle('ledger-open',ledger);
+    $('ledgerButton').setAttribute('aria-pressed',String(ledger));
+  }
+  function render() {
+    const wave=view==='wave';
+    $('recording').value=dataset;
+    $('work').classList.toggle('focused',wave);
+    $('work').classList.toggle('locator',locator);
+    $('mapTab').setAttribute('aria-pressed',String(!wave));
+    $('waveTab').setAttribute('aria-pressed',String(wave));
+    $('locator').hidden=!wave;
+    $('locator').setAttribute('aria-pressed',String(locator));
+    $('watch').href='watch.html?from=folio&dataset='+dataset;
+    $('credit').textContent=S.data.map.attribution;
+    $('channelInfo').textContent=(wave?'9 channels':'3 vertical')+' · '+family()+' · 100 Hz · raw counts';
+    $('receipt').hidden=archive();
+    if(!archive()) {
+      const gap=data().receiptGap;
+      $('receiptGap').style.left=gap.startSeconds/data().span*100+'%';
+      $('receiptGap').style.width=gap.seconds/data().span*100+'%';
+    }
+    buildRows();writeLedger();setLedger(ledger);timeAxis();drawMap();drawSignals();
+  }
+  function switchView(value) {
+    if(view===value)return;
+    view=value;updateQuery();render();
+  }
+  function tick(now) {
+    if(!playing)return;
+    if(lastTick)cursor=Math.min(1,cursor+(now-lastTick)/1000*speed/data().span);
+    lastTick=now;
+    if(now-lastPaint>85 || cursor===1){drawSignals();lastPaint=now;}
+    if(cursor===1)stop();else frame=requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing=false;cancelAnimationFrame(frame);lastTick=0;
+    $('play').textContent='Play';$('play').setAttribute('aria-pressed','false');
+  }
+  function togglePlay() {
+    if(playing){stop();return;}
+    if(cursor>=1)seek(0);
+    playing=true;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
+    frame=requestAnimationFrame(tick);
+  }
+  function switchRecording(value) {
+    if(dataset===value)return;
+    stop();dataset=value;scale=1;cursor=archive() ? .55 : .23;
+    if(!data().stations.some(s=>s.code===selected))selected=data().stations[0].code;
+    updateQuery();render();
+  }
+  function setSplit(value) {
+    split=Math.max(25,Math.min(74,Math.round(value)));
+    $('work').style.setProperty('--split',split+'%');$('sash').setAttribute('aria-valuenow',String(split));
+  }
+  let dragging=false;
+  $('sash').addEventListener('pointerdown',e=>{dragging=true;e.target.setPointerCapture(e.pointerId);e.preventDefault();});
+  $('sash').addEventListener('pointermove',e=>{if(dragging){const r=$('work').getBoundingClientRect();setSplit((e.clientY-r.top)/r.height*100);}});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])$('sash').addEventListener(event,()=>{dragging=false;});
+  $('sash').addEventListener('dblclick',()=>setSplit(52));
+  $('sash').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();setSplit(split+(e.key==='ArrowUp'?-5:5));}});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#menu'))$('menu').open=false;
+    const v=e.target.closest('[data-view]');if(v)switchView(v.dataset.view);
+    const b=e.target.closest('[data-station]');if(b)chooseStation(b.dataset.station);
+    if(e.target.closest('[data-source]'))showDialog('source');
+    if(e.target.closest('[data-ledger]'))setLedger(!ledger);
+  });
+  $('recording').addEventListener('change',e=>switchRecording(e.target.value));
+  $('sample').addEventListener('input',e=>seek(Number(e.target.value)/10000));
+  $('play').addEventListener('click',togglePlay);
+  $('back').addEventListener('click',()=>seek(cursor-1/data().span));
+  $('next').addEventListener('click',()=>seek(cursor+1/data().span));
+  $('rate').addEventListener('click',()=>{speed=speed===1?2:speed===2?4:1;$('rate').textContent=speed+'×';});
+  $('keys').addEventListener('click',()=>showDialog('keys'));
+  $('close').addEventListener('click',()=>$('sources').close());
+  $('closeLedger').addEventListener('click',()=>{setLedger(false);$('ledgerButton').focus();});
+  $('locator').addEventListener('click',()=>{locator=!locator;render();});
+  $('zoomIn').addEventListener('click',()=>{scale=Math.min(2.3,scale*1.3);drawMap();});
+  $('zoomOut').addEventListener('click',()=>{scale=Math.max(.7,scale/1.3);drawMap();});
+  $('fit').addEventListener('click',()=>{scale=1;S.reset($('atlas'));drawMap();});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='F1'){e.preventDefault();showDialog('keys');return;}
+    if(e.key==='Escape')$('menu').open=false;
+    if($('sources').open||e.ctrlKey||e.metaKey||e.altKey||document.activeElement?.closest('input,select,textarea'))return;
+    const key=e.key.toLowerCase();
+    if(key==='l')setLedger(!ledger);else if(key==='p')showDialog('source');
+    else if(key==='m'||key==='w')switchView(key==='m'?'map':'wave');
+    else if(key==='a'||key==='b')switchRecording(key==='a'?'event':'capture');
+    else if(e.code==='Space'&&!document.activeElement?.closest('button,summary')){e.preventDefault();togglePlay();}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(cursor+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?10:1)/data().span);}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  new ResizeObserver(timeAxis).observe($('ruler'));
+  render();
+})();
+</script>
+</body></html>

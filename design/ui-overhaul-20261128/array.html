@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Station Array · ShakeMon</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--page:#f4f5f2;--tool:#e8ebe8;--panel:#eef1ee;--field:#fcfcf8;--ink:#1d2d35;--soft:#506269;--line:#b8c2c1;--blue:#22567e;--select:#d7e7ef;--mono:"IBM Plex Mono",Consolas,monospace;--ui:"DM Sans","Segoe UI",sans-serif;--dock:198px}
+*{box-sizing:border-box}body{margin:0;height:100dvh;min-height:410px;display:grid;grid-template-rows:38px minmax(0,1fr) 25px;color:var(--ink);background:var(--page);font:12px/1.35 var(--ui)}button,a,select,input,summary{font:inherit;color:inherit}button,summary,a,select{touch-action:manipulation}button,summary{cursor:pointer}button{background:var(--field);border:1px solid #aab7b7;border-radius:2px;padding:3px 8px}button:hover,summary:hover,.toolLink:hover{background:#dce4e4}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[role=separator]:focus-visible{outline:2px solid #126493;outline-offset:-1px}[hidden]{display:none!important}button[aria-pressed=true]{background:#d4e4ee;border-color:#6f96ae;color:#193e57}
+.top{display:flex;align-items:center;gap:9px;padding:0 9px;background:var(--tool);border-bottom:1px solid #a8b6b5;white-space:nowrap}
+.windowName{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;letter-spacing:-.02em}.appMark{height:15px;width:16px;display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--blue)}.appMark i{width:2px;background:currentColor;display:block}.appMark i:nth-child(1){height:6px}.appMark i:nth-child(2){height:12px}.appMark i:nth-child(3){height:16px}.appMark i:nth-child(4){height:8px}
+.toolGroup{display:flex;gap:1px;border-inline-start:1px solid var(--line);padding-inline-start:8px}.toolGroup button{border-color:transparent;background:transparent;min-height:26px}.toolGroup button[aria-current=page]{background:#ccdee9;border:1px solid #83a1b0;color:#21485e}
+.toolGroup button:hover{background:#d8e3e6}.spacer{flex:1}.recordPicker{display:flex;align-items:center;gap:6px;color:var(--soft)}
+select,summary,.toolLink{border:1px solid #adbbba;background:var(--field);border-radius:2px;text-decoration:none;padding:3px 7px;line-height:1.35}
+.menu{position:relative}.menu summary{list-style:none;font-size:13px;min-width:28px;text-align:center}.menu summary::-webkit-details-marker{display:none}.menu[open] summary{background:var(--select)}
+.popup{position:absolute;top:28px;right:0;min-width:215px;background:#fafbf7;border:1px solid #8a9b9a;box-shadow:1px 3px 10px #23342b30;z-index:15;padding:3px}.popup a,.popup button{border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:6px;text-align:left;text-decoration:none}.popup a:hover,.popup button:hover{background:var(--select)}kbd{font:10px var(--mono);color:var(--soft)}.shortcuts{font-size:11px;padding:5px 6px;border-top:1px solid #d4dbd9;color:var(--soft)}
+.frame{position:relative;display:grid;grid-template-columns:var(--dock) 5px minmax(0,1fr);min-height:0}.frame.folded{grid-template-columns:0 0 minmax(0,1fr)}.frame.folded .stationDock,.frame.folded .sash{visibility:hidden}.stationDock{min-width:0;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}.sash{background:#d8dfdb;border-inline:1px solid #bfc9c5;cursor:col-resize;touch-action:none}
+.paneHead,.contextStrip,.signaltools,.reghead{display:flex;align-items:center;min-height:31px;padding:4px 9px;gap:10px;border-bottom:1px solid var(--line);background:var(--tool)}
+.paneHead h2,.signaltools h2,.reghead h2{margin:0;font-size:12px;font-weight:640}.paneHead .count{margin-left:auto;font:10px var(--mono);color:var(--soft)}
+.stationItems{padding:4px;overflow:auto}.treeItem{display:grid;grid-template-columns:13px 1fr;align-items:center;gap:1px 6px;width:100%;padding:5px 6px;text-align:left;border:1px solid transparent;background:transparent}
+.treeItem[aria-pressed=true]{border-color:#94b0bf}.treeItem canvas{width:13px;height:16px;grid-row:1/3}.treeItem b{font:600 12px var(--mono)}.treeItem small{grid-column:2;color:var(--soft);line-height:1.3;font-size:11px}.channelRow{display:flex;align-items:center;gap:8px;margin:4px 5px 7px 25px;color:var(--soft);font:10px var(--mono)}.channelRow span{display:flex;gap:3px;align-items:center}.channelRow i{width:7px;height:2px;background:var(--c)}.dockMeta{margin-top:auto;padding:8px;border-top:1px solid var(--line);color:var(--soft);font:10px/1.55 var(--mono)}
+.shell{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--field)}
+.contextStrip{min-height:28px;font-size:11px;color:var(--soft);gap:10px}.contextStrip strong{color:var(--ink);font-size:12px}.contextStrip .r{margin-left:auto;font:10px var(--mono)}.meta,.nslc,.stamp,.zcaption,.ax,.footer{font:10px/1.35 var(--mono)}
+#mapview,#waveview,#regview{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.mapframe{position:relative;flex:1;min-height:135px;background:#d8e5eb;overflow:hidden}#network{height:100%;width:100%;display:block}
+.mapActions{position:absolute;right:8px;top:8px;display:flex}.mapActions button{height:25px;min-width:26px;background:#f7faf7}.mapActions button+button{margin-left:-1px}
+.mapnote{position:absolute;left:8px;top:8px;background:#f5f6edec;border:1px solid #adbbb6;display:flex;flex-direction:column;gap:2px;padding:5px 7px;font-size:10px;color:var(--soft);pointer-events:none}
+.mapnote strong{font-size:11px;color:var(--ink)}.mapLegend{display:flex;align-items:center;gap:13px;padding:3px 9px;min-height:24px;background:#f3f5ef;border-block:1px solid var(--line);color:var(--soft);font-size:10px}.mapLegend .r{margin-left:auto}.sym{width:17px;height:16px;vertical-align:middle}
+.stationstrip,.comparegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stationstrip article,.comparegrid article{min-width:0;border-inline-end:1px solid var(--line);padding:5px 8px}.stationstrip article:last-child,.comparegrid article:last-child{border-inline-end:0}
+.stationstrip article.selected,.comparegrid article.selected{box-shadow:inset 0 2px #427291}
+.statbtn{display:flex;align-items:baseline;gap:7px;background:none;border:0;text-align:left;padding:2px 0}.statbtn b,.tblCode{color:var(--blue);font:600 13px var(--mono)}.statbtn small{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ztrace{display:block;width:100%;height:clamp(30px,5.5vh,63px);cursor:crosshair}.zcaption{display:flex;align-items:center;justify-content:space-between;color:var(--soft);gap:5px}.inspect,.tblCode{padding:2px 3px;border-color:transparent;background:transparent;color:var(--blue)}.inspect{font:600 11px var(--ui)}
+.signaltools h2,.reghead h2{margin-right:auto}.signaltools .seg{display:flex}.seg button+button{margin-left:-1px}.comparegrid{flex:1;min-height:280px;overflow:hidden}
+.comparegrid article{display:grid;grid-template-rows:54px repeat(3,minmax(0,1fr)) 19px auto;min-height:0;padding-block:4px}
+.sigTitle{display:flex;align-items:center;justify-content:space-between;gap:4px}.sigTitle .statbtn{display:block;max-width:65%}.sigTitle .statbtn b{font-size:17px}.sigTitle small{display:block;color:var(--soft);line-height:1.3}
+.miniMap{height:41px;width:65px;border:1px solid #c5cfcd}.sigRow{min-height:0;display:flex;flex-direction:column;border-top:1px solid #c6d0cc;padding:5px 0 2px}
+.sigLab,.ax{display:flex;align-items:center;justify-content:space-between;gap:3px}.sigLab b{font:550 11px var(--ui)}.nslc,.ax{color:var(--soft)}.sigPlot{display:block;min-height:0;height:0;width:100%;flex:1;cursor:crosshair}
+.stationFoot{padding:4px 0;border-top:1px solid #d4dcda;font:10px/1.45 var(--mono);color:var(--soft)}.stationFoot b{font-weight:500}
+.scrubber{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;padding:5px 9px;min-height:34px;background:var(--tool);border-top:1px solid var(--line)}.scrubber input{width:100%;min-width:35px;margin:0;accent-color:#376b89}.play{min-width:55px}.stamp{font-size:11px}
+.footer{display:flex;align-items:center;gap:15px;justify-content:space-between;padding:0 10px;background:#dde3e0;border-top:1px solid #b3c0b9;color:#42554f;overflow:hidden;white-space:nowrap}
+.regwrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{padding:7px 9px;border-bottom:1px solid #d1d9d5;text-align:left}th{font-size:11px;font-weight:550;background:#e8eeea}.num{font:11px var(--mono)}tbody tr[data-sel=true]{background:#e1edf2}#regNote{margin:12px 9px;max-width:75ch;color:var(--soft)}
+#mobileStation{display:none}
+@media(max-width:850px){:root{--dock:160px}.windowName{font-size:12px}.recordPicker>span{display:none}.top{gap:4px}.toolGroup{gap:0;padding-inline-start:3px}.toolGroup button{padding-inline:5px}.stationFoot,.nslc{font-size:9px}}
+@media(max-width:700px){body{grid-template-rows:64px minmax(0,1fr) 24px}.top{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:30px 30px;gap:1px 4px}.windowName{grid-column:1;grid-row:1}.recordPicker{grid-row:1;grid-column:2/4;justify-self:end}.menu{grid-column:4;grid-row:1}.toolGroup{grid-row:2;grid-column:1/3;justify-self:start;border:0;padding:0}.top .toolLink{grid-row:2;grid-column:3/5;text-align:center}.top .spacer{display:none}.frame,.frame.folded{display:flex}.stationDock,.frame.folded .stationDock{position:absolute;top:0;left:0;bottom:0;width:178px;z-index:9;border-right:1px solid #8da1a2;box-shadow:2px 0 6px #1d35322b}.sash{display:none}.shell{width:100%}.contextStrip .r,.mapLegend .r,.footer .units,.tablehide{display:none}.stationstrip article{padding:3px 4px}.stationstrip .statbtn{display:block}.stationstrip .statbtn small{display:none}.stationstrip .inspect{font-size:10px}.stationstrip .zcaption{font-size:9px}.comparegrid{grid-template-columns:1fr}.comparegrid article{display:none}.comparegrid article.selected{display:grid}.comparegrid .sigTitle{justify-content:flex-start;gap:15px}#mobileStation{display:inline-flex}.signaltools{gap:4px}.signaltools h2{font-size:11px}.signaltools>.meta{display:none}.footer{font-size:9px}.popup{min-width:190px}}
+</style></head>
+<body>
+<header class="top" aria-label="Station Array commands">
+ <div class="windowName"><span class="appMark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Station Array</div>
+ <nav class="toolGroup" aria-label="Workspace"><button data-view="map" title="Network map (1)">Network map</button><button data-view="wave" title="Compare signals (2)">Compare signals</button><button data-view="register" title="Station register (3)">Station register</button></nav><i class="spacer"></i>
+ <label class="recordPicker"><span>Recording</span><select id="dataset" aria-label="Recording"><option value="event">09:28 · Earthquake archive</option><option value="capture">16:10 · Feed capture</option></select></label>
+ <a class="toolLink" id="watchlink" href="watch.html?from=array">Map + alert</a>
+ <details class="menu" id="commands"><summary aria-label="Workspace commands" title="Workspace commands">⋯</summary><div class="popup"><button id="dockToggle">Hide station list <kbd>Ctrl+B</kbd></button><a href="language.html">Symbol reference</a><a href="index.html">Design overview</a><div class="shortcuts">1–3 change view · Space plays<br>← → step 1 second · Shift steps 10</div></div></details>
+</header>
+<div class="frame" id="frame"><aside class="stationDock" aria-label="Station list"><div class="paneHead"><h2>Stations</h2><span class="count">CI · 3</span></div><div class="stationItems" id="stationItems"></div><div class="dockMeta">Southern California network<br>3 components · 100 Hz</div></aside>
+<div class="sash" id="sash" tabindex="0" role="separator" aria-label="Station list width" aria-orientation="vertical" aria-valuemin="145" aria-valuemax="330" aria-valuenow="198" title="Drag or use arrow keys to size the station list"></div>
+<main class="shell"><div class="contextStrip"><strong>Manhattan Beach</strong><span id="recordKind"></span><span class="r">Sample time · PST</span></div>
+<section id="mapview"><div class="mapframe"><canvas id="network"></canvas><div class="mapnote"><strong id="mapContext"></strong><span id="mapMeta"></span></div><div class="mapActions"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button></div></div>
+<div class="mapLegend"><span><canvas class="sym" data-symbol="station"></canvas> Station</span><span id="refLegend"><canvas class="sym" data-symbol="catalog"></canvas> External origin</span><span class="r">Census / USGS</span></div><div class="stationstrip" id="strip"></div></section>
+<section id="waveview" hidden><div class="signaltools"><h2>Component comparison</h2><select id="mobileStation" aria-label="Station"></select><span class="meta">Time window</span><div class="seg"><button id="full">Full</button><button id="sixty">60 s</button></div></div><div class="comparegrid" id="compare"></div></section>
+<section id="regview" hidden><div class="reghead"><h2>Station register</h2><span class="meta" id="regScope"></span></div><div class="regwrap"><table><thead><tr><th>Station</th><th>Site</th><th>Channels</th><th class="tablehide">Position</th><th>Samples</th><th></th></tr></thead><tbody id="registry"></tbody></table></div><p id="regNote"></p></section>
+<div class="scrubber"><button class="play" id="play">▶ Play</button><input type="range" id="cursor" min="0" max="1000" value="520" aria-label="Synchronized replay cursor"><output class="stamp" id="clock"></output></div></main></div>
+<footer class="footer"><span id="footerSource"></span><span class="units">Historical replay · raw ADC counts · independent channel scales</span></footer>
+<script src="assets/data.js"></script><script src="assets/draw.js"></script>
+<script>
+const q=new URLSearchParams(location.search),S=SMDesign,$=x=>document.getElementById(x);let ds=q.get('dataset')==='capture'?'capture':'event',view=['wave','register'].includes(q.get('view'))?q.get('view'):'map',selected=S.datasets[ds].stations[0].code,cur=ds==='event'?.522:.224,zoom=1,spanMode='full',run=null,last=0;
+let folded=innerWidth<701;
+const item=()=>S.datasets[ds],sites=()=>item().stations, dotColor='#1f47ab',colors={Z:'#1f47a7',N:'#36747e',E:'#745f88'},theme={base:'paper',ocean:'#cadcf0',land:'#f6f4e9',coast:'#8da4b1',local:'#d9d8cf',road:'#c1c6c6',major:'#a8adac',park:'#d7dfcd',label:'#556373',station:'#1d44a5',event:'#a64a27',halo:'#f8faf8',bay:'#778da7'};
+function select(code){selected=code;if(innerWidth<=700)folded=true;render()}
+function chooseView(next){view=next;render()}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>chooseView(b.dataset.view));
+function updateClock(){const seconds=item().span,width=spanMode==='60'?Math.min(60/seconds,1):1,a=Math.max(0,Math.min(1-width,cur-width/2)),b=a+width;
+ $('clock').textContent=S.clock(ds,cur)+' PST';$('cursor').value=Math.round(cur*1000);
+ const selector=view==='map'?'#strip .ztrace':view==='wave'?'#compare .sigPlot':'';
+ if(selector)document.querySelectorAll(selector).forEach(c=>{
+  const rangeLabel=c.parentElement.querySelector('.nslc');
+  S.trace(c,{dataset:ds,station:c.dataset.st,component:c.dataset.comp||'Z',color:colors[c.dataset.comp||'Z'],cursorColor:'#b05329',gridColor:'rgba(80,99,119,.2)',gapColor:'#d6dce4',cursor:cur,from:view==='map'?0:a,to:view==='map'?1:b,
+   onSeek:f=>{cur=f;updateClock()},
+   onDomain:range=>{if(rangeLabel)rangeLabel.textContent=range?value(range.min)+'…'+value(range.max):'No samples';}
+  });
+ });
+ if(view==='map')mapDraw();
+ paintStationSymbols();
+ if(view==='wave') document.querySelectorAll('.ax').forEach(el=>el.innerHTML='<span>'+S.clock(ds,a)+'</span><span>'+S.clock(ds,b)+'</span>');
+}
+function mapDraw(){S.map($('network'),{dataset:ds,theme,selected,center:ds==='event'?[-118.403,33.875]:[-118.334,33.875],scale:zoom,spanKm:40,onSelect:select,reliefAlpha:.55,cursor:cur});}
+function setZoom(z){zoom=Math.max(.65,Math.min(3,z));mapDraw()}$('plus').onclick=()=>setZoom(zoom*1.35);$('minus').onclick=()=>setZoom(zoom/1.35);$('fit').onclick=()=>{S.reset($('network'));setZoom(1)};
+function drawDock(){
+ $('frame').classList.toggle('folded',folded);
+ $('dockToggle').innerHTML=(folded?'Show':'Hide')+' station list <kbd>Ctrl+B</kbd>';
+ $('stationItems').innerHTML=sites().map(s=>{
+  const local=s.code===selected;
+  const channels=local?'<div class="channelRow">'+['Z','N','E'].map(c=>'<span><i style="--c:'+colors[c]+'"></i>'+family()+c+'</span>').join('')+'</div>':'';
+  return '<button class="treeItem" data-station="'+s.code+'" aria-pressed="'+local+'"><canvas aria-hidden="true" data-st="'+s.code+'"></canvas><b>CI.'+s.code+'</b><small>'+s.name+'</small></button>'+channels;
+ }).join('');
+ $('stationItems').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.station));
+}
+function paintStationSymbols(){
+ const canvases=document.querySelectorAll('#stationItems canvas, .sym');
+ canvases.forEach(canvas=>{
+  const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+  const dpr=devicePixelRatio||1;
+  canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const code=canvas.dataset.st,kind=canvas.dataset.symbol||'station',state=code?S.coverage(ds,code,cur):'available';
+  S.symbol(ctx,rect.width/2,rect.height/2,{kind,state,ink:kind==='catalog'?'#a64a27':'#275f80',back:'#eff3ed',size:9});
+ });
+}
+function toggleDock(){folded=!folded;drawDock();paintStationSymbols();$('commands').open=false}
+$('dockToggle').onclick=toggleDock;
+const sash=$('sash');
+function sizeDock(width){const n=Math.max(145,Math.min(330,width));document.documentElement.style.setProperty('--dock',n+'px');sash.setAttribute('aria-valuenow',Math.round(n));}
+sash.onpointerdown=e=>{sash.setPointerCapture(e.pointerId);};
+sash.onpointermove=e=>{if(sash.hasPointerCapture(e.pointerId))sizeDock(e.clientX-$('frame').getBoundingClientRect().left)};
+sash.ondblclick=()=>sizeDock(198);
+sash.onkeydown=e=>{const n=Number(sash.getAttribute('aria-valuenow'));if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();sizeDock(n+(e.key==='ArrowLeft'?-8:8));}};
+document.addEventListener('click',e=>{if(!$('commands').contains(e.target))$('commands').open=false});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('commands').open=false;return}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'){e.preventDefault();toggleDock();return}
+ if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|BUTTON|SUMMARY/.test(e.target.tagName)||e.target===sash)return;
+ const views={'1':'map','2':'wave','3':'register'};
+ if(views[e.key]){e.preventDefault();chooseView(views[e.key]);}
+ else if(e.key===' '){e.preventDefault();$('play').click();}
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cur=Math.max(0,Math.min(1,cur+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?10:1)/item().span));updateClock();}
+});
+const family=()=>ds==='event'?'HH':'HN';
+const value=n=>n.toLocaleString('en-US');
+function card(st){return '<article class="'+(st.code===selected?'selected':'')+'"><button class="statbtn" onclick="select(\''+st.code+'\')" aria-label="Locate '+st.name+'"><b>'+st.code+'</b><small>'+st.name+'</small></button><canvas class="ztrace" data-st="'+st.code+'"></canvas><div class="zcaption"><span>CI · '+family()+'Z</span><button class="inspect" onclick="inspect(\''+st.code+'\')">Inspect</button></div></article>'}
+function inspect(st){selected=st;chooseView('wave')}
+function compare(st){let chan=['Z','N','E'];return '<article class="'+(st.code===selected?'selected':'')+'"><div class="sigTitle"><button class="statbtn" onclick="locate(\''+st.code+'\')" aria-label="Locate '+st.name+' on map"><b>'+st.code+'</b><small>'+st.name+'</small></button><canvas class="miniMap" data-st="'+st.code+'"></canvas></div>'+chan.map(c=>{let tr=item().traces[st.code+'.'+c];return '<div class="sigRow"><div class="sigLab"><b>'+family()+c+' · '+({Z:'vertical',N:'north',E:'east'}[c])+'</b><span class="nslc">'+value(tr.min)+'…'+value(tr.max)+'</span></div><canvas class="sigPlot" data-st="'+st.code+'" data-comp="'+c+'"></canvas></div>'}).join('')+'<div class="ax"></div><div class="stationFoot"><b>'+st.lat.toFixed(3)+'° N · '+Math.abs(st.lon).toFixed(3)+'° W</b><br>'+ (ds==='event'?'Archive window · native picks 0':'Recorded stream · missing intervals hatched')+'</div></article>'}
+function locate(st){selected=st;chooseView('map')}
+function render(){const isMap=view==='map',isWave=view==='wave';$('mapview').hidden=!isMap;$('waveview').hidden=!isWave;$('regview').hidden=view!=='register';$('dataset').value=ds;
+ $('recordKind').textContent=(ds==='event'?'Earthquake window':'Afternoon feed capture')+' / 28 NOV 2026';
+ $('watchlink').href='watch.html?from=array&dataset='+ds;document.querySelectorAll('[data-view]').forEach(b=>{if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('refLegend').hidden=ds!=='event';
+ $('mapContext').textContent=ds==='event'?'M5.0 · Reviewed USGS origin':'South Bay · Recorded network';$('mapMeta').textContent=ds==='event'?'09:30:29 PST · 12.8 km depth':'Two capture intervals · 93.07 s receipt gap';
+ $('footerSource').textContent=ds==='event'?'USGS ci41581136 · SCEDC / SCSN archive':'SCSN / Caltech / USGS · EarthScope SeedLink';
+ if(isMap)$('strip').innerHTML=sites().map(card).join('');
+ if(isWave){$('compare').innerHTML=sites().map(compare).join('');$('mobileStation').innerHTML=sites().map(s=>'<option>'+s.code+'</option>').join('');$('mobileStation').value=selected;
+ document.querySelectorAll('.miniMap').forEach(c=>{const st=sites().find(x=>x.code===c.dataset.st);S.map(c,{dataset:ds,theme,mini:true,selected:st.code,center:[st.lon,st.lat],spanKm:17,minWidthKm:20,labels:false,stationLabels:false,interactive:false})});}
+ if(view==='register'){$('regScope').textContent=ds==='event'?'SCEDC archive · broadband velocity channels':'EarthScope acquisition · strong-motion channels';$('registry').innerHTML=sites().map(s=>'<tr data-sel="'+(s.code===selected)+'"><td><button class="tblCode" onclick="select(\''+s.code+'\')">'+s.code+'</button></td><td>'+s.name+'</td><td class="num">'+family()+'E / N / Z</td><td class="tablehide num">'+s.lat.toFixed(4)+' N, '+Math.abs(s.lon).toFixed(4)+' W</td><td class="num">'+value(['E','N','Z'].reduce((sum,c)=>sum+item().traces[s.code+'.'+c].samples,0))+'</td><td><button class="inspect" onclick="inspect(\''+s.code+'\')">Traces</button></td></tr>').join('');
+ $('regNote').textContent=ds==='event'?'CI.'+selected+' · The original raw records are available. ShakeMon withheld the physical measurements for this archived window.':'CI.'+selected+' · Original SeedLink receipt times are retained. Missing samples appear as gaps. Sample time and host receipt time use separate clocks.'}
+ drawDock();
+ $('full').setAttribute('aria-pressed',spanMode==='full');$('sixty').setAttribute('aria-pressed',spanMode==='60');updateClock();}
+function stop(){clearInterval(run);run=null;$('play').textContent='▶ Play';}
+$('play').onclick=()=>{if(run)return stop();if(cur>=1)cur=0;last=performance.now();$('play').textContent='Ⅱ Pause';run=setInterval(()=>{const n=performance.now();cur=Math.min(1,cur+(n-last)/1000/item().span);last=n;updateClock();if(cur===1)stop()},150)};
+$('cursor').oninput=e=>{cur=Number(e.target.value)/1000;updateClock()};$('dataset').onchange=e=>{stop();ds=e.target.value;selected=sites()[0].code;cur=ds==='event'?.522:.224;zoom=1;render()};$('mobileStation').onchange=e=>select(e.target.value);
+$('full').onclick=()=>{spanMode='full';render()};$('sixty').onclick=()=>{spanMode='60';render()};render();
+</script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Map · ShakeMon design study</title><link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--ink:#182f33;--light:#f2f2df;--sub:#4c6263;--rule:#b6c3b8;--accent:#246b63;--mono:"IBM Plex Mono",Consolas,monospace;--ui:"DM Sans",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--ui);color:var(--ink);background:#e9ece0}button,a,input,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d89231;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button{color:inherit}a{color:inherit}button,select{font-size:13px}[hidden]{display:none!important}
+#watch{position:relative;width:100%;height:100dvh;min-height:300px;overflow:hidden;background:#4f8490}#geo{position:absolute;width:100%;height:100%;inset:0;display:block}
+#dock{position:absolute;left:clamp(16px,3vw,48px);bottom:clamp(16px,4vh,40px);width:min(390px,calc(100% - 32px));z-index:2}
+#alert{background:#183638;color:#f8f6e8;box-shadow:0 5px 22px #0d252b2e;border:1px solid #233f3f;border-radius:7px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:19px 20px 17px 22px;align-items:center}
+.cap,.micro{font:400 10.5px/1.35 var(--mono);letter-spacing:.075em;text-transform:uppercase}.cap{color:#c0d8cc;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;display:inline-block;flex:none}
+#alert h1{font:400 clamp(34px,3.2vw,46px)/1.04 var(--serif);letter-spacing:-.025em;margin:0}#alert p{color:#c5d3c9;margin:0;font-size:12px;line-height:1.4}.detailsToggle{grid-row:1/4;grid-column:2;background:transparent;border:1px solid #78948e;border-radius:20px;color:#e9efdf;padding:8px 12px;align-self:center;display:flex;align-items:center;gap:6px}.detailsToggle:hover{background:#284b48}.v{font-size:12px}#alert[data-active="yes"]{background:#613821;border-color:#82503a}#alert[data-active="yes"] .cap{color:#ffd6a4}
+#detail{margin-bottom:9px;background:#f9f8ee;box-shadow:0 5px 25px #182f3329;border:1px solid #a8b9aa;border-radius:7px;overflow:auto;max-height:calc(100dvh - 175px);overscroll-behavior:contain}
+.detailTop{display:flex;justify-content:space-between;align-items:center;padding:16px 19px 10px}.detailTop h2{font:400 28px/1.15 var(--serif);margin:0}.smallclose,.linkbtn{border:none;background:transparent;color:#365f58}.smallclose{font-size:20px;padding:1px 7px}.tabs{display:flex;border-bottom:1px solid var(--rule);padding:0 17px;gap:18px}.tabs button{padding:8px 0;border:none;background:transparent;font-size:12px;color:#657770}.tabs button[aria-selected=true]{color:#234b43;font-weight:700;box-shadow:inset 0 -2px var(--accent)}.tabContent{padding:17px 19px 15px;min-height:144px}.tabContent label{display:flex;align-items:center;gap:8px;line-height:1.45;padding:4px 0;font-size:13px}select{border:1px solid #a9b7ac;padding:8px 26px 8px 9px;background:#f9f9f2;color:#1e423c;border-radius:3px;max-width:100%}
+.tabContent p,.tabContent dl{font-size:12px;line-height:1.55;color:#53655f;margin:9px 0 0}.tabContent dl{display:grid;grid-template-columns:1fr auto;gap:3px 15px}.tabContent dd{margin:0;color:#273c33;font-family:var(--mono);text-align:right;font-size:11px}.tabContent dt,.tabContent dd{padding:1px 0}
+.detailFooter{display:flex;align-items:center;gap:14px;border-top:1px solid #cbd4c8;background:#edf1e7;padding:12px 17px}.action{border:1px solid var(--ink);border-radius:3px;background:var(--ink);color:#f7f6e9;padding:8px 12px;font-weight:600;white-space:nowrap}.detailFooter a{font-size:12px;padding:4px 0;text-underline-offset:3px}.checks input{accent-color:var(--accent)}.contourKey{display:flex;gap:13px;color:#375047;margin:6px 0;font:11px var(--mono)}.contourKey i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+#waves{min-height:100dvh;background:#f3f3e9;display:flex;flex-direction:column}.bar{height:61px;background:#183638;color:#f6f6e7;display:flex;align-items:center;gap:24px;padding:0 clamp(20px,3.2vw,52px)}.wordmark{font:400 26px var(--serif);letter-spacing:-.04em}.bar button{font-size:13px;background:transparent;color:#c5d7ce;border:0;padding:6px 4px}.bar .active{border-bottom:2px solid #a8c9ae;color:white}.bar .clockmode{margin-left:auto;font:11px var(--mono);color:#b5ccc1}
+.wbody{padding:clamp(20px,3vw,40px) clamp(20px,4.3vw,80px) 16px;display:flex;flex-flow:column;flex:1}.waveHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:23px}.waveHead h1{font:400 clamp(38px,4.2vw,64px)/1 var(--serif);letter-spacing:-.04em;margin:3px 0}.waveHead .micro{color:#526d61}.waveControls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wmeta{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);display:flex;gap:20px;padding:10px 0;color:#506158;font:11px var(--mono);line-height:1.4}.wmeta span:nth-last-child(1){margin-left:auto}.lane{display:grid;grid-template-columns:185px minmax(90px,1fr) 83px;align-items:center;gap:18px;border-bottom:1px solid #cad2c5;min-height:75px;padding:8px 0}.lane.all{min-height:38px;padding:3px 0}.siteCode{font:600 19px var(--ui);color:#213f38}.chan{font:11px var(--mono);color:#698075;margin-left:8px}.siteName{font-size:12px;color:#57635c;display:block;margin-top:4px}.lane.all .siteName{display:none}.trace{display:block;width:100%;height:clamp(65px,10.5vh,115px);cursor:crosshair}.lane.all .trace{height:clamp(29px,4.3vh,48px)}.rangeValue{font:10.5px/1.5 var(--mono);color:#62766a;text-align:right;font-variant-numeric:tabular-nums}.axis{display:flex;justify-content:space-between;margin:4px 101px 0 203px;color:#52675d;font:10.5px var(--mono);gap:9px}.timeCtrl{display:flex;gap:16px;align-items:center;border-top:1px solid #a5b5a6;padding-top:14px;margin-top:26px}.timeCtrl output{font:15px var(--mono);white-space:nowrap}.timeCtrl input{flex:1;min-width:65px;accent-color:var(--accent)}.wfoot{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding:22px 0 3px;font-size:11px;color:#586a61}.wfoot a{text-underline-offset:3px}
+@media(max-height:750px){.waveHead{margin-bottom:14px}.wbody{padding-top:20px}.bar{height:52px}.timeCtrl{margin-top:14px}.wfoot{padding-top:12px}.lane.all{min-height:32px}}
+@media(max-width:700px){#dock{left:16px;bottom:16px}.bar{gap:10px;padding:0 14px}.bar .clockmode{font-size:9px}.waveHead{align-items:flex-start;flex-direction:column;gap:12px}.wbody{padding:18px 14px}.wmeta{flex-wrap:wrap;gap:6px 12px}.wmeta span:nth-last-child(1){margin-left:0}.lane{grid-template-columns:68px 1fr;gap:8px}.rangeValue,.siteName{display:none}.siteCode{font-size:16px}.chan{display:block;margin:0}.axis{margin-left:76px;margin-right:0;font-size:9px}.timeCtrl{gap:6px}.timeCtrl output{font-size:11px}.wfoot{flex-wrap:wrap}}
+/* This key appears only after the viewer turns on the external contours. */
+#lanes{display:flex;flex-direction:column;flex:1}
+.lane{flex:1}
+.wfoot{margin-top:0}
+.axis{position:relative;display:block;min-height:17px}
+.axis span{position:absolute;top:0;white-space:nowrap}
+@media(min-width:701px){.lane .trace{height:clamp(65px,14.4vh,165px)}.lane.all .trace{height:clamp(29px,5.8vh,66px)}}
+#fieldLegend{position:absolute;right:clamp(12px,2vw,32px);top:clamp(12px,2vw,32px);background:#f8f8eede;border:1px solid #a6b6ac;border-radius:4px;padding:10px 13px;color:#29433a;font-size:12px;pointer-events:none}
+#fieldLegend strong{font-weight:650;display:block;margin-bottom:4px}
+#fieldLegend .contourKey{margin:4px 0 0}
+#dock{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:min(352px,calc(100% - 32px))}
+#alert{border-radius:4px;padding:12px 13px;gap:4px 12px;box-shadow:0 2px 8px #152d322c}
+#alert h1{font:600 23px/1.15 var(--ui);letter-spacing:-.035em}
+#alert p{font-size:11px}.detailsToggle{border-radius:3px;padding:5px 8px;font-size:12px}.cap{font-size:10px;letter-spacing:.035em}
+.detailTop h2{font:600 18px var(--ui)}#detail{border-radius:4px}
+.bar{height:38px;gap:16px;padding:0 14px;flex-shrink:0}.wordmark{font:650 15px var(--ui);letter-spacing:-.04em}.bar button{font-size:12px}
+.wbody{padding:12px 15px 5px}.waveHead{align-items:center;margin:0 0 8px}.waveHead h1{font:650 21px var(--ui);letter-spacing:-.035em;margin:0}.waveHead .micro{display:none}
+.timeCtrl{margin-top:8px;padding:7px 0 2px}.wfoot{padding:7px 0 0}.wmeta{padding:6px 0}.wmeta span:nth-last-child(1){margin-left:auto}
+@media(max-width:700px){.waveHead{align-items:flex-start;gap:5px}.bar{padding:0 9px;gap:9px}.wbody{padding:9px}.wmeta span:nth-last-child(1){margin-left:0}}
+</style><link rel="stylesheet" href="assets/alert.css"></head>
+<body>
+<main id="watch" aria-label="Map and alert only"><canvas id="geo"></canvas>
+<aside id="fieldLegend" aria-label="Intensity contour legend" hidden><strong>SCSN ShakeMap v6</strong><span>Post-event estimate · MMI</span><div class="contourKey"><span><i style="background:#54bbcf"></i>III</span><span><i style="background:#e8b24d"></i>IV</span><span><i style="background:#e68259"></i>V</span></div></aside>
+<section id="dock"><div id="detail" hidden>
+<div class="detailTop"><h2>Watch details</h2><button class="smallclose" aria-label="Close details" onclick="setDetail(false)">×</button></div>
+<div class="tabs" role="tablist" aria-label="Watch details"><button role="tab" data-tab="recording">Recording</button><button role="tab" data-tab="layers">Map layers</button><button role="tab" data-tab="states">Alert preview</button></div>
+<div class="tabContent" id="pane"></div>
+<div class="detailFooter"><button class="action" onclick="showWave()">Open waveforms ↗</button><a id="returnLink" href="index.html">Design overview</a></div>
+</div><div id="alert"><div class="cap"><canvas id="statusIcon" style="width:18px;height:18px" aria-hidden="true"></canvas><span id="statusScope">SHAKEMON · HISTORICAL REPLAY</span></div><h1 id="statusText" aria-live="polite">No active alert</h1><p id="statusMeta">Manhattan Beach · 28 November 2026</p><button id="toggle" class="detailsToggle" aria-expanded="false" aria-controls="detail">Details <span class="v" aria-hidden="true">⌃</span></button></div></section></main>
+<main id="waves" hidden><header class="bar"><span class="wordmark">ShakeMon</span><button onclick="showMap()">Map + alert</button><button class="active" aria-current="page">Waveforms</button><span class="clockmode">Historical replay · PST</span></header>
+<div class="wbody"><div class="waveHead"><div><div class="micro">Recorded station signals</div><h1>Waveforms</h1></div><div class="waveControls"><select id="wDataset" aria-label="Recording"><option value="event">Morning earthquake</option><option value="capture">Afternoon capture</option></select><select id="wComponent" aria-label="Components"><option value="Z">Vertical · Z</option><option value="N">North · N</option><option value="E">East · E</option><option value="all">All components</option></select><select id="wWindow" aria-label="Time window"><option value="full">Full recording</option><option value="60">60 seconds</option></select></div></div>
+<div class="wmeta"><span id="when"></span><span>100 Hz · raw ADC counts</span><span>Independent channel scales</span></div>
+<div id="lanes"></div><div class="axis" id="axis"></div>
+<div class="timeCtrl"><button class="action" id="play">▶ Play</button><input id="scrub" type="range" min="0" max="1000" step="1" aria-label="Replay cursor"><output id="wtime"></output></div>
+<footer class="wfoot"><span id="wsource"></span><a href="index.html">Design overview</a></footer></div></main>
+<script src="assets/data.js"></script><script src="assets/contours.js"></script><script src="assets/draw.js"></script><script src="assets/semantics.js"></script>
+<script>
+const P=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+let ds=P.get('dataset')==='capture'?'capture':'event', tab='recording', expanded=false, alertState=['issued','updated','cancelled','expired'].includes(P.get('alert'))?P.get('alert'):'quiet', overlays={stations:false,source:false,contours:false,relief:true},selected=null,zoom=1,cursor=ds==='event'?.52:.23,comp='Z',win='full',playing=false,timer,last=0;
+const S=SMDesign, rec=()=>S.datasets[ds], from=P.get('from'),returnPaths={neon:'neon.html',claude:'claude.html',array:'array.html',folio:'folio.html',ground:'ground.html'};
+if(returnPaths[from]){$('returnLink').href=returnPaths[from]+'?dataset='+ds;$('returnLink').textContent='Return to workspace';}
+const theme={base:'marine',ocean:'#538692',land:'#d8d9c3',coast:'#8ba599',local:'#c6c8b7',road:'#b4b6a6',major:'#a39879',park:'#bdc7ac',water:'#68939a',label:'#46574f',station:'#1d5147',event:'#813e29',halo:'#f0f1de',bay:'#dae6db'};
+function drawMap(){
+ $('fieldLegend').hidden=ds!=='event'||!overlays.contours;
+ S.map($('geo'),{dataset:ds,theme,center:[-118.394,33.904],spanKm:55,minWidthKm:55,scale:zoom,stations:overlays.stations,event:overlays.source,contours:overlays.contours,relief:overlays.relief,reliefAlpha:.62,cursor,selected,scaleBar:false,onSelect(code){selected=code;setDetail(true,'layers');drawMap();},onEvent(){setDetail(true,'recording');}});
+}
+function setStatus(){
+ SMStyle.showAlert({card:$('alert'),scope:$('statusScope'),title:$('statusText'),meta:$('statusMeta'),icon:$('statusIcon')},alertState);
+}
+function setDetail(value,next=tab){expanded=value;tab=next;$('detail').hidden=!value;$('toggle').setAttribute('aria-expanded',value);$('toggle').innerHTML=value?'Close <span class="v" aria-hidden="true">⌄</span>':'Details <span class="v" aria-hidden="true">⌃</span>';if(value)showPane();else $('toggle').focus({preventScroll:true});}
+function showPane(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
+ if(tab==='recording'){
+  $('pane').innerHTML='<label>Recording <select id="dataset"><option value="event">Morning earthquake</option><option value="capture">Afternoon feed check</option></select></label><dl><dt>Window · PST</dt><dd>'+rec().start+' – '+rec().end+'</dd><dt>Stations / channels</dt><dd>3 / 9</dd><dt>ShakeMon picks</dt><dd>0</dd></dl><p>'+ (ds==='event'?'USGS reviewed M5.0 at 09:30:29 PST. No native source was published.':'Two closed acquisition intervals. Host receipts are separated by 93.07 seconds.')+'</p>';
+  $('dataset').value=ds;$('dataset').onchange=e=>selectData(e.target.value);
+ }else if(tab==='layers'){
+  $('pane').innerHTML='<div class="checks">'+[['stations','Station locations'],['source','Reviewed USGS epicentre'],['contours','External ShakeMap · MMI III–V'],['relief','Geographic relief']].map(([id,label])=>'<label><input type="checkbox" data-layer="'+id+'" '+(overlays[id]?'checked':'')+((id==='source'||id==='contours')&&ds==='capture'?' disabled':'')+'>'+label+'</label>').join('')+'</div>'+(overlays.contours&&ds==='event'?'<div class="contourKey"><span><i style="background:#54bbcf"></i>III</span><span><i style="background:#e8b24d"></i>IV</span><span><i style="background:#e68259"></i>V</span></div><p>SCSN ShakeMap v6 · automatic post-event estimate, 11:28 PST. Native field unavailable.</p>':'')+(selected?'<p>Selected station · CI.'+selected+'</p>':'')+'<p>Basemap · U.S. Census Bureau and USGS. Drag to pan.</p><label>Map scale <select id="zoom"><option value="0.7">Region</option><option value="1">South Bay</option><option value="1.7">Coast</option></select></label>';
+  $('zoom').value=String(zoom);$('zoom').onchange=e=>{zoom=Number(e.target.value);S.reset($('geo'));drawMap()};document.querySelectorAll('[data-layer]').forEach(x=>x.onchange=()=>{overlays[x.dataset.layer]=x.checked;drawMap();showPane()});
+ }else{
+  $('pane').innerHTML='<label>Card state <select id="state"><option value="quiet">Recorded · no alert</option><option value="issued">Simulated issue</option><option value="updated">Simulated update</option><option value="cancelled">Simulated cancellation</option><option value="expired">Simulated expiry</option></select></label><p>The recorded sessions issued no alerts. Preview states demonstrate the local interface only.</p>';$('state').value=alertState;$('state').onchange=e=>{alertState=e.target.value;setStatus()};
+ }}
+function selectData(next){ds=next;selected=null;cursor=ds==='event'?.52:.23;stop();if(returnPaths[from])$('returnLink').href=returnPaths[from]+'?dataset='+ds;if(expanded)showPane();drawMap();if(!$('waves').hidden)buildLanes();}
+$('toggle').onclick=()=>setDetail(!expanded);document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;showPane()});
+function showWave(){setDetail(false);$('watch').hidden=true;$('waves').hidden=false;buildLanes();}
+function showMap(){stop();$('waves').hidden=true;$('watch').hidden=false;drawMap();}
+function buildLanes(){$('wDataset').value=ds;$('wComponent').value=comp;$('wWindow').value=win;$('when').textContent='28 NOV · '+rec().start+'–'+rec().end+' PST';$('wsource').textContent=ds==='event'?'SCEDC archive · SCSN / Caltech / USGS':'EarthScope SeedLink · SCSN / Caltech / USGS · receipt gap 93.07 s';
+ const list=comp==='all'?['Z','N','E']:[comp];$('lanes').innerHTML=rec().stations.map(s=>list.map(k=>'<div class="lane '+(comp==='all'?'all':'')+'"><div><span class="siteCode">'+s.code+'</span><span class="chan">'+(ds==='event'?'HH':'HN')+k+'</span><span class="siteName">'+s.name+'</span></div><canvas class="trace" data-st="'+s.code+'" data-c="'+k+'"></canvas><div class="rangeValue"></div></div>').join('')).join('');updateTime();}
+function updateTime(){
+ const span=rec().span, width=win==='60'?60/span:1, from=Math.max(0,Math.min(1-width,cursor-width/2)),to=from+width;
+ $('scrub').value=Math.round(cursor*1000);$('wtime').textContent=S.clock(ds,cursor)+' PST';
+ document.querySelectorAll('#lanes canvas').forEach(el=>{
+  const extrema=el.nextElementSibling;
+  S.trace(el,{dataset:ds,station:el.dataset.st,component:el.dataset.c,color:'#2c6759',cursorColor:'#ab502e',from,to,cursor,
+   onSeek:f=>{cursor=f;updateTime()},
+   onDomain:range=>{
+    const count=n=>Math.abs(n)>=1000?(n/1000).toFixed(1)+'k':n;
+    extrema.innerHTML=range?count(range.max)+'<br>'+count(range.min):'No samples';
+    extrema.title=range?'Maximum and minimum recorded counts in this time window':'No recorded samples in this time window';
+   }});
+ });
+ const axis=$('axis');
+ const ticks=S.timeTicks(ds,from,to);
+ const stride=axis.clientWidth/Math.max(1,ticks.length)<48?2:1;
+ axis.innerHTML=ticks.filter((tick,index)=>index%stride===0).map(tick=>{
+  const anchor=tick.position<.05?0:tick.position>.95?-100:-50;
+  return '<span style="left:'+(tick.position*100)+'%;transform:translateX('+anchor+'%)">'+S.clock(ds,tick.fraction)+'</span>';
+ }).join('');
+}
+function stop(){playing=false;clearInterval(timer);$('play').textContent='▶ Play';}
+$('play').onclick=()=>{if(playing)return stop();if(cursor>=1)cursor=0;playing=true;last=performance.now();$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{const now=performance.now();cursor=Math.min(1,cursor+(now-last)/1000/rec().span);last=now;updateTime();if(cursor>=1)stop()},150)};
+$('scrub').oninput=e=>{cursor=Number(e.target.value)/1000;updateTime()};$('wDataset').onchange=e=>selectData(e.target.value);$('wComponent').onchange=e=>{comp=e.target.value;buildLanes()};$('wWindow').onchange=e=>{win=e.target.value;updateTime()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(expanded)setDetail(false);else if(!$('waves').hidden)showMap();}});
+if(P.get('layer')==='mmi'){overlays.contours=true;overlays.source=true;}
+setStatus();if(P.get('view')==='wave')showWave();else{drawMap();if(P.get('view')==='details')setDetail(true,P.get('layer')==='mmi'?'layers':'recording');}
+</script></body></html>

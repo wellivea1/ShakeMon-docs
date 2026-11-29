@@ -1,0 +1,21 @@
+SURVEY FOLIO
+
+Daylight broadsheet in offline HTML Canvas and CSS, discarding dark rails, inspectors, and status bars. Palette: #F4F1EA paper, #E8E3D8 band, #171B20 ink, #5B6470 muted, #1B5B78 stations/traces, #B93F1E external catalog/gap. Neo-grotesque labels and tabular monospace numerals align on a 24px baseline via hairlines, without decorative numbers or chips. A 48px Provenance Bar states the Nov 28 2026 PST window immediately: archive or bounded capture, span, HH 100 Hz or HN raw counts, zero native picks.
+
+Default MAP (1440x900) splits 56:44 horizontally below the bar. Upper 477px Canvas plots only the Los Angeles coastline, margin ticks, and stations (Window A: CI.LAF, CI.PDR, CI.RPV; Window B: CI.RPV, CI.USC, CI.FMP), zero city grid. Window A marks the separate reviewed external M5.0 reference (09:30:29 PST, 5 km SW Manhattan Beach, 12.8 km) as a hollow vermilion diamond. Lower 375px splits 26:74 into a borderless Provenance/Health Ledger beside 3 synchronized Z-traces on one PST ruler; Window B's 93.07s receipt gap draws as a hatched void labeled unreceived, never sample loss. Focused WAVEFORM shrinks coastline to an 84px top strip, expanding 9 aligned E/N/Z traces across 768px with channel and count bars.
+
+Clicking a station, diamond, or P drops a 148px Provenance Sheet (coordinates, grant coverage, trace availability; never clock status, latency, arrivals, or PGA). Bounded replay (1x, 2x, 5x) sits on the ruler; scrubbing prints instantaneous raw counts beside stations without shaking interpolation. Shift-drag measures time deltas; seam drag resizes the split. Keys: M/W views, A/B windows, 1-3 solo, Space replay, brackets step 1s. At 1024x720, the bar becomes 44px, MAP shifts 52:48 folding the ledger into P, and WAVEFORM toggles coastline from the bar (94% trace height).
+
+
+CARBON DRUM
+
+Decidedly memorable dark smoked-drum instrument in offline HTML Canvas and CSS with zero permanent panels, rails, or status bars. Palette: #0D1014 carbon, #161B22 matte overlay, #E8ECEF bone ink, #7D8896 slate, #49C6AD cyan traces, #E08A42 amber catalog/gap. Technical sans labels and tabular monospace numerals align on a 16px grid; a two-line top-left Identity Block declares window, PST span, raw counts, and pick absence within seconds.
+
+Default MAP (1440x900) gives 100% Canvas to coastline vector, margin ticks, station crosshairs with offset raw-count callouts, and Window A's dashed amber external M5.0 reticle. Centered 20px above bottom floats a 76%-width 68px Time Ribbon holding the shared PST ruler, faint Z-trace silhouettes, bounded replay, and Window B's amber-bracketed 93.07s receipt gap. Focused WAVEFORM pulls the ribbon up into a 90%-height full-width 9-trace E/N/Z drum with channel/count bars and unshaded amber gap voids, tucking coastline into a 240x150 upper-right lens (G).
+
+Clicking a station, reticle, or I opens a dismissible 320px matte Provenance Overlay beneath the Identity Block (coordinates, acquisition source, gap bounds, no invented metrics). Space or wheel 0.1s steps drive replay. Holding Alt summons a Canvas Optical Loupe magnifying clustered coastal stations in MAP or raw 100 Hz samples in WAVEFORM without altering zoom. Vertical drag rescales count gain (0 resets); A/B swaps windows; E/N/Z filters channels. At 1024x720, the ribbon widens to 94% (58px tall), callouts show ID and counts, lens shrinks to 200x132, overlay narrows to 288px.
+
+
+SELECTION: SURVEY FOLIO
+
+CARBON DRUM is the bolder single-canvas instrument, anchored by its Alt-Loupe. Yet SURVEY FOLIO is the stronger research workbench: within seconds, its daylight broadsheet exposes coastline, distinct external catalog provenance, aligned waveforms, and Window B's 93.07s receipt gap simultaneously without occlusion. Clustered stations stay decoupled from horizontal traces, epistemic limits remain legible, and geometry scales cleanly to 1024x720 in offline Canvas and CSS.
