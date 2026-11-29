@@ -9,19 +9,14 @@ authoritative backend state, enter the local protocol and native console, and
 support continuous development shadow and, after applicable gates, opt-in local
 experimental alert presentation.
 
-[ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md) is the
-current execution direction from review #213: continuous regional ingress/state,
-measured native science, independent signed shadow receiver, then scale and full
-completion. S1–S7 remain capability/evidence owners. Historical/finite adapters
-and their valid results remain; further replay/UI expansion does not precede the
-missing multi-station runtime by default. No scientific or public-use gate changes.
+The first end-to-end user is the person watching **Map + alert**. Start with the station tooling required to provide eligible, time-correct measurements. Continuous regional intake, source and direct-motion producers, a site assessment and the decision owner must all identify their inputs. Compare what the native card actually displays with the original state through update, withdrawal and recovery. Station explorer and Network monitor are additional consumers of the same observations and revisions. [Delivery sequence](03-iterative-build-plan.md#6-near-term-sequence) · [Regional runtime decision](../decisions/0105-continuous-regional-runtime-and-review213.md)
 
-Related owners:
+Product ownership is as follows.
 
-- `planning/01` — durable architecture and trust boundaries;
-- `planning/02` — clocks, latency, metrics, evidence classes, and claims;
-- `planning/08` — detector/picker evidence and selection;
-- `planning/10` — independent waveform/DSP assurance;
+- `planning/01` owns architecture and trust boundaries.
+- `planning/02` owns clocks, evidence classes, metrics and claims.
+- `planning/08` owns detector and picker selection.
+- `planning/10` owns waveform eligibility and independent DSP checks.
 - `planning/12` — source, arrival, shaking, intensity, uncertainty, and revision
   semantics;
 - `planning/14` — console layout, interaction, accessibility, and performance;

@@ -15,15 +15,9 @@ ingests many sources, produces measured native scientific results, and connects
 evolving evidence to signed shadow decisions received independently of the UI.
 Continue through the full experimental software-complete release candidate.
 
-Make GlobalQuake parity the first delivery priority. Use the current public
-GlobalQuake desktop release for observable operator workflows and the pinned
-0.11.0 implementation for reproducible scientific comparisons. Start with a
-permitted regional feed in the desktop client, per-station health and waveforms,
-then event association, location and magnitude revisions, map wavefronts and
-shaking, and archive/replay. For each claimed comparison, identify both
-versions, station inputs, availability clocks, and measured results on the
-same event and quiet exposure. Record unsupported capabilities and coverage
-limits. Advance the remaining release criteria alongside independent work.
+The first user-facing milestone is a robust **Map + alert**. Prioritize the station tooling it depends on. This includes original sample and metadata admission, continuity, freshness, response and component eligibility, native detection, and observed ground motion. Follow those inputs through event or direct-motion revisions, supported intensity, private-site assessment, decision and native watch card. Keep Station explorer and Network monitor available to inspect the evidence. Advanced station browsing and layout refinements follow the needs of that path.
+
+Use GlobalQuake's documented desktop workflows for the operator comparison and its pinned archived 0.11.0 code for measurements. Retain the versions, common inputs, clocks, unavailable results, event and comparison intervals for each claim. [Parity assessment and acceptance](../guide/operator-parity.md)
 
 Completion requires all of the following:
 
@@ -40,13 +34,13 @@ Completion requires all of the following:
 Intermediate commits, PRs, the first regional slice and test counts do not
 complete this campaign. Do not remove criteria to obtain a passing result.
 
-## Execution order
+## Dependencies for the map and alert milestone
 
 | Stage | Usable deliverable and acceptance |
 | --- | --- |
-| Continuous regional runtime | Recorded inputs through production ingress first: 6–10 unique regional stations, multiplexed subscriptions and redundant providers, station-owned causal state, scoped failures, bounded active/retry state, separate durable history and restart. Soak beyond current lifetime caps; test reconnect, metadata changes, saturation and slow storage. This scale is engineering coverage, not scientific sufficiency. |
+| Sensor processing and continuous regional runtime | Preserve the original signal, times, response epoch and component validity required by the map. Use recorded inputs through production ingress first, including 6–10 unique regional stations, multiplexed subscriptions and redundant providers, station-owned causal state, scoped failures, bounded active/retry state, separate durable history and restart. Soak beyond current lifetime caps; test reconnect, metadata changes, saturation and slow storage. This scale is engineering coverage, not scientific sufficiency. |
 | Measured native science | Run the actual detector/picker/association chain on event and quiet/noise data. Diagnose admission, component, detection, refinement, phase, association and location failures. Preserve reviewed labels, tuning/evaluation separation, protected criteria and uncertainty; external phase references are not native picking success. |
-| End-to-end shadow decisions | Evolving source/direct-motion evidence → target assessment → existing decision lifecycle → signed ordered expiring/cancellable test messages → independent receiver. Test duplicate/stale/reordered messages, cancellation, expiry, reconnect and restart. Reproduce availability sequences and decisions, not only final waveforms. |
+| End-to-end shadow decisions | Evolving source/direct-motion evidence → target assessment → existing decision lifecycle → signed ordered expiring/cancellable test messages → independent receiver. Match the native watch card to the same site and revision. Test duplicate/stale/reordered messages, cancellation, expiry, reconnect and restart. Reproduce availability sequences and decisions, not only final waveforms. |
 | Scale and full completion | Larger populations and simultaneous hypotheses; storage/provider/clock/receiver faults; measured queue residence and tail latency; remaining required sensor/source/adaptor tracks, calibration, reliability, privacy, accessibility, platforms, packaging, SBOM/provenance and all-required completion evidence. |
 
 The existing M1–M7/S1–S7 labels remain capability and evidence owners, not a queue

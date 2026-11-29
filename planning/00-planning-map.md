@@ -1,6 +1,6 @@
 # Planning Map and Document Authority
 
-_Last reviewed: 2026-10-09._
+The first user-facing milestone is robust Map + alert. Station processing for alerting and intensity estimation comes first. [Implementation order](03-iterative-build-plan.md#6-near-term-sequence) · [GlobalQuake comparison](../../guide/operator-parity.md)
 
 ## Authority and current process
 
@@ -41,7 +41,7 @@ This is a reading budget, not a reason to omit a consequential contract.
 | Protected comparison/calibration | 02, 08–11 and the exact registration |
 | Association/location/magnitude | Stage in 03; affected metrics in 02 and products in 01/12/15 |
 | Ground motion/site impact | 12/13 and affected delivery in 15/16 |
-| Native UI or GIS | Relevant interaction in 14/16 and carried product in 12/15 |
+| Native UI or GIS | [Native presentation contract](14-native-console-ui-design-specification.md) and [desktop design](../../guide/design-language.md) for the three layouts, 16 for GIS, 12/15 for the carried product |
 | IPC/reconnect/background service | Relevant architecture/protocol and 15; 02 for timing |
 | Alert policy/distribution | Relevant stage in 03, lifecycle in 01/12/15, gates in 02 |
 | Parser/security changes | SECURITY, affected threat/caller boundary, existing test scope |

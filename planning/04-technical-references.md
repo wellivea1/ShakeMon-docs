@@ -288,18 +288,9 @@ Use for:
 
 Check project activity, dependencies, and license before reuse.
 
-### 6.5 GlobalQuake 0.11.0
+### 6.5 GlobalQuake
 
-- [Archived repository](https://github.com/xspanger3770/GlobalQuake)
-
-Use for:
-
-- a public-waveform-to-desktop baseline;
-- feature inventory;
-- heuristic detector, clustering, locator, magnitude, and client behavior;
-- known failure modes and replay comparisons.
-
-The open repository is historical. Do not assume post-1.0 proprietary behavior from the archived code.
+Compare operator tasks with the documented v1.1.2 desktop workflows. For measurements on shared waveform input, pin the archived 0.11.0 family to `c96985c86d5fb10c05d46054b0efc27d9cab7f53`. The archived build declares `0.11.0_pre-2`. Record versions and clocks with each result. [Parity assessment and primary sources](../../guide/operator-parity.md#what-we-compare)
 
 ## 7. Picking and waveform representation
 

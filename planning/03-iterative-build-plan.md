@@ -162,25 +162,14 @@ GIS do not block that slice.
 
 ## 6. Near-term sequence
 
-The concrete cursor is in STATUS and the selectable backlog in GOAL_PROMPT.
+**Map + alert is the first product milestone. Station processing is its first engineering dependency.** Give precedence to work that makes a sensor observation usable for alerting or intensity estimation. Trace viewers and diagnostics are valuable when they expose a real eligibility, timing or coverage problem. The standing campaign retains all scientific, distribution and release criteria. [Operator parity and acceptance](../../guide/operator-parity.md) · [Regional runtime requirements](../decisions/0105-continuous-regional-runtime-and-review213.md)
 
-Follow [ADR-0105](../decisions/0105-continuous-regional-runtime-and-review213.md),
-which integrates review #213. M1–M7 remain capability/evidence owners, not a
-strict queue that defers continuous live integration behind replay/UI expansion.
+1. Admit original records through the regional service. Preserve full channel identity, station epoch, response, component orientation, sample UTC and receipt boundary. Exercise discontinuities, stale and late packets, duplicates, clipping, process restart and loss on one route while the others continue. Verify which valid windows reach the detector or the ground-motion processor. Count and explain withheld windows.
+2. Follow the two scientific paths from the same accepted inputs. Eligible counts may support detections, picks and a revising source. Supported calibrated components may produce PGA/PGV independently of association. Convert to intensity only on a named supported basis. Retain the model, units, footprint, age and uncertainty, and make each source revision and withdrawal visible on the map.
+3. Exercise the personal map in one session. Follow the original inputs to a site assessment and a local decision. Match the card and field to the producing identity and revision through issue, update, cancellation, expiry, feed loss and reconnect. A connected service with no eligible station window or applicable policy must expose that limitation. A quiet card alone cannot pass the check. Join the applicable signed test-receiver evidence on its own clock. Keep unsupported estimates unavailable while local geography and unaffected stations remain usable.
+4. Exercise Station explorer against the same samples and Network monitor against the same event, field and site revisions. Compare the two implementations on common event and catalog-unmatched or adjudicated quiet inputs. Scale, regional calibration, supported devices, accessibility, privacy, packaging and prospective qualification retain their own evidence requirements.
 
-1. Deliver continuous regional orchestration through actual production ingress:
-   multiplexed multi-station subscriptions, redundant providers, station-owned
-   causal state, bounded retirement/restart and explicit fault scopes. Begin with
-   recorded permitted inputs; test beyond the current finite-run lifetime caps.
-2. Establish measured native detector/picker/source performance on reviewed event
-   and quiet/noise inputs. Keep admission failures and unavailable outputs visible;
-   do not replace missing native picks with externally supplied phase truth.
-3. Connect evolving source and independent motion to target assessment, the
-   existing decision lifecycle and a separate signed non-operational test receiver.
-   Check availability/decision replay, cancellation/expiry, reconnect and restart.
-4. Scale and harden that path, then finish all remaining sensor/source/adaptor,
-   calibration, reliability, accessibility/platform, packaging, provenance and
-   full-matrix evidence requirements. No required criterion is removed.
+[STATUS](../STATUS.md) records the current blocker and next bounded action. [Integration plan](15-live-scientific-backend-console-integration-plan.md) names the owning producers and consumers.
 
 Scientific/capture concurrency requires a truthful pending/committed/failed/unknown
 persistence boundary and explicit crash-tail behavior. Reusing capture-tee code

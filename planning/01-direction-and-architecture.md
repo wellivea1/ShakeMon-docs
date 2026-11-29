@@ -16,12 +16,7 @@ observations below are not a new comparison or performance result.
 
 Do not fork GlobalQuake and gradually rewrite it.
 
-The public GlobalQuake repository is a discontinued historical codebase. Use the last open implementation as:
-
-- a behavioral baseline;
-- a product-feature checklist;
-- a source of implementation lessons and failure cases;
-- a replay comparison target where compatible inputs and outputs can be reconstructed.
+Use the published GlobalQuake desktop guide and versioned release notes to identify operator tasks. Use the archived source at `c96985c86d5fb10c05d46054b0efc27d9cab7f53` (0.11.0 family, build `0.11.0_pre-2`) for reproducible comparisons on shared input. The archived code also documents historical algorithms and failure cases. Its behavior cannot establish the performance of the current desktop release. [Workflow scope and comparison rules](../../guide/operator-parity.md)
 
 Build a clean-room system with these default choices:
 

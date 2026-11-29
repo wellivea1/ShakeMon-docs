@@ -1,6 +1,6 @@
 # GIS, Mapping, and Location-Awareness Integration Plan
 
-_Last reviewed: 2026-08-24._
+_Product priority and GIS scope reviewed November 29, 2026._
 
 ## 1. Purpose and authority
 
@@ -27,394 +27,20 @@ violet `#B287FF`.
 A basemap, mapped fault, place name, or user location is context or local input,
 not scientific evidence.
 
-## 2. Current state and gap
+## 2. Current map and remaining work
 
-The current map already has strong scientific behavior:
+The native console projects offline terrain, coastlines, water, roads and labels with the same camera as station positions and scientific fields. The atlas has global context and selected regional detail. Keep the map usable when the client loses its connection or when a field has no supported cells. Station explorer and Network monitor reuse the geography, time and product identities shown on the personal map. [Atlas coverage and sources](../../assets/map-context/operator/README.md) · [Native cartography](../../guide/design-language.md#cartography)
 
-- explicit EPSG:4326 grid bounds and row/column order;
-- one-scale regional projection;
-- deterministic source, rupture, arrival, ground-motion, uncertainty, missing,
-  extrapolated, stale, and station rendering;
-- golden-frame, accessibility, and physical-display review;
-- backend/client authority separation.
+| Geographic input | What the map can draw | What limits it |
+| --- | --- | --- |
+| Instrument or station report | An admitted location, its observations and sample/receipt state. Reviewed JMA intensities are discrete reports. | Position requires a valid metadata epoch or the original report. A position alone supplies no physical motion. |
+| Direct motion | A native field derived from eligible station windows. | Station response, units, valid components, age, geometry and the configured support rule. A source association is optional. |
+| Source forecast | The published grid and revision-specific model footprint. | Source identity, magnitude type, model domain and site assumptions. An explicit fixed scenario may retain its configured grid. Withhold unsupported cells and models. |
+| Private site | A deliberately disclosed local position with original available arrival or motion references. | Consumer-facing location, supplied radius, clock, model and uncertainty follow the site contract in section 9.3. |
 
-The completed GIS-0 boundary now provides a retained client-local camera and
-pure display transform plus focused scalar-field, arrival-contour, mark, and
-map-chrome rendering modules. The current camera is initially fitted to
-accepted product geometry, but it owns center, scale, viewport, DPI, profile,
-follow state, and interaction order independently of scientific products and
-backend state.
+The delivery gap is tying current geography, field and site decision together across the full event lifecycle in **Map + alert**. Station response and timing defects that withhold a required observation take precedence over additional basemap work. Exercise independent observations when a source changes or a feed drops. The map extent, the data extent and the model's scientific support can all differ. [Delivery sequence](03-iterative-build-plan.md#6-near-term-sequence) · [Source coverage](../../guide/reference/source-models.md#inspect-conditional-ground-motion-scenarios)
 
-It is still not a complete GIS subsystem:
-
-- one exact Natural Earth source/style/package profile is pinned, admitted,
-  decoded by a cancellable client worker, and rendered through a pure bounded
-  renderer and one-entry cache with fills below the scalar field and geographic
-  linework/labels below higher-priority science; attribution, context-off
-  fallback, deterministic labels, bounded keyboard/pointer pan/zoom/fit,
-  follow suspension/restoration, visible controls, cache invalidation, and
-  physical label-glyph acceptance are complete;
-- only the regional fitted EPSG:4326 profile exists; there is no general
-  CRS/spatial-index layer;
-- the bounded backend monitored-site registry, location-privacy contract, local
-  protocol commands, value-free unavailable-impact product, and the complete
-  client-local transient/save interaction, typed projection, live marks,
-  inspector, persistence, and edit/delete/select path exist;
-- backend conditional nominal-surface source/direct motion references exist;
-  qualified site-impact arrivals, scientific applicability and uncertainty
-  propagation remain incomplete.
-
-GIS work should provide geographic comprehension without altering scientific
-products or blocking the scientific thread.
-
-### 2.1 GIS-0 camera/display-transform evidence
-
-Public commit `1b50480f55871a508932927d8b6aa65933c4c26b`, stacked as PR
-#65, implements the first bounded GIS-0 slice:
-
-- `eew-viz::camera` contains the pure `MapCameraState`, validated regional
-  bounds, display transform, follow/interaction state, and typed unsupported
-  CRS/viewport/DPI/antimeridian/high-latitude states;
-- the console retains camera state across reactive frames, refits only when the
-  fitted target/viewport/DPI changes, and exposes profile, center, scale, DPI,
-  no-basemap state, and presentation-only authority through AccessKit;
-- one camera aligns overlapping grids and owns the scale bar; no product,
-  journal, protocol, map-package, cache, network, geocoder, CRS database, or new
-  dependency enters the boundary;
-- forward/inverse, fit, resize, DPI, one-scale, cell/multi-grid alignment,
-  follow suspension, determinism, unsupported-state, and no-science-mutation
-  tests pass; all committed no-basemap golden images remain byte-unchanged;
-- the uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests and
-  23,417 deterministic fuzz-smoke cases on Windows/Rust 1.97.0; a physical
-  replay-end/maximize check retained center, refitted scale, and exposed the
-  complete camera text in the accessibility tree.
-
-This is class-6 component/conformance evidence plus class-7 physical visual and
-accessibility inspection. It is not scientific, latency, warning-time,
-cross-platform, independent-review, or operational evidence.
-
-### 2.2 GIS-0 scalar-field/arrival-contour evidence
-
-Public commit `b5f0983d962544462225f055e18aecf52ae64bd4`, stacked as PR
-#66, implements the next bounded GIS-0 slice:
-
-- `eew-viz::fields` owns `AgeThresholds`, `FieldOptions`, field-honesty
-  constants, and ground-motion grid painting, including explicit unpainted,
-  unsupported, extrapolated, aging, and stale states;
-- `eew-viz::contours` owns arrival fronts and uncertainty bands, phase styles,
-  marching-squares extraction, interpolation, and deterministic segment
-  chaining;
-- the console scene, legend, and golden harness consume the focused modules
-  directly, while `eew-viz::map` re-exports the former public symbols so the
-  released source API remains compatible;
-- all committed no-basemap golden images remain byte-unchanged; focused tests
-  pass 167 `eew-viz` unit tests, 82 console tests, and 6 golden-frame tests;
-- one uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests,
-  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
-  both dependency-policy graphs, 23,417 deterministic fuzz-smoke cases, and
-  repository lints on Windows/Rust 1.97.0;
-- a physical Windows replay-end inspection at T+40 retained the scalar field,
-  P/S fronts and uncertainty, rupture, stations, graticule, scale bar, and the
-  complete no-basemap camera text in the accessibility tree.
-
-No product, schema, journal, capture, provider, scientific, security, context-
-source, package, cache, network, CRS-database, geocoder, or dependency boundary
-changed. This is class-6 component/conformance evidence plus class-7 physical
-visual and accessibility inspection, not scientific, latency, warning-time,
-hosted, cross-platform, independent-review, or operational evidence.
-
-### 2.3 GIS-0 mark/map-chrome evidence
-
-Public commit `758f67b644dba16c1db9eb9bfd4f98a47391e222`, stacked as PR
-#67, completes the GIS-0 production-responsibility split:
-
-- `eew-viz::marks` owns rupture patches, station observation symbols and health
-  geometry, and pinned-cell brackets;
-- `eew-viz::chrome` owns graticules, fitted-frame corner ticks, scale-bar
-  geometry, and the shared graticule-line list consumed by console labels;
-- console scene assembly and window-layer label placement remain explicitly in
-  `eew-console`, but now consume `marks` and `chrome` directly; the legend and
-  golden harness likewise consume the owning module;
-- `eew-viz::map` contains only source-compatible re-exports plus its existing
-  facade-level regression tests, preserving every former public symbol;
-- all six committed no-basemap golden images remain byte-exact; focused tests
-  pass 167 `eew-viz` unit tests and 82 console tests;
-- one uninterrupted local `cargo xtask ci` gate passes 1,267/1,267 tests,
-  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
-  both dependency-policy graphs, 23,417 deterministic fuzz-smoke cases, and
-  repository lints on Windows/Rust 1.97.0;
-- a physical Windows replay-end inspection at T+40 retained the field,
-  qualification hatches, rupture, P/S contours and uncertainty, station rings
-  and notch geometry, graticule labels, pin, scale bar, and complete no-basemap
-  camera text in the accessibility tree.
-
-No product, schema, journal, capture, provider, scientific, security, context-
-source, package, cache, network, CRS-database, geocoder, or dependency boundary
-changed. This is class-6 component/conformance evidence plus class-7 physical
-visual and accessibility inspection, not scientific, latency, warning-time,
-hosted, cross-platform, independent-review, or operational evidence.
-
-### 2.4 GIS-1 source/style manifest-admission evidence
-
-Public commit `e5736594be555b5052ac4de219559289ee3f59b9`, stacked as PR
-#68, implements the first bounded GIS-1 slice:
-
-- pure `eew-map-context` owns schema `eew.map-context.manifest/1` and admits one
-  caller-selected local format/style pair only after exact source, rights,
-  attribution, build, spatial, layer, package, and resource validation;
-- crate-level hard maxima and tighter caller ceilings bound the 64-KiB manifest,
-  512-MiB package, 1-GiB decoded/storage declarations, feature/point/label
-  counts, layers, attributes, citations, and limitations; bundled context must
-  declare zero network requests and bytes;
-- package paths are portable, relative, and non-traversing; redistribution and
-  cache must both be explicitly `allowed`; future schema/profile values and
-  unknown/duplicate JSON fields fail closed;
-- a separate zero-I/O verifier checks actual length before SHA-256 and returns
-  only exact bytes paired with their admitted manifest; no geographic format,
-  feature, tile, label, or style definition is decoded;
-- one 1,995-byte project-authored synthetic conformance vector has SHA-256
-  `98e12f0107f25c56efc03027bab8ff0f9a39d8c483c6a8979aab0f5d25d245d2`;
-  19 unit tests plus one conformance test cover exact receipts, identity,
-  rights, malformed input, every resource family, paths, spatial declarations,
-  timestamps, and no-I/O behavior;
-- the seventh shared fuzz target adds nine reviewed seeds and 2,087 deterministic
-  cases; the complete smoke gate now executes 25,504 cases over 104 files;
-- one uninterrupted local `cargo xtask ci` gate passes 1,287/1,287 tests,
-  strict Clippy, doctests, rustdoc, the 22-case EarthScope libmseed verifier,
-  both dependency-policy graphs, and repository lints on Windows/Rust 1.97.0;
-- hosted run `32598772254` started zero of twelve jobs because GitHub reported
-  failed account payments or an Actions spending limit. It contributes no code-
-  test or cross-platform evidence.
-
-No external GIS data, new third-party dependency, runtime I/O, renderer, cache,
-scientific product, journal, protocol, or UI behavior enters this slice. This is
-class-5 registered synthetic/fault-input evidence plus class-6 component and
-conformance evidence. It is not source-data validation, rendered-context,
-scientific, latency, warning-time, hosted, cross-platform, independent-review,
-or operational evidence.
-
-### 2.5 GIS-1 Natural Earth source-provenance evidence
-
-Public implementation commit `bf5f9c55cf3cba809349e8f1a17a6e9ac92b6afd`,
-with final exact stacked PR #69 head
-`333db17aa96675fe943691bf3534ebd11090bb64`, completes the next bounded GIS-1
-slice without changing a completion-row state:
-
-- the official Natural Earth Vector `v5.1.2` release is pinned at immutable
-  commit `f1890d9f152c896d250a77557a5751a93d494776` with exact release and
-  retrieval timestamps;
-- the source inventory pins the upstream terms plus land, lakes, coastline,
-  administrative boundary lines, and populated-place GeoJSON: six artifacts,
-  825,432 bytes, exact per-file SHA-256/Git-blob identities, and framed snapshot
-  SHA-256 `5df79026a0156aa7fbef76eeaa920eb9f04d509d3b2b417499e5dc6de0d4e2ee`;
-- public-domain disposition, voluntary `Made with Natural Earth.` citation,
-  political-boundary caveats, the land theme-version discrepancy, selected
-  attributes, coordinate encoding, layer order, and generator/format/style
-  identities are explicit and bound by the exact inventory JSON hash;
-- pure schema-1 admission has hard and caller limits, deny-unknown-field parsing,
-  exact source/build identity, and per-artifact/framed snapshot verification;
-- the offline CLI verifier performs no download or fallback, rejects path
-  escape/non-files/missing/wrong-size/wrong-hash inputs, caps each opened-file
-  read at the declaration plus one byte, and emits a path-free receipt;
-- one uninterrupted local `cargo xtask ci` passes 1,302/1,302 tests, the full
-  format/check/strict-Clippy/doctest/Rustdoc/dependency-policy/libmseed/lint
-  chain, and fuzz smoke schema 7 with eight targets, 115 reviewed files, and
-  27,021 cases. The source target contributes 11 synthetic files and 1,517
-  cases; it has no sanitizer campaign yet;
-- hosted run `32602083396` started zero steps in all twelve jobs because GitHub
-  reported failed account payments or an Actions spending limit. It supplies no
-  hosted or cross-platform evidence.
-
-At that source-provenance cursor, the public repository contained source
-metadata, verifier code, and synthetic tests only; it contained no Natural
-Earth source payload or derived package. The
-curated dataset record and complete limitations are preserved in
-`evidence/reports/2026-08-22-natural-earth-source-provenance.md`. This remains
-class-5/6 engineering evidence, not rendered-context, scientific, latency,
-warning-time, independent-review, or operational evidence.
-
-### 2.6 GIS-1 deterministic package and decoder evidence
-
-Public implementation commit `07f92e696b547306aa4ece1c1d9045c31406429e`
-(PR #70), followed by the exact claim correction at
-`9a552bc1858e2b05c755bfb1377817f5dabc7b2d` (PR #71), completes the generator
-milestone without changing a completion-row state:
-
-- recipe SHA-256
-  `82ae8a25b5dcbbbbda5bb6b73e16378fc1c81ec68e9a7bc83fcbe0931862c6c5`
-  fixes source/style identities, filtering, ordering, signed-microdegree
-  quantization, serialization, timestamp, refusal policy, and exact expected
-  counts; the offline generator accepts only the verified six-artifact snapshot,
-  performs no fetch/fallback, refuses existing outputs, and compares two exact
-  in-memory rebuilds before writing;
-- the 417,285-byte package has SHA-256
-  `245164375c795425ec7e439a6377e85f44bba9a7e8deca3b7b6f422fbb2c6bc7`
-  and contains 859 features, 14,087 coordinate tuples, and 243 label candidates
-  across land, lakes, coastline, administrative-boundary, and place layers;
-- manifest resource ceilings equal the exact package/decompressed/storage bytes
-  and decoded feature/point/label counts, while network request/byte ceilings are
-  zero; exact decoded bounds are −180/−90 to 180/83.645130 degrees;
-- the style and package byte gates, strict quantized-JSON decoder, conformance
-  tests, and rehashed semantic-corruption tests refuse substitution, unknown
-  schemas/fields, count or identity drift, unsupported layer geometry, skipped
-  source indices, third/out-of-range coordinates, malformed rings, and resource
-  overruns without library file/network I/O;
-- all six observed boundary classes and retained place attributes survive the
-  transformation; unknown boundary classes are refused. This preserves context
-  disagreement and does not endorse any political claim;
-- exact final tree `64cefca47e1d2a608abb147d5942e30ea8855819`
-  passes one uninterrupted local `cargo xtask ci`: 1,311/1,311 tests, zero
-  skipped, the full format/check/strict-Clippy/doctest/Rustdoc/dependency-policy/
-  libmseed/lint chain, and fuzz smoke schema 8 with nine targets, 125 files, and
-  28,107 cases. The new package lane contributes 1,086 finite smoke cases and
-  has no sanitizer campaign yet;
-- hosted runs `32604826740` and `32605352758` each executed zero steps in all 12
-  jobs because GitHub reported failed payments or an Actions spending limit;
-  they contribute no hosted, cross-platform, sanitizer, or coverage evidence;
-- root `NOTICE`, the curated source/generated-artifact records, the public
-  provenance assertion, and `policies/PUBLISHING.md` now explicitly admit the
-  exact public-domain derived package while excluding upstream GeoJSON and all
-  other unreviewed external datasets.
-
-No renderer, cache, context toggle, attribution display, UI package loader,
-context-on/off golden, physical review, scientific product, or protocol change
-enters this slice. The exact no-basemap rendering path is unchanged. Full
-evidence and limitations are in
-`evidence/reports/2026-08-22-natural-earth-package.{md,json}`.
-
-### 2.7 GIS-1 bounded client loader and renderer evidence
-
-Public implementation commit `fba6036a9aae0d1a7186669eb254d9739eb9d762`
-(PR #72), followed by the exact textual-equivalent correction at
-`0d09817d52f5b4753528f129ef3f146cbe40d0cb` (PR #73), exact final tree
-`24f563206d379fde7b8914d56dd83d944cfb49a2`, completes the bounded loader/
-rendering milestone without changing a completion-row state:
-
-- `eew-console` compiles in the exact manifest/style/package and admits/decodes
-  it once on named background worker `eew-map-context-loader`; a capacity-one
-  result channel, one decoded entry, cancellation checkpoints, and late-result
-  refusal keep UI work nonblocking and bounded with no runtime file/network I/O;
-- pure `eew-viz::context` supports only the exact package/style identity and
-  atomically returns a complete context scene or typed error under caller and
-  compiled command/label/avoidance/frame ceilings;
-- ocean, land, lakes, coastlines, and all six retained administrative classes
-  render below deterministic collision-culled place labels and every scientific
-  layer; solid/dashed/dotted/dash-dot patterns retain boundary disagreement
-  without consuming scientific or status hues;
-- a client-owned one-entry cache is keyed by package, transform, dimensions,
-  scientific avoidance rectangles, and limits; a changed view replaces rather
-  than accumulates context geometry;
-- loading/off/unavailable/ready states, full source/version/package identity,
-  voluntary attribution, display-only authority, and no-network behavior are
-  visible and exposed through AccessKit; every retained place name is listed in
-  deterministic order as a placement beneath science, and any context failure
-  leaves the independently built scientific scene usable;
-- exact 480×320 on/off references bind geometry and label layout separately:
-  the on case has 528 commands, 12 visible geometry parts, and four retained
-  labels; all six earlier scientific/no-basemap goldens remain byte-exact;
-- one uninterrupted local `cargo xtask ci` passes 1,330/1,330 tests, zero
-  skipped, the full differential/policy/documentation/lint chain, and 28,107
-  fuzz-smoke cases on Windows/Rust 1.97.0;
-- a corrected representative replay-end/context-on release run at 1280×800
-  measured frame CPU p50 4.52 ms, p95 5.49 ms, max 6.18 ms, 420 ms cold start,
-  and 357,376,000-byte peak console working set, passing document 14's one-host
-  component budgets;
-- a real 1440×900 Windows pass confirms context below science, readable backed
-  attribution, non-colour legend semantics, accessibility text, and context-off
-  science continuity. The bundled regional extent retained zero labels, so
-  actual label glyphs remain physically unobserved;
-- hosted runs `32608392939`/`32609422360` each executed zero steps in all 12
-  jobs under the recorded GitHub billing/spending refusal and contribute no
-  hosted evidence.
-
-No provider, protocol, product, scientific, user-location, CRS-database, tile,
-geocoder, signing, or credential boundary changes. This is class-5/6 engineering
-plus class-7 one-machine visual evidence, not cartographic accuracy, official-
-boundary, scientific, latency, warning-time, supported-platform, independent-
-review, or operational evidence. Full evidence and limitations are in
-`evidence/reports/2026-08-22-offline-context-renderer.{md,json}`.
-
-### 2.8 GIS-1 interaction and console-integration evidence
-
-Public implementation heads `1950d24`, `75ba66a`, `84282bd`, `d339ea6`, and
-`01b39d9`, integrated and merged through PR #78 as public main `980f430`, close
-the remaining GIS-1 interaction/acceptance slice and its bounded UI integration:
-
-- the declared keymap, pointer drag/wheel/double-click path, and visible
-  north/zoom/fit controls dispatch the same bounded presentation-only camera
-  commands; manual pan/zoom suspends follow and fit restores all-products
-  follow without writing a product, backend command, or journal entry;
-- camera changes deterministically replace the one-entry projected context
-  cache; exact tests cover interaction ordering, bounds, viewport exclusion,
-  resize, and science-state invariance;
-- the exact admitted package is physically exercised in a dedicated western-
-  North-America glyph harness, where Vancouver, San Francisco, Los Angeles,
-  Denver, and Monterrey render with the bundled face;
-- the field remains a live ordered scene of native regular-grid rectangles,
-  qualification primitives, contours, marks, and chrome. It is not a baked
-  image and is not cosmetically converted to another spatial topology;
-- the reference-design pass reduces chrome, adds a 40 px application bar and a
-  complete collapsible/restorable right column, keeps product identity and the
-  fixed-domain ramp together, restores visible map furniture, increases
-  upper-domain field separation, reduces hatch density, and removes
-  manufactured translucent-cell seams;
-- nine binary PPM scientific goldens are exact-SHA-256 checked, the context-on
-  geometry reference is refreshed while its label-layout hash remains exact,
-  and the waveform marker review output remains deterministic;
-- one uninterrupted local `cargo xtask ci` passes 1,358/1,358 tests, strict
-  Clippy, doctests, Rustdoc, both dependency-policy graphs, the 22-case
-  EarthScope libmseed verifier, 28,107 deterministic fuzz-smoke cases, and all
-  repository lints on Windows/Rust 1.97.0;
-- hosted run `32687124980` started zero steps in all 12 configured jobs because
-  GitHub reported failed recent payments or an Actions spending limit. It is no
-  code-test, sanitizer, coverage, hosted-platform, or independent evidence.
-
-This is class-6 component/conformance evidence plus class-7 physical visual and
-accessibility inspection on one maintainer machine. It closes the bounded GIS-1
-interaction/acceptance package, not the complete GIS subsystem. General CRS and
-spatial indexing, monitored sites/privacy, detailed local context, supported-
-platform review, independent assistive-technology review, cartographic
-accuracy, and every scientific/operational claim remain open. Full evidence is
-in `evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.{md,json}`.
-
-### 2.9 H1 map-legibility and control-density evidence
-
-Public implementation `24a6b39573f9b3076173fc21ae513b161f05adf6`, exact
-tree `ce4cf799c71756a34e8e38c82bb63eff0b60c5be`, merged by PR #88 as
-public main `32f39ebec1e0cd6579e523dea3a684fbc169072a`, completes the
-bounded follow-up without changing any product topology or completion-row
-state:
-
-- the field remains live typed regular-grid geometry; readable cells gain
-  coalesced one-pixel boundaries at a 12-logical-pixel minimum dimension, while
-  missing cells remain unpainted and smaller cells withdraw the boundary layer;
-- the fixed-domain monotonic ramp redistributes perceptual anchors and the field
-  becomes 90% opaque. Admitted land/water remains below it; admitted coastline,
-  boundary linework, and labels paint above it but below rupture, arrival,
-  station, site, pin, and scale marks;
-- the application bar is 34 logical pixels, and the supporting Layers/Legend/
-  Sites/Inspector column starts collapsed behind a visible named 76 px restore
-  tab without changing product, camera, backend, or journal state;
-- the first one-path-per-cell version was rejected when its maximum frame CPU
-  reached 8.0147 ms. Shared-edge coalescing passes the exact one-host release
-  gate over 240 measured frames after 60 warm-up frames: p50 4.6741 ms, p95
-  5.5081 ms, maximum 6.6334 ms, and 356.1045 ms cold start;
-- focused tests pass 191 `eew-viz`, 122 console, and seven golden cases. One
-  uninterrupted exact-tree `cargo xtask ci` passes 1,397/1,397 nextest, the
-  complete policy/differential/documentation/lint chain, and 28,107 fuzz-smoke
-  cases on Windows/Rust 1.97.0;
-- a native 1440×900 T+0/T+40 pass physically confirms field separation, actual
-  rectangular-cell boundaries, context/science priority, slim chrome, and
-  collapse/restore plus exact accessibility names. The admitted 1:110m package
-  still provides little inland detail at the bundled extent;
-- PR run `32724738935` and main run `32724909588` each start zero steps in all
-  12 jobs under the GitHub billing/spending refusal and add no hosted evidence.
-
-This is class-5/6 engineering plus class-7 one-machine visual evidence, not an
-intensity product, calibrated ground-motion producer, cartographic accuracy,
-scientific resolution, supported-platform, independent-review, or operational
-result. Full evidence is in
-`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
+The earlier GIS work established the camera, offline-context boundaries, site privacy path and the measured disposition of two package candidates. The original results and scoped limitations remain in their reports. [Context interaction](../evidence/reports/2026-08-23-gis1-interaction-and-ui-integration.md) · [Site registry and protocol](../evidence/reports/2026-08-24-gis2-site-registry-and-protocol.md) · [Package inventory](../evidence/reports/2026-08-24-gis3-package-inventory.md) · [Package timing](../evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.md) · [Historical layout review](../evidence/reports/2026-08-24-h1-map-legibility-control-density.md)
 
 ## 3. Required separation
 
@@ -819,6 +445,8 @@ Resource requirements:
 
 ## 11. Integration by mode
 
+These are target behaviors for each mode. The [operator parity assessment](../../guide/operator-parity.md) records the workflows demonstrated by the current desktop.
+
 ### Demo
 
 Bundled offline context, project-authored site, deterministic camera/goldens, no
@@ -848,6 +476,8 @@ rewrite an active decision; the backend emits explicit supersession,
 cancellation, or unavailable state.
 
 ## 12. Implementation packages
+
+The dated package notes below describe the original GIS qualification work. Current desktop composition follows the [native design language](../../guide/design-language.md). Current geographic acceptance is in section 13.
 
 ### GIS-0 — pure module and camera foundation
 
@@ -1021,33 +651,6 @@ invent missing C2/C3 products.
 - [Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/)
 - [MapLibre Native Rust status](https://maplibre.org/maplibre-native/docs/book/rust.html)
 
-## 17. Immediate action
+## 17. Current implementation priority
 
-Do not block C1 or detection work on a basemap.
-
-GIS-2 is complete for the current value-free site-impact boundary at public
-`2355f13`, `9f1e67f`, and corrective `3991edd`, merged through PRs #79–#81 as
-final main `8c46fea`. Evidence is in
-`evidence/reports/2026-08-24-gis2-site-registry-and-protocol.{md,json}` and
-`evidence/reports/2026-08-24-gis2-site-console.{md,json}`. Available site impact
-remains absent until authoritative source/arrival/shaking inputs and uncertainty
-propagation exist.
-
-GIS-3 is complete with no selected format. The exact PMTiles/MVT stack is killed
-by its real-fixture semantic failure. The exact GeoPackage stack passes the
-preceding deterministic, safety/resource, packaging/license, cold-process,
-memory, containment, and semantic gates but is killed because its steady-query
-P95/maximum exceed the registered limits beyond the continuation allowance.
-See `evidence/reports/2026-08-24-gis3-package-inventory.{md,json}`,
-`evidence/reports/2026-08-24-gis3-geopackage-fault-resource.{md,json}`, and
-`evidence/reports/2026-08-24-gis3-geopackage-packaging-timing.{md,json}`.
-
-The H1 map-legibility/control-density revision is complete at public `24a6b39`,
-PR #88, main `32f39eb`; evidence is in
-`evidence/reports/2026-08-24-h1-map-legibility-control-density.{md,json}`.
-Keep the admitted low-detail context and existing renderer. Any future detailed-
-context attempt requires a new need/candidate lineage and ADR; do not revive
-either killed stack, add runtime network access, a public tile service,
-geocoding, OS-location permission, a second renderer, or invented scientific
-topology. The next scientific action is a separately registered broader natural-
-corpus lineage before inspecting new private evidence; do not reopen EXP-0005.
+Follow one supported station input through observation or source estimate to its native map cell and any private-site assessment that consumes it. Check the Watch display at the same revision and after loss, replacement or expiry. Keep original UTC and release clocks distinct. Test an unsupported neighboring location and verify that the offline map stays visible there. The current bounded task and recordings are in STATUS. [Parity acceptance](../../guide/operator-parity.md#how-to-test-the-milestone) · [Status](../STATUS.md)
