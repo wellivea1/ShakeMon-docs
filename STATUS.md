@@ -43,7 +43,7 @@ Ordered by the project's station-first priority. Items marked *human* or *mainta
 2. Station monitor: show detector startup progress since the last reset (for example 482 of 1,000 at PASC). Needs a `/2` count-window details schema while keeping `/1` readers.
 3. Count coverage beyond PASC and GSC (GR2, DJJ and the other retained verticals) needs per-profile qualification under ADR-0080 before registration, so the source fitter can attempt the retained event.
 4. Source-based site shaking for small events needs a named magnitude basis and a model valid below Mw 5; record the choice in an ADR. Native ML does not become Mw.
-5. *Maintainer*: approve pushing the integration branch and opening its PR; WiX 5 is needed to build and exercise the MSI saved-folder draft.
+5. *Maintainer*: install WiX 5 so the reverted MSI saved-folder draft (`d5daa9a`) can be built and exercised in the MSI lab.
 6. Lower priority display parity: a causal display band-pass for station traces and a peak-ratio view; deliberate divergences stay (no exact countdowns, gated audio).
 
 ## One next bounded action
