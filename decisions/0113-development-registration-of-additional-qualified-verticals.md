@@ -1,7 +1,7 @@
 # ADR-0113 — Development registration of additional qualified count verticals
 
-- Status: proposed
-- Date: 2026-11-30
+- Status: accepted
+- Date: 2026-11-30 (accepted by the project maintainer on 2026-11-30)
 - Decision owners: project maintainer
 - Related iteration/gates/risks: Map + alert milestone, GlobalQuake parity, ADR-0080, EXP-0016, EXP-0018, SC-SP-01, SC-SP-05, SC-WN-01
 - Supersedes: none. ADR-0080 and the frozen EXP-0018 population, metrics and verdicts are unchanged.
@@ -37,7 +37,7 @@ Stronger, but the EXP-0016 qualification is per header profile and all four stre
 
 ## Decision
 
-Proposed: Option B, for development selection only.
+Accepted: Option B, for development selection only.
 
 - The four verticals become registered regional count sources. Default selections and the EXP-0018 population do not change.
 - They use the same qualified profile gate, count passband, unselected recursive STA/LTA and health rules as PASC and GSC. A record outside the gate is refused exactly as today.
