@@ -8,13 +8,13 @@
 
 ## Context
 
-The regional count lane registers exactly two verticals, `CI.PASC.00.HHZ` and `CI.GSC.--.HNZ`, the population that ADR-0080 froze for EXP-0018. The retained paired replay for SCEDC event 37828544 delivers six verticals to both the archived GlobalQuake 0.11.0 comparator and ShakeMon: PASC, GSC, GR2, DJJ, SPF and WSS. GlobalQuake's station-local detector sees all six. ShakeMon's count lane sees two, and its source fitter requires at least four stations with picks, so it cannot attempt the retained event at all.
+The regional count lane registers exactly two verticals, `CI.PASC.00.HHZ` and `CI.GSC.--.HNZ`, the population that ADR-0080 froze for EXP-0018. The retained paired replay for SCEDC event 37828544 delivers six verticals to both the archived GlobalQuake 0.11.0 comparator and ShakeMon: PASC, GSC, GR2, DJJ, SPF and WSS. GlobalQuake's station-local detector sees all six. ShakeMon's count lane sees two, so station-local detection cannot be compared on the other four common channels. The count lane is a diagnostic detector lane: its candidates are isolated from native picks and source association by design, and the regional source path is fed by the separate native station pipeline.
 
 A read-only probe at `f70bb38` admitted every one of the 1,602 retained original records with the production `admit_miniseed`. All records of all six verticals match EXP-0016-qualified header profiles (`6b9114cf…`, `8e934d76…`, `ebb13074…`), at native 100 Hz, with qualified timing quality and record sample counts. The format qualification is profile-level, so it already covers the four unregistered verticals. [Six-vertical gate probe](../../target/validation/claude-six-vertical-profile-gate-20261130/receipt.json)
 
 ## Decision drivers
 
-- Scientific effect: compare station-local detection with GlobalQuake on the same channels, and let the existing source path attempt retained multi-station events. No detector, threshold or representation change.
+- Scientific effect: compare station-local detection with GlobalQuake on the same channels. No detector, threshold or representation change, and no change to the native pick or source path.
 - Critical-path latency: none; each registered vertical keeps its own bounded lane.
 - Reliability/failure containment: each lane fails, withholds and resets independently.
 - Determinism/replay: existing journals and default selections must stay byte-identical.
@@ -25,11 +25,11 @@ A read-only probe at `f70bb38` admitted every one of the 1,602 retained original
 
 ### Option A — Keep the two-stream registration
 
-Preserves the ADR-0080 population exactly. ShakeMon cannot compare station-local detection on four of the six common channels, and the source path cannot attempt the retained event. Rejected as the only option because it leaves a measurable parity gap with no scientific justification beyond scope.
+Preserves the ADR-0080 population exactly. ShakeMon cannot compare station-local detection on four of the six common channels. Rejected as the only option because it leaves a measurable comparison gap with no scientific justification beyond scope.
 
 ### Option B — Register the additional verticals for explicit development selection
 
-Add GR2, DJJ, SPF and WSS to the registered regional count sources, selectable only when a regional configuration names them. Thresholds stay unselected and the representation stays the ADR-0080 count passband. Their candidates, picks and sources are development output with no protected-evaluation role.
+Add GR2, DJJ, SPF and WSS to the registered regional count sources, selectable only when a regional configuration names them. Thresholds stay unselected and the representation stays the ADR-0080 count passband. Their candidates are development diagnostics with no protected-evaluation role, and like the existing count candidates they do not feed native picks or source association.
 
 ### Option C — Re-run a Gate-A style qualification per new stream first
 
@@ -49,8 +49,8 @@ Proposed: Option B, for development selection only.
 
 ### Positive
 
-- Station-local detection can be compared with GlobalQuake on all six common channels.
-- The existing source path can attempt the retained event from natural picks.
+- Station-local detection can be compared with GlobalQuake on all six common channels. At `ac257f5` the comparison found four of GlobalQuake's five valid event triggers with the research hold, and far more unselected candidates on both cuts. [Comparison](../../target/validation/claude-six-vertical-globalquake-ac257f5-20261130/receipt.json)
+- Event location parity is not addressed: it depends on the native pick pipeline.
 
 ### Negative
 
