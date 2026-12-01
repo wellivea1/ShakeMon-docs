@@ -1,7 +1,7 @@
 # ADR-0114 — A vertical-only station mode across picks, location, magnitude and motion
 
 - Status: proposed
-- Date: 2026-11-30
+- Date: 2026-11-30 (revised the same day after an independent Gemini 4 Neon XHigh implementation review)
 - Decision owners: project maintainer
 - Related iteration/gates/risks: Map + alert milestone, GlobalQuake parity, ADR-0080, ADR-0095, ADR-0098, ADR-0113, SC-SP-05, SC-SP-07, SC-SP-09, SC-SP-12, SC-SP-16
 - Supersedes: none
@@ -26,8 +26,8 @@ Many regional feeds, and the retained SCEDC 37828544 comparison input, carry ver
 - Scientific effect: use vertical evidence where established practice supports it, and say plainly what it cannot support.
 - Critical-path latency: vertical P onsets arrive as early as triplet onsets.
 - Reliability/failure containment: vertical-only evidence must never pass as triplet evidence; each product names its component basis.
-- Determinism/replay: triplet outputs stay byte-identical.
-- Migration/compatibility: optional fields only; released readers keep working.
+- Determinism/replay: three-component outputs, journals and refinement code stay unchanged and byte-identical.
+- Migration/compatibility: additive optional fields only; released readers keep working.
 
 ## Options considered
 
@@ -37,47 +37,54 @@ No new risk; no location, magnitude or shaking from vertical-only feeds.
 
 ### Option B — A staged vertical-only station mode
 
-Declare vertical-only stations explicitly, then add each consumer only on a named basis:
-
-1. **P picks.** Run the native onset detector on the vertical channel and emit P picks marked `vertical_only`: no V/H refinement, no S picks, a wider stated timing uncertainty.
-2. **Association and location.** Accept vertical-only P picks as P observations with explicit weight. Each source revision records how many of its picks were vertical-only.
-3. **Magnitude.** Size events from vertical early-P peak displacement (Pd), the established EEW practice, only through a published regional Pd scaling relation chosen in a separate model decision. Until then vertical stations contribute no magnitude.
-4. **Direct motion.** Measure vertical PGA and PGV and label them vertical. Convert to intensity only through a named vertical-component ground-motion or vertical-to-horizontal relation chosen in a separate model decision. Until then vertical motion is displayed as vertical and produces no intensity or site decision.
+Declare vertical-only stations explicitly through a `VerticalOnly` component group that shares the existing calibration, metadata and waveform-health path, and route it to dedicated vertical-only consumers. Three-component processing is not branched or edited.
 
 ### Option C — Promote count-domain candidates to picks
 
-Cheapest, but it turns an unselected diagnostic lane into association input and bypasses the native pick contract. Not recommended.
+Rejected. The count lane mixes instrument gains in raw counts, its 0.5–20 Hz squared STA/LTA leaks spikes, its thresholds are unselected placeholders, and its candidates are diagnostics by design.
+
+### Option D — Branch the existing three-component processor
+
+Rejected. A vertical branch inside the triplet refinement risks byte-identity drift in released outputs; a separate consumer behind a shared front end avoids that without duplicating calibration and health.
 
 ## Decision
 
-Proposed: Option B, built in stage order as explicit development modes. Stages 1 and 2 need no new physical model. Stages 3 and 4 each need their own model decision. Defaults stay triplet-only until a registered evaluation qualifies the vertical-only mode.
+Proposed: Option B, built in this order as explicit development modes. Defaults stay triplet-only until a registered evaluation qualifies the vertical-only mode.
+
+0. **Basis and gate.** Add the `VerticalOnly` group and component-basis fields as additive schema changes. Gate every later stage on byte-identical three-component journals and passing released readers.
+1. **Vertical observed motion.** Publish causal vertical PGA and PGV labelled `vertical_only`. No intensity and no site decision from them. This checks HHZ and HNZ calibration and units on natural data without any new physical model.
+2. **Vertical P picks.** A dedicated picker on the vertical channel: causal onset backtracking on a bounded pre-trigger window (AIC or Baer–Kradolfer style), P only, marked `vertical_only` and `p_tentative`, with an SNR- and rise-time-scaled timing uncertainty floored above the triplet P uncertainty. Safeguards: a band and long-term average that reject spikes and coda (for example a band near 1–10 Hz and a long-term average frozen while the short-term average is high), spike masking that holds state without resetting, masking of the filter-settling tail after a masked spike (the authored hold regression showed that tail can trigger), a post-pick refractory period, and an S-suspect flag for emergent or low-frequency onsets. These are unselected starting values; none may be tuned on the retained replay.
+3. **P-only association and location.** Keep the four-station minimum. With exactly four vertical-only picks, hold depth fixed; a free depth needs at least five picks and a bounded azimuthal gap. Use robust weighting (Huber or iteratively reweighted least squares) with vertical picks down-weighted, leave-one-out pruning, moveout and cluster consistency checks, per-station rate limits and bounded queues with explicit degradation, and a penalty when healthy stations inside the predicted footprint stay quiet. Each source revision records its vertical-only pick count and depth constraint.
+4. **Magnitude and intensity, each behind its own model decision.** Magnitude from vertical early-P peak displacement (Pd: causal 0.075 Hz high-pass displacement, single integration for HHZ and stabilized double integration for HNZ, windows growing from about one second and always ending before the expected S) through a separately chosen regional Pd scaling relation, published with its window, distance validity and saturation flags (about Mw 6.5–7 for multi-second windows). Nothing saturated or unconverted reaches the BA08 forecast. Observed vertical intensity only through a separately chosen direct vertical relation, with wider uncertainty. Vertical-to-horizontal ratios are rejected in the source-independent observed-motion lane; any later use is opt-in, source-conditioned and labelled `inferred_horizontal_from_vertical`.
 
 ## Consequences
 
 ### Positive
 
 - The source path can attempt events on vertical-only feeds, enabling an event-level comparison with GlobalQuake on the retained input.
-- Magnitude and shaking from vertical stations can follow on named, reviewable bases instead of implicit conversions.
+- Each vertical product has a named basis, so no consumer can mistake it for horizontal or triplet evidence.
 
 ### Negative
 
-- P-only geometry is weaker; location uncertainty must be measured.
-- Vertical motion underestimates horizontal shaking without a conversion, and any conversion adds model uncertainty.
+- P-only geometry is weaker; depth often stays constrained, and location uncertainty must be measured.
+- Vertical motion understates horizontal shaking; observed intensity stays unavailable until a vertical relation is chosen.
 
 ### Unknown/residual risk
 
-- Without horizontals, S or local noise onsets may be taken for P. Thresholds remain unselected.
+- Without horizontals, S or local noise onsets may be taken for P.
+- Station clip limits, noise spectra and the associator's velocity and depth model on the retained replay.
 
 ## Validation and rollback
 
-- Registered benchmark/gate: none yet; accuracy claims need a registered evaluation with adjudicated labels.
-- Success criterion: triplet outputs byte-identical; every vertical-only product names its component basis; the retained event replays through association with every refusal accounted for.
-- Failure/rollback trigger: any change to triplet outputs, an implicit vertical-to-horizontal conversion, or vertical-only output entering a protected evaluation unregistered.
-- Compatibility plan: optional fields only; released readers unchanged.
+- Registered benchmark/gate: none yet; accuracy claims need a registered multi-event evaluation with adjudicated labels.
+- Per-stage checks on the retained replay, treated as an N=1 regression only: stage 0, zero three-component diffs and legacy readers pass; stage 1, HHZ/HNZ unit sanity and release latency against the record-end schedule; stage 2, fewer than the current 22–24 catalog-unmatched candidates and event-window onsets compared with the nominal P mark and GlobalQuake, without tuning; stage 3, zero associations on the catalog-unmatched cut, first-revision latency, stability with four or five stations and queue peaks; stage 4, bounds and plumbing only.
+- Failure/rollback trigger: any three-component change, an implicit vertical-to-horizontal conversion, or vertical-only output entering a protected evaluation unregistered.
+- Compatibility plan: additive optional fields only; released readers unchanged.
 
 ## Provenance
 
 - `eew-station` native station processor; ADR-0080, ADR-0095, ADR-0098, ADR-0113.
 - Retained comparison input for SCEDC 37828544 (`records.bin` SHA-256 `a62e3c01dca980ae…`).
 - Archived GlobalQuake 0.11.0_pre-2 at `c96985c86d5f`.
-- Candidate published bases for stages 3 and 4, to be decided separately: regional Pd–magnitude scaling used in EEW, and NGA-West2 vertical-component ground-motion equations (Stewart et al., [USGS publication](https://pubs.usgs.gov/publication/70185560)).
+- Independent implementation review: Gemini 4 Neon XHigh through the Antigravity CLI, sanitized synopsis, no repository access; adopted where it agreed with project evidence, with one addition (filter-tail masking) from the authored hold regression. [Review](../../target/validation/claude-vertical-only-neon-xhigh-20261130/review.md) · [Execution](../../target/validation/claude-vertical-only-neon-xhigh-20261130/execution.json)
+- Candidate published bases for stage 4, to be decided separately: regional Pd–magnitude scaling used in EEW, and NGA-West2 vertical-component ground-motion equations (Stewart et al., [USGS publication](https://pubs.usgs.gov/publication/70185560)).
