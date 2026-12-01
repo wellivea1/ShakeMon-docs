@@ -125,7 +125,7 @@ calibrated coverage. They authorize inspection only. The client withholds these
 fields after a missing clock, disconnect or elapsed display lease, scheduling
 idle repaint at the original monotonic boundary. Without an explicit replay
 clock, arrival inspection is reference-only and time-dependent fronts, bands
-and rupture animation are suppressed. No live countdown is shown. Saved-site
+and rupture animation are suppressed. A live single-number countdown is never shown. From 2026-12-01 the Watch card may show the saved site's strong-shaking window as a range from the fast and slow model values, only while the site reference and its source revision are current, with the words "not calibrated", the clock basis and the official-alert pointer on screen, and with arrived, passed and no-warning states instead of zero or negative numbers ([review](../design/2026-12-01-setup-and-alert-usability-review.md)). Saved-site
 nominal P/S references retain original source/P/S hashes, actual point evaluation
 and their minimum live lease; model sensitivity is not calibrated uncertainty.
 Source, direct motion and alert action remain
