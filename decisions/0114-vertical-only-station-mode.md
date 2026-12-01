@@ -1,7 +1,7 @@
 # ADR-0114 — A vertical-only station mode across picks, location, magnitude and motion
 
-- Status: proposed
-- Date: 2026-11-30 (revised the same day after an independent Gemini 4 Neon XHigh implementation review)
+- Status: accepted
+- Date: 2026-11-30 (revised the same day after an independent Gemini 4 Neon XHigh implementation review; accepted by the project maintainer on 2026-11-30)
 - Decision owners: project maintainer
 - Related iteration/gates/risks: Map + alert milestone, GlobalQuake parity, ADR-0080, ADR-0095, ADR-0098, ADR-0113, SC-SP-05, SC-SP-07, SC-SP-09, SC-SP-12, SC-SP-16
 - Supersedes: none
@@ -49,7 +49,7 @@ Rejected. A vertical branch inside the triplet refinement risks byte-identity dr
 
 ## Decision
 
-Proposed: Option B, built in this order as explicit development modes. Defaults stay triplet-only until a registered evaluation qualifies the vertical-only mode.
+Accepted: Option B, built in this order as explicit development modes. Defaults stay triplet-only until a registered evaluation qualifies the vertical-only mode.
 
 0. **Basis and gate.** Add the `VerticalOnly` group and component-basis fields as additive schema changes. Gate every later stage on byte-identical three-component journals and passing released readers.
 1. **Vertical observed motion.** Publish causal vertical PGA and PGV labelled `vertical_only`. No intensity and no site decision from them. This checks HHZ and HNZ calibration and units on natural data without any new physical model.
