@@ -1,7 +1,7 @@
 # ADR-0116 — How an installed copy keeps public live ingress running
 
-- Status: proposed
-- Date: 2026-12-02
+- Status: accepted (option 1, rolling local successors)
+- Date: 2026-12-02 (proposed and accepted by the project maintainer the same day)
 - Decision owners: project maintainer
 - Related: ADR-0115 (required work, step 1), [regional ingress](../../guide/reference/development-regional-ingress.md), [bounded live development](../../guide/live-development.md)
 - Supersedes: none
@@ -27,7 +27,11 @@ So continuous operation for an install needs three choices: who authorizes the n
 
 Option 1, with option 2 as a temporary test-build stopgap if a tester build is needed before option 1 lands. Option 1 keeps resume, loss accounting and working-state continuity inside the daemon, and bounds disk explicitly. Keep signed grants mandatory for restricted or private providers; the local continuation applies only to profiles that declare public, unrestricted access. The retention bound and its deletions must be visible in health and Details, never silent.
 
-## Consequences if accepted
+## Decision
+
+Accepted: option 1. The maintainer chose rolling local successors in the daemon. The two open questions below stay open; the first implementation uses a conservative default retention bound that the descriptor can lower.
+
+## Consequences
 
 - A new mode flag and descriptor field for public profiles. Released journal, checkpoint and capture readers stay unchanged; a new continuation record needs its own versioned reader.
 - Tests: an authored SeedLink peer that drops and reconnects inside a run; a run that reaches its bound and continues in a successor with resume and a recorded boundary; retention deletion at the bound; a refusal when a non-public profile asks for a local continuation.
