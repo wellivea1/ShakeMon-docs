@@ -53,7 +53,7 @@ Ordered by the project's station-first priority. Items marked *human* or *mainta
 
 ## One next bounded action
 
-Finish the installed Southern California startup and offline fallback on the reviewed console. Two rotating development runs crossed a verified predecessor boundary. The pending launcher still needs strict opt-out handling and a clean-machine test. [December 3 integration review and next steps](planning/2026-12-03-map-alert-integration-review.md)
+Integrate the tested native basemap at `5e2f0c15` with the paused regional launcher and publish a GlobalQuake-equivalent Windows tester. Start with installed Southern California startup, opt-out and offline fallback. Two rotating development runs crossed a verified predecessor boundary. The pending launcher still needs strict opt-out handling and a clean-machine test. [December 3 integration review and next steps](planning/2026-12-03-map-alert-integration-review.md)
 
 ### Detector evidence
 

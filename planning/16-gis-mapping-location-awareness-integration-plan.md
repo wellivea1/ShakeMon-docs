@@ -1,6 +1,6 @@
 # GIS, Mapping, and Location-Awareness Integration Plan
 
-_Product priority and GIS scope reviewed November 29, 2026._
+_Cartography and installer acceptance reviewed December 3, 2026._
 
 ## 1. Purpose and authority
 
@@ -30,6 +30,10 @@ not scientific evidence.
 ## 2. Current map and remaining work
 
 The native console projects offline terrain, coastlines, water, roads and labels with the same camera as station positions and scientific fields. The atlas has global context and selected regional detail. Keep the map usable when the client loses its connection or when a field has no supported cells. Station explorer and Network monitor reuse the geography, time and product identities shown on the personal map. [Atlas coverage and sources](../../assets/map-context/operator/README.md) · [Native cartography](../../guide/design-language.md#cartography)
+
+The offline atlas now separates continuous relief from geographic water boundaries. The native GPU samples area-reduced levels according to physical display pixels and reconstructs magnified relief with bounded Catmull–Rom bicubic. A two-lobe elliptical Jinc reconstruction remains available for comparison. Southern California and the South Bay use 3DEP. The western US, France, Japan and Ogasawara use regional Mapzen elevation. WorldCover supplies regional water in California and France, TIGER/Line the South Bay, and MLIT the Ogasawara coast. Outside supported detail the terrain contrast tapers into the map background. Preserve station coordinates and original scientific cell geometry independently. [Actual viewport comparison](../../target/validation/basemap-sampling-20261203/basemap-comparison.jpg) · [GPU comparison](../../target/validation/basemap-sampling-20261203/gpu-filters.json)
+
+For the installer, verify offline operation with the packaged map at regional, city and island scales, standard and high DPI, and both palettes. Check a lake, small island, real inlet and a relief-tile junction throughout a zoom. Compare the station marks and linked traces against the same retained recording. Reuse the package’s notice and make map credits available in Watch Details and Tools. [Installer acceptance](../../guide/windows-gui-installer.md#verify-the-installed-map)
 
 | Geographic input | What the map can draw | What limits it |
 | --- | --- | --- |
