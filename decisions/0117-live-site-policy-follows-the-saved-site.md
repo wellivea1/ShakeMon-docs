@@ -1,7 +1,7 @@
 # ADR-0117 — How the live site policy follows the user's saved site
 
-- Status: proposed
-- Date: 2026-12-02
+- Status: accepted (option 1, pin the saved site per rolling run and rotate on change)
+- Date: 2026-12-02 (proposed); accepted by the project maintainer on 2026-12-03
 - Decision owners: project maintainer
 - Related: ADR-0115 (required work, step 4), ADR-0116 (rolling local successors), [regional ingress](../../guide/reference/development-regional-ingress.md)
 - Supersedes: none
@@ -31,6 +31,10 @@ Limits for option 1:
 - Only an active site whose persistence policy allows it is written into a run. With no eligible site, the run has no site policy, and Status keeps saying "Live data · Alerts not active".
 - The run's policy file holds the exact coordinates, as the registry already does. It stays inside the rolling root and is deleted with its run by the retention ring. It never enters shareable captures or reports.
 - Rotations are rate-limited (for example at most one per minute) so repeated edits cannot cause a burst of reconnects that breaks provider limits. While a rotation is pending, the old run keeps evaluating the previous site.
+
+## Decision
+
+Accepted: option 1. The two open questions below stay open; the first implementation uses a one-minute minimum between rotations and does not evaluate inactive or session-only sites.
 
 ## Consequences
 
