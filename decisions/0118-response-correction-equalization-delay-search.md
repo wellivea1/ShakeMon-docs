@@ -49,10 +49,10 @@ Evidence class: component tests and a historical natural-metadata design check, 
 
   All components within each station selected the same delay.
 - Independent reference: the complete StationXML response recomputed with ObsPy 1.5.0 parsing and direct coefficient evaluation, the HP4/LP4 target from SciPy 1.18.0 `butter`, and each design's SOS and FIR. All 129 designs pass the frozen limits. The worst values were 0.050% maximum magnitude error, 0.0064% RMS, 0.86 µs mean-delay error and 0.152 ms delay spread. The reference agrees with the Rust evaluator to within 1e-14 in the magnitude errors and 3e-13 s in the delay quantities.
-- Metadata-only design time for all 132 channels rose from 88 s to 151 s on one release thread. Rolling runs reuse designs while the station set is unchanged, so the cost recurs only when the setup or station set changes.
+- Metadata-only design time for all 132 channels rose from 88 s to 151 s on one release thread. A follow-up change builds each channel's response, target and tap-phasor grids once and shares them across the delay, tap and ridge candidates. With the arithmetic order unchanged, all 264 designs (/5 and /7) stayed bit-identical, and the time fell to 22 s for /7 and 15 s for /5. Rolling runs reuse designs while the station set is unchanged, so the cost recurs only when the setup or station set changes.
 
 - Live development run, 2026-12-04 16:00–16:12 UTC, from a fresh installed preparation of the EarthScope metadata. The host clock was unsynchronized and 8 s behind the station data, so no latency or timing result is claimed.
-  - Response preparation was ready for 129 of 132 channels, with MPM's three refused, matching the metadata check. The first run designed everything in 105 s; the second reused all 132 designs in about 1 ms.
+  - Response preparation was ready for 129 of 132 channels, with MPM's three refused, matching the metadata check. The first run, before the shared-grid change, designed everything in 105 s; the second reused all 132 designs in about 1 ms.
   - 42 stations passed response correction into station motion, against 16 under /5 earlier the same day. Recovered stations, among them CIA, DAN, DGR, GSC, MUR, PLM, RPV, SHO and SWS, published PGA.
   - Every station's motion then stopped on the existing host-clock availability check, as it did under /5. Sustained live motion needs a synchronized host clock and is not shown here.
 
