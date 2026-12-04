@@ -55,6 +55,10 @@ Evidence class: component tests and a historical natural-metadata design check, 
   - Response preparation was ready for 129 of 132 channels, with MPM's three refused, matching the metadata check. The first run, before the shared-grid change, designed everything in 105 s; the second reused all 132 designs in about 1 ms.
   - 42 stations passed response correction into station motion, against 16 under /5 earlier the same day. Recovered stations, among them CIA, DAN, DGR, GSC, MUR, PLM, RPV, SHO and SWS, published PGA.
   - Every station's motion then stopped on the existing host-clock availability check, as it did under /5. Sustained live motion needs a synchronized host clock and is not shown here.
+- Repeat live development run with the shared-grid change, 2026-12-04 17:30–17:41 UTC, from another fresh installed preparation. The Windows Time service was not running. A check against an HTTPS `Date` header just after the run put the host clock about 2 s behind (one-second header resolution). No latency or timing result is claimed.
+  - The first run designed all channels in 15.9 s, against 105.4 s before the change, with the same 40 designs reused from preparation. The second reused all 132 in 0.7 ms. Readiness again matched the metadata check: 129 ready, MPM's 3 refused.
+  - With the smaller clock offset, no station motion stopped. In each of two complete rolling runs (213 s and 223 s) and a third stopped after 88 s, all 44 stations produced motion windows and 42 published PGA. The two without PGA were MPM (refused response) and TUQ, whose records all carry the questionable-time-tag quality flag, so its amplitude was excluded by design.
+  - This is consistent with the availability check: motion continues while the host clock lags the station data by less than their arrival delay. An 8 s lag still stops it, and nothing here corrects the host clock.
 
 ## Consequences
 
