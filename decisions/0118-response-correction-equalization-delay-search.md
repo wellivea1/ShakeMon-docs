@@ -19,7 +19,7 @@ ADR-0038 fixed the fitted equalization delay at seven samples. The refused chann
 
 1. **Relax the delay or accuracy limits.** Rejected: ADR-0038 limits are frozen and may not move after seeing results.
 2. **Raise the fixed delay for everyone.** A new generation at, say, ten samples. It would change the 51 channels that already pass, adding 30 ms of avoidable latency, and still need per-network tuning.
-3. **Search a short registered delay ladder, smallest first.** Try 7, 8, 9, 10 samples with the unchanged fit and limits. The first passing delay is recorded in the design and propagated. Channels that pass at seven keep their /5 design.
+3. **Search a registered delay ladder, smallest first.** Try each delay from 7 samples up to a ceiling with the unchanged fit and limits. The first passing delay is recorded in the design and propagated. Channels that pass at seven keep their /5 design.
 4. **Model the FIR's declared delay separately.** Subtract the declared stage delay before fitting. This makes the fit depend on provider delay declarations, which ADR-0035 does not treat as authoritative, and adds a new timing basis.
 
 ## Decision
@@ -28,27 +28,31 @@ Option 3, as a new explicit generation.
 
 - `ResponseCorrectionProfile::CompensatedDelaySearchV7`, correction identity `eew-core/causal-sensitivity-anchored-pz-correction/7`, channel and window summaries `/8`, and equalizer `eew-core/bounded-rational-fir-full-response-correction/5`.
 - Admission, root families, rational base, compensated normal system, target, tap counts, ridge exponents, sweep evaluator and all transfer, gain, L1, resolution and transient limits are those of /5.
-- The registered delay ladder is `[7, 8, 9, 10]` samples. For each delay in order, build the normal system for that target delay and try the /5 candidate order. The first passing candidate wins. No candidate up to ten samples means `no_registered_candidate`, as before.
-- The design records `target_delay_samples`, `equalization_delay_seconds` and `known_residual_delay_seconds` for the selected delay. The phase semantics name a declared seven-to-ten-sample delay. The detector input keeps its existing rule: a frame carries a residual delay only when all three channels agree.
+- The registered delay ladder is every whole sample from 7 to 50. For each delay in order, build the normal system for that target delay and try the /5 candidate order. The first passing candidate wins. No candidate up to 50 samples means `no_registered_candidate`, as before. The ceiling bounds the added latency at half a second for 100 Hz channels.
+- The design records `target_delay_samples`, `equalization_delay_seconds` and `known_residual_delay_seconds` for the selected delay. The phase semantics name a declared seven-to-fifty-sample delay. The detector input keeps its existing rule: a frame carries a residual delay only when all three channels agree.
 - Station motion and Wood–Anderson observers gain explicit /7 constructors; working station motion accepts /7. `RecordedTripletResponse` gains `compensated_delay_search_v7`.
 - Installed Southern California setups select /7 for every triplet. An existing installed cache is upgraded additively to a new content-addressed run descriptor on its next start, as for the 8 s triplet wait.
+
+### Revision before publication: ceiling 10 to 50 samples
+
+The first version of this decision stopped the ladder at 10 samples and left MPM refused. Before /7 was pushed or released, a diagnostic run with the ladder open to 64 samples showed that MPM's three channels pass every unchanged limit at 39 samples. Its datalogger declares a 0.39063 s correction for that FIR, so the residual is −0.63 ms. The 129 channels already recovered selected the same delays. The ceiling was then set to 50 samples as a latency bound, after seeing MPM's result; no accuracy, gain, L1, resolution or transient limit moved. The ladder ceiling remains part of the generation, so any change after publication needs a new generation. Evidence below that predates this revision says so.
 
 ## Evidence
 
 Evidence class: component tests and a historical natural-metadata design check, plus a live development run. No detector, magnitude or alerting claim follows.
 
-- Authored tests: a four-zero/six-pole fixture whose FIR is delayed three samples is refused by /5 and recovered at 8 samples by /7; a zero/four family delayed four samples recovers at 10; an eight-sample delay is refused past the ceiling. Every unshifted family and the two-zero/five-pole fixture give byte-identical /5 sections, taps and residual delay under /7. A full detector-input composition of the shifted fixture reaches valid canonical frames with a 60 ms residual delay, PGV, PGA and Wood–Anderson samples; the /5 observers refuse those frames.
-- Natural metadata (installed provider StationXML, 132 HN channels at 100 Hz, 0.5–20 Hz):
+- Authored tests: a four-zero/six-pole fixture whose FIR is delayed three samples is refused by /5 and recovered at 8 samples by /7; a zero/four family delayed four samples recovers at 10; the four-zero/six-pole fixture delayed 32 samples, standing in for a linear-phase filter, recovers at 37; a 46-sample delay, which needs 51, is refused past the ceiling. Every unshifted family and the two-zero/five-pole fixture give byte-identical /5 sections, taps and residual delay under /7. A full detector-input composition of the shifted fixture reaches valid canonical frames with a 60 ms residual delay, PGV, PGA and Wood–Anderson samples; the /5 observers refuse those frames.
+- Natural metadata (installed provider StationXML, 132 HN channels at 100 Hz, 0.5–20 Hz). The last row was refused at the 10-sample ceiling and recovered at 50:
 
   | Result | Channels | Stations |
   | --- | --- | --- |
   | Unchanged /5 design at 7 samples | 51 | 17 |
   | Recovered at 8 samples | 69 | 23 |
   | Recovered at 10 samples | 9 | 3 |
-  | Still refused (MPM) | 3 | 1 |
+  | Recovered at 39 samples (MPM, 17 taps) | 3 | 1 |
 
   All components within each station selected the same delay.
-- Independent reference: the complete StationXML response recomputed with ObsPy 1.5.0 parsing and direct coefficient evaluation, the HP4/LP4 target from SciPy 1.18.0 `butter`, and each design's SOS and FIR. All 129 designs pass the frozen limits. The worst values were 0.050% maximum magnitude error, 0.0064% RMS, 0.86 µs mean-delay error and 0.152 ms delay spread. The reference agrees with the Rust evaluator to within 1e-14 in the magnitude errors and 3e-13 s in the delay quantities.
+- Independent reference: the complete StationXML response recomputed with ObsPy 1.5.0 parsing and direct coefficient evaluation, the HP4/LP4 target from SciPy 1.18.0 `butter`, and each design's SOS and FIR. All 129 designs pass the frozen limits. The worst values were 0.050% maximum magnitude error, 0.0064% RMS, 0.86 µs mean-delay error and 0.152 ms delay spread. The reference agrees with the Rust evaluator to within 1e-14 in the magnitude errors and 3e-13 s in the delay quantities. Repeated on a later metadata snapshot with the 50-sample ceiling, all 132 designs pass; MPM's worst values were 0.20% maximum magnitude error, 0.069% RMS, 5.7 µs mean-delay error and 0.176 ms delay spread, agreeing with Rust to within 1.5e-12.
 - Metadata-only design time for all 132 channels rose from 88 s to 151 s on one release thread. A follow-up change builds each channel's response, target and tap-phasor grids once and shares them across the delay, tap and ridge candidates. With the arithmetic order unchanged, all 264 designs (/5 and /7) stayed bit-identical, and the time fell to 22 s for /7 and 15 s for /5. Rolling runs reuse designs while the station set is unchanged, so the cost recurs only when the setup or station set changes.
 
 - Live development run, 2026-12-04 16:00–16:12 UTC, from a fresh installed preparation of the EarthScope metadata. The host clock was unsynchronized and 8 s behind the station data, so no latency or timing result is claimed.
@@ -59,10 +63,13 @@ Evidence class: component tests and a historical natural-metadata design check, 
   - The first run designed all channels in 15.9 s, against 105.4 s before the change, with the same 40 designs reused from preparation. The second reused all 132 in 0.7 ms. Readiness again matched the metadata check: 129 ready, MPM's 3 refused.
   - With the smaller clock offset, no station motion stopped. In each of two complete rolling runs (213 s and 223 s) and a third stopped after 88 s, all 44 stations produced motion windows and 42 published PGA. The two without PGA were MPM (refused response) and TUQ, whose records all carry the questionable-time-tag quality flag, so its amplitude was excluded by design.
   - This is consistent with the availability check: motion continues while the host clock lags the station data by less than their arrival delay. An 8 s lag still stops it, and nothing here corrects the host clock.
+- Live development run with the 50-sample ceiling, 2026-12-04 from about 18:20 UTC, from another fresh installed preparation. Same clock limits; no latency or timing result is claimed.
+  - All 132 channels were ready. The first run designed them in 19.4 s, with MPM's longer search included; the second reused all 132 in 0.7 ms.
+  - In two complete rolling runs (228 s and 197 s), 43 of 44 stations published PGA; TUQ again carried the questionable-time-tag flag. MPM published PGA in 88 of 182 and 67 of 183 windows. Most of its other windows had no valid samples after an upstream input-unavailable reset (117 of 184 in the second run, against 36 of 180 at ADO). That input behaviour was not investigated here.
 
 ## Consequences
 
-- Recovered stations publish direct motion 10–30 ms later than a seven-sample design would, and every product carries the declared residual delay.
-- MPM stays refused; its filter needs a different correction design, not a longer ladder.
-- The ladder ceiling is part of the generation. Raising it needs a new generation and new evidence.
+- Recovered stations publish direct motion 10–30 ms later than a seven-sample design would; MPM's is 320 ms later. Every product carries the declared residual delay.
+- A channel the ladder cannot correct costs about 3 s of design time on one release thread before it is refused.
+- The ladder ceiling is part of the generation. Raising it after publication needs a new generation and new evidence.
 - Not evidence for: corrected-waveform accuracy against independent natural records beyond the transfer function, detector or magnitude performance, or operational qualification.
